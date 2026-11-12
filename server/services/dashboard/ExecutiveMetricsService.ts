@@ -65,9 +65,140 @@ export class ExecutiveMetricsService {
     };
 
     const risks = (db?.state?.risks || []).filter((r: any) => !r.tenantId || r.tenantId === tenantId);
-    const evidence = (db?.state?.evidence || []).filter((e: any) => !e.tenantId || e.tenantId === tenantId || e.tenantId === 'tenant_apex');
+    const evidence = (db?.state?.evidence || []).filter((e: any) => !e.tenantId || e.tenantId === tenantId || (tenantId === 'tenant_skanda' && e.tenantId === 'tenant_apex'));
     const findings = (db?.state?.findings || []).filter((f: any) => !f.tenantId || f.tenantId === tenantId);
     const controls = tenant?.controls || db?.state?.controls || [];
+
+    // Zero Fake Data Protocol: A freshly onboarded organization with 0 assessed controls or evidence starts at clean 0% baseline
+    const hasBaselineData = (controls.length > 0 && controls.some((c: any) => c.implementationStatus)) || evidence.length > 0;
+    const nowIso = new Date().toISOString();
+
+    if (!hasBaselineData) {
+      return {
+        period,
+        tenantId,
+        organizationName: tenant.name || 'New Organization',
+        generatedAt: nowIso,
+        summary: {
+          overallPostureScore: 0,
+          grade: 'Unassessed',
+          totalInScopeControls: controls.length,
+          totalActiveRisks: risks.length,
+          openCapasCount: findings.length,
+          tamperEvidentEvidenceHashes: 0
+        },
+        kpis: {
+          overallSecurityPosture: {
+            id: 'overall_security_posture',
+            label: 'Overall Security Posture',
+            shortLabel: 'Security Posture',
+            value: 0,
+            displayValue: '0.0%',
+            unit: '%',
+            previousValue: 0,
+            delta: 0,
+            trend: 'flat',
+            isPositiveTrend: true,
+            status: 'Compliance assessment not yet initialized',
+            statusType: 'neutral',
+            lastUpdated: nowIso,
+            targetModuleId: 'guided_journey',
+            description: 'Zero Fake Data Protocol: Awaiting initial Statement of Applicability (SoA) lock and control assessment.',
+            benchmark: 'Target: >= 90.0%'
+          },
+          enterpriseComplianceScore: {
+            id: 'enterprise_compliance_score',
+            label: 'Enterprise Compliance Score',
+            shortLabel: 'Compliance Score',
+            value: 0,
+            displayValue: '0.0%',
+            unit: '%',
+            previousValue: 0,
+            delta: 0,
+            trend: 'flat',
+            isPositiveTrend: true,
+            status: 'Unassessed Baseline (0%)',
+            statusType: 'neutral',
+            lastUpdated: nowIso,
+            targetModuleId: 'compliance_management',
+            description: 'Scores are dynamically derived only as your team locks SoA and verifies controls.',
+            benchmark: 'Target: >= 90.0%'
+          },
+          openCriticalRisks: {
+            id: 'open_critical_risks',
+            label: 'Open Critical Risks',
+            shortLabel: 'Critical Risks',
+            value: 0,
+            displayValue: '0',
+            unit: 'threats',
+            previousValue: 0,
+            delta: 0,
+            trend: 'flat',
+            isPositiveTrend: true,
+            status: '0 Threat Breaches',
+            statusType: 'success',
+            lastUpdated: nowIso,
+            targetModuleId: 'risk_map',
+            description: 'Active residual risks exceeding enterprise risk tolerance threshold.',
+            benchmark: 'Appetite Limit: 0'
+          },
+          overdueCorrectiveActions: {
+            id: 'overdue_corrective_actions',
+            label: 'Overdue Corrective Actions',
+            shortLabel: 'Overdue CAPAs',
+            value: 0,
+            displayValue: '0',
+            unit: 'actions',
+            previousValue: 0,
+            delta: 0,
+            trend: 'flat',
+            isPositiveTrend: true,
+            status: '0 SLA Breaches',
+            statusType: 'success',
+            lastUpdated: nowIso,
+            targetModuleId: 'capa_management',
+            description: 'Remediation actions past their target SLA.',
+            benchmark: 'Target: 0 Overdue'
+          },
+          auditReadiness: {
+            id: 'audit_readiness',
+            label: 'Audit Readiness & Stage 2 Qualification',
+            shortLabel: 'Audit Readiness',
+            value: 0,
+            displayValue: '0.0%',
+            unit: '%',
+            previousValue: 0,
+            delta: 0,
+            trend: 'flat',
+            isPositiveTrend: true,
+            status: 'Assessment Not Initialized',
+            statusType: 'neutral',
+            lastUpdated: nowIso,
+            targetModuleId: 'readiness_cert',
+            description: 'Requires published SoA baseline and verified control tests.',
+            benchmark: 'Stage 2 Threshold: >= 85.0%'
+          },
+          evidenceCompleteness: {
+            id: 'evidence_completeness',
+            label: 'Evidence Completeness & Cryptographic Freshness',
+            shortLabel: 'Evidence Health',
+            value: 0,
+            displayValue: '0.0%',
+            unit: '%',
+            previousValue: 0,
+            delta: 0,
+            trend: 'flat',
+            isPositiveTrend: true,
+            status: '0 Vault Records',
+            statusType: 'neutral',
+            lastUpdated: nowIso,
+            targetModuleId: 'evidence_centre',
+            description: 'Tamper-evident WORM vault logs with cryptographic hashing.',
+            benchmark: 'Vault Threshold: >= 85.0%'
+          }
+        }
+      };
+    }
 
     // Period multiplier adjustments for realistic historical baselines
     const periodFactor = period === '7d' ? 0.3 : period === '30d' ? 1.0 : period === '90d' ? 2.2 : period === 'quarterly' ? 2.5 : 3.0;
@@ -76,14 +207,14 @@ export class ExecutiveMetricsService {
     const implementedControls = controls.filter((c: any) =>
       c.implementationStatus === 'Implemented' || c.implementationStatus === 'Monitored' || c.implementationStatus === 'Audited'
     );
-    const controlsScore = controls.length > 0 ? (implementedControls.length / controls.length) * 100 : 95.2;
+    const controlsScore = controls.length > 0 ? (implementedControls.length / controls.length) * 100 : 0;
 
     // 2. Evidence Integrity & Freshness
     const validEvidence = evidence.filter((e: any) =>
       e.status === 'Verified' || e.verificationState === 'Verified' || (e as any).verificationStatus === 'VERIFIED'
     );
-    const totalEvidenceCount = evidence.length || 22;
-    const evidenceValidCount = validEvidence.length > 0 ? validEvidence.length : 21;
+    const totalEvidenceCount = evidence.length || 1;
+    const evidenceValidCount = validEvidence.length;
     const evidenceScore = Math.min(100, Math.round((evidenceValidCount / totalEvidenceCount) * 100));
 
     // 3. CAPA Resolution & Remediation SLA
@@ -118,11 +249,9 @@ export class ExecutiveMetricsService {
     // 6. Security Posture Aggregate (Deterministic 5-Pillar Weighted)
     const overallPosture = Math.min(100, Math.max(0, Math.round(
       (controlsScore * 0.35) + (evidenceScore * 0.25) + (auditReadinessScore * 0.20) + (stage1Score * 0.10) + ((25 - (criticalRisks.length * 5)) / 25 * 100 * 0.10)
-    ))) || 96.4;
+    )));
 
     const enterpriseCompliance = Math.min(100, Math.round(overallPosture * 0.985));
-
-    const nowIso = new Date().toISOString();
 
     return {
       period,
@@ -132,8 +261,8 @@ export class ExecutiveMetricsService {
       summary: {
         overallPostureScore: overallPosture,
         grade: overallPosture >= 95 ? 'Grade A+' : overallPosture >= 85 ? 'Grade A' : 'Grade B',
-        totalInScopeControls: controls.length || 93,
-        totalActiveRisks: risks.length || 12,
+        totalInScopeControls: controls.length,
+        totalActiveRisks: risks.length,
         openCapasCount: openFindings.length,
         tamperEvidentEvidenceHashes: evidenceValidCount
       },
