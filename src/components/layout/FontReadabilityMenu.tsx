@@ -54,21 +54,21 @@ export const FontReadabilityMenu: React.FC = () => {
         id="header-readability-menu-btn"
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className={`h-9 w-9 min-[1680px]:w-auto px-2 min-[1680px]:px-2.5 rounded-lg transition border relative flex items-center justify-center space-x-1.5 group shrink-0 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 cursor-pointer ${
+        className={`h-8 w-8 px-1.5 rounded-lg transition border relative flex items-center justify-center group shrink-0 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 cursor-pointer ${
           isOpen
             ? theme === 'light'
               ? 'bg-indigo-50 text-indigo-700 border-indigo-200 shadow-xs'
               : 'bg-indigo-950/60 text-indigo-300 border-indigo-500/40 shadow-xs'
             : theme === 'light'
-            ? 'text-slate-700 hover:text-slate-900 hover:bg-slate-100 border-transparent hover:border-slate-300'
-            : 'text-slate-300 hover:text-white hover:bg-slate-800 border-transparent hover:border-slate-800'
+            ? 'text-slate-700 hover:text-slate-900 hover:bg-slate-100 border-slate-300'
+            : 'text-slate-300 hover:text-white hover:bg-slate-800 border-slate-700'
         }`}
-        title="Font Visibility & Contrast Settings"
+        title="Font Visibility & Contrast Settings (1-Click Accessibility)"
         aria-label="Font Visibility and Contrast Accessibility Settings"
         aria-expanded={isOpen}
       >
         <div className="relative flex items-center justify-center shrink-0">
-          <ALargeSmall className={`w-4 h-4 transition-transform group-hover:scale-110 ${
+          <ALargeSmall className={`w-3.5 h-3.5 transition-transform group-hover:scale-110 ${
             isCustomized
               ? 'text-indigo-500'
               : theme === 'light'
@@ -83,11 +83,6 @@ export const FontReadabilityMenu: React.FC = () => {
             </span>
           )}
         </div>
-        <span className={`hidden min-[1680px]:inline text-xs font-bold transition-colors whitespace-nowrap ${
-          theme === 'light' ? 'text-slate-800 group-hover:text-indigo-600' : 'text-slate-200 group-hover:text-indigo-300'
-        }`}>
-          Font & Contrast
-        </span>
       </button>
 
       {/* Accessibility Controls Dropdown Modal */}

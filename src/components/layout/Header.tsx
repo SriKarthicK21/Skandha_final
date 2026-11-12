@@ -1033,8 +1033,8 @@ export const Header: React.FC<HeaderProps> = ({
             <LanguageSelector theme={theme} />
           </div>
 
-          {/* Font & Contrast Readability */}
-          <div className="hidden shrink-0">
+          {/* Font & Contrast Readability (1-Click Accessibility Trigger) */}
+          <div className="shrink-0 flex items-center">
             <FontReadabilityMenu />
           </div>
 
