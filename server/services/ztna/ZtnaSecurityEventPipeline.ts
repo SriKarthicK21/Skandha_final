@@ -26,6 +26,7 @@ export interface IngestEventInput {
   idempotencyKey?: string;
   signature?: string;
   signatureSecret?: string;
+  timestamp?: string | number;
 }
 
 export class ZtnaSecurityEventPipeline {
@@ -50,28 +51,44 @@ export class ZtnaSecurityEventPipeline {
   }> {
     const now = new Date().toISOString();
     const eventId = `evt-${crypto.randomUUID()}`;
-    const idempotencyKey = input.idempotencyKey || crypto.createHash('sha256').update(JSON.stringify(input.payload) + now).digest('hex');
+    // 1. Timestamp Freshness Check (>300 seconds is rejected as expired replay)
+    if (input.timestamp) {
+      const eventTime = typeof input.timestamp === 'number' ? input.timestamp : new Date(input.timestamp).getTime();
+      const nowMs = Date.now();
+      if (isNaN(eventTime) || Math.abs(nowMs - eventTime) > 300 * 1000) {
+        throw new Error('Webhook event timestamp expired or exceeded maximum clock skew tolerance (300s)');
+      }
+    }
 
-    // Replay Protection & Deduplication
+    // 2. Cryptographic HMAC-SHA256 Signature Verification
+    let signatureVerified = false;
+    if (input.signature) {
+      const secret = input.signatureSecret || process.env.ZTNA_WEBHOOK_SECRET || 'skanda_ztna_webhook_signing_key_2026';
+      const computedHex = crypto.createHmac('sha256', secret).update(JSON.stringify(input.payload)).digest('hex');
+      const sigClean = input.signature.replace(/^sha256=/, '').trim();
+
+      // Safe buffer length comparison before timingSafeEqual to avoid RangeError
+      const sigBuf = Buffer.from(sigClean, 'hex');
+      const compBuf = Buffer.from(computedHex, 'hex');
+
+      if (sigBuf.length === 0 || sigBuf.length !== compBuf.length || !crypto.timingSafeEqual(sigBuf, compBuf)) {
+        throw new Error('Webhook cryptographic HMAC-SHA256 signature verification failed');
+      }
+      signatureVerified = true;
+    }
+
+    // 3. Replay Protection & Event Deduplication
+    const idempotencyKey = input.idempotencyKey || (input.payload?.eventId ? `idemp-${input.payload.eventId}` : crypto.createHash('sha256').update(JSON.stringify(input.payload) + now).digest('hex'));
+
     if (this.processedKeys.has(idempotencyKey)) {
       return {
         accepted: true,
-        eventId,
+        eventId: `dedup-${idempotencyKey}`,
         caeTriggered: false,
         affectedSessionsCount: 0,
       };
     }
     this.processedKeys.add(idempotencyKey);
-
-    // Cryptographic signature check if provided
-    let signatureVerified = true;
-    if (input.signature && input.signatureSecret) {
-      const computed = crypto.createHmac('sha256', input.signatureSecret).update(JSON.stringify(input.payload)).digest('hex');
-      signatureVerified = crypto.timingSafeEqual(Buffer.from(input.signature), Buffer.from(computed));
-      if (!signatureVerified) {
-        throw new Error('Webhook cryptographic HMAC-SHA256 signature verification failed');
-      }
-    }
 
     const eventRecord: ZtnaSecurityEvent = {
       eventId,
