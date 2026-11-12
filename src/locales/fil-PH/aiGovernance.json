@@ -1,0 +1,16 @@
+{
+  "title": "Pamamahala sa AI (ISO/IEC 42001:2023)",
+  "modelInventory": "Rehistro ng Sistema at Modelo ng AI",
+  "riskAssessment": "Pagtatasa sa Panganib ng Algoritmo",
+  "transparency": "Kalinawan ng Modelo at Pagsusuri sa Pagkiling",
+  "table": {
+    "modelId": "ID ng Modelo",
+    "name": "Pamagat ng Sistema ng AI",
+    "provider": "Arkitektura ng Modelo",
+    "useCase": "Layunin sa Negosyo",
+    "riskTier": "Antas ng Panganib sa AI (Mataas / Katamtaman / Mababa)",
+    "biasEvaluated": "Sinuri ang Pagkamakatarungan",
+    "humanInTheLoop": "Human-in-the-Loop na Proteksyon",
+    "status": "Katayuan ng Pag-apruba"
+  }
+}

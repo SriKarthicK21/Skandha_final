@@ -1,0 +1,16 @@
+{
+  "title": "Pengurusan Risiko Pihak Ketiga (TPRM)",
+  "vendorName": "Nama Vendor / Pembekal",
+  "tier": "Tahap Kritikal",
+  "soc2Status": "Status Pensijilan SOC 2 / ISO 27001",
+  "table": {
+    "vendorId": "ID Vendor",
+    "name": "Organisasi / Penyedia",
+    "services": "Perkhidmatan Disediakan",
+    "tier": "Tahap Risiko (Tahap 1 - Kritikal hingga Tahap 4 - Rendah)",
+    "soc2": "SOC 2 Type II",
+    "iso27001": "Disahkan ISO 27001",
+    "nextReviewDate": "Audit Keselamatan Seterusnya",
+    "dpaSigned": "Perjanjian Perlindungan Data Ditandatangani"
+  }
+}

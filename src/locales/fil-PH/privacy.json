@@ -1,0 +1,15 @@
+{
+  "title": "Pamamahala sa Pagkapribado at Proteksyon ng Datos",
+  "dpdp": "Batas sa Proteksyon ng Digital na Personal na Datos (DPDP 2023 / RA 10173)",
+  "ropa": "Talaan ng mga Aktibidad sa Pagproseso (ROPA)",
+  "consent": "Pamamahala sa Pahintulot ng May-ari ng Datos",
+  "table": {
+    "activityId": "ID ng Aktibidad sa Pagproseso",
+    "purpose": "Layunin ng Pagproseso",
+    "categories": "Mga Kategorya ng Personal na Datos",
+    "dataPrincipals": "Mga Data Principal (Empleyado / Konsyumer)",
+    "retention": "Iskedyul ng Pagpapanatili",
+    "crossBorderTransfer": "Proteksyon sa Paglilipat sa Ibang Bansa",
+    "grievanceOfficer": "Data Protection Officer (DPO)"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Audit at Pagtitiyak",
+  "subtitle": "Malayang internal audit, malinis na silid ng auditor, statistical sampling, at remediation ng CAPA.",
+  "internalAudit": {
+    "title": "Programa ng Panloob na Audit",
+    "planName": "Plano ng Audit",
+    "leadAuditor": "Punong Auditor",
+    "schedule": "Saklaw at Petsa ng Audit",
+    "samplingSize": "Laki ng Sample ayon sa ISO 19011"
+  },
+  "capa": {
+    "title": "Pagwawasto at Pag-iwas na Aksyon (CAPA)",
+    "findingId": "ID ng Natuklasan",
+    "clause": "Klausula ng Pamantayan / Kontrol",
+    "nonConformity": "Uri ng Hindi Pagsunod (Major/Minor/OFI)",
+    "rootCause": "Pagsusuri ng Root Cause (5-Whys)",
+    "remediationAction": "Plano ng Aksyon sa Pagwawasto",
+    "verification": "Paglagda at Pagpapatunay ng Auditor"
+  },
+  "cleanRoom": {
+    "title": "Malinis na Silid ng Auditor (Clean Room)",
+    "subtitle": "Ligtas at hiwalay na portal para sa mga panlabas na certification body."
+  }
+}

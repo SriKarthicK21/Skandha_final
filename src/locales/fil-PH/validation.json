@@ -1,0 +1,9 @@
+{
+  "required": "Kinakailangan ang field na ito.",
+  "invalidEmail": "Mangyaring magbigay ng wastong email address.",
+  "invalidDate": "Mangyaring maglagay ng wastong petsa.",
+  "minLength": "Mas maikli ang entry kaysa sa kinakailangang haba.",
+  "maxLength": "Lumagpas ang entry sa pinapayagang haba.",
+  "numericOnly": "Mga numero lamang ang pinapayagan.",
+  "invalidUrl": "Mangyaring maglagay ng wastong URL (https://)."
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Pamamahala ng Enterprise",
+  "subtitle": "Itatag ang saklaw ng organisasyon, pananagutan ng kagawaran, mga obligasyon sa batas, at lifecycle ng patakaran.",
+  "scope": {
+    "title": "Organisasyon at Saklaw ng ISMS",
+    "statementLabel": "Pahayag ng Hangganan at Saklaw",
+    "interestedParties": "Mga Stakeholder at Statutory Obligations",
+    "exclusions": "Makatarungang Pagtanggi"
+  },
+  "departments": {
+    "title": "Mga Kagawaran at Yunit ng Negosyo",
+    "addDepartment": "Magdagdag ng Kagawaran",
+    "owner": "May-ari ng Kagawaran",
+    "headcount": "Bilang ng Empleyado",
+    "inScope": "Nasa Saklaw ng ISO"
+  },
+  "managementReview": {
+    "title": "Pagsusuri ng Pamamahala (Klausula 9.3)",
+    "scheduleMeeting": "Magtakda ng Pulong sa Pagsusuri",
+    "status": "Katayuan ng Pagsusuri",
+    "actionItems": "Mga Desisyon at Gawain"
+  }
+}

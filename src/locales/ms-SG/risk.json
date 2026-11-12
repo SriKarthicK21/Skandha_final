@@ -1,0 +1,26 @@
+{
+  "title": "Pengurusan Risiko Perusahaan",
+  "subtitle": "Mengukur, menjaring, dan memulihkan risiko keselamatan siber, operasi, dan pematuhan AI merentasi semua aset perniagaan.",
+  "register": {
+    "title": "Daftar Risiko (Risk Register)",
+    "riskId": "ID Risiko",
+    "threat": "Ancaman / Kerentanan Dikenal Pasti",
+    "asset": "Aset Terjejas",
+    "inherentRisk": "Skor Risiko Inheren",
+    "residualRisk": "Skor Risiko Baki",
+    "treatment": "Strategi Rawatan",
+    "treatmentPlan": "Pelan Rawatan Risiko (RTP)",
+    "owner": "Pemilik Risiko"
+  },
+  "heatmap": {
+    "title": "Matriks & Peta Haba Risiko 5x5",
+    "likelihood": "Kebarangkalian (1-5)",
+    "impact": "Impak / Keparahan (1-5)",
+    "criticalZone": "Ambang Risiko Tinggi & Kritikal"
+  },
+  "simulator": {
+    "title": "Simulator Rawatan Risiko",
+    "simulate": "Simulasi Kawalan Pampasan",
+    "projectedReduction": "Unjuran Pengurangan Risiko"
+  }
+}

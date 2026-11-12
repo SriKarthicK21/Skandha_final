@@ -1,0 +1,15 @@
+{
+  "title": "Pengurusan Privasi & Perlindungan Data",
+  "dpdp": "Akta Perlindungan Data Peribadi Digital (DPDP 2023)",
+  "ropa": "Rekod Aktiviti Pemprosesan (ROPA)",
+  "consent": "Pengurusan Keizinan Prinsipal Data",
+  "table": {
+    "activityId": "ID Aktiviti Pemprosesan",
+    "purpose": "Tujuan Pemprosesan",
+    "categories": "Kategori Data Peribadi",
+    "dataPrincipals": "Prinsipal Data (Pekerja / Pengguna)",
+    "retention": "Jadual Pengekalan Data",
+    "crossBorderTransfer": "Perlindungan Pemindahan Rentas Sempadan",
+    "grievanceOfficer": "Pegawai Perlindungan Data (DPO)"
+  }
+}

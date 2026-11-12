@@ -1,0 +1,13 @@
+{
+  "title": "Pusat Makluman & Pemberitahuan Pematuhan",
+  "allAlerts": "Semua Pemberitahuan",
+  "unread": "Makluman Belum Dibaca",
+  "markAllRead": "Tandai Semua sebagai Telah Dibaca",
+  "categories": {
+    "evidenceOverdue": "Penyerahan Bukti Tertunggak",
+    "auditDeadline": "Pencapaian Audit Luaran Akan Datang",
+    "riskEscalation": "Skor Risiko Melebihi Ambang Selera Risiko",
+    "policyReview": "Semakan Tahunan Dasar Diperlukan",
+    "accessReview": "Semakan Hak Pengguna Suku Tahunan Perlu Dilakukan"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Mga Setting at Pamamahala ng Platform",
+  "subtitle": "I-configure ang mga kagustuhan ng organisasyon, pahintulot ng RBAC, cryptographic audit ledger, at regional localization.",
+  "tabs": {
+    "saas": "Sentro ng Subskripsyon ng SaaS",
+    "users": "Mga Gumagamit at Gampanin (RBAC)",
+    "workflows": "Mga Workflow ng Pag-apruba",
+    "integrations": "Mga Konektor at Integrasyon",
+    "auditTrail": "WORM Cryptographic Ledger",
+    "superAdmin": "Console ng Super Admin",
+    "localization": "Wika at Rehiyonal na Lokalisasyon"
+  },
+  "localization": {
+    "title": "Mga Kagustuhan sa Rehiyonal na Lokalisasyon",
+    "subtitle": "I-customize ang iyong wika, pera, at time zone nang hiwalay sa mga setting ng organisasyon.",
+    "tenantSection": "Mga Default na Setting ng Organisasyon",
+    "userSection": "Mga Personal na Kagustuhan ng Gumagamit",
+    "countryLabel": "Bansa ng Operasyon",
+    "languageLabel": "Pangunahing Wika",
+    "currencyLabel": "Pera para sa Pagpapakita",
+    "timezoneLabel": "Time Zone",
+    "saveSuccess": "Matagumpay na na-update ang mga setting."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Pengurusan Pematuhan & Rangka Kerja",
+  "subtitle": "Memeta, melaksana, dan membuktikan pematuhan secara berterusan dengan garis dasar ISO, MAS TRM, DPDP, dan NIST.",
+  "soa": {
+    "title": "Penyata Kebolehlaksanaan (SoA)",
+    "controlId": "ID Kawalan",
+    "controlName": "Nama Kawalan",
+    "status": "Status Kebolehlaksanaan",
+    "justification": "Justifikasi Undang-undang & Teknikal",
+    "evidenceLinked": "Artifak Bukti Terpaut",
+    "lockBaseline": "Kunci Garis Dasar Kriptografi SoA"
+  },
+  "frameworks": {
+    "iso27001": "ISO/IEC 27001:2022 (ISMS)",
+    "iso42001": "ISO/IEC 42001:2023 (AIMS)",
+    "iso27701": "ISO/IEC 27701:2019 (PIMS)",
+    "masTrm": "Pengurusan Risiko Teknologi MAS (2021)",
+    "dpdp": "Akta Perlindungan Data Peribadi Digital, 2023",
+    "activeFrameworks": "Rangka Kerja Aktif",
+    "complianceRate": "Kadar Kematangan Pematuhan"
+  }
+}

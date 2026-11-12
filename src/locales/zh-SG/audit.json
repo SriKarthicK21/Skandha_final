@@ -1,0 +1,24 @@
+{
+  "title": "审计与鉴证",
+  "subtitle": "独立的内部审计计划、审计员洁净室、统计抽样以及 CAPA 整改措施。",
+  "internalAudit": {
+    "title": "内部审计计划 (Internal Audit)",
+    "planName": "审计项目计划书",
+    "leadAuditor": "主任审计员",
+    "schedule": "审计范围与排期",
+    "samplingSize": "ISO 19011 统计抽样样本量"
+  },
+  "capa": {
+    "title": "纠正与预防措施 (CAPA)",
+    "findingId": "发现项编号 (Finding ID)",
+    "clause": "标准条款与控制措施",
+    "nonConformity": "不符合项类型 (重大/轻微/改进机会)",
+    "rootCause": "根因分析 (5-Whys)",
+    "remediationAction": "整改纠正措施计划",
+    "verification": "审计员签批与验证闭环"
+  },
+  "cleanRoom": {
+    "title": "审计员洁净室 (Auditor Clean Room)",
+    "subtitle": "专为外部认证机构和主审员打造的安全独立查账门户。"
+  }
+}

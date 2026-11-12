@@ -1,0 +1,9 @@
+{
+  "required": "Ruangan ini adalah wajib diisi.",
+  "invalidEmail": "Sila berikan alamat e-mel korporat yang sah.",
+  "invalidDate": "Sila masukkan format tarikh kalendar yang sah.",
+  "minLength": "Kemasukan adalah di bawah panjang aksara minimum yang diperlukan.",
+  "maxLength": "Kemasukan melebihi ambang aksara maksimum.",
+  "numericOnly": "Hanya digit berangka dibenarkan.",
+  "invalidUrl": "Sila nyatakan protokol URL selamat yang sah (https://)."
+}

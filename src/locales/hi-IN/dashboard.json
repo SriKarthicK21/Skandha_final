@@ -1,0 +1,26 @@
+{
+  "title": "स्कंद कमांड सेंटर",
+  "subtitle": "वास्तविक समय उद्यम शासन, निरंतर जोखिम मात्राकरण और बहु-ढांचा ऑडिट आश्वासन।",
+  "metrics": {
+    "overallReadiness": "समग्र ऑडिट तत्परता",
+    "activeRisks": "सक्रिय पहचाने गए जोखिम",
+    "criticalFindings": "खुले गंभीर निष्कर्ष",
+    "controlsImplemented": "लागू किए गए नियंत्रण",
+    "evidenceHealth": "साक्ष्य ताजगी स्वास्थ्य",
+    "vendorRiskScore": "विक्रेता जोखिम जोखिम",
+    "cloudTelemetryDrift": "शून्य टेलीमेट्री विचलन"
+  },
+  "sections": {
+    "postureOverview": "उद्यम अनुपालन स्थिति",
+    "frameworkProgress": "ढांचा कार्यान्वयन प्रगति",
+    "urgentActions": "तत्काल कार्रवाई योग्य मदें",
+    "telemetryStream": "लाइव टेलीमेट्री और क्लाउड सुरक्षा घटनाएं",
+    "recentAudits": "निर्धारित ऑडिट मील के पत्थर"
+  },
+  "actions": {
+    "launchAuditBinder": "ऑडिट पैक उत्पन्न करें (ZIP)",
+    "runReadinessScan": "आईएसओ तत्परता सत्यापनकर्ता चलाएं",
+    "openCopilot": "स्कंद एआई कोपायलट से पूछें",
+    "viewTrustCenter": "ग्राहक विश्वास केंद्र देखें"
+  }
+}

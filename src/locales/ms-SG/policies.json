@@ -1,0 +1,21 @@
+{
+  "title": "Dasar & Prosedur Operasi Standard (SOP)",
+  "generateWithAi": "Jana Dasar Menggunakan AI",
+  "lifecycle": "Kitaran Hayat Kelulusan Dasar",
+  "signoff": "Tandatangan Digital Pekerja & MoU",
+  "table": {
+    "policyName": "Tajuk Dasar & Kod",
+    "version": "Versi",
+    "owner": "Pemilik Dasar",
+    "approvedDate": "Tarikh Diluluskan",
+    "reviewPeriod": "Tempoh Semakan (Tahunan)",
+    "complianceFramework": "Penjajaran Rangka Kerja"
+  },
+  "status": {
+    "draft": "Draf",
+    "inReview": "Dalam Semakan",
+    "approved": "Diluluskan",
+    "published": "Diterbitkan & Dikuatkuasakan",
+    "deprecated": "Diarkibkan"
+  }
+}

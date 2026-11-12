@@ -1,0 +1,15 @@
+{
+  "title": "Sentro ng Ebidensya at Vault",
+  "uploadEvidence": "Mag-upload ng Mapapatunayang Ebidensya",
+  "cryptoSeal": "Tatak ng SHA-256 Cryptographic Timestamp",
+  "freshness": "Lifecycle ng Kasariwaan ng Ebidensya",
+  "table": {
+    "evidenceId": "ID ng Ebidensya",
+    "title": "Paglalarawan ng Ebidensya",
+    "controlMapping": "Mga Naka-map na Kontrol",
+    "source": "Paraan ng Pagkolekta (Awtomatiko / Manwal)",
+    "verifiedBy": "Napatunayan ng Punong Auditor",
+    "status": "Katayuan ng Pagpapatunay",
+    "sha256": "SHA-256 Digest"
+  }
+}

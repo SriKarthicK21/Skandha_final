@@ -1,0 +1,26 @@
+{
+  "title": "Pusat Perintah SKANDA",
+  "subtitle": "Tadbir urus perusahaan masa nyata, kuantifikasi risiko berterusan, dan jaminan audit pelbagai rangka kerja.",
+  "metrics": {
+    "overallReadiness": "Kesediaan Audit Keseluruhan",
+    "activeRisks": "Risiko Aktif Dikenal Pasti",
+    "criticalFindings": "Penemuan Kritikal Terbuka",
+    "controlsImplemented": "Kawalan Dilaksanakan",
+    "evidenceHealth": "Kesihatan Kesegaran Bukti",
+    "vendorRiskScore": "Pendedahan Risiko Vendor",
+    "cloudTelemetryDrift": "Sifar Hanyutan Telemetri"
+  },
+  "sections": {
+    "postureOverview": "Postur Pematuhan Perusahaan",
+    "frameworkProgress": "Kemajuan Pelaksanaan Rangka Kerja",
+    "urgentActions": "Tindakan Segera",
+    "telemetryStream": "Acara Keselamatan Awan & Telemetri Langsung",
+    "recentAudits": "Pencapaian Audit Berjadual"
+  },
+  "actions": {
+    "launchAuditBinder": "Jana Pek Audit (ZIP)",
+    "runReadinessScan": "Jalankan Pengesah Kesediaan ISO",
+    "openCopilot": "Tanya Skanda AI Copilot",
+    "viewTrustCenter": "Lihat Pusat Amanah Pelanggan"
+  }
+}

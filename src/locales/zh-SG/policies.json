@@ -1,0 +1,21 @@
+{
+  "title": "信息安全方针与标准作业程序 (SOPs)",
+  "generateWithAi": "使用 AI 自动生成方针政策",
+  "lifecycle": "政策评审与签批生命周期",
+  "signoff": "员工电子签名与合规承诺书 (MoU)",
+  "table": {
+    "policyName": "方针名称与编号",
+    "version": "版本号",
+    "owner": "方针负责人",
+    "approvedDate": "签批生效日期",
+    "reviewPeriod": "评审周期 (每年)",
+    "complianceFramework": "对齐标准框架"
+  },
+  "status": {
+    "draft": "草稿",
+    "inReview": "送审中",
+    "approved": "已获批准",
+    "published": "正式发布并执行",
+    "deprecated": "已归档废止"
+  }
+}

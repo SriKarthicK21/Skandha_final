@@ -1,0 +1,21 @@
+{
+  "title": "Mga Patakaran at Karaniwang Pamamaraan sa Pagpapatakbo (SOPs)",
+  "generateWithAi": "Bumuo ng Patakaran gamit ang AI",
+  "lifecycle": "Lifecycle ng Pag-apruba ng Patakaran",
+  "signoff": "Digital na Lagda ng Empleyado at MoU",
+  "table": {
+    "policyName": "Pamagat ng Patakaran at Kodigo",
+    "version": "Bersyon",
+    "owner": "May-ari ng Patakaran",
+    "approvedDate": "Petsa ng Pag-apruba",
+    "reviewPeriod": "Panahon ng Pagsusuri (Taunan)",
+    "complianceFramework": "Pagkakatugma sa Balangkas"
+  },
+  "status": {
+    "draft": "Burador",
+    "inReview": "Sinusuri",
+    "approved": "Naaprubahan",
+    "published": "Nai-publish at Ipinatupad",
+    "deprecated": "Naka-archive"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "title": "合规预警与即时通知中心",
+  "allAlerts": "全部系统消息",
+  "unread": "未读预警",
+  "markAllRead": "全部标记为已读",
+  "categories": {
+    "evidenceOverdue": "审计佐证证据已严重超期",
+    "auditDeadline": "外审机构现场核验里程碑临近",
+    "riskEscalation": "单项风险评分突破董事会风险容忍偏好阈值",
+    "policyReview": "安全方针制度例行年度审阅到期",
+    "accessReview": "特权账号季度权限复核窗口开启"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "title": "职责分离与权限冲突防范 (SoD)",
+  "matrix": "互斥权限与岗位冲突矩阵",
+  "toxicCombinations": "识别出的高危毒性角色组合",
+  "compensatingControls": "补偿性控制措施签署与核准",
+  "table": {
+    "ruleId": "规则编号 (Rule ID)",
+    "roleA": "第一受限权限或岗位 A",
+    "roleB": "互斥权限或岗位 B",
+    "severity": "冲突风险等级 (严重 / 极高)",
+    "violationsCount": "当前违规账号数",
+    "status": "处理状态",
+    "mitigation": "备案的有效补偿性控制"
+  }
+}

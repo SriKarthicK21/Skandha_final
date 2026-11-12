@@ -1,0 +1,13 @@
+{
+  "title": "Reports & Intelligence Hub",
+  "subtitle": "Executive summaries, board decks, compliance maturity scorecards, and audit dossiers.",
+  "exportPdf": "Export Executive 1-Pager (PDF)",
+  "exportPptx": "Download Board Pitch Deck (PPTX)",
+  "exportZip": "Consolidated Audit Dossier (ZIP)",
+  "scorecard": {
+    "title": "Compliance Maturity Scorecard",
+    "maturityLevel": "Enterprise GRC Maturity Level",
+    "domainsScored": "Assessed Framework Domains",
+    "readinessTrend": "Month-over-Month Readiness Trajectory"
+  }
+}

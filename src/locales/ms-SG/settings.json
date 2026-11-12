@@ -1,0 +1,24 @@
+{
+  "title": "Tetapan Platform & Pentadbiran",
+  "subtitle": "Konfigurasi keutamaan organisasi, kebenaran RBAC, lejar audit kriptografi, dan penyetempatan serantau.",
+  "tabs": {
+    "saas": "Pusat Langganan SaaS",
+    "users": "Pengguna & Peranan (RBAC)",
+    "workflows": "Aliran Kerja Kelulusan",
+    "integrations": "Penyambung & Integrasi",
+    "auditTrail": "Lejar Kriptografi WORM",
+    "superAdmin": "Konsol Super Admin",
+    "localization": "Bahasa & Penyetempatan Serantau"
+  },
+  "localization": {
+    "title": "Penyetempatan & Keutamaan Serantau",
+    "subtitle": "Sesuaikan bahasa peribadi, mata wang paparan, dan zon masa secara bebas daripada tetapan penyewa.",
+    "tenantSection": "Tetapan Lalai Serantau Organisasi",
+    "userSection": "Keutamaan Pengguna Peribadi",
+    "countryLabel": "Negara Operasi",
+    "languageLabel": "Bahasa Paparan Pilihan",
+    "currencyLabel": "Mata Wang Paparan",
+    "timezoneLabel": "Zon Masa Operasi",
+    "saveSuccess": "Tetapan serantau berjaya dikemas kini."
+  }
+}

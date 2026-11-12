@@ -1,0 +1,13 @@
+{
+  "title": "Sentro ng mga Alerto at Abiso sa Pagsunod",
+  "allAlerts": "Lahat ng Abiso",
+  "unread": "Hindi pa Nababasang Alerto",
+  "markAllRead": "Markahan ang Lahat bilang Nabasa",
+  "categories": {
+    "evidenceOverdue": "Lampas na ang Takdang Araw ng Pagsumite ng Ebidensya",
+    "auditDeadline": "Paparating na Panlabas na Audit",
+    "riskEscalation": "Lumagpas ang Puntos ng Panganib sa Limitasyon",
+    "policyReview": "Kailangan ang Taunang Pagsusuri ng Patakaran",
+    "accessReview": "Kailangan ang Pagsusuri ng Karapatan ng Gumagamit"
+  }
+}

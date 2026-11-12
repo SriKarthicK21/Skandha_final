@@ -1,0 +1,15 @@
+{
+  "title": "隐私与数据合规管理 (PIMS)",
+  "dpdp": "数字个人数据保护法 (DPDP Act 2023 / 个人隐私条例)",
+  "ropa": "个人数据处理活动记录 (ROPA)",
+  "consent": "数据主体知情同意管理",
+  "table": {
+    "activityId": "处理活动编号",
+    "purpose": "业务处理目的",
+    "categories": "个人数据类型与敏感级",
+    "dataPrincipals": "数据主体类别 (员工 / 终端用户)",
+    "retention": "数据保留与销毁周期",
+    "crossBorderTransfer": "数据跨境流动合规保障",
+    "grievanceOfficer": "数据保护官 (DPO)"
+  }
+}

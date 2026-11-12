@@ -1,0 +1,16 @@
+{
+  "title": "人工智能管理体系治理 (ISO/IEC 42001:2023 AIMS)",
+  "modelInventory": "AI 系统与大语言模型注册表",
+  "riskAssessment": "算法伦理与风险全面评估",
+  "transparency": "模型透明度、可解释性与防偏见验证",
+  "table": {
+    "modelId": "模型编号 (Model ID)",
+    "name": "AI 系统名称",
+    "provider": "基础大模型技术底座与供应商",
+    "useCase": "业务场景与自主决策范围",
+    "riskTier": "AI 风险等级 (高风险 / 中等 / 低危)",
+    "biasEvaluated": "算法偏见与公平性已核验",
+    "humanInTheLoop": "人在回路 (HITL) 强介入安全机制",
+    "status": "AI 伦理委员会签批状态"
+  }
+}

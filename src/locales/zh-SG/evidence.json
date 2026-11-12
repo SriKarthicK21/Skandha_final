@@ -1,0 +1,15 @@
+{
+  "title": "合规证据中心与加密保管库",
+  "uploadEvidence": "上传可验证的合规证据",
+  "cryptoSeal": "SHA-256 密码学时间戳防篡改数字印章",
+  "freshness": "证据有效周期与新鲜度监管",
+  "table": {
+    "evidenceId": "证据编号 (Evidence ID)",
+    "title": "证据材料描述",
+    "controlMapping": "关联的合规控制措施",
+    "source": "采集来源 (自动云遥测 / 人工上传)",
+    "verifiedBy": "主任审计员核验确认",
+    "status": "核验状态",
+    "sha256": "SHA-256 摘要哈希值"
+  }
+}

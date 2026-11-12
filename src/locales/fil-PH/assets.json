@@ -1,0 +1,16 @@
+{
+  "title": "Imbentaryo ng Asset at Impormasyon",
+  "assetName": "Pangalan at ID ng Asset",
+  "classification": "Klasipikasyon ng Datos (Kumpidensyal / Limitado / Publiko)",
+  "cia": "Antas ng Epekto sa CIA Triad",
+  "table": {
+    "assetId": "ID ng Asset",
+    "name": "Pamagat ng Asset",
+    "type": "Uri ng Asset (Hardware / Software / Cloud / Datos)",
+    "owner": "Tagapangalaga ng Asset",
+    "confidentiality": "Pagiging Kumpidensyal (C)",
+    "integrity": "Integridad (I)",
+    "availability": "Pagkakaroon (A)",
+    "backupStatus": "Katayuan ng Backup"
+  }
+}

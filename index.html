@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Skanda — Enterprise GRC & Zero-Trust Identity Gateway</title>
+    <meta name="description" content="SKANDA — Sovereign Enterprise GRC platform connecting risk, compliance, privacy, and regulatory intelligence through a unified, evidence-driven zero-trust identity gateway." />
+    <meta property="og:title" content="Skanda — Enterprise GRC & Zero-Trust Identity Gateway" />
+    <meta property="og:description" content="SKANDA — Sovereign Enterprise GRC platform connecting risk, compliance, privacy, and regulatory intelligence through a unified, evidence-driven zero-trust identity gateway." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Josefin+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+      (function() {
+        try {
+          var mode = localStorage.getItem('grc_portal_theme_mode');
+          var saved = localStorage.getItem('grc_portal_theme') || localStorage.getItem('skanda_theme');
+          var theme = 'light';
+          if (mode === 'midnight' || saved === 'midnight') {
+            theme = 'midnight';
+          } else if (mode === 'light' || saved === 'light') {
+            theme = 'light';
+          } else if (mode === 'auto') {
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+              theme = 'midnight';
+            } else {
+              theme = 'light';
+            }
+          }
+          var doc = document.documentElement;
+          if (theme === 'midnight') {
+            doc.classList.add('theme-midnight', 'dark');
+            doc.classList.remove('theme-light', 'light');
+            doc.setAttribute('data-theme', 'midnight');
+            doc.style.colorScheme = 'dark';
+          } else {
+            doc.classList.add('theme-light', 'light');
+            doc.classList.remove('theme-midnight', 'dark');
+            doc.setAttribute('data-theme', 'light');
+            doc.style.colorScheme = 'light';
+          }
+        } catch (e) {}
+
+        // Global early error catcher to prevent silent blank screens
+        window.addEventListener('error', function(e) {
+          try {
+            var loader = document.getElementById('skanda-boot-loader');
+            if (loader) {
+              loader.innerHTML = '<div style="max-width:540px;margin:24px;padding:24px;background:#0f172a;border:1px solid #ef4444;border-radius:12px;color:#f8fafc;font-family:sans-serif;box-shadow:0 20px 25px -5px rgba(0,0,0,0.5);"><div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;"><div style="width:32px;height:32px;border-radius:8px;background:rgba(239,68,68,0.2);color:#ef4444;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px;">!</div><div style="font-weight:700;color:#f87171;font-size:16px;">SKANDA Startup Diagnostic</div></div><div style="color:#cbd5e1;font-size:12px;margin-bottom:16px;font-family:monospace;background:#020617;padding:12px;border-radius:6px;overflow-x:auto;white-space:pre-wrap;">' + (e.message || e.error || 'Module load error') + '</div><div style="display:flex;gap:10px;"><button onclick="window.location.reload()" style="padding:6px 14px;background:#2563eb;color:white;border:none;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;">Reload</button><button onclick="localStorage.clear();sessionStorage.clear();window.location.reload();" style="padding:6px 14px;background:#334155;color:#cbd5e1;border:none;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;">Clear Storage &amp; Reload</button></div></div>';
+            }
+          } catch (_) {}
+        });
+      })();
+    </script>
+  </head>
+  <body class="antialiased font-sans" style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 0; padding: 0;">
+    <div id="root">
+      <!-- Instant Enterprise Boot Loader (Replaced automatically when React mounts) -->
+      <div id="skanda-boot-loader" style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(ellipse at top, #101a30 0%, #070b16 100%); color: #f8fafc; font-family: 'Inter', -apple-system, sans-serif;">
+        <div style="position: relative; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+          <div style="position: absolute; inset: 0; border-radius: 16px; border: 2px solid #3b82f6; opacity: 0.4; animation: skandaPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;"></div>
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div style="font-size: 18px; font-weight: 700; letter-spacing: 0.05em; color: #ffffff; margin-bottom: 6px;">SKANDA GRC</div>
+        <div style="font-size: 13px; color: #94a3b8; font-weight: 500; letter-spacing: 0.02em;">Initializing Enterprise Platform &amp; Zero-Trust Architecture...</div>
+        <div style="margin-top: 20px; width: 140px; height: 3px; background: rgba(59, 130, 246, 0.15); border-radius: 9999px; overflow: hidden; position: relative;">
+          <div style="position: absolute; top: 0; left: 0; height: 100%; width: 50%; background: #3b82f6; border-radius: 9999px; animation: skandaBar 1.5s ease-in-out infinite;"></div>
+        </div>
+        <style>
+          @keyframes skandaPulse { 0%, 100% { transform: scale(1); opacity: 0.3; } 50% { transform: scale(1.15); opacity: 0.7; } }
+          @keyframes skandaBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
+        </style>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

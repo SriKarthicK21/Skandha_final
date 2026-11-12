@@ -1,0 +1,22 @@
+{
+  "title": "Pamamahala sa Pagsunod at mga Balangkas",
+  "subtitle": "Patuloy na i-map at patunayan ang pagsunod sa ISO, MAS TRM, DPDP, at mga baseline ng NIST.",
+  "soa": {
+    "title": "Pahayag ng Kakayahang Magamit (SoA)",
+    "controlId": "ID ng Kontrol",
+    "controlName": "Pangalan ng Kontrol",
+    "status": "Katayuan ng Kakayahang Magamit",
+    "justification": "Legal at Teknikal na Katwiran",
+    "evidenceLinked": "Naka-link na Ebidensya",
+    "lockBaseline": "I-lock ang Baseline ng SoA"
+  },
+  "frameworks": {
+    "iso27001": "ISO/IEC 27001:2022 (ISMS)",
+    "iso42001": "ISO/IEC 42001:2023 (AIMS)",
+    "iso27701": "ISO/IEC 27701:2019 (PIMS)",
+    "masTrm": "Pamamahala ng Panganib sa Teknolohiya ng MAS (2021)",
+    "dpdp": "Batas sa Proteksyon ng Digital na Personal na Datos, 2023",
+    "activeFrameworks": "Mga Aktibong Balangkas",
+    "complianceRate": "Antas ng Kapanahunan sa Pagsunod"
+  }
+}

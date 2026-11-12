@@ -1,0 +1,15 @@
+{
+  "title": "कर्तव्यों का पृथक्करण (Segregation of Duties - SoD)",
+  "matrix": "विरोधी अधिकार मैट्रिक्स",
+  "toxicCombinations": "पहचाने गए विषाक्त भूमिका संयोजन",
+  "compensatingControls": "प्रतिपूरक नियंत्रण हस्ताक्षर",
+  "table": {
+    "ruleId": "नियम आईडी",
+    "roleA": "भूमिका ए",
+    "roleB": "विरोधी भूमिका बी",
+    "severity": "संघर्ष गंभीरता",
+    "violationsCount": "सक्रिय उल्लंघन",
+    "status": "समाधान स्थिति",
+    "mitigation": "प्रलेखित प्रतिपूरक नियंत्रण"
+  }
+}

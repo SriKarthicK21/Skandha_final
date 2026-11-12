@@ -1,0 +1,16 @@
+{
+  "title": "资产与信息清单管理",
+  "assetName": "资产名称与唯一编号",
+  "classification": "数据安全定级 (机密 / 受限 / 内部 / 公开)",
+  "cia": "CIA 三要素影响度评级",
+  "table": {
+    "assetId": "资产编号 (Asset ID)",
+    "name": "资产名称",
+    "type": "资产类别 (硬件 / 软件 / 云基础设施 / 数据资产)",
+    "owner": "资产归属责任人",
+    "confidentiality": "机密性 (C)",
+    "integrity": "完整性 (I)",
+    "availability": "可用性 (A)",
+    "backupStatus": "备份与容灾就绪度"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Inventori Aset & Maklumat",
+  "assetName": "Nama Aset & ID Aset",
+  "classification": "Klasifikasi Data (Sulit / Terhad / Awam)",
+  "cia": "Penilaian Impak Triad CIA",
+  "table": {
+    "assetId": "ID Aset",
+    "name": "Tajuk Aset",
+    "type": "Jenis Aset (Perkakasan / Perisian / Awan / Data)",
+    "owner": "Penjaga Aset",
+    "confidentiality": "Kerahsiaan (C)",
+    "integrity": "Integriti (I)",
+    "availability": "Ketersediaan (A)",
+    "backupStatus": "Postur Sandaran & Lebihan"
+  }
+}

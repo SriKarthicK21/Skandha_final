@@ -1,0 +1,22 @@
+{
+  "title": "合规管理与标准框架",
+  "subtitle": "持续映射、执行并证实对 ISO、MAS TRM、DPDP 和 NIST 基线的合规性。",
+  "soa": {
+    "title": "适用性声明 (Statement of Applicability - SoA)",
+    "controlId": "控制措施编号 (Control ID)",
+    "controlName": "控制措施名称",
+    "status": "适用性状态",
+    "justification": "法律与技术合规理由",
+    "evidenceLinked": "关联的审计证据链",
+    "lockBaseline": "锁定 SoA 加密基线"
+  },
+  "frameworks": {
+    "iso27001": "ISO/IEC 27001:2022 (ISMS)",
+    "iso42001": "ISO/IEC 42001:2023 (AIMS)",
+    "iso27701": "ISO/IEC 27701:2019 (PIMS)",
+    "masTrm": "MAS 技术风险管理指南 (2021)",
+    "dpdp": "数字个人数据保护法，2023",
+    "activeFrameworks": "已启用的合规框架",
+    "complianceRate": "合规落地成熟度"
+  }
+}

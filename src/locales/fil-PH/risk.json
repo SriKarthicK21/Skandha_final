@@ -1,0 +1,26 @@
+{
+  "title": "Pamamahala ng Panganib sa Enterprise",
+  "subtitle": "Suriin, bigyan ng puntos, at lunasan ang mga panganib sa cybersecurity, operasyon, at pagsunod sa AI.",
+  "register": {
+    "title": "Rehistro ng Panganib (Risk Register)",
+    "riskId": "ID ng Panganib",
+    "threat": "Natukoy na Banta o Kahinaan",
+    "asset": "Apektadong Asset",
+    "inherentRisk": "Inherent Risk Score",
+    "residualRisk": "Residual Risk Score",
+    "treatment": "Estratehiya sa Paggamot",
+    "treatmentPlan": "Plano sa Paggamot ng Panganib (RTP)",
+    "owner": "May-ari ng Panganib"
+  },
+  "heatmap": {
+    "title": "5x5 Risk Matrix at Heatmap",
+    "likelihood": "Posibilidad (1-5)",
+    "impact": "Epekto / Lala (1-5)",
+    "criticalZone": "Mataas at Kritikal na Antas"
+  },
+  "simulator": {
+    "title": "Simulator sa Paggamot ng Panganib",
+    "simulate": "Gayahin ang mga Compensating Control",
+    "projectedReduction": "Inaasahang Pagbawas sa Panganib"
+  }
+}

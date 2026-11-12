@@ -1,0 +1,24 @@
+{
+  "title": "Platform Settings & Administration",
+  "subtitle": "Configure organization preferences, RBAC authorizations, cryptographic audit ledgers, and regional localization.",
+  "tabs": {
+    "saas": "Subscription & SaaS Hub",
+    "users": "Users & Roles (RBAC)",
+    "workflows": "Approval Workflows",
+    "integrations": "Integrations & Connectors",
+    "auditTrail": "WORM Cryptographic Ledger",
+    "superAdmin": "Super Admin Console",
+    "localization": "Language & Regional Localization"
+  },
+  "localization": {
+    "title": "Regional Localization & Preferences",
+    "subtitle": "Customize your personal language, display currency, and timezone independently of tenant settings.",
+    "tenantSection": "Organization Default Regional Settings",
+    "userSection": "Personal User Preferences",
+    "countryLabel": "Operating Country",
+    "languageLabel": "Preferred Display Language",
+    "currencyLabel": "Display Currency (PHP ₱)",
+    "timezoneLabel": "Operating Time Zone",
+    "saveSuccess": "Regional settings updated successfully."
+  }
+}

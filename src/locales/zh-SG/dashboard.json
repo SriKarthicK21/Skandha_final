@@ -1,0 +1,26 @@
+{
+  "title": "SKANDA 指挥中心",
+  "subtitle": "实时企业治理、持续风险量化与多框架审计鉴证。",
+  "metrics": {
+    "overallReadiness": "整体审计就绪度",
+    "activeRisks": "已识别的活跃风险",
+    "criticalFindings": "未闭环的重大发现",
+    "controlsImplemented": "已实施控制措施",
+    "evidenceHealth": "证据新鲜度健康状况",
+    "vendorRiskScore": "供应商风险敞口",
+    "cloudTelemetryDrift": "零遥测配置漂移"
+  },
+  "sections": {
+    "postureOverview": "企业合规态势",
+    "frameworkProgress": "合规框架实施进度",
+    "urgentActions": "紧急行动项",
+    "telemetryStream": "实时云安全事件流",
+    "recentAudits": "已排期的审计里程碑"
+  },
+  "actions": {
+    "launchAuditBinder": "生成审计资料包 (ZIP)",
+    "runReadinessScan": "运行 ISO 就绪度验证器",
+    "openCopilot": "咨询 Skanda AI 副驾驶",
+    "viewTrustCenter": "查看客户信任中心"
+  }
+}

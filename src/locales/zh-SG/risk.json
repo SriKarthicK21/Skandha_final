@@ -1,0 +1,26 @@
+{
+  "title": "企业风险管理",
+  "subtitle": "对跨业务资产的网络安全、运营及人工智能合规风险进行量化、评分与处置。",
+  "register": {
+    "title": "风险登记册 (Risk Register)",
+    "riskId": "风险编号 (Risk ID)",
+    "threat": "识别出的威胁与脆弱性",
+    "asset": "受影响资产",
+    "inherentRisk": "固有风险评分",
+    "residualRisk": "残余风险评分",
+    "treatment": "处置策略",
+    "treatmentPlan": "风险处置计划 (RTP)",
+    "owner": "风险责任人"
+  },
+  "heatmap": {
+    "title": "5x5 风险矩阵与热力图",
+    "likelihood": "发生可能性 (1-5)",
+    "impact": "影响严重程度 (1-5)",
+    "criticalZone": "高危与严重风险阈值"
+  },
+  "simulator": {
+    "title": "风险处置模拟器",
+    "simulate": "模拟补偿性控制措施",
+    "projectedReduction": "预计风险下降幅度"
+  }
+}

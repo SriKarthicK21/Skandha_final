@@ -1,0 +1,24 @@
+{
+  "title": "Audit & Jaminan",
+  "subtitle": "Kempen audit dalaman bebas, bilik bersih juruaudit, pensampelan statistik, dan pemulihan CAPA.",
+  "internalAudit": {
+    "title": "Program Audit Dalaman",
+    "planName": "Pelan Penglibatan Audit",
+    "leadAuditor": "Ketua Juruaudit",
+    "schedule": "Skop & Tarikh Audit",
+    "samplingSize": "Saiz Pensampelan Statistik ISO 19011"
+  },
+  "capa": {
+    "title": "Tindakan Pembetulan & Pencegahan (CAPA)",
+    "findingId": "ID Penemuan",
+    "clause": "Klausa Piawai / Kawalan",
+    "nonConformity": "Jenis Ketidakpatuhan (Major/Minor/OFI)",
+    "rootCause": "Analisis Punca Utama (5-Whys)",
+    "remediationAction": "Pelan Tindakan Pemulihan",
+    "verification": "Pengesahan & Tandatangan Juruaudit"
+  },
+  "cleanRoom": {
+    "title": "Bilik Bersih Juruaudit (Clean Room)",
+    "subtitle": "Portal akses selamat dan terpencil untuk badan pensijilan luaran."
+  }
+}

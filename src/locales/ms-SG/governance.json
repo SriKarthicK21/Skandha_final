@@ -1,0 +1,23 @@
+{
+  "title": "Tadbir Urus Perusahaan",
+  "subtitle": "Menetapkan skop organisasi, akauntabiliti jabatan, kewajipan kawal selia, dan kitaran hayat dasar.",
+  "scope": {
+    "title": "Organisasi & Skop ISMS",
+    "statementLabel": "Pernyataan Sempadan & Skop",
+    "interestedParties": "Pihak Berkepentingan & Kewajipan Statutori",
+    "exclusions": "Pengecualian Wajar"
+  },
+  "departments": {
+    "title": "Jabatan & Unit Perniagaan",
+    "addDepartment": "Tambah Jabatan",
+    "owner": "Ketua Jabatan",
+    "headcount": "Bilangan Pekerja",
+    "inScope": "Dalam Skop ISO"
+  },
+  "managementReview": {
+    "title": "Kajian Pengurusan (Klausa 9.3)",
+    "scheduleMeeting": "Jadualkan Mesyuarat Kajian",
+    "status": "Status Kajian",
+    "actionItems": "Keputusan & Tindakan"
+  }
+}

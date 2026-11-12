@@ -1,0 +1,15 @@
+{
+  "title": "Paghihiwalay ng mga Tungkulin (SoD)",
+  "matrix": "Matrix ng Magkasalungat na Karapatan",
+  "toxicCombinations": "Mga Natukoy na Mapanganib na Kombinasyon ng Gampanin",
+  "compensatingControls": "Pag-apruba sa Compensating Control",
+  "table": {
+    "ruleId": "ID ng Panuntunan",
+    "roleA": "Gampanin A",
+    "roleB": "Magkasalungat na Gampanin B",
+    "severity": "Lala ng Salungatan",
+    "violationsCount": "Mga Paglabag",
+    "status": "Katayuan ng Solusyon",
+    "mitigation": "Nakadokumentong Compensating Control"
+  }
+}

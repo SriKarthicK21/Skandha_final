@@ -1,0 +1,16 @@
+{
+  "title": "第三方供应商风险管理 (TPRM)",
+  "vendorName": "供应商与外包合作方名称",
+  "tier": "关键度分级",
+  "soc2Status": "SOC 2 / ISO 27001 安全认证资质",
+  "table": {
+    "vendorId": "供应商编号 (Vendor ID)",
+    "name": "机构或服务商名称",
+    "services": "交付服务与软件系统",
+    "tier": "风险评级 (1级-极核心 至 4级-低风险)",
+    "soc2": "SOC 2 Type II 鉴证报告",
+    "iso27001": "ISO 27001 认证在保",
+    "nextReviewDate": "下期安全复审截止日",
+    "dpaSigned": "已签署数据保护协议 (DPA)"
+  }
+}

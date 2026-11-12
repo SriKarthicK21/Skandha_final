@@ -1,0 +1,13 @@
+{
+  "title": "Sentro ng mga Ulat at Kaalaman",
+  "subtitle": "Mga buod para sa ehekutibo, board deck, scorecard sa kapanahunan, at mga dossier sa audit.",
+  "exportPdf": "I-export ang Buod ng Ehekutibo (PDF)",
+  "exportPptx": "I-download ang Board Pitch Deck (PPTX)",
+  "exportZip": "Pinagsama-samang Audit Dossier (ZIP)",
+  "scorecard": {
+    "title": "Scorecard ng Kapanahunan sa Pagsunod",
+    "maturityLevel": "Antas ng Kapanahunan sa GRC",
+    "domainsScored": "Mga Nasuring Domain ng Balangkas",
+    "readinessTrend": "Buwanang Takbo ng Kahandaan"
+  }
+}

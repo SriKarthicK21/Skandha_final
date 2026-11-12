@@ -1,0 +1,16 @@
+{
+  "title": "Pamamahala ng Panganib sa Ikatlong Partido (TPRM)",
+  "vendorName": "Pangalan ng Vendor / Tagapagtustos",
+  "tier": "Antas ng Kritikalidad",
+  "soc2Status": "Katayuan ng Sertipikasyon sa SOC 2 / ISO 27001",
+  "table": {
+    "vendorId": "ID ng Vendor",
+    "name": "Organisasyon / Tagabigay",
+    "services": "Mga Serbisyo",
+    "tier": "Antas ng Panganib (Tier 1 hanggang Tier 4)",
+    "soc2": "SOC 2 Type II",
+    "iso27001": "ISO 27001 Certified",
+    "nextReviewDate": "Susunod na Security Audit",
+    "dpaSigned": "Nilagdaang Kasunduan sa Proteksyon ng Datos"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "title": "企业治理",
+  "subtitle": "确立组织范围、部门职责、法定监管义务与政策生命周期。",
+  "scope": {
+    "title": "组织与 ISMS 范围",
+    "statementLabel": "边界与范围声明",
+    "interestedParties": "相关方与法定要求",
+    "exclusions": "合理的排除项说明"
+  },
+  "departments": {
+    "title": "业务部门与单元",
+    "addDepartment": "添加部门",
+    "owner": "部门负责人",
+    "headcount": "编制人数",
+    "inScope": "纳入 ISO 范围"
+  },
+  "managementReview": {
+    "title": "管理评审 (第 9.3 条款)",
+    "scheduleMeeting": "安排评审会议",
+    "status": "评审状态",
+    "actionItems": "决议与行动项"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "appId": "com.skanda.grc",
+  "productName": "SKANDA GRC",
+  "copyright": "Copyright © 2026 SKANDA Enterprise GRC",
+  "asar": true,
+  "asarUnpack": [
+    "dist/**/*",
+    "**/node_modules/@resvg/**",
+    "**/node_modules/better-sqlite3/**"
+  ],
+  "compression": "maximum",
+
+  "directories": {
+    "buildResources": "electron/build",
+    "output": "release"
+  },
+
+  "files": [
+    "dist/**/*",
+    "package.json",
+    "node_modules/**/*",
+    "!node_modules/.cache/**",
+    "!node_modules/.bin/**",
+    "!**/*.map",
+    "!**/*.ts",
+    "!src/**",
+    "!tests/**",
+    "!docs/**",
+    "!reports/**",
+    "!electron/build/**",
+    "!.git/**",
+    "!bun.lock",
+    "!package-lock.json"
+  ],
+
+  "extraResources": [
+    {
+      "from": "data",
+      "to": "app/data",
+      "filter": ["skanda.sqlite"]
+    }
+  ],
+
+  "win": {
+    "target": [
+      { "target": "nsis",     "arch": ["x64"] },
+      { "target": "portable", "arch": ["x64"] }
+    ],
+    "icon": "electron/build/icon.ico",
+    "requestedExecutionLevel": "asInvoker",
+    "artifactName": "${productName}-${version}-Setup.${ext}",
+    "signAndEditExecutable": false,
+    "signtoolOptions": {
+      "publisherName": "SKANDA Enterprise GRC"
+    }
+  },
+
+  "nsis": {
+    "oneClick": false,
+    "allowElevation": true,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "SKANDA GRC",
+    "deleteAppDataOnUninstall": false,
+    "license": "LICENSE.txt"
+  },
+
+  "portable": {
+    "artifactName": "SKANDA-GRC-Portable-${version}.exe"
+  },
+
+  "mac": {
+    "target": "dmg",
+    "category": "public.app-category.business"
+  },
+
+  "linux": {
+    "target": ["AppImage"],
+    "category": "Office"
+  },
+
+  "publish": null
+}

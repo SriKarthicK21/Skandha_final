@@ -1,0 +1,16 @@
+{
+  "title": "Tadbir Urus AI (ISO/IEC 42001:2023)",
+  "modelInventory": "Sistem AI & Registri Model",
+  "riskAssessment": "Penilaian Risiko Algoritma",
+  "transparency": "Ketelusan Model & Pengesahan Berat Sebelah",
+  "table": {
+    "modelId": "ID Model",
+    "name": "Tajuk Sistem AI",
+    "provider": "Seni Bina Model Asas",
+    "useCase": "Niat Perniagaan & Skop Automasi",
+    "riskTier": "Tahap Risiko AI (Tinggi / Sederhana / Rendah)",
+    "biasEvaluated": "Keadilan Algoritma Dinilai",
+    "humanInTheLoop": "Kawalan Manusia dalam Gelung (HITL)",
+    "status": "Status Kelulusan Tadbir Urus"
+  }
+}

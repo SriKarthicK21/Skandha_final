@@ -1,0 +1,15 @@
+{
+  "title": "Pusat Bukti & Kebal (Vault)",
+  "uploadEvidence": "Muat Naik Bukti Boleh Disahkan",
+  "cryptoSeal": "Meterai Cap Masa Kriptografi SHA-256",
+  "freshness": "Kitaran Hayat Kesegaran Bukti",
+  "table": {
+    "evidenceId": "ID Bukti",
+    "title": "Penerangan Artifak",
+    "controlMapping": "Kawalan Dipetakan",
+    "source": "Kaedah Pengumpulan (Automatik / Manual)",
+    "verifiedBy": "Disahkan Oleh Ketua Juruaudit",
+    "status": "Status Pengesahan",
+    "sha256": "Capaian SHA-256"
+  }
+}

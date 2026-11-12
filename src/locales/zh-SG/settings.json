@@ -1,0 +1,24 @@
+{
+  "title": "平台设置与系统治理",
+  "subtitle": "配置多租户组织偏好、RBAC 角色权限、WORM 防篡改加密账本以及区域多语言。",
+  "tabs": {
+    "saas": "SaaS 订阅与用量中心",
+    "users": "用户与角色权限 (RBAC)",
+    "workflows": "多级审批工作流",
+    "integrations": "云遥测集成连接器",
+    "auditTrail": "WORM 存证加密账本",
+    "superAdmin": "超级管理员控制台",
+    "localization": "语言与区域本地化设置"
+  },
+  "localization": {
+    "title": "区域本地化与语言偏好",
+    "subtitle": "独立于组织默认设置，自由定制您的个人界面语言、结算货币与所在时区。",
+    "tenantSection": "组织/租户法定基线配置",
+    "userSection": "个人使用偏好设定",
+    "countryLabel": "法定经营所在国/地区",
+    "languageLabel": "界面首选语言",
+    "currencyLabel": "数据呈现币种",
+    "timezoneLabel": "工作时区",
+    "saveSuccess": "区域本地化偏好配置已成功生效并持久化。"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "title": "高管报告与合规情报中心",
+  "subtitle": "董事会汇报演示文稿、CISO 单页执行纪要、合规成熟度计分卡以及一键归档审计包。",
+  "exportPdf": "导出 CISO 单页高管纪要 (PDF)",
+  "exportPptx": "下载董事会汇报演示文稿 (PPTX)",
+  "exportZip": "下载一键全量审计证据包 (ZIP)",
+  "scorecard": {
+    "title": "企业合规成熟度计分卡",
+    "maturityLevel": "综合 GRC 管理成熟度层级",
+    "domainsScored": "已审计评估的合规控制域",
+    "readinessTrend": "就绪度月度演进趋势"
+  }
+}

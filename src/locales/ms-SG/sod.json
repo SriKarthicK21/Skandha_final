@@ -1,0 +1,15 @@
+{
+  "title": "Pengasingan Tugas (SoD)",
+  "matrix": "Matriks Kelayakan Bercanggah",
+  "toxicCombinations": "Gabungan Peranan Berisiko Dikenal Pasti",
+  "compensatingControls": "Tandatangan Kawalan Pampasan",
+  "table": {
+    "ruleId": "ID Peraturan",
+    "roleA": "Kelayakan / Peranan A",
+    "roleB": "Kelayakan Bercanggah / Peranan B",
+    "severity": "Keparahan Konflik",
+    "violationsCount": "Pelanggaran Aktif",
+    "status": "Status Penyelesaian",
+    "mitigation": "Kawalan Pampasan Didokumenkan"
+  }
+}

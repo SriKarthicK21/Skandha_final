@@ -1,0 +1,26 @@
+{
+  "title": "SKANDA Sentro ng Utos",
+  "subtitle": "Real-time na pamamahala ng enterprise, patuloy na pagsusuri ng panganib, at katiyakan sa audit ng iba't ibang balangkas.",
+  "metrics": {
+    "overallReadiness": "Pangkalahatang Kahandaan sa Audit",
+    "activeRisks": "Mga Aktibong Panganib",
+    "criticalFindings": "Mga Bukas na Kritikal na Natuklasan",
+    "controlsImplemented": "Mga Naipatupad na Kontrol",
+    "evidenceHealth": "Kalusugan ng Ebidensya",
+    "vendorRiskScore": "Panganib sa Vendor",
+    "cloudTelemetryDrift": "Zero Telemetry Drift"
+  },
+  "sections": {
+    "postureOverview": "Katayuan ng Pagsunod ng Enterprise",
+    "frameworkProgress": "Progreso ng Pagpapatupad ng Balangkas",
+    "urgentActions": "Mga Agarang Aksyon",
+    "telemetryStream": "Live Telemetry at Kaganapan sa Cloud Security",
+    "recentAudits": "Nakatakdang Milestone sa Audit"
+  },
+  "actions": {
+    "launchAuditBinder": "Bumuo ng Audit Pack (ZIP)",
+    "runReadinessScan": "Patakbuhin ang Tagapatunay ng Kahandaan sa ISO",
+    "openCopilot": "Magtanong sa Skanda AI Copilot",
+    "viewTrustCenter": "Tingnan ang Sentro ng Tiwala ng Kliyente"
+  }
+}

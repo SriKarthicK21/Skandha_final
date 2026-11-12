@@ -1,0 +1,13 @@
+{
+  "title": "Hab Laporan & Perisikan",
+  "subtitle": "Ringkasan eksekutif, dek lembaga pengarah, kad skor kematangan pematuhan, dan dosier audit.",
+  "exportPdf": "Eksport Ringkasan Eksekutif (PDF)",
+  "exportPptx": "Muat Turun Dek Lembaga Pengarah (PPTX)",
+  "exportZip": "Dosier Audit Disatukan (ZIP)",
+  "scorecard": {
+    "title": "Kad Skor Kematangan Pematuhan",
+    "maturityLevel": "Tahap Kematangan GRC Perusahaan",
+    "domainsScored": "Domain Rangka Kerja Dinilai",
+    "readinessTrend": "Trajektori Kesediaan Bulanan"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Enterprise Governance",
+  "subtitle": "Establish organizational scope, departmental accountability, regulatory obligations, and policy lifecycles.",
+  "scope": {
+    "title": "Organization & ISMS Scope",
+    "statementLabel": "Boundary & Scope Statement",
+    "interestedParties": "Stakeholders & Statutory Obligations",
+    "exclusions": "Justified Exclusions"
+  },
+  "departments": {
+    "title": "Business Departments & Units",
+    "addDepartment": "Add Department",
+    "owner": "Department Owner",
+    "headcount": "Headcount",
+    "inScope": "In ISO Scope"
+  },
+  "managementReview": {
+    "title": "Management Review (Clause 9.3)",
+    "scheduleMeeting": "Schedule Review Meeting",
+    "status": "Review Status",
+    "actionItems": "Decisions & Action Items"
+  }
+}
