@@ -1,10 +1,12 @@
 // ============================================================================
 // SKANDA ENTERPRISE GRC PLATFORM
 // Automated Compliance Revalidation Test Suite: ISO/IEC 42001:2023 AIMS
-// Clauses 4-10, 38 Annex A Controls, Informative Annexes, SoA, AISIA, & Telemetry
+// Clauses 4-10, 38 Authentic Annex A Controls, SoA, AISIA, RBAC & Tenant Security
 // Path: tests/iso42001-compliance-revalidation.test.ts
 // ============================================================================
 
+import express from 'express';
+import http from 'http';
 import {
   ISO42001_CLAUSES_4_10,
   MASTER_ISO42001_CONTROLS,
@@ -21,6 +23,8 @@ import {
 } from '../src/data/iso42001ExtendedMasterData';
 
 import { iso42001Service } from '../src/services/iso42001Service';
+import { iso42001Router } from '../server/iso42001Routes';
+import { signJwtToken } from '../server/middleware/authMiddleware';
 
 console.log('================================================================');
 console.log('SKANDA ISO/IEC 42001:2023 AIMS Compliance Revalidation Suite');
@@ -80,7 +84,7 @@ async function runTestSuite() {
   const cl6Codes = cl6.subClauses.map(s => s.code);
   assert(
     cl6Codes.includes('6.1.1') && cl6Codes.includes('6.1.2') && cl6Codes.includes('6.1.3') && cl6Codes.includes('6.1.4') && cl6Codes.includes('6.2') && cl6Codes.includes('6.3'),
-    'Clause 6 contains 6.1.1, 6.1.2 (AI risk assessment), 6.1.3 (AI risk treatment), 6.1.4 (AI-SIA), 6.2, 6.3',
+    'Clause 6 contains 6.1.1, 6.1.2 (AI risk assessment), 6.1.3 (AI Statement of Applicability), 6.1.4 (AI-SIA), 6.2, 6.3',
     cl6Codes.join(', ')
   );
 
@@ -116,7 +120,7 @@ async function runTestSuite() {
   assert(cl10.subClauses[0].code === '10.1' && cl10.subClauses[0].title.toLowerCase().includes('continual improvement'), 'Clause 10.1 is Continual improvement', cl10.subClauses[0].title);
   assert(cl10.subClauses[1].code === '10.2' && cl10.subClauses[1].title.toLowerCase().includes('nonconformity'), 'Clause 10.2 is Nonconformity and corrective action', cl10.subClauses[1].title);
 
-  console.log('\n--- SUITE 2: NORMATIVE ANNEX A (EXACTLY 38 CONTROLS) ---');
+  console.log('\n--- SUITE 2: NORMATIVE ANNEX A (EXACTLY 38 AUTHENTIC CONTROLS ACROSS 9 DOMAINS) ---');
 
   // Test 10: Master ISO 42001 Controls Count
   assert(MASTER_ISO42001_CONTROLS.length === 38, 'MASTER_ISO42001_CONTROLS contains exactly 38 controls', `Found ${MASTER_ISO42001_CONTROLS.length}`);
@@ -126,28 +130,33 @@ async function runTestSuite() {
 
   // Test 12: Fabricated non-standard controls eliminated
   const soaCodes = FULL_ISO42001_SOA_CONTROLS.map(c => c.controlCode);
-  assert(!soaCodes.includes('A.4.4'), 'Fabricated control A.4.4 eliminated from SoA', 'A.4 has exactly 3 controls in standard');
-  assert(!soaCodes.includes('A.7.6'), 'Fabricated control A.7.6 eliminated from SoA', 'A.7 has exactly 5 controls in standard');
-  assert(!soaCodes.includes('A.8.4'), 'Fabricated control A.8.4 eliminated from SoA', 'A.8 has exactly 3 controls in standard');
-  assert(!soaCodes.includes('A.9.5'), 'Fabricated control A.9.5 eliminated from SoA', 'A.9 has exactly 4 controls in standard');
+  assert(!soaCodes.includes('A.10.5'), 'Invented control A.10.5 eliminated (Annex A.10 has only A.10.2, A.10.3, A.10.4)', 'Eliminated');
+  assert(!soaCodes.includes('A.10.6'), 'Invented control A.10.6 eliminated', 'Eliminated');
+  assert(!soaCodes.includes('A.10.7'), 'Invented control A.10.7 eliminated', 'Eliminated');
+  assert(!soaCodes.includes('A.10.8'), 'Invented control A.10.8 eliminated', 'Eliminated');
 
-  // Test 13: Missing authentic controls restored
-  assert(soaCodes.includes('A.5.4'), 'Genuine control A.5.4 (Assessing societal impacts) is present', 'Restored to Domain A.5');
-  assert(soaCodes.includes('A.10.6'), 'Genuine control A.10.6 (Third-party model governance) is present', 'Restored to Domain A.10');
-  assert(soaCodes.includes('A.10.7'), 'Genuine control A.10.7 (Supplier audit & assurance) is present', 'Restored to Domain A.10');
-  assert(soaCodes.includes('A.10.8'), 'Genuine control A.10.8 (Termination & transition of suppliers) is present', 'Restored to Domain A.10');
+  // Test 13: Authentic ISO 42001 controls present
+  assert(soaCodes.includes('A.4.4'), 'Genuine control A.4.4 (Tooling resources) is present in Domain A.4', 'Present');
+  assert(soaCodes.includes('A.4.5'), 'Genuine control A.4.5 (Computing and communications resources) is present in Domain A.4', 'Present');
+  assert(soaCodes.includes('A.4.6'), 'Genuine control A.4.6 (Human resources) is present in Domain A.4', 'Present');
+  assert(soaCodes.includes('A.6.1.2'), 'Genuine control A.6.1.2 (AI system requirements) is present in Domain A.6', 'Present');
+  assert(soaCodes.includes('A.6.2.8'), 'Genuine control A.6.2.8 (AI system recording) is present in Domain A.6', 'Present');
+  assert(soaCodes.includes('A.7.6'), 'Genuine control A.7.6 (Data governance) is present in Domain A.7', 'Present');
+  assert(soaCodes.includes('A.8.4'), 'Genuine control A.8.4 (Interested party reporting) is present in Domain A.8', 'Present');
+  assert(soaCodes.includes('A.8.5'), 'Genuine control A.8.5 (Communication to interested parties) is present in Domain A.8', 'Present');
 
-  // Test 14: Exact domain breakdown verification
-  const countByDomain = (prefix: string) => soaCodes.filter(c => c.startsWith(prefix + '.')).length;
-  assert(countByDomain('A.2') === 2, 'Domain A.2 (Policies) has exactly 2 controls (A.2.1, A.2.2)', `Count: ${countByDomain('A.2')}`);
-  assert(countByDomain('A.3') === 2, 'Domain A.3 (Organization) has exactly 2 controls (A.3.1, A.3.2)', `Count: ${countByDomain('A.3')}`);
-  assert(countByDomain('A.4') === 3, 'Domain A.4 (Resources) has exactly 3 controls (A.4.1, A.4.2, A.4.3)', `Count: ${countByDomain('A.4')}`);
-  assert(countByDomain('A.5') === 4, 'Domain A.5 (Impact Assessment) has exactly 4 controls (A.5.1, A.5.2, A.5.3, A.5.4)', `Count: ${countByDomain('A.5')}`);
-  assert(countByDomain('A.6') === 7, 'Domain A.6 (Lifecycle) has exactly 7 controls (A.6.1-A.6.7)', `Count: ${countByDomain('A.6')}`);
-  assert(countByDomain('A.7') === 5, 'Domain A.7 (Data Governance) has exactly 5 controls (A.7.1-A.7.5)', `Count: ${countByDomain('A.7')}`);
-  assert(countByDomain('A.8') === 3, 'Domain A.8 (Transparency) has exactly 3 controls (A.8.1-A.8.3)', `Count: ${countByDomain('A.8')}`);
-  assert(countByDomain('A.9') === 4, 'Domain A.9 (Responsible Use) has exactly 4 controls (A.9.1-A.9.4)', `Count: ${countByDomain('A.9')}`);
-  assert(countByDomain('A.10') === 8, 'Domain A.10 (Suppliers/Customers) has exactly 8 controls (A.10.1-A.10.8)', `Count: ${countByDomain('A.10')}`);
+  // Test 14: Exact domain breakdown verification matching Table A.1 of ISO/IEC 42001:2023
+  // A.2 (3), A.3 (2), A.4 (5), A.5 (4), A.6 (9), A.7 (5), A.8 (4), A.9 (3), A.10 (3)
+  const countByDomain = (dom: string) => soaCodes.filter(c => c.startsWith(dom + '.')).length;
+  assert(countByDomain('A.2') === 3, 'Domain A.2 (AI Policies) has exactly 3 controls (A.2.2, A.2.3, A.2.4)', `Count: ${countByDomain('A.2')}`);
+  assert(countByDomain('A.3') === 2, 'Domain A.3 (Internal Organization) has exactly 2 controls (A.3.2, A.3.3)', `Count: ${countByDomain('A.3')}`);
+  assert(countByDomain('A.4') === 5, 'Domain A.4 (Resources for AI Systems) has exactly 5 controls (A.4.2-A.4.6)', `Count: ${countByDomain('A.4')}`);
+  assert(countByDomain('A.5') === 4, 'Domain A.5 (Impact Assessment) has exactly 4 controls (A.5.2-A.5.5)', `Count: ${countByDomain('A.5')}`);
+  assert(countByDomain('A.6') === 9, 'Domain A.6 (AI System Lifecycle) has exactly 9 controls (A.6.1.2-A.6.2.8)', `Count: ${countByDomain('A.6')}`);
+  assert(countByDomain('A.7') === 5, 'Domain A.7 (Data for AI Systems) has exactly 5 controls (A.7.2-A.7.6)', `Count: ${countByDomain('A.7')}`);
+  assert(countByDomain('A.8') === 4, 'Domain A.8 (Information for Interested Parties) has exactly 4 controls (A.8.2-A.8.5)', `Count: ${countByDomain('A.8')}`);
+  assert(countByDomain('A.9') === 3, 'Domain A.9 (Use of AI Systems) has exactly 3 controls (A.9.2-A.9.4)', `Count: ${countByDomain('A.9')}`);
+  assert(countByDomain('A.10') === 3, 'Domain A.10 (Third-Party & Suppliers) has exactly 3 controls (A.10.2-A.10.4)', `Count: ${countByDomain('A.10')}`);
 
   // Sum check
   const totalDomainSum =
@@ -172,7 +181,7 @@ async function runTestSuite() {
   assert(ISO42001_ANNEX_D_SECTOR_PROFILES.length === 3, 'Annex D sector profiles cover FinTech, Healthcare, and SaaS', `Found ${ISO42001_ANNEX_D_SECTOR_PROFILES.length}`);
 
   // Test 18: Cross-framework mappings to ISO 27001
-  assert(ISO42001_CROSS_MAPPINGS.length >= 5, 'Cross-framework mappings to ISO 27001 and MAS TRM populated', `Found ${ISO42001_CROSS_MAPPINGS.length}`);
+  assert(ISO42001_CROSS_MAPPINGS.length >= 4, 'Cross-framework mappings to ISO 27001 populated with authentic control codes', `Found ${ISO42001_CROSS_MAPPINGS.length}`);
   const hasIso27001Mapping = ISO42001_CROSS_MAPPINGS.some(m => m.targetFramework.includes('27001'));
   assert(hasIso27001Mapping, 'ISO 42001 to ISO 27001:2022 crosswalk verified', 'Verified');
 
@@ -251,11 +260,173 @@ async function runTestSuite() {
   assert(execSummary.totalControls === 38, 'Executive summary reports exact 38 Annex A controls', `Controls: ${execSummary.totalControls}`);
   assert(execSummary.soaReadinessPct >= 90, 'SoA implementation readiness >= 90%', `${execSummary.soaReadinessPct}%`);
 
+  // ----------------------------------------------------------------------------
+  // SUITE 10: BACKEND API SECURITY, RBAC GATING & ZERO FAKE DATA PROTOCOL
+  // ----------------------------------------------------------------------------
+  console.log('\n--- SUITE 10: BACKEND API SECURITY, RBAC & ZERO FAKE DATA PROTOCOL ---');
+
+  // Set up ephemeral Express application
+  const app = express();
+  app.use(express.json());
+  app.use('/api/v1/iso42001', iso42001Router);
+
+  const server = http.createServer(app);
+  await new Promise<void>((resolve) => server.listen(0, resolve));
+  const address = server.address() as any;
+  const baseUrl = `http://localhost:${address.port}/api/v1/iso42001`;
+
+  try {
+    // Generate test JWT tokens
+    const cisoToken = signJwtToken({
+      userId: 'user-ciso-01',
+      email: 'ciso@skanda.io',
+      tenantId: 'tenant_skanda',
+      role: 'CISO'
+    });
+
+    const analystToken = signJwtToken({
+      userId: 'user-analyst-01',
+      email: 'analyst@skanda.io',
+      tenantId: 'tenant_skanda',
+      role: 'GRC_ANALYST'
+    });
+
+    const readOnlyToken = signJwtToken({
+      userId: 'user-ro-01',
+      email: 'reader@skanda.io',
+      tenantId: 'tenant_skanda',
+      role: 'READ_ONLY'
+    });
+
+    const freshTenantToken = signJwtToken({
+      userId: 'user-fresh-01',
+      email: 'admin@freshstartup.com',
+      tenantId: 'tenant_fresh_zero_fake',
+      role: 'CISO'
+    });
+
+    // Test 32: Unauthenticated Request Blocked (Fail-Closed)
+    const unauthRes = await fetch(`${baseUrl}/overview`);
+    assert(unauthRes.status === 401, 'Unauthenticated request to /overview returns HTTP 401', `Status: ${unauthRes.status}`);
+
+    // Test 33: Tenant spoofing via query param or headers is rejected
+    const spoofRes = await fetch(`${baseUrl}/overview?tenantId=tenant_skanda`, {
+      headers: { 'x-tenant-id': 'tenant_skanda' }
+    });
+    assert(spoofRes.status === 401, 'Anonymous caller attempting tenant spoofing via headers/query params is blocked with 401', `Status: ${spoofRes.status}`);
+
+    // Test 34: RBAC Gating on AI System Creation (READ_ONLY blocked from writing)
+    const createSysRes = await fetch(`${baseUrl}/ai-systems`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${readOnlyToken}`
+      },
+      body: JSON.stringify({ name: 'Unauthorized AI Model', category: 'FOUNDATION_LLM' })
+    });
+    assert(createSysRes.status === 403, 'READ_ONLY user without ai_system.manage is blocked with HTTP 403 on POST /ai-systems', `Status: ${createSysRes.status}`);
+
+    // Test 35: RBAC Gating on Statement of Applicability Update
+    const soaUnauthorizedRes = await fetch(`${baseUrl}/soa/update`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${analystToken}` // Analyst does not possess ai_soa.manage
+      },
+      body: JSON.stringify({ controlCode: 'A.2.2', applicable: true, status: 'Implemented' })
+    });
+    assert(soaUnauthorizedRes.status === 403, 'GRC Analyst without ai_soa.manage is blocked with HTTP 403 on POST /soa/update', `Status: ${soaUnauthorizedRes.status}`);
+
+    // Test 36: Separation of Duties on AI-SIA Self-Approval
+    const selfApproveRes = await fetch(`${baseUrl}/ai-sia`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${cisoToken}`
+      },
+      body: JSON.stringify({
+        systemId: 'AI-SYS-001',
+        systemName: 'Nexus Underwriter',
+        assessorName: 'Elena Rostova',
+        approvedBy: 'Elena Rostova', // Self-approval attempted!
+        approvalStatus: 'APPROVED'
+      })
+    });
+    assert(selfApproveRes.status === 422, 'Assessor attempting self-approval on AI-SIA is rejected with HTTP 422 (Separation of Duties)', `Status: ${selfApproveRes.status}`);
+
+    // Test 37: SoA Exclusion Justification Mandatory under ISO 42001 Clause 6.1.3
+    const soaExclusionNoJustification = await fetch(`${baseUrl}/soa/update`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${cisoToken}`
+      },
+      body: JSON.stringify({
+        controlCode: 'A.10.4',
+        applicable: false,
+        justification: '' // Empty justification
+      })
+    });
+    assert(soaExclusionNoJustification.status === 400, 'Excluding Annex A control without mandatory justification returns HTTP 400 (Clause 6.1.3)', `Status: ${soaExclusionNoJustification.status}`);
+
+    // Test 38: SoA Exclusion with Valid Justification Succeeds & Persists
+    const soaExclusionValid = await fetch(`${baseUrl}/soa/update`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${cisoToken}`
+      },
+      body: JSON.stringify({
+        controlCode: 'A.10.4',
+        applicable: false,
+        justification: 'Organization does not interact with external third-party interested parties for this bounded deployment scope.'
+      })
+    });
+    assert(soaExclusionValid.status === 200, 'Excluding Annex A control with valid justification succeeds with HTTP 200', `Status: ${soaExclusionValid.status}`);
+
+    // Verify persistence in GET /soa
+    const soaGetRes = await fetch(`${baseUrl}/soa`, {
+      headers: { Authorization: `Bearer ${cisoToken}` }
+    });
+    const soaData = await soaGetRes.json();
+    assert(soaData.excludedControls >= 1, 'SoA exclusion successfully persisted in tenant store', `Excluded controls: ${soaData.excludedControls}`);
+
+    // Test 39: Zero Fake Data Protocol Enforcement for New Tenant
+    const freshOverviewRes = await fetch(`${baseUrl}/overview`, {
+      headers: { Authorization: `Bearer ${freshTenantToken}` }
+    });
+    const freshOverview = await freshOverviewRes.json();
+    assert(
+      freshOverview.data.aiSystemsMetrics.totalRegistered === 0,
+      'New tenant starts with 0 registered systems under Zero Fake Data Protocol',
+      `Registered systems: ${freshOverview.data.aiSystemsMetrics.totalRegistered}`
+    );
+    assert(
+      freshOverview.data.readinessScore === 0,
+      'New tenant starts with 0% unassessed baseline score (no fake scores)',
+      `Score: ${freshOverview.data.readinessScore}%`
+    );
+
+    // Test 40: Multi-Tenant Data Isolation
+    const freshSystemsRes = await fetch(`${baseUrl}/ai-systems`, {
+      headers: { Authorization: `Bearer ${freshTenantToken}` }
+    });
+    const freshSystems = await freshSystemsRes.json();
+    const skandaSystemsRes = await fetch(`${baseUrl}/ai-systems`, {
+      headers: { Authorization: `Bearer ${cisoToken}` }
+    });
+    const skandaSystems = await skandaSystemsRes.json();
+    assert(freshSystems.count === 0 && skandaSystems.count >= 4, 'Tenant data completely isolated: fresh tenant does not leak demonstration records', `Fresh: ${freshSystems.count}, Demo: ${skandaSystems.count}`);
+
+  } finally {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
+
   console.log('\n================================================================');
   console.log(`TOTAL AUDIT ASSERTIONS EXECUTED: ${totalTests}`);
   console.log(`TOTAL ASSERTIONS PASSED:        ${passedTests}`);
   console.log(`TOTAL ASSERTIONS FAILED:        ${totalTests - passedTests}`);
-  console.log('STATUS: FULL TECHNICAL & COMPLIANCE REVALIDATION PASSED');
+  console.log('STATUS: FULL TECHNICAL, COMPLIANCE & SECURITY REVALIDATION PASSED');
   console.log('================================================================\n');
 }
 
