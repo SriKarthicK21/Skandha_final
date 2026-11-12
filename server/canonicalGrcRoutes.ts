@@ -27,6 +27,15 @@ import { postgresRlsTestRunner } from './db/rlsTestRunner.js';
 
 export const canonicalGrcRouter = Router();
 
+function getCanonicalTenantId(req: Request): string {
+  const tenantId = (req as any).tenantContext?.tenantId;
+  if (tenantId) return tenantId;
+  if (process.env.NODE_ENV === 'production' || process.env.SKANDA_ENFORCE_AUTH === '1') {
+    throw new Error('AUTH_TENANT_MISSING');
+  }
+  return (req.query.tenantId as string) || (req.headers['x-tenant-id'] as string) || 'tenant-acme-corp';
+}
+
 // ============================================================================
 // PUBLIC HEALTH & CLOUD STATUS
 // ============================================================================
@@ -343,7 +352,7 @@ canonicalGrcRouter.get('/integrations/status', (_req: Request, res: Response) =>
 // 11. ENTERPRISE IDENTITY FEDERATION & SCIM
 // ============================================================================
 canonicalGrcRouter.get('/identity/idps', (req: Request, res: Response) => {
-  const tenantId = req.query.tenantId as string;
+  const tenantId = getCanonicalTenantId(req);
   const configs = identityFederationService.getIdpConfigurations(tenantId);
   res.json({ success: true, count: configs.length, data: configs });
 });
@@ -363,7 +372,7 @@ canonicalGrcRouter.post('/identity/federate', (req: Request, res: Response) => {
 
 canonicalGrcRouter.post('/scim/v2/Users', (req: Request, res: Response) => {
   try {
-    const tenantId = (req.query.tenantId as string) || req.body.tenantId || 'tenant-acme-corp';
+    const tenantId = getCanonicalTenantId(req);
     const scimResource = identityFederationService.scimCreateUser(tenantId, req.body);
     res.status(201).json(scimResource);
   } catch (err: any) {
@@ -386,13 +395,13 @@ canonicalGrcRouter.post('/compliance/telemetry/ingest', (req: Request, res: Resp
 });
 
 canonicalGrcRouter.get('/compliance/observations', (req: Request, res: Response) => {
-  const tenantId = req.query.tenantId as string;
+  const tenantId = getCanonicalTenantId(req);
   const observations = complianceEvaluationEngine.getAllObservations(tenantId);
   res.json({ success: true, count: observations.length, data: observations });
 });
 
 canonicalGrcRouter.get('/compliance/evaluations', (req: Request, res: Response) => {
-  const tenantId = req.query.tenantId as string;
+  const tenantId = getCanonicalTenantId(req);
   const evals = complianceEvaluationEngine.getAllEvaluationResults(tenantId);
   res.json({ success: true, count: evals.length, data: evals });
 });
@@ -442,7 +451,7 @@ canonicalGrcRouter.get('/metrics', (_req: Request, res: Response) => {
 
 canonicalGrcRouter.get('/alerts', (req: Request, res: Response) => {
   const channel = req.query.channel as any;
-  const tenantId = req.query.tenantId as string;
+  const tenantId = getCanonicalTenantId(req);
   const alerts = telemetryObservabilityService.getAlerts(channel, tenantId);
   res.json({ success: true, count: alerts.length, data: alerts });
 });

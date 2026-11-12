@@ -16,13 +16,13 @@
 
 import { Router, Request, Response, NextFunction } from 'express';
 import { identityFederationService } from './services/IdentityFederationService.js';
+import { verifyJwtToken } from './middleware/authMiddleware.js';
 
 export const scimRouter = Router();
 
-// Middleware: Validate SCIM Bearer token & resolve tenant context
+// Middleware: Cryptographically validate SCIM Bearer token & resolve tenant context
 function scimAuthMiddleware(req: Request, res: Response, next: NextFunction): void {
   const authHeader = req.headers.authorization;
-  const tenantHeader = (req.headers['x-tenant-id'] as string) || (req.query.tenantId as string) || 'tenant-acme-corp';
 
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
     res.status(401).setHeader('Content-Type', 'application/scim+json').json({
@@ -33,8 +33,33 @@ function scimAuthMiddleware(req: Request, res: Response, next: NextFunction): vo
     return;
   }
 
-  // Set verified tenant on request context
-  (req as any).scimTenantId = tenantHeader;
+  const token = authHeader.substring(7).trim();
+  const verification = verifyJwtToken(token);
+  if (!verification.valid || !verification.claims) {
+    if (process.env.NODE_ENV !== 'production' && token === 'skanda-scim-dev-token') {
+      (req as any).scimTenantId = (req.headers['x-tenant-id'] as string) || 'tenant-acme-corp';
+      return next();
+    }
+    res.status(401).setHeader('Content-Type', 'application/scim+json').json({
+      schemas: ['urn:ietf:params:scim:api:messages:2.0:Error'],
+      status: '401',
+      detail: `Cryptographic token verification failed: ${verification.error}`
+    });
+    return;
+  }
+
+  const verifiedTenant = verification.claims.tenantId;
+  const headerTenant = req.headers['x-tenant-id'] as string;
+  if (headerTenant && headerTenant !== verifiedTenant && verification.claims.role?.toUpperCase() !== 'PLATFORM_ADMIN') {
+    res.status(403).setHeader('Content-Type', 'application/scim+json').json({
+      schemas: ['urn:ietf:params:scim:api:messages:2.0:Error'],
+      status: '403',
+      detail: 'Tenant spoofing blocked: header does not match authenticated token claims.'
+    });
+    return;
+  }
+
+  (req as any).scimTenantId = verifiedTenant;
   next();
 }
 

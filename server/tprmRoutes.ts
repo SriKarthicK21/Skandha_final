@@ -20,8 +20,26 @@ import {
 } from '../src/data/tprmMasterData';
 import { tprmIntelligenceEngine } from '../src/services/grc/TprmIntelligenceEngine';
 import { MasterVendorRecord, VendorLifecycleStatus, TprmMonitoringSignal } from '../src/types/tprmTypes';
+import { authenticateTenant } from './middleware/authMiddleware.js';
 
 const router = Router();
+router.use(authenticateTenant);
+
+function getTenantId(req: Request): string {
+  const tenantId = req.tenantContext?.tenantId;
+  if (!tenantId) {
+    if (process.env.NODE_ENV === 'production' || process.env.SKANDA_ENFORCE_AUTH === '1') {
+      throw new Error('AUTH_TENANT_MISSING');
+    }
+    return (
+      (req.headers['x-tenant-id'] as string) ||
+      (req.query.tenantId as string) ||
+      (req.body?.tenantId as string) ||
+      'tenant-acme-corp'
+    );
+  }
+  return tenantId;
+}
 
 // In-Memory Multi-Tenant Store Cache
 const tenantVendorDb: Map<string, MasterVendorRecord[]> = new Map();
@@ -38,13 +56,13 @@ function getTenantVendors(tenantId: string): MasterVendorRecord[] {
 // ============================================================================
 
 router.get('/vendors', (req: Request, res: Response) => {
-  const tenantId = (req.query.tenantId as string) || (req.headers['x-tenant-id'] as string) || 'tenant-acme-corp';
+  const tenantId = getTenantId(req);
   const vendors = getTenantVendors(tenantId);
   return res.json({ success: true, count: vendors.length, data: vendors });
 });
 
 router.get('/vendors/:vendorId', (req: Request, res: Response) => {
-  const tenantId = (req.query.tenantId as string) || (req.headers['x-tenant-id'] as string) || 'tenant-acme-corp';
+  const tenantId = getTenantId(req);
   const { vendorId } = req.params;
   const vendors = getTenantVendors(tenantId);
   const vendor = vendors.find(v => v.id === vendorId);
@@ -57,7 +75,7 @@ router.get('/vendors/:vendorId', (req: Request, res: Response) => {
 });
 
 router.post('/vendors', (req: Request, res: Response) => {
-  const tenantId = (req.body.tenantId as string) || 'tenant-acme-corp';
+  const tenantId = getTenantId(req);
   const vendors = getTenantVendors(tenantId);
   const { legalName, industryCategory, criticalityTier, servicesSummary } = req.body;
 
@@ -197,7 +215,7 @@ router.post('/vendors', (req: Request, res: Response) => {
 // ============================================================================
 
 router.post('/vendors/:vendorId/transition', (req: Request, res: Response) => {
-  const tenantId = (req.body.tenantId as string) || 'tenant-acme-corp';
+  const tenantId = getTenantId(req);
   const { vendorId } = req.params;
   const { targetStatus } = req.body as { targetStatus: VendorLifecycleStatus };
 
@@ -234,7 +252,7 @@ router.post('/vendors/:vendorId/transition', (req: Request, res: Response) => {
 // ============================================================================
 
 router.post('/vendors/:vendorId/recalculate-risk', (req: Request, res: Response) => {
-  const tenantId = (req.body.tenantId as string) || 'tenant-acme-corp';
+  const tenantId = getTenantId(req);
   const { vendorId } = req.params;
   const { assessorName } = req.body;
 
@@ -264,7 +282,7 @@ router.post('/vendors/:vendorId/recalculate-risk', (req: Request, res: Response)
 // ============================================================================
 
 router.get('/fourth-party/concentration', (req: Request, res: Response) => {
-  const tenantId = (req.query.tenantId as string) || 'tenant-acme-corp';
+  const tenantId = getTenantId(req);
   const vendors = getTenantVendors(tenantId);
   const summary = tprmIntelligenceEngine.analyzeConcentrationRisk(vendors, MASTER_FOURTH_PARTY_NODES);
 
@@ -280,7 +298,7 @@ router.get('/fourth-party/concentration', (req: Request, res: Response) => {
 // ============================================================================
 
 router.post('/monitoring/signals', (req: Request, res: Response) => {
-  const tenantId = (req.body.tenantId as string) || 'tenant-acme-corp';
+  const tenantId = getTenantId(req);
   const { vendorId, headline, details, category, severity, sourceAttribution, observedEvidenceSha256 } = req.body;
 
   const vendors = getTenantVendors(tenantId);
@@ -329,7 +347,7 @@ router.post('/monitoring/signals', (req: Request, res: Response) => {
 // ============================================================================
 
 router.post('/findings/:findingId/close', (req: Request, res: Response) => {
-  const tenantId = (req.body.tenantId as string) || 'tenant-acme-corp';
+  const tenantId = getTenantId(req);
   const { findingId } = req.params;
   const { vendorId, actorName, retestOutcome } = req.body;
 
@@ -379,7 +397,7 @@ router.post('/findings/:findingId/close', (req: Request, res: Response) => {
 // ============================================================================
 
 router.get('/metrics', (req: Request, res: Response) => {
-  const tenantId = (req.query.tenantId as string) || (req.headers['x-tenant-id'] as string) || 'tenant-acme-corp';
+  const tenantId = getTenantId(req);
   const vendors = getTenantVendors(tenantId);
 
   const totalVendors = vendors.length;
@@ -406,7 +424,7 @@ router.get('/metrics', (req: Request, res: Response) => {
 // ============================================================================
 
 router.get('/reminders', async (req: Request, res: Response) => {
-  const tenantId = (req.query.tenantId as string) || (req.headers['x-tenant-id'] as string) || 'tenant-acme-corp';
+  const tenantId = getTenantId(req);
   const { tprmScheduledReminderService } = await import('./services/TprmScheduledReminderService.js');
   const reminders = tprmScheduledReminderService.getActiveRemindersForTenant(tenantId);
 
@@ -418,7 +436,7 @@ router.get('/reminders', async (req: Request, res: Response) => {
 });
 
 router.post('/reminders/scan', async (req: Request, res: Response) => {
-  const tenantId = (req.body.tenantId as string) || (req.headers['x-tenant-id'] as string) || 'tenant-acme-corp';
+  const tenantId = getTenantId(req);
   const vendors = getTenantVendors(tenantId);
   const { tprmScheduledReminderService } = await import('./services/TprmScheduledReminderService.js');
   const result = tprmScheduledReminderService.executeScheduledReminderScan(tenantId, vendors);

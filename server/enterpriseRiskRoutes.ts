@@ -5,6 +5,7 @@
 
 import { Router, Request, Response } from 'express';
 import { EnterpriseRiskIntelligenceEngine } from './services/regulatory/EnterpriseRiskIntelligenceEngine';
+import { authenticateTenant } from './middleware/authMiddleware.js';
 import {
   requirePermission as requirePerm,
   denyExternalAuditors,
@@ -13,18 +14,23 @@ import {
 import { PERMISSIONS } from './rbac/permissions.js';
 
 export const enterpriseRiskRouter = Router();
+enterpriseRiskRouter.use(authenticateTenant);
 const riskEngine = EnterpriseRiskIntelligenceEngine.getInstance();
 
 // Use authenticated tenant context (never trust client-supplied tenant headers)
 const getTenantId = (req: Request): string => {
-  // Prefer JWT-authenticated tenant context
-  if (req.tenantContext?.tenantId) return req.tenantContext.tenantId;
-  // Fall back for dev/test environments where auth is not enforced
-  return (
-    (req.headers['x-tenant-id'] as string) ||
-    (req.query.tenantId as string) ||
-    '11111111-1111-4111-8111-111111111111'
-  );
+  const tenantId = req.tenantContext?.tenantId;
+  if (!tenantId) {
+    if (process.env.NODE_ENV === 'production' || process.env.SKANDA_ENFORCE_AUTH === '1') {
+      throw new Error('AUTH_TENANT_MISSING');
+    }
+    return (
+      (req.headers['x-tenant-id'] as string) ||
+      (req.query.tenantId as string) ||
+      '11111111-1111-4111-8111-111111111111'
+    );
+  }
+  return tenantId;
 };
 
 // ============================================================================

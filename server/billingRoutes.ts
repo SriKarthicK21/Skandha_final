@@ -12,6 +12,7 @@ import {
   setTenantEntitlements,
   handleStripeWebhookEvent,
 } from './services/BillingEntitlementsService.js';
+import { authenticateTenant } from './middleware/authMiddleware.js';
 
 export const billingRouter = Router();
 
@@ -29,8 +30,12 @@ billingRouter.post('/webhook', (req: Request, res: Response) => {
 });
 
 // GET /api/v1/billing/entitlements
-billingRouter.get('/entitlements', (req: Request, res: Response) => {
-  const tenantId = (req.query.tenantId as string) || (req.headers['x-tenant-id'] as string) || 'tenant-acme';
+billingRouter.get('/entitlements', authenticateTenant, (req: Request, res: Response) => {
+  const tenantId = req.tenantContext?.tenantId || (process.env.NODE_ENV !== 'production' ? ((req.query.tenantId as string) || (req.headers['x-tenant-id'] as string) || 'tenant-acme') : '');
+  if (!tenantId) {
+    res.status(401).json({ success: false, error: 'Unauthorized: Missing tenant context' });
+    return;
+  }
   const billing = getTenantBilling(tenantId);
   if (!billing) {
     // Create default entitlement if none exists (FREE tier)

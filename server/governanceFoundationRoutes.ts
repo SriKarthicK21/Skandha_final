@@ -16,17 +16,25 @@ import { Router, Request, Response } from 'express';
 import { soaGovernanceEngine } from './services/SoAGovernanceEngine.js';
 import { capaLifecycleEngine } from './services/CapaLifecycleEngine.js';
 import { managementReviewEngine } from './services/ManagementReviewEngine.js';
+import { authenticateTenant } from './middleware/authMiddleware.js';
 
 export const governanceFoundationRouter = Router();
+governanceFoundationRouter.use(authenticateTenant);
 
 // Helper to resolve tenant ID securely
 const resolveTenantId = (req: Request): string => {
-  return (
-    (req as any).tenantContext?.tenantId ||
-    (req.headers['x-tenant-id'] as string) ||
-    (req.query.tenantId as string) ||
-    'tenant_skanda'
-  );
+  const tenantId = (req as any).tenantContext?.tenantId;
+  if (!tenantId) {
+    if (process.env.NODE_ENV === 'production' || process.env.SKANDA_ENFORCE_AUTH === '1') {
+      throw new Error('AUTH_TENANT_MISSING');
+    }
+    return (
+      (req.headers['x-tenant-id'] as string) ||
+      (req.query.tenantId as string) ||
+      'tenant_skanda'
+    );
+  }
+  return tenantId;
 };
 
 // ============================================================================
