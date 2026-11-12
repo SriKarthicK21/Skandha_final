@@ -535,21 +535,21 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
   const operationalDomainData: DomainMaturityItem[] = useMemo(() => {
     // 1. Governance & AI Ethics Policies
     const c27k_gov = tenantControls.filter(c => ['A.5.1', 'A.5.2', 'A.5.3', 'A.5.4'].includes(c.controlCode) || c.category?.toLowerCase().includes('organizational'));
-    const c42k_gov = MASTER_ISO42001_CONTROLS.filter(c => ['A.2.1', 'A.2.2', 'A.3.1'].includes(c.controlCode));
+    const c42k_gov = MASTER_ISO42001_CONTROLS.filter(c => ['A.2.2', 'A.2.3', 'A.3.2'].includes(c.controlCode));
     const govDocsCount = generatedDocs.filter(d => d.title.toLowerCase().includes('policy') || d.title.toLowerCase().includes('governance')).length;
     const score27k_gov = Math.min(100, Math.round(((c27k_gov.filter(c => c.implementationStatus === 'Implemented' || c.implementationStatus === 'Audited').length / Math.max(c27k_gov.length, 1)) * 80) + (govDocsCount > 0 ? 20 : 0)));
     const score42k_gov = Math.min(100, Math.round(((c42k_gov.filter(c => c.implementationStatus === 'Implemented').length / Math.max(c42k_gov.length, 1)) * 75) + (govDocsCount > 0 ? 25 : 0)));
 
     // 2. Risk Management & AI Impact Assessment
     const c27k_risk = tenantControls.filter(c => ['A.5.7', 'A.5.8'].includes(c.controlCode) || c.category?.toLowerCase().includes('risk'));
-    const c42k_risk = MASTER_ISO42001_CONTROLS.filter(c => ['A.5.1', 'A.5.2', 'A.5.3', 'A.5.4'].includes(c.controlCode));
+    const c42k_risk = MASTER_ISO42001_CONTROLS.filter(c => ['A.5.2', 'A.5.3', 'A.5.4', 'A.5.5'].includes(c.controlCode));
     const activeRiskCount = risks.length;
     const score27k_risk = Math.min(100, Math.round(((c27k_risk.filter(c => c.implementationStatus === 'Implemented').length / Math.max(c27k_risk.length, 1)) * 70) + (activeRiskCount > 0 ? 25 : 10)));
     const score42k_risk = Math.min(100, Math.round(((c42k_risk.filter(c => c.implementationStatus === 'Implemented').length / Math.max(c42k_risk.length, 1)) * 65) + (currentTenant?.readinessScore ? currentTenant.readinessScore * 0.35 : 20)));
 
     // 3. Personnel, Culture & Awareness
     const c27k_people = tenantControls.filter(c => c.controlCode.startsWith('A.6.') || c.category?.toLowerCase().includes('people'));
-    const c42k_people = MASTER_ISO42001_CONTROLS.filter(c => ['A.3.2', 'A.4.2'].includes(c.controlCode));
+    const c42k_people = MASTER_ISO42001_CONTROLS.filter(c => ['A.3.2', 'A.4.6'].includes(c.controlCode));
     const score27k_people = Math.min(100, Math.round((c27k_people.filter(c => c.implementationStatus === 'Implemented').length / Math.max(c27k_people.length, 1)) * 95) + 5);
     const score42k_people = Math.min(100, Math.round((c42k_people.filter(c => c.implementationStatus === 'Implemented').length / Math.max(c42k_people.length, 1)) * 85) + 10);
 
@@ -573,13 +573,13 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
 
     // 7. Telemetry, Logging & Drift Monitoring
     const c27k_mon = tenantControls.filter(c => ['A.8.15', 'A.8.16', 'A.8.17', 'A.8.8'].includes(c.controlCode));
-    const c42k_mon = MASTER_ISO42001_CONTROLS.filter(c => ['A.8.1', 'A.8.2', 'A.9.1', 'A.9.2'].includes(c.controlCode));
+    const c42k_mon = MASTER_ISO42001_CONTROLS.filter(c => ['A.8.2', 'A.8.3', 'A.9.2', 'A.9.4'].includes(c.controlCode));
     const score27k_mon = Math.min(100, Math.round((c27k_mon.filter(c => c.implementationStatus === 'Implemented').length / Math.max(c27k_mon.length, 1)) * 88) + 12);
     const score42k_mon = Math.min(100, Math.round((c42k_mon.filter(c => c.implementationStatus === 'Implemented').length / Math.max(c42k_mon.length, 1)) * 80) + 15);
 
     // 8. Incident Response & Continual Improvement
     const c27k_inc = tenantControls.filter(c => ['A.5.24', 'A.5.25', 'A.5.26', 'A.5.27', 'A.5.28', 'A.5.29'].includes(c.controlCode));
-    const c42k_inc = MASTER_ISO42001_CONTROLS.filter(c => ['A.9.3', 'A.9.4'].includes(c.controlCode));
+    const c42k_inc = MASTER_ISO42001_CONTROLS.filter(c => ['A.8.3', 'A.8.4', 'A.8.5'].includes(c.controlCode));
     const capaResolutionRate = openCapas.length === 0 ? 95 : Math.max(40, 95 - (openCapas.length * 8));
     const score27k_inc = Math.min(100, Math.round(((c27k_inc.filter(c => c.implementationStatus === 'Implemented').length / Math.max(c27k_inc.length, 1)) * 0.6 + capaResolutionRate * 0.4)));
     const score42k_inc = Math.min(100, Math.round(((c42k_inc.filter(c => c.implementationStatus === 'Implemented').length / Math.max(c42k_inc.length, 1)) * 0.5 + capaResolutionRate * 0.5)));
@@ -601,7 +601,7 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
         maturityTier27k: getCMMILevel(score27k_gov).label,
         maturityTier42k: getCMMILevel(score42k_gov).label,
         iso27001KeyControls: ['A.5.1 InfoSec Policies', 'A.5.2 Roles & Segregation', 'A.5.4 Management Responsibilities'],
-        iso42001KeyControls: ['A.2.1 Enterprise AI Policy', 'A.2.2 Policy Alignment', 'A.3.1 AI Governance Structure'],
+        iso42001KeyControls: ['A.2.2 AI Policy', 'A.2.3 Policy Alignment', 'A.3.2 AI Roles & Responsibilities'],
         auditorGuidance: 'External registrars examine top-level executive sign-off and explicit harmonization between the Information Security Policy and Responsible AI charters.',
         iso27001Delta: 3.2,
         iso42001Delta: 4.5,
@@ -623,7 +623,7 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
         maturityTier27k: getCMMILevel(score27k_risk).label,
         maturityTier42k: getCMMILevel(score42k_risk).label,
         iso27001KeyControls: ['A.5.7 Threat Intelligence', 'Clause 6.1.2 Risk Assessment', 'Clause 6.1.3 Risk Treatment'],
-        iso42001KeyControls: ['A.5.1 AI Impact Assessment', 'A.5.2 Societal & Ethical Harm Scrutiny', 'A.5.3 Re-assessment Triggers'],
+        iso42001KeyControls: ['A.5.2 Baseline AI System Impact Assessment', 'A.5.4 Impact on Individuals/Groups', 'A.5.5 Societal Impacts of AI Systems'],
         auditorGuidance: 'Ensure all high-risk AI models have formal AI System Impact Assessments (AISIA) cross-referenced with ISO 27005 risk registers.',
         iso27001Delta: 1.8,
         iso42001Delta: 5.2,
@@ -645,7 +645,7 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
         maturityTier27k: getCMMILevel(score27k_people).label,
         maturityTier42k: getCMMILevel(score42k_people).label,
         iso27001KeyControls: ['A.6.1 Pre-employment Screening', 'A.6.3 Security Awareness Training', 'A.6.4 Disciplinary Process'],
-        iso42001KeyControls: ['A.3.2 AI Practitioner Competence', 'A.4.2 LLM Hallucination & Prompt Training'],
+        iso42001KeyControls: ['A.3.2 Roles & Responsibilities', 'A.4.6 Human Resources Competence'],
         auditorGuidance: 'Auditors sample training records to verify data scientists and prompt engineers receive specialized Responsible AI ethics training.',
         iso27001Delta: 2.5,
         iso42001Delta: 3.8,
@@ -667,7 +667,7 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
         maturityTier27k: getCMMILevel(score27k_tech).label,
         maturityTier42k: getCMMILevel(score42k_data).label,
         iso27001KeyControls: ['A.8.10 Information Deletion', 'A.8.11 Data Masking', 'A.8.12 Data Leakage Prevention (DLP)'],
-        iso42001KeyControls: ['A.7.1 Training Data Acquisition', 'A.7.2 Data Quality & Bias Cleansing', 'A.7.3 Lineage & Provenance'],
+        iso42001KeyControls: ['A.7.2 Data for Training AI Systems', 'A.7.3 Data Quality for AI Systems', 'A.7.4 Data Provenance'],
         auditorGuidance: 'Requires demonstrable evidence of data lineage from raw extraction to vectorized embedding stores, with crypto-shredding compliance.',
         iso27001Delta: 4.0,
         iso42001Delta: 6.1,
@@ -689,7 +689,7 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
         maturityTier27k: getCMMILevel(score27k_devops).label,
         maturityTier42k: getCMMILevel(score42k_lifecycle).label,
         iso27001KeyControls: ['A.8.25 Secure Development Lifecycle', 'A.8.28 Secure Coding Rules', 'A.8.31 Env Separation'],
-        iso42001KeyControls: ['A.6.2 Model Architecture Validation', 'A.6.3 Adversarial Red Teaming', 'A.6.4 Continuous Retraining Gates'],
+        iso42001KeyControls: ['A.6.2.4 Verification & Validation', 'A.6.2.6 AI System Operation & Monitoring', 'A.6.2.7 Technical Documentation'],
         auditorGuidance: 'Auditors look for automated CI/CD guardrails that reject AI deployments failing adversarial prompt-injection tests or drift thresholds.',
         iso27001Delta: -1.2,
         iso42001Delta: 2.4,
@@ -711,7 +711,7 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
         maturityTier27k: getCMMILevel(score27k_vendor).label,
         maturityTier42k: getCMMILevel(score42k_vendor).label,
         iso27001KeyControls: ['A.5.19 Supplier Information Security', 'A.5.20 Agreements', 'A.5.23 Cloud Security Posture'],
-        iso42001KeyControls: ['A.10.1 Foundation Model SLA Audits', 'A.10.2 Customer AI Data Boundaries', 'A.10.3 Pretrained Model Due Diligence'],
+        iso42001KeyControls: ['A.10.2 Suppliers of AI Systems', 'A.10.3 Customers of AI Systems', 'A.10.4 Third-Party Interested Parties'],
         auditorGuidance: 'Check API terms with commercial foundation model providers (OpenAI, Anthropic, GCP) verifying zero retention on training weights.',
         iso27001Delta: 0.8,
         iso42001Delta: -2.1,
@@ -733,7 +733,7 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
         maturityTier27k: getCMMILevel(score27k_mon).label,
         maturityTier42k: getCMMILevel(score42k_mon).label,
         iso27001KeyControls: ['A.8.15 System Logging', 'A.8.16 Monitoring Activities', 'A.8.8 Vulnerability Management'],
-        iso42001KeyControls: ['A.8.1 AI Transparency Disclosures', 'A.9.1 Model Drift & Output Logging', 'A.9.2 Human-in-the-Loop Override'],
+        iso42001KeyControls: ['A.8.2 External Reporting of Information', 'A.9.2 Responsible Use of AI Systems', 'A.9.4 Human Oversight of AI Systems'],
         auditorGuidance: 'Verify live telemetry streams monitor hallucination rates, embedding drift, and human override logs alongside classic SIEM pipelines.',
         iso27001Delta: 3.6,
         iso42001Delta: 4.0,
@@ -755,7 +755,7 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
         maturityTier27k: getCMMILevel(score27k_inc).label,
         maturityTier42k: getCMMILevel(score42k_inc).label,
         iso27001KeyControls: ['A.5.24 InfoSec Incident Management', 'Clause 9.2 Internal Audit', 'Clause 10.1 Nonconformity & CAPA'],
-        iso42001KeyControls: ['A.9.3 AI Safety Incident Reporting', 'A.9.4 Rogue Agent Containment', 'Clause 10.2 Continuous Model Tuning'],
+        iso42001KeyControls: ['A.8.3 Communication of Incidents', 'A.8.4 Interested Party Reporting', 'Clause 10.1 Nonconformity & CAPA'],
         auditorGuidance: 'Audit trail must record root cause analysis for both infrastructure outages and AI safety incidents with verified corrective action sign-offs.',
         iso27001Delta: 2.0,
         iso42001Delta: 0.0,

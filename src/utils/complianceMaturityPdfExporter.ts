@@ -651,7 +651,7 @@ export async function exportComplianceMaturityPDF(
     },
     {
       phase: 'Strategic (30-90 Days)' as const,
-      title: 'Supplier AI Model Terms & Zero-Retention Attestation (A.10.1 & A.5.19)',
+      title: 'Supplier AI Model Terms & Zero-Retention Attestation (A.10.2 & A.5.19)',
       description: 'Execute updated Data Protection Addendums (DPAs) with commercial LLM and cloud hosting providers to explicitly attest that enterprise prompts and embeddings are exempt from foundation model training.',
       framework: 'Harmonized Dual' as const,
       priority: 'High' as const,

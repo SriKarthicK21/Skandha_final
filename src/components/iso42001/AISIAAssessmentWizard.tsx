@@ -413,7 +413,7 @@ export const AISIAAssessmentWizard: React.FC<AISIAAssessmentWizardProps> = ({
   });
 
   const [activeTab, setActiveTab] = useState<'wizard' | 'registry'>('wizard');
-  const [showCertificateModal, setShowCertificateModal] = useState<AISIAAssessmentRecord | null>(null);
+  const [showAssessmentReportModal, setShowAssessmentReportModal] = useState<AISIAAssessmentRecord | null>(null);
   const [showAutoSaveToast, setShowAutoSaveToast] = useState<boolean>(false);
   const [lastAutoSaveTime, setLastAutoSaveTime] = useState<string>(() => new Date().toLocaleTimeString());
   const [registrySearch, setRegistrySearch] = useState<string>('');
@@ -590,7 +590,7 @@ export const AISIAAssessmentWizard: React.FC<AISIAAssessmentWizardProps> = ({
     };
   };
 
-  const handleSaveAssessment = (triggerCertificate: boolean = true) => {
+  const handleSaveAssessment = (triggerReportModal: boolean = true) => {
     const record = buildAssessmentRecord();
     const updated = [record, ...assessments.filter(a => a.systemId !== systemId)];
     persistAssessments(updated);
@@ -601,8 +601,8 @@ export const AISIAAssessmentWizard: React.FC<AISIAAssessmentWizardProps> = ({
     if (onAssessmentComplete) {
       onAssessmentComplete(record);
     }
-    if (triggerCertificate) {
-      setShowCertificateModal(record);
+    if (triggerReportModal) {
+      setShowAssessmentReportModal(record);
     }
   };
 
@@ -1551,7 +1551,7 @@ ${current.mandatoryControls.map(c => `- **${c}**: In-scope for periodic third-pa
                     className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-medium text-xs flex items-center space-x-2 shadow-lg shadow-purple-950/40 transition"
                   >
                     <Save className="w-4 h-4" />
-                    <span>Save Evaluation & Generate Audit Certificate</span>
+                    <span>Save Evaluation & Generate Assessment Record</span>
                   </button>
                 </div>
               </div>
@@ -1843,12 +1843,12 @@ ${current.mandatoryControls.map(c => `- **${c}**: In-scope for periodic third-pa
                         </td>
                         <td className="p-3.5 text-right space-x-1.5">
                           <button
-                            onClick={() => setShowCertificateModal(rec)}
+                            onClick={() => setShowAssessmentReportModal(rec)}
                             className="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs transition inline-flex items-center space-x-1"
-                            title="View Formal Audit Certificate"
+                            title="View Formal Assessment Record"
                           >
                             <FileText className="w-3 h-3 text-purple-400" />
-                            <span>Cert</span>
+                            <span>Record</span>
                           </button>
                           <button
                             onClick={() => {
@@ -1880,8 +1880,8 @@ ${current.mandatoryControls.map(c => `- **${c}**: In-scope for periodic third-pa
         </div>
       )}
 
-      {/* Audit Certificate Modal */}
-      {showCertificateModal && (
+      {/* Assessment Attestation Report Modal */}
+      {showAssessmentReportModal && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-slate-900 border border-purple-500/40 rounded-2xl max-w-2xl w-full p-6 space-y-5 shadow-2xl relative overflow-hidden max-h-[90vh] overflow-y-auto">
             <div className="absolute top-0 right-0 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -1893,39 +1893,39 @@ ${current.mandatoryControls.map(c => `- **${c}**: In-scope for periodic third-pa
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30">
                     ISO/IEC 42001:2023 Attestation
                   </span>
-                  <span className="text-xs text-slate-400 font-mono">{showCertificateModal.id}</span>
+                  <span className="text-xs text-slate-400 font-mono">{showAssessmentReportModal.id}</span>
                 </div>
                 <h3 className="text-lg font-bold text-white tracking-tight">
-                  AI-SIA Formal Impact Evaluation Certificate
+                  AI-SIA Formal Impact Assessment Report & Attestation
                 </h3>
               </div>
               <button
-                onClick={() => setShowCertificateModal(null)}
+                onClick={() => setShowAssessmentReportModal(null)}
                 className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800"
               >
                 ✕
               </button>
             </div>
 
-            {/* Certificate Content */}
+            {/* Report Content */}
             <div className="space-y-4 text-xs text-slate-300">
               <div className="bg-slate-800/70 p-4 rounded-xl border border-slate-700 space-y-2">
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <span className="text-slate-400">AI System Name:</span>
-                    <div className="font-bold text-white">{showCertificateModal.systemName}</div>
+                    <div className="font-bold text-white">{showAssessmentReportModal.systemName}</div>
                   </div>
                   <div>
                     <span className="text-slate-400">System Asset Code:</span>
-                    <div className="font-mono text-purple-300">{showCertificateModal.systemId}</div>
+                    <div className="font-mono text-purple-300">{showAssessmentReportModal.systemId}</div>
                   </div>
                   <div>
                     <span className="text-slate-400">Assessment Date:</span>
-                    <div className="text-slate-200">{showCertificateModal.assessmentDate}</div>
+                    <div className="text-slate-200">{showAssessmentReportModal.assessmentDate}</div>
                   </div>
                   <div>
                     <span className="text-slate-400">Derived Risk Tier:</span>
-                    <div className="mt-0.5">{getTierBadge(showCertificateModal.derivedRiskTier)}</div>
+                    <div className="mt-0.5">{getTierBadge(showAssessmentReportModal.derivedRiskTier)}</div>
                   </div>
                 </div>
               </div>
@@ -1934,15 +1934,15 @@ ${current.mandatoryControls.map(c => `- **${c}**: In-scope for periodic third-pa
               <div className="grid grid-cols-3 gap-3 text-center">
                 <div className="p-3 rounded-lg bg-slate-800 border border-slate-700">
                   <div className="text-slate-400 text-[10px]">Inherent Score</div>
-                  <div className="text-lg font-bold text-amber-400">{showCertificateModal.inherentImpactScore}/100</div>
+                  <div className="text-lg font-bold text-amber-400">{showAssessmentReportModal.inherentImpactScore}/100</div>
                 </div>
                 <div className="p-3 rounded-lg bg-slate-800 border border-slate-700">
                   <div className="text-slate-400 text-[10px]">Mitigation Reduction</div>
-                  <div className="text-lg font-bold text-emerald-400">-{showCertificateModal.mitigationEffectiveness}%</div>
+                  <div className="text-lg font-bold text-emerald-400">-{showAssessmentReportModal.mitigationEffectiveness}%</div>
                 </div>
                 <div className="p-3 rounded-lg bg-slate-800 border border-slate-700">
                   <div className="text-slate-400 text-[10px]">Residual Score</div>
-                  <div className="text-lg font-bold text-purple-300">{showCertificateModal.residualImpactScore}/100</div>
+                  <div className="text-lg font-bold text-purple-300">{showAssessmentReportModal.residualImpactScore}/100</div>
                 </div>
               </div>
 
@@ -1950,7 +1950,7 @@ ${current.mandatoryControls.map(c => `- **${c}**: In-scope for periodic third-pa
               <div className="space-y-1.5">
                 <div className="font-semibold text-slate-200">Applied Safeguards & Technical Mitigations:</div>
                 <ul className="list-disc pl-4 space-y-1 text-slate-400">
-                  {showCertificateModal.appliedMitigations.map((m, idx) => (
+                  {showAssessmentReportModal.appliedMitigations.map((m, idx) => (
                     <li key={idx}>{m}</li>
                   ))}
                 </ul>
@@ -1960,7 +1960,7 @@ ${current.mandatoryControls.map(c => `- **${c}**: In-scope for periodic third-pa
               <div className="bg-slate-850 p-3 rounded-xl border border-slate-750 space-y-1.5">
                 <div className="font-semibold text-slate-300">Mandatory Triggered ISO 42001 Controls:</div>
                 <div className="flex flex-wrap gap-1.5">
-                  {showCertificateModal.mandatoryControls.map((c) => (
+                  {showAssessmentReportModal.mandatoryControls.map((c) => (
                     <span key={c} className="px-2 py-0.5 rounded text-[11px] font-mono bg-purple-950/80 text-purple-300 border border-purple-800/40">
                       {c}
                     </span>
@@ -1972,15 +1972,15 @@ ${current.mandatoryControls.map(c => `- **${c}**: In-scope for periodic third-pa
               <div className="bg-purple-950/20 border border-purple-500/30 rounded-xl p-4 space-y-2">
                 <div className="flex justify-between items-center text-[11px]">
                   <span className="text-slate-400">Lead AI Assessor:</span>
-                  <span className="font-medium text-white">{showCertificateModal.assessorName} ({showCertificateModal.assessorTitle})</span>
+                  <span className="font-medium text-white">{showAssessmentReportModal.assessorName} ({showAssessmentReportModal.assessorTitle})</span>
                 </div>
                 <div className="flex justify-between items-center text-[11px]">
                   <span className="text-slate-400">Authorizing AI Ethics Officer:</span>
-                  <span className="font-medium text-white">{showCertificateModal.approvedBy || 'Elena Rostova, CISO'}</span>
+                  <span className="font-medium text-white">{showAssessmentReportModal.approvedBy || 'Elena Rostova, CISO'}</span>
                 </div>
                 <div className="pt-2 border-t border-purple-500/20 flex justify-between items-center text-[10px] text-slate-400 font-mono">
                   <span>Cryptographic Digest:</span>
-                  <span className="truncate max-w-[280px]">{showCertificateModal.cryptographicDigest || 'sha256-verified-aims-attestation'}</span>
+                  <span className="truncate max-w-[280px]">{showAssessmentReportModal.cryptographicDigest || 'sha256-verified-aims-attestation'}</span>
                 </div>
               </div>
             </div>
@@ -1992,10 +1992,10 @@ ${current.mandatoryControls.map(c => `- **${c}**: In-scope for periodic third-pa
                 className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-medium flex items-center space-x-1.5 transition"
               >
                 <Printer className="w-3.5 h-3.5" />
-                <span>Print Certificate</span>
+                <span>Print Assessment Report</span>
               </button>
               <button
-                onClick={() => setShowCertificateModal(null)}
+                onClick={() => setShowAssessmentReportModal(null)}
                 className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-medium transition"
               >
                 Close

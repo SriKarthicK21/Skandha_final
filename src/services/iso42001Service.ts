@@ -381,7 +381,7 @@ class ISO42001Service {
         residualImpact: 3,
         residualScore: 3,
         treatmentOption: 'MITIGATE',
-        mitigatingControls: ['A.10.1', 'A.10.5', 'A.10.7'],
+        mitigatingControls: ['A.10.2', 'A.10.3', 'A.10.4'],
         treatmentStatus: 'IMPLEMENTED',
         owner: 'Karthikeyan J'
       },
@@ -627,8 +627,8 @@ class ISO42001Service {
       },
       {
         id: 'AUD-05',
-        clauseCode: 'Annex A.10.5',
-        clauseTitle: 'Third-party Data Retention & Privacy',
+        clauseCode: 'Annex A.10.2',
+        clauseTitle: 'Suppliers of AI Systems',
         question: 'Do all external AI contracts feature enforceable Zero Data Retention guarantees?',
         auditEvidenceRequired: 'Signed Data Processing Addenda with ZDR clauses',
         conformityStatus: 'MINOR_NC',
@@ -702,7 +702,7 @@ class ISO42001Service {
       {
         id: 'NC-42001-02',
         title: 'Zero Data Retention addendum pending final legal counter-signature for Vector DB vendor',
-        clauseRef: 'Annex A.10.5',
+        clauseRef: 'Annex A.10.2',
         source: 'INTERNAL_AUDIT',
         severity: 'MINOR_NC',
         rootCauseAnalysis: 'Vendor enterprise subscription renewal delayed contract addendum execution.',

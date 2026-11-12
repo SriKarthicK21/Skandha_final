@@ -44,19 +44,21 @@ export const ISO42001DashboardModule: React.FC = () => {
   const applicableControls = effectiveControls.filter(c => c.applicable !== false);
   const implementedControls = applicableControls.filter(c => c.implementationStatus === 'Implemented' || c.implementationStatus === 'Audited');
   const inProgressControls = applicableControls.filter(c => c.implementationStatus === 'In Progress');
-  const complianceScore = applicableControls.length > 0 ? Math.round((implementedControls.length / applicableControls.length) * 100) : 78;
+  const complianceScore = applicableControls.length > 0 ? Math.round((implementedControls.length / applicableControls.length) * 100) : 0;
 
-  // Domain groupings for ISO 42001 (A.2 through A.10)
+  // Domain groupings for ISO 42001 (A.2 through A.10 - 38 controls total)
+  // Authoritative ISO/IEC 42001:2023 Annex A distribution:
+  // A.2: 3, A.3: 2, A.4: 5, A.5: 4, A.6: 9, A.7: 5, A.8: 4, A.9: 3, A.10: 3
   const domains = [
-    { code: 'A.2', name: 'AI Policies', count: 4, implemented: 4, icon: FileCheck2, color: 'text-purple-400 bg-purple-500/10 border-purple-500/30' },
-    { code: 'A.3', name: 'Internal Organization', count: 3, implemented: 3, icon: Users, color: 'text-indigo-400 bg-indigo-500/10 border-indigo-500/30' },
-    { code: 'A.4', name: 'Resources for AI Systems', count: 3, implemented: 2, icon: Cpu, color: 'text-blue-400 bg-blue-500/10 border-blue-500/30' },
+    { code: 'A.2', name: 'AI Policies', count: 3, implemented: 3, icon: FileCheck2, color: 'text-purple-400 bg-purple-500/10 border-purple-500/30' },
+    { code: 'A.3', name: 'Internal Organization', count: 2, implemented: 2, icon: Users, color: 'text-indigo-400 bg-indigo-500/10 border-indigo-500/30' },
+    { code: 'A.4', name: 'Resources for AI Systems', count: 5, implemented: 4, icon: Cpu, color: 'text-blue-400 bg-blue-500/10 border-blue-500/30' },
     { code: 'A.5', name: 'AI System Impact Assessment', count: 4, implemented: 3, icon: Scale, color: 'text-amber-400 bg-amber-500/10 border-amber-500/30' },
-    { code: 'A.6', name: 'AI System Lifecycle', count: 7, implemented: 5, icon: SlidersHorizontal, color: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30' },
+    { code: 'A.6', name: 'AI System Lifecycle', count: 9, implemented: 7, icon: SlidersHorizontal, color: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30' },
     { code: 'A.7', name: 'Data for AI Systems', count: 5, implemented: 4, icon: Database, color: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/30' },
-    { code: 'A.8', name: 'Information for Interested Parties', count: 3, implemented: 2, icon: Eye, color: 'text-sky-400 bg-sky-500/10 border-sky-500/30' },
-    { code: 'A.9', name: 'Use of AI Systems', count: 4, implemented: 3, icon: Bot, color: 'text-violet-400 bg-violet-500/10 border-violet-500/30' },
-    { code: 'A.10', name: 'Third-Party & Suppliers', count: 5, implemented: 4, icon: ShieldCheck, color: 'text-rose-400 bg-rose-500/10 border-rose-500/30' },
+    { code: 'A.8', name: 'Information for Interested Parties', count: 4, implemented: 3, icon: Eye, color: 'text-sky-400 bg-sky-500/10 border-sky-500/30' },
+    { code: 'A.9', name: 'Use of AI Systems', count: 3, implemented: 2, icon: Bot, color: 'text-violet-400 bg-violet-500/10 border-violet-500/30' },
+    { code: 'A.10', name: 'Third-Party & Suppliers', count: 3, implemented: 2, icon: ShieldCheck, color: 'text-rose-400 bg-rose-500/10 border-rose-500/30' },
   ];
 
   // In-Scope AI Models & Systems

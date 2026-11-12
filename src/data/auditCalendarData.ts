@@ -156,7 +156,7 @@ export const INITIAL_AUDIT_CALENDAR_EVENTS: AuditCalendarEvent[] = [
     ownerRole: 'Head of AI Trust & Safety',
     department: 'AI Research & Legal',
     linkedModule: 'vendors',
-    linkedControls: ['ISO 42001 A.10.1', 'ISO 27001 A.5.20'],
+    linkedControls: ['ISO 42001 A.10.2', 'ISO 27001 A.5.20'],
     remediationProgress: 45,
     deliverableArtifact: 'AI_Vendor_ZDR_Security_Addenda_Bundle.pdf',
     isKeyMilestone: false,
