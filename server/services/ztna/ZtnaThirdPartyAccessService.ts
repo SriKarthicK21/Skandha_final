@@ -51,6 +51,16 @@ export class ZtnaThirdPartyAccessService {
   }
 
   public approveBySponsor(tenantId: string, requestId: string, sponsorEmail: string): ZtnaAccessRequest {
+    const existing = ztnaRepository.getAccessRequests(tenantId).find(r => r.id === requestId);
+    if (!existing) {
+      throw new Error(`Request ${requestId} not found`);
+    }
+
+    // Separation of Duties: Requester cannot approve their own request
+    if (existing.applicantEmail.toLowerCase() === sponsorEmail.toLowerCase()) {
+      throw new Error('Separation of duties violation: Requester cannot approve their own access request as sponsor');
+    }
+
     const updated = ztnaRepository.updateAccessRequestStatus(
       tenantId,
       requestId,
@@ -74,6 +84,22 @@ export class ZtnaThirdPartyAccessService {
   }
 
   public approveBySecurity(tenantId: string, requestId: string, cisoEmail: string): ZtnaAccessRequest {
+    const existing = ztnaRepository.getAccessRequests(tenantId).find(r => r.id === requestId);
+    if (!existing) {
+      throw new Error(`Request ${requestId} not found`);
+    }
+
+    // Separation of Duties: Requester cannot approve their own request
+    if (existing.applicantEmail.toLowerCase() === cisoEmail.toLowerCase()) {
+      throw new Error('Separation of duties violation: Requester cannot approve their own access request as security approver');
+    }
+
+    // Separation of Duties: Sponsor cannot also be the sole security approver (dual custody required)
+    const priorSponsor = existing.approvedBy || existing.sponsorEmail;
+    if (priorSponsor && priorSponsor.toLowerCase() === cisoEmail.toLowerCase()) {
+      throw new Error('Separation of duties violation: Sponsor cannot also act as the second security approver (dual-custody separation required)');
+    }
+
     const updated = ztnaRepository.updateAccessRequestStatus(
       tenantId,
       requestId,

@@ -516,11 +516,11 @@ export class ZtnaRepository {
       description: policy.description || 'NIST SP 800-207 compliant baseline policy',
       applicationIds: policy.applicationIds || ['*'],
       currentVersion: 1,
-      status: policy.status || 'PUBLISHED',
+      status: policy.status || 'DRAFT',
       ruleCombiningAlgorithm: policy.ruleCombiningAlgorithm || 'DENY_OVERRIDES',
       authorUserId: policy.authorUserId || 'ciso@skanda-ops.com',
-      publishedByUserId: policy.authorUserId || 'ciso@skanda-ops.com',
-      publishedAt: now,
+      publishedByUserId: policy.publishedByUserId,
+      publishedAt: policy.status === 'PUBLISHED' ? now : undefined,
       hashSignature: crypto.createHash('sha256').update(JSON.stringify(rules)).digest('hex'),
       rules,
       createdAt: now,
@@ -539,7 +539,7 @@ export class ZtnaRepository {
         newPol.name,
         newPol.description,
         10,
-        1,
+        newPol.status === 'PUBLISHED' ? 1 : 0,
         JSON.stringify(newPol.applicationIds),
         JSON.stringify({ allowedGroups: ['grp-all-employees'] }),
         JSON.stringify({ managedOnly: true, minScore: 80 }),
@@ -555,6 +555,33 @@ export class ZtnaRepository {
     );
 
     return newPol;
+  }
+
+  /**
+   * Separation of Duties: Policy Author cannot be the sole approver / publisher
+   */
+  public publishPolicy(tenantId: string, policyId: string, approverUserId: string): ZtnaPolicy {
+    const policy = this.getPolicies(tenantId).find(p => p.id === policyId);
+    if (!policy) {
+      throw new Error(`Policy ${policyId} not found`);
+    }
+
+    if (policy.authorUserId.toLowerCase() === approverUserId.toLowerCase()) {
+      throw new Error('Separation of duties violation: A policy author cannot be the sole approver or publisher of their own policy');
+    }
+
+    const now = new Date().toISOString();
+    policy.status = 'PUBLISHED';
+    policy.publishedByUserId = approverUserId;
+    policy.publishedAt = now;
+    policy.updatedAt = now;
+
+    sqliteManager.execute(
+      `UPDATE ztna_policies SET is_active = 1, updated_at = ? WHERE tenant_id = ? AND id = ?`,
+      [now, tenantId, policyId]
+    );
+
+    return policy;
   }
 
   // --------------------------------------------------------------------------
