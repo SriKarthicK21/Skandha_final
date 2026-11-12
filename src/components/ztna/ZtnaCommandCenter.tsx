@@ -1584,98 +1584,118 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
       {/* ─────────────────────────────────────────────────────────────────── */}
       {/* 10. NETWORK INTELLIGENCE VIEW */}
       {/* ─────────────────────────────────────────────────────────────────── */}
-      {activeTab === 'network_intel' && (
-        <div className="bg-[#101827] border border-[#1E2B40] rounded-xl p-5 space-y-5">
-          <div>
-            <h2 className="text-base font-bold text-white flex items-center gap-2">
-              <Globe className="w-4 h-4 text-violet-400" />
-              Network &amp; Resource Intelligence
-            </h2>
-            <p className="text-xs text-slate-400">
-              Discovered vs. Protected asset reconciliation and shadow IT detection.
-            </p>
+      {activeTab === 'network_intel' && (() => {
+        const protectedCount = applications.filter(a => a.enforcementStatus === 'FULLY_PROTECTED').length;
+        const totalApps = applications.length;
+        const totalProto = applications.length || 1;
+        const httpsPct = Math.round((applications.filter(a => a.protocol === 'HTTPS').length / totalProto) * 100);
+        const tcpPct = Math.round((applications.filter(a => a.protocol === 'TCP').length / totalProto) * 100);
+        const sshPct = Math.round((applications.filter(a => a.protocol === 'SSH').length / totalProto) * 100);
+        const rdpPct = Math.round((applications.filter(a => a.protocol === 'RDP').length / totalProto) * 100);
+
+        return (
+          <div className="bg-[#101827] border border-[#1E2B40] rounded-xl p-5 space-y-5">
+            <div>
+              <h2 className="text-base font-bold text-white flex items-center gap-2">
+                <Globe className="w-4 h-4 text-violet-400" />
+                Network &amp; Resource Intelligence
+              </h2>
+              <p className="text-xs text-slate-400">
+                Discovered vs. Protected asset reconciliation and shadow IT detection.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="p-4 rounded-xl bg-[#080E1B] border border-slate-800 space-y-2">
+                <span className="text-xs text-slate-400 uppercase font-semibold">Protected Private Workloads</span>
+                <div className="text-2xl font-bold text-emerald-400">{protectedCount} Workloads</div>
+                <p className="text-[11px] text-slate-400">Enforced by Zero Trust micro-tunnels.</p>
+              </div>
+
+              <div className="p-4 rounded-xl bg-[#080E1B] border border-slate-800 space-y-2">
+                <span className="text-xs text-slate-400 uppercase font-semibold">Discovered Cloud Endpoints</span>
+                <div className="text-2xl font-bold text-slate-200">{totalApps} Total</div>
+                <p className="text-[11px] text-slate-400">Registered in live ZTNA CMDB registry.</p>
+              </div>
+
+              <div className="p-4 rounded-xl bg-[#080E1B] border border-slate-800 space-y-2">
+                <span className="text-xs text-slate-400 uppercase font-semibold">Shadow IT / Unmanaged Assets</span>
+                <div className="text-2xl font-bold text-emerald-400">0 Detected</div>
+                <p className="text-[11px] text-slate-400">Zero unmanaged ports exposed to WAN.</p>
+              </div>
+            </div>
+
+            <div className="p-4 rounded-xl bg-[#080E1B] border border-slate-800 space-y-3">
+              <h3 className="text-xs font-bold text-slate-300 uppercase tracking-wider">Protocol Distribution (Live Dynamic)</h3>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+                <div className="p-3 rounded-lg bg-[#101827] border border-slate-800">
+                  <span className="text-slate-400">HTTPS (Web Apps)</span>
+                  <div className="text-lg font-bold text-white mt-1">{httpsPct}%</div>
+                </div>
+                <div className="p-3 rounded-lg bg-[#101827] border border-slate-800">
+                  <span className="text-slate-400">TCP (Databases)</span>
+                  <div className="text-lg font-bold text-white mt-1">{tcpPct}%</div>
+                </div>
+                <div className="p-3 rounded-lg bg-[#101827] border border-slate-800">
+                  <span className="text-slate-400">SSH / Bastion</span>
+                  <div className="text-lg font-bold text-white mt-1">{sshPct}%</div>
+                </div>
+                <div className="p-3 rounded-lg bg-[#101827] border border-slate-800">
+                  <span className="text-slate-400">RDP (Windows)</span>
+                  <div className="text-lg font-bold text-white mt-1">{rdpPct}%</div>
+                </div>
+              </div>
+            </div>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="p-4 rounded-xl bg-[#080E1B] border border-slate-800 space-y-2">
-              <span className="text-xs text-slate-400 uppercase font-semibold">Protected Private Workloads</span>
-              <div className="text-2xl font-bold text-emerald-400">3 Workloads</div>
-              <p className="text-[11px] text-slate-400">Enforced by Zero Trust micro-tunnels.</p>
-            </div>
-
-            <div className="p-4 rounded-xl bg-[#080E1B] border border-slate-800 space-y-2">
-              <span className="text-xs text-slate-400 uppercase font-semibold">Discovered Cloud Endpoints</span>
-              <div className="text-2xl font-bold text-slate-200">3 Total</div>
-              <p className="text-[11px] text-slate-400">All 3 registered in ZTNA CMDB registry.</p>
-            </div>
-
-            <div className="p-4 rounded-xl bg-[#080E1B] border border-slate-800 space-y-2">
-              <span className="text-xs text-slate-400 uppercase font-semibold">Shadow IT / Unmanaged Assets</span>
-              <div className="text-2xl font-bold text-emerald-400">0 Detected</div>
-              <p className="text-[11px] text-slate-400">Zero unmanaged ports exposed to WAN.</p>
-            </div>
-          </div>
-
-          <div className="p-4 rounded-xl bg-[#080E1B] border border-slate-800 space-y-3">
-            <h3 className="text-xs font-bold text-slate-300 uppercase tracking-wider">Protocol Distribution</h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
-              <div className="p-3 rounded-lg bg-[#101827] border border-slate-800">
-                <span className="text-slate-400">HTTPS (Web Apps)</span>
-                <div className="text-lg font-bold text-white mt-1">66.7%</div>
-              </div>
-              <div className="p-3 rounded-lg bg-[#101827] border border-slate-800">
-                <span className="text-slate-400">TCP (Databases)</span>
-                <div className="text-lg font-bold text-white mt-1">33.3%</div>
-              </div>
-              <div className="p-3 rounded-lg bg-[#101827] border border-slate-800">
-                <span className="text-slate-400">SSH / Bastion</span>
-                <div className="text-lg font-bold text-white mt-1">0%</div>
-              </div>
-              <div className="p-3 rounded-lg bg-[#101827] border border-slate-800">
-                <span className="text-slate-400">RDP (Windows)</span>
-                <div className="text-lg font-bold text-white mt-1">0%</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+        );
+      })()}
 
       {/* ─────────────────────────────────────────────────────────────────── */}
       {/* 11. THREAT & RISK VIEW */}
       {/* ─────────────────────────────────────────────────────────────────── */}
-      {activeTab === 'threat_risk' && (
-        <div className="bg-[#101827] border border-[#1E2B40] rounded-xl p-5 space-y-5">
-          <div>
-            <h2 className="text-base font-bold text-white flex items-center gap-2">
-              <ShieldAlert className="w-4 h-4 text-rose-400" />
-              Zero Trust Threat &amp; Risk Analytics
-            </h2>
-            <p className="text-xs text-slate-400">
-              Correlated telemetry from IdP risk detection, endpoint compromise signals, and anomalous network behaviors.
-            </p>
+      {activeTab === 'threat_risk' && (() => {
+        const highRiskAccounts = identities.filter(i => i.identityRiskLevel === 'HIGH' || i.identityRiskLevel === 'CRITICAL').length;
+        const nonCompliantDevices = devices.filter(d => d.postureStatus === 'QUARANTINED' || d.postureStatus === 'NON_COMPLIANT').length;
+        const revokedSessionsCount = sessions.filter(s => s.state === 'REVOKED').length;
+
+        return (
+          <div className="bg-[#101827] border border-[#1E2B40] rounded-xl p-5 space-y-5">
+            <div>
+              <h2 className="text-base font-bold text-white flex items-center gap-2">
+                <ShieldAlert className="w-4 h-4 text-rose-400" />
+                Zero Trust Threat &amp; Risk Analytics
+              </h2>
+              <p className="text-xs text-slate-400">
+                Correlated telemetry from IdP risk detection, endpoint compromise signals, and anomalous network behaviors.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="p-4 rounded-xl bg-[#080E1B] border border-slate-800 space-y-2">
+                <span className="text-xs text-slate-400 uppercase font-semibold">Active High-Risk Identifiers</span>
+                <div className={`text-2xl font-bold ${highRiskAccounts > 0 ? 'text-amber-400' : 'text-emerald-400'}`}>
+                  {highRiskAccounts} Accounts
+                </div>
+                <p className="text-[11px] text-slate-400">Derived from real-time IdP threat signals.</p>
+              </div>
+
+              <div className="p-4 rounded-xl bg-[#080E1B] border border-slate-800 space-y-2">
+                <span className="text-xs text-slate-400 uppercase font-semibold">Compromised / Quarantined Endpoints</span>
+                <div className={`text-2xl font-bold ${nonCompliantDevices > 0 ? 'text-rose-400' : 'text-emerald-400'}`}>
+                  {nonCompliantDevices} Devices
+                </div>
+                <p className="text-[11px] text-slate-400">Zero Trust health telemetry violations.</p>
+              </div>
+
+              <div className="p-4 rounded-xl bg-[#080E1B] border border-slate-800 space-y-2">
+                <span className="text-xs text-slate-400 uppercase font-semibold">CAE Auto-Revocations</span>
+                <div className="text-2xl font-bold text-violet-400">{revokedSessionsCount} Enforced</div>
+                <p className="text-[11px] text-slate-400">Real-time session terminations logged in outbox.</p>
+              </div>
+            </div>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="p-4 rounded-xl bg-[#080E1B] border border-slate-800 space-y-2">
-              <span className="text-xs text-slate-400 uppercase font-semibold">Active High-Risk Identifiers</span>
-              <div className="text-2xl font-bold text-emerald-400">0 Accounts</div>
-              <p className="text-[11px] text-slate-400">Zero impossible travel or credential leaks.</p>
-            </div>
-
-            <div className="p-4 rounded-xl bg-[#080E1B] border border-slate-800 space-y-2">
-              <span className="text-xs text-slate-400 uppercase font-semibold">Compromised Endpoints</span>
-              <div className="text-2xl font-bold text-emerald-400">0 Devices</div>
-              <p className="text-[11px] text-slate-400">Zero malware detections or jailbreaks.</p>
-            </div>
-
-            <div className="p-4 rounded-xl bg-[#080E1B] border border-slate-800 space-y-2">
-              <span className="text-xs text-slate-400 uppercase font-semibold">CAE Auto-Revocations (24h)</span>
-              <div className="text-2xl font-bold text-violet-400">1 Enforced</div>
-              <p className="text-[11px] text-slate-400">User termination trigger enforced in 0.8ms.</p>
-            </div>
-          </div>
-        </div>
-      )}
+        );
+      })()}
 
       {/* ─────────────────────────────────────────────────────────────────── */}
       {/* 12. COMPLIANCE & GOVERNANCE VIEW */}
