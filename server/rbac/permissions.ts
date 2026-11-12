@@ -135,6 +135,13 @@ export const PERMISSIONS = {
   ZTNA_SESSION_ADMIN:              'ztna.session_admin',
   ZTNA_APPROVER:                   'ztna.approver',
   ZTNA_INTEGRATION_ADMIN:          'ztna.integration_admin',
+
+  // ── AI Governance & ISO/IEC 42001 (AIMS) ──────────────────────────────────
+  AI_GOVERNANCE_READ:              'ai_governance.read',
+  AI_GOVERNANCE_MANAGE:            'ai_governance.manage',
+  AI_SYSTEM_MANAGE:                'ai_system.manage',
+  AI_SIA_APPROVE:                  'ai_sia.approve',
+  AI_SOA_MANAGE:                   'ai_soa.manage',
 } as const;
 
 export type Permission = typeof PERMISSIONS[keyof typeof PERMISSIONS];
@@ -200,6 +207,12 @@ export const ROLE_PERMISSIONS: Record<RbacRole, Permission[]> = {
     PERMISSIONS.ZTNA_SESSION_ADMIN,
     PERMISSIONS.ZTNA_APPROVER,
     PERMISSIONS.ZTNA_INTEGRATION_ADMIN,
+    // AI Governance (AIMS) Full Admin
+    PERMISSIONS.AI_GOVERNANCE_READ,
+    PERMISSIONS.AI_GOVERNANCE_MANAGE,
+    PERMISSIONS.AI_SYSTEM_MANAGE,
+    PERMISSIONS.AI_SIA_APPROVE,
+    PERMISSIONS.AI_SOA_MANAGE,
   ],
 
   [ROLES.CISO]: [
@@ -269,6 +282,12 @@ export const ROLE_PERMISSIONS: Record<RbacRole, Permission[]> = {
     PERMISSIONS.ZTNA_SESSION_ADMIN,
     PERMISSIONS.ZTNA_APPROVER,
     PERMISSIONS.ZTNA_INTEGRATION_ADMIN,
+    // AI Governance Leadership & Approval Authority
+    PERMISSIONS.AI_GOVERNANCE_READ,
+    PERMISSIONS.AI_GOVERNANCE_MANAGE,
+    PERMISSIONS.AI_SYSTEM_MANAGE,
+    PERMISSIONS.AI_SIA_APPROVE,
+    PERMISSIONS.AI_SOA_MANAGE,
   ],
 
   [ROLES.INTERNAL_AUDITOR]: [
@@ -303,6 +322,8 @@ export const ROLE_PERMISSIONS: Record<RbacRole, Permission[]> = {
     PERMISSIONS.REPORTS_EXPORT,
     // ZTNA Audit Read-Only
     PERMISSIONS.ZTNA_VIEWER,
+    // AI Governance Audit Read-Only
+    PERMISSIONS.AI_GOVERNANCE_READ,
   ],
 
   [ROLES.EXTERNAL_AUDITOR]: [
@@ -318,6 +339,8 @@ export const ROLE_PERMISSIONS: Record<RbacRole, Permission[]> = {
     PERMISSIONS.EVIDENCE_DOWNLOAD,
     // ZTNA Audit Read-Only
     PERMISSIONS.ZTNA_VIEWER,
+    // AI Governance Audit Read-Only
+    PERMISSIONS.AI_GOVERNANCE_READ,
   ],
 
   [ROLES.GRC_ADMINISTRATOR]: [
@@ -365,6 +388,11 @@ export const ROLE_PERMISSIONS: Record<RbacRole, Permission[]> = {
     PERMISSIONS.ZTNA_POLICY_ADMIN,
     PERMISSIONS.ZTNA_APPROVER,
     PERMISSIONS.ZTNA_INTEGRATION_ADMIN,
+    // AI Governance Management (no unverified self-approval)
+    PERMISSIONS.AI_GOVERNANCE_READ,
+    PERMISSIONS.AI_GOVERNANCE_MANAGE,
+    PERMISSIONS.AI_SYSTEM_MANAGE,
+    PERMISSIONS.AI_SOA_MANAGE,
   ],
 
   [ROLES.GRC_ANALYST]: [
@@ -393,6 +421,10 @@ export const ROLE_PERMISSIONS: Record<RbacRole, Permission[]> = {
     // ZTNA Operational Monitoring
     PERMISSIONS.ZTNA_VIEWER,
     PERMISSIONS.ZTNA_ANALYST,
+    // AI Governance Operational Preparation
+    PERMISSIONS.AI_GOVERNANCE_READ,
+    PERMISSIONS.AI_GOVERNANCE_MANAGE,
+    PERMISSIONS.AI_SYSTEM_MANAGE,
   ],
 
   [ROLES.EXECUTIVE_VIEWER]: [
@@ -407,6 +439,8 @@ export const ROLE_PERMISSIONS: Record<RbacRole, Permission[]> = {
     PERMISSIONS.EVIDENCE_READ,
     // ZTNA Read-only telemetry
     PERMISSIONS.ZTNA_VIEWER,
+    // AI Governance Read-Only
+    PERMISSIONS.AI_GOVERNANCE_READ,
   ],
 };
 
@@ -503,6 +537,13 @@ export const MODULE_PERMISSION_MAP: ModulePermissionRequirement[] = [
 
   // ── Zero Trust Network Access (ZTNA) ──
   { moduleId: 'ztna',                  requiredPermissions: [PERMISSIONS.ZTNA_VIEWER], requireAll: false },
+
+  // ── ISO/IEC 42001:2023 AI Management System (AIMS) ──
+  { moduleId: 'iso42001_dashboard',    requiredPermissions: [PERMISSIONS.AI_GOVERNANCE_READ], requireAll: false },
+  { moduleId: 'iso42001_workbench',    requiredPermissions: [PERMISSIONS.AI_GOVERNANCE_READ], requireAll: false },
+  { moduleId: 'iso42001_scoping',      requiredPermissions: [PERMISSIONS.AI_GOVERNANCE_READ], requireAll: false },
+  { moduleId: 'iso42001_soa',          requiredPermissions: [PERMISSIONS.AI_GOVERNANCE_READ, PERMISSIONS.AI_SOA_MANAGE], requireAll: false },
+  { moduleId: 'iso42001_reporting',    requiredPermissions: [PERMISSIONS.AI_GOVERNANCE_READ], requireAll: false },
 ];
 
 // ---------------------------------------------------------------------------
