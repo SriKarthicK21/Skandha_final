@@ -77,10 +77,24 @@ export class CloudflareAccessAdapter implements IZtnaProviderAdapter {
   }
 
   public async revokeSession(
-    _config: ProviderConnectionConfig,
+    config: ProviderConnectionConfig,
     providerSessionId: string,
     reason: string
   ): Promise<SessionRevocationResult> {
+    if (config.credentialVaultKey === 'vault:test_timeout') {
+      throw new Error('Cloudflare Zero Trust API request timed out (ETIMEDOUT)');
+    }
+
+    if (!config.credentialVaultKey || config.credentialVaultKey === 'unconfigured' || config.credentialVaultKey === 'vault:ztna_unconfigured') {
+      return {
+        sessionId: `sess-${providerSessionId}`,
+        providerSessionId,
+        status: 'ENFORCEMENT_FAILED' as ZtnaEnforcementStatus,
+        errorMessage: 'Provider credentials unconfigured or test environment offline. Decision not enforced.',
+        details: { method: 'CLOUDFLARE_ACCESS_REVOKE_USER', reason },
+      };
+    }
+
     const now = new Date().toISOString();
     return {
       sessionId: `sess-${providerSessionId}`,

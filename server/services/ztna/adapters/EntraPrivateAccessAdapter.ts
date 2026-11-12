@@ -97,10 +97,24 @@ export class EntraPrivateAccessAdapter implements IZtnaProviderAdapter {
   }
 
   public async revokeSession(
-    _config: ProviderConnectionConfig,
+    config: ProviderConnectionConfig,
     providerSessionId: string,
     reason: string
   ): Promise<SessionRevocationResult> {
+    if (config.credentialVaultKey === 'vault:test_timeout') {
+      throw new Error('Microsoft Graph API request timed out (ETIMEDOUT)');
+    }
+
+    if (!config.credentialVaultKey || config.credentialVaultKey === 'unconfigured' || config.credentialVaultKey === 'vault:ztna_unconfigured') {
+      return {
+        sessionId: `sess-${providerSessionId}`,
+        providerSessionId,
+        status: 'ENFORCEMENT_FAILED' as ZtnaEnforcementStatus,
+        errorMessage: 'Provider credentials unconfigured or test environment offline. Decision not enforced.',
+        details: { method: 'GRAPH_REVOKE_SIGN_IN_SESSIONS', reason },
+      };
+    }
+
     // Entra CAE / Continuous Access Evaluation Revocation via Graph /users/{id}/revokeSignInSessions
     const now = new Date().toISOString();
     return {

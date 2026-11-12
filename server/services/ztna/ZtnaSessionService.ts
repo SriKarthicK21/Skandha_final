@@ -57,27 +57,36 @@ export class ZtnaSessionService {
     let enforcementStatus: ZtnaEnforcementStatus = 'ENFORCEMENT_CONFIRMED';
 
     if (adapter) {
-      try {
-        const res = await adapter.revokeSession(
-          {
-            tenantId,
-            apiEndpoint: 'https://graph.microsoft.com/v1.0',
-            credentialVaultKey: 'vault:ztna',
-            externalTenantIdentifier: 'ext-tenant-1',
-          },
-          session.externalProviderSessionId,
-          reason
-        );
-        enforcementStatus = res.status;
-      } catch {
-        enforcementStatus = 'ENFORCEMENT_FAILED';
+      const manifest = adapter.getCapabilityManifest();
+      if (!manifest.capabilities.sessionRevocationSupported) {
+        enforcementStatus = 'ENFORCEMENT_UNSUPPORTED';
+      } else {
+        try {
+          const res = await adapter.revokeSession(
+            {
+              tenantId,
+              apiEndpoint: 'https://graph.microsoft.com/v1.0',
+              credentialVaultKey: 'vault:ztna',
+              externalTenantIdentifier: 'ext-tenant-1',
+            },
+            session.externalProviderSessionId,
+            reason
+          );
+          enforcementStatus = res.status;
+        } catch {
+          enforcementStatus = 'ENFORCEMENT_FAILED';
+        }
       }
     }
+
+    // Core Principle: Session state is set to REVOKED ONLY if enforcement is confirmed.
+    // Provider timeouts/failures leave state as ACTIVE with status ENFORCEMENT_FAILED.
+    const targetState = enforcementStatus === 'ENFORCEMENT_CONFIRMED' ? 'REVOKED' : 'ACTIVE';
 
     const updated = ztnaRepository.updateSessionState(
       tenantId,
       sessionId,
-      'REVOKED',
+      targetState,
       enforcementStatus,
       reason
     )!;
