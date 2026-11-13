@@ -147,7 +147,7 @@ export const EnterpriseRiskCreateModal: React.FC<EnterpriseRiskCreateModalProps>
               <span className="font-semibold text-rose-400 block">Inherent Risk (Likelihood × Impact)</span>
               <div className="flex gap-2">
                 <div className="flex-1">
-                  <label className="text-[10px] text-slate-400 block">Likelihood (1-5)</label>
+                  <label className="text-xs text-slate-400 block">Likelihood (1-5)</label>
                   <input
                     type="number"
                     min="1"
@@ -158,7 +158,7 @@ export const EnterpriseRiskCreateModal: React.FC<EnterpriseRiskCreateModalProps>
                   />
                 </div>
                 <div className="flex-1">
-                  <label className="text-[10px] text-slate-400 block">Impact (1-5)</label>
+                  <label className="text-xs text-slate-400 block">Impact (1-5)</label>
                   <input
                     type="number"
                     min="1"
@@ -169,7 +169,7 @@ export const EnterpriseRiskCreateModal: React.FC<EnterpriseRiskCreateModalProps>
                   />
                 </div>
               </div>
-              <div className="text-[11px] text-slate-400 font-mono">
+              <div className="text-xs text-slate-400 font-mono">
                 Score: <strong className="text-white">{inherentLikelihood * inherentImpact}/25</strong>
               </div>
             </div>
@@ -178,7 +178,7 @@ export const EnterpriseRiskCreateModal: React.FC<EnterpriseRiskCreateModalProps>
               <span className="font-semibold text-amber-400 block">Residual Risk (Post-Control)</span>
               <div className="flex gap-2">
                 <div className="flex-1">
-                  <label className="text-[10px] text-slate-400 block">Likelihood (1-5)</label>
+                  <label className="text-xs text-slate-400 block">Likelihood (1-5)</label>
                   <input
                     type="number"
                     min="1"
@@ -189,7 +189,7 @@ export const EnterpriseRiskCreateModal: React.FC<EnterpriseRiskCreateModalProps>
                   />
                 </div>
                 <div className="flex-1">
-                  <label className="text-[10px] text-slate-400 block">Impact (1-5)</label>
+                  <label className="text-xs text-slate-400 block">Impact (1-5)</label>
                   <input
                     type="number"
                     min="1"
@@ -200,7 +200,7 @@ export const EnterpriseRiskCreateModal: React.FC<EnterpriseRiskCreateModalProps>
                   />
                 </div>
               </div>
-              <div className="text-[11px] text-slate-400 font-mono">
+              <div className="text-xs text-slate-400 font-mono">
                 Score: <strong className="text-white">{residualLikelihood * residualImpact}/25</strong>
               </div>
             </div>
@@ -214,7 +214,7 @@ export const EnterpriseRiskCreateModal: React.FC<EnterpriseRiskCreateModalProps>
                   type="button"
                   key={strat}
                   onClick={() => setTreatmentStrategy(strat)}
-                  className={`py-1.5 rounded text-[11px] font-semibold transition-colors border ${
+                  className={`py-1.5 rounded text-xs font-semibold transition-colors border ${
                     treatmentStrategy === strat
                       ? 'bg-indigo-600 border-indigo-500 text-white'
                       : 'bg-slate-800 border-slate-700 text-slate-400 hover:text-white'

@@ -168,16 +168,16 @@ export const ExecutiveTriageDesk: React.FC<Props> = ({
               : 'bg-slate-900 border-slate-800 hover:border-blue-500 shadow-sm'
           }`}
         >
-          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Compliance Readiness
           </div>
           <div className="mt-1 flex items-baseline justify-between">
             <span className="text-2xl font-black text-blue-600 dark:text-blue-400">82%</span>
-            <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 flex items-center">
+            <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center">
               <TrendingUp className="w-3 h-3 mr-0.5" /> +4.2%
             </span>
           </div>
-          <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 truncate">
+          <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 truncate">
             Target: 85% for Stage 1
           </div>
         </div>
@@ -191,16 +191,16 @@ export const ExecutiveTriageDesk: React.FC<Props> = ({
               : 'bg-slate-900 border-slate-800 hover:border-rose-500 shadow-sm'
           }`}
         >
-          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Critical Gaps
           </div>
           <div className="mt-1 flex items-baseline justify-between">
             <span className="text-2xl font-black text-rose-600 dark:text-rose-400">7</span>
-            <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300">
+            <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300">
               High Priority
             </span>
           </div>
-          <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 truncate">
+          <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 truncate">
             3 Technical • 4 Governance
           </div>
         </div>
@@ -214,14 +214,14 @@ export const ExecutiveTriageDesk: React.FC<Props> = ({
               : 'bg-slate-900 border-slate-800 hover:border-amber-500 shadow-sm'
           }`}
         >
-          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Open Risks
           </div>
           <div className="mt-1 flex items-baseline justify-between">
             <span className="text-2xl font-black text-amber-600 dark:text-amber-400">14</span>
-            <span className="text-[10px] text-slate-500">RTP Active</span>
+            <span className="text-xs text-slate-500">RTP Active</span>
           </div>
-          <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 truncate">
+          <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 truncate">
             2 Exceed Appetite
           </div>
         </div>
@@ -235,14 +235,14 @@ export const ExecutiveTriageDesk: React.FC<Props> = ({
               : 'bg-slate-900 border-slate-800 hover:border-indigo-500 shadow-sm'
           }`}
         >
-          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Evidence Pending
           </div>
           <div className="mt-1 flex items-baseline justify-between">
             <span className="text-2xl font-black text-indigo-600 dark:text-indigo-400">23</span>
-            <span className="text-[10px] text-slate-500">of 142 total</span>
+            <span className="text-xs text-slate-500">of 142 total</span>
           </div>
-          <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 truncate">
+          <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 truncate">
             5 Expiring in 7 days
           </div>
         </div>
@@ -256,16 +256,16 @@ export const ExecutiveTriageDesk: React.FC<Props> = ({
               : 'bg-slate-900 border-slate-800 hover:border-red-500 shadow-sm'
           }`}
         >
-          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Overdue Actions
           </div>
           <div className="mt-1 flex items-baseline justify-between">
             <span className="text-2xl font-black text-red-600 dark:text-red-400">5</span>
-            <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-red-100 text-red-700 dark:bg-red-900/50 dark:text-red-300">
+            <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-red-100 text-red-700 dark:bg-red-900/50 dark:text-red-300">
               SLA Breach
             </span>
           </div>
-          <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 truncate">
+          <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 truncate">
             Requires Escalation
           </div>
         </div>
@@ -279,14 +279,14 @@ export const ExecutiveTriageDesk: React.FC<Props> = ({
               : 'bg-slate-900 border-slate-800 hover:border-emerald-500 shadow-sm'
           }`}
         >
-          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Audit Readiness
           </div>
           <div className="mt-1 flex items-baseline justify-between">
             <span className="text-2xl font-black text-emerald-600 dark:text-emerald-400">76%</span>
-            <span className="text-[10px] font-bold text-emerald-600">Stage 1 Pass</span>
+            <span className="text-xs font-bold text-emerald-600">Stage 1 Pass</span>
           </div>
-          <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 truncate">
+          <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 truncate">
             Stage 2 Target: 85%
           </div>
         </div>
@@ -413,7 +413,7 @@ export const ExecutiveTriageDesk: React.FC<Props> = ({
                         {task.title}
                       </span>
                       <span
-                        className={`text-[10px] font-bold px-1.5 py-0.2 rounded uppercase ${
+                        className={`text-xs font-bold px-1.5 py-0.2 rounded uppercase ${
                           task.severity === 'CRITICAL'
                             ? 'bg-rose-50 text-rose-600 border border-rose-200 dark:bg-rose-950 dark:border-rose-800'
                             : 'bg-amber-50 text-amber-600 border border-amber-200 dark:bg-amber-950 dark:border-amber-800'
@@ -421,7 +421,7 @@ export const ExecutiveTriageDesk: React.FC<Props> = ({
                       >
                         {task.severity}
                       </span>
-                      <span className="text-[11px] text-rose-600 dark:text-rose-400 font-semibold">
+                      <span className="text-xs text-rose-600 dark:text-rose-400 font-semibold">
                         • {task.dueDate}
                       </span>
                     </div>
@@ -430,7 +430,7 @@ export const ExecutiveTriageDesk: React.FC<Props> = ({
                       {task.description}
                     </p>
 
-                    <div className="flex items-center space-x-3 text-[11px] text-slate-500 dark:text-slate-400 flex-wrap">
+                    <div className="flex items-center space-x-3 text-xs text-slate-500 dark:text-slate-400 flex-wrap">
                       <span>Control: <strong className="text-slate-700 dark:text-slate-300">{task.affectedControl}</strong></span>
                       <span>Owner: <strong className="text-slate-700 dark:text-slate-300">{task.owner}</strong></span>
                       <span className="hidden sm:inline">Frameworks: {task.framework}</span>

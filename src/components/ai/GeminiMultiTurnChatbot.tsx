@@ -340,7 +340,7 @@ ${formatted}`;
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-sm font-bold text-slate-100">SKANDA Gemini Multi-Turn Chatbot</h2>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/60 font-semibold">
+              <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/60 font-semibold">
                 Multi-Turn Live
               </span>
             </div>
@@ -418,7 +418,7 @@ ${formatted}`;
           >
             <Zap className="w-3 h-3 text-purple-400" />
             <span>Fast</span>
-            <span className="text-[10px] opacity-70 hidden sm:inline">(3.1-lite)</span>
+            <span className="text-xs opacity-70 hidden sm:inline">(3.1-lite)</span>
           </button>
 
           <button
@@ -432,7 +432,7 @@ ${formatted}`;
           >
             <Sparkles className="w-3 h-3 text-indigo-400" />
             <span>General</span>
-            <span className="text-[10px] opacity-70 hidden sm:inline">(3.5-flash)</span>
+            <span className="text-xs opacity-70 hidden sm:inline">(3.5-flash)</span>
           </button>
 
           <button
@@ -446,19 +446,19 @@ ${formatted}`;
           >
             <Brain className="w-3 h-3 text-sky-400" />
             <span>Complex</span>
-            <span className="text-[10px] opacity-70 hidden sm:inline">(3.1-pro)</span>
+            <span className="text-xs opacity-70 hidden sm:inline">(3.1-pro)</span>
           </button>
         </div>
       </div>
 
       {/* Role Description Banner */}
-      <div className="px-5 py-1.5 bg-slate-950/80 border-b border-slate-900 flex items-center justify-between text-[11px] text-slate-400">
+      <div className="px-5 py-1.5 bg-slate-950/80 border-b border-slate-900 flex items-center justify-between text-xs text-slate-400">
         <div className="flex items-center gap-1.5 truncate">
           <span className="text-base">{activeRoleConfig.icon}</span>
           <span className="font-semibold text-slate-300">{activeRoleConfig.label}:</span>
           <span className="truncate">{activeRoleConfig.description}</span>
         </div>
-        <span className="shrink-0 text-[10px] font-mono text-slate-500">
+        <span className="shrink-0 text-xs font-mono text-slate-500">
           History: {messages.length} messages
         </span>
       </div>
@@ -489,16 +489,16 @@ ${formatted}`;
                 }`}
               >
                 {/* Message Header (Sender label, timestamp, model) */}
-                <div className="flex items-center justify-between gap-3 mb-1.5 text-[11px]">
+                <div className="flex items-center justify-between gap-3 mb-1.5 text-xs">
                   <div className="flex items-center gap-1.5 font-semibold">
                     <span>{isUser ? 'You' : msg.roleTag || 'SKANDA AI'}</span>
                     {!isUser && msg.modelUsed && (
-                      <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-800 text-slate-400 border border-slate-700">
+                      <span className="text-xs font-mono px-1.5 py-0.2 rounded bg-slate-800 text-slate-400 border border-slate-700">
                         {msg.modelUsed}
                       </span>
                     )}
                   </div>
-                  <span className={`text-[10px] ${isUser ? 'text-indigo-200' : 'text-slate-500'}`}>
+                  <span className={`text-xs ${isUser ? 'text-indigo-200' : 'text-slate-500'}`}>
                     {msg.timestamp}
                   </span>
                 </div>
@@ -514,7 +514,7 @@ ${formatted}`;
 
                 {/* AI Message Action Footer (Copy, Speech) */}
                 {!isUser && (
-                  <div className="mt-3 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+                  <div className="mt-3 pt-2 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => handleCopy(msg.id, msg.text)}
@@ -588,7 +588,7 @@ ${formatted}`;
       {messages.length <= 3 && (
         <div className="px-5 py-2 bg-slate-950 border-t border-slate-900 overflow-x-auto">
           <div className="flex items-center gap-2">
-            <span className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold whitespace-nowrap">
+            <span className="text-xs text-slate-500 uppercase tracking-wider font-semibold whitespace-nowrap">
               Suggested:
             </span>
             {suggestedPrompts.map((prompt, i) => (
@@ -651,7 +651,7 @@ ${formatted}`;
         </div>
 
         {/* Footer info note */}
-        <div className="mt-2 flex items-center justify-between text-[11px] text-slate-500 px-1">
+        <div className="mt-2 flex items-center justify-between text-xs text-slate-500 px-1">
           <div className="flex items-center gap-2">
             <span>Model: <strong className="text-slate-400 font-mono">{selectedModel}</strong></span>
             <span>•</span>

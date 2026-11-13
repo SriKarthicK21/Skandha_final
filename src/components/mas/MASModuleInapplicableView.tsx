@@ -50,11 +50,11 @@ export const MASModuleInapplicableView: React.FC<Props> = ({ moduleId, onGoBack 
 
           <div className="space-y-2 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30">
+              <span className="px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30">
                 Scope Gated By Regulatory Profile
               </span>
               {rule && (
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-800 text-slate-300 border border-slate-700">
+                <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-slate-800 text-slate-300 border border-slate-700">
                   {rule.code}
                 </span>
               )}
@@ -164,18 +164,18 @@ export const MASModuleInapplicableView: React.FC<Props> = ({ moduleId, onGoBack 
                     )}
                     <span className="font-semibold text-slate-200">{r.code}: {r.name}</span>
                   </div>
-                  <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                  <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                     isActive ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-400'
                   }`}>
                     {isActive ? 'ACTIVE' : 'INACTIVE'}
                   </span>
                 </div>
 
-                <div className="text-[11px] text-slate-400 line-clamp-2">
+                <div className="text-xs text-slate-400 line-clamp-2">
                   {isActive ? r.rationaleIfActive : r.rationaleIfInactive}
                 </div>
 
-                <div className="pt-1 flex flex-wrap gap-1 text-[10px]">
+                <div className="pt-1 flex flex-wrap gap-1 text-xs">
                   {r.affectedModuleIds.map(m => {
                     const isModActive = activeMASModuleIds.includes(m);
                     return (

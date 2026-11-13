@@ -230,21 +230,21 @@ export const DPDPDpiaWorkbench: React.FC = () => {
                   <div>
                     <div className="flex items-center space-x-2 flex-wrap">
                       <h4 className="text-base font-bold text-white">{dpia.title}</h4>
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-300 border border-slate-700">
+                      <span className="px-2 py-0.5 rounded text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700">
                         {dpia.department}
                       </span>
                       {dpia.isSignificantDataFiduciaryTriggered && (
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                        <span className="px-2 py-0.5 rounded text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
                           SDF Mandatory
                         </span>
                       )}
                       {(dpia.comments?.length ?? 0) > 0 ? (
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/15 text-purple-300 border border-purple-500/30 flex items-center gap-1">
+                        <span className="px-2 py-0.5 rounded text-xs font-bold bg-purple-500/15 text-purple-300 border border-purple-500/30 flex items-center gap-1">
                           <MessageSquare className="w-2.5 h-2.5" />
                           <span>{dpia.comments?.length} Dept Notes</span>
                         </span>
                       ) : (
-                        <span className="px-2 py-0.5 rounded text-[10px] font-medium text-slate-400 border border-slate-800 flex items-center gap-1">
+                        <span className="px-2 py-0.5 rounded text-xs font-medium text-slate-400 border border-slate-800 flex items-center gap-1">
                           <MessageSquare className="w-2.5 h-2.5" />
                           <span>0 Dept Notes</span>
                         </span>
@@ -278,11 +278,11 @@ export const DPDPDpiaWorkbench: React.FC = () => {
                 <div className="p-5 pt-0 border-t border-slate-800/80 space-y-4 text-xs">
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4">
                     <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
-                      <div className="text-[11px] text-slate-400">Data Principal Volume</div>
+                      <div className="text-xs text-slate-400">Data Principal Volume</div>
                       <div className="text-sm font-bold text-white mt-0.5 font-mono">{dpia.volumeOfDataPrincipals}</div>
                     </div>
                     <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
-                      <div className="text-[11px] text-slate-400">Children Data Handled</div>
+                      <div className="text-xs text-slate-400">Children Data Handled</div>
                       <div className="text-sm font-bold text-white mt-0.5">
                         {dpia.involvesChildrenData ? (
                           <span className="text-rose-400 flex items-center gap-1">
@@ -296,7 +296,7 @@ export const DPDPDpiaWorkbench: React.FC = () => {
                       </div>
                     </div>
                     <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
-                      <div className="text-[11px] text-slate-400">Assessment & Next Review</div>
+                      <div className="text-xs text-slate-400">Assessment & Next Review</div>
                       <div className="text-xs text-slate-300 mt-0.5 font-mono">
                         {dpia.assessmentDate} &rarr; {dpia.nextReviewDate}
                       </div>
@@ -305,14 +305,14 @@ export const DPDPDpiaWorkbench: React.FC = () => {
 
                   {/* Sensitivities */}
                   <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
-                    <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">
+                    <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">
                       Identified High-Sensitivity Data Elements
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {dpia.involvesSpecialSensitivities.map((s, idx) => (
                         <span
                           key={idx}
-                          className="px-2.5 py-0.5 rounded-full text-[11px] bg-purple-500/10 text-purple-300 border border-purple-500/20"
+                          className="px-2.5 py-0.5 rounded-full text-xs bg-purple-500/10 text-purple-300 border border-purple-500/20"
                         >
                           {s}
                         </span>
@@ -322,7 +322,7 @@ export const DPDPDpiaWorkbench: React.FC = () => {
 
                   {/* Necessity & Proportionality */}
                   <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
-                    <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">
+                    <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">
                       Necessity & Proportionality Evaluation
                     </div>
                     <p className="text-slate-300 leading-relaxed">{dpia.necessityAndProportionalityEvaluation}</p>
@@ -330,7 +330,7 @@ export const DPDPDpiaWorkbench: React.FC = () => {
 
                   {/* Risk & Mitigations Table */}
                   <div className="space-y-2">
-                    <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                    <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">
                       Identified Privacy Risks to Data Principals & Technical Safeguards
                     </div>
                     <div className="space-y-2">
@@ -339,7 +339,7 @@ export const DPDPDpiaWorkbench: React.FC = () => {
                           <div className="flex items-center justify-between text-xs">
                             <span className="font-semibold text-white">{risk.riskDescription}</span>
                             <span
-                              className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                              className={`px-2 py-0.5 rounded text-xs font-bold ${
                                 risk.residualRiskLevel === 'Low'
                                   ? 'bg-emerald-500/10 text-emerald-300'
                                   : 'bg-amber-500/10 text-amber-300'
@@ -348,7 +348,7 @@ export const DPDPDpiaWorkbench: React.FC = () => {
                               Residual Risk: {risk.residualRiskLevel}
                             </span>
                           </div>
-                          <div className="text-slate-300 text-[11px] flex items-start space-x-1.5">
+                          <div className="text-slate-300 text-xs flex items-start space-x-1.5">
                             <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
                             <span>
                               <strong>Safeguards Deployed:</strong> {risk.safeguards}
@@ -363,7 +363,7 @@ export const DPDPDpiaWorkbench: React.FC = () => {
                   <div className="p-3 rounded-xl bg-purple-950/20 border border-purple-500/30 flex items-start space-x-2">
                     <UserCheck className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
                     <div>
-                      <span className="text-[11px] font-bold text-purple-300">Data Protection Officer (DPO) Formal Attestation: </span>
+                      <span className="text-xs font-bold text-purple-300">Data Protection Officer (DPO) Formal Attestation: </span>
                       <span className="text-slate-300 text-xs">{dpia.dpoNotes}</span>
                     </div>
                   </div>

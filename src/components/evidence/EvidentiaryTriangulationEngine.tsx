@@ -202,7 +202,7 @@ export const EvidentiaryTriangulationEngine: React.FC<Props> = ({
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-300">
                   PECB / TÜV / BSI Stage 2 Defense Warning
                 </span>
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-950 text-amber-200 border border-amber-800">
+                <span className="px-2 py-0.5 rounded text-xs font-bold bg-amber-950 text-amber-200 border border-amber-800">
                   {mandatoryAtRisk.length} Mandatory Controls At Risk
                 </span>
               </div>
@@ -248,29 +248,29 @@ export const EvidentiaryTriangulationEngine: React.FC<Props> = ({
       {/* KPI Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
-          <div className="text-[11px] text-slate-400 font-medium">Stage 2 Triangulation Health</div>
+          <div className="text-xs text-slate-400 font-medium">Stage 2 Triangulation Health</div>
           <div className="text-xl font-bold font-mono text-white mt-1">
             {Math.round((grade3Count / (totalControls || 1)) * 100)}%
           </div>
-          <div className="text-[10px] text-sky-400 mt-0.5">{grade3Count} of {totalControls} Controls 3-Star</div>
+          <div className="text-xs text-sky-400 mt-0.5">{grade3Count} of {totalControls} Controls 3-Star</div>
         </div>
 
         <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
-          <div className="text-[11px] text-slate-400 font-medium">★★★ Triangulated Audit-Grade</div>
+          <div className="text-xs text-slate-400 font-medium">★★★ Triangulated Audit-Grade</div>
           <div className="text-xl font-bold font-mono text-emerald-400 mt-1">{grade3Count}</div>
-          <div className="text-[10px] text-slate-400 mt-0.5">Policy + Record + Telemetry</div>
+          <div className="text-xs text-slate-400 mt-0.5">Policy + Record + Telemetry</div>
         </div>
 
         <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
-          <div className="text-[11px] text-slate-400 font-medium">★★☆ Corroborated Artifact</div>
+          <div className="text-xs text-slate-400 font-medium">★★☆ Corroborated Artifact</div>
           <div className="text-xl font-bold font-mono text-amber-400 mt-1">{grade2Count}</div>
-          <div className="text-[10px] text-slate-400 mt-0.5">Policy + Operational Ticket</div>
+          <div className="text-xs text-slate-400 mt-0.5">Policy + Operational Ticket</div>
         </div>
 
         <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
-          <div className="text-[11px] text-slate-400 font-medium">★☆☆ Single Artifact (Audit Risk)</div>
+          <div className="text-xs text-slate-400 font-medium">★☆☆ Single Artifact (Audit Risk)</div>
           <div className="text-xl font-bold font-mono text-rose-400 mt-1">{grade1Count}</div>
-          <div className="text-[10px] text-rose-400 mt-0.5">Policy only — High Scrutiny Risk</div>
+          <div className="text-xs text-rose-400 mt-0.5">Policy only — High Scrutiny Risk</div>
         </div>
       </div>
 
@@ -344,11 +344,11 @@ export const EvidentiaryTriangulationEngine: React.FC<Props> = ({
                   <div className="flex items-center space-x-2">
                     <span className="font-mono font-black text-xs text-sky-400">{ctrl.controlCode}</span>
                     {ctrl.isMandatoryStage2 && (
-                      <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-amber-950 text-amber-300 border border-amber-800">
+                      <span className="px-1.5 py-0.2 rounded text-xs font-bold bg-amber-950 text-amber-300 border border-amber-800">
                         Stage 2 Core
                       </span>
                     )}
-                    <span className="text-[10px] text-slate-400">{ctrl.category}</span>
+                    <span className="text-xs text-slate-400">{ctrl.category}</span>
                   </div>
                   <div className="text-xs font-semibold text-white truncate max-w-sm">{ctrl.title}</div>
                 </div>
@@ -372,7 +372,7 @@ export const EvidentiaryTriangulationEngine: React.FC<Props> = ({
                     ))}
                   </div>
                   <span
-                    className={`text-[9px] font-bold ${
+                    className={`text-xs font-bold ${
                       ctrl.score === 3
                         ? 'text-emerald-400'
                         : ctrl.score === 2
@@ -416,7 +416,7 @@ export const EvidentiaryTriangulationEngine: React.FC<Props> = ({
                       />
                     ))}
                   </div>
-                  <span className="text-[10px] font-mono text-slate-400">
+                  <span className="text-xs font-mono text-slate-400">
                     Triangulation Score: {activeControl.score}/3
                   </span>
                 </div>
@@ -426,7 +426,7 @@ export const EvidentiaryTriangulationEngine: React.FC<Props> = ({
               <div className="space-y-3">
                 <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center justify-between">
                   <span>ISO 19011:2018 §6.4.7 Verification Triad</span>
-                  <span className="text-[10px] text-slate-500 font-normal">Corroboration Engine</span>
+                  <span className="text-xs text-slate-500 font-normal">Corroboration Engine</span>
                 </h4>
 
                 {/* Pillar 1: Policy */}
@@ -450,16 +450,16 @@ export const EvidentiaryTriangulationEngine: React.FC<Props> = ({
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-white">1. Documentary Pillar (Policy / SOP)</span>
                       {activeControl.pillars.policy.satisfied ? (
-                        <span className="text-[10px] text-emerald-400 font-semibold flex items-center gap-1">
+                        <span className="text-xs text-emerald-400 font-semibold flex items-center gap-1">
                           <CheckCircle2 className="w-3 h-3" /> Verified
                         </span>
                       ) : (
-                        <span className="text-[10px] text-rose-400 font-semibold">Missing Policy</span>
+                        <span className="text-xs text-rose-400 font-semibold">Missing Policy</span>
                       )}
                     </div>
-                    <p className="text-[11px] text-slate-400">{activeControl.pillars.policy.description}</p>
+                    <p className="text-xs text-slate-400">{activeControl.pillars.policy.description}</p>
                     {activeControl.pillars.policy.artifactRef && (
-                      <div className="text-[10px] font-mono text-sky-400 pt-0.5">
+                      <div className="text-xs font-mono text-sky-400 pt-0.5">
                         Artifact: {activeControl.pillars.policy.artifactRef}
                       </div>
                     )}
@@ -487,16 +487,16 @@ export const EvidentiaryTriangulationEngine: React.FC<Props> = ({
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-white">2. Operational Pillar (Ticket / Review Sign-off)</span>
                       {activeControl.pillars.operational.satisfied ? (
-                        <span className="text-[10px] text-emerald-400 font-semibold flex items-center gap-1">
+                        <span className="text-xs text-emerald-400 font-semibold flex items-center gap-1">
                           <CheckCircle2 className="w-3 h-3" /> Corroborated
                         </span>
                       ) : (
-                        <span className="text-[10px] text-amber-400 font-semibold">Needs Operational Proof</span>
+                        <span className="text-xs text-amber-400 font-semibold">Needs Operational Proof</span>
                       )}
                     </div>
-                    <p className="text-[11px] text-slate-400">{activeControl.pillars.operational.description}</p>
+                    <p className="text-xs text-slate-400">{activeControl.pillars.operational.description}</p>
                     {activeControl.pillars.operational.artifactRef && (
-                      <div className="text-[10px] font-mono text-sky-400 pt-0.5">
+                      <div className="text-xs font-mono text-sky-400 pt-0.5">
                         Artifact: {activeControl.pillars.operational.artifactRef}
                       </div>
                     )}
@@ -524,16 +524,16 @@ export const EvidentiaryTriangulationEngine: React.FC<Props> = ({
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-white">3. Technical Telemetry & Interview Transcript</span>
                       {activeControl.pillars.telemetry.satisfied ? (
-                        <span className="text-[10px] text-emerald-400 font-semibold flex items-center gap-1">
+                        <span className="text-xs text-emerald-400 font-semibold flex items-center gap-1">
                           <CheckCircle2 className="w-3 h-3" /> Triangulated
                         </span>
                       ) : (
-                        <span className="text-[10px] text-rose-400 font-semibold">Missing Telemetry</span>
+                        <span className="text-xs text-rose-400 font-semibold">Missing Telemetry</span>
                       )}
                     </div>
-                    <p className="text-[11px] text-slate-400">{activeControl.pillars.telemetry.description}</p>
+                    <p className="text-xs text-slate-400">{activeControl.pillars.telemetry.description}</p>
                     {activeControl.pillars.telemetry.artifactRef && (
-                      <div className="text-[10px] font-mono text-sky-400 pt-0.5">
+                      <div className="text-xs font-mono text-sky-400 pt-0.5">
                         Artifact: {activeControl.pillars.telemetry.artifactRef}
                       </div>
                     )}
@@ -543,7 +543,7 @@ export const EvidentiaryTriangulationEngine: React.FC<Props> = ({
 
               {/* Action Buttons */}
               <div className="pt-3 border-t border-slate-800 flex items-center justify-between gap-3">
-                <span className="text-[11px] text-slate-400">
+                <span className="text-xs text-slate-400">
                   Lead Auditor Defense Level:{' '}
                   <strong className={activeControl.score === 3 ? 'text-emerald-400' : 'text-amber-400'}>
                     {activeControl.score === 3 ? 'PECB/TÜV Stage 2 Ready' : 'Stage 2 Incomplete'}

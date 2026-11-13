@@ -720,11 +720,11 @@ export const ComplianceMaturityD3Chart: React.FC<ComplianceMaturityD3ChartProps>
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center space-x-2">
-              <span className="flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-sky-950 border border-sky-700/60 text-sky-300 text-[10px] font-bold uppercase tracking-wider font-mono">
+              <span className="flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-sky-950 border border-sky-700/60 text-sky-300 text-xs font-bold uppercase tracking-wider font-mono">
                 <TrendingUp className="w-3 h-3 text-sky-400" />
                 <span>D3.js Vector Analytics Engine</span>
               </span>
-              <span className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-400 text-[10px] font-mono">
+              <span className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-400 text-xs font-mono">
                 12 Monthly Snapshots
               </span>
             </div>
@@ -739,27 +739,27 @@ export const ComplianceMaturityD3Chart: React.FC<ComplianceMaturityD3ChartProps>
           {/* Quick Metrics Bar */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 shrink-0">
             <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Baseline (M1)</div>
+              <div className="text-xs font-bold uppercase tracking-wider text-slate-400">Baseline (M1)</div>
               <div className="text-lg font-black text-slate-300 mt-0.5">{startSnapshot.overallMaturity}%</div>
-              <div className="text-[10px] text-slate-400 font-mono">Oct 2025</div>
+              <div className="text-xs text-slate-400 font-mono">Oct 2025</div>
             </div>
 
             <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-sky-400">Current (M12)</div>
+              <div className="text-xs font-bold uppercase tracking-wider text-sky-400">Current (M12)</div>
               <div className="text-lg font-black text-sky-400 mt-0.5">{latestSnapshot.overallMaturity}%</div>
-              <div className="text-[10px] text-slate-400 font-mono">Sep 2026</div>
+              <div className="text-xs text-slate-400 font-mono">Sep 2026</div>
             </div>
 
             <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-400">12M Net Gain</div>
+              <div className="text-xs font-bold uppercase tracking-wider text-emerald-400">12M Net Gain</div>
               <div className="text-lg font-black text-emerald-400 mt-0.5">+{maturityDelta12M}%</div>
-              <div className="text-[10px] text-emerald-400/80 font-mono">~{avgMonthlyVelocity}% / mo</div>
+              <div className="text-xs text-emerald-400/80 font-mono">~{avgMonthlyVelocity}% / mo</div>
             </div>
 
             <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-purple-400">Audit Gate</div>
+              <div className="text-xs font-bold uppercase tracking-wider text-purple-400">Audit Gate</div>
               <div className="text-lg font-black text-purple-300 mt-0.5">READY</div>
-              <div className="text-[10px] text-slate-400 font-mono">Stage 1 Pass</div>
+              <div className="text-xs text-slate-400 font-mono">Stage 1 Pass</div>
             </div>
           </div>
         </div>
@@ -771,7 +771,7 @@ export const ComplianceMaturityD3Chart: React.FC<ComplianceMaturityD3ChartProps>
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4 text-xs">
           {/* Timeframe selector */}
           <div className="flex items-center space-x-1.5">
-            <span className="text-[11px] font-bold uppercase text-slate-400 mr-1 flex items-center space-x-1">
+            <span className="text-xs font-bold uppercase text-slate-400 mr-1 flex items-center space-x-1">
               <Calendar className="w-3.5 h-3.5 text-slate-400" />
               <span>Horizon:</span>
             </span>
@@ -793,10 +793,10 @@ export const ComplianceMaturityD3Chart: React.FC<ComplianceMaturityD3ChartProps>
           {/* Curve interpolation & benchmark toggle */}
           <div className="flex flex-wrap items-center gap-2">
             <div className="flex items-center space-x-1 bg-slate-950 p-1 rounded-lg border border-slate-800">
-              <span className="text-[10px] font-bold text-slate-400 px-1.5">Curve:</span>
+              <span className="text-xs font-bold text-slate-400 px-1.5">Curve:</span>
               <button
                 onClick={() => setCurveType('monotone')}
-                className={`px-2 py-0.5 rounded text-[10px] font-mono transition ${
+                className={`px-2 py-0.5 rounded text-xs font-mono transition ${
                   curveType === 'monotone' ? 'bg-slate-800 text-white font-bold' : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -804,7 +804,7 @@ export const ComplianceMaturityD3Chart: React.FC<ComplianceMaturityD3ChartProps>
               </button>
               <button
                 onClick={() => setCurveType('linear')}
-                className={`px-2 py-0.5 rounded text-[10px] font-mono transition ${
+                className={`px-2 py-0.5 rounded text-xs font-mono transition ${
                   curveType === 'linear' ? 'bg-slate-800 text-white font-bold' : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -812,7 +812,7 @@ export const ComplianceMaturityD3Chart: React.FC<ComplianceMaturityD3ChartProps>
               </button>
               <button
                 onClick={() => setCurveType('step')}
-                className={`px-2 py-0.5 rounded text-[10px] font-mono transition ${
+                className={`px-2 py-0.5 rounded text-xs font-mono transition ${
                   curveType === 'step' ? 'bg-slate-800 text-white font-bold' : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -822,7 +822,7 @@ export const ComplianceMaturityD3Chart: React.FC<ComplianceMaturityD3ChartProps>
 
             <button
               onClick={() => setShowBenchmarks((prev) => !prev)}
-              className={`flex items-center space-x-1 px-2.5 py-1 rounded-lg border text-[11px] font-medium transition ${
+              className={`flex items-center space-x-1 px-2.5 py-1 rounded-lg border text-xs font-medium transition ${
                 showBenchmarks
                   ? 'bg-emerald-950/60 text-emerald-300 border-emerald-800'
                   : 'bg-slate-950 text-slate-400 border-slate-800'
@@ -834,7 +834,7 @@ export const ComplianceMaturityD3Chart: React.FC<ComplianceMaturityD3ChartProps>
 
             <button
               onClick={() => setShowMilestones((prev) => !prev)}
-              className={`flex items-center space-x-1 px-2.5 py-1 rounded-lg border text-[11px] font-medium transition ${
+              className={`flex items-center space-x-1 px-2.5 py-1 rounded-lg border text-xs font-medium transition ${
                 showMilestones
                   ? 'bg-sky-950/60 text-sky-300 border-sky-800'
                   : 'bg-slate-950 text-slate-400 border-slate-800'
@@ -846,7 +846,7 @@ export const ComplianceMaturityD3Chart: React.FC<ComplianceMaturityD3ChartProps>
 
             <button
               onClick={handleExportSVG}
-              className="flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[11px] font-medium transition"
+              className="flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-medium transition"
               title="Download D3 SVG vector graph"
             >
               <Download className="w-3 h-3 text-slate-300" />
@@ -857,7 +857,7 @@ export const ComplianceMaturityD3Chart: React.FC<ComplianceMaturityD3ChartProps>
 
         {/* Metric Series Toggles */}
         <div className="flex flex-wrap items-center gap-2 pt-1">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1 flex items-center space-x-1">
+          <span className="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1 flex items-center space-x-1">
             <Sliders className="w-3 h-3 text-slate-400" />
             <span>Metric Series:</span>
           </span>
@@ -913,12 +913,12 @@ export const ComplianceMaturityD3Chart: React.FC<ComplianceMaturityD3ChartProps>
                   <Calendar className="w-3.5 h-3.5 text-sky-400" />
                   <span>{hoveredSnapshot.monthLabel}</span>
                 </div>
-                <span className={`px-2 py-0.5 rounded text-[10px] font-bold font-mono border ${getVerdictBadge(hoveredSnapshot.auditReadinessVerdict)}`}>
+                <span className={`px-2 py-0.5 rounded text-xs font-bold font-mono border ${getVerdictBadge(hoveredSnapshot.auditReadinessVerdict)}`}>
                   {hoveredSnapshot.auditReadinessVerdict.replace('_', ' ')}
                 </span>
               </div>
 
-              <div className="space-y-1 font-mono text-[11px]">
+              <div className="space-y-1 font-mono text-xs">
                 <div className="flex justify-between">
                   <span className="text-slate-400">Overall Maturity:</span>
                   <strong className="text-sky-400">{hoveredSnapshot.overallMaturity}%</strong>
@@ -947,11 +947,11 @@ export const ComplianceMaturityD3Chart: React.FC<ComplianceMaturityD3ChartProps>
 
               {hoveredSnapshot.milestoneTitle && (
                 <div className="pt-1.5 border-t border-slate-800/80">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-sky-400 flex items-center space-x-1">
+                  <div className="text-xs font-bold uppercase tracking-wider text-sky-400 flex items-center space-x-1">
                     <Award className="w-3 h-3" />
                     <span>Key Milestone</span>
                   </div>
-                  <p className="text-[11px] text-slate-300 leading-snug mt-0.5">
+                  <p className="text-xs text-slate-300 leading-snug mt-0.5">
                     {hoveredSnapshot.milestoneTitle}
                   </p>
                 </div>
@@ -961,7 +961,7 @@ export const ComplianceMaturityD3Chart: React.FC<ComplianceMaturityD3ChartProps>
         </div>
 
         {/* Legend & Instructions */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-400 font-mono">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-400 font-mono">
           <div className="flex items-center space-x-3">
             <span className="flex items-center space-x-1">
               <span className="w-3 h-0.5 bg-emerald-400 inline-block border-t border-dashed border-emerald-400" />
@@ -987,16 +987,16 @@ export const ComplianceMaturityD3Chart: React.FC<ComplianceMaturityD3ChartProps>
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
             <div className="space-y-1">
               <div className="flex items-center space-x-2">
-                <span className="px-2.5 py-0.5 rounded-full bg-indigo-950 border border-indigo-700/60 text-indigo-300 text-[10px] font-bold uppercase tracking-wider font-mono">
+                <span className="px-2.5 py-0.5 rounded-full bg-indigo-950 border border-indigo-700/60 text-indigo-300 text-xs font-bold uppercase tracking-wider font-mono">
                   Snapshot #{selectedSnapshot.id}
                 </span>
-                <span className="text-[11px] text-slate-400 font-mono">
+                <span className="text-xs text-slate-400 font-mono">
                   Recorded: {new Date(selectedSnapshot.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
                 </span>
               </div>
               <h3 className="text-base font-bold text-white tracking-tight flex items-center space-x-2">
                 <span>{selectedSnapshot.monthLabel} Compliance Audit Ledger</span>
-                <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold font-mono border ${getVerdictBadge(selectedSnapshot.auditReadinessVerdict)}`}>
+                <span className={`px-2 py-0.5 rounded-full text-xs font-extrabold font-mono border ${getVerdictBadge(selectedSnapshot.auditReadinessVerdict)}`}>
                   {selectedSnapshot.auditReadinessVerdict.replace('_', ' ')}
                 </span>
               </h3>
@@ -1014,7 +1014,7 @@ export const ComplianceMaturityD3Chart: React.FC<ComplianceMaturityD3ChartProps>
               </button>
 
               {/* Cryptographic SHA-256 Hash Badge */}
-              <div className="p-2 rounded-xl bg-slate-950 border border-slate-800 font-mono text-[10px] text-slate-400 flex items-center space-x-2 hidden sm:flex">
+              <div className="p-2 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-slate-400 flex items-center space-x-2 hidden sm:flex">
                 <Hash className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
                 <div className="truncate max-w-[160px]">
                   SHA-256: <span className="text-slate-300">{selectedSnapshot.snapshotHash.substring(0, 16)}...</span>
@@ -1026,48 +1026,48 @@ export const ComplianceMaturityD3Chart: React.FC<ComplianceMaturityD3ChartProps>
           {/* Metric Cards Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800/80 space-y-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Overall Maturity</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Overall Maturity</span>
               <div className="text-xl font-black text-sky-400">{selectedSnapshot.overallMaturity}%</div>
-              <div className="text-[10px] text-slate-400">Weighted Index</div>
+              <div className="text-xs text-slate-400">Weighted Index</div>
             </div>
 
             <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800/80 space-y-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">ISO 27001:2022</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">ISO 27001:2022</span>
               <div className="text-xl font-black text-emerald-400">{selectedSnapshot.iso27001Maturity}%</div>
-              <div className="text-[10px] text-slate-400">93 Controls Target</div>
+              <div className="text-xs text-slate-400">93 Controls Target</div>
             </div>
 
             <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800/80 space-y-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">MAS TRM</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">MAS TRM</span>
               <div className="text-xl font-black text-indigo-400">{selectedSnapshot.masTrmMaturity}%</div>
-              <div className="text-[10px] text-slate-400">14 Domains</div>
+              <div className="text-xs text-slate-400">14 Domains</div>
             </div>
 
             <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800/80 space-y-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Controls Enacted</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Controls Enacted</span>
               <div className="text-xl font-black text-purple-400">
                 {selectedSnapshot.implementedControlsCount}
                 <span className="text-xs text-slate-400 font-normal"> / 93</span>
               </div>
-              <div className="text-[10px] text-purple-400/80">{selectedSnapshot.controlsImplementedPct}% Done</div>
+              <div className="text-xs text-purple-400/80">{selectedSnapshot.controlsImplementedPct}% Done</div>
             </div>
 
             <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800/80 space-y-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Verified Evidence</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Verified Evidence</span>
               <div className="text-xl font-black text-amber-400">
                 {selectedSnapshot.verifiedEvidenceCount}
                 <span className="text-xs text-slate-400 font-normal"> / {selectedSnapshot.totalEvidenceCount}</span>
               </div>
-              <div className="text-[10px] text-amber-400/80">{selectedSnapshot.evidenceReadinessPct}% Fresh</div>
+              <div className="text-xs text-amber-400/80">{selectedSnapshot.evidenceReadinessPct}% Fresh</div>
             </div>
 
             <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800/80 space-y-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Open Findings</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Open Findings</span>
               <div className="text-xl font-black text-rose-400">
                 {selectedSnapshot.openFindingsCount}
                 <span className="text-xs text-slate-400 font-normal"> Open</span>
               </div>
-              <div className="text-[10px] text-slate-400">{selectedSnapshot.closedCapaCount} CAPAs Done</div>
+              <div className="text-xs text-slate-400">{selectedSnapshot.closedCapaCount} CAPAs Done</div>
             </div>
           </div>
 
@@ -1076,13 +1076,13 @@ export const ComplianceMaturityD3Chart: React.FC<ComplianceMaturityD3ChartProps>
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800/80 space-y-2">
               <div className="flex items-center space-x-2 text-sky-400">
                 <Award className="w-4 h-4" />
-                <h4 className="font-bold uppercase tracking-wider text-[11px]">Associated ISMS Milestone</h4>
+                <h4 className="font-bold uppercase tracking-wider text-xs">Associated ISMS Milestone</h4>
               </div>
               <div className="space-y-1">
                 <div className="text-white font-semibold">
                   {selectedSnapshot.milestoneTitle || 'Operational Compliance Maintenance'}
                 </div>
-                <div className="text-slate-400 font-mono text-[11px]">
+                <div className="text-slate-400 font-mono text-xs">
                   Phase: <strong className="text-slate-300">{selectedSnapshot.milestonePhase || 'Continuous Monitoring'}</strong>
                 </div>
               </div>
@@ -1091,12 +1091,12 @@ export const ComplianceMaturityD3Chart: React.FC<ComplianceMaturityD3ChartProps>
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800/80 space-y-2">
               <div className="flex items-center space-x-2 text-emerald-400">
                 <UserCheck className="w-4 h-4" />
-                <h4 className="font-bold uppercase tracking-wider text-[11px]">Lead Auditor Field Note & Sign-Off</h4>
+                <h4 className="font-bold uppercase tracking-wider text-xs">Lead Auditor Field Note & Sign-Off</h4>
               </div>
               <p className="text-slate-300 leading-relaxed italic">
                 &ldquo;{selectedSnapshot.leadAuditorNote}&rdquo;
               </p>
-              <div className="text-[10px] text-slate-400 font-mono pt-1">
+              <div className="text-xs text-slate-400 font-mono pt-1">
                 Signatory: <strong className="text-slate-300">{selectedSnapshot.recordedBy}</strong>
               </div>
             </div>

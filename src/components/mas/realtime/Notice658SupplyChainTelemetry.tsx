@@ -152,10 +152,10 @@ export const Notice658SupplyChainTelemetry: React.FC = () => {
                 <Cloud className="w-3.5 h-3.5 text-amber-400" />
                 MAS NOTICE 658 &amp; TRM §5 OUTSOURCING OVERSIGHT
               </span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">
+              <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">
                 {expiringVendorsCount} Attestation Expiries in &lt; 60 Days
               </span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono text-slate-400">
+              <span className="px-2 py-0.5 rounded text-xs font-mono text-slate-400">
                 {highConcentrationCount} High Concentration SPOFs
               </span>
             </div>
@@ -212,7 +212,7 @@ export const Notice658SupplyChainTelemetry: React.FC = () => {
             <span className="text-3xl font-bold font-mono text-white">4</span>
             <span className="text-xs text-amber-400 font-medium">100% In-Scope</span>
           </div>
-          <p className="text-[11px] text-slate-400">Classified under MAS Notice 658</p>
+          <p className="text-xs text-slate-400">Classified under MAS Notice 658</p>
         </div>
 
         <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-md space-y-1.5">
@@ -224,7 +224,7 @@ export const Notice658SupplyChainTelemetry: React.FC = () => {
             <span className="text-3xl font-bold font-mono text-emerald-400">94.2</span>
             <span className="text-xs text-slate-400">/ 100 (Grade A)</span>
           </div>
-          <p className="text-[11px] text-slate-400">BitSight &amp; SecurityScorecard feed</p>
+          <p className="text-xs text-slate-400">BitSight &amp; SecurityScorecard feed</p>
         </div>
 
         <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-md space-y-1.5">
@@ -236,7 +236,7 @@ export const Notice658SupplyChainTelemetry: React.FC = () => {
             <span className="text-3xl font-bold font-mono text-rose-400">{expiringVendorsCount}</span>
             <span className="text-xs text-rose-300 font-medium">&lt; 60 days</span>
           </div>
-          <p className="text-[11px] text-slate-400">Automated attestation demand sent</p>
+          <p className="text-xs text-slate-400">Automated attestation demand sent</p>
         </div>
 
         <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-md space-y-1.5">
@@ -248,7 +248,7 @@ export const Notice658SupplyChainTelemetry: React.FC = () => {
             <span className="text-3xl font-bold font-mono text-amber-300">{highConcentrationCount}</span>
             <span className="text-xs text-slate-400">Key dependencies</span>
           </div>
-          <p className="text-[11px] text-slate-400">AWS SG1 &amp; SWIFT messaging</p>
+          <p className="text-xs text-slate-400">AWS SG1 &amp; SWIFT messaging</p>
         </div>
       </div>
 
@@ -279,7 +279,7 @@ export const Notice658SupplyChainTelemetry: React.FC = () => {
                         {vendor.serviceType}
                       </span>
                       {isExpiring && (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 animate-pulse">
+                        <span className="text-xs font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 animate-pulse">
                           SOC 2 Expires in {vendor.daysToSoc2Expiry} Days
                         </span>
                       )}
@@ -293,7 +293,7 @@ export const Notice658SupplyChainTelemetry: React.FC = () => {
                         <span className="text-lg font-bold text-emerald-400">{vendor.threatRatingScore}</span>
                         <span className="text-xs text-slate-400">/ 100</span>
                       </div>
-                      <span className="text-[10px] text-slate-400 block">Posture Grade: {vendor.threatRatingGrade}</span>
+                      <span className="text-xs text-slate-400 block">Posture Grade: {vendor.threatRatingGrade}</span>
                     </div>
                   </div>
                 </div>
@@ -301,16 +301,16 @@ export const Notice658SupplyChainTelemetry: React.FC = () => {
                 {/* Infrastructure Details */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-3 border-t border-slate-800/80 mt-3 text-xs">
                   <div>
-                    <span className="text-[10px] text-slate-500 block uppercase font-semibold">Hosting Region</span>
-                    <span className="text-slate-300 font-mono text-[11px] truncate block">{vendor.cloudHostingRegion}</span>
+                    <span className="text-xs text-slate-500 block uppercase font-semibold">Hosting Region</span>
+                    <span className="text-slate-300 font-mono text-xs truncate block">{vendor.cloudHostingRegion}</span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-slate-500 block uppercase font-semibold">AZ Dependency</span>
-                    <span className="text-slate-300 font-mono text-[11px] truncate block">{vendor.availabilityZoneDependency}</span>
+                    <span className="text-xs text-slate-500 block uppercase font-semibold">AZ Dependency</span>
+                    <span className="text-slate-300 font-mono text-xs truncate block">{vendor.availabilityZoneDependency}</span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-slate-500 block uppercase font-semibold">SLA Uptime</span>
-                    <span className="text-emerald-400 font-mono font-bold text-[11px]">
+                    <span className="text-xs text-slate-500 block uppercase font-semibold">SLA Uptime</span>
+                    <span className="text-emerald-400 font-mono font-bold text-xs">
                       {vendor.currentQuarterAvailabilityPct}% (SLA: {vendor.contractSlaUptimePct}%)
                     </span>
                   </div>
@@ -327,7 +327,7 @@ export const Notice658SupplyChainTelemetry: React.FC = () => {
               Selected TSP Profile &bull; {selectedVendor.id}
             </span>
             <h4 className="text-lg font-bold text-white mt-1">{selectedVendor.name}</h4>
-            <span className="inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+            <span className="inline-block mt-1 px-2 py-0.5 rounded text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
               {selectedVendor.materialityTier}
             </span>
           </div>
@@ -339,7 +339,7 @@ export const Notice658SupplyChainTelemetry: React.FC = () => {
                 <Layers className="w-3.5 h-3.5 text-amber-400" />
                 Concentration Risk Factor
               </span>
-              <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+              <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                 selectedVendor.concentrationRiskLevel === 'HIGH_SPOF'
                   ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
                   : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
@@ -347,16 +347,16 @@ export const Notice658SupplyChainTelemetry: React.FC = () => {
                 {selectedVendor.concentrationRiskLevel}
               </span>
             </div>
-            <p className="text-[11px] text-slate-400 leading-relaxed">
+            <p className="text-xs text-slate-400 leading-relaxed">
               Multiple critical workloads depend on this service provider. MAS TRM §5.2 mandates dual-region failover and exit strategies.
             </p>
             <div className="pt-2 border-t border-slate-800/80">
-              <span className="text-[10px] text-slate-500 block uppercase font-bold">Material Workloads:</span>
+              <span className="text-xs text-slate-500 block uppercase font-bold">Material Workloads:</span>
               <div className="flex items-center gap-1 flex-wrap pt-1">
                 {selectedVendor.hostedWorkloads.map((w, idx) => (
                   <span
                     key={idx}
-                    className="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-900 text-sky-300 border border-slate-800"
+                    className="px-2 py-0.5 rounded text-xs font-mono bg-slate-900 text-sky-300 border border-slate-800"
                   >
                     {w}
                   </span>
@@ -372,7 +372,7 @@ export const Notice658SupplyChainTelemetry: React.FC = () => {
                 <FileText className="w-3.5 h-3.5 text-sky-400" />
                 Audit Attestation Watchdog
               </span>
-              <span className="font-mono text-slate-400 text-[11px]">
+              <span className="font-mono text-slate-400 text-xs">
                 {selectedVendor.daysToSoc2Expiry} days left
               </span>
             </div>
@@ -389,12 +389,12 @@ export const Notice658SupplyChainTelemetry: React.FC = () => {
             </div>
 
             {selectedVendor.daysToSoc2Expiry <= 60 && (
-              <div className="p-2.5 rounded bg-rose-950/40 border border-rose-500/40 text-[11px] text-rose-300 space-y-1">
+              <div className="p-2.5 rounded bg-rose-950/40 border border-rose-500/40 text-xs text-rose-300 space-y-1">
                 <span className="font-bold flex items-center gap-1">
                   <AlertTriangle className="w-3 h-3 text-rose-400 shrink-0" />
                   Attestation Renewal Action Required
                 </span>
-                <p className="text-[10.5px] text-rose-200/90 leading-tight">
+                <p className="text-xs text-rose-200/90 leading-tight">
                   Vendor certificate renewal must be secured prior to expiry to satisfy MAS Notice 658 annual third-party verification.
                 </p>
               </div>

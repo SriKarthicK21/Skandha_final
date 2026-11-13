@@ -88,7 +88,7 @@ export const LocaleSettings: React.FC = () => {
                 onSelectCountry={handleCountryChange}
                 theme={theme}
               />
-              <p className="text-[11px] text-slate-400 mt-1">
+              <p className="text-xs text-slate-400 mt-1">
                 Defines statutory jurisdiction (e.g., MAS in Singapore, DPDP Act in India).
               </p>
             </div>
@@ -119,7 +119,7 @@ export const LocaleSettings: React.FC = () => {
                           <span>{loc.flag}</span>
                           <span className="truncate">{loc.nativeName}</span>
                         </div>
-                        <div className="text-[10px] opacity-75 truncate">{loc.name}</div>
+                        <div className="text-xs opacity-75 truncate">{loc.name}</div>
                       </div>
                       {isSelected && <Check className="w-3.5 h-3.5 shrink-0 ml-1" />}
                     </button>
@@ -172,13 +172,13 @@ export const LocaleSettings: React.FC = () => {
             <div className={`p-3.5 rounded-xl border ${
               isLight ? 'bg-white border-slate-200' : 'bg-slate-800/60 border-slate-700/80'
             }`}>
-              <div className="text-[10px] font-mono uppercase text-slate-400 font-bold mb-1">
+              <div className="text-xs font-mono uppercase text-slate-400 font-bold mb-1">
                 Currency Formatting ({selectedCurrency})
               </div>
               <div className="text-lg font-bold font-mono text-emerald-600 dark:text-emerald-400">
                 {formatCurrency(testAmount, selectedCurrency)}
               </div>
-              <div className="text-[11px] text-slate-400 mt-0.5">
+              <div className="text-xs text-slate-400 mt-0.5">
                 Raw Value: 1250000.50 (Never altered during display change)
               </div>
             </div>
@@ -186,13 +186,13 @@ export const LocaleSettings: React.FC = () => {
             <div className={`p-3.5 rounded-xl border ${
               isLight ? 'bg-white border-slate-200' : 'bg-slate-800/60 border-slate-700/80'
             }`}>
-              <div className="text-[10px] font-mono uppercase text-slate-400 font-bold mb-1">
+              <div className="text-xs font-mono uppercase text-slate-400 font-bold mb-1">
                 Date & Time ({meta.defaultTimezone})
               </div>
               <div className="text-sm font-bold font-mono">
                 {formatDateTime(now)}
               </div>
-              <div className="text-[11px] text-slate-400 mt-0.5">
+              <div className="text-xs text-slate-400 mt-0.5">
                 Formatted Date Only: {formatDate(now)}
               </div>
             </div>
@@ -200,7 +200,7 @@ export const LocaleSettings: React.FC = () => {
             <div className={`p-3.5 rounded-xl border ${
               isLight ? 'bg-white border-slate-200' : 'bg-slate-800/60 border-slate-700/80'
             }`}>
-              <div className="text-[10px] font-mono uppercase text-slate-400 font-bold mb-1">
+              <div className="text-xs font-mono uppercase text-slate-400 font-bold mb-1">
                 Relative Time & Digit Grouping
               </div>
               <div className="grid grid-cols-2 gap-2 text-xs">

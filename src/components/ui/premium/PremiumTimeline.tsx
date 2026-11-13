@@ -65,7 +65,7 @@ export const PremiumTimeline: React.FC<PremiumTimelineProps> = ({
                 {item.title}
               </span>
               {item.timestamp && (
-                <span className="text-[10px] font-mono text-slate-400 dark:text-slate-500">
+                <span className="text-xs font-mono text-slate-400 dark:text-slate-500">
                   {item.timestamp}
                 </span>
               )}
@@ -80,12 +80,12 @@ export const PremiumTimeline: React.FC<PremiumTimelineProps> = ({
             {(item.badge || item.author) && (
               <div className="flex items-center gap-2 pt-0.5">
                 {item.badge && (
-                  <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
+                  <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
                     {item.badge}
                   </span>
                 )}
                 {item.author && (
-                  <span className="text-[11px] text-slate-400 dark:text-slate-500">
+                  <span className="text-xs text-slate-400 dark:text-slate-500">
                     by {item.author}
                   </span>
                 )}

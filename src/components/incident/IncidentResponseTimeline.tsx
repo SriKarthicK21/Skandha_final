@@ -529,10 +529,10 @@ export const IncidentResponseTimeline: React.FC<IncidentResponseTimelineProps> =
                 <h2 className="text-lg font-extrabold tracking-tight">
                   Incident Response Lifecycle Timeline
                 </h2>
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">
                   BrandGuard &rarr; RemediationDesk
                 </span>
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                <span className="px-2 py-0.5 rounded text-xs font-mono font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
                   ISO 27001 A.5.24 &ndash; A.5.28 Audit-Ready
                 </span>
               </div>
@@ -583,7 +583,7 @@ export const IncidentResponseTimeline: React.FC<IncidentResponseTimelineProps> =
         {/* Case Selector Tabs & KPI Strip */}
         <div className="pt-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center space-x-2 overflow-x-auto no-scrollbar py-0.5">
-            <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider mr-1 shrink-0">
+            <span className="text-xs uppercase font-bold text-slate-400 tracking-wider mr-1 shrink-0">
               Select Threat Case:
             </span>
             {SEED_INCIDENT_CASES.map(c => {
@@ -600,7 +600,7 @@ export const IncidentResponseTimeline: React.FC<IncidentResponseTimelineProps> =
                       : 'bg-slate-800/80 hover:bg-slate-800 text-slate-300 border-slate-700'
                   }`}
                 >
-                  <span className="font-mono mr-1.5 text-[11px] opacity-90">{c.remediationCode}</span>
+                  <span className="font-mono mr-1.5 text-xs opacity-90">{c.remediationCode}</span>
                   <span>{c.severity}</span>
                 </button>
               );
@@ -615,9 +615,9 @@ export const IncidentResponseTimeline: React.FC<IncidentResponseTimelineProps> =
               <strong className="font-mono text-emerald-500 dark:text-emerald-400 font-bold">
                 {activeCase.totalDurationHours}h
               </strong>
-              <span className="text-slate-400 text-[10px]">(&le; {activeCase.slaLimitHours}h SLA)</span>
+              <span className="text-slate-400 text-xs">(&le; {activeCase.slaLimitHours}h SLA)</span>
             </div>
-            <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+            <span className="px-2 py-0.5 rounded text-xs font-bold uppercase bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
               SLA {activeCase.slaStatus}
             </span>
           </div>
@@ -633,16 +633,16 @@ export const IncidentResponseTimeline: React.FC<IncidentResponseTimelineProps> =
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1.5 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30">
+              <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30">
                 {activeCase.severity} SEVERITY
               </span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-800 text-slate-300 border border-slate-700">
+              <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-slate-800 text-slate-300 border border-slate-700">
                 BrandGuard Ref: {activeCase.brandFindingCode}
               </span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                 Remediation Desk: {activeCase.remediationCode}
               </span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                 {activeCase.status.replace(/_/g, ' ')}
               </span>
             </div>
@@ -670,7 +670,7 @@ export const IncidentResponseTimeline: React.FC<IncidentResponseTimelineProps> =
         <div className={`mt-4 pt-3 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs ${
           theme === 'light' ? 'border-slate-200' : 'border-slate-800'
         }`}>
-          <div className="flex items-center space-x-2 font-mono text-[11px] truncate">
+          <div className="flex items-center space-x-2 font-mono text-xs truncate">
             <Lock className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
             <span className="text-slate-400">Immutable Ledger Root:</span>
             <span className="font-bold text-slate-700 dark:text-slate-300 truncate">{activeCase.chainOfCustodyHash}</span>
@@ -691,7 +691,7 @@ export const IncidentResponseTimeline: React.FC<IncidentResponseTimelineProps> =
             <button
               onClick={handleVerifySignature}
               disabled={isVerifyingSignature}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold flex items-center space-x-1.5 border transition cursor-pointer ${
+              className={`px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center space-x-1.5 border transition cursor-pointer ${
                 signatureVerified
                   ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
                   : 'bg-slate-800 text-slate-300 border-slate-700'
@@ -707,7 +707,7 @@ export const IncidentResponseTimeline: React.FC<IncidentResponseTimelineProps> =
       {/* Filter Stages Bar */}
       <div className="flex items-center justify-between flex-wrap gap-2 text-xs">
         <div className="flex items-center space-x-1.5 overflow-x-auto no-scrollbar py-1">
-          <span className="text-[10px] uppercase font-bold text-slate-400 mr-2 flex items-center gap-1">
+          <span className="text-xs uppercase font-bold text-slate-400 mr-2 flex items-center gap-1">
             <Filter className="w-3.5 h-3.5" />
             <span>Filter Lifecycle:</span>
           </span>
@@ -725,7 +725,7 @@ export const IncidentResponseTimeline: React.FC<IncidentResponseTimelineProps> =
               <button
                 key={stage.id}
                 onClick={() => setFilterStage(stage.id)}
-                className={`px-2.5 py-1 rounded-lg font-medium transition cursor-pointer text-[11px] shrink-0 border ${
+                className={`px-2.5 py-1 rounded-lg font-medium transition cursor-pointer text-xs shrink-0 border ${
                   isSelected
                     ? 'bg-indigo-600 text-white border-indigo-600 font-bold'
                     : theme === 'light'
@@ -739,7 +739,7 @@ export const IncidentResponseTimeline: React.FC<IncidentResponseTimelineProps> =
           })}
         </div>
 
-        <div className="text-[11px] text-slate-400 font-mono">
+        <div className="text-xs text-slate-400 font-mono">
           Showing {filteredEvents.length} of {activeCase.events.length} Audited Milestones
         </div>
       </div>
@@ -768,7 +768,7 @@ export const IncidentResponseTimeline: React.FC<IncidentResponseTimelineProps> =
                   ? 'bg-teal-500 border-white dark:border-slate-950 text-white'
                   : 'bg-emerald-500 border-white dark:border-slate-950 text-white'
               }`}>
-                <span className="text-[10px] font-black font-mono">{evt.stageNumber}</span>
+                <span className="text-xs font-black font-mono">{evt.stageNumber}</span>
               </div>
 
               {/* Event Card Container */}
@@ -784,7 +784,7 @@ export const IncidentResponseTimeline: React.FC<IncidentResponseTimelineProps> =
                 >
                   <div className="space-y-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase border ${
+                      <span className={`px-2 py-0.5 rounded text-xs font-bold uppercase border ${
                         isBrandGuard
                           ? 'bg-indigo-500/15 text-indigo-400 border-indigo-500/30'
                           : isRemediation
@@ -798,7 +798,7 @@ export const IncidentResponseTimeline: React.FC<IncidentResponseTimelineProps> =
                       <span className="text-xs font-extrabold text-slate-900 dark:text-slate-100">
                         {evt.stageTitle}
                       </span>
-                      <span className="text-[11px] font-mono text-slate-400">
+                      <span className="text-xs font-mono text-slate-400">
                         {evt.relativeTime}
                       </span>
                     </div>
@@ -810,12 +810,12 @@ export const IncidentResponseTimeline: React.FC<IncidentResponseTimelineProps> =
                     <div className="text-xs text-slate-500 dark:text-slate-400 flex items-center space-x-2">
                       <span>Actor: <strong className="text-slate-700 dark:text-slate-300 font-medium">{evt.actorName}</strong> ({evt.actorRole})</span>
                       <span>&bull;</span>
-                      <span className="font-mono text-[11px]">{new Date(evt.timestamp).toUTCString()}</span>
+                      <span className="font-mono text-xs">{new Date(evt.timestamp).toUTCString()}</span>
                     </div>
                   </div>
 
                   <div className="flex items-center space-x-2 shrink-0">
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <span className="px-2 py-0.5 rounded text-xs font-bold uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                       {evt.status}
                     </span>
                     <button
@@ -849,14 +849,14 @@ export const IncidentResponseTimeline: React.FC<IncidentResponseTimelineProps> =
                               theme === 'light' ? 'bg-white border-slate-200' : 'bg-slate-900 border-slate-800'
                             }`}
                           >
-                            <div className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">
+                            <div className="text-xs uppercase font-bold text-slate-400 tracking-wider">
                               {metric.label}
                             </div>
                             <div className="font-mono font-bold text-xs mt-0.5 text-slate-800 dark:text-slate-200 truncate">
                               {metric.value}
                             </div>
                             {metric.badge && (
-                              <span className="inline-block mt-1 px-1.5 py-0.5 rounded text-[9px] font-bold bg-indigo-500/15 text-indigo-400 border border-indigo-500/20">
+                              <span className="inline-block mt-1 px-1.5 py-0.5 rounded text-xs font-bold bg-indigo-500/15 text-indigo-400 border border-indigo-500/20">
                                 {metric.badge}
                               </span>
                             )}
@@ -877,14 +877,14 @@ export const IncidentResponseTimeline: React.FC<IncidentResponseTimelineProps> =
                               <span className="font-bold text-slate-800 dark:text-slate-200 text-xs">
                                 {evt.evidenceArtifact.title}
                               </span>
-                              <span className="px-1.5 py-0.2 rounded text-[9px] font-mono bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                              <span className="px-1.5 py-0.2 rounded text-xs font-mono bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
                                 {evt.evidenceArtifact.artifactCode}
                               </span>
                             </div>
-                            <div className="text-[11px] font-mono text-slate-500 truncate mt-0.5">
+                            <div className="text-xs font-mono text-slate-500 truncate mt-0.5">
                               Hash: {evt.evidenceArtifact.sha256Hash}
                             </div>
-                            <div className="text-[10px] text-slate-400 font-mono">
+                            <div className="text-xs text-slate-400 font-mono">
                               Stored in: {evt.evidenceArtifact.vaultReference}
                             </div>
                           </div>
@@ -893,14 +893,14 @@ export const IncidentResponseTimeline: React.FC<IncidentResponseTimelineProps> =
                         <div className="flex items-center space-x-2 shrink-0">
                           <button
                             onClick={() => handleCopyHash(evt.evidenceArtifact!.sha256Hash, 'Artifact SHA-256')}
-                            className="px-2 py-1 rounded text-[11px] border text-slate-400 hover:text-slate-200 hover:bg-slate-800 border-slate-700 flex items-center space-x-1 cursor-pointer"
+                            className="px-2 py-1 rounded text-xs border text-slate-400 hover:text-slate-200 hover:bg-slate-800 border-slate-700 flex items-center space-x-1 cursor-pointer"
                           >
                             <Copy className="w-3 h-3" />
                             <span>Copy Hash</span>
                           </button>
                           <button
                             onClick={() => showToast({ title: `Inspecting ${evt.evidenceArtifact!.artifactCode}`, message: 'Opening raw evidence artifact from vault...', type: 'info' })}
-                            className="px-2 py-1 rounded text-[11px] bg-indigo-600 hover:bg-indigo-500 text-white font-semibold flex items-center space-x-1 cursor-pointer"
+                            className="px-2 py-1 rounded text-xs bg-indigo-600 hover:bg-indigo-500 text-white font-semibold flex items-center space-x-1 cursor-pointer"
                           >
                             <ExternalLink className="w-3 h-3" />
                             <span>Inspect File</span>
@@ -911,13 +911,13 @@ export const IncidentResponseTimeline: React.FC<IncidentResponseTimelineProps> =
 
                     {/* Mapped Compliance Controls */}
                     <div className="flex items-center space-x-2 flex-wrap gap-y-1">
-                      <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">
+                      <span className="text-xs uppercase font-bold text-slate-400 tracking-wider">
                         Audit Standard Mapping:
                       </span>
                       {evt.complianceControls.map((ctrl, i) => (
                         <span
                           key={i}
-                          className="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700"
+                          className="px-2 py-0.5 rounded text-xs font-mono bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700"
                         >
                           {ctrl}
                         </span>
@@ -946,7 +946,7 @@ export const IncidentResponseTimeline: React.FC<IncidentResponseTimelineProps> =
               <div>
                 <h4 className="text-sm font-extrabold uppercase tracking-wider text-emerald-500 dark:text-emerald-400 flex items-center gap-2">
                   <span>Formal Regulatory Audit Sign-Off Certificate</span>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono font-bold">
+                  <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono font-bold">
                     ED25519 SEALED
                   </span>
                 </h4>
@@ -960,28 +960,28 @@ export const IncidentResponseTimeline: React.FC<IncidentResponseTimelineProps> =
               <span className="text-xs font-mono font-bold text-emerald-400 block">
                 {new Date(activeCase.auditorSignOff.timestamp).toUTCString()}
               </span>
-              <span className="text-[10px] text-slate-500 uppercase font-semibold">Attestation Date</span>
+              <span className="text-xs text-slate-500 uppercase font-semibold">Attestation Date</span>
             </div>
           </div>
 
           <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
             <div>
-              <div className="text-[10px] font-bold uppercase text-slate-400">Auditor Attestation Statement</div>
+              <div className="text-xs font-bold uppercase text-slate-400">Auditor Attestation Statement</div>
               <p className="mt-1 text-slate-700 dark:text-slate-300 italic leading-relaxed">
                 &ldquo;{activeCase.auditorSignOff.closureConclusion}&rdquo;
               </p>
-              <div className="mt-2 text-[11px] text-slate-500">
+              <div className="mt-2 text-xs text-slate-500">
                 Signer: <strong className="text-slate-800 dark:text-slate-200">{activeCase.auditorSignOff.auditorName}</strong> &bull; {activeCase.auditorSignOff.auditorRole}
               </div>
             </div>
 
-            <div className="space-y-1.5 font-mono text-[11px]">
+            <div className="space-y-1.5 font-mono text-xs">
               <div>
-                <span className="text-slate-400 text-[10px] block">Cryptographic Ed25519 Public Key & Signature:</span>
+                <span className="text-slate-400 text-xs block">Cryptographic Ed25519 Public Key & Signature:</span>
                 <span className="font-bold text-emerald-400 break-all">{activeCase.auditorSignOff.signatureEd25519}</span>
               </div>
               <div>
-                <span className="text-slate-400 text-[10px] block">Accredited Assurance Body:</span>
+                <span className="text-slate-400 text-xs block">Accredited Assurance Body:</span>
                 <span className="text-slate-700 dark:text-slate-300 font-sans">{activeCase.auditorSignOff.organization}</span>
               </div>
             </div>

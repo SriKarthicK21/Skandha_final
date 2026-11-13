@@ -167,7 +167,7 @@ export const MASCriticalSystemsRegister: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center space-x-2">
-              <span className="px-2.5 py-0.5 rounded text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30 font-mono">
+              <span className="px-2.5 py-0.5 rounded text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30 font-mono">
                 MAS TRM SECTION 5 • CRITICAL SYSTEMS
               </span>
               <span className="text-xs text-slate-400 font-mono">STATUTORY RTO $\le$ 4H • RPO $\le$ 2H</span>
@@ -195,43 +195,43 @@ export const MASCriticalSystemsRegister: React.FC = () => {
         {/* 4 Core Regulatory RTO/RPO Metrics */}
         <div className="mt-5 pt-4 border-t border-sky-900/40 grid grid-cols-2 sm:grid-cols-4 gap-4">
           <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800">
-            <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block">
+            <span className="text-xs uppercase font-bold tracking-wider text-slate-400 block">
               Max Statutory RTO Cap
             </span>
             <div className="text-2xl font-black font-mono text-emerald-400 mt-0.5">
               {highestDrillRTO}h / 4.0h
             </div>
-            <span className="text-[10px] text-emerald-400">All Tier-1 Meet MAS 4h Limit</span>
+            <span className="text-xs text-emerald-400">All Tier-1 Meet MAS 4h Limit</span>
           </div>
 
           <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800">
-            <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block">
+            <span className="text-xs uppercase font-bold tracking-wider text-slate-400 block">
               Max Statutory RPO Benchmark
             </span>
             <div className="text-2xl font-bold text-white font-mono mt-0.5">
               {highestDrillRPO}h / 2.0h
             </div>
-            <span className="text-[10px] text-slate-400">Data Loss Interval Protected</span>
+            <span className="text-xs text-slate-400">Data Loss Interval Protected</span>
           </div>
 
           <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800">
-            <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block">
+            <span className="text-xs uppercase font-bold tracking-wider text-slate-400 block">
               Notice 644 Unscheduled Cap
             </span>
             <div className="text-2xl font-bold text-sky-400 font-mono mt-0.5">
               {totalConsumedDowntime}h / 4.0h
             </div>
-            <span className="text-[10px] text-sky-300">Rolling 12-Month Consumption</span>
+            <span className="text-xs text-sky-300">Rolling 12-Month Consumption</span>
           </div>
 
           <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800">
-            <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block">
+            <span className="text-xs uppercase font-bold tracking-wider text-slate-400 block">
               Annual DR Drill Verification
             </span>
             <div className="text-xs font-bold text-emerald-400 mt-1">
               100% Passed with Auditor Sign-Off
             </div>
-            <span className="text-[10px] text-slate-400 mt-0.5 block">
+            <span className="text-xs text-slate-400 mt-0.5 block">
               Simulated Failover Drills
             </span>
           </div>
@@ -248,7 +248,7 @@ export const MASCriticalSystemsRegister: React.FC = () => {
                 <Layers className="w-4 h-4 text-sky-400" />
                 <span>Tiered Workloads Inventory</span>
               </h3>
-              <span className="text-[10px] font-mono text-slate-400">{systems.length} Systems</span>
+              <span className="text-xs font-mono text-slate-400">{systems.length} Systems</span>
             </div>
 
             {/* Filter & Search */}
@@ -269,7 +269,7 @@ export const MASCriticalSystemsRegister: React.FC = () => {
                   <button
                     key={tier}
                     onClick={() => setFilterTier(tier)}
-                    className={`px-2.5 py-1 rounded text-[10px] font-bold transition ${
+                    className={`px-2.5 py-1 rounded text-xs font-bold transition ${
                       filterTier === tier
                         ? 'bg-sky-600 text-white'
                         : 'bg-slate-800 text-slate-400 hover:text-white'
@@ -298,11 +298,11 @@ export const MASCriticalSystemsRegister: React.FC = () => {
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-[10px] font-bold text-sky-300">
+                      <span className="font-mono text-xs font-bold text-sky-300">
                         {system.id}
                       </span>
                       <span
-                        className={`px-2 py-0.5 rounded text-[9px] font-bold ${
+                        className={`px-2 py-0.5 rounded text-xs font-bold ${
                           isTier1
                             ? 'bg-rose-950 text-rose-300 border border-rose-800'
                             : 'bg-slate-800 text-slate-300'
@@ -316,11 +316,11 @@ export const MASCriticalSystemsRegister: React.FC = () => {
                       {system.systemName}
                     </div>
 
-                    <p className="text-[11px] text-slate-400 mt-1 line-clamp-1">
+                    <p className="text-xs text-slate-400 mt-1 line-clamp-1">
                       {system.businessFunction}
                     </p>
 
-                    <div className="flex items-center justify-between text-[10px] text-slate-400 mt-2 pt-2 border-t border-slate-800/80">
+                    <div className="flex items-center justify-between text-xs text-slate-400 mt-2 pt-2 border-t border-slate-800/80">
                       <span>RTO: <strong className="text-emerald-400 font-mono">{system.actualDrillRTOHours}h</strong> (Cap: {system.declaredRTOHours}h)</span>
                       <span>Downtime Used: <strong className="text-sky-300 font-mono">{system.consumedDowntimeHours}h / 4h</strong></span>
                     </div>
@@ -337,7 +337,7 @@ export const MASCriticalSystemsRegister: React.FC = () => {
             <div className="flex items-start justify-between border-b border-slate-800 pb-4">
               <div>
                 <div className="flex items-center space-x-2">
-                  <span className="px-2.5 py-0.5 rounded text-[10px] font-bold bg-sky-950 text-sky-300 border border-sky-800 font-mono">
+                  <span className="px-2.5 py-0.5 rounded text-xs font-bold bg-sky-950 text-sky-300 border border-sky-800 font-mono">
                     {selectedSystem.id}
                   </span>
                   <span className="text-xs text-slate-400 font-mono">
@@ -372,21 +372,21 @@ export const MASCriticalSystemsRegister: React.FC = () => {
                     <Clock className="w-3.5 h-3.5 text-emerald-400" />
                     <span>Recovery Time (RTO)</span>
                   </span>
-                  <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-800">
+                  <span className="px-1.5 py-0.5 rounded text-xs font-bold bg-emerald-950 text-emerald-300 border border-emerald-800">
                     Complies with $\le$ 4h
                   </span>
                 </div>
 
                 <div className="space-y-1 text-xs">
-                  <div className="flex justify-between text-[11px]">
+                  <div className="flex justify-between text-xs">
                     <span className="text-slate-400">Achieved in DR Drill:</span>
                     <span className="font-mono font-bold text-emerald-400">{selectedSystem.actualDrillRTOHours} hours</span>
                   </div>
-                  <div className="flex justify-between text-[11px]">
+                  <div className="flex justify-between text-xs">
                     <span className="text-slate-400">Internal Declared Target:</span>
                     <span className="font-mono text-slate-300">{selectedSystem.declaredRTOHours} hours</span>
                   </div>
-                  <div className="flex justify-between text-[11px]">
+                  <div className="flex justify-between text-xs">
                     <span className="text-slate-400">MAS Statutory Maximum:</span>
                     <span className="font-mono text-rose-400 font-bold">4.0 hours</span>
                   </div>
@@ -408,21 +408,21 @@ export const MASCriticalSystemsRegister: React.FC = () => {
                     <Activity className="w-3.5 h-3.5 text-sky-400" />
                     <span>Recovery Point (RPO)</span>
                   </span>
-                  <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-950 text-sky-300 border border-sky-800">
+                  <span className="px-1.5 py-0.5 rounded text-xs font-bold bg-sky-950 text-sky-300 border border-sky-800">
                     Complies with $\le$ 2h
                   </span>
                 </div>
 
                 <div className="space-y-1 text-xs">
-                  <div className="flex justify-between text-[11px]">
+                  <div className="flex justify-between text-xs">
                     <span className="text-slate-400">Achieved Data Loss Delta:</span>
                     <span className="font-mono font-bold text-sky-300">{selectedSystem.actualDrillRPOHours} hours (9 mins)</span>
                   </div>
-                  <div className="flex justify-between text-[11px]">
+                  <div className="flex justify-between text-xs">
                     <span className="text-slate-400">Internal Declared Target:</span>
                     <span className="font-mono text-slate-300">{selectedSystem.declaredRPOHours} hours</span>
                   </div>
-                  <div className="flex justify-between text-[11px]">
+                  <div className="flex justify-between text-xs">
                     <span className="text-slate-400">MAS Statutory Benchmark:</span>
                     <span className="font-mono text-rose-400 font-bold">2.0 hours</span>
                   </div>
@@ -497,7 +497,7 @@ export const MASCriticalSystemsRegister: React.FC = () => {
             </div>
 
             {/* Chief Implementer Guidance */}
-            <div className="p-3 rounded-xl bg-sky-950/30 border border-sky-800/40 text-[11px] text-sky-200 leading-relaxed flex items-center gap-2">
+            <div className="p-3 rounded-xl bg-sky-950/30 border border-sky-800/40 text-xs text-sky-200 leading-relaxed flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-sky-400 shrink-0" />
               <span>
                 <strong>Chief Implementer Advisory:</strong> MAS TRM Guidelines Section 5 requires annual disaster recovery testing with third-party auditor attestation. Any unscheduled outage &gt; 4 hours triggers mandatory Section 4 reporting and supervisory intervention.

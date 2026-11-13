@@ -186,7 +186,7 @@ export const BrandAssetUploadModal: React.FC<BrandAssetUploadModalProps> = ({
         <form onSubmit={handleSubmit} className="p-6 space-y-4 text-xs">
           {/* Preset Quick Select */}
           <div>
-            <label className="text-[11px] font-bold text-slate-400 block mb-1">Quick Select Enterprise Template</label>
+            <label className="text-xs font-bold text-slate-400 block mb-1">Quick Select Enterprise Template</label>
             <div className="grid grid-cols-3 gap-2">
               {presets.map((p, idx) => (
                 <button
@@ -196,7 +196,7 @@ export const BrandAssetUploadModal: React.FC<BrandAssetUploadModalProps> = ({
                   className="p-2 rounded-lg border border-slate-800 bg-slate-950/40 hover:border-indigo-500/50 hover:bg-indigo-950/20 text-left transition-all"
                 >
                   <span className="font-bold text-slate-300 block truncate">{p.name}</span>
-                  <span className="text-[10px] text-slate-500 block font-mono">{p.width}x{p.height}px</span>
+                  <span className="text-xs text-slate-500 block font-mono">{p.width}x{p.height}px</span>
                 </button>
               ))}
             </div>
@@ -296,7 +296,7 @@ export const BrandAssetUploadModal: React.FC<BrandAssetUploadModalProps> = ({
           {/* Security & Decompression Safeguards Box */}
           <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 flex items-start space-x-3">
             <Shield className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-            <div className="text-[11px] text-slate-400">
+            <div className="text-xs text-slate-400">
               <strong className="text-slate-200 font-bold">Enterprise Safeguards Enforced:</strong> Image dimensions capped at 8192px to defeat decompression bombs. SHA-256 and 64-bit pHash will be generated automatically upon registration.
             </div>
           </div>

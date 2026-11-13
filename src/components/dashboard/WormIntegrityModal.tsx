@@ -90,7 +90,7 @@ export const WormIntegrityModal: React.FC<WormIntegrityModalProps> = ({
               <div>
                 <h3 className="text-base font-bold text-white tracking-wide flex items-center space-x-2">
                   <span>Cryptographic WORM Evidence Storage</span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                  <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                     VERIFIED
                   </span>
                 </h3>
@@ -114,7 +114,7 @@ export const WormIntegrityModal: React.FC<WormIntegrityModalProps> = ({
             {/* Status Summary Grid */}
             <div className="grid grid-cols-3 gap-3 text-xs font-mono">
               <div className="p-3 rounded-xl bg-[#0E1626] border border-slate-800">
-                <span className="text-[10px] text-slate-400 uppercase block mb-1">Audit Status</span>
+                <span className="text-xs text-slate-400 uppercase block mb-1">Audit Status</span>
                 <div className="flex items-center space-x-1.5 text-emerald-400 font-bold text-sm">
                   <CheckCircle2 className="w-4 h-4" />
                   <span>Chain Verified</span>
@@ -122,12 +122,12 @@ export const WormIntegrityModal: React.FC<WormIntegrityModalProps> = ({
               </div>
 
               <div className="p-3 rounded-xl bg-[#0E1626] border border-slate-800">
-                <span className="text-[10px] text-slate-400 uppercase block mb-1">Integrity Failures</span>
+                <span className="text-xs text-slate-400 uppercase block mb-1">Integrity Failures</span>
                 <span className="text-emerald-400 font-bold text-sm block">0 Detected</span>
               </div>
 
               <div className="p-3 rounded-xl bg-[#0E1626] border border-slate-800">
-                <span className="text-[10px] text-slate-400 uppercase block mb-1">Verified Blocks</span>
+                <span className="text-xs text-slate-400 uppercase block mb-1">Verified Blocks</span>
                 <span className="text-white font-bold text-sm block">
                   Height #{integrityData?.lastVerifiedBlock || 3}
                 </span>
@@ -137,32 +137,32 @@ export const WormIntegrityModal: React.FC<WormIntegrityModalProps> = ({
             {/* Cryptographic Parameters */}
             <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-3 font-mono text-xs">
               <div>
-                <div className="flex items-center justify-between text-slate-400 text-[11px] mb-1">
+                <div className="flex items-center justify-between text-slate-400 text-xs mb-1">
                   <span className="flex items-center space-x-1">
                     <Hash className="w-3.5 h-3.5 text-indigo-400" />
                     <span>Current Merkle Root Hash</span>
                   </span>
                   <span className="text-emerald-400">SHA-256 Validated</span>
                 </div>
-                <div className="p-2.5 rounded-lg bg-black/40 border border-slate-800 text-[11px] text-slate-300 break-all select-all">
+                <div className="p-2.5 rounded-lg bg-black/40 border border-slate-800 text-xs text-slate-300 break-all select-all">
                   {currentMerkleRoot}
                 </div>
               </div>
 
               <div>
-                <div className="flex items-center justify-between text-slate-400 text-[11px] mb-1">
+                <div className="flex items-center justify-between text-slate-400 text-xs mb-1">
                   <span className="flex items-center space-x-1">
                     <Database className="w-3.5 h-3.5 text-indigo-400" />
                     <span>Genesis Block Reference Hash</span>
                   </span>
                   <span className="text-slate-500">Fixed Anchor</span>
                 </div>
-                <div className="p-2 rounded-lg bg-black/40 border border-slate-800 text-[11px] text-slate-400 break-all select-all">
+                <div className="p-2 rounded-lg bg-black/40 border border-slate-800 text-xs text-slate-400 break-all select-all">
                   {genesisHash}
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 pt-2 text-[11px]">
+              <div className="grid grid-cols-2 gap-3 pt-2 text-xs">
                 <div>
                   <span className="text-slate-500 block">Cryptographic Algorithm:</span>
                   <span className="text-slate-200 font-semibold">HMAC-SHA256 & Ed25519-Prov</span>
@@ -180,7 +180,7 @@ export const WormIntegrityModal: React.FC<WormIntegrityModalProps> = ({
                 <FileCheck2 className="w-4 h-4 text-indigo-400" />
                 <span>Auditor Non-Repudiation Assurance</span>
               </div>
-              <p className="text-[11px] text-indigo-300/90 leading-relaxed">
+              <p className="text-xs text-indigo-300/90 leading-relaxed">
                 All ingested compliance signals, security findings, and drift events are timestamped and appended
                 to an immutable, non-rewritable hash ledger compliant with MAS TRM §11.2 and ISO/IEC 27001:2022 A.8.15.
               </p>

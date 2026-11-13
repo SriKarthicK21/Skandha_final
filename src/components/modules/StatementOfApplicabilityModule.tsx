@@ -403,7 +403,7 @@ export const StatementOfApplicabilityModule: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-400 px-2.5 py-0.5 rounded bg-indigo-950 border border-indigo-800 flex items-center gap-1.5">
+              <span className="text-xs font-bold uppercase tracking-wider text-indigo-400 px-2.5 py-0.5 rounded bg-indigo-950 border border-indigo-800 flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 ISO/IEC 27001:2022 Clause 6.1.3 d
               </span>
@@ -506,7 +506,7 @@ export const StatementOfApplicabilityModule: React.FC = () => {
                 .
               </span>
             </div>
-            <span className="font-mono text-[10px] text-slate-400 truncate max-w-xs">
+            <span className="font-mono text-xs text-slate-400 truncate max-w-xs">
               SHA-256: {currentTenant.soaBaselineHash}
             </span>
           </div>
@@ -566,7 +566,7 @@ export const StatementOfApplicabilityModule: React.FC = () => {
             <Layers className="w-4 h-4 text-indigo-400" />
             <span>ISO/IEC 27001:2022 Annex A Themes (Click Theme to Filter)</span>
           </div>
-          <div className="text-[11px] text-slate-400">
+          <div className="text-xs text-slate-400">
             Active Filter: <strong className="text-white">{selectedTheme === 'All' ? 'All 93 Controls' : `${selectedTheme} Controls`}</strong>
           </div>
         </div>
@@ -587,7 +587,7 @@ export const StatementOfApplicabilityModule: React.FC = () => {
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 font-mono">
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400 font-mono">
                     {t.clause}
                   </span>
                   <div className={`p-1.5 rounded-lg ${isSelected ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-slate-400'}`}>
@@ -612,7 +612,7 @@ export const StatementOfApplicabilityModule: React.FC = () => {
                   />
                 </div>
 
-                <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1 border-t border-slate-800/80">
+                <div className="flex items-center justify-between text-xs text-slate-400 pt-1 border-t border-slate-800/80">
                   <span className="text-emerald-400">{t.applicable} in-scope</span>
                   <span className="text-amber-400">{t.excluded} excluded</span>
                 </div>
@@ -634,7 +634,7 @@ export const StatementOfApplicabilityModule: React.FC = () => {
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
               <span
-                className={`px-2.5 py-0.5 rounded-full text-[10px] uppercase font-bold flex items-center gap-1.5 ${
+                className={`px-2.5 py-0.5 rounded-full text-xs uppercase font-bold flex items-center gap-1.5 ${
                   soaVerifierReport.outdatedCount > 0
                     ? 'bg-amber-950 text-amber-300 border border-amber-700'
                     : 'bg-emerald-950 text-emerald-300 border border-emerald-800'
@@ -714,7 +714,7 @@ export const StatementOfApplicabilityModule: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center space-x-2">
-              <span className="px-2 py-0.5 rounded text-[10px] uppercase font-bold bg-indigo-950 text-indigo-400 border border-indigo-800 flex items-center space-x-1">
+              <span className="px-2 py-0.5 rounded text-xs uppercase font-bold bg-indigo-950 text-indigo-400 border border-indigo-800 flex items-center space-x-1">
                 <Zap className="w-3 h-3 mr-1" />
                 Clause 6.1.2 & 6.1.3 Engine
               </span>
@@ -752,29 +752,29 @@ export const StatementOfApplicabilityModule: React.FC = () => {
         {/* Sync Status Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
           <div className="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700">
-            <div className="text-[10px] uppercase font-bold text-slate-400">Risk-SoA Alignment Index</div>
+            <div className="text-xs uppercase font-bold text-slate-400">Risk-SoA Alignment Index</div>
             <div className="text-2xl font-bold text-emerald-400 mt-0.5">
               {alignmentReport.alignmentPercentage}%
             </div>
-            <div className="text-[10px] text-slate-400 mt-0.5">Continuous conformance</div>
+            <div className="text-xs text-slate-400 mt-0.5">Continuous conformance</div>
           </div>
 
           <div className="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700">
-            <div className="text-[10px] uppercase font-bold text-slate-400">Active Risks Mapped</div>
+            <div className="text-xs uppercase font-bold text-slate-400">Active Risks Mapped</div>
             <div className="text-2xl font-bold text-white mt-0.5">{tenantRisks.length}</div>
-            <div className="text-[10px] text-slate-400 mt-0.5">From Clause 6.1.2 assessment</div>
+            <div className="text-xs text-slate-400 mt-0.5">From Clause 6.1.2 assessment</div>
           </div>
 
           <div className="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700">
-            <div className="text-[10px] uppercase font-bold text-slate-400">Mitigating Controls Mapped</div>
+            <div className="text-xs uppercase font-bold text-slate-400">Mitigating Controls Mapped</div>
             <div className="text-2xl font-bold text-indigo-400 mt-0.5">
               {alignmentReport.mappedControlsCount}
             </div>
-            <div className="text-[10px] text-slate-400 mt-0.5">Safeguards actively treating risks</div>
+            <div className="text-xs text-slate-400 mt-0.5">Safeguards actively treating risks</div>
           </div>
 
           <div className="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700">
-            <div className="text-[10px] uppercase font-bold text-slate-400">Detected Conflicts / Gaps</div>
+            <div className="text-xs uppercase font-bold text-slate-400">Detected Conflicts / Gaps</div>
             <div
               className={`text-2xl font-bold mt-0.5 ${
                 alignmentReport.conflicts.length > 0 ? 'text-amber-400' : 'text-emerald-400'
@@ -782,7 +782,7 @@ export const StatementOfApplicabilityModule: React.FC = () => {
             >
               {alignmentReport.conflicts.length}
             </div>
-            <div className="text-[10px] text-slate-400 mt-0.5">
+            <div className="text-xs text-slate-400 mt-0.5">
               {alignmentReport.conflicts.length === 0 ? 'Zero discrepancies' : 'Auto-remediable with Sync'}
             </div>
           </div>
@@ -799,7 +799,7 @@ export const StatementOfApplicabilityModule: React.FC = () => {
               </span>
             </div>
             {syncReport.changeLog.length > 0 && (
-              <ul className="list-disc list-inside text-[11px] text-emerald-300/90 pt-1 space-y-0.5">
+              <ul className="list-disc list-inside text-xs text-emerald-300/90 pt-1 space-y-0.5">
                 {syncReport.changeLog.slice(0, 3).map((log, lIdx) => (
                   <li key={lIdx}>{log}</li>
                 ))}
@@ -815,15 +815,15 @@ export const StatementOfApplicabilityModule: React.FC = () => {
       {/* KPI Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
-          <div className="text-[10px] uppercase font-bold text-slate-400">Total Annex A Controls</div>
+          <div className="text-xs uppercase font-bold text-slate-400">Total Annex A Controls</div>
           <div className="text-2xl font-black text-white">{totalControls}</div>
-          <div className="text-[11px] text-slate-400">ISO/IEC 27001:2022 Catalogue</div>
+          <div className="text-xs text-slate-400">ISO/IEC 27001:2022 Catalogue</div>
         </div>
 
         <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
-          <div className="text-[10px] uppercase font-bold text-slate-400">Applicable (In-Scope)</div>
+          <div className="text-xs uppercase font-bold text-slate-400">Applicable (In-Scope)</div>
           <div className="text-2xl font-black text-emerald-400">{applicableControls.length}</div>
-          <div className="text-[11px] text-slate-400">Active ISMS Safeguards</div>
+          <div className="text-xs text-slate-400">Active ISMS Safeguards</div>
         </div>
 
         <button
@@ -837,9 +837,9 @@ export const StatementOfApplicabilityModule: React.FC = () => {
           title="Click to toggle filter for all Excluded controls"
         >
           <div className="flex items-center justify-between">
-            <div className="text-[10px] uppercase font-bold text-slate-400">Justified Exclusions</div>
+            <div className="text-xs uppercase font-bold text-slate-400">Justified Exclusions</div>
             <span
-              className={`px-1.5 py-0.5 rounded text-[9px] font-mono font-bold border ${
+              className={`px-1.5 py-0.5 rounded text-xs font-mono font-bold border ${
                 exclusionDefenseStats.incompleteCount === 0
                   ? 'bg-emerald-950/80 text-emerald-300 border-emerald-800'
                   : 'bg-amber-950/80 text-amber-300 border-amber-800'
@@ -849,16 +849,16 @@ export const StatementOfApplicabilityModule: React.FC = () => {
             </span>
           </div>
           <div className="text-2xl font-black text-amber-400 mt-1">{excludedControls.length}</div>
-          <div className="text-[11px] text-slate-400 flex items-center justify-between pt-1 border-t border-slate-800/80 mt-1">
+          <div className="text-xs text-slate-400 flex items-center justify-between pt-1 border-t border-slate-800/80 mt-1">
             <span>{exclusionDefenseStats.completeCount}/{excludedControls.length} audit-defensible</span>
-            <span className="text-amber-400 font-bold text-[10px]">Filter →</span>
+            <span className="text-amber-400 font-bold text-xs">Filter →</span>
           </div>
         </button>
 
         <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
-          <div className="text-[10px] uppercase font-bold text-slate-400">Implementation Rate</div>
+          <div className="text-xs uppercase font-bold text-slate-400">Implementation Rate</div>
           <div className="text-2xl font-black text-indigo-400">{implementationPercentage}%</div>
-          <div className="text-[11px] text-slate-400">
+          <div className="text-xs text-slate-400">
             {implementedControls.length} of {applicableControls.length} Implemented
           </div>
         </div>
@@ -1000,7 +1000,7 @@ export const StatementOfApplicabilityModule: React.FC = () => {
       <div className="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-950 border-b border-slate-800 text-[10px] uppercase font-bold text-slate-400 tracking-wider">
+            <thead className="bg-slate-950 border-b border-slate-800 text-xs uppercase font-bold text-slate-400 tracking-wider">
               <tr>
                 <th className="p-3.5 pl-5">Code</th>
                 <th className="p-3.5">Annex A Control Title & Theme</th>
@@ -1035,7 +1035,7 @@ export const StatementOfApplicabilityModule: React.FC = () => {
                         <div className="font-bold text-white max-w-xs truncate" title={ctrl.title}>
                           {ctrl.title}
                         </div>
-                        <div className="text-[10px] text-slate-400 mt-0.5 flex flex-wrap items-center gap-1.5">
+                        <div className="text-xs text-slate-400 mt-0.5 flex flex-wrap items-center gap-1.5">
                           <span className="px-1.5 py-0.2 rounded bg-slate-800 text-slate-300">
                             {ctrl.category}
                           </span>
@@ -1046,14 +1046,14 @@ export const StatementOfApplicabilityModule: React.FC = () => {
                             </span>
                           )}
                           {meta?.iso2013Mapping && (
-                            <span className="text-[9px] text-slate-500 font-mono" title={`2013 Legacy: ${meta.iso2013Mapping}`}>
+                            <span className="text-xs text-slate-500 font-mono" title={`2013 Legacy: ${meta.iso2013Mapping}`}>
                               Prev: {meta.iso2013Mapping}
                             </span>
                           )}
                           {outdatedIssue && (
                             <button
                               onClick={() => setShowVerifierModal(true)}
-                              className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-950 text-amber-300 border border-amber-800 flex items-center gap-1 hover:bg-amber-900 transition"
+                              className="px-1.5 py-0.5 rounded text-xs font-bold bg-amber-950 text-amber-300 border border-amber-800 flex items-center gap-1 hover:bg-amber-900 transition"
                               title={outdatedIssue.invalidationReason}
                             >
                               <AlertTriangle className="w-3 h-3 text-amber-400" />
@@ -1065,7 +1065,7 @@ export const StatementOfApplicabilityModule: React.FC = () => {
 
                       <td className="p-3.5 text-center">
                         <span
-                          className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                          className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold border ${
                             ctrl.applicable
                               ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                               : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
@@ -1090,7 +1090,7 @@ export const StatementOfApplicabilityModule: React.FC = () => {
                                 handleUpdateControlStatus(ctrl.id, nextStatus);
                               }}
                               title="Click to cycle status (Implemented → Partially Implemented → Planned)"
-                              className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border transition hover:opacity-80 ${
+                              className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold border transition hover:opacity-80 ${
                                 isImp
                                   ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                                   : isPartial
@@ -1115,20 +1115,20 @@ export const StatementOfApplicabilityModule: React.FC = () => {
                             {mappedRisks.map(rCode => (
                               <span
                                 key={rCode}
-                                className="px-1.5 py-0.5 rounded bg-indigo-950/80 text-indigo-300 border border-indigo-800 font-mono text-[10px] font-bold"
+                                className="px-1.5 py-0.5 rounded bg-indigo-950/80 text-indigo-300 border border-indigo-800 font-mono text-xs font-bold"
                               >
                                 {rCode}
                               </span>
                             ))}
                           </div>
                         ) : (
-                          <span className="text-[11px] text-slate-500 italic">Baseline control</span>
+                          <span className="text-xs text-slate-500 italic">Baseline control</span>
                         )}
                       </td>
 
                       <td className="p-3.5 max-w-sm">
                         {outdatedIssue && (
-                          <div className="text-[10px] font-bold text-amber-400 mb-1.5 flex items-center gap-1">
+                          <div className="text-xs font-bold text-amber-400 mb-1.5 flex items-center gap-1">
                             <AlertTriangle className="w-3 h-3 text-amber-400 shrink-0" />
                             <span>Invalidated by {outdatedIssue.triggeringRisk.riskCode}</span>
                           </div>
@@ -1155,7 +1155,7 @@ export const StatementOfApplicabilityModule: React.FC = () => {
                                 <>
                                   <div className="flex items-center gap-1.5">
                                     <span
-                                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold border ${
+                                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold border ${
                                         isComplete
                                           ? 'bg-emerald-950/60 text-emerald-300 border-emerald-800'
                                           : 'bg-rose-950/60 text-rose-300 border-rose-800'
@@ -1175,7 +1175,7 @@ export const StatementOfApplicabilityModule: React.FC = () => {
                                     </span>
                                   </div>
 
-                                  <div className="grid grid-cols-1 gap-1 text-[10px] font-mono">
+                                  <div className="grid grid-cols-1 gap-1 text-xs font-mono">
                                     <div className="flex items-start gap-1 text-slate-300">
                                       <span className="text-indigo-400 font-bold shrink-0">1. Scope:</span>
                                       <span className="text-slate-300 truncate" title={scope || 'Missing'}>
@@ -1197,7 +1197,7 @@ export const StatementOfApplicabilityModule: React.FC = () => {
                                   </div>
 
                                   {cleanNarrative && (
-                                    <div className="text-[11px] text-slate-400 line-clamp-1 italic" title={cleanNarrative}>
+                                    <div className="text-xs text-slate-400 line-clamp-1 italic" title={cleanNarrative}>
                                       "{cleanNarrative}"
                                     </div>
                                   )}
@@ -1207,7 +1207,7 @@ export const StatementOfApplicabilityModule: React.FC = () => {
                           </div>
                         ) : (
                           <div
-                            className={`text-[11px] line-clamp-2 ${
+                            className={`text-xs line-clamp-2 ${
                               outdatedIssue ? 'text-amber-200/90 font-medium' : 'text-slate-300'
                             }`}
                             title={ctrl.justification}
@@ -1217,23 +1217,23 @@ export const StatementOfApplicabilityModule: React.FC = () => {
                         )}
                       </td>
 
-                      <td className="p-3.5 text-slate-400 text-[11px]">
+                      <td className="p-3.5 text-slate-400 text-xs">
                         <div className="text-white font-medium">
                           {ctrl.remediationOwner || ctrl.responsibleDepartment}
                         </div>
                         {ctrl.remediationOwner && (
-                          <div className="text-[10px] text-slate-400">
+                          <div className="text-xs text-slate-400">
                             {ctrl.responsibleDepartment}
                           </div>
                         )}
                         {ctrl.targetDate && (
-                          <div className="text-[10px] text-amber-400/90 font-mono flex items-center gap-1 mt-0.5">
+                          <div className="text-xs text-amber-400/90 font-mono flex items-center gap-1 mt-0.5">
                             <Clock className="w-2.5 h-2.5" />
                             <span>Due: {ctrl.targetDate}</span>
                           </div>
                         )}
                         {ctrl.implementationNotes && (
-                          <div className="text-[10px] text-emerald-400 flex items-center gap-1 mt-0.5" title={ctrl.implementationNotes}>
+                          <div className="text-xs text-emerald-400 flex items-center gap-1 mt-0.5" title={ctrl.implementationNotes}>
                             <FileText className="w-2.5 h-2.5 shrink-0" />
                             <span className="truncate max-w-[130px]">Notes logged</span>
                           </div>
@@ -1245,7 +1245,7 @@ export const StatementOfApplicabilityModule: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => handleOpenRemediationDrawer(ctrl)}
-                            className="px-2.5 py-1 rounded-lg bg-indigo-950/80 hover:bg-indigo-900 text-indigo-300 hover:text-white border border-indigo-800 font-semibold text-[11px] transition inline-flex items-center gap-1"
+                            className="px-2.5 py-1 rounded-lg bg-indigo-950/80 hover:bg-indigo-900 text-indigo-300 hover:text-white border border-indigo-800 font-semibold text-xs transition inline-flex items-center gap-1"
                             title="Open Compliance Remediation Planning, Notes & Owner Drawer"
                           >
                             <Calendar className="w-3 h-3 text-indigo-400" />
@@ -1254,7 +1254,7 @@ export const StatementOfApplicabilityModule: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => handleOpenWorkflowModal(ctrl)}
-                            className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white font-semibold text-[11px] transition"
+                            className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white font-semibold text-xs transition"
                             title="Edit Justification & Scope"
                           >
                             Justify
@@ -1344,12 +1344,12 @@ export const StatementOfApplicabilityModule: React.FC = () => {
                       >
                         <div className="font-bold flex items-center justify-between">
                           <span>{conf.type}</span>
-                          <span className="text-[10px] px-1.5 py-0.2 rounded bg-amber-900 font-mono">
+                          <span className="text-xs px-1.5 py-0.2 rounded bg-amber-900 font-mono">
                             {conf.riskCode || conf.controlCode}
                           </span>
                         </div>
-                        <div className="text-[11px] text-slate-300">{conf.description}</div>
-                        <div className="text-[10px] text-amber-400">
+                        <div className="text-xs text-slate-300">{conf.description}</div>
+                        <div className="text-xs text-amber-400">
                           Recommended Action: {conf.suggestedResolution}
                         </div>
                       </div>
@@ -1364,13 +1364,13 @@ export const StatementOfApplicabilityModule: React.FC = () => {
                   {tenantRisks.map(r => (
                     <div
                       key={r.id}
-                      className="p-2 rounded-lg bg-slate-950 border border-slate-800 flex items-center justify-between text-[11px]"
+                      className="p-2 rounded-lg bg-slate-950 border border-slate-800 flex items-center justify-between text-xs"
                     >
                       <div className="flex items-center space-x-2">
                         <span className="font-mono font-bold text-amber-400">{r.riskCode}</span>
                         <span className="text-white truncate max-w-xs">{r.title}</span>
                       </div>
-                      <div className="text-indigo-400 font-mono text-[10px]">
+                      <div className="text-indigo-400 font-mono text-xs">
                         {r.mitigationControl || 'No control'}
                       </div>
                     </div>

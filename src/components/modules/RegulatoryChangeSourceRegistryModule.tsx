@@ -139,7 +139,7 @@ export const RegulatoryChangeSourceRegistryModule: React.FC = () => {
                       <span className="px-2.5 py-0.5 rounded bg-rose-950 text-rose-300 font-mono text-xs font-bold border border-rose-800/60">
                         {notice.noticeNumber}
                       </span>
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold border ${
+                      <span className={`px-2 py-0.5 rounded text-xs font-bold border ${
                         notice.impactLevel === 'CRITICAL_IMMEDIATE_ACTION'
                           ? 'bg-rose-950 text-rose-300 border-rose-700'
                           : notice.impactLevel === 'HIGH_PLANNED_REMEDIATION'
@@ -179,7 +179,7 @@ export const RegulatoryChangeSourceRegistryModule: React.FC = () => {
                   </p>
 
                   <div className="bg-slate-950/60 p-3 rounded-lg border border-slate-800/80 text-xs space-y-1">
-                    <span className="text-rose-400 font-bold block uppercase text-[10px]">
+                    <span className="text-rose-400 font-bold block uppercase text-xs">
                       Required Tenant Action:
                     </span>
                     <p className="text-slate-200">
@@ -191,7 +191,7 @@ export const RegulatoryChangeSourceRegistryModule: React.FC = () => {
                     <div className="flex items-center gap-2 text-slate-400">
                       <span>Impacted Domains:</span>
                       {notice.impactedDomains.map(d => (
-                        <span key={d} className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px]">
+                        <span key={d} className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-xs">
                           {d}
                         </span>
                       ))}
@@ -232,7 +232,7 @@ export const RegulatoryChangeSourceRegistryModule: React.FC = () => {
                         {source.title}
                       </h3>
                     </div>
-                    <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 text-[10px] font-bold border border-emerald-800/60">
+                    <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 text-xs font-bold border border-emerald-800/60">
                       {source.status}
                     </span>
                   </div>
@@ -252,12 +252,12 @@ export const RegulatoryChangeSourceRegistryModule: React.FC = () => {
                     </div>
                     <div className="flex justify-between">
                       <span className="text-slate-500">SHA-256 Checksum:</span>
-                      <span className="text-slate-400 font-mono text-[10px] truncate max-w-[200px]">
+                      <span className="text-slate-400 font-mono text-xs truncate max-w-[200px]">
                         {source.checksumSHA256}
                       </span>
                     </div>
                     {source.officialEnforcementPenalties && (
-                      <div className="pt-2 text-[11px] text-amber-300/90 bg-amber-950/20 p-2 rounded border border-amber-900/40">
+                      <div className="pt-2 text-xs text-amber-300/90 bg-amber-950/20 p-2 rounded border border-amber-900/40">
                         <strong>Statutory Penalty Clause:</strong> {source.officialEnforcementPenalties}
                       </div>
                     )}
@@ -293,7 +293,7 @@ export const RegulatoryChangeSourceRegistryModule: React.FC = () => {
               <span className="w-3 h-3 rounded-full bg-rose-500 absolute -left-[31px] top-1" />
               <div className="flex items-center gap-2">
                 <span className="font-bold text-white text-sm">2024–2026: Cyber Resilience & AI Governance Addenda</span>
-                <span className="px-2 py-0.2 rounded bg-rose-950 text-rose-300 font-mono text-[10px]">CURRENT STANDARD</span>
+                <span className="px-2 py-0.2 rounded bg-rose-950 text-rose-300 font-mono text-xs">CURRENT STANDARD</span>
               </div>
               <p className="text-slate-300 leading-relaxed">
                 Supervisory focus on algorithmic trading model governance, post-quantum cryptographic roadmap, Endpoint Detection and Response (EDR) mandates on 100% of devices, and strict multi-cloud concentration risk management.

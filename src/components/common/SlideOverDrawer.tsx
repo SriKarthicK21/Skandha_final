@@ -144,7 +144,7 @@ export const SlideOverDrawer: React.FC = () => {
 
             <div className="min-w-0">
               <div className="flex items-center space-x-2">
-                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+                <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
                   {entityType}
                 </span>
                 <span className="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400">
@@ -231,14 +231,14 @@ export const SlideOverDrawer: React.FC = () => {
 
                 <div className="grid grid-cols-2 gap-3 text-xs pt-2 border-t border-slate-200 dark:border-slate-700/60">
                   <div>
-                    <span className="text-slate-400 block text-[11px]">Assigned Owner</span>
+                    <span className="text-slate-400 block text-xs">Assigned Owner</span>
                     <span className="font-semibold text-slate-900 dark:text-white flex items-center space-x-1 mt-0.5">
                       <User className="w-3.5 h-3.5 text-slate-400" />
                       <span>{resolvedData?.owner || resolvedData?.assignedOwner || 'CISO & Security Engineering'}</span>
                     </span>
                   </div>
                   <div>
-                    <span className="text-slate-400 block text-[11px]">Tenant Domain</span>
+                    <span className="text-slate-400 block text-xs">Tenant Domain</span>
                     <span className="font-semibold text-slate-900 dark:text-white flex items-center space-x-1 mt-0.5">
                       <Building2 className="w-3.5 h-3.5 text-slate-400" />
                       <span>{currentTenant?.name}</span>
@@ -265,19 +265,19 @@ export const SlideOverDrawer: React.FC = () => {
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                   <div className="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/30">
-                    <span className="text-[10px] font-bold text-blue-600 dark:text-blue-400 uppercase">ISO/IEC 27001:2022</span>
+                    <span className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase">ISO/IEC 27001:2022</span>
                     <p className="font-semibold text-slate-900 dark:text-white mt-0.5">Annex A.5.15 / Cl. 6.1.3</p>
                   </div>
                   <div className="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/30">
-                    <span className="text-[10px] font-bold text-purple-600 dark:text-purple-400 uppercase">MAS TRM 2021</span>
+                    <span className="text-xs font-bold text-purple-600 dark:text-purple-400 uppercase">MAS TRM 2021</span>
                     <p className="font-semibold text-slate-900 dark:text-white mt-0.5">Section 8.1 Access Management</p>
                   </div>
                   <div className="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/30">
-                    <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 uppercase">DPDP Act 2023</span>
+                    <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase">DPDP Act 2023</span>
                     <p className="font-semibold text-slate-900 dark:text-white mt-0.5">Section 8(5) Security Safeguards</p>
                   </div>
                   <div className="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/30">
-                    <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400 uppercase">SOC 2 Type II</span>
+                    <span className="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase">SOC 2 Type II</span>
                     <p className="font-semibold text-slate-900 dark:text-white mt-0.5">Common Criteria CC6.1 - CC6.3</p>
                   </div>
                 </div>
@@ -312,7 +312,7 @@ export const SlideOverDrawer: React.FC = () => {
                         <FileText className="w-4 h-4 text-emerald-500" />
                         <div>
                           <p className="text-xs font-bold text-slate-900 dark:text-white">{ev.title}</p>
-                          <span className="text-[10px] text-slate-400 font-mono">SHA-256: {(ev.sha256Hash || ev.auditHash || '').substring(0, 16)}...</span>
+                          <span className="text-xs text-slate-400 font-mono">SHA-256: {(ev.sha256Hash || ev.auditHash || '').substring(0, 16)}...</span>
                         </div>
                       </div>
                       <ChevronRight className="w-4 h-4 text-slate-400" />
@@ -335,7 +335,7 @@ export const SlideOverDrawer: React.FC = () => {
                   >
                     <div>
                       <p className="text-xs font-bold text-slate-900 dark:text-white">{risk.title}</p>
-                      <span className="text-[10px] text-amber-600 dark:text-amber-400 font-medium">Inherent: {risk.inherentScore} → Residual: {risk.residualScore}</span>
+                      <span className="text-xs text-amber-600 dark:text-amber-400 font-medium">Inherent: {risk.inherentScore} → Residual: {risk.residualScore}</span>
                     </div>
                     <ChevronRight className="w-4 h-4 text-slate-400" />
                   </div>
@@ -354,13 +354,13 @@ export const SlideOverDrawer: React.FC = () => {
                   </span>
                   <button
                     onClick={() => handleCopyHash(resolvedData?.contentSha256 || 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855')}
-                    className="text-[11px] font-semibold text-blue-600 dark:text-blue-400 flex items-center space-x-1 cursor-pointer"
+                    className="text-xs font-semibold text-blue-600 dark:text-blue-400 flex items-center space-x-1 cursor-pointer"
                   >
                     {copiedHash ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{copiedHash ? 'Copied' : 'Copy Hash'}</span>
                   </button>
                 </div>
-                <div className="font-mono text-[11px] bg-slate-900 text-slate-200 p-2.5 rounded-lg break-all border border-slate-800">
+                <div className="font-mono text-xs bg-slate-900 text-slate-200 p-2.5 rounded-lg break-all border border-slate-800">
                   {resolvedData?.contentSha256 || 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}
                 </div>
               </div>
@@ -375,14 +375,14 @@ export const SlideOverDrawer: React.FC = () => {
                     <Clock className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
                     <div>
                       <p className="font-semibold text-slate-900 dark:text-white">Control Verified Compliant</p>
-                      <span className="text-[10px] text-slate-400">By Lead Auditor on {new Date().toLocaleDateString()}</span>
+                      <span className="text-xs text-slate-400">By Lead Auditor on {new Date().toLocaleDateString()}</span>
                     </div>
                   </div>
                   <div className="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/40 flex items-start space-x-3">
                     <Lock className="w-4 h-4 text-blue-500 shrink-0 mt-0.5" />
                     <div>
                       <p className="font-semibold text-slate-900 dark:text-white">Baseline Locked & Indexed</p>
-                      <span className="text-[10px] text-slate-400">Recorded to WORM Ledger</span>
+                      <span className="text-xs text-slate-400">Recorded to WORM Ledger</span>
                     </div>
                   </div>
                 </div>

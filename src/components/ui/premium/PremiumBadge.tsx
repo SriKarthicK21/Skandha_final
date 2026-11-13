@@ -30,8 +30,8 @@ export const PremiumBadge: React.FC<PremiumBadgeProps> = ({
   ...props
 }) => {
   const sizeClasses = size === 'sm'
-    ? 'px-1.5 py-0.2 text-[9.5px] gap-1'
-    : 'px-2 py-0.5 text-[10.5px] gap-1.5';
+    ? 'px-1.5 py-0.2 text-xs gap-1'
+    : 'px-2 py-0.5 text-xs gap-1.5';
 
   const variantClasses = {
     success:

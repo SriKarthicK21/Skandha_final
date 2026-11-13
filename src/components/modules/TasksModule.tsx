@@ -406,7 +406,7 @@ export const TasksModule: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center space-x-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800">
+              <span className="text-xs font-bold uppercase tracking-wider text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800">
                 Action Items & Continuous Compliance
               </span>
               <span className="text-xs text-slate-400 font-mono">
@@ -462,7 +462,7 @@ export const TasksModule: React.FC = () => {
               <span className="text-2xl font-black font-mono text-emerald-400 leading-none block">
                 {overallStats.completionRate}%
               </span>
-              <span className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Completed</span>
+              <span className="text-xs text-slate-400 uppercase tracking-wider font-semibold">Completed</span>
             </div>
             <div className="h-8 w-px bg-slate-800" />
             <div className="text-left">
@@ -470,7 +470,7 @@ export const TasksModule: React.FC = () => {
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>{overallStats.completed} of {overallStats.total}</span>
               </div>
-              <span className="text-[10px] text-slate-400 block font-mono">
+              <span className="text-xs text-slate-400 block font-mono">
                 {overallStats.inProgress} in progress • {overallStats.toDo} pending
               </span>
             </div>
@@ -508,7 +508,7 @@ export const TasksModule: React.FC = () => {
           </div>
 
           {/* Progress Bar Micro Indicators / Legend */}
-          <div className="flex flex-wrap items-center justify-between text-[11px] text-slate-400 pt-1">
+          <div className="flex flex-wrap items-center justify-between text-xs text-slate-400 pt-1">
             <div className="flex items-center space-x-4">
               <span className="flex items-center space-x-1.5 font-medium">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0" />
@@ -527,7 +527,7 @@ export const TasksModule: React.FC = () => {
               </span>
             </div>
 
-            <div className="flex items-center space-x-2 text-[11px] text-slate-400 font-mono">
+            <div className="flex items-center space-x-2 text-xs text-slate-400 font-mono">
               <span className="inline-flex items-center space-x-1 text-sky-400">
                 <TrendingUp className="w-3.5 h-3.5" />
                 <span>Health: {overallStats.completionRate >= 70 ? 'Optimal' : overallStats.completionRate >= 40 ? 'Moderate' : 'Needs Action'}</span>
@@ -541,31 +541,31 @@ export const TasksModule: React.FC = () => {
         {/* Quick KPI Strip */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-4 border-t border-slate-800/80">
           <div className="bg-slate-950/50 p-3 rounded-xl border border-slate-800/60">
-            <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">Total Actions</span>
+            <span className="text-xs uppercase font-bold text-slate-400 block tracking-wider">Total Actions</span>
             <span className="text-lg font-black font-mono text-white mt-0.5 block">{overallStats.total} Tasks</span>
-            <span className="text-[10px] text-slate-500 font-mono">Across {plans.length} Audit Plans</span>
+            <span className="text-xs text-slate-500 font-mono">Across {plans.length} Audit Plans</span>
           </div>
 
           <div className="bg-slate-950/50 p-3 rounded-xl border border-slate-800/60">
-            <span className="text-[10px] uppercase font-bold text-emerald-400 block tracking-wider">Completed</span>
+            <span className="text-xs uppercase font-bold text-emerald-400 block tracking-wider">Completed</span>
             <span className="text-lg font-black font-mono text-emerald-400 mt-0.5 block">
               {overallStats.completed} <span className="text-xs font-normal text-slate-400">({overallStats.completionRate}%)</span>
             </span>
-            <span className="text-[10px] text-emerald-500/80 font-mono">Verified & Implemented</span>
+            <span className="text-xs text-emerald-500/80 font-mono">Verified & Implemented</span>
           </div>
 
           <div className="bg-slate-950/50 p-3 rounded-xl border border-slate-800/60">
-            <span className="text-[10px] uppercase font-bold text-amber-400 block tracking-wider">Under Remediation</span>
+            <span className="text-xs uppercase font-bold text-amber-400 block tracking-wider">Under Remediation</span>
             <span className="text-lg font-black font-mono text-amber-400 mt-0.5 block">
               {overallStats.inProgress} <span className="text-xs font-normal text-slate-400">({overallStats.inProgressRate}%)</span>
             </span>
-            <span className="text-[10px] text-amber-500/80 font-mono">In Active Execution</span>
+            <span className="text-xs text-amber-500/80 font-mono">In Active Execution</span>
           </div>
 
           <div className="bg-slate-950/50 p-3 rounded-xl border border-slate-800/60">
-            <span className="text-[10px] uppercase font-bold text-sky-400 block tracking-wider">Active Plans</span>
+            <span className="text-xs uppercase font-bold text-sky-400 block tracking-wider">Active Plans</span>
             <span className="text-lg font-black font-mono text-sky-300 mt-0.5 block">{plans.length} Plans</span>
-            <span className="text-[10px] text-slate-400 font-mono">ISO 27001, MAS, SOC 2, BCP</span>
+            <span className="text-xs text-slate-400 font-mono">ISO 27001, MAS, SOC 2, BCP</span>
           </div>
         </div>
       </div>
@@ -598,7 +598,7 @@ export const TasksModule: React.FC = () => {
           >
             <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-sky-950/80 text-sky-300 border border-sky-800/60">
+                <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-sky-950/80 text-sky-300 border border-sky-800/60">
                   Global Overview
                 </span>
                 <span className="text-xs font-mono font-bold text-slate-300">
@@ -606,14 +606,14 @@ export const TasksModule: React.FC = () => {
                 </span>
               </div>
               <h3 className="text-xs font-bold text-white mb-1">All Compliance Projects</h3>
-              <p className="text-[11px] text-slate-400 line-clamp-2">
+              <p className="text-xs text-slate-400 line-clamp-2">
                 Unified portfolio of compliance initiatives, external audit remediation, and policy reviews.
               </p>
             </div>
 
             {/* Visual Progress Bar for All Projects */}
             <div className="mt-3 pt-3 border-t border-slate-800/80 space-y-1.5">
-              <div className="flex justify-between items-center text-[11px] font-mono">
+              <div className="flex justify-between items-center text-xs font-mono">
                 <span className="text-slate-400">Overall Progress</span>
                 <span className="font-bold text-emerald-400">{overallStats.completionRate}%</span>
               </div>
@@ -646,7 +646,7 @@ export const TasksModule: React.FC = () => {
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
                     <span
-                      className={`text-[9.5px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${
+                      className={`text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${
                         plan.type === 'Audit Remediation Plan'
                           ? 'bg-rose-950/60 text-rose-300 border-rose-800/50'
                           : 'bg-indigo-950/60 text-indigo-300 border-indigo-800/50'
@@ -662,19 +662,19 @@ export const TasksModule: React.FC = () => {
                   <h3 className="text-xs font-bold text-white mb-1 line-clamp-1" title={plan.name}>
                     {plan.name}
                   </h3>
-                  <div className="flex items-center space-x-1.5 text-[10px] text-slate-400 mb-1">
+                  <div className="flex items-center space-x-1.5 text-xs text-slate-400 mb-1">
                     <span className="text-sky-400 font-semibold">{plan.framework}</span>
                     <span>•</span>
                     <span>Due: {plan.targetDate}</span>
                   </div>
-                  <p className="text-[10.5px] text-slate-400 line-clamp-2" title={plan.description}>
+                  <p className="text-xs text-slate-400 line-clamp-2" title={plan.description}>
                     {plan.description}
                   </p>
                 </div>
 
                 {/* DEDICATED VISUAL PROGRESS BAR FOR THIS PLAN */}
                 <div className="mt-3 pt-3 border-t border-slate-800/80 space-y-1.5">
-                  <div className="flex justify-between items-center text-[11px] font-mono">
+                  <div className="flex justify-between items-center text-xs font-mono">
                     <span className="text-slate-400">Plan Progress</span>
                     <span
                       className={`font-bold ${
@@ -704,7 +704,7 @@ export const TasksModule: React.FC = () => {
                       style={{ width: `${plan.percentage}%` }}
                     />
                   </div>
-                  <div className="flex justify-between text-[9.5px] text-slate-500 font-mono">
+                  <div className="flex justify-between text-xs text-slate-500 font-mono">
                     <span>{plan.inProgress} in progress</span>
                     <span>{plan.toDo} pending</span>
                   </div>
@@ -739,7 +739,7 @@ export const TasksModule: React.FC = () => {
               >
                 <span>{st}</span>
                 <span
-                  className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full ${
+                  className={`text-xs font-mono px-1.5 py-0.2 rounded-full ${
                     filterStatus === st ? 'bg-sky-700 text-white' : 'bg-slate-900 text-slate-400'
                   }`}
                 >
@@ -842,7 +842,7 @@ export const TasksModule: React.FC = () => {
                       {plan && (
                         <span
                           onClick={() => setSelectedProjectId(plan.id)}
-                          className="text-[9.5px] font-mono font-semibold px-2 py-0.2 rounded bg-sky-950 text-sky-300 border border-sky-800/60 hover:border-sky-600 cursor-pointer transition-colors"
+                          className="text-xs font-mono font-semibold px-2 py-0.2 rounded bg-sky-950 text-sky-300 border border-sky-800/60 hover:border-sky-600 cursor-pointer transition-colors"
                           title={`Part of ${plan.name} (${plan.framework})`}
                         >
                           {plan.framework}
@@ -851,10 +851,10 @@ export const TasksModule: React.FC = () => {
                     </div>
 
                     {t.notes && (
-                      <p className="text-[11px] text-slate-400 line-clamp-1 italic">{t.notes}</p>
+                      <p className="text-xs text-slate-400 line-clamp-1 italic">{t.notes}</p>
                     )}
 
-                    <div className="flex flex-wrap items-center gap-2 text-[10px] text-slate-400">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
                       <span className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-medium">
                         {t.category}
                       </span>
@@ -874,7 +874,7 @@ export const TasksModule: React.FC = () => {
                 {/* Right Column: Priority & Actions */}
                 <div className="flex items-center space-x-3 shrink-0">
                   <span
-                    className={`text-[10px] px-2.5 py-0.5 rounded-full font-bold border ${
+                    className={`text-xs px-2.5 py-0.5 rounded-full font-bold border ${
                       t.priority === 'High'
                         ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
                         : t.priority === 'Medium'
@@ -886,7 +886,7 @@ export const TasksModule: React.FC = () => {
                   </span>
 
                   <span
-                    className={`text-[10px] px-2 py-0.5 rounded-md font-mono font-bold ${
+                    className={`text-xs px-2 py-0.5 rounded-md font-mono font-bold ${
                       t.status === 'Completed'
                         ? 'bg-emerald-500/15 text-emerald-300'
                         : t.status === 'In Progress'

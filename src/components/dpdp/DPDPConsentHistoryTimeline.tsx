@@ -256,11 +256,11 @@ export const DPDPConsentHistoryTimeline: React.FC<DPDPConsentHistoryTimelineProp
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5 max-w-2xl">
             <div className="flex items-center space-x-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 uppercase tracking-wider flex items-center space-x-1">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 uppercase tracking-wider flex items-center space-x-1">
                 <Lock className="w-3 h-3 text-amber-400" />
                 <span>Section 6(10) Statutory Evidentiary Proof</span>
               </span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-slate-800 text-emerald-400 border border-emerald-500/30 flex items-center space-x-1">
+              <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-slate-800 text-emerald-400 border border-emerald-500/30 flex items-center space-x-1">
                 <ShieldCheck className="w-3 h-3" />
                 <span>SHA-256 Hash Chain: Active</span>
               </span>
@@ -310,38 +310,38 @@ export const DPDPConsentHistoryTimeline: React.FC<DPDPConsentHistoryTimelineProp
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 relative overflow-hidden">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] text-slate-400 font-medium">Immutable Chain Blocks</span>
+            <span className="text-xs text-slate-400 font-medium">Immutable Chain Blocks</span>
             <Layers className="w-4 h-4 text-amber-400" />
           </div>
           <div className="text-2xl font-bold font-mono text-white mt-1">{stats.total}</div>
-          <div className="text-[10px] text-slate-500 mt-0.5">Append-only audit events</div>
+          <div className="text-xs text-slate-500 mt-0.5">Append-only audit events</div>
         </div>
 
         <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 relative overflow-hidden">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] text-slate-400 font-medium">Affirmative Grants / Renewals</span>
+            <span className="text-xs text-slate-400 font-medium">Affirmative Grants / Renewals</span>
             <CheckCircle2 className="w-4 h-4 text-emerald-400" />
           </div>
           <div className="text-2xl font-bold font-mono text-emerald-400 mt-1">{stats.granted}</div>
-          <div className="text-[10px] text-emerald-500/70 mt-0.5">Sec 6(1) opt-in verifications</div>
+          <div className="text-xs text-emerald-500/70 mt-0.5">Sec 6(1) opt-in verifications</div>
         </div>
 
         <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 relative overflow-hidden">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] text-slate-400 font-medium">Statutory Withdrawals</span>
+            <span className="text-xs text-slate-400 font-medium">Statutory Withdrawals</span>
             <AlertCircle className="w-4 h-4 text-rose-400" />
           </div>
           <div className="text-2xl font-bold font-mono text-rose-400 mt-1">{stats.revoked}</div>
-          <div className="text-[10px] text-rose-500/70 mt-0.5">Sec 6(4) one-click revocations</div>
+          <div className="text-xs text-rose-500/70 mt-0.5">Sec 6(4) one-click revocations</div>
         </div>
 
         <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 relative overflow-hidden">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] text-slate-400 font-medium">Processor Webhooks</span>
+            <span className="text-xs text-slate-400 font-medium">Processor Webhooks</span>
             <Server className="w-4 h-4 text-purple-400" />
           </div>
           <div className="text-2xl font-bold font-mono text-purple-400 mt-1">{stats.notified}</div>
-          <div className="text-[10px] text-purple-400/70 mt-0.5">Sec 6(6) downstream stops</div>
+          <div className="text-xs text-purple-400/70 mt-0.5">Sec 6(6) downstream stops</div>
         </div>
       </div>
 
@@ -472,12 +472,12 @@ export const DPDPConsentHistoryTimeline: React.FC<DPDPConsentHistoryTimelineProp
                     {/* Header Row */}
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2.5">
                       <div className="flex items-center space-x-2 flex-wrap gap-y-1">
-                        <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badge.bg}`}>
+                        <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold border ${badge.bg}`}>
                           {badge.label}
                         </span>
                         <span className="font-mono text-xs font-bold text-amber-400">{evt.eventId}</span>
                         <span className="text-xs text-slate-400 font-mono">[{evt.consentVersion}]</span>
-                        <span className="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-slate-300 border border-slate-700">
+                        <span className="px-2 py-0.5 rounded text-xs bg-slate-800 text-slate-300 border border-slate-700">
                           {evt.statutoryClause}
                         </span>
                       </div>
@@ -490,7 +490,7 @@ export const DPDPConsentHistoryTimeline: React.FC<DPDPConsentHistoryTimelineProp
                         <button
                           type="button"
                           onClick={() => setInspectingEvent(evt)}
-                          className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold flex items-center space-x-1 cursor-pointer transition-colors"
+                          className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center space-x-1 cursor-pointer transition-colors"
                         >
                           <Eye className="w-3 h-3 text-amber-400" />
                           <span>Inspect Block</span>
@@ -506,11 +506,11 @@ export const DPDPConsentHistoryTimeline: React.FC<DPDPConsentHistoryTimelineProp
                           <strong className="text-white">{evt.principalName}</strong>
                           <span className="text-slate-400 font-mono">({evt.dataPrincipalId})</span>
                         </div>
-                        <div className="text-slate-400 text-[11px]">
+                        <div className="text-slate-400 text-xs">
                           Email: <span className="text-slate-300">{evt.principalEmail}</span> | Channel:{' '}
                           <span className="text-slate-300">{evt.channel}</span>
                         </div>
-                        <div className="text-slate-400 text-[11px]">
+                        <div className="text-slate-400 text-xs">
                           Notice Language Served:{' '}
                           <span className="font-medium text-amber-300">{evt.noticeLanguage}</span>
                         </div>
@@ -520,15 +520,15 @@ export const DPDPConsentHistoryTimeline: React.FC<DPDPConsentHistoryTimelineProp
                         <div className="text-slate-300 font-medium line-clamp-1">
                           Purpose: <span className="text-slate-100">{evt.processingPurpose}</span>
                         </div>
-                        <div className="text-[11px] text-slate-400">
+                        <div className="text-xs text-slate-400">
                           Actor:{' '}
                           <span className="text-slate-300 font-medium">
                             {evt.actor.name} ({evt.actor.type})
                           </span>{' '}
-                          <span className="font-mono text-[10px] text-slate-500">[{evt.actor.identifier}]</span>
+                          <span className="font-mono text-xs text-slate-500">[{evt.actor.identifier}]</span>
                         </div>
                         {evt.downstreamProcessorsNotified.length > 0 && (
-                          <div className="text-[11px] text-purple-300 flex items-center space-x-1">
+                          <div className="text-xs text-purple-300 flex items-center space-x-1">
                             <Server className="w-3 h-3 text-purple-400 shrink-0" />
                             <span>
                               Downstream Dispatched: {evt.downstreamProcessorsNotified.join(', ')}
@@ -545,7 +545,7 @@ export const DPDPConsentHistoryTimeline: React.FC<DPDPConsentHistoryTimelineProp
                     </div>
 
                     {/* Cryptographic Chain Integrity Strip */}
-                    <div className="pt-1 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[10px] font-mono text-slate-500 bg-slate-950/40 p-2 rounded-lg border border-slate-800/50">
+                    <div className="pt-1 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs font-mono text-slate-500 bg-slate-950/40 p-2 rounded-lg border border-slate-800/50">
                       <div className="flex items-center space-x-2 overflow-hidden">
                         <Hash className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                         <span className="text-slate-400">SHA-256 Proof:</span>
@@ -567,7 +567,7 @@ export const DPDPConsentHistoryTimeline: React.FC<DPDPConsentHistoryTimelineProp
                       <div className="flex items-center space-x-2">
                         <span className="text-slate-500">Prev Block:</span>
                         <span className="text-slate-400 truncate max-w-[120px]">{evt.previousBlockHash.substring(0, 18)}...</span>
-                        <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[9px] font-bold">
+                        <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-xs font-bold">
                           SEALED
                         </span>
                       </div>
@@ -585,7 +585,7 @@ export const DPDPConsentHistoryTimeline: React.FC<DPDPConsentHistoryTimelineProp
         <div className="rounded-xl border border-slate-800 bg-slate-900 overflow-hidden shadow-lg">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs text-slate-300">
-              <thead className="bg-slate-950 border-b border-slate-800 text-[11px] text-slate-400 uppercase tracking-wider font-semibold">
+              <thead className="bg-slate-950 border-b border-slate-800 text-xs text-slate-400 uppercase tracking-wider font-semibold">
                 <tr>
                   <th className="py-3 px-4">Event ID & Time</th>
                   <th className="py-3 px-4">Action Type</th>
@@ -610,36 +610,36 @@ export const DPDPConsentHistoryTimeline: React.FC<DPDPConsentHistoryTimelineProp
                       <tr key={evt.id} className="hover:bg-slate-800/40 transition-colors">
                         <td className="py-3 px-4">
                           <div className="font-mono font-bold text-amber-400">{evt.eventId}</div>
-                          <div className="text-[10px] text-slate-400">
+                          <div className="text-xs text-slate-400">
                             {new Date(evt.timestamp).toISOString().slice(0, 16).replace('T', ' ')} UTC
                           </div>
-                          <span className="text-[10px] font-mono text-slate-500">Ver: {evt.consentVersion}</span>
+                          <span className="text-xs font-mono text-slate-500">Ver: {evt.consentVersion}</span>
                         </td>
                         <td className="py-3 px-4">
-                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${badge.bg}`}>
+                          <span className={`px-2 py-0.5 rounded-full text-xs font-bold border ${badge.bg}`}>
                             {badge.label}
                           </span>
-                          <div className="text-[10px] text-slate-400 mt-1">{evt.statutoryClause}</div>
+                          <div className="text-xs text-slate-400 mt-1">{evt.statutoryClause}</div>
                         </td>
                         <td className="py-3 px-4">
                           <div className="font-semibold text-white">{evt.principalName}</div>
-                          <div className="font-mono text-[10px] text-slate-400">{evt.dataPrincipalId}</div>
-                          <div className="text-[10px] text-slate-500">{evt.principalEmail}</div>
+                          <div className="font-mono text-xs text-slate-400">{evt.dataPrincipalId}</div>
+                          <div className="text-xs text-slate-500">{evt.principalEmail}</div>
                         </td>
                         <td className="py-3 px-4 max-w-xs">
                           <div className="text-amber-300 font-medium">{evt.noticeLanguage}</div>
-                          <div className="text-slate-300 text-[11px] truncate" title={evt.processingPurpose}>
+                          <div className="text-slate-300 text-xs truncate" title={evt.processingPurpose}>
                             {evt.processingPurpose}
                           </div>
                         </td>
                         <td className="py-3 px-4">
                           <div className="text-slate-200 font-medium">{evt.actor.name}</div>
-                          <div className="text-[10px] text-slate-400">{evt.channel}</div>
-                          <div className="text-[9px] font-mono text-slate-500 truncate max-w-[130px]">
+                          <div className="text-xs text-slate-400">{evt.channel}</div>
+                          <div className="text-xs font-mono text-slate-500 truncate max-w-[130px]">
                             {evt.actor.identifier}
                           </div>
                         </td>
-                        <td className="py-3 px-4 font-mono text-[10px] text-slate-400 max-w-xs">
+                        <td className="py-3 px-4 font-mono text-xs text-slate-400 max-w-xs">
                           <div className="flex items-center space-x-1 truncate">
                             <span className="truncate">{evt.cryptographicProofHash.substring(0, 24)}...</span>
                             <button
@@ -655,7 +655,7 @@ export const DPDPConsentHistoryTimeline: React.FC<DPDPConsentHistoryTimelineProp
                               )}
                             </button>
                           </div>
-                          <div className="text-[9px] text-emerald-400 mt-0.5">SHA-256 Chain Intact</div>
+                          <div className="text-xs text-emerald-400 mt-0.5">SHA-256 Chain Intact</div>
                         </td>
                         <td className="py-3 px-4 text-right">
                           <button
@@ -727,7 +727,7 @@ export const DPDPConsentHistoryTimeline: React.FC<DPDPConsentHistoryTimelineProp
               {/* Hashes */}
               <div className="space-y-2">
                 <div>
-                  <div className="text-slate-400 text-[11px] mb-1 font-semibold flex items-center justify-between">
+                  <div className="text-slate-400 text-xs mb-1 font-semibold flex items-center justify-between">
                     <span>Block SHA-256 Digest:</span>
                     <button
                       type="button"
@@ -738,14 +738,14 @@ export const DPDPConsentHistoryTimeline: React.FC<DPDPConsentHistoryTimelineProp
                       <span>Copy</span>
                     </button>
                   </div>
-                  <div className="p-2.5 rounded-lg bg-slate-950 border border-emerald-500/30 font-mono text-[11px] text-emerald-300 break-all">
+                  <div className="p-2.5 rounded-lg bg-slate-950 border border-emerald-500/30 font-mono text-xs text-emerald-300 break-all">
                     {inspectingEvent.cryptographicProofHash}
                   </div>
                 </div>
 
                 <div>
-                  <div className="text-slate-400 text-[11px] mb-1 font-semibold">Previous Block Hash (Parent):</div>
-                  <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-800 font-mono text-[11px] text-slate-400 break-all">
+                  <div className="text-slate-400 text-xs mb-1 font-semibold">Previous Block Hash (Parent):</div>
+                  <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-800 font-mono text-xs text-slate-400 break-all">
                     {inspectingEvent.previousBlockHash}
                   </div>
                 </div>
@@ -753,14 +753,14 @@ export const DPDPConsentHistoryTimeline: React.FC<DPDPConsentHistoryTimelineProp
 
               {/* JSON Raw Dump */}
               <div>
-                <div className="text-slate-400 text-[11px] mb-1 font-semibold">Raw Canonical Audit Payload:</div>
-                <pre className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-[11px] font-mono text-slate-300 overflow-x-auto max-h-44">
+                <div className="text-slate-400 text-xs mb-1 font-semibold">Raw Canonical Audit Payload:</div>
+                <pre className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono text-slate-300 overflow-x-auto max-h-44">
                   {JSON.stringify(inspectingEvent, null, 2)}
                 </pre>
               </div>
 
               {/* Legal Declaration */}
-              <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-[11px] text-emerald-300 leading-relaxed">
+              <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300 leading-relaxed">
                 <strong>DPBI Evidentiary Seal:</strong> This log entry is cryptographically anchored to provide
                 tamper-evident proof of consent notice service and principal opt-in/withdrawal in accordance with Rule 4
                 and Section 6(10) of the DPDP Act 2023.
@@ -896,7 +896,7 @@ export const DPDPConsentHistoryTimeline: React.FC<DPDPConsentHistoryTimelineProp
                 />
               </div>
 
-              <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-300">
+              <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-xs text-amber-300">
                 Appending this event will compute a new SHA-256 block hash linked to the previous block in the ledger.
               </div>
 

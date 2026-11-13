@@ -192,7 +192,7 @@ export const AddOrganizationModal: React.FC<AddOrganizationModalProps> = ({
                   <h3 className="text-sm sm:text-base font-bold tracking-tight truncate">
                     Register Enterprise Organization
                   </h3>
-                  <span className="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                  <span className="hidden sm:inline-flex px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
                     Multi-Tenant
                   </span>
                 </div>
@@ -206,7 +206,7 @@ export const AddOrganizationModal: React.FC<AddOrganizationModalProps> = ({
               <button
                 type="button"
                 onClick={fillSampleData}
-                className="hidden sm:flex items-center space-x-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-indigo-500/30 text-indigo-400 hover:bg-indigo-500/10 transition cursor-pointer"
+                className="hidden sm:flex items-center space-x-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border border-indigo-500/30 text-indigo-400 hover:bg-indigo-500/10 transition cursor-pointer"
                 title="Populate test data"
               >
                 <Sparkles className="w-3 h-3" />
@@ -350,7 +350,7 @@ export const AddOrganizationModal: React.FC<AddOrganizationModalProps> = ({
                   Mandated Compliance Frameworks{' '}
                   <span className="text-indigo-400">({selectedFrameworks.length} selected)</span>
                 </label>
-                <span className="text-[10px] text-slate-400">Click to toggle frameworks</span>
+                <span className="text-xs text-slate-400">Click to toggle frameworks</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {AVAILABLE_FRAMEWORKS.map(fw => {
@@ -398,7 +398,7 @@ export const AddOrganizationModal: React.FC<AddOrganizationModalProps> = ({
 
             {/* Zero Fake Data Protocol Callout */}
             <div
-              className={`p-3.5 rounded-xl border text-[11px] space-y-1 ${
+              className={`p-3.5 rounded-xl border text-xs space-y-1 ${
                 isLight
                   ? 'bg-amber-50 border-amber-200 text-amber-900'
                   : 'bg-amber-500/5 border-amber-500/20 text-amber-300/90'

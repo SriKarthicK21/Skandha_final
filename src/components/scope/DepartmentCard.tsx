@@ -67,7 +67,7 @@ export const DepartmentCard: React.FC<DepartmentCardProps> = ({
         <div className="flex items-start justify-between gap-3">
           <div className="space-y-1 min-w-0">
             <span
-              className={`inline-block px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider border ${getCategoryBadgeClass(
+              className={`inline-block px-2 py-0.5 rounded text-xs font-semibold uppercase tracking-wider border ${getCategoryBadgeClass(
                 department.category
               )}`}
             >
@@ -82,7 +82,7 @@ export const DepartmentCard: React.FC<DepartmentCardProps> = ({
           <button
             type="button"
             onClick={() => onToggleInScope(department.id)}
-            className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border flex items-center space-x-1.5 shrink-0 transition ${
+            className={`px-2.5 py-1 rounded-full text-xs font-semibold border flex items-center space-x-1.5 shrink-0 transition ${
               isInScope
                 ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/25'
                 : 'bg-slate-800 text-slate-400 border-slate-700 hover:bg-slate-700 hover:text-slate-300'
@@ -107,7 +107,7 @@ export const DepartmentCard: React.FC<DepartmentCardProps> = ({
               {department.leadOwner || 'Department Lead'}
             </span>
             {department.leadEmail && (
-              <span className="text-slate-400 truncate text-[11px]">({department.leadEmail})</span>
+              <span className="text-slate-400 truncate text-xs">({department.leadEmail})</span>
             )}
           </div>
 
@@ -128,20 +128,20 @@ export const DepartmentCard: React.FC<DepartmentCardProps> = ({
         {/* Core Processes Chips */}
         {coreProcesses.length > 0 && (
           <div className="space-y-1 pt-1">
-            <span className="text-[11px] font-medium uppercase tracking-wider text-slate-400 block">
+            <span className="text-xs font-medium uppercase tracking-wider text-slate-400 block">
               Core In-Scope Processes
             </span>
             <div className="flex flex-wrap gap-1.5">
               {coreProcesses.slice(0, 3).map(proc => (
                 <span
                   key={proc}
-                  className="px-2 py-0.5 rounded-md bg-skanda-primary text-[11px] text-slate-300 border border-skanda"
+                  className="px-2 py-0.5 rounded-md bg-skanda-primary text-xs text-slate-300 border border-skanda"
                 >
                   {proc}
                 </span>
               ))}
               {coreProcesses.length > 3 && (
-                <span className="px-1.5 py-0.5 rounded-md bg-skanda-primary text-[11px] text-slate-400 border border-skanda">
+                <span className="px-1.5 py-0.5 rounded-md bg-skanda-primary text-xs text-slate-400 border border-skanda">
                   +{coreProcesses.length - 3} more
                 </span>
               )}
@@ -152,7 +152,7 @@ export const DepartmentCard: React.FC<DepartmentCardProps> = ({
         {/* Systems & Data Classification */}
         <div className="pt-2 border-t border-skanda/80 grid grid-cols-2 gap-2 text-[12px]">
           <div className="space-y-1">
-            <span className="text-[11px] font-medium text-slate-400 block">Assets / Systems</span>
+            <span className="text-xs font-medium text-slate-400 block">Assets / Systems</span>
             <div className="flex items-center space-x-1 text-slate-200">
               <Server className="w-3.5 h-3.5 text-sky-400 shrink-0" />
               <span className="font-semibold">{criticalAssets.length} systems</span>
@@ -160,7 +160,7 @@ export const DepartmentCard: React.FC<DepartmentCardProps> = ({
           </div>
 
           <div className="space-y-1">
-            <span className="text-[11px] font-medium text-slate-400 block">Annex A Controls</span>
+            <span className="text-xs font-medium text-slate-400 block">Annex A Controls</span>
             <div className="flex items-center space-x-1 text-emerald-400">
               <Shield className="w-3.5 h-3.5 shrink-0" />
               <span className="font-semibold">{annexCount} mapped</span>
@@ -170,11 +170,11 @@ export const DepartmentCard: React.FC<DepartmentCardProps> = ({
 
         {/* Data Classifications */}
         <div className="flex flex-wrap items-center gap-1.5 pt-1">
-          <span className="text-[11px] text-slate-400">Data:</span>
+          <span className="text-xs text-slate-400">Data:</span>
           {classifications.map(c => (
             <span
               key={c}
-              className={`px-1.5 py-0.2 rounded text-[10px] font-medium border ${
+              className={`px-1.5 py-0.2 rounded text-xs font-medium border ${
                 c.toLowerCase().includes('restricted') || c.toLowerCase().includes('confidential')
                   ? 'bg-rose-500/10 text-rose-300 border-rose-500/25'
                   : 'bg-slate-800 text-slate-300 border-slate-700'

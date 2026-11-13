@@ -475,7 +475,7 @@ export const AuditorNetworkCongestionModal: React.FC<AuditorNetworkCongestionMod
                 <h3 className="text-base sm:text-lg font-bold font-mono tracking-tight">
                   Auditor Network Congestion & Telemetry Jitter Inspector
                 </h3>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
+                <span className="text-xs font-mono px-2 py-0.5 rounded-full font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
                   ISO 27001 A.8.20 / SOC 2 CC6.6
                 </span>
               </div>
@@ -515,7 +515,7 @@ export const AuditorNetworkCongestionModal: React.FC<AuditorNetworkCongestionMod
           {/* Top Key Performance Indicator Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
-              <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400 uppercase font-semibold">
+              <span className="text-xs font-mono text-slate-500 dark:text-slate-400 uppercase font-semibold">
                 Average Latency (RTT)
               </span>
               <div className="flex items-baseline space-x-1.5 mt-1">
@@ -524,11 +524,11 @@ export const AuditorNetworkCongestionModal: React.FC<AuditorNetworkCongestionMod
                 </span>
                 <span className="text-xs font-mono text-slate-500">ms</span>
               </div>
-              <span className="text-[10px] font-mono text-slate-400">SLA ceiling: &lt;25ms</span>
+              <span className="text-xs font-mono text-slate-400">SLA ceiling: &lt;25ms</span>
             </div>
 
             <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
-              <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400 uppercase font-semibold">
+              <span className="text-xs font-mono text-slate-500 dark:text-slate-400 uppercase font-semibold">
                 Stream Jitter Variance
               </span>
               <div className="flex items-baseline space-x-1.5 mt-1">
@@ -537,11 +537,11 @@ export const AuditorNetworkCongestionModal: React.FC<AuditorNetworkCongestionMod
                 </span>
                 <span className="text-xs font-mono text-slate-500">ms</span>
               </div>
-              <span className="text-[10px] font-mono text-emerald-500 font-semibold">Nominal stability</span>
+              <span className="text-xs font-mono text-emerald-500 font-semibold">Nominal stability</span>
             </div>
 
             <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
-              <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400 uppercase font-semibold">
+              <span className="text-xs font-mono text-slate-500 dark:text-slate-400 uppercase font-semibold">
                 P95 Max Latency
               </span>
               <div className="flex items-baseline space-x-1.5 mt-1">
@@ -552,11 +552,11 @@ export const AuditorNetworkCongestionModal: React.FC<AuditorNetworkCongestionMod
                 </span>
                 <span className="text-xs font-mono text-slate-500">ms</span>
               </div>
-              <span className="text-[10px] font-mono text-slate-400">Peak: {metrics.maxLatency}ms</span>
+              <span className="text-xs font-mono text-slate-400">Peak: {metrics.maxLatency}ms</span>
             </div>
 
             <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
-              <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400 uppercase font-semibold">
+              <span className="text-xs font-mono text-slate-500 dark:text-slate-400 uppercase font-semibold">
                 Congestion Health Score
               </span>
               <div className="flex items-baseline space-x-1.5 mt-1">
@@ -565,7 +565,7 @@ export const AuditorNetworkCongestionModal: React.FC<AuditorNetworkCongestionMod
                 </span>
                 <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">Grade A+</span>
               </div>
-              <span className="text-[10px] font-mono text-slate-400">0 dropped packets</span>
+              <span className="text-xs font-mono text-slate-400">0 dropped packets</span>
             </div>
           </div>
 
@@ -576,13 +576,13 @@ export const AuditorNetworkCongestionModal: React.FC<AuditorNetworkCongestionMod
                 <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                   D3 Telemetry Latency & Jitter Time-Series (Last 60 Seconds)
                 </h4>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   Visualizes transport packet arrival delay variance. Peaks exceeding the 25ms threshold trigger buffer queue isolation.
                 </p>
               </div>
 
               {/* Metric filter switches */}
-              <div className="flex items-center space-x-1 p-1 rounded-lg bg-slate-200/70 dark:bg-slate-800 text-[11px] font-mono self-start sm:self-auto">
+              <div className="flex items-center space-x-1 p-1 rounded-lg bg-slate-200/70 dark:bg-slate-800 text-xs font-mono self-start sm:self-auto">
                 <button
                   type="button"
                   onClick={() => setSelectedMetric('both')}
@@ -625,7 +625,7 @@ export const AuditorNetworkCongestionModal: React.FC<AuditorNetworkCongestionMod
             </div>
 
             {/* Chart Legend */}
-            <div className="flex flex-wrap items-center justify-between text-[10px] font-mono pt-2 border-t border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+            <div className="flex flex-wrap items-center justify-between text-xs font-mono pt-2 border-t border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
               <div className="flex items-center space-x-4">
                 <span className="flex items-center space-x-1.5">
                   <span className="w-3 h-0.5 bg-emerald-500 rounded-full" />
@@ -655,7 +655,7 @@ export const AuditorNetworkCongestionModal: React.FC<AuditorNetworkCongestionMod
                 Individual Stream Ingress Health Breakdown
               </h4>
 
-              <div className="flex items-center space-x-2 text-[10px] font-mono">
+              <div className="flex items-center space-x-2 text-xs font-mono">
                 <button
                   type="button"
                   onClick={() => setActiveFilter('all')}
@@ -683,7 +683,7 @@ export const AuditorNetworkCongestionModal: React.FC<AuditorNetworkCongestionMod
 
             <div className="rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
               <table className="w-full text-left text-xs font-mono">
-                <thead className="bg-slate-100 dark:bg-slate-800/80 text-[10px] text-slate-500 dark:text-slate-400 uppercase">
+                <thead className="bg-slate-100 dark:bg-slate-800/80 text-xs text-slate-500 dark:text-slate-400 uppercase">
                   <tr>
                     <th className="p-2.5">Telemetry Source</th>
                     <th className="p-2.5">Category</th>
@@ -704,7 +704,7 @@ export const AuditorNetworkCongestionModal: React.FC<AuditorNetworkCongestionMod
                         <Server className="w-3.5 h-3.5 text-slate-400" />
                         <span>{c.name}</span>
                       </td>
-                      <td className="p-2.5 text-slate-500 dark:text-slate-400 text-[11px]">
+                      <td className="p-2.5 text-slate-500 dark:text-slate-400 text-xs">
                         {c.category}
                       </td>
                       <td className="p-2.5 font-bold">
@@ -723,7 +723,7 @@ export const AuditorNetworkCongestionModal: React.FC<AuditorNetworkCongestionMod
                       </td>
                       <td className="p-2.5 text-right">
                         <span
-                          className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                          className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold ${
                             c.status === 'OPTIMAL'
                               ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
                               : c.status === 'ELEVATED'

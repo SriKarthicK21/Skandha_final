@@ -118,10 +118,10 @@ export const BrandGuardThreatClusters: React.FC<BrandGuardThreatClustersProps> =
                 <h3 className={`text-base font-bold ${theme === 'light' ? 'text-slate-900' : 'text-slate-100'}`}>
                   Threat Actor Infrastructure Clustering & ASN Fingerprinting
                 </h3>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
                   {activeClustersCount} Active Campaigns
                 </span>
-                <span className={`px-2 py-0.5 rounded text-[10px] font-mono border ${
+                <span className={`px-2 py-0.5 rounded text-xs font-mono border ${
                   theme === 'light' ? 'bg-slate-100 text-slate-700 border-slate-200' : 'bg-slate-800 text-slate-300 border-slate-700'
                 }`}>
                   ISO 27001 A.5.20 / SOC 2 CC7.4
@@ -135,7 +135,7 @@ export const BrandGuardThreatClusters: React.FC<BrandGuardThreatClustersProps> =
 
           <div className="flex items-center space-x-3 shrink-0">
             <div className="text-right hidden sm:block">
-              <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Correlated Rogue Domains</span>
+              <span className="text-xs text-slate-400 font-bold uppercase tracking-wider block">Correlated Rogue Domains</span>
               <span className="text-sm font-mono font-bold text-rose-400">{totalCampaignDomains} Domains Fingerprinted</span>
             </div>
 
@@ -155,23 +155,23 @@ export const BrandGuardThreatClusters: React.FC<BrandGuardThreatClustersProps> =
           theme === 'light' ? 'border-slate-200' : 'border-slate-800'
         }`}>
           <div>
-            <span className="text-slate-400 block text-[10px] uppercase font-bold tracking-wider">Fingerprinted Clusters</span>
+            <span className="text-slate-400 block text-xs uppercase font-bold tracking-wider">Fingerprinted Clusters</span>
             <span className={`text-lg font-black mt-0.5 block ${theme === 'light' ? 'text-slate-900' : 'text-slate-200'}`}>
               {clusters.length} Campaigns
             </span>
           </div>
           <div>
-            <span className="text-slate-400 block text-[10px] uppercase font-bold tracking-wider">Correlated Domains</span>
+            <span className="text-slate-400 block text-xs uppercase font-bold tracking-wider">Correlated Domains</span>
             <span className="text-lg font-black text-rose-500 mt-0.5 block">{totalCampaignDomains} Target Sites</span>
           </div>
           <div>
-            <span className="text-slate-400 block text-[10px] uppercase font-bold tracking-wider">Host & ASN Diversity</span>
+            <span className="text-slate-400 block text-xs uppercase font-bold tracking-wider">Host & ASN Diversity</span>
             <span className="text-lg font-black text-indigo-400 mt-0.5 block">
               {new Set(clusters.map(c => c.commonAsn)).size} Autonomous Systems
             </span>
           </div>
           <div>
-            <span className="text-slate-400 block text-[10px] uppercase font-bold tracking-wider">Mitigation Capability</span>
+            <span className="text-slate-400 block text-xs uppercase font-bold tracking-wider">Mitigation Capability</span>
             <span className="text-lg font-black text-emerald-400 mt-0.5 block">1-Click Unified Takedown</span>
           </div>
         </div>
@@ -209,7 +209,7 @@ export const BrandGuardThreatClusters: React.FC<BrandGuardThreatClustersProps> =
                         {cluster.clusterName}
                       </span>
                       <span
-                        className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                        className={`text-xs font-bold px-2 py-0.5 rounded-full border ${
                           cluster.campaignConfidence >= 90
                             ? 'bg-rose-500/20 text-rose-400 border-rose-500/30'
                             : 'bg-amber-500/20 text-amber-400 border-amber-500/30'
@@ -221,7 +221,7 @@ export const BrandGuardThreatClusters: React.FC<BrandGuardThreatClustersProps> =
 
                     <p className="text-xs text-slate-400 line-clamp-1">{cluster.attackVector}</p>
 
-                    <div className="pt-1 flex items-center space-x-2 text-[11px] font-mono text-indigo-400 flex-wrap gap-y-1">
+                    <div className="pt-1 flex items-center space-x-2 text-xs font-mono text-indigo-400 flex-wrap gap-y-1">
                       <span>{cluster.commonAsn}</span>
                       <span className="text-slate-400">•</span>
                       <span className="text-slate-400">{cluster.commonAsnOrg}</span>
@@ -234,7 +234,7 @@ export const BrandGuardThreatClusters: React.FC<BrandGuardThreatClustersProps> =
                     }`}>
                       {cluster.domains.length}
                     </span>
-                    <span className="text-[10px] text-slate-400 block mt-1">
+                    <span className="text-xs text-slate-400 block mt-1">
                       {cluster.clusterStatus === 'BATCH_DISPATCHED' ? 'Takedown Sent' : 'Active'}
                     </span>
                   </div>
@@ -300,24 +300,24 @@ export const BrandGuardThreatClusters: React.FC<BrandGuardThreatClustersProps> =
                 <div className={`p-3 rounded-xl border ${
                   theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/70 border-slate-800'
                 }`}>
-                  <span className="text-slate-400 block text-[10px] uppercase font-bold tracking-wider">
+                  <span className="text-slate-400 block text-xs uppercase font-bold tracking-wider">
                     ASN Fingerprint
                   </span>
                   <span className="font-mono font-bold text-indigo-400 text-sm block mt-1">
                     {selectedCluster.commonAsn}
                   </span>
-                  <span className="text-[11px] text-slate-400">{selectedCluster.commonAsnOrg}</span>
+                  <span className="text-xs text-slate-400">{selectedCluster.commonAsnOrg}</span>
                 </div>
 
                 <div className={`p-3 rounded-xl border ${
                   theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/70 border-slate-800'
                 }`}>
-                  <span className="text-slate-400 block text-[10px] uppercase font-bold tracking-wider">
+                  <span className="text-slate-400 block text-xs uppercase font-bold tracking-wider">
                     Shared Name Servers
                   </span>
                   <div className="mt-1 space-y-0.5">
                     {selectedCluster.commonNameServers.map((ns, i) => (
-                      <span key={i} className={`font-mono block text-[11px] truncate ${
+                      <span key={i} className={`font-mono block text-xs truncate ${
                         theme === 'light' ? 'text-slate-700' : 'text-slate-300'
                       }`}>
                         {ns}
@@ -329,10 +329,10 @@ export const BrandGuardThreatClusters: React.FC<BrandGuardThreatClustersProps> =
                 <div className={`p-3 rounded-xl border ${
                   theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/70 border-slate-800'
                 }`}>
-                  <span className="text-slate-400 block text-[10px] uppercase font-bold tracking-wider">
+                  <span className="text-slate-400 block text-xs uppercase font-bold tracking-wider">
                     SSL Cert Fingerprint
                   </span>
-                  <span className={`font-mono block text-[11px] mt-1 break-all ${
+                  <span className={`font-mono block text-xs mt-1 break-all ${
                     theme === 'light' ? 'text-slate-700' : 'text-slate-300'
                   }`}>
                     {selectedCluster.commonSslFingerprint || "Not Fingerprinted (Dynamic Let's Encrypt)"}
@@ -367,18 +367,18 @@ export const BrandGuardThreatClusters: React.FC<BrandGuardThreatClustersProps> =
                           }`}>
                             {dom}
                           </span>
-                          <span className="text-[10px] text-slate-400">
+                          <span className="text-xs text-slate-400">
                             Subnet: {selectedCluster.commonSubnet}
                           </span>
                         </div>
                       </div>
 
                       <div className="flex items-center space-x-3 shrink-0">
-                        <span className="font-mono text-slate-400 text-[11px]">{selectedCluster.commonSubnet}</span>
+                        <span className="font-mono text-slate-400 text-xs">{selectedCluster.commonSubnet}</span>
                         {onInspectEmail && (
                           <button
                             onClick={() => onInspectEmail(dom)}
-                            className={`px-2 py-1 rounded text-indigo-400 text-[10px] font-semibold border ${
+                            className={`px-2 py-1 rounded text-indigo-400 text-xs font-semibold border ${
                               theme === 'light'
                                 ? 'bg-white hover:bg-slate-100 border-slate-200'
                                 : 'bg-slate-800 hover:bg-slate-700 border-slate-700'
@@ -403,9 +403,9 @@ export const BrandGuardThreatClusters: React.FC<BrandGuardThreatClustersProps> =
                     <FileText className="w-3.5 h-3.5 text-indigo-400" />
                     <span>Unified Upstream Carrier Takedown Payload:</span>
                   </div>
-                  <span className="text-[10px] text-slate-400">RFC 2142 Abuse Notice</span>
+                  <span className="text-xs text-slate-400">RFC 2142 Abuse Notice</span>
                 </div>
-                <div className={`text-[11px] leading-relaxed p-2.5 rounded-lg border ${
+                <div className={`text-xs leading-relaxed p-2.5 rounded-lg border ${
                   theme === 'light'
                     ? 'bg-white border-slate-200 text-slate-700'
                     : 'bg-black/40 border-slate-800/80 text-slate-400'

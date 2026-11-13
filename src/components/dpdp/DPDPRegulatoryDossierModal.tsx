@@ -73,7 +73,7 @@ export const DPDPRegulatoryDossierModal: React.FC<DPDPRegulatoryDossierModalProp
           {/* Official Letterhead */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
             <div>
-              <span className="px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 font-bold uppercase tracking-wider text-[10px] border border-amber-500/30">
+              <span className="px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 font-bold uppercase tracking-wider text-xs border border-amber-500/30">
                 STATUTORY REGULATORY ATTESTATION
               </span>
               <h1 className="text-xl font-black text-white mt-2">
@@ -84,7 +84,7 @@ export const DPDPRegulatoryDossierModal: React.FC<DPDPRegulatoryDossierModalProp
               </div>
             </div>
 
-            <div className="text-right font-mono text-[11px] text-slate-400 space-y-0.5">
+            <div className="text-right font-mono text-xs text-slate-400 space-y-0.5">
               <div>Date of Dossier: <span className="text-white font-bold">{generationTimestamp.split('T')[0]}</span></div>
               <div>Jurisdiction: Republic of India</div>
               <div>Governing Authority: DPBI / MeitY</div>
@@ -98,27 +98,27 @@ export const DPDPRegulatoryDossierModal: React.FC<DPDPRegulatoryDossierModalProp
             </h3>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-center">
-                <span className="text-[10px] text-slate-400 uppercase font-bold">Overall Conformance</span>
+                <span className="text-xs text-slate-400 uppercase font-bold">Overall Conformance</span>
                 <div className="text-2xl font-black text-emerald-400 mt-1">{compliancePercentage}%</div>
-                <span className="text-[10px] text-emerald-500/90">{compliantClauses} of 44 Clauses</span>
+                <span className="text-xs text-emerald-500/90">{compliantClauses} of 44 Clauses</span>
               </div>
 
               <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-center">
-                <span className="text-[10px] text-slate-400 uppercase font-bold">Grievance SLA (Sec 13)</span>
+                <span className="text-xs text-slate-400 uppercase font-bold">Grievance SLA (Sec 13)</span>
                 <div className="text-2xl font-black text-white mt-1">100%</div>
-                <span className="text-[10px] text-slate-400">&lt; 30 Day Statutory Window</span>
+                <span className="text-xs text-slate-400">&lt; 30 Day Statutory Window</span>
               </div>
 
               <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-center">
-                <span className="text-[10px] text-slate-400 uppercase font-bold">Child Safeguards (Sec 9)</span>
+                <span className="text-xs text-slate-400 uppercase font-bold">Child Safeguards (Sec 9)</span>
                 <div className="text-2xl font-black text-rose-400 mt-1">Active</div>
-                <span className="text-[10px] text-rose-300">VPC & Zero Tracking</span>
+                <span className="text-xs text-rose-300">VPC & Zero Tracking</span>
               </div>
 
               <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-center">
-                <span className="text-[10px] text-slate-400 uppercase font-bold">Breach SLA (Sec 8.6)</span>
+                <span className="text-xs text-slate-400 uppercase font-bold">Breach SLA (Sec 8.6)</span>
                 <div className="text-2xl font-black text-amber-400 mt-1">3h 30m</div>
-                <span className="text-[10px] text-amber-400/80">Well Under 6h Mandate</span>
+                <span className="text-xs text-amber-400/80">Well Under 6h Mandate</span>
               </div>
             </div>
           </div>
@@ -135,7 +135,7 @@ export const DPDPRegulatoryDossierModal: React.FC<DPDPRegulatoryDossierModalProp
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   <span>Section 5 & 6: Notice, Multilingual Consent & Registered Consent Manager Interoperability</span>
                 </div>
-                <p className="text-slate-300 text-[11px]">
+                <p className="text-slate-300 text-xs">
                   All processing notices are dynamically rendered in English and the 22 Eighth Schedule Indian languages. Machine-readable Consent Artifacts conform with MeitY / Sahamati open API standards.
                 </p>
               </div>
@@ -145,7 +145,7 @@ export const DPDPRegulatoryDossierModal: React.FC<DPDPRegulatoryDossierModalProp
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   <span>Section 8(7) & 12(3): Automated Erasure Cascade with Statutory Legal Hold Preservation</span>
                 </div>
-                <p className="text-slate-300 text-[11px]">
+                <p className="text-slate-300 text-xs">
                   Upon consent revocation or purpose conclusion, deletion is cascaded across all downstream processors (AWS, Snowflake, Salesforce). In strict harmony with Section 8(7)(b), statutory retention mandates (PMLA, Income Tax Act) automatically override premature deletion with auditable DPO justification.
                 </p>
               </div>
@@ -155,7 +155,7 @@ export const DPDPRegulatoryDossierModal: React.FC<DPDPRegulatoryDossierModalProp
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   <span>Section 9: Verifiable Parental Consent (VPC) & Prohibition of Minor Profiling</span>
                 </div>
-                <p className="text-slate-300 text-[11px]">
+                <p className="text-slate-300 text-xs">
                   Minor age gating and guardian verification implemented via tokenized DigiLocker KYC. Behavioral tracking, targeted ads, and harmful profiling are permanently locked out on all child profiles (Section 9(2)).
                 </p>
               </div>
@@ -165,7 +165,7 @@ export const DPDPRegulatoryDossierModal: React.FC<DPDPRegulatoryDossierModalProp
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   <span>Section 16: Cross-Border Transfers & Whitelist Compliance</span>
                 </div>
-                <p className="text-slate-300 text-[11px]">
+                <p className="text-slate-300 text-xs">
                   Zero outbound data transfers route through Central Government blacklisted territories. All foreign transfers are bound by Standard Contractual Clauses (SCC) with end-to-end AES-256 encryption.
                 </p>
               </div>
@@ -175,16 +175,16 @@ export const DPDPRegulatoryDossierModal: React.FC<DPDPRegulatoryDossierModalProp
           {/* Formal Attestation by DPO */}
           <div className="p-5 rounded-2xl bg-slate-900 border border-amber-500/30 space-y-3">
             <div className="font-bold text-white text-sm">3. Formal DPO Attestation & Sign-Off</div>
-            <p className="text-slate-300 text-[11px] leading-relaxed">
+            <p className="text-slate-300 text-xs leading-relaxed">
               "I hereby attest on behalf of the Data Fiduciary that our technical, organizational, and contractual safeguards have been verified against all 44 statutory sections of the Digital Personal Data Protection Act, 2023. Operational records, consent logs, erasure certificates, and DPIAs are maintained in an immutable, audit-defensible format ready for inspection by the Data Protection Board of India."
             </p>
 
             <div className="pt-3 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
               <div>
                 <div className="font-bold text-white">{dpoSignatory}</div>
-                <div className="text-[10px] text-slate-400">Designated Lead DPO under Section 10(2)(a)</div>
+                <div className="text-xs text-slate-400">Designated Lead DPO under Section 10(2)(a)</div>
               </div>
-              <div className="font-mono text-[10px] text-amber-400 bg-slate-950 px-2.5 py-1.5 rounded-lg border border-slate-800">
+              <div className="font-mono text-xs text-amber-400 bg-slate-950 px-2.5 py-1.5 rounded-lg border border-slate-800">
                 DIGITAL ATTESTATION ID: DPBI-ATT-2026-9904
               </div>
             </div>

@@ -159,7 +159,7 @@ export const Clause42StakeholderObligations: React.FC = () => {
                 <Scale className="w-3.5 h-3.5" />
                 ISO/IEC 27001:2022 Clause 4.2
               </span>
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-slate-900 text-slate-300 border border-slate-800">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono bg-slate-900 text-slate-300 border border-slate-800">
                 Interested Parties & Compliance Obligations Matrix
               </span>
             </div>
@@ -240,7 +240,7 @@ export const Clause42StakeholderObligations: React.FC = () => {
                 </div>
 
                 <div className="flex items-center space-x-2">
-                  <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border flex items-center gap-1 ${
+                  <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold border flex items-center gap-1 ${
                     isFullyMet
                       ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
                       : 'bg-amber-500/20 text-amber-300 border-amber-500/30'
@@ -266,19 +266,19 @@ export const Clause42StakeholderObligations: React.FC = () => {
                 <div className="space-y-2 border-t md:border-t-0 md:border-l border-slate-800/80 pt-2 md:pt-0 md:pl-4">
                   <div>
                     <span className="text-slate-400 font-semibold">Statutory Reference / Contract Ref:</span>
-                    <div className="text-slate-200 font-mono text-[11px] mt-0.5">{item.statutoryReference}</div>
+                    <div className="text-slate-200 font-mono text-xs mt-0.5">{item.statutoryReference}</div>
                   </div>
                   <div>
                     <span className="text-slate-400 font-semibold">Mapped ISO 27001 Annex A Controls:</span>
                     <div className="flex flex-wrap gap-1 mt-1">
                       {item.mappedControls.map((ctrl, i) => (
-                        <span key={i} className="px-2 py-0.5 rounded bg-slate-900 text-indigo-300 border border-indigo-900/60 font-mono text-[10px] font-bold">
+                        <span key={i} className="px-2 py-0.5 rounded bg-slate-900 text-indigo-300 border border-indigo-900/60 font-mono text-xs font-bold">
                           {ctrl}
                         </span>
                       ))}
                     </div>
                   </div>
-                  <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1">
+                  <div className="flex items-center justify-between text-xs text-slate-400 pt-1">
                     <span>Designated Owner: <strong className="text-slate-200">{item.complianceOwner}</strong></span>
                     <span>Review Cadence: <strong className="text-slate-200">{item.evaluationInterval}</strong></span>
                   </div>

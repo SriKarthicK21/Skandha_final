@@ -204,12 +204,12 @@ ${data.strategicRecommendations.map(s => `[${s.priority}] ${s.action}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 relative z-10">
           <div className="space-y-1.5 max-w-2xl">
             <div className="flex items-center space-x-2">
-              <span className="flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-indigo-950 border border-indigo-700/60 text-indigo-300 text-[10px] font-bold uppercase tracking-wider">
+              <span className="flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-indigo-950 border border-indigo-700/60 text-indigo-300 text-xs font-bold uppercase tracking-wider">
                 <Sparkles className="w-3 h-3 text-indigo-400 animate-pulse" />
                 <span>Gemini 3.8 Flash Lead Auditor Engine</span>
               </span>
               {data?.isCached && (
-                <span className="text-[10px] font-mono text-slate-400 bg-slate-800 px-2 py-0.5 rounded border border-slate-700">
+                <span className="text-xs font-mono text-slate-400 bg-slate-800 px-2 py-0.5 rounded border border-slate-700">
                   Cached
                 </span>
               )}
@@ -322,7 +322,7 @@ ${data.strategicRecommendations.map(s => `[${s.priority}] ${s.action}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-2 max-w-lg mx-auto text-[11px] text-slate-300">
+          <div className="flex flex-wrap items-center justify-center gap-2 max-w-lg mx-auto text-xs text-slate-300">
             <span className="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800">✓ 93 Controls Telemetry</span>
             <span className="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800">✓ Evidence Decay & Sampling</span>
             <span className="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800">✓ Clause 9.3 Governance Review</span>
@@ -354,10 +354,10 @@ ${data.strategicRecommendations.map(s => `[${s.priority}] ${s.action}
                     </div>
                     <div className="space-y-1">
                       <div className="flex items-center space-x-2">
-                        <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider border ${verdictStyles.badge}`}>
+                        <span className={`px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-wider border ${verdictStyles.badge}`}>
                           Verdict: {data.auditReadinessVerdict.status.replace('_', ' ')}
                         </span>
-                        <span className="text-[11px] text-slate-400 font-mono">
+                        <span className="text-xs text-slate-400 font-mono">
                           Auditor Confidence: <strong className="text-white">{data.auditReadinessVerdict.confidenceScore}%</strong>
                         </span>
                       </div>
@@ -371,11 +371,11 @@ ${data.strategicRecommendations.map(s => `[${s.priority}] ${s.action}
                   </div>
 
                   <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800/80 text-center shrink-0 min-w-[140px]">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Current Score</div>
+                    <div className="text-xs font-bold uppercase tracking-wider text-slate-400">Current Score</div>
                     {readinessScore !== undefined && readinessScore > 0 ? (
                       <>
                         <div className="text-3xl font-black text-white mt-0.5">{readinessScore}%</div>
-                        <div className="text-[10px] text-slate-400 mt-0.5">Target: &ge; 85%</div>
+                        <div className="text-xs text-slate-400 mt-0.5">Target: &ge; 85%</div>
                       </>
                     ) : (
                       <div className="mt-2 flex justify-center">
@@ -436,7 +436,7 @@ ${data.strategicRecommendations.map(s => `[${s.priority}] ${s.action}
               </button>
             </div>
 
-            <div className="text-[11px] text-slate-400 font-mono">
+            <div className="text-xs text-slate-400 font-mono">
               Engine: <strong className="text-slate-300">{data.modelUsed || 'gemini-3.8-flash'}</strong>
             </div>
           </div>
@@ -451,7 +451,7 @@ ${data.strategicRecommendations.map(s => `[${s.priority}] ${s.action}
                     Executive Summary & Compliance Posture
                   </h3>
                 </div>
-                <span className="text-[11px] text-slate-400">Clause 9.3 & Lead Auditor Evaluation</span>
+                <span className="text-xs text-slate-400">Clause 9.3 & Lead Auditor Evaluation</span>
               </div>
 
               {/* Four pillars of the executive summary */}
@@ -515,7 +515,7 @@ ${data.strategicRecommendations.map(s => `[${s.priority}] ${s.action}
                 </div>
 
                 {/* Severity Filter Pills */}
-                <div className="flex items-center space-x-1.5 text-[11px]">
+                <div className="flex items-center space-x-1.5 text-xs">
                   {(['ALL', 'CRITICAL', 'HIGH', 'MEDIUM'] as const).map(sev => (
                     <button
                       key={sev}
@@ -546,14 +546,14 @@ ${data.strategicRecommendations.map(s => `[${s.priority}] ${s.action}
                         className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer select-none"
                       >
                         <div className="flex items-start space-x-3">
-                          <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider border shrink-0 mt-0.5 ${getSeverityBadge(risk.severity)}`}>
+                          <span className={`px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-wider border shrink-0 mt-0.5 ${getSeverityBadge(risk.severity)}`}>
                             {risk.severity}
                           </span>
                           <div>
                             <h4 className="text-xs sm:text-sm font-bold text-white hover:text-sky-400 transition">
                               {risk.area}
                             </h4>
-                            <span className="text-[11px] text-slate-400 font-mono">
+                            <span className="text-xs text-slate-400 font-mono">
                               Domain: <strong className="text-slate-300">{risk.affectedDomain}</strong>
                             </span>
                           </div>
@@ -577,14 +577,14 @@ ${data.strategicRecommendations.map(s => `[${s.priority}] ${s.action}
                           >
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
                               <div className="p-3.5 rounded-lg bg-slate-900/80 border border-slate-800 space-y-1">
-                                <span className="text-[10px] font-bold uppercase tracking-wider text-rose-400">
+                                <span className="text-xs font-bold uppercase tracking-wider text-rose-400">
                                   Operational Vulnerability Detected
                                 </span>
                                 <p className="text-slate-300 leading-relaxed">{risk.vulnerability}</p>
                               </div>
 
                               <div className="p-3.5 rounded-lg bg-slate-900/80 border border-slate-800 space-y-1">
-                                <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400">
+                                <span className="text-xs font-bold uppercase tracking-wider text-amber-400">
                                   Business & Regulatory Impact
                                 </span>
                                 <p className="text-slate-300 leading-relaxed">{risk.impactAnalysis}</p>
@@ -593,14 +593,14 @@ ${data.strategicRecommendations.map(s => `[${s.priority}] ${s.action}
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                               <div className="p-3.5 rounded-lg bg-slate-900/80 border border-slate-800 space-y-1">
-                                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                                <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
                                   Identified Root Cause
                                 </span>
                                 <p className="text-slate-300 leading-relaxed">{risk.rootCause}</p>
                               </div>
 
                               <div className="p-3.5 rounded-lg bg-emerald-950/30 border border-emerald-900/60 space-y-1">
-                                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+                                <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">
                                   Recommended Executive Mitigation
                                 </span>
                                 <p className="text-emerald-200 leading-relaxed">{risk.mitigationRecommendation}</p>
@@ -626,13 +626,13 @@ ${data.strategicRecommendations.map(s => `[${s.priority}] ${s.action}
                     Executive Strategic Action Matrix (Prioritized)
                   </h3>
                 </div>
-                <span className="text-[11px] text-slate-400">Immediate 30-45 Day Directives</span>
+                <span className="text-xs text-slate-400">Immediate 30-45 Day Directives</span>
               </div>
 
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-800 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    <tr className="border-b border-slate-800 text-xs font-bold uppercase tracking-wider text-slate-400">
                       <th className="py-2.5 px-3">Priority</th>
                       <th className="py-2.5 px-3">Directive Action Item</th>
                       <th className="py-2.5 px-3">Target Executive Owner</th>
@@ -644,7 +644,7 @@ ${data.strategicRecommendations.map(s => `[${s.priority}] ${s.action}
                     {data.strategicRecommendations.map((rec, i) => (
                       <tr key={i} className="hover:bg-slate-950/50 transition">
                         <td className="py-3 px-3 shrink-0">
-                          <span className={`px-2 py-0.5 rounded font-mono font-bold text-[10px] ${
+                          <span className={`px-2 py-0.5 rounded font-mono font-bold text-xs ${
                             rec.priority === 'P1'
                               ? 'bg-rose-950 text-rose-300 border border-rose-800'
                               : rec.priority === 'P2'
@@ -657,16 +657,16 @@ ${data.strategicRecommendations.map(s => `[${s.priority}] ${s.action}
                         <td className="py-3 px-3 font-semibold text-white max-w-sm">
                           {rec.action}
                         </td>
-                        <td className="py-3 px-3 text-slate-300 font-mono text-[11px]">
+                        <td className="py-3 px-3 text-slate-300 font-mono text-xs">
                           <div className="flex items-center space-x-1.5">
                             <User className="w-3.5 h-3.5 text-slate-400" />
                             <span>{rec.targetOwner}</span>
                           </div>
                         </td>
-                        <td className="py-3 px-3 text-sky-300 font-mono text-[11px]">
+                        <td className="py-3 px-3 text-sky-300 font-mono text-xs">
                           {rec.timeframe}
                         </td>
-                        <td className="py-3 px-3 text-slate-400 text-[11px] max-w-xs">
+                        <td className="py-3 px-3 text-slate-400 text-xs max-w-xs">
                           {rec.expectedOutcome}
                         </td>
                       </tr>

@@ -98,7 +98,7 @@ export const RadialProgressIndicator: React.FC<RadialProgressIndicatorProps> = (
                 {normalizedValue}%
               </span>
               {size >= 72 && (
-                <span className={`text-[9px] uppercase tracking-wider font-medium ${colors.text} mt-0.5`}>
+                <span className={`text-xs uppercase tracking-wider font-medium ${colors.text} mt-0.5`}>
                   {normalizedValue >= 90 ? 'Ready' : normalizedValue >= 60 ? 'Progress' : 'Action'}
                 </span>
               )}
@@ -111,7 +111,7 @@ export const RadialProgressIndicator: React.FC<RadialProgressIndicatorProps> = (
       {(label || sublabel) && (
         <div className="mt-1.5 text-center">
           {label && <div className="text-xs font-semibold text-slate-200">{label}</div>}
-          {sublabel && <div className="text-[10px] text-slate-400">{sublabel}</div>}
+          {sublabel && <div className="text-xs text-slate-400">{sublabel}</div>}
         </div>
       )}
     </div>

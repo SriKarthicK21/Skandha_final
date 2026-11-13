@@ -104,7 +104,7 @@ export const CCMRiskWaiverModal: React.FC<CCMRiskWaiverModalProps> = ({
             </div>
             <div>
               <h3 className="text-sm font-bold">Request 30-Day Policy Risk Waiver</h3>
-              <p className="text-[11px] text-slate-400">Formal regulatory risk exemption with compensating controls</p>
+              <p className="text-xs text-slate-400">Formal regulatory risk exemption with compensating controls</p>
             </div>
           </div>
           <button
@@ -119,7 +119,7 @@ export const CCMRiskWaiverModal: React.FC<CCMRiskWaiverModalProps> = ({
         <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800 text-xs space-y-1 font-mono">
           <div className="flex items-center justify-between">
             <span className="text-indigo-400 font-bold">{targetItem.controlCode}</span>
-            <span className="text-[10px] text-slate-400">{targetItem.providerOrSystem}</span>
+            <span className="text-xs text-slate-400">{targetItem.providerOrSystem}</span>
           </div>
           <div className="text-slate-200 font-sans font-semibold">{targetItem.title}</div>
         </div>

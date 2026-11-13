@@ -89,14 +89,14 @@ export const DPDPPrivacyCommandCenter: React.FC<DPDPPrivacyCommandCenterProps> =
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 relative z-10">
           <div>
             <div className="flex items-center space-x-2 mb-1.5">
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center space-x-1">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center space-x-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping mr-1" />
                 DPDP Rules 2025 (Notified 13-Nov-2025)
               </span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              <span className="px-2 py-0.5 rounded text-xs font-mono bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                 Sovereign Tenant: {tenantId}
               </span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-sky-500/20 text-sky-300 border border-sky-500/30">
+              <span className="px-2 py-0.5 rounded text-xs font-mono bg-sky-500/20 text-sky-300 border border-sky-500/30">
                 {postureBreakdown.evaluationMethodology}
               </span>
             </div>
@@ -143,7 +143,7 @@ export const DPDPPrivacyCommandCenter: React.FC<DPDPPrivacyCommandCenterProps> =
               <ShieldCheck className="w-4 h-4 text-indigo-600" />
               <span>SKANDA Privacy Assurance Posture (8 Canonical Pillars)</span>
             </span>
-            <p className="text-[11px] text-slate-500">Continuous empirical assessment derived from canonical graph entities and cryptographic evidence proofs.</p>
+            <p className="text-xs text-slate-500">Continuous empirical assessment derived from canonical graph entities and cryptographic evidence proofs.</p>
           </div>
           <div className="flex items-center space-x-2">
             <span className="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
@@ -154,44 +154,44 @@ export const DPDPPrivacyCommandCenter: React.FC<DPDPPrivacyCommandCenterProps> =
 
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
           <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/40">
-            <div className="text-[10px] font-semibold text-slate-500">1. Regulatory</div>
+            <div className="text-xs font-semibold text-slate-500">1. Regulatory</div>
             <div className="text-base font-bold text-slate-900 dark:text-white mt-0.5">{postureBreakdown.pillars.regulatoryReadiness.score}%</div>
-            <div className="text-[10px] text-emerald-600 font-medium">{postureBreakdown.pillars.regulatoryReadiness.effectiveCount}/{postureBreakdown.pillars.regulatoryReadiness.totalInForce} In Force</div>
+            <div className="text-xs text-emerald-600 font-medium">{postureBreakdown.pillars.regulatoryReadiness.effectiveCount}/{postureBreakdown.pillars.regulatoryReadiness.totalInForce} In Force</div>
           </div>
           <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/40">
-            <div className="text-[10px] font-semibold text-slate-500">2. Operations</div>
+            <div className="text-xs font-semibold text-slate-500">2. Operations</div>
             <div className="text-base font-bold text-slate-900 dark:text-white mt-0.5">{postureBreakdown.pillars.operationalReadiness.score}%</div>
-            <div className="text-[10px] text-indigo-600 font-medium">{postureBreakdown.pillars.operationalReadiness.ropasApprovedCount} RoPAs Approved</div>
+            <div className="text-xs text-indigo-600 font-medium">{postureBreakdown.pillars.operationalReadiness.ropasApprovedCount} RoPAs Approved</div>
           </div>
           <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/40">
-            <div className="text-[10px] font-semibold text-slate-500">3. Data Gov</div>
+            <div className="text-xs font-semibold text-slate-500">3. Data Gov</div>
             <div className="text-base font-bold text-slate-900 dark:text-white mt-0.5">{postureBreakdown.pillars.dataGovernance.score}%</div>
-            <div className="text-[10px] text-sky-600 font-medium">{postureBreakdown.pillars.dataGovernance.inventoryElementsCount} Elements</div>
+            <div className="text-xs text-sky-600 font-medium">{postureBreakdown.pillars.dataGovernance.inventoryElementsCount} Elements</div>
           </div>
           <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/40">
-            <div className="text-[10px] font-semibold text-slate-500">4. Rights (DSR)</div>
+            <div className="text-xs font-semibold text-slate-500">4. Rights (DSR)</div>
             <div className="text-base font-bold text-slate-900 dark:text-white mt-0.5">{postureBreakdown.pillars.rightsOperations.score}%</div>
-            <div className="text-[10px] text-emerald-600 font-medium">{postureBreakdown.pillars.rightsOperations.dsrSlaAdherencePct}% SLA Adherent</div>
+            <div className="text-xs text-emerald-600 font-medium">{postureBreakdown.pillars.rightsOperations.dsrSlaAdherencePct}% SLA Adherent</div>
           </div>
           <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/40">
-            <div className="text-[10px] font-semibold text-slate-500">5. Processors</div>
+            <div className="text-xs font-semibold text-slate-500">5. Processors</div>
             <div className="text-base font-bold text-slate-900 dark:text-white mt-0.5">{postureBreakdown.pillars.processorGovernance.score}%</div>
-            <div className="text-[10px] text-amber-600 font-medium">{postureBreakdown.pillars.processorGovernance.dpaCoveragePct}% DPA Active</div>
+            <div className="text-xs text-amber-600 font-medium">{postureBreakdown.pillars.processorGovernance.dpaCoveragePct}% DPA Active</div>
           </div>
           <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/40">
-            <div className="text-[10px] font-semibold text-slate-500">6. Security</div>
+            <div className="text-xs font-semibold text-slate-500">6. Security</div>
             <div className="text-base font-bold text-slate-900 dark:text-white mt-0.5">{postureBreakdown.pillars.securitySafeguards.score}%</div>
-            <div className="text-[10px] text-purple-600 font-medium">{postureBreakdown.pillars.securitySafeguards.encryptionPct}% AES-256</div>
+            <div className="text-xs text-purple-600 font-medium">{postureBreakdown.pillars.securitySafeguards.encryptionPct}% AES-256</div>
           </div>
           <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/40">
-            <div className="text-[10px] font-semibold text-slate-500">7. Evidence</div>
+            <div className="text-xs font-semibold text-slate-500">7. Evidence</div>
             <div className="text-base font-bold text-slate-900 dark:text-white mt-0.5">{postureBreakdown.pillars.evidenceAssurance.score}%</div>
-            <div className="text-[10px] text-emerald-600 font-medium">{postureBreakdown.pillars.evidenceAssurance.hashVerifiedEvidenceCount} Artifacts</div>
+            <div className="text-xs text-emerald-600 font-medium">{postureBreakdown.pillars.evidenceAssurance.hashVerifiedEvidenceCount} Artifacts</div>
           </div>
           <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/40">
-            <div className="text-[10px] font-semibold text-slate-500">8. Incidents</div>
+            <div className="text-xs font-semibold text-slate-500">8. Incidents</div>
             <div className="text-base font-bold text-slate-900 dark:text-white mt-0.5">{postureBreakdown.pillars.incidentReadiness.score}%</div>
-            <div className="text-[10px] text-indigo-600 font-medium">Multi-Clock Active</div>
+            <div className="text-xs text-indigo-600 font-medium">Multi-Clock Active</div>
           </div>
         </div>
       </div>
@@ -203,31 +203,31 @@ export const DPDPPrivacyCommandCenter: React.FC<DPDPPrivacyCommandCenterProps> =
             <Clock className="w-4 h-4 text-amber-500" />
             <span>Independent Regulatory Obligation Clocks</span>
           </span>
-          <span className="text-[11px] text-slate-500">Statutory 6h CERT-In, Phased DPDP Rule 7 & Sector Clocks</span>
+          <span className="text-xs text-slate-500">Statutory 6h CERT-In, Phased DPDP Rule 7 & Sector Clocks</span>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
           <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-slate-900 dark:text-white">CERT-In Cyber Reporting</span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">IN FORCE</span>
+              <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">IN FORCE</span>
             </div>
-            <div className="text-[11px] text-slate-600 dark:text-slate-400 mt-1">Section 70B(6) IT Act 2000 / CERT-In Directions 2022 Para 6(ii)</div>
+            <div className="text-xs text-slate-600 dark:text-slate-400 mt-1">Section 70B(6) IT Act 2000 / CERT-In Directions 2022 Para 6(ii)</div>
             <div className="text-xs font-mono font-bold text-amber-600 dark:text-amber-400 mt-2">6-Hour Statutory Window</div>
           </div>
           <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-slate-900 dark:text-white">DPDP Personal Data Breach</span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">PHASED RUNWAY</span>
+              <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">PHASED RUNWAY</span>
             </div>
-            <div className="text-[11px] text-slate-600 dark:text-slate-400 mt-1">DPDP Rules 2025, Rule 7 (DPBI & Data Principal Intimation)</div>
+            <div className="text-xs text-slate-600 dark:text-slate-400 mt-1">DPDP Rules 2025, Rule 7 (DPBI & Data Principal Intimation)</div>
             <div className="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400 mt-2">72-Hour Form-A Intimation</div>
           </div>
           <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-slate-900 dark:text-white">Cross-Border Transfers (§16)</span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300">NEGATIVE-LIST</span>
+              <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300">NEGATIVE-LIST</span>
             </div>
-            <div className="text-[11px] text-slate-600 dark:text-slate-400 mt-1">Non-blanket localization with RBI Payment Overlay enforcement</div>
+            <div className="text-xs text-slate-600 dark:text-slate-400 mt-1">Non-blanket localization with RBI Payment Overlay enforcement</div>
             <div className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 mt-2">{crossBorderEvals.length} Monitored Flows</div>
           </div>
         </div>
@@ -244,7 +244,7 @@ export const DPDPPrivacyCommandCenter: React.FC<DPDPPrivacyCommandCenterProps> =
                   <ShieldCheck className="w-4 h-4 text-indigo-600" />
                   <span>DPDP Act 2023 & Rules 2025 Statutory Requirement Assurance</span>
                 </h3>
-                <p className="text-[11px] text-slate-500">Versioned statutory controls with empirical test procedures and &quot;Show Me Why&quot; proof.</p>
+                <p className="text-xs text-slate-500">Versioned statutory controls with empirical test procedures and &quot;Show Me Why&quot; proof.</p>
               </div>
 
               {/* Filters */}
@@ -275,7 +275,7 @@ export const DPDPPrivacyCommandCenter: React.FC<DPDPPrivacyCommandCenterProps> =
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-slate-200 dark:border-slate-800 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <tr className="border-b border-slate-200 dark:border-slate-800 text-xs font-bold uppercase tracking-wider text-slate-400">
                     <th className="pb-2">Section / Rule</th>
                     <th className="pb-2">Requirement & Scope</th>
                     <th className="pb-2">Commencement</th>
@@ -291,11 +291,11 @@ export const DPDPPrivacyCommandCenter: React.FC<DPDPPrivacyCommandCenterProps> =
                       </td>
                       <td className="max-w-xs">
                         <div className="font-medium text-slate-900 dark:text-white truncate">{req.title}</div>
-                        <div className="text-[10px] text-slate-400 truncate">{req.implementationObjective}</div>
+                        <div className="text-xs text-slate-400 truncate">{req.implementationObjective}</div>
                       </td>
                       <td>
                         <span
-                          className={`inline-block px-2 py-0.5 rounded text-[10px] font-mono font-medium ${
+                          className={`inline-block px-2 py-0.5 rounded text-xs font-mono font-medium ${
                             req.commencementStatus === 'IN_FORCE'
                               ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-400 dark:border-emerald-800'
                               : 'bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950/40 dark:text-amber-400 dark:border-amber-800'
@@ -305,7 +305,7 @@ export const DPDPPrivacyCommandCenter: React.FC<DPDPPrivacyCommandCenterProps> =
                         </span>
                       </td>
                       <td>
-                        <span className="inline-flex items-center space-x-1 text-emerald-600 dark:text-emerald-400 font-semibold text-[11px]">
+                        <span className="inline-flex items-center space-x-1 text-emerald-600 dark:text-emerald-400 font-semibold text-xs">
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           <span>{req.assuranceStatus}</span>
                         </span>
@@ -313,7 +313,7 @@ export const DPDPPrivacyCommandCenter: React.FC<DPDPPrivacyCommandCenterProps> =
                       <td className="text-right whitespace-nowrap">
                         <button
                           onClick={() => onOpenShowMeWhy(req.id)}
-                          className="px-2.5 py-1 text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 rounded border border-indigo-200 dark:border-indigo-800 transition-colors inline-flex items-center space-x-1"
+                          className="px-2.5 py-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 rounded border border-indigo-200 dark:border-indigo-800 transition-colors inline-flex items-center space-x-1"
                         >
                           <HelpCircle className="w-3 h-3" />
                           <span>Show Me Why</span>
@@ -336,7 +336,7 @@ export const DPDPPrivacyCommandCenter: React.FC<DPDPPrivacyCommandCenterProps> =
                 <Bell className="w-3.5 h-3.5 text-amber-500" />
                 <span>Real-Time Privacy Signals ({signals.length})</span>
               </h3>
-              <span className="text-[10px] font-mono text-emerald-600 font-semibold">Active Telemetry</span>
+              <span className="text-xs font-mono text-emerald-600 font-semibold">Active Telemetry</span>
             </div>
 
             <div className="space-y-2 max-h-56 overflow-y-auto">
@@ -351,12 +351,12 @@ export const DPDPPrivacyCommandCenter: React.FC<DPDPPrivacyCommandCenterProps> =
                 >
                   <div className="flex items-center justify-between font-bold">
                     <span>{sig.title}</span>
-                    <span className="text-[10px] font-mono text-slate-400">
+                    <span className="text-xs font-mono text-slate-400">
                       {new Date(sig.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-tight">{sig.description}</p>
-                  <div className="text-[10px] font-medium text-indigo-600 dark:text-indigo-400">
+                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-tight">{sig.description}</p>
+                  <div className="text-xs font-medium text-indigo-600 dark:text-indigo-400">
                     Action: {sig.recommendedAction}
                   </div>
                 </div>
@@ -371,17 +371,17 @@ export const DPDPPrivacyCommandCenter: React.FC<DPDPPrivacyCommandCenterProps> =
                 <Scale className="w-3.5 h-3.5 text-indigo-500" />
                 <span>MeitY Gazette Change Intelligence</span>
               </h3>
-              <span className="text-[10px] font-mono text-indigo-600 font-bold">Gazette Monitor</span>
+              <span className="text-xs font-mono text-indigo-600 font-bold">Gazette Monitor</span>
             </div>
 
             {regChanges.map(chg => (
               <div key={chg.id} className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/60 space-y-1.5">
-                <div className="flex items-center justify-between text-[11px]">
+                <div className="flex items-center justify-between text-xs">
                   <span className="font-bold text-slate-900 dark:text-white">{chg.gazetteReference}</span>
-                  <span className="text-[10px] font-mono text-slate-400">{chg.notifiedDate}</span>
+                  <span className="text-xs font-mono text-slate-400">{chg.notifiedDate}</span>
                 </div>
-                <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-snug">{chg.changeSummary}</p>
-                <div className="flex items-center justify-between text-[10px] pt-1 border-t border-slate-200/60 dark:border-slate-700/60">
+                <p className="text-xs text-slate-600 dark:text-slate-300 leading-snug">{chg.changeSummary}</p>
+                <div className="flex items-center justify-between text-xs pt-1 border-t border-slate-200/60 dark:border-slate-700/60">
                   <span className="font-semibold text-emerald-600">Status: {chg.status}</span>
                   <span className="text-slate-400">Impacted: {chg.impactedRequirementIds.length} Reqs</span>
                 </div>

@@ -105,7 +105,7 @@ export const FontReadabilityMenu: React.FC = () => {
               </div>
               <div>
                 <h4 className="text-xs font-bold uppercase tracking-wider">Font & Readability</h4>
-                <p className={`text-[11px] ${theme === 'light' ? 'text-slate-600' : 'text-slate-300'}`}>
+                <p className={`text-xs ${theme === 'light' ? 'text-slate-600' : 'text-slate-300'}`}>
                   Instant text contrast and sizing tuning
                 </p>
               </div>
@@ -123,14 +123,14 @@ export const FontReadabilityMenu: React.FC = () => {
               title="Reset to default crisp readability"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              <span className="text-[10px]">Reset</span>
+              <span className="text-xs">Reset</span>
             </button>
           </div>
 
           <div className="space-y-4 text-xs">
             {/* 1. Quick Presets */}
             <div>
-              <label className={`text-[10px] font-bold uppercase tracking-wider block mb-1.5 ${
+              <label className={`text-xs font-bold uppercase tracking-wider block mb-1.5 ${
                 theme === 'light' ? 'text-slate-600' : 'text-slate-400'
               }`}>
                 Quick Presets
@@ -146,7 +146,7 @@ export const FontReadabilityMenu: React.FC = () => {
                       fontFamily: 'inter'
                     })
                   }
-                  className={`px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold flex items-center justify-center space-x-1.5 transition cursor-pointer ${
+                  className={`px-2.5 py-1.5 rounded-lg border text-xs font-semibold flex items-center justify-center space-x-1.5 transition cursor-pointer ${
                     readability.contrastMode === 'enhanced' &&
                     readability.fontSize === 'standard' &&
                     readability.fontWeight === 'standard' &&
@@ -173,7 +173,7 @@ export const FontReadabilityMenu: React.FC = () => {
                       fontFamily: 'inter'
                     })
                   }
-                  className={`px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold flex items-center justify-center space-x-1.5 transition cursor-pointer ${
+                  className={`px-2.5 py-1.5 rounded-lg border text-xs font-semibold flex items-center justify-center space-x-1.5 transition cursor-pointer ${
                     readability.contrastMode === 'high' &&
                     readability.fontSize === 'comfortable' &&
                     readability.fontWeight === 'boosted'
@@ -194,12 +194,12 @@ export const FontReadabilityMenu: React.FC = () => {
             {/* 2. Text Color & Contrast Level */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className={`text-[10px] font-bold uppercase tracking-wider ${
+                <label className={`text-xs font-bold uppercase tracking-wider ${
                   theme === 'light' ? 'text-slate-600' : 'text-slate-400'
                 }`}>
                   Color Contrast Level
                 </label>
-                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-500 font-bold">
+                <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-500 font-bold">
                   {readability.contrastMode === 'ultra' ? 'WCAG AAA+' : readability.contrastMode === 'high' ? 'WCAG AAA' : 'Enhanced AA+'}
                 </span>
               </div>
@@ -227,7 +227,7 @@ export const FontReadabilityMenu: React.FC = () => {
                           : 'border-slate-800 text-slate-200 hover:bg-slate-800 hover:border-slate-700'
                       }`}
                     >
-                      <span className="font-bold text-[11px] leading-tight">{label}</span>
+                      <span className="font-bold text-xs leading-tight">{label}</span>
                     </button>
                   );
                 })}
@@ -236,7 +236,7 @@ export const FontReadabilityMenu: React.FC = () => {
 
             {/* 3. Proportional Font Size Scaling */}
             <div>
-              <label className={`text-[10px] font-bold uppercase tracking-wider block mb-1.5 ${
+              <label className={`text-xs font-bold uppercase tracking-wider block mb-1.5 ${
                 theme === 'light' ? 'text-slate-600' : 'text-slate-400'
               }`}>
                 Font Size Scale
@@ -265,7 +265,7 @@ export const FontReadabilityMenu: React.FC = () => {
                           : 'border-slate-800 text-slate-200 hover:bg-slate-800 hover:border-slate-700'
                       }`}
                     >
-                      <span className="font-bold text-[11px] leading-tight">{label}</span>
+                      <span className="font-bold text-xs leading-tight">{label}</span>
                     </button>
                   );
                 })}
@@ -274,7 +274,7 @@ export const FontReadabilityMenu: React.FC = () => {
 
             {/* 4. Font Weight & Stroke Enhancement */}
             <div>
-              <label className={`text-[10px] font-bold uppercase tracking-wider block mb-1.5 ${
+              <label className={`text-xs font-bold uppercase tracking-wider block mb-1.5 ${
                 theme === 'light' ? 'text-slate-600' : 'text-slate-400'
               }`}>
                 Font Weight & Stroke
@@ -299,7 +299,7 @@ export const FontReadabilityMenu: React.FC = () => {
                       }`}
                     >
                       {isSelected && <Check className="w-3.5 h-3.5" />}
-                      <span className={`text-[11px] ${weight === 'boosted' ? 'font-bold' : 'font-medium'}`}>
+                      <span className={`text-xs ${weight === 'boosted' ? 'font-bold' : 'font-medium'}`}>
                         {label}
                       </span>
                     </button>
@@ -310,7 +310,7 @@ export const FontReadabilityMenu: React.FC = () => {
 
             {/* 5. Font Family */}
             <div>
-              <label className={`text-[10px] font-bold uppercase tracking-wider block mb-1.5 ${
+              <label className={`text-xs font-bold uppercase tracking-wider block mb-1.5 ${
                 theme === 'light' ? 'text-slate-600' : 'text-slate-400'
               }`}>
                 Typography Family
@@ -339,8 +339,8 @@ export const FontReadabilityMenu: React.FC = () => {
                           : 'border-slate-800 text-slate-200 hover:bg-slate-800 hover:border-slate-700'
                       }`}
                     >
-                      <span className="text-[10px] font-mono opacity-80">{item.sample}</span>
-                      <span className="font-bold text-[11px] leading-tight mt-0.5">{item.label}</span>
+                      <span className="text-xs font-mono opacity-80">{item.sample}</span>
+                      <span className="font-bold text-xs leading-tight mt-0.5">{item.label}</span>
                     </button>
                   );
                 })}
@@ -352,12 +352,12 @@ export const FontReadabilityMenu: React.FC = () => {
               theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-900/80 border-slate-800'
             }`}>
               <div className="flex items-center justify-between mb-1">
-                <span className={`text-[10px] font-bold uppercase tracking-wider ${
+                <span className={`text-xs font-bold uppercase tracking-wider ${
                   theme === 'light' ? 'text-slate-500' : 'text-slate-400'
                 }`}>
                   Live Preview
                 </span>
-                <span className="text-[10px] font-mono text-emerald-500 flex items-center space-x-1">
+                <span className="text-xs font-mono text-emerald-500 flex items-center space-x-1">
                   <CheckCircle2 className="w-3 h-3 inline" />
                   <span>Applied</span>
                 </span>
@@ -367,7 +367,7 @@ export const FontReadabilityMenu: React.FC = () => {
               }`}>
                 ISO/IEC 27001:2022 Control A.5.15 Access Control
               </p>
-              <p className={`text-[11px] mt-0.5 ${
+              <p className={`text-xs mt-0.5 ${
                 theme === 'light' ? 'text-slate-700' : 'text-slate-300'
               }`}>
                 Access to information and associated assets shall be restricted in accordance with the established business rules.

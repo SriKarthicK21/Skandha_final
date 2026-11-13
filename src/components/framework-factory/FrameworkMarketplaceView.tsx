@@ -221,7 +221,7 @@ export const FrameworkMarketplaceView: React.FC<FrameworkMarketplaceViewProps> =
               <div className="space-y-3">
                 {/* Card Top: Badges & Publisher */}
                 <div className="flex items-start justify-between gap-2">
-                  <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                  <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider ${
                     isStatute
                       ? 'bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border border-rose-300/50'
                       : isNotice
@@ -237,7 +237,7 @@ export const FrameworkMarketplaceView: React.FC<FrameworkMarketplaceViewProps> =
                     {fw.frameworkType.replace(/_/g, ' ')}
                   </span>
 
-                  <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                  <span className="text-xs font-mono font-medium px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                     {fw.version}
                   </span>
                 </div>
@@ -254,7 +254,7 @@ export const FrameworkMarketplaceView: React.FC<FrameworkMarketplaceViewProps> =
                 </div>
 
                 {/* Statutory / Standard Citation */}
-                <div className="text-[11px] text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded-xl border border-slate-200/60 dark:border-slate-800/60 leading-relaxed line-clamp-2">
+                <div className="text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded-xl border border-slate-200/60 dark:border-slate-800/60 leading-relaxed line-clamp-2">
                   <span className="font-semibold text-slate-700 dark:text-slate-300">Citation: </span>
                   {fw.citation}
                 </div>
@@ -262,15 +262,15 @@ export const FrameworkMarketplaceView: React.FC<FrameworkMarketplaceViewProps> =
                 {/* Metrics Matrix */}
                 <div className="grid grid-cols-3 gap-2 py-2 border-y border-slate-100 dark:border-slate-800 text-center text-xs">
                   <div className="bg-slate-50/80 dark:bg-slate-800/40 p-2 rounded-lg">
-                    <div className="text-[10px] text-slate-600 dark:text-slate-300 font-semibold uppercase">Reqs</div>
+                    <div className="text-xs text-slate-600 dark:text-slate-300 font-semibold uppercase">Reqs</div>
                     <div className="font-bold text-slate-900 dark:text-white mt-0.5">{fw.totalRequirementsCount}</div>
                   </div>
                   <div className="bg-slate-50/80 dark:bg-slate-800/40 p-2 rounded-lg">
-                    <div className="text-[10px] text-slate-600 dark:text-slate-300 font-semibold uppercase">Controls</div>
+                    <div className="text-xs text-slate-600 dark:text-slate-300 font-semibold uppercase">Controls</div>
                     <div className="font-bold text-slate-900 dark:text-white mt-0.5">{fw.mappedControlsCount}</div>
                   </div>
                   <div className="bg-slate-50/80 dark:bg-slate-800/40 p-2 rounded-lg">
-                    <div className="text-[10px] text-slate-600 dark:text-slate-300 font-semibold uppercase">Assurance</div>
+                    <div className="text-xs text-slate-600 dark:text-slate-300 font-semibold uppercase">Assurance</div>
                     <div className="font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">{fw.assuranceCoveragePercent}%</div>
                   </div>
                 </div>
@@ -278,12 +278,12 @@ export const FrameworkMarketplaceView: React.FC<FrameworkMarketplaceViewProps> =
                 {/* Tags */}
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {fw.tags.slice(0, 3).map((tag, idx) => (
-                    <span key={idx} className="text-[10px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">
+                    <span key={idx} className="text-xs px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">
                       #{tag}
                     </span>
                   ))}
                   {fw.tags.length > 3 && (
-                    <span className="text-[10px] text-slate-600 dark:text-slate-300 self-center">
+                    <span className="text-xs text-slate-600 dark:text-slate-300 self-center">
                       +{fw.tags.length - 3}
                     </span>
                   )}
@@ -294,7 +294,7 @@ export const FrameworkMarketplaceView: React.FC<FrameworkMarketplaceViewProps> =
               <div className="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
                 <div className="flex items-center gap-1.5">
                   <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                  <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
                     {fw.maturityLevel.replace(/_/g, ' ')}
                   </span>
                 </div>

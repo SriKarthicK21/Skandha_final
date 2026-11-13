@@ -600,17 +600,17 @@ export const TriHarmonizationSideBySideView: React.FC = () => {
           <div className="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800/80 relative overflow-hidden">
             <div className="absolute top-0 right-0 w-16 h-16 bg-emerald-500/5 rounded-full blur-xl pointer-events-none" />
             <div className="flex items-center justify-between">
-              <span className="text-emerald-400 font-bold uppercase text-[10px] tracking-wider flex items-center gap-1.5">
+              <span className="text-emerald-400 font-bold uppercase text-xs tracking-wider flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 Pillar 1: Internal Controls
               </span>
-              <span className="px-1.5 py-0.5 rounded bg-emerald-950/60 text-emerald-400 font-mono text-[10px]">
+              <span className="px-1.5 py-0.5 rounded bg-emerald-950/60 text-emerald-400 font-mono text-xs">
                 {controls?.length || 10} Active
               </span>
             </div>
             <div className="mt-1">
               <div className="text-lg font-bold text-white">Enterprise Baseline</div>
-              <p className="text-[11px] text-slate-400 mt-0.5">
+              <p className="text-xs text-slate-400 mt-0.5">
                 Maturity Level 4 (Managed & Automated) across 10 in-scope departments
               </p>
             </div>
@@ -620,17 +620,17 @@ export const TriHarmonizationSideBySideView: React.FC = () => {
           <div className="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800/80 relative overflow-hidden">
             <div className="absolute top-0 right-0 w-16 h-16 bg-sky-500/5 rounded-full blur-xl pointer-events-none" />
             <div className="flex items-center justify-between">
-              <span className="text-sky-400 font-bold uppercase text-[10px] tracking-wider flex items-center gap-1.5">
+              <span className="text-sky-400 font-bold uppercase text-xs tracking-wider flex items-center gap-1.5">
                 <Award className="w-3.5 h-3.5" />
                 Pillar 2: ISO 27001:2022
               </span>
-              <span className="px-1.5 py-0.5 rounded bg-sky-950/60 text-sky-400 font-mono text-[10px]">
+              <span className="px-1.5 py-0.5 rounded bg-sky-950/60 text-sky-400 font-mono text-xs">
                 Clauses & Annex A
               </span>
             </div>
             <div className="mt-1">
               <div className="text-lg font-bold text-white">Global ISMS Standard</div>
-              <p className="text-[11px] text-slate-400 mt-0.5">
+              <p className="text-xs text-slate-400 mt-0.5">
                 100% Statement of Applicability (SoA) coverage with accredited registrar alignment
               </p>
             </div>
@@ -640,17 +640,17 @@ export const TriHarmonizationSideBySideView: React.FC = () => {
           <div className="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800/80 relative overflow-hidden">
             <div className="absolute top-0 right-0 w-16 h-16 bg-rose-500/5 rounded-full blur-xl pointer-events-none" />
             <div className="flex items-center justify-between">
-              <span className="text-rose-400 font-bold uppercase text-[10px] tracking-wider flex items-center gap-1.5">
+              <span className="text-rose-400 font-bold uppercase text-xs tracking-wider flex items-center gap-1.5">
                 <Building2 className="w-3.5 h-3.5" />
                 Pillar 3: MAS TRM 2021
               </span>
-              <span className="px-1.5 py-0.5 rounded bg-rose-950/60 text-rose-400 font-mono text-[10px]">
+              <span className="px-1.5 py-0.5 rounded bg-rose-950/60 text-rose-400 font-mono text-xs">
                 Statutory Singapore
               </span>
             </div>
             <div className="mt-1">
               <div className="text-lg font-bold text-white">Financial Authority</div>
-              <p className="text-[11px] text-slate-400 mt-0.5">
+              <p className="text-xs text-slate-400 mt-0.5">
                 1-Hour Incident SLA, RTO &lt;= 4h, and annual independent VA/PT mandates
               </p>
             </div>
@@ -663,7 +663,7 @@ export const TriHarmonizationSideBySideView: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs">
           {/* Domain Dropdown */}
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-slate-400 font-semibold uppercase text-[10px]">Filter Domain:</span>
+            <span className="text-slate-400 font-semibold uppercase text-xs">Filter Domain:</span>
             <select
               value={selectedDomain}
               onChange={(e) => setSelectedDomain(e.target.value)}
@@ -781,23 +781,23 @@ export const TriHarmonizationSideBySideView: React.FC = () => {
               {/* Header Bar with Mapping Metadata */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="px-2 py-0.5 bg-slate-950 text-slate-300 font-mono text-[11px] font-bold rounded-md border border-slate-800">
+                  <span className="px-2 py-0.5 bg-slate-950 text-slate-300 font-mono text-xs font-bold rounded-md border border-slate-800">
                     {item.id}
                   </span>
-                  <span className="px-2 py-0.5 bg-indigo-950/70 text-indigo-300 text-[11px] font-semibold rounded-md border border-indigo-800/60">
+                  <span className="px-2 py-0.5 bg-indigo-950/70 text-indigo-300 text-xs font-semibold rounded-md border border-indigo-800/60">
                     {item.domainLabel}
                   </span>
-                  <span className={`px-2 py-0.5 text-[10px] font-bold rounded-md border ${
+                  <span className={`px-2 py-0.5 text-xs font-bold rounded-md border ${
                     item.mappingType === 'EXACT_EQUIVALENT'
                       ? 'bg-emerald-950/80 text-emerald-300 border-emerald-800/60'
                       : 'bg-sky-950/80 text-sky-300 border-sky-800/60'
                   }`}>
                     {item.mappingType.replace('_', ' ')}
                   </span>
-                  <span className="px-2 py-0.5 bg-slate-950 text-emerald-400 font-mono text-[10px] font-bold rounded-md border border-slate-800">
+                  <span className="px-2 py-0.5 bg-slate-950 text-emerald-400 font-mono text-xs font-bold rounded-md border border-slate-800">
                     {item.confidenceScore}% Confidence
                   </span>
-                  <span className="px-2 py-0.5 bg-slate-950 text-sky-400 text-[10px] font-semibold rounded-md border border-slate-800 flex items-center gap-1">
+                  <span className="px-2 py-0.5 bg-slate-950 text-sky-400 text-xs font-semibold rounded-md border border-slate-800 flex items-center gap-1">
                     <Zap className="w-3 h-3 text-sky-400" />
                     {item.evidenceReusability.replace(/_/g, ' ')}
                   </span>
@@ -827,11 +827,11 @@ export const TriHarmonizationSideBySideView: React.FC = () => {
                 <div className="bg-slate-950/80 rounded-xl p-4 border border-emerald-900/30 hover:border-emerald-700/50 transition-all flex flex-col justify-between space-y-3">
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1">
+                      <span className="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1">
                         <ShieldCheck className="w-3.5 h-3.5" />
                         Internal Enterprise Control
                       </span>
-                      <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 font-mono font-bold text-[10px] border border-emerald-800/60">
+                      <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 font-mono font-bold text-xs border border-emerald-800/60">
                         {item.internalControlCode}
                       </span>
                     </div>
@@ -840,15 +840,15 @@ export const TriHarmonizationSideBySideView: React.FC = () => {
                       {item.internalControlTitle}
                     </h4>
 
-                    <div className="text-[11px] text-slate-300 bg-slate-900/80 p-2.5 rounded-lg border border-slate-800/80 leading-relaxed">
-                      <strong className="text-slate-200 block text-[10px] uppercase text-emerald-400 font-semibold mb-0.5">Acceptance Criteria:</strong>
+                    <div className="text-xs text-slate-300 bg-slate-900/80 p-2.5 rounded-lg border border-slate-800/80 leading-relaxed">
+                      <strong className="text-slate-200 block text-xs uppercase text-emerald-400 font-semibold mb-0.5">Acceptance Criteria:</strong>
                       {item.internalAcceptanceCriteria}
                     </div>
                   </div>
 
-                  <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+                  <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
                     <span className="truncate max-w-[150px]">{item.internalDepartment}</span>
-                    <span className="px-1.5 py-0.5 rounded bg-slate-900 font-mono text-[10px] text-emerald-400 border border-slate-800">
+                    <span className="px-1.5 py-0.5 rounded bg-slate-900 font-mono text-xs text-emerald-400 border border-slate-800">
                       Maturity L{item.internalMaturity} • {item.internalStatus}
                     </span>
                   </div>
@@ -858,11 +858,11 @@ export const TriHarmonizationSideBySideView: React.FC = () => {
                 <div className="bg-slate-950/80 rounded-xl p-4 border border-sky-900/30 hover:border-sky-700/50 transition-all flex flex-col justify-between space-y-3">
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1">
+                      <span className="text-xs font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1">
                         <Award className="w-3.5 h-3.5" />
                         ISO/IEC 27001:2022
                       </span>
-                      <span className="px-2 py-0.5 rounded bg-sky-950 text-sky-300 font-mono font-bold text-[10px] border border-sky-800/60">
+                      <span className="px-2 py-0.5 rounded bg-sky-950 text-sky-300 font-mono font-bold text-xs border border-sky-800/60">
                         {item.isoClauseOrControlCode}
                       </span>
                     </div>
@@ -871,15 +871,15 @@ export const TriHarmonizationSideBySideView: React.FC = () => {
                       {item.isoTitle}
                     </h4>
 
-                    <div className="text-[11px] text-slate-300 bg-slate-900/80 p-2.5 rounded-lg border border-slate-800/80 leading-relaxed">
-                      <strong className="text-slate-200 block text-[10px] uppercase text-sky-400 font-semibold mb-0.5">ISMS Standard Clause / Expectation:</strong>
+                    <div className="text-xs text-slate-300 bg-slate-900/80 p-2.5 rounded-lg border border-slate-800/80 leading-relaxed">
+                      <strong className="text-slate-200 block text-xs uppercase text-sky-400 font-semibold mb-0.5">ISMS Standard Clause / Expectation:</strong>
                       {item.isoRequirementStatement}
                     </div>
                   </div>
 
-                  <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+                  <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
                     <span>{item.isoTheme}</span>
-                    <span className="px-1.5 py-0.5 rounded bg-slate-900 font-mono text-[10px] text-sky-400 border border-slate-800">
+                    <span className="px-1.5 py-0.5 rounded bg-slate-900 font-mono text-xs text-sky-400 border border-slate-800">
                       In SoA Scope
                     </span>
                   </div>
@@ -889,11 +889,11 @@ export const TriHarmonizationSideBySideView: React.FC = () => {
                 <div className="bg-slate-950/80 rounded-xl p-4 border border-rose-900/30 hover:border-rose-700/50 transition-all flex flex-col justify-between space-y-3">
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-rose-400 flex items-center gap-1">
+                      <span className="text-xs font-bold uppercase tracking-wider text-rose-400 flex items-center gap-1">
                         <Building2 className="w-3.5 h-3.5" />
                         MAS TRM 2021 Guidelines
                       </span>
-                      <span className="px-2 py-0.5 rounded bg-rose-950 text-rose-300 font-mono font-bold text-[10px] border border-rose-800/60">
+                      <span className="px-2 py-0.5 rounded bg-rose-950 text-rose-300 font-mono font-bold text-xs border border-rose-800/60">
                         {item.masRequirementCode}
                       </span>
                     </div>
@@ -902,17 +902,17 @@ export const TriHarmonizationSideBySideView: React.FC = () => {
                       {item.masTitle}
                     </h4>
 
-                    <div className="text-[11px] text-slate-300 bg-slate-900/80 p-2.5 rounded-lg border border-slate-800/80 leading-relaxed">
-                      <strong className="text-slate-200 block text-[10px] uppercase text-rose-400 font-semibold mb-0.5">Statutory Requirement & Statement:</strong>
+                    <div className="text-xs text-slate-300 bg-slate-900/80 p-2.5 rounded-lg border border-slate-800/80 leading-relaxed">
+                      <strong className="text-slate-200 block text-xs uppercase text-rose-400 font-semibold mb-0.5">Statutory Requirement & Statement:</strong>
                       {item.masStatement}
                     </div>
                   </div>
 
-                  <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
-                    <span className="text-rose-400 font-semibold font-mono text-[10px]">
+                  <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+                    <span className="text-rose-400 font-semibold font-mono text-xs">
                       {item.masSlaRequirement || 'Domain ' + item.masDomainNumber}
                     </span>
-                    <span className="px-1.5 py-0.5 rounded bg-rose-950 text-rose-300 font-mono text-[10px] border border-rose-900">
+                    <span className="px-1.5 py-0.5 rounded bg-rose-950 text-rose-300 font-mono text-xs border border-rose-900">
                       Mandatory FI
                     </span>
                   </div>
@@ -926,14 +926,14 @@ export const TriHarmonizationSideBySideView: React.FC = () => {
                     <Sparkles className="w-3.5 h-3.5 text-amber-400" />
                     <span>Single-Test Audit Synergy Rationale:</span>
                   </div>
-                  <p className="text-[11px] text-slate-400 leading-relaxed">
+                  <p className="text-xs text-slate-400 leading-relaxed">
                     {item.synergyGuidance}
                   </p>
                 </div>
 
                 <div className="flex items-center gap-1.5 shrink-0">
-                  <span className="text-[10px] text-slate-500 font-semibold uppercase">Shared Artifacts:</span>
-                  <span className="px-2 py-0.5 rounded-md bg-slate-900 text-emerald-400 border border-slate-700 font-mono text-[10px] font-bold">
+                  <span className="text-xs text-slate-500 font-semibold uppercase">Shared Artifacts:</span>
+                  <span className="px-2 py-0.5 rounded-md bg-slate-900 text-emerald-400 border border-slate-700 font-mono text-xs font-bold">
                     {item.sharedEvidenceArtefacts.length} Evidence Documents
                   </span>
                 </div>
@@ -947,7 +947,7 @@ export const TriHarmonizationSideBySideView: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-slate-950/90 text-slate-400 uppercase text-[10px] font-bold tracking-wider border-b border-slate-800">
+                <tr className="bg-slate-950/90 text-slate-400 uppercase text-xs font-bold tracking-wider border-b border-slate-800">
                   <th className="py-3 px-4 w-16">ID</th>
                   <th className="py-3 px-4">Internal Control</th>
                   <th className="py-3 px-4">ISO 27001:2022 Clause/Control</th>
@@ -964,19 +964,19 @@ export const TriHarmonizationSideBySideView: React.FC = () => {
                     className="hover:bg-slate-800/40 transition-colors cursor-pointer group"
                     onClick={() => setSelectedItem(item)}
                   >
-                    <td className="py-3 px-4 font-mono font-bold text-slate-400 text-[11px]">
+                    <td className="py-3 px-4 font-mono font-bold text-slate-400 text-xs">
                       {item.id}
                     </td>
                     
                     {/* Internal Control */}
                     <td className="py-3 px-4">
                       <div className="font-bold text-white flex items-center gap-1.5">
-                        <span className="px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-400 font-mono text-[10px] border border-emerald-800/60">
+                        <span className="px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-400 font-mono text-xs border border-emerald-800/60">
                           {item.internalControlCode}
                         </span>
                         <span className="truncate max-w-[200px]">{item.internalControlTitle}</span>
                       </div>
-                      <div className="text-[10px] text-slate-400 mt-0.5">
+                      <div className="text-xs text-slate-400 mt-0.5">
                         {item.internalDepartment} • Maturity L{item.internalMaturity}
                       </div>
                     </td>
@@ -984,12 +984,12 @@ export const TriHarmonizationSideBySideView: React.FC = () => {
                     {/* ISO 27001 */}
                     <td className="py-3 px-4">
                       <div className="font-bold text-white flex items-center gap-1.5">
-                        <span className="px-1.5 py-0.5 rounded bg-sky-950 text-sky-400 font-mono text-[10px] border border-sky-800/60">
+                        <span className="px-1.5 py-0.5 rounded bg-sky-950 text-sky-400 font-mono text-xs border border-sky-800/60">
                           {item.isoClauseOrControlCode}
                         </span>
                         <span className="truncate max-w-[200px]">{item.isoTitle}</span>
                       </div>
-                      <div className="text-[10px] text-slate-400 mt-0.5">
+                      <div className="text-xs text-slate-400 mt-0.5">
                         {item.isoTheme}
                       </div>
                     </td>
@@ -997,19 +997,19 @@ export const TriHarmonizationSideBySideView: React.FC = () => {
                     {/* MAS TRM */}
                     <td className="py-3 px-4">
                       <div className="font-bold text-white flex items-center gap-1.5">
-                        <span className="px-1.5 py-0.5 rounded bg-rose-950 text-rose-400 font-mono text-[10px] border border-rose-800/60">
+                        <span className="px-1.5 py-0.5 rounded bg-rose-950 text-rose-400 font-mono text-xs border border-rose-800/60">
                           {item.masRequirementCode}
                         </span>
                         <span className="truncate max-w-[200px]">{item.masTitle}</span>
                       </div>
-                      <div className="text-[10px] text-rose-400 font-mono mt-0.5">
+                      <div className="text-xs text-rose-400 font-mono mt-0.5">
                         {item.masSlaRequirement || item.masDomainName}
                       </div>
                     </td>
 
                     {/* Mapping Type */}
                     <td className="py-3 px-4">
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold border ${
+                      <span className={`px-2 py-0.5 rounded text-xs font-bold border ${
                         item.mappingType === 'EXACT_EQUIVALENT'
                           ? 'bg-emerald-950 text-emerald-300 border-emerald-800/60'
                           : 'bg-sky-950 text-sky-300 border-sky-800/60'
@@ -1020,7 +1020,7 @@ export const TriHarmonizationSideBySideView: React.FC = () => {
 
                     {/* Evidence Reusability */}
                     <td className="py-3 px-4">
-                      <span className="text-[11px] font-semibold text-emerald-400 flex items-center gap-1">
+                      <span className="text-xs font-semibold text-emerald-400 flex items-center gap-1">
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                         {item.evidenceReusability.replace(/_/g, ' ')}
                       </span>
@@ -1033,7 +1033,7 @@ export const TriHarmonizationSideBySideView: React.FC = () => {
                           e.stopPropagation();
                           setSelectedItem(item);
                         }}
-                        className="px-2.5 py-1 rounded bg-slate-800 hover:bg-sky-600 text-slate-200 hover:text-white font-semibold text-[11px] transition-colors"
+                        className="px-2.5 py-1 rounded bg-slate-800 hover:bg-sky-600 text-slate-200 hover:text-white font-semibold text-xs transition-colors"
                       >
                         Details
                       </button>
@@ -1084,7 +1084,7 @@ export const TriHarmonizationSideBySideView: React.FC = () => {
                     <ShieldCheck className="w-4 h-4" />
                     Internal Baseline
                   </span>
-                  <span className="px-2 py-0.5 bg-emerald-950 text-emerald-300 font-mono text-[10px] font-bold rounded border border-emerald-800">
+                  <span className="px-2 py-0.5 bg-emerald-950 text-emerald-300 font-mono text-xs font-bold rounded border border-emerald-800">
                     {selectedItem.internalControlCode}
                   </span>
                 </div>
@@ -1097,8 +1097,8 @@ export const TriHarmonizationSideBySideView: React.FC = () => {
                 </div>
 
                 <div className="bg-slate-900 p-3 rounded-lg border border-slate-800 text-xs space-y-1">
-                  <span className="text-[10px] font-semibold text-emerald-400 uppercase block">Acceptance Criteria:</span>
-                  <p className="text-slate-300 text-[11px] leading-relaxed">{selectedItem.internalAcceptanceCriteria}</p>
+                  <span className="text-xs font-semibold text-emerald-400 uppercase block">Acceptance Criteria:</span>
+                  <p className="text-slate-300 text-xs leading-relaxed">{selectedItem.internalAcceptanceCriteria}</p>
                 </div>
               </div>
 
@@ -1109,7 +1109,7 @@ export const TriHarmonizationSideBySideView: React.FC = () => {
                     <Award className="w-4 h-4" />
                     ISO 27001:2022
                   </span>
-                  <span className="px-2 py-0.5 bg-sky-950 text-sky-300 font-mono text-[10px] font-bold rounded border border-sky-800">
+                  <span className="px-2 py-0.5 bg-sky-950 text-sky-300 font-mono text-xs font-bold rounded border border-sky-800">
                     {selectedItem.isoClauseOrControlCode}
                   </span>
                 </div>
@@ -1121,13 +1121,13 @@ export const TriHarmonizationSideBySideView: React.FC = () => {
                 </div>
 
                 <div className="bg-slate-900 p-3 rounded-lg border border-slate-800 text-xs space-y-1">
-                  <span className="text-[10px] font-semibold text-sky-400 uppercase block">Clause Requirement:</span>
-                  <p className="text-slate-300 text-[11px] leading-relaxed">{selectedItem.isoRequirementStatement}</p>
+                  <span className="text-xs font-semibold text-sky-400 uppercase block">Clause Requirement:</span>
+                  <p className="text-slate-300 text-xs leading-relaxed">{selectedItem.isoRequirementStatement}</p>
                 </div>
 
                 <div className="bg-slate-900 p-3 rounded-lg border border-slate-800 text-xs space-y-1">
-                  <span className="text-[10px] font-semibold text-sky-400 uppercase block">Lead Auditor Expectation:</span>
-                  <p className="text-slate-300 text-[11px] leading-relaxed">{selectedItem.isoAuditExpectation}</p>
+                  <span className="text-xs font-semibold text-sky-400 uppercase block">Lead Auditor Expectation:</span>
+                  <p className="text-slate-300 text-xs leading-relaxed">{selectedItem.isoAuditExpectation}</p>
                 </div>
               </div>
 
@@ -1138,7 +1138,7 @@ export const TriHarmonizationSideBySideView: React.FC = () => {
                     <Building2 className="w-4 h-4" />
                     MAS TRM 2021
                   </span>
-                  <span className="px-2 py-0.5 bg-rose-950 text-rose-300 font-mono text-[10px] font-bold rounded border border-rose-800">
+                  <span className="px-2 py-0.5 bg-rose-950 text-rose-300 font-mono text-xs font-bold rounded border border-rose-800">
                     {selectedItem.masRequirementCode}
                   </span>
                 </div>
@@ -1150,13 +1150,13 @@ export const TriHarmonizationSideBySideView: React.FC = () => {
                 </div>
 
                 <div className="bg-slate-900 p-3 rounded-lg border border-slate-800 text-xs space-y-1">
-                  <span className="text-[10px] font-semibold text-rose-400 uppercase block">MAS Regulatory Statement:</span>
-                  <p className="text-slate-300 text-[11px] leading-relaxed">{selectedItem.masStatement}</p>
+                  <span className="text-xs font-semibold text-rose-400 uppercase block">MAS Regulatory Statement:</span>
+                  <p className="text-slate-300 text-xs leading-relaxed">{selectedItem.masStatement}</p>
                 </div>
 
                 <div className="bg-slate-900 p-3 rounded-lg border border-slate-800 text-xs space-y-1">
-                  <span className="text-[10px] font-semibold text-rose-400 uppercase block">MAS Supervisory Test Procedure:</span>
-                  <p className="text-slate-300 text-[11px] leading-relaxed">{selectedItem.masTestProcedure}</p>
+                  <span className="text-xs font-semibold text-rose-400 uppercase block">MAS Supervisory Test Procedure:</span>
+                  <p className="text-slate-300 text-xs leading-relaxed">{selectedItem.masTestProcedure}</p>
                 </div>
               </div>
             </div>
@@ -1168,7 +1168,7 @@ export const TriHarmonizationSideBySideView: React.FC = () => {
                   <FileCheck className="w-4 h-4 text-emerald-400" />
                   Shared Evidence Artifacts (Satisfies both ISO 27001 & MAS TRM)
                 </h4>
-                <span className="px-2 py-0.5 bg-emerald-950 text-emerald-400 text-[10px] font-bold rounded border border-emerald-800">
+                <span className="px-2 py-0.5 bg-emerald-950 text-emerald-400 text-xs font-bold rounded border border-emerald-800">
                   {selectedItem.evidenceReusability.replace(/_/g, ' ')}
                 </span>
               </div>
@@ -1180,7 +1180,7 @@ export const TriHarmonizationSideBySideView: React.FC = () => {
                     className="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300 flex items-start gap-2"
                   >
                     <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                    <span className="leading-snug text-[11px]">{art}</span>
+                    <span className="leading-snug text-xs">{art}</span>
                   </div>
                 ))}
               </div>

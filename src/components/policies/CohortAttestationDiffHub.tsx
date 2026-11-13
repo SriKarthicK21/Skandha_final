@@ -96,7 +96,7 @@ export const CohortAttestationDiffHub: React.FC = () => {
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800 px-2 py-0.5 rounded bg-amber-50 border border-amber-200">
+                <span className="text-xs font-bold uppercase tracking-wider text-amber-800 px-2 py-0.5 rounded bg-amber-50 border border-amber-200">
                   Pillar 4: Continuous Lifecycle &amp; Attestation
                 </span>
                 <span className="text-xs text-slate-500">Targeted Cohorts &amp; Differential Diffs</span>
@@ -134,7 +134,7 @@ export const CohortAttestationDiffHub: React.FC = () => {
               <Zap className="w-3.5 h-3.5 text-amber-600" />
               <span>Automated Event-Driven Cadence Triggers (Beyond Fixed Annual Cycles)</span>
             </h4>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-xs text-slate-500">
               ISO 27001 Clause 9.3 and Clause 10 mandate review when significant external or internal operational shifts occur.
             </p>
           </div>
@@ -155,7 +155,7 @@ export const CohortAttestationDiffHub: React.FC = () => {
               <span className="text-xs font-bold text-rose-800">Incident Review Trigger</span>
               <AlertTriangle className="w-3.5 h-3.5 text-rose-600" />
             </div>
-            <p className="text-[11px] text-rose-950">
+            <p className="text-xs text-rose-950">
               Trigger emergency re-attestation of incident response and credential rotation SOPs.
             </p>
           </button>
@@ -169,7 +169,7 @@ export const CohortAttestationDiffHub: React.FC = () => {
               <span className="text-xs font-bold text-sky-800">Tech Stack Migration Trigger</span>
               <Layers className="w-3.5 h-3.5 text-sky-600" />
             </div>
-            <p className="text-[11px] text-sky-950">
+            <p className="text-xs text-sky-950">
               Trigger architecture review when new cloud providers or Kubernetes clusters are introduced.
             </p>
           </button>
@@ -183,7 +183,7 @@ export const CohortAttestationDiffHub: React.FC = () => {
               <span className="text-xs font-bold text-purple-800">Audit Surveillance Sweep</span>
               <BellRing className="w-3.5 h-3.5 text-purple-600" />
             </div>
-            <p className="text-[11px] text-purple-950">
+            <p className="text-xs text-purple-950">
               Automate verification sweep 60 days before external ISO 27001 audit window.
             </p>
           </button>
@@ -218,9 +218,9 @@ export const CohortAttestationDiffHub: React.FC = () => {
                     <div className="flex items-start justify-between">
                       <div>
                         <h5 className="text-xs font-bold text-slate-900">{c.name}</h5>
-                        <div className="text-[10px] text-slate-500 mt-0.5">{c.targetDepartments.join(', ')}</div>
+                        <div className="text-xs text-slate-500 mt-0.5">{c.targetDepartments.join(', ')}</div>
                       </div>
-                      <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${
+                      <span className={`text-xs font-bold px-1.5 py-0.5 rounded-full ${
                         completionPct === 100 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
                       }`}>
                         {completionPct}% Complete
@@ -228,7 +228,7 @@ export const CohortAttestationDiffHub: React.FC = () => {
                     </div>
 
                     <div className="mt-2 space-y-1">
-                      <div className="flex justify-between text-[10px] text-slate-500 font-mono">
+                      <div className="flex justify-between text-xs text-slate-500 font-mono">
                         <span>Attestation Status</span>
                         <span>{c.completedAttestations} / {c.totalAssignedUsers} Users</span>
                       </div>
@@ -251,7 +251,7 @@ export const CohortAttestationDiffHub: React.FC = () => {
           <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-xs space-y-3">
             <div className="flex items-center justify-between border-b border-slate-100 pb-2">
               <div>
-                <span className="text-[10px] uppercase font-bold text-indigo-600">Cohort Details</span>
+                <span className="text-xs uppercase font-bold text-indigo-600">Cohort Details</span>
                 <h4 className="text-sm font-bold text-slate-900">{selectedCohort.name}</h4>
               </div>
               <span className="text-xs font-mono text-slate-500">
@@ -280,7 +280,7 @@ export const CohortAttestationDiffHub: React.FC = () => {
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
               <div>
                 <div className="font-bold text-slate-800">Pending Attestations: {selectedCohort.pendingAttestations} Staff</div>
-                <div className="text-[11px] text-slate-500">Automated Slack/Email reminders queued</div>
+                <div className="text-xs text-slate-500">Automated Slack/Email reminders queued</div>
               </div>
               <button
                 onClick={() => {
@@ -332,7 +332,7 @@ export const CohortAttestationDiffHub: React.FC = () => {
               </div>
 
               {/* Diff Block */}
-              <div className="border border-slate-200 rounded-xl overflow-hidden font-mono text-[11px]">
+              <div className="border border-slate-200 rounded-xl overflow-hidden font-mono text-xs">
                 <div className="bg-slate-100 p-2 text-slate-600 font-bold border-b border-slate-200">
                   Section 4.2 - Authentication &amp; Multi-Factor Standards
                 </div>

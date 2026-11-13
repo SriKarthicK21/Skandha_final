@@ -224,7 +224,7 @@ export const RiskVectorShiftChart: React.FC<RiskVectorShiftChartProps> = ({ risk
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
         <div>
           <div className="flex items-center space-x-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800">
+            <span className="text-xs font-bold uppercase tracking-wider text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800">
               D3.js Trajectory Vectors
             </span>
             <span className="text-xs text-slate-400">{risks.length} Risk Vectors</span>
@@ -237,7 +237,7 @@ export const RiskVectorShiftChart: React.FC<RiskVectorShiftChartProps> = ({ risk
         {/* Aggregate Reduction Metric */}
         <div className="flex items-center space-x-3 bg-slate-950 px-3.5 py-1.5 rounded-xl border border-slate-800 shrink-0">
           <div className="text-right">
-            <span className="text-[10px] text-slate-400 block">Overall Score Drop</span>
+            <span className="text-xs text-slate-400 block">Overall Score Drop</span>
             <span className="text-xs font-mono font-bold text-white">{avgInherent} → {avgResidual}</span>
           </div>
           <div className="h-6 w-px bg-slate-800" />
@@ -254,7 +254,7 @@ export const RiskVectorShiftChart: React.FC<RiskVectorShiftChartProps> = ({ risk
       </div>
 
       {/* Vector Legend */}
-      <div className="flex flex-wrap items-center justify-between gap-3 text-[11px] pt-1">
+      <div className="flex flex-wrap items-center justify-between gap-3 text-xs pt-1">
         <div className="flex items-center space-x-1.5">
           <span className="w-3 h-3 rounded-full bg-rose-500 border border-rose-300" />
           <span className="text-slate-300 font-medium">Inherent Raw Threat (Before Controls)</span>

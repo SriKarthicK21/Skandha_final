@@ -113,7 +113,7 @@ export const Badge: React.FC<BadgeProps> = ({
   const config = statusConfig[status] || statusConfig.draft;
   const sizeClasses =
     size === 'sm'
-      ? 'h-6 px-2.5 text-[11px] font-semibold gap-1.5'
+      ? 'h-6 px-2.5 text-xs font-semibold gap-1.5'
       : 'h-7 px-3 text-xs font-semibold gap-2';
 
   return (

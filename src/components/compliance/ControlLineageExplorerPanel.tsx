@@ -209,10 +209,10 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
           <div>
             <div className="flex items-center space-x-2">
               <span className="font-bold text-sm tracking-tight">Control Lineage Explorer</span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                 {control.code}
               </span>
-              <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+              <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                 isVerified ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' :
                 isRemediating ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30' :
                 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
@@ -220,7 +220,7 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
                 {control.breakdownStatus}
               </span>
             </div>
-            <p className="text-[11px] text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-400 mt-0.5">
               4-Hop Provenance: Source Integration ➔ ISO 27001 Control ➔ Associated Evidence ➔ Risk Appetite
             </p>
           </div>
@@ -228,7 +228,7 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
 
         <div className="flex items-center space-x-2">
           {/* API Telemetry Tag */}
-          <div className={`hidden sm:flex items-center space-x-1 px-2.5 py-1 rounded-md text-[10px] font-mono border ${
+          <div className={`hidden sm:flex items-center space-x-1 px-2.5 py-1 rounded-md text-xs font-mono border ${
             isLight ? 'bg-white border-slate-200 text-slate-600' : 'bg-[#101B2E] border-[#1E2D48] text-slate-400'
           }`} title={`Data Source: ${telemetry.dataSource}`}>
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -267,7 +267,7 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
         {/* Visualization Mode Selector Header */}
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5 pb-2.5 border-b border-slate-700/30">
           <div className="flex items-center space-x-1.5">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
               Visualization Mode:
             </span>
             <div className={`p-0.5 rounded-lg border flex items-center space-x-1 ${
@@ -317,7 +317,7 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
             </div>
           </div>
 
-          <div className="flex items-center space-x-2 text-[10px] font-mono text-slate-400">
+          <div className="flex items-center space-x-2 text-xs font-mono text-slate-400">
             <span className="flex items-center space-x-1">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
               <span className="text-emerald-400">Live Provenance Chain</span>
@@ -398,10 +398,10 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
 
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-400 flex items-center space-x-1">
+                    <span className="text-xs font-bold uppercase tracking-wider text-indigo-400 flex items-center space-x-1">
                       <span>Node 1: Source System</span>
                     </span>
-                    <span className={`px-2 py-0.5 rounded text-[9px] font-bold ${
+                    <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                       sourceIntegration.status === 'Connected' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'
                     }`}>
                       {sourceIntegration.status}
@@ -416,14 +416,14 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
                       <h5 className="font-bold text-xs leading-tight truncate text-slate-100" title={sourceIntegration.name}>
                         {sourceIntegration.name}
                       </h5>
-                      <p className="text-[10px] text-slate-400 truncate mt-0.5 font-medium">
+                      <p className="text-xs text-slate-400 truncate mt-0.5 font-medium">
                         {sourceIntegration.type}
                       </p>
                     </div>
                   </div>
                 </div>
 
-                <div className="mt-3 pt-2 border-t border-inherit/40 space-y-1 text-[10px] font-mono">
+                <div className="mt-3 pt-2 border-t border-inherit/40 space-y-1 text-xs font-mono">
                   <div className="flex items-center justify-between text-slate-400">
                     <span>Telemetry Health:</span>
                     <span className="text-emerald-400 font-bold">{sourceIntegration.healthScorePct}%</span>
@@ -438,7 +438,7 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
                   </div>
                 </div>
 
-                <div className="mt-2.5 pt-2 border-t border-inherit/40 flex items-center justify-between text-[10px]">
+                <div className="mt-2.5 pt-2 border-t border-inherit/40 flex items-center justify-between text-xs">
                   <span className="text-indigo-400 font-semibold group-hover:underline">Click to Inspect</span>
                   <ArrowRight className="w-3 h-3 text-indigo-400 group-hover:translate-x-0.5 transition-transform" />
                 </div>
@@ -459,10 +459,10 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
 
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-400 flex items-center space-x-1">
+                    <span className="text-xs font-bold uppercase tracking-wider text-indigo-400 flex items-center space-x-1">
                       <span>Node 2: Control Policy</span>
                     </span>
-                    <span className={`px-2 py-0.5 rounded text-[9px] font-bold ${
+                    <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                       isVerified ? 'bg-emerald-500/20 text-emerald-300' :
                       isRemediating ? 'bg-amber-500/20 text-amber-300' :
                       'bg-rose-500/20 text-rose-300'
@@ -483,20 +483,20 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
                       <div className="flex items-center space-x-1.5">
                         <span className="font-mono font-bold text-xs text-indigo-400">{control.code}</span>
                         {control.isNewIn2022 && (
-                          <span className="text-[9px] px-1 rounded bg-purple-500/20 text-purple-300 font-bold">2022</span>
+                          <span className="text-xs px-1 rounded bg-purple-500/20 text-purple-300 font-bold">2022</span>
                         )}
                       </div>
                       <h5 className="font-bold text-xs leading-tight truncate mt-0.5 text-slate-100" title={control.title}>
                         {control.title}
                       </h5>
-                      <p className="text-[10px] text-slate-400 truncate mt-0.5">
+                      <p className="text-xs text-slate-400 truncate mt-0.5">
                         {control.category}
                       </p>
                     </div>
                   </div>
                 </div>
 
-                <div className="mt-3 pt-2 border-t border-inherit/40 space-y-1 text-[10px] font-mono">
+                <div className="mt-3 pt-2 border-t border-inherit/40 space-y-1 text-xs font-mono">
                   <div className="flex items-center justify-between text-slate-400">
                     <span>Maturity Level:</span>
                     <span className="text-indigo-300 font-bold">Level {control.maturityLevel}/5</span>
@@ -511,7 +511,7 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
                   </div>
                 </div>
 
-                <div className="mt-2.5 pt-2 border-t border-inherit/40 flex items-center justify-between text-[10px]">
+                <div className="mt-2.5 pt-2 border-t border-inherit/40 flex items-center justify-between text-xs">
                   <span className="text-indigo-400 font-semibold group-hover:underline">Click to Inspect</span>
                   <ArrowRight className="w-3 h-3 text-indigo-400 group-hover:translate-x-0.5 transition-transform" />
                 </div>
@@ -532,10 +532,10 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
 
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 flex items-center space-x-1">
+                    <span className="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center space-x-1">
                       <span>Node 3: Evidence Vault</span>
                     </span>
-                    <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 font-bold">
+                    <span className="text-xs font-mono px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 font-bold">
                       SHA-256
                     </span>
                   </div>
@@ -548,14 +548,14 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
                       <h5 className="font-bold text-xs leading-tight truncate text-slate-100" title={primaryEvidence?.title}>
                         {primaryEvidence?.title || 'No Evidence Artifact'}
                       </h5>
-                      <p className="text-[10px] text-slate-400 truncate mt-0.5 font-mono">
+                      <p className="text-xs text-slate-400 truncate mt-0.5 font-mono">
                         {primaryEvidence?.fileName}
                       </p>
                     </div>
                   </div>
                 </div>
 
-                <div className="mt-3 pt-2 border-t border-inherit/40 space-y-1 text-[10px] font-mono">
+                <div className="mt-3 pt-2 border-t border-inherit/40 space-y-1 text-xs font-mono">
                   <div className="flex items-center justify-between text-slate-400">
                     <span>Artifact Count:</span>
                     <span className="text-emerald-400 font-bold">{evidence.length} Artifact{evidence.length !== 1 ? 's' : ''}</span>
@@ -570,7 +570,7 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
                   </div>
                 </div>
 
-                <div className="mt-2.5 pt-2 border-t border-inherit/40 flex items-center justify-between text-[10px]">
+                <div className="mt-2.5 pt-2 border-t border-inherit/40 flex items-center justify-between text-xs">
                   <span className="text-emerald-400 font-semibold group-hover:underline">Click to Inspect</span>
                   <ArrowRight className="w-3 h-3 text-emerald-400 group-hover:translate-x-0.5 transition-transform" />
                 </div>
@@ -590,10 +590,10 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
 
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-rose-400 flex items-center space-x-1">
+                    <span className="text-xs font-bold uppercase tracking-wider text-rose-400 flex items-center space-x-1">
                       <span>Node 4: Risk Scoring</span>
                     </span>
-                    <span className={`text-[9px] font-mono font-bold px-1.5 py-0.2 rounded ${
+                    <span className={`text-xs font-mono font-bold px-1.5 py-0.2 rounded ${
                       riskScore.withinAppetite ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'
                     }`}>
                       {riskScore.withinAppetite ? 'Within Appetite' : 'Appetite Breach'}
@@ -624,7 +624,7 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
                   </div>
                 </div>
 
-                <div className="mt-3 pt-2 border-t border-inherit/40 space-y-1 text-[10px] font-mono">
+                <div className="mt-3 pt-2 border-t border-inherit/40 space-y-1 text-xs font-mono">
                   <div className="flex items-center justify-between text-slate-400">
                     <span>Mitigation:</span>
                     <span className="text-emerald-400 font-bold">{riskScore.mitigationEffectivenessPct}% reduction</span>
@@ -639,7 +639,7 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
                   </div>
                 </div>
 
-                <div className="mt-2.5 pt-2 border-t border-inherit/40 flex items-center justify-between text-[10px]">
+                <div className="mt-2.5 pt-2 border-t border-inherit/40 flex items-center justify-between text-xs">
                   <span className="text-rose-400 font-semibold group-hover:underline">Click to Inspect</span>
                   <ArrowRight className="w-3 h-3 text-rose-400 group-hover:translate-x-0.5 transition-transform" />
                 </div>
@@ -661,7 +661,7 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
                 <ListTree className="w-4 h-4 text-indigo-400" />
                 <span>Relationship Chain Hierarchy (Tree Explorer)</span>
               </span>
-              <span className="text-[11px] font-mono text-slate-400">
+              <span className="text-xs font-mono text-slate-400">
                 Click any node to expand details or inspect
               </span>
             </div>
@@ -685,13 +685,13 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
                   </span>
                   <div>
                     <div className="flex items-center space-x-2">
-                      <span className="text-[10px] font-mono uppercase px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-300 font-bold">
+                      <span className="text-xs font-mono uppercase px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-300 font-bold">
                         Source System
                       </span>
                       <strong className="text-sm">{sourceIntegration.name}</strong>
                       <span className="text-slate-400 text-xs font-normal">({sourceIntegration.type})</span>
                     </div>
-                    <div className="text-[11px] font-mono text-slate-400 mt-0.5 flex items-center space-x-2">
+                    <div className="text-xs font-mono text-slate-400 mt-0.5 flex items-center space-x-2">
                       <span>Endpoint: {sourceIntegration.telemetryEndpoint}</span>
                       <span>•</span>
                       <span className="text-emerald-400">{sourceIntegration.healthScorePct}% Health</span>
@@ -702,7 +702,7 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
                 </div>
 
                 <div className="flex items-center space-x-2">
-                  <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                  <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                     sourceIntegration.status === 'Connected' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'
                   }`}>
                     {sourceIntegration.status}
@@ -731,18 +731,18 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
                       </span>
                       <div>
                         <div className="flex items-center space-x-2">
-                          <span className="text-[10px] font-mono uppercase px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-300 font-bold">
+                          <span className="text-xs font-mono uppercase px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-300 font-bold">
                             Control Standard
                           </span>
                           <strong className="text-sm font-mono text-indigo-400">{control.code}</strong>
                           <span className="font-bold">{control.title}</span>
                           {control.isNewIn2022 && (
-                            <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-purple-500/20 text-purple-300">
+                            <span className="px-1.5 py-0.2 rounded text-xs font-bold bg-purple-500/20 text-purple-300">
                               2022 Revision
                             </span>
                           )}
                         </div>
-                        <div className="text-[11px] text-slate-400 mt-0.5 flex items-center space-x-2 font-mono">
+                        <div className="text-xs text-slate-400 mt-0.5 flex items-center space-x-2 font-mono">
                           <span>Domain: {control.category}</span>
                           <span>•</span>
                           <span>Owner: {control.responsibleDepartment}</span>
@@ -753,7 +753,7 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
                     </div>
 
                     <div className="flex items-center space-x-2">
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                      <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                         isVerified ? 'bg-emerald-500/20 text-emerald-300' :
                         isRemediating ? 'bg-amber-500/20 text-amber-300' :
                         'bg-rose-500/20 text-rose-300'
@@ -787,7 +787,7 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
                           </span>
                         </div>
                         <div className="flex items-center space-x-2">
-                          <span className="text-[10px] font-mono text-emerald-400">SHA-256 Tamper Evident</span>
+                          <span className="text-xs font-mono text-emerald-400">SHA-256 Tamper Evident</span>
                           {expandedTreeNodes.evidence ? <ChevronDown className="w-3.5 h-3.5 text-slate-400" /> : <ChevronRight className="w-3.5 h-3.5 text-slate-400" />}
                         </div>
                       </div>
@@ -806,8 +806,8 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
                               <div className="space-y-0.5 min-w-0">
                                 <div className="flex items-center space-x-2">
                                   <span className="font-semibold text-slate-200 truncate">{evd.title}</span>
-                                  <span className="text-[10px] font-mono text-slate-400">({evd.fileSizeKb} KB)</span>
-                                  <span className={`px-1.5 py-0.2 rounded text-[9px] font-bold ${
+                                  <span className="text-xs font-mono text-slate-400">({evd.fileSizeKb} KB)</span>
+                                  <span className={`px-1.5 py-0.2 rounded text-xs font-bold ${
                                     evd.status === 'Verified' ? 'bg-emerald-500/20 text-emerald-300' :
                                     evd.status === 'Pending Review' ? 'bg-amber-500/20 text-amber-300' :
                                     'bg-rose-500/20 text-rose-300'
@@ -815,7 +815,7 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
                                     {evd.status}
                                   </span>
                                 </div>
-                                <div className="flex items-center space-x-2 text-[10px] font-mono text-slate-400">
+                                <div className="flex items-center space-x-2 text-xs font-mono text-slate-400">
                                   <span>File: {evd.fileName}</span>
                                   <span>•</span>
                                   <span className="text-indigo-400">Hash: {evd.sha256Hash.substring(0, 16)}...</span>
@@ -859,7 +859,7 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
                           </span>
                         </div>
                         <div className="flex items-center space-x-2">
-                          <span className={`px-2 py-0.2 rounded text-[10px] font-mono font-bold ${
+                          <span className={`px-2 py-0.2 rounded text-xs font-mono font-bold ${
                             riskScore.withinAppetite ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'
                           }`}>
                             Residual: {riskScore.residualScore}/25 ({riskScore.withinAppetite ? 'Appetite OK' : 'Breach'})
@@ -873,22 +873,22 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
                         <div className="ml-5 p-3 rounded-md border text-xs space-y-2 bg-[#0D1627] border-[#18263E] text-slate-300 font-mono">
                           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                             <div className="p-2 rounded bg-slate-900/60 border border-slate-800">
-                              <span className="text-[10px] text-slate-400 block">Inherent Risk</span>
+                              <span className="text-xs text-slate-400 block">Inherent Risk</span>
                               <span className="text-sm font-bold text-rose-400">{riskScore.inherentScore} / 25</span>
-                              <span className="text-[10px] text-slate-500 block">Band: {riskScore.inherentLevel} Severity</span>
+                              <span className="text-xs text-slate-500 block">Band: {riskScore.inherentLevel} Severity</span>
                             </div>
                             <div className="p-2 rounded bg-slate-900/60 border border-slate-800">
-                              <span className="text-[10px] text-slate-400 block">Residual Risk</span>
+                              <span className="text-xs text-slate-400 block">Residual Risk</span>
                               <span className="text-sm font-bold text-emerald-400">{riskScore.residualScore} / 25</span>
-                              <span className="text-[10px] text-slate-500 block">Band: {riskScore.residualLevel} (L:{riskScore.likelihood} × I:{riskScore.impact})</span>
+                              <span className="text-xs text-slate-500 block">Band: {riskScore.residualLevel} (L:{riskScore.likelihood} × I:{riskScore.impact})</span>
                             </div>
                             <div className="p-2 rounded bg-slate-900/60 border border-slate-800">
-                              <span className="text-[10px] text-slate-400 block">Mitigation Efficiency</span>
+                              <span className="text-xs text-slate-400 block">Mitigation Efficiency</span>
                               <span className="text-sm font-bold text-indigo-400">{riskScore.mitigationEffectivenessPct}%</span>
-                              <span className="text-[10px] text-slate-500 block">Appetite Cap: ≤{riskScore.riskAppetiteThreshold}</span>
+                              <span className="text-xs text-slate-500 block">Appetite Cap: ≤{riskScore.riskAppetiteThreshold}</span>
                             </div>
                           </div>
-                          <div className="text-[11px] text-slate-400 flex items-center justify-between pt-1 border-t border-slate-800">
+                          <div className="text-xs text-slate-400 flex items-center justify-between pt-1 border-t border-slate-800">
                             <span>Annualized Financial Exposure: <strong className="text-slate-200">{riskScore.financialExposure}</strong></span>
                             <span className="text-indigo-400 cursor-pointer hover:underline" onClick={() => setSelectedNodeId('risk')}>
                               Inspect 5x5 Matrix ➔
@@ -922,7 +922,7 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
               }`}
             >
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-400 flex items-center space-x-1">
+                <span className="text-xs font-bold uppercase tracking-wider text-indigo-400 flex items-center space-x-1">
                   <span>01. Source Integration</span>
                 </span>
                 <span className={`w-2 h-2 rounded-full ${sourceIntegration.status === 'Connected' ? 'bg-emerald-400 shadow-xs shadow-emerald-500' : 'bg-amber-400'}`}></span>
@@ -936,10 +936,10 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
                   <h5 className="font-bold text-xs leading-tight truncate" title={sourceIntegration.name}>
                     {sourceIntegration.name}
                   </h5>
-                  <p className="text-[10px] text-slate-400 truncate mt-0.5">
+                  <p className="text-xs text-slate-400 truncate mt-0.5">
                     {sourceIntegration.type}
                   </p>
-                  <div className="mt-2 flex items-center space-x-2 text-[10px] font-mono">
+                  <div className="mt-2 flex items-center space-x-2 text-xs font-mono">
                     <span className="text-emerald-400 font-semibold">{sourceIntegration.healthScorePct}% Health</span>
                     <span className="text-slate-500">•</span>
                     <span className="text-slate-400">{sourceIntegration.syncCadence.split(' ')[0]}</span>
@@ -947,7 +947,7 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
                 </div>
               </div>
 
-              <div className="mt-2.5 pt-2 border-t border-inherit flex items-center justify-between text-[10px] font-mono text-slate-400">
+              <div className="mt-2.5 pt-2 border-t border-inherit flex items-center justify-between text-xs font-mono text-slate-400">
                 <span>{sourceIntegration.recordsIngested24h.toLocaleString()} evts/24h</span>
                 <span className="text-indigo-400 group-hover:underline">Inspect ➔</span>
               </div>
@@ -963,10 +963,10 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
               }`}
             >
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-400 flex items-center space-x-1">
+                <span className="text-xs font-bold uppercase tracking-wider text-indigo-400 flex items-center space-x-1">
                   <span>02. ISO 27001 Control</span>
                 </span>
-                <span className="text-[10px] font-mono font-bold text-indigo-300">
+                <span className="text-xs font-mono font-bold text-indigo-300">
                   L{control.maturityLevel}
                 </span>
               </div>
@@ -985,19 +985,19 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
                   <div className="flex items-center space-x-1.5">
                     <span className="font-mono font-bold text-xs text-indigo-400">{control.code}</span>
                     {control.isNewIn2022 && (
-                      <span className="text-[9px] px-1 rounded bg-purple-500/20 text-purple-300">2022</span>
+                      <span className="text-xs px-1 rounded bg-purple-500/20 text-purple-300">2022</span>
                     )}
                   </div>
                   <h5 className="font-bold text-xs leading-tight truncate mt-0.5" title={control.title}>
                     {control.title}
                   </h5>
-                  <p className="text-[10px] text-slate-400 truncate mt-0.5">
+                  <p className="text-xs text-slate-400 truncate mt-0.5">
                     {control.category} • {control.responsibleDepartment}
                   </p>
                 </div>
               </div>
 
-              <div className="mt-2.5 pt-2 border-t border-inherit flex items-center justify-between text-[10px] font-mono">
+              <div className="mt-2.5 pt-2 border-t border-inherit flex items-center justify-between text-xs font-mono">
                 <span className={
                   isVerified ? 'text-emerald-400' : isRemediating ? 'text-amber-400' : 'text-rose-400'
                 }>{control.breakdownStatus}</span>
@@ -1015,10 +1015,10 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
               }`}
             >
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 flex items-center space-x-1">
+                <span className="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center space-x-1">
                   <span>03. Evidence Vault</span>
                 </span>
-                <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300">
+                <span className="text-xs font-mono px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300">
                   SHA-256
                 </span>
               </div>
@@ -1031,17 +1031,17 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
                   <h5 className="font-bold text-xs leading-tight truncate" title={primaryEvidence?.title}>
                     {primaryEvidence?.title || 'No Evidence Artifact'}
                   </h5>
-                  <p className="text-[10px] text-slate-400 truncate mt-0.5 font-mono">
+                  <p className="text-xs text-slate-400 truncate mt-0.5 font-mono">
                     {primaryEvidence?.fileName}
                   </p>
-                  <div className="mt-2 flex items-center space-x-1 text-[10px] font-mono text-slate-400">
+                  <div className="mt-2 flex items-center space-x-1 text-xs font-mono text-slate-400">
                     <span>Hash:</span>
                     <span className="text-indigo-400 truncate">{primaryEvidence?.sha256Hash.substring(0, 10)}...</span>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-2.5 pt-2 border-t border-inherit flex items-center justify-between text-[10px] font-mono">
+              <div className="mt-2.5 pt-2 border-t border-inherit flex items-center justify-between text-xs font-mono">
                 <span className={
                   primaryEvidence?.status === 'Verified' ? 'text-emerald-400' :
                   primaryEvidence?.status === 'Pending Review' ? 'text-amber-400' : 'text-rose-400'
@@ -1062,10 +1062,10 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
               }`}
             >
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-rose-400 flex items-center space-x-1">
+                <span className="text-xs font-bold uppercase tracking-wider text-rose-400 flex items-center space-x-1">
                   <span>04. Risk & Appetite</span>
                 </span>
-                <span className={`text-[9px] font-mono font-bold px-1.5 py-0.2 rounded ${
+                <span className={`text-xs font-mono font-bold px-1.5 py-0.2 rounded ${
                   riskScore.withinAppetite ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'
                 }`}>
                   {riskScore.withinAppetite ? 'Within Appetite' : 'Appetite Breach'}
@@ -1092,13 +1092,13 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
                   <h5 className="font-bold text-xs leading-tight truncate mt-1 text-slate-300" title={riskScore.threatCategory}>
                     {riskScore.threatCategory}
                   </h5>
-                  <p className="text-[10px] text-slate-400 mt-0.5">
+                  <p className="text-xs text-slate-400 mt-0.5">
                     Mitigation: <strong>{riskScore.mitigationEffectivenessPct}%</strong>
                   </p>
                 </div>
               </div>
 
-              <div className="mt-2.5 pt-2 border-t border-inherit flex items-center justify-between text-[10px] font-mono">
+              <div className="mt-2.5 pt-2 border-t border-inherit flex items-center justify-between text-xs font-mono">
                 <span className="text-slate-400">Limit: ≤{riskScore.riskAppetiteThreshold}</span>
                 <span className="text-indigo-400 group-hover:underline">Inspect ➔</span>
               </div>
@@ -1108,7 +1108,7 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
         )}
 
         {/* Visual Lineage Connector Footnote */}
-        <div className="mt-3 pt-2.5 border-t border-slate-700/40 flex flex-wrap items-center justify-between text-[11px] text-slate-400 gap-2">
+        <div className="mt-3 pt-2.5 border-t border-slate-700/40 flex flex-wrap items-center justify-between text-xs text-slate-400 gap-2">
           <div className="flex items-center space-x-3">
             <span className="flex items-center space-x-1">
               <span className="w-2 h-2 rounded-full bg-indigo-400"></span>
@@ -1125,7 +1125,7 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
               <span>FAIR Risk Reduction Delta</span>
             </span>
           </div>
-          <span className="font-mono text-[10px] text-slate-500">
+          <span className="font-mono text-xs text-slate-500">
             Selected: <strong className="text-indigo-300 uppercase">{selectedNodeId}</strong> node
           </span>
         </div>
@@ -1197,36 +1197,36 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
           <div className="space-y-4 text-xs">
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
               <div className={`p-3 rounded-lg border ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-[#121E33] border-[#1D2B44]'}`}>
-                <span className="text-[10px] uppercase font-bold text-slate-400">Connection State</span>
+                <span className="text-xs uppercase font-bold text-slate-400">Connection State</span>
                 <p className="font-bold text-sm text-emerald-400 mt-1 flex items-center space-x-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                   <span>{sourceIntegration.status}</span>
                 </p>
-                <span className="text-[10px] text-slate-400 font-mono">Last ping: {new Date(sourceIntegration.lastSyncTimestamp).toLocaleTimeString()}</span>
+                <span className="text-xs text-slate-400 font-mono">Last ping: {new Date(sourceIntegration.lastSyncTimestamp).toLocaleTimeString()}</span>
               </div>
 
               <div className={`p-3 rounded-lg border ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-[#121E33] border-[#1D2B44]'}`}>
-                <span className="text-[10px] uppercase font-bold text-slate-400">Health Score</span>
+                <span className="text-xs uppercase font-bold text-slate-400">Health Score</span>
                 <p className="font-bold text-sm text-indigo-400 mt-1">
                   {sourceIntegration.healthScorePct}% Available
                 </p>
-                <span className="text-[10px] text-slate-400 font-mono">SLA Target: ≥99.5%</span>
+                <span className="text-xs text-slate-400 font-mono">SLA Target: ≥99.5%</span>
               </div>
 
               <div className={`p-3 rounded-lg border ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-[#121E33] border-[#1D2B44]'}`}>
-                <span className="text-[10px] uppercase font-bold text-slate-400">24h Ingestion Volume</span>
+                <span className="text-xs uppercase font-bold text-slate-400">24h Ingestion Volume</span>
                 <p className="font-bold text-sm text-slate-200 mt-1 font-mono">
                   {sourceIntegration.recordsIngested24h.toLocaleString()} Events
                 </p>
-                <span className="text-[10px] text-slate-400 font-mono">Cadence: {sourceIntegration.syncCadence}</span>
+                <span className="text-xs text-slate-400 font-mono">Cadence: {sourceIntegration.syncCadence}</span>
               </div>
 
               <div className={`p-3 rounded-lg border ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-[#121E33] border-[#1D2B44]'}`}>
-                <span className="text-[10px] uppercase font-bold text-slate-400">Auth Protocol</span>
+                <span className="text-xs uppercase font-bold text-slate-400">Auth Protocol</span>
                 <p className="font-bold text-xs text-slate-200 mt-1 truncate" title={sourceIntegration.authMethod}>
                   {sourceIntegration.authMethod}
                 </p>
-                <span className="text-[10px] text-emerald-400 font-mono">Zero-Trust Secured</span>
+                <span className="text-xs text-emerald-400 font-mono">Zero-Trust Secured</span>
               </div>
             </div>
 
@@ -1234,7 +1234,7 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
             <div className={`p-3.5 rounded-lg border ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-[#121E33] border-[#1D2B44]'}`}>
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-slate-400">Telemetry Ingestion Webhook</span>
+                  <span className="text-xs uppercase font-bold text-slate-400">Telemetry Ingestion Webhook</span>
                   <p className="font-mono text-xs text-indigo-400 mt-0.5 break-all">
                     {sourceIntegration.telemetryEndpoint}
                   </p>
@@ -1250,7 +1250,7 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
               </div>
 
               {pingResult && (
-                <div className="mt-2.5 pt-2 border-t border-slate-700 text-[11px] font-mono text-emerald-400 flex items-center space-x-1.5">
+                <div className="mt-2.5 pt-2 border-t border-slate-700 text-xs font-mono text-emerald-400 flex items-center space-x-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                   <span>{pingResult}</span>
                 </div>
@@ -1263,7 +1263,7 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
         {selectedNodeId === 'control' && (
           <div className="space-y-4 text-xs">
             <div>
-              <h5 className="text-[10px] uppercase font-bold text-slate-400 tracking-wider mb-1">
+              <h5 className="text-xs uppercase font-bold text-slate-400 tracking-wider mb-1">
                 ISO/IEC 27001:2022 Official Requirement Scope
               </h5>
               <div className={`p-3.5 rounded-lg border leading-relaxed ${
@@ -1275,23 +1275,23 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className={`p-3 rounded-lg border ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-[#121E33] border-[#1D2B44]'}`}>
-                <span className="text-[10px] uppercase font-bold text-slate-400">Annex A Category</span>
+                <span className="text-xs uppercase font-bold text-slate-400">Annex A Category</span>
                 <p className="font-bold text-sm text-indigo-400 mt-1">{control.category}</p>
-                <span className="text-[10px] text-slate-400">Control Type: {control.controlType}</span>
+                <span className="text-xs text-slate-400">Control Type: {control.controlType}</span>
               </div>
 
               <div className={`p-3 rounded-lg border ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-[#121E33] border-[#1D2B44]'}`}>
-                <span className="text-[10px] uppercase font-bold text-slate-400">Responsible Dept</span>
+                <span className="text-xs uppercase font-bold text-slate-400">Responsible Dept</span>
                 <p className="font-bold text-sm text-slate-200 mt-1">{control.responsibleDepartment}</p>
-                <span className="text-[10px] text-slate-400 font-mono">SLA: {control.evidenceCollectionSlaDays} days</span>
+                <span className="text-xs text-slate-400 font-mono">SLA: {control.evidenceCollectionSlaDays} days</span>
               </div>
 
               <div className={`p-3 rounded-lg border ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-[#121E33] border-[#1D2B44]'}`}>
-                <span className="text-[10px] uppercase font-bold text-slate-400">2013 Crosswalk</span>
+                <span className="text-xs uppercase font-bold text-slate-400">2013 Crosswalk</span>
                 <p className="font-mono font-bold text-xs text-indigo-300 mt-1 truncate">
                   {control.iso2013Mapping || 'Direct Annex A mapping'}
                 </p>
-                <span className="text-[10px] text-purple-400">
+                <span className="text-xs text-purple-400">
                   {control.isNewIn2022 ? 'New in 2022 Standard' : 'Harmonized Clause'}
                 </span>
               </div>
@@ -1312,23 +1312,23 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center space-x-2">
                     <span className="font-bold text-sm text-slate-100">{evd.title}</span>
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                    <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                       evd.status === 'Verified' ? 'bg-emerald-500/20 text-emerald-300' :
                       evd.status === 'Pending Review' ? 'bg-amber-500/20 text-amber-300' :
                       'bg-rose-500/20 text-rose-300'
                     }`}>
                       {evd.status}
                     </span>
-                    <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-black/30 text-slate-400">
+                    <span className="px-1.5 py-0.2 rounded text-xs font-mono bg-black/30 text-slate-400">
                       {evd.collectionType}
                     </span>
                   </div>
-                  <span className="text-[11px] font-mono text-slate-400">
+                  <span className="text-xs font-mono text-slate-400">
                     {evd.fileSizeKb} KB • Collected: {new Date(evd.collectedAt).toLocaleDateString()}
                   </span>
                 </div>
 
-                <div className={`p-2.5 rounded-lg border font-mono text-[11px] flex items-center justify-between ${
+                <div className={`p-2.5 rounded-lg border font-mono text-xs flex items-center justify-between ${
                   isLight ? 'bg-white border-slate-200 text-slate-700' : 'bg-[#0A101C] border-[#182338] text-indigo-300'
                 }`}>
                   <div className="truncate mr-3">
@@ -1348,7 +1348,7 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
                   </button>
                 </div>
 
-                <p className="text-[11px] text-slate-400 leading-relaxed">
+                <p className="text-xs text-slate-400 leading-relaxed">
                   <strong>Auditor Attestation:</strong> {evd.auditStatus}
                 </p>
               </div>
@@ -1369,7 +1369,7 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
                   <span className="font-bold text-xs uppercase tracking-wider text-slate-300">
                     5x5 Inherent vs. Residual Matrix
                   </span>
-                  <span className="text-[10px] font-mono text-slate-400">Likelihood × Impact</span>
+                  <span className="text-xs font-mono text-slate-400">Likelihood × Impact</span>
                 </div>
 
                 <div className="grid grid-cols-5 gap-1.5 p-2 bg-black/30 rounded-lg">
@@ -1387,7 +1387,7 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
                         return (
                           <div
                             key={`${rowL}-${colI}`}
-                            className={`h-9 rounded flex flex-col items-center justify-center font-mono text-[10px] relative transition ${cellBg}`}
+                            className={`h-9 rounded flex flex-col items-center justify-center font-mono text-xs relative transition ${cellBg}`}
                           >
                             <span>{score}</span>
                             {isInher && (
@@ -1403,7 +1403,7 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
                   ))}
                 </div>
 
-                <div className="mt-2.5 flex items-center justify-between text-[10px] text-slate-400">
+                <div className="mt-2.5 flex items-center justify-between text-xs text-slate-400">
                   <span className="flex items-center space-x-1">
                     <span className="w-2 h-2 rounded-full bg-rose-500"></span>
                     <span>Inherent ({riskScore.inherentScore}/25)</span>
@@ -1438,7 +1438,7 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
                       </div>
                     </div>
 
-                    <div className="pt-2 text-slate-300 text-[11px] space-y-1">
+                    <div className="pt-2 text-slate-300 text-xs space-y-1">
                       <div><strong>Threat Scenario:</strong> {riskScore.threatCategory}</div>
                       <div><strong>Treatment Strategy:</strong> {riskScore.riskTreatment}</div>
                       <div><strong>Estimated Exposure:</strong> <span className="font-mono text-amber-300">{riskScore.financialExposure}</span></div>
@@ -1446,7 +1446,7 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
                   </div>
                 </div>
 
-                <div className={`mt-3 p-2.5 rounded-lg border text-[11px] font-mono flex items-center space-x-2 ${
+                <div className={`mt-3 p-2.5 rounded-lg border text-xs font-mono flex items-center space-x-2 ${
                   riskScore.withinAppetite
                     ? 'bg-emerald-950/30 border-emerald-500/30 text-emerald-300'
                     : 'bg-rose-950/30 border-rose-500/30 text-rose-300'
@@ -1480,10 +1480,10 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
             <Terminal className="w-3.5 h-3.5 text-indigo-400" />
             <span>Cryptographic Provenance Ledger</span>
           </span>
-          <span className="text-[10px] font-mono text-slate-400">Audit Trail Sourced from SQLite</span>
+          <span className="text-xs font-mono text-slate-400">Audit Trail Sourced from SQLite</span>
         </div>
 
-        <div className="space-y-1.5 text-[11px]">
+        <div className="space-y-1.5 text-xs">
           {auditTrail.map((ev, i) => (
             <div
               key={i}
@@ -1492,12 +1492,12 @@ export const ControlLineageExplorerPanel: React.FC<ControlLineageExplorerPanelPr
               }`}
             >
               <div className="flex items-center space-x-2 truncate">
-                <span className="px-1.5 py-0.2 rounded text-[9px] font-mono font-bold bg-indigo-500/20 text-indigo-300 shrink-0">
+                <span className="px-1.5 py-0.2 rounded text-xs font-mono font-bold bg-indigo-500/20 text-indigo-300 shrink-0">
                   {ev.action}
                 </span>
                 <span className="text-slate-300 truncate">{ev.details}</span>
               </div>
-              <div className="flex items-center space-x-2 text-[10px] font-mono text-slate-400 shrink-0">
+              <div className="flex items-center space-x-2 text-xs font-mono text-slate-400 shrink-0">
                 <span>By: {ev.actor}</span>
                 <span>•</span>
                 <span>{new Date(ev.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>

@@ -839,10 +839,11 @@ export const GRCProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   };
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
     try {
+      // New visitors are NOT signed in: they see the landing page first.
       const saved = localStorage.getItem(`${LOCAL_STORAGE_KEY}_is_authenticated`);
-      return saved !== null ? saved === 'true' : true;
+      return saved === 'true';
     } catch {
-      return true;
+      return false;
     }
   });
 

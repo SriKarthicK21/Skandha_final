@@ -59,7 +59,7 @@ export const ContractObligationWorkspace: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div className="flex items-center space-x-2 mb-1.5">
-              <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded border bg-emerald-500/15 text-emerald-400 border-emerald-500/30">
+              <span className="text-xs uppercase font-bold tracking-wider px-2 py-0.5 rounded border bg-emerald-500/15 text-emerald-400 border-emerald-500/30">
                 Regulatory Legal & Contract Fabric
               </span>
               <span className="text-xs text-slate-400 font-mono">
@@ -109,7 +109,7 @@ export const ContractObligationWorkspace: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead
-              className={`text-[11px] uppercase font-bold border-b ${
+              className={`text-xs uppercase font-bold border-b ${
                 isLight ? 'bg-slate-50 text-slate-500 border-slate-200' : 'bg-slate-800 text-slate-400 border-slate-700'
               }`}
             >
@@ -128,16 +128,16 @@ export const ContractObligationWorkspace: React.FC = () => {
                 <tr key={c.id} className="hover:bg-slate-500/5 transition">
                   <td className="p-3">
                     <div className="font-bold text-slate-900 dark:text-white">{c.title}</div>
-                    <span className="text-[10px] text-sky-400 font-mono">{c.vendorName}</span>
+                    <span className="text-xs text-sky-400 font-mono">{c.vendorName}</span>
                   </td>
-                  <td className="p-3 font-mono text-[11px]">{c.contractReference}</td>
+                  <td className="p-3 font-mono text-xs">{c.contractReference}</td>
                   <td className="p-3">
                     <div className="flex flex-col gap-0.5">
-                      <span className="text-[10px] text-emerald-400 font-bold flex items-center space-x-1">
+                      <span className="text-xs text-emerald-400 font-bold flex items-center space-x-1">
                         <CheckCircle2 className="w-3 h-3" />
                         <span>GDPR Art 28 ✓</span>
                       </span>
-                      <span className="text-[10px] text-emerald-400 font-bold flex items-center space-x-1">
+                      <span className="text-xs text-emerald-400 font-bold flex items-center space-x-1">
                         <CheckCircle2 className="w-3 h-3" />
                         <span>DPDP Sec 8 ✓</span>
                       </span>
@@ -146,13 +146,13 @@ export const ContractObligationWorkspace: React.FC = () => {
                   <td className="p-3 font-mono font-bold text-indigo-400">
                     &le; {c.incidentNotificationHoursSla} Hours
                   </td>
-                  <td className="p-3 font-mono text-[11px]">
+                  <td className="p-3 font-mono text-xs">
                     {c.auditAndInspectionRights.replace(/_/g, ' ')}
                   </td>
                   <td className="p-3">
-                    <div className="font-mono text-[11px]">{c.expiryDate}</div>
+                    <div className="font-mono text-xs">{c.expiryDate}</div>
                     <span
-                      className={`text-[10px] font-bold ${
+                      className={`text-xs font-bold ${
                         c.daysUntilExpiry <= 90 ? 'text-amber-400' : 'text-slate-400'
                       }`}
                     >

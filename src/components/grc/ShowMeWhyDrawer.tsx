@@ -169,7 +169,7 @@ export const ShowMeWhyDrawer: React.FC<ShowMeWhyDrawerProps> = ({
                 <Icon className="w-3.5 h-3.5" />
                 <span>{tab.label}</span>
                 {tab.badge && (
-                  <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
+                  <span className={`text-xs px-1.5 py-0.2 rounded-full font-mono ${
                     isActive ? 'bg-indigo-500/20 text-indigo-200' : 'bg-slate-800 text-slate-400'
                   }`}>
                     {tab.badge}
@@ -199,7 +199,7 @@ export const ShowMeWhyDrawer: React.FC<ShowMeWhyDrawerProps> = ({
                       <div>
                         <div className="flex items-center space-x-2">
                           <span className="text-xs font-semibold text-slate-200">{idx + 1}. {chk.title}</span>
-                          <span className={`text-[10px] uppercase font-mono px-1.5 py-0.2 rounded ${
+                          <span className={`text-xs uppercase font-mono px-1.5 py-0.2 rounded ${
                             chk.status === 'PASS' ? 'bg-emerald-500/10 text-emerald-400' :
                             chk.status === 'WARNING' ? 'bg-amber-500/10 text-amber-400' : 'bg-rose-500/10 text-rose-400'
                           }`}>
@@ -207,14 +207,14 @@ export const ShowMeWhyDrawer: React.FC<ShowMeWhyDrawerProps> = ({
                           </span>
                         </div>
                         <p className="text-xs text-slate-300 mt-1">{chk.summary}</p>
-                        <p className="text-[11px] text-slate-400 mt-1 font-mono">{chk.details}</p>
+                        <p className="text-xs text-slate-400 mt-1 font-mono">{chk.details}</p>
 
                         {/* Authoritative record chips */}
                         {chk.authoritativeRecords.length > 0 && (
                           <div className="flex flex-wrap gap-1.5 mt-2.5 pt-2 border-t border-slate-800/60">
-                            <span className="text-[10px] text-slate-500 font-medium">Authoritative Records:</span>
+                            <span className="text-xs text-slate-500 font-medium">Authoritative Records:</span>
                             {chk.authoritativeRecords.map(rec => (
-                              <span key={rec.recordId} className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 border border-slate-700/50 text-slate-300">
+                              <span key={rec.recordId} className="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 border border-slate-700/50 text-slate-300">
                                 {rec.recordType}: <strong className="text-indigo-300">{rec.recordId}</strong>
                               </span>
                             ))}
@@ -249,13 +249,13 @@ export const ShowMeWhyDrawer: React.FC<ShowMeWhyDrawerProps> = ({
                   <p className="text-xs text-slate-400 mt-0.5">Rating: <strong className="text-indigo-300">{explanation.confidence.confidenceLevel}</strong> (Model {explanation.confidence.calculationVersion})</p>
                 </div>
                 <div className="text-right">
-                  <span className="text-[10px] font-mono text-slate-500">Reproducibility Seal:</span>
-                  <p className="text-[11px] font-mono text-indigo-400">{explanation.confidence.scoringHash.substring(0, 24)}...</p>
+                  <span className="text-xs font-mono text-slate-500">Reproducibility Seal:</span>
+                  <p className="text-xs font-mono text-indigo-400">{explanation.confidence.scoringHash.substring(0, 24)}...</p>
                 </div>
               </div>
 
               <div className="mt-3 pt-3 border-t border-slate-800/80">
-                <span className="text-[11px] font-mono text-slate-400">Formula: <code>{explanation.confidence.scoringModelFormula}</code></span>
+                <span className="text-xs font-mono text-slate-400">Formula: <code>{explanation.confidence.scoringModelFormula}</code></span>
               </div>
             </div>
 
@@ -267,14 +267,14 @@ export const ShowMeWhyDrawer: React.FC<ShowMeWhyDrawerProps> = ({
                     <div>
                       <div className="flex items-center space-x-2">
                         <span className="text-xs font-medium text-slate-200">{f.name}</span>
-                        <span className="text-[10px] text-slate-400 font-mono">Weight: {f.weightPercent}%</span>
+                        <span className="text-xs text-slate-400 font-mono">Weight: {f.weightPercent}%</span>
                       </div>
                       <p className="text-xs text-slate-400 mt-0.5">{f.rationale}</p>
                     </div>
 
                     <div className="text-right shrink-0">
                       <span className="text-xs font-bold text-slate-100">{f.scorePercent}%</span>
-                      <span className="text-[10px] text-indigo-400 block font-mono">+{f.weightedScore} pts</span>
+                      <span className="text-xs text-indigo-400 block font-mono">+{f.weightedScore} pts</span>
                     </div>
                   </div>
                 ))}
@@ -296,9 +296,9 @@ export const ShowMeWhyDrawer: React.FC<ShowMeWhyDrawerProps> = ({
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
                   {explanation.evidenceLineage.filter(n => n.direction === 'UPSTREAM').map(node => (
                     <div key={node.nodeId} className="bg-slate-900/60 border border-slate-800 rounded-lg p-2.5">
-                      <span className="text-[10px] uppercase font-mono px-1.5 py-0.2 rounded bg-slate-800 text-cyan-400">{node.nodeType}</span>
+                      <span className="text-xs uppercase font-mono px-1.5 py-0.2 rounded bg-slate-800 text-cyan-400">{node.nodeType}</span>
                       <p className="text-xs font-semibold text-slate-200 mt-1 truncate">{node.title}</p>
-                      <span className="text-[10px] text-slate-400 block mt-0.5 font-mono">{node.relationship}</span>
+                      <span className="text-xs text-slate-400 block mt-0.5 font-mono">{node.relationship}</span>
                     </div>
                   ))}
                 </div>
@@ -317,12 +317,12 @@ export const ShowMeWhyDrawer: React.FC<ShowMeWhyDrawerProps> = ({
                   {explanation.evidenceLineage.filter(n => n.direction === 'DOWNSTREAM').map(node => (
                     <div key={node.nodeId} className="bg-slate-900/60 border border-slate-800 rounded-lg p-2.5">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] uppercase font-mono px-1.5 py-0.2 rounded bg-slate-800 text-emerald-400">{node.nodeType}</span>
-                        <span className="text-[10px] text-slate-400 font-mono">{node.status}</span>
+                        <span className="text-xs uppercase font-mono px-1.5 py-0.2 rounded bg-slate-800 text-emerald-400">{node.nodeType}</span>
+                        <span className="text-xs text-slate-400 font-mono">{node.status}</span>
                       </div>
                       <p className="text-xs font-semibold text-slate-200 mt-1 truncate">{node.title}</p>
                       {node.sha256Digest && (
-                        <p className="text-[10px] font-mono text-slate-500 mt-0.5 truncate">SHA256: {node.sha256Digest.substring(0, 16)}...</p>
+                        <p className="text-xs font-mono text-slate-500 mt-0.5 truncate">SHA256: {node.sha256Digest.substring(0, 16)}...</p>
                       )}
                     </div>
                   ))}
@@ -348,10 +348,10 @@ export const ShowMeWhyDrawer: React.FC<ShowMeWhyDrawerProps> = ({
                   <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-3">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-semibold text-slate-200">{evt.periodLabel}</span>
-                      <span className="text-[10px] text-slate-400 font-mono">{new Date(evt.timestamp).toLocaleDateString()}</span>
+                      <span className="text-xs text-slate-400 font-mono">{new Date(evt.timestamp).toLocaleDateString()}</span>
                     </div>
                     <p className="text-xs text-slate-300 mt-1">{evt.actionSummary}</p>
-                    <div className="flex items-center space-x-3 mt-2 text-[11px] text-slate-400 font-mono">
+                    <div className="flex items-center space-x-3 mt-2 text-xs text-slate-400 font-mono">
                       <span>Tester: <strong className="text-slate-300">{evt.actor}</strong> ({evt.actorRole})</span>
                       <span>•</span>
                       <span>Result: <strong className={evt.testResult === 'PASS' ? 'text-emerald-400' : 'text-rose-400'}>{evt.testResult || evt.postureStatus}</strong></span>
@@ -386,10 +386,10 @@ export const ShowMeWhyDrawer: React.FC<ShowMeWhyDrawerProps> = ({
                     <div>
                       <div className="flex items-center space-x-2">
                         <span className="text-xs font-semibold text-slate-200">{drift.title}</span>
-                        <span className="text-[10px] uppercase font-mono px-1.5 py-0.2 rounded bg-slate-800 text-slate-400">{drift.driftType}</span>
+                        <span className="text-xs uppercase font-mono px-1.5 py-0.2 rounded bg-slate-800 text-slate-400">{drift.driftType}</span>
                       </div>
                       <p className="text-xs text-slate-300 mt-1">{drift.description}</p>
-                      <span className="text-[10px] text-slate-500 font-mono block mt-1">{new Date(drift.detectedAt).toLocaleString()}</span>
+                      <span className="text-xs text-slate-500 font-mono block mt-1">{new Date(drift.detectedAt).toLocaleString()}</span>
                     </div>
                   </div>
                 ))}
@@ -403,7 +403,7 @@ export const ShowMeWhyDrawer: React.FC<ShowMeWhyDrawerProps> = ({
           <div className="space-y-4">
             <div className="bg-indigo-500/10 border border-indigo-500/20 rounded-xl p-4">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300">
+                <span className="text-xs font-bold tracking-wider uppercase px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300">
                   {explanation.aiInsights.disclaimer}
                 </span>
                 <span className="text-xs text-indigo-300 font-medium">Verified by: {explanation.aiInsights.verifiedBy}</span>

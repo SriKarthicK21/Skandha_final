@@ -136,7 +136,7 @@ export const ComplianceJourneyVisual: React.FC<ComplianceJourneyVisualProps> = (
           <div>
             <h2 className="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
               <span>Continuous Compliance Journey</span>
-              <span className="text-[11px] font-mono font-medium px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60">
+              <span className="text-xs font-mono font-medium px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60">
                 Stage {activeStageNum} of 6
               </span>
             </h2>
@@ -199,7 +199,7 @@ export const ComplianceJourneyVisual: React.FC<ComplianceJourneyVisualProps> = (
                     )}
                   </div>
 
-                  <span className={`text-[10px] font-mono font-bold ${
+                  <span className={`text-xs font-mono font-bold ${
                     isCurr ? 'text-blue-600 dark:text-blue-400' : isDone ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'
                   }`}>
                     0{stage.num}
@@ -212,7 +212,7 @@ export const ComplianceJourneyVisual: React.FC<ComplianceJourneyVisualProps> = (
                 }`}>
                   {stage.title}
                 </span>
-                <span className="text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                <span className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
                   {stage.subtitle}
                 </span>
               </button>

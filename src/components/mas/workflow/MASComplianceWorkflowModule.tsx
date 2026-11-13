@@ -212,11 +212,11 @@ export const MASComplianceWorkflowModule: React.FC = () => {
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="space-y-1.5">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide uppercase bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] flex items-center gap-1.5">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-bold tracking-wide uppercase bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#2563EB]" />
                   MAS TRM Statutory Workflow
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA] flex items-center gap-1">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA] flex items-center gap-1">
                   <Clock className="w-3 h-3 text-[#DC2626]" />
                   60-Minute Hard Statutory Mandate
                 </span>
@@ -253,46 +253,46 @@ export const MASComplianceWorkflowModule: React.FC = () => {
           {/* KPI Summary Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-4 border-t border-[#E2E8F0]">
             <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg p-3">
-              <span className="text-[10px] text-[#64748B] font-bold uppercase tracking-wider block">
+              <span className="text-xs text-[#64748B] font-bold uppercase tracking-wider block">
                 Active In-Flight Timers
               </span>
               <div className="flex items-baseline gap-1.5 mt-1">
                 <span className="text-xl font-bold font-mono text-[#DC2626]">
                   {incidents.filter(i => i.status !== 'DISPATCHED_TO_MAS').length} Active
                 </span>
-                <span className="text-[10px] text-[#D97706] font-semibold">(T-22m Critical)</span>
+                <span className="text-xs text-[#D97706] font-semibold">(T-22m Critical)</span>
               </div>
             </div>
 
             <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg p-3">
-              <span className="text-[10px] text-[#64748B] font-bold uppercase tracking-wider block">
+              <span className="text-xs text-[#64748B] font-bold uppercase tracking-wider block">
                 Watchdog SLA Status
               </span>
               <div className="flex items-baseline gap-1.5 mt-1">
                 <span className="text-xl font-bold font-mono text-[#059669]">Tier 2 Active</span>
-                <span className="text-[10px] text-[#475569]">(CRO & GC Notified)</span>
+                <span className="text-xs text-[#475569]">(CRO & GC Notified)</span>
               </div>
             </div>
 
             <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg p-3">
-              <span className="text-[10px] text-[#64748B] font-bold uppercase tracking-wider block">
+              <span className="text-xs text-[#64748B] font-bold uppercase tracking-wider block">
                 E-Filed Form IT-01 Dispatches
               </span>
               <div className="flex items-baseline gap-1.5 mt-1">
                 <span className="text-xl font-bold font-mono text-[#0F172A]">
                   {incidents.filter(i => i.status === 'DISPATCHED_TO_MAS').length} Locked
                 </span>
-                <span className="text-[10px] text-[#059669] font-semibold">100% On-Time</span>
+                <span className="text-xs text-[#059669] font-semibold">100% On-Time</span>
               </div>
             </div>
 
             <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg p-3">
-              <span className="text-[10px] text-[#64748B] font-bold uppercase tracking-wider block">
+              <span className="text-xs text-[#64748B] font-bold uppercase tracking-wider block">
                 Non-Repudiation Verified
               </span>
               <div className="flex items-baseline gap-1.5 mt-1">
                 <span className="text-xl font-bold font-mono text-[#2563EB]">100%</span>
-                <span className="text-[10px] text-[#059669] font-semibold">(SHA-256 Valid)</span>
+                <span className="text-xs text-[#059669] font-semibold">(SHA-256 Valid)</span>
               </div>
             </div>
           </div>
@@ -312,7 +312,7 @@ export const MASComplianceWorkflowModule: React.FC = () => {
             >
               <Clock className="w-3.5 h-3.5 text-[#DC2626]" />
               <span>1. 60-Minute SLA Watchdog & Incident Roster</span>
-              <span className="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA]">
+              <span className="px-1.5 py-0.2 rounded text-xs font-mono font-bold bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA]">
                 T-22m
               </span>
             </button>
@@ -389,7 +389,7 @@ export const MASComplianceWorkflowModule: React.FC = () => {
                 {/* Clock Gauge Display */}
                 <div className="flex items-center gap-4 bg-[#F8FAFC] border border-[#CBD5E1] p-4 rounded-xl shrink-0">
                   <div className="text-center">
-                    <div className="text-[10px] font-bold text-[#64748B] uppercase tracking-wider mb-1">
+                    <div className="text-xs font-bold text-[#64748B] uppercase tracking-wider mb-1">
                       Time to Statutory Cutoff
                     </div>
                     <div className={`text-4xl font-extrabold font-mono tracking-tight ${
@@ -397,7 +397,7 @@ export const MASComplianceWorkflowModule: React.FC = () => {
                     }`}>
                       {formatTimer(activeIncident.timeRemainingSec)}
                     </div>
-                    <div className="text-[10px] text-[#DC2626] font-semibold mt-1">
+                    <div className="text-xs text-[#DC2626] font-semibold mt-1">
                       {activeIncident.watchdogTier === 'TIER_2_GENERAL_COUNSEL' 
                         ? 'TIER 2 ESCALATION ACTIVE' 
                         : 'TIER 1 CRO ALERT ACTIVE'}
@@ -428,7 +428,7 @@ export const MASComplianceWorkflowModule: React.FC = () => {
 
               {/* Progress Bar of the 60 minutes */}
               <div className="mt-6 pt-4 border-t border-[#E2E8F0]">
-                <div className="flex items-center justify-between text-[11px] font-medium text-[#475569] mb-1.5">
+                <div className="flex items-center justify-between text-xs font-medium text-[#475569] mb-1.5">
                   <span>Discovery: T+00m</span>
                   <span className="text-[#D97706] font-bold">T-35m: CRO Alert Threshold</span>
                   <span className="text-[#DC2626] font-bold">T-25m: General Counsel Escalation</span>
@@ -470,7 +470,7 @@ export const MASComplianceWorkflowModule: React.FC = () => {
                       >
                         <div className="flex items-center justify-between mb-1">
                           <span className="font-mono font-bold">{inc.incidentRef}</span>
-                          <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
+                          <span className={`text-xs font-bold px-1.5 py-0.5 rounded ${
                             inc.status === 'DISPATCHED_TO_MAS'
                               ? 'bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0]'
                               : 'bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA]'
@@ -479,7 +479,7 @@ export const MASComplianceWorkflowModule: React.FC = () => {
                           </span>
                         </div>
                         <div className="font-semibold truncate text-[#0F172A]">{inc.systemName}</div>
-                        <div className="text-[10px] text-[#64748B] mt-1 flex items-center justify-between">
+                        <div className="text-xs text-[#64748B] mt-1 flex items-center justify-between">
                           <span>Sev: {inc.severity}</span>
                           <span className="font-mono">
                             {inc.status === 'DISPATCHED_TO_MAS' ? 'Locked' : formatTimer(inc.timeRemainingSec)}
@@ -545,12 +545,12 @@ export const MASComplianceWorkflowModule: React.FC = () => {
                         <div className="space-y-1">
                           <div className="flex items-center gap-2">
                             <span className="font-bold text-[#0F172A]">{evt.recipientRole} ({evt.recipientName})</span>
-                            <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-white border border-[#CBD5E1] text-[#475569]">
+                            <span className="text-xs font-mono px-1.5 py-0.2 rounded bg-white border border-[#CBD5E1] text-[#475569]">
                               {evt.channel}
                             </span>
                           </div>
                           <p className="text-[#475569]">{evt.messageBody}</p>
-                          <div className="text-[10px] text-[#64748B]">
+                          <div className="text-xs text-[#64748B]">
                             Broadcasted: {formatSGTTime(evt.timestamp)}
                             {evt.acknowledgedAt && (
                               <span className="ml-2 text-[#059669] font-medium">
@@ -561,7 +561,7 @@ export const MASComplianceWorkflowModule: React.FC = () => {
                         </div>
                       </div>
 
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0] shrink-0">
+                      <span className="px-2 py-0.5 rounded text-xs font-bold font-mono bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0] shrink-0">
                         {evt.deliveryStatus}
                       </span>
                     </div>
@@ -580,7 +580,7 @@ export const MASComplianceWorkflowModule: React.FC = () => {
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#E2E8F0]">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]">
+                    <span className="px-2 py-0.5 rounded text-xs font-bold uppercase bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]">
                       Notice 644/655 Template A
                     </span>
                     <span className="font-mono text-xs text-[#475569]">Ref: {formState.incidentRef}</span>
@@ -656,7 +656,7 @@ export const MASComplianceWorkflowModule: React.FC = () => {
                     type="text"
                     value={formState.disruptionStartTime}
                     onChange={e => setFormState({ ...formState, disruptionStartTime: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg border border-[#CBD5E1] bg-white text-[#0F172A] font-mono text-[11px]"
+                    className="w-full px-3 py-2 rounded-lg border border-[#CBD5E1] bg-white text-[#0F172A] font-mono text-xs"
                   />
                 </div>
 
@@ -666,7 +666,7 @@ export const MASComplianceWorkflowModule: React.FC = () => {
                     type="text"
                     value={formState.discoveryTime}
                     onChange={e => setFormState({ ...formState, discoveryTime: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg border border-[#CBD5E1] bg-white text-[#0F172A] font-mono text-[11px]"
+                    className="w-full px-3 py-2 rounded-lg border border-[#CBD5E1] bg-white text-[#0F172A] font-mono text-xs"
                   />
                 </div>
 
@@ -676,7 +676,7 @@ export const MASComplianceWorkflowModule: React.FC = () => {
                     type="text"
                     readOnly
                     value={formState.statutoryDeadlineT60}
-                    className="w-full px-3 py-2 rounded-lg border border-[#CBD5E1] bg-[#F1F5F9] text-[#DC2626] font-mono font-bold text-[11px]"
+                    className="w-full px-3 py-2 rounded-lg border border-[#CBD5E1] bg-[#F1F5F9] text-[#DC2626] font-mono font-bold text-xs"
                   />
                 </div>
 
@@ -778,7 +778,7 @@ export const MASComplianceWorkflowModule: React.FC = () => {
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-lg bg-[#0F172A] text-slate-200 font-mono text-[11px] leading-relaxed overflow-x-auto max-h-48 border border-slate-700">
+              <div className="p-3.5 rounded-lg bg-[#0F172A] text-slate-200 font-mono text-xs leading-relaxed overflow-x-auto max-h-48 border border-slate-700">
                 <pre>{activeIncident.pgpEncryptedPayloadAscii || `-----BEGIN PGP MESSAGE-----
 Version: MAS-TRM-PGP-v4.1.2 (Sub-Division: Financial Services Technology)
 Comment: Ready to seal and dispatch Form IT-01 for ${formState.incidentRef}
@@ -832,11 +832,11 @@ Recipient-KeyID: 0x7F82A41B
                           <td className="p-3 font-mono text-[#059669]">
                             {Math.floor(rec.transmissionLatencySec / 60)}m {rec.transmissionLatencySec % 60}s (Met SLA)
                           </td>
-                          <td className="p-3 font-mono text-[#64748B] text-[11px] truncate max-w-[140px]" title={rec.sha256FormHash}>
+                          <td className="p-3 font-mono text-[#64748B] text-xs truncate max-w-[140px]" title={rec.sha256FormHash}>
                             {rec.sha256FormHash.slice(0, 16)}...
                           </td>
                           <td className="p-3">
-                            <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0]">
+                            <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0]">
                               {rec.masSupervisionDigitalSeal.slice(0, 18)}...
                             </span>
                           </td>
@@ -879,34 +879,34 @@ Recipient-KeyID: 0x7F82A41B
               <div className="p-4 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-[#0F172A]">Pillar 1: 1-Hour Incident Notice</span>
-                  <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-[#FEF2F2] text-[#DC2626]">Notice 644 §5</span>
+                  <span className="text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-[#FEF2F2] text-[#DC2626]">Notice 644 §5</span>
                 </div>
                 <p className="text-[#475569]">
                   Mandatory notification within 1 hour upon discovery of critical system outage or security breach.
                 </p>
-                <div className="text-[11px] font-semibold text-[#059669]">Status: Automated Watchdog Active</div>
+                <div className="text-xs font-semibold text-[#059669]">Status: Automated Watchdog Active</div>
               </div>
 
               <div className="p-4 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-[#0F172A]">Pillar 2: 7-Day Root Cause Report</span>
-                  <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-[#EFF6FF] text-[#1D4ED8]">Notice 644 §5.3</span>
+                  <span className="text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-[#EFF6FF] text-[#1D4ED8]">Notice 644 §5.3</span>
                 </div>
                 <p className="text-[#475569]">
                   Comprehensive written investigation report with root cause analysis and CAPA roadmap submitted within 7 calendar days.
                 </p>
-                <div className="text-[11px] font-semibold text-[#2563EB]">Status: Template Auto-Generated</div>
+                <div className="text-xs font-semibold text-[#2563EB]">Status: Template Auto-Generated</div>
               </div>
 
               <div className="p-4 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-[#0F172A]">Pillar 3: Max 4h Annual Outage</span>
-                  <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-[#FEF2F2] text-[#DC2626]">Notice 655 §6</span>
+                  <span className="text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-[#FEF2F2] text-[#DC2626]">Notice 655 §6</span>
                 </div>
                 <p className="text-[#475569]">
                   Maximum unscheduled downtime of Critical Information Systems cannot exceed 4 hours in rolling 12 months.
                 </p>
-                <div className="text-[11px] font-semibold text-[#059669]">Status: CIS Ledger Synced</div>
+                <div className="text-xs font-semibold text-[#059669]">Status: CIS Ledger Synced</div>
               </div>
             </div>
           </div>
@@ -918,7 +918,7 @@ Recipient-KeyID: 0x7F82A41B
             <div className="bg-white border border-[#CBD5E1] rounded-2xl max-w-2xl w-full p-6 shadow-xl space-y-5 text-xs text-[#0F172A]">
               <div className="flex items-start justify-between pb-3 border-b border-[#E2E8F0]">
                 <div>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0]">
+                  <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0]">
                     SUPERVISORY DOCKET VERIFIED
                   </span>
                   <h3 className="text-base font-bold text-[#0F172A] mt-1">
@@ -934,7 +934,7 @@ Recipient-KeyID: 0x7F82A41B
                 </button>
               </div>
 
-              <div className="bg-[#F8FAFC] p-4 rounded-lg border border-[#E2E8F0] space-y-2.5 font-mono text-[11px]">
+              <div className="bg-[#F8FAFC] p-4 rounded-lg border border-[#E2E8F0] space-y-2.5 font-mono text-xs">
                 <div className="flex justify-between">
                   <span className="text-[#64748B]">Official Docket Number:</span>
                   <span className="font-bold text-[#1D4ED8]">{selectedReceiptForModal.masDocketNumber}</span>
@@ -955,11 +955,11 @@ Recipient-KeyID: 0x7F82A41B
                 </div>
                 <div className="flex justify-between">
                   <span className="text-[#64748B]">Form IT-01 SHA-256 Digest:</span>
-                  <span className="text-[10px] truncate max-w-[260px]">{selectedReceiptForModal.sha256FormHash}</span>
+                  <span className="text-xs truncate max-w-[260px]">{selectedReceiptForModal.sha256FormHash}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-[#64748B]">PGP Envelope SHA-256:</span>
-                  <span className="text-[10px] truncate max-w-[260px]">{selectedReceiptForModal.sha256PgpEnvelopeHash}</span>
+                  <span className="text-xs truncate max-w-[260px]">{selectedReceiptForModal.sha256PgpEnvelopeHash}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-[#64748B]">Supervisory Digital Seal:</span>

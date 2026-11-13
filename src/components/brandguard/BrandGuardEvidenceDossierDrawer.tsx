@@ -384,13 +384,13 @@ ${dns.txtRecords.map(txt => `@       IN      TXT     "${txt}"`).join('\n')}
             </div>
             <div className="min-w-0">
               <div className="flex items-center space-x-2 flex-wrap">
-                <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                <span className="text-xs font-black uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
                   Tamper-Evident Evidence Dossier
                 </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                <span className="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
                   ISO/IEC 27037:2012
                 </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                <span className="text-xs font-mono px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                   FRE 902(14)
                 </span>
               </div>
@@ -451,7 +451,7 @@ ${dns.txtRecords.map(txt => `@       IN      TXT     "${txt}"`).join('\n')}
           <div className="flex items-center space-x-2 min-w-0">
             <ShieldCheck className="w-4 h-4 text-emerald-400 flex-shrink-0" />
             <span className="text-slate-400 font-medium">Merkle Root:</span>
-            <span className="font-mono text-[11px] text-amber-300 font-bold truncate max-w-[180px] sm:max-w-xs">
+            <span className="font-mono text-xs text-amber-300 font-bold truncate max-w-[180px] sm:max-w-xs">
               {evidenceBundle.sha256BundleDigest}
             </span>
             <button
@@ -468,7 +468,7 @@ ${dns.txtRecords.map(txt => `@       IN      TXT     "${txt}"`).join('\n')}
             <button
               onClick={handleExportSignedZip}
               disabled={isExportingZip}
-              className="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 font-bold text-[11px] flex items-center space-x-1.5 transition-all shadow-sm"
+              className="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 font-bold text-xs flex items-center space-x-1.5 transition-all shadow-sm"
               title="Download Signed Cryptographic Bundle (ZIP) containing screenshots, HAR logs, and DNS records for formal legal UDRP/ACPA filings"
             >
               <FileArchive className="w-3.5 h-3.5 text-amber-400" />
@@ -479,7 +479,7 @@ ${dns.txtRecords.map(txt => `@       IN      TXT     "${txt}"`).join('\n')}
             <button
               onClick={handleReverifyIntegrity}
               disabled={isVerifying}
-              className="px-2.5 py-1 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 font-bold text-[11px] flex items-center space-x-1.5 transition-all"
+              className="px-2.5 py-1 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 font-bold text-xs flex items-center space-x-1.5 transition-all"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isVerifying ? 'animate-spin text-emerald-400' : ''}`} />
               <span>{isVerifying ? 'Re-Verifying Hashes...' : 'Re-Verify Leaf Hashes'}</span>
@@ -489,7 +489,7 @@ ${dns.txtRecords.map(txt => `@       IN      TXT     "${txt}"`).join('\n')}
             <div className="relative">
               <button
                 onClick={() => setShowExportMenu(!showExportMenu)}
-                className="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-[11px] flex items-center space-x-1.5 shadow-sm transition-all"
+                className="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center space-x-1.5 shadow-sm transition-all"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Export Legal Dossier</span>
@@ -499,7 +499,7 @@ ${dns.txtRecords.map(txt => `@       IN      TXT     "${txt}"`).join('\n')}
                 <div className={`absolute right-0 mt-2 w-72 rounded-xl shadow-2xl border p-2 z-50 text-xs ${
                   theme === 'light' ? 'bg-white border-slate-200' : 'bg-slate-900 border-slate-700'
                 }`}>
-                  <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <div className="px-2 py-1 text-xs font-bold uppercase tracking-wider text-slate-400">
                     Legal Enforcement Formats
                   </div>
                   <button
@@ -513,9 +513,9 @@ ${dns.txtRecords.map(txt => `@       IN      TXT     "${txt}"`).join('\n')}
                     <div>
                       <div className="font-bold flex items-center space-x-1">
                         <span>Signed Cryptographic ZIP Bundle</span>
-                        <span className="text-[9px] px-1.5 py-0.2 rounded bg-amber-400/20 text-amber-200">UDRP / ACPA</span>
+                        <span className="text-xs px-1.5 py-0.2 rounded bg-amber-400/20 text-amber-200">UDRP / ACPA</span>
                       </div>
-                      <div className="text-[10px] text-amber-200/70">Screenshots, HAR trace, DNS records & SHA256SUMS</div>
+                      <div className="text-xs text-amber-200/70">Screenshots, HAR trace, DNS records & SHA256SUMS</div>
                     </div>
                   </button>
                   <button
@@ -528,7 +528,7 @@ ${dns.txtRecords.map(txt => `@       IN      TXT     "${txt}"`).join('\n')}
                     <Scale className="w-3.5 h-3.5 text-amber-400" />
                     <div>
                       <div className="font-bold">Court Affidavit (FRE 902)</div>
-                      <div className="text-[10px] text-slate-400">Pre-formatted sworn witness statement (.md)</div>
+                      <div className="text-xs text-slate-400">Pre-formatted sworn witness statement (.md)</div>
                     </div>
                   </button>
                   <button
@@ -541,7 +541,7 @@ ${dns.txtRecords.map(txt => `@       IN      TXT     "${txt}"`).join('\n')}
                     <FileCheck className="w-3.5 h-3.5 text-indigo-400" />
                     <div>
                       <div className="font-bold">Signed Bundle JSON</div>
-                      <div className="text-[10px] text-slate-400">Complete raw forensic ledger (.json)</div>
+                      <div className="text-xs text-slate-400">Complete raw forensic ledger (.json)</div>
                     </div>
                   </button>
                   <button
@@ -554,7 +554,7 @@ ${dns.txtRecords.map(txt => `@       IN      TXT     "${txt}"`).join('\n')}
                     <Network className="w-3.5 h-3.5 text-sky-400" />
                     <div>
                       <div className="font-bold">HTTP Archive (.har)</div>
-                      <div className="text-[10px] text-slate-400">Full network capture for Wireshark / Postman</div>
+                      <div className="text-xs text-slate-400">Full network capture for Wireshark / Postman</div>
                     </div>
                   </button>
                   <button
@@ -567,7 +567,7 @@ ${dns.txtRecords.map(txt => `@       IN      TXT     "${txt}"`).join('\n')}
                     <Terminal className="w-3.5 h-3.5 text-emerald-400" />
                     <div>
                       <div className="font-bold">DNS BIND Zone File</div>
-                      <div className="text-[10px] text-slate-400">Authoritative zone records (.zone)</div>
+                      <div className="text-xs text-slate-400">Authoritative zone records (.zone)</div>
                     </div>
                   </button>
                   <div className="my-1 border-t border-slate-800" />
@@ -626,7 +626,7 @@ ${dns.txtRecords.map(txt => `@       IN      TXT     "${txt}"`).join('\n')}
                   setSimulatedTamperDetected(!simulatedTamperDetected);
                   setTimeout(handleReverifyIntegrity, 100);
                 }}
-                className="text-[10px] underline hover:text-white font-mono"
+                className="text-xs underline hover:text-white font-mono"
               >
                 {simulatedTamperDetected ? 'Reset Valid State' : 'Simulate Tamper Attack'}
               </button>
@@ -678,21 +678,21 @@ ${dns.txtRecords.map(txt => `@       IN      TXT     "${txt}"`).join('\n')}
                 theme === 'light' ? 'bg-white border-slate-200' : 'bg-slate-900/70 border-slate-800'
               }`}>
                 <div>
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Bundle Identifier</span>
+                  <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">Bundle Identifier</span>
                   <span className="font-mono text-xs font-extrabold text-amber-300 break-all">{evidenceBundle.bundleId}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Seizure Timestamp</span>
+                  <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">Seizure Timestamp</span>
                   <span className="font-mono text-xs text-slate-200">{new Date(evidenceBundle.capturedAtIso).toUTCString()}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">RFC 3161 TSA Token</span>
+                  <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">RFC 3161 TSA Token</span>
                   <span className="font-mono text-xs text-emerald-400 truncate block" title={evidenceBundle.rfc3161TimestampToken}>
                     DigiCert Qualified Seal
                   </span>
                 </div>
                 <div>
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Legal Admissibility</span>
+                  <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">Legal Admissibility</span>
                   <span className="text-xs font-bold text-indigo-400 flex items-center space-x-1">
                     <Check className="w-3.5 h-3.5" />
                     <span>WIPO / FRE 902 Certified</span>
@@ -735,14 +735,14 @@ ${dns.txtRecords.map(txt => `@       IN      TXT     "${txt}"`).join('\n')}
                         }`}
                       >
                         <div className="flex items-center space-x-3">
-                          <span className={`w-5 h-5 rounded-full flex items-center justify-center font-mono text-[10px] font-bold ${
+                          <span className={`w-5 h-5 rounded-full flex items-center justify-center font-mono text-xs font-bold ${
                             status.matches ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400'
                           }`}>
                             L{idx + 1}
                           </span>
                           <div>
                             <div className="font-bold text-slate-200">{leaf.name}</div>
-                            <div className="font-mono text-[11px] text-slate-500 truncate max-w-xs sm:max-w-md">
+                            <div className="font-mono text-xs text-slate-500 truncate max-w-xs sm:max-w-md">
                               {status.hash}
                             </div>
                           </div>
@@ -750,12 +750,12 @@ ${dns.txtRecords.map(txt => `@       IN      TXT     "${txt}"`).join('\n')}
 
                         <div className="flex items-center space-x-2 self-end sm:self-center">
                           {status.matches ? (
-                            <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 flex items-center space-x-1">
+                            <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 flex items-center space-x-1">
                               <CheckCircle2 className="w-3 h-3" />
                               <span>UNALTERED</span>
                             </span>
                           ) : (
-                            <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40 flex items-center space-x-1">
+                            <span className="px-2 py-0.5 rounded text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40 flex items-center space-x-1">
                               <AlertTriangle className="w-3 h-3" />
                               <span>TAMPER DETECTED</span>
                             </span>
@@ -784,19 +784,19 @@ ${dns.txtRecords.map(txt => `@       IN      TXT     "${txt}"`).join('\n')}
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
-                    <span className="text-slate-500 block text-[10px] uppercase font-bold">Acquisition Daemon</span>
+                    <span className="text-slate-500 block text-xs uppercase font-bold">Acquisition Daemon</span>
                     <span className="font-semibold text-slate-200">{evidenceBundle.capturedByAgent}</span>
                   </div>
                   <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
-                    <span className="text-slate-500 block text-[10px] uppercase font-bold">Egress Node Proxy & Geolocation</span>
+                    <span className="text-slate-500 block text-xs uppercase font-bold">Egress Node Proxy & Geolocation</span>
                     <span className="font-mono text-slate-200">{evidenceBundle.captureEnvironment?.egressNodeIp}</span>
                   </div>
                   <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
-                    <span className="text-slate-500 block text-[10px] uppercase font-bold">Browser User-Agent</span>
-                    <span className="font-mono text-[10px] text-slate-400 break-all">{evidenceBundle.captureEnvironment?.browserUserAgent}</span>
+                    <span className="text-slate-500 block text-xs uppercase font-bold">Browser User-Agent</span>
+                    <span className="font-mono text-xs text-slate-400 break-all">{evidenceBundle.captureEnvironment?.browserUserAgent}</span>
                   </div>
                   <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
-                    <span className="text-slate-500 block text-[10px] uppercase font-bold">Secure Resolver</span>
+                    <span className="text-slate-500 block text-xs uppercase font-bold">Secure Resolver</span>
                     <span className="font-mono text-slate-200">{evidenceBundle.captureEnvironment?.dnsResolver}</span>
                   </div>
                 </div>
@@ -845,7 +845,7 @@ ${dns.txtRecords.map(txt => `@       IN      TXT     "${txt}"`).join('\n')}
                   </button>
                   <button
                     onClick={() => setZoomLevel(1)}
-                    className="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 text-[10px]"
+                    className="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 text-xs"
                   >
                     Reset
                   </button>
@@ -890,7 +890,7 @@ ${dns.txtRecords.map(txt => `@       IN      TXT     "${txt}"`).join('\n')}
 
                     {/* Forensic Watermark Stamp Overlay */}
                     {showWatermark && (
-                      <div className="absolute top-3 left-3 right-3 p-3 rounded-xl bg-slate-950/90 backdrop-blur-md border border-amber-500/40 text-amber-300 shadow-xl pointer-events-none font-mono text-[10px]">
+                      <div className="absolute top-3 left-3 right-3 p-3 rounded-xl bg-slate-950/90 backdrop-blur-md border border-amber-500/40 text-amber-300 shadow-xl pointer-events-none font-mono text-xs">
                         <div className="flex items-center justify-between border-b border-amber-500/30 pb-1 mb-1">
                           <span className="font-bold uppercase tracking-wider text-amber-400 flex items-center space-x-1">
                             <Scale className="w-3 h-3" />
@@ -898,7 +898,7 @@ ${dns.txtRecords.map(txt => `@       IN      TXT     "${txt}"`).join('\n')}
                           </span>
                           <span className="text-slate-400">{evidenceBundle.capturedAtIso}</span>
                         </div>
-                        <div className="grid grid-cols-2 gap-2 text-[9px] text-slate-300">
+                        <div className="grid grid-cols-2 gap-2 text-xs text-slate-300">
                           <div><strong className="text-slate-400">TARGET:</strong> {evidenceBundle.targetUrl}</div>
                           <div><strong className="text-slate-400">NODE:</strong> {evidenceBundle.captureEnvironment?.egressNodeIp}</div>
                           <div className="col-span-2 truncate">
@@ -916,15 +916,15 @@ ${dns.txtRecords.map(txt => `@       IN      TXT     "${txt}"`).join('\n')}
                 theme === 'light' ? 'bg-white border-slate-200' : 'bg-slate-900 border-slate-800'
               }`}>
                 <div>
-                  <span className="text-slate-500 font-bold uppercase text-[10px]">Viewport Resolution</span>
+                  <span className="text-slate-500 font-bold uppercase text-xs">Viewport Resolution</span>
                   <div className="font-mono text-slate-200 mt-0.5">1920 x 1080 (Headless Retina)</div>
                 </div>
                 <div>
-                  <span className="text-slate-500 font-bold uppercase text-[10px]">Perceptual Hash (pHash)</span>
+                  <span className="text-slate-500 font-bold uppercase text-xs">Perceptual Hash (pHash)</span>
                   <div className="font-mono text-indigo-300 mt-0.5">e8b4-a29c-17d3-f041</div>
                 </div>
                 <div>
-                  <span className="text-slate-500 font-bold uppercase text-[10px]">Detected Phishing Indicators</span>
+                  <span className="text-slate-500 font-bold uppercase text-xs">Detected Phishing Indicators</span>
                   <div className="text-rose-400 font-bold mt-0.5">Fake SSO Modal & Password Input</div>
                 </div>
               </div>
@@ -959,7 +959,7 @@ ${dns.txtRecords.map(txt => `@       IN      TXT     "${txt}"`).join('\n')}
                       <button
                         key={flt}
                         onClick={() => setHarFilter(flt)}
-                        className={`px-2 py-0.5 rounded text-[10px] font-bold transition-colors ${
+                        className={`px-2 py-0.5 rounded text-xs font-bold transition-colors ${
                           harFilter === flt ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
                         }`}
                       >
@@ -970,7 +970,7 @@ ${dns.txtRecords.map(txt => `@       IN      TXT     "${txt}"`).join('\n')}
 
                   <button
                     onClick={handleExportHarFile}
-                    className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-[11px] flex items-center space-x-1"
+                    className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs flex items-center space-x-1"
                     title="Download full .har file"
                   >
                     <Download className="w-3 h-3 text-sky-400" />
@@ -987,7 +987,7 @@ ${dns.txtRecords.map(txt => `@       IN      TXT     "${txt}"`).join('\n')}
                 }`}>
                   <div className="p-3 border-b border-slate-800 bg-slate-950/60 flex items-center justify-between text-xs">
                     <span className="font-bold text-slate-300">Requests Recorded ({filteredHarEntries.length})</span>
-                    <span className="text-[10px] text-slate-500">Click entry to inspect headers</span>
+                    <span className="text-xs text-slate-500">Click entry to inspect headers</span>
                   </div>
 
                   <div className="overflow-y-auto divide-y divide-slate-800/80 flex-1">
@@ -1009,12 +1009,12 @@ ${dns.txtRecords.map(txt => `@       IN      TXT     "${txt}"`).join('\n')}
                           }`}
                         >
                           <div className="flex items-center space-x-2 min-w-0">
-                            <span className={`px-1.5 py-0.5 rounded font-mono text-[9px] font-bold ${
+                            <span className={`px-1.5 py-0.5 rounded font-mono text-xs font-bold ${
                               isPost ? 'bg-rose-500/20 text-rose-300' : 'bg-sky-500/20 text-sky-300'
                             }`}>
                               {method}
                             </span>
-                            <span className={`font-mono text-[10px] font-bold ${
+                            <span className={`font-mono text-xs font-bold ${
                               status >= 400 ? 'text-rose-400' : status >= 300 ? 'text-amber-400' : 'text-emerald-400'
                             }`}>
                               {status}
@@ -1024,10 +1024,10 @@ ${dns.txtRecords.map(txt => `@       IN      TXT     "${txt}"`).join('\n')}
                             </span>
                           </div>
 
-                          <div className="flex items-center space-x-2 flex-shrink-0 text-[10px] text-slate-500 font-mono">
+                          <div className="flex items-center space-x-2 flex-shrink-0 text-xs text-slate-500 font-mono">
                             <span>{entry.time ? `${Math.round(entry.time)}ms` : '32ms'}</span>
                             {isPost && (
-                              <span className="px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-300 text-[9px] font-bold">
+                              <span className="px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-300 text-xs font-bold">
                                 CRED EXFIL
                               </span>
                             )}
@@ -1045,7 +1045,7 @@ ${dns.txtRecords.map(txt => `@       IN      TXT     "${txt}"`).join('\n')}
                   {selectedHarEntry ? (
                     <div className="space-y-4">
                       <div>
-                        <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Selected Request</div>
+                        <div className="text-xs font-bold uppercase tracking-wider text-slate-500">Selected Request</div>
                         <div className="font-mono font-bold text-amber-300 break-all text-xs mt-0.5">
                           {selectedHarEntry.request?.url}
                         </div>
@@ -1057,7 +1057,7 @@ ${dns.txtRecords.map(txt => `@       IN      TXT     "${txt}"`).join('\n')}
                             <AlertTriangle className="w-3.5 h-3.5 text-rose-400" />
                             <span>Suspicious POST Exfiltration Form Detected</span>
                           </div>
-                          <p className="text-[10px] text-rose-200/80">
+                          <p className="text-xs text-rose-200/80">
                             The phishing page attempted to transmit user credentials to an unauthenticated backend endpoint.
                           </p>
                         </div>
@@ -1065,10 +1065,10 @@ ${dns.txtRecords.map(txt => `@       IN      TXT     "${txt}"`).join('\n')}
 
                       {/* Request Headers */}
                       <div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                        <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">
                           Request Headers ({selectedHarEntry.request?.headers?.length || 0})
                         </span>
-                        <div className="p-2.5 rounded-xl bg-slate-950 font-mono text-[10px] space-y-1 text-slate-300 border border-slate-800 max-h-36 overflow-y-auto">
+                        <div className="p-2.5 rounded-xl bg-slate-950 font-mono text-xs space-y-1 text-slate-300 border border-slate-800 max-h-36 overflow-y-auto">
                           {selectedHarEntry.request?.headers?.map((h: any, i: number) => (
                             <div key={i} className="truncate">
                               <strong className="text-indigo-400">{h.name}:</strong> {h.value}
@@ -1079,10 +1079,10 @@ ${dns.txtRecords.map(txt => `@       IN      TXT     "${txt}"`).join('\n')}
 
                       {/* Response Headers */}
                       <div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                        <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">
                           Response Headers ({selectedHarEntry.response?.headers?.length || 0})
                         </span>
-                        <div className="p-2.5 rounded-xl bg-slate-950 font-mono text-[10px] space-y-1 text-slate-300 border border-slate-800 max-h-36 overflow-y-auto">
+                        <div className="p-2.5 rounded-xl bg-slate-950 font-mono text-xs space-y-1 text-slate-300 border border-slate-800 max-h-36 overflow-y-auto">
                           {selectedHarEntry.response?.headers?.map((h: any, i: number) => (
                             <div key={i} className="truncate">
                               <strong className="text-emerald-400">{h.name}:</strong> {h.value}
@@ -1145,12 +1145,12 @@ ${dns.txtRecords.map(txt => `@       IN      TXT     "${txt}"`).join('\n')}
                       </div>
                       <div>
                         <div className="flex items-center space-x-2">
-                          <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                          <span className="text-xs font-black uppercase px-2 py-0.5 rounded bg-slate-800 text-slate-300">
                             {hop.level}
                           </span>
                           <span className="font-mono text-xs font-bold text-slate-200">{hop.server}</span>
                         </div>
-                        <div className="text-[11px] font-mono text-slate-500 mt-0.5">
+                        <div className="text-xs font-mono text-slate-500 mt-0.5">
                           Resolved IP: <span className="text-slate-400">{hop.ip}</span>
                         </div>
                       </div>
@@ -1158,7 +1158,7 @@ ${dns.txtRecords.map(txt => `@       IN      TXT     "${txt}"`).join('\n')}
 
                     <div className="flex items-center space-x-3 text-xs font-mono">
                       <span className="text-slate-400">{hop.latencyMs}ms RTT</span>
-                      <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 font-bold text-[10px]">
+                      <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 font-bold text-xs">
                         AUTHORITATIVE
                       </span>
                     </div>
@@ -1189,7 +1189,7 @@ ${dns.txtRecords.map(txt => `@       IN      TXT     "${txt}"`).join('\n')}
                     {evidenceBundle.dnsResolutionTree?.aRecords?.map((ip, i) => (
                       <div key={i} className="p-2 rounded-lg bg-slate-950 border border-slate-800 flex items-center justify-between">
                         <span>{ip}</span>
-                        <span className="text-[10px] text-slate-500">AS48314 (Hostkey B.V.)</span>
+                        <span className="text-xs text-slate-500">AS48314 (Hostkey B.V.)</span>
                       </div>
                     ))}
                   </div>
@@ -1232,7 +1232,7 @@ ${dns.txtRecords.map(txt => `@       IN      TXT     "${txt}"`).join('\n')}
                   <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-amber-300">1. Leaf Entity Certificate</span>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400">
+                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400">
                         VALID
                       </span>
                     </div>
@@ -1283,7 +1283,7 @@ ${dns.txtRecords.map(txt => `@       IN      TXT     "${txt}"`).join('\n')}
                         <span>Copy PEM</span>
                       </button>
                     </div>
-                    <pre className="p-3 rounded-xl bg-slate-950 font-mono text-[10px] text-slate-400 overflow-x-auto max-h-36 border border-slate-800">
+                    <pre className="p-3 rounded-xl bg-slate-950 font-mono text-xs text-slate-400 overflow-x-auto max-h-36 border border-slate-800">
                       {evidenceBundle.tlsCertificateChain.rawPemChain}
                     </pre>
                   </div>
@@ -1348,13 +1348,13 @@ ${dns.txtRecords.map(txt => `@       IN      TXT     "${txt}"`).join('\n')}
                     <div className="flex-1 p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-xs space-y-1">
                       <div className="flex items-center justify-between">
                         <span className="font-bold text-amber-300">{event.action.replace(/_/g, ' ')}</span>
-                        <span className="font-mono text-[10px] text-slate-400">{new Date(event.timestampIso).toLocaleString()}</span>
+                        <span className="font-mono text-xs text-slate-400">{new Date(event.timestampIso).toLocaleString()}</span>
                       </div>
                       <div className="text-slate-300 font-medium">
                         {event.actor} — <span className="text-slate-400">{event.actorRole}</span>
                       </div>
-                      <p className="text-slate-400 text-[11px] mt-1">{event.notes}</p>
-                      <div className="font-mono text-[10px] text-slate-500 pt-1 border-t border-slate-800/80">
+                      <p className="text-slate-400 text-xs mt-1">{event.notes}</p>
+                      <div className="font-mono text-xs text-slate-500 pt-1 border-t border-slate-800/80">
                         Verification Seal: {event.verificationHash}
                       </div>
                     </div>

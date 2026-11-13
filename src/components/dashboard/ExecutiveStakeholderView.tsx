@@ -323,7 +323,7 @@ export const ExecutiveStakeholderView: React.FC<ExecutiveStakeholderViewProps> =
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className={`inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-bold border ${
+              <span className={`inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md text-xs font-bold border ${
                 theme === 'light'
                   ? 'bg-amber-50 text-amber-900 border-amber-300 shadow-2xs'
                   : 'bg-amber-500/10 text-amber-400 border-amber-500/30'
@@ -331,7 +331,7 @@ export const ExecutiveStakeholderView: React.FC<ExecutiveStakeholderViewProps> =
                 <Eye className="w-3 h-3 text-amber-600" />
                 <span>READ-ONLY EXECUTIVE VIEW</span>
               </span>
-              <span className={`inline-flex items-center space-x-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border ${
+              <span className={`inline-flex items-center space-x-1 px-2 py-0.5 rounded-md text-xs font-semibold border ${
                 theme === 'light'
                   ? 'bg-emerald-50 text-emerald-800 border-emerald-300 shadow-2xs'
                   : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
@@ -339,7 +339,7 @@ export const ExecutiveStakeholderView: React.FC<ExecutiveStakeholderViewProps> =
                 <ShieldCheck className="w-3 h-3 text-emerald-600" />
                 <span>Board & Auditor Dossier</span>
               </span>
-              <span className={`text-[11px] font-mono px-2 py-0.5 rounded border ${
+              <span className={`text-xs font-mono px-2 py-0.5 rounded border ${
                 theme === 'light'
                   ? 'text-slate-700 bg-slate-100 border-slate-300 font-semibold shadow-2xs'
                   : 'text-slate-400 bg-slate-950 border-slate-800'
@@ -448,7 +448,7 @@ export const ExecutiveStakeholderView: React.FC<ExecutiveStakeholderViewProps> =
             <span className="inline-block px-2.5 py-1 rounded border border-slate-400 text-xs font-mono font-bold text-slate-800">
               Grade A+ • Strong Assurance
             </span>
-            <p className="text-[11px] text-slate-500 mt-1">Date: {new Date().toLocaleDateString()}</p>
+            <p className="text-xs text-slate-500 mt-1">Date: {new Date().toLocaleDateString()}</p>
           </div>
         </div>
       </div>
@@ -545,7 +545,7 @@ export const ExecutiveStakeholderView: React.FC<ExecutiveStakeholderViewProps> =
             {/* Audit Period Selector and Framework Scope Filter */}
             <div className="flex items-center space-x-2 flex-wrap sm:flex-nowrap">
               <div className="flex items-center space-x-1">
-                <span className={`text-[11px] font-medium ${theme === 'light' ? 'text-slate-500' : 'text-slate-400'}`}>
+                <span className={`text-xs font-medium ${theme === 'light' ? 'text-slate-500' : 'text-slate-400'}`}>
                   Compare:
                 </span>
                 <select
@@ -566,7 +566,7 @@ export const ExecutiveStakeholderView: React.FC<ExecutiveStakeholderViewProps> =
 
               <button
                 onClick={() => setShowAllFrameworks(prev => !prev)}
-                className={`text-[11px] font-mono px-2.5 py-1 rounded-lg border transition cursor-pointer ${
+                className={`text-xs font-mono px-2.5 py-1 rounded-lg border transition cursor-pointer ${
                   showAllFrameworks
                     ? theme === 'light'
                       ? 'bg-indigo-50 text-indigo-700 border-indigo-300 font-bold shadow-2xs'
@@ -610,7 +610,7 @@ export const ExecutiveStakeholderView: React.FC<ExecutiveStakeholderViewProps> =
               }`} />
               <span>Multi-Framework Harmonization: <strong className={theme === 'light' ? 'text-indigo-950' : 'text-white'}>82% of controls cross-mapped</strong> across ISO 27001, 42001, and MAS TRM.</span>
             </div>
-            <span className={`text-[10px] font-mono px-2 py-0.5 rounded shrink-0 ${
+            <span className={`text-xs font-mono px-2 py-0.5 rounded shrink-0 ${
               theme === 'light' ? 'bg-indigo-100 text-indigo-800 border border-indigo-200 font-semibold' : 'bg-indigo-500/20 text-indigo-300'
             }`}>
               Deduplicated
@@ -687,7 +687,7 @@ export const ExecutiveStakeholderView: React.FC<ExecutiveStakeholderViewProps> =
                 <div className={`w-full h-2 rounded-full overflow-hidden ${theme === 'light' ? 'bg-slate-100 border border-slate-200/80' : 'bg-slate-800'}`}>
                   <div className="h-full rounded-full bg-gradient-to-r from-sky-500 via-indigo-500 to-teal-400" style={{ width: `${d.score}%` }} />
                 </div>
-                <div className={`flex items-center justify-between text-[11px] ${theme === 'light' ? 'text-slate-600 font-medium' : 'text-slate-400'}`}>
+                <div className={`flex items-center justify-between text-xs ${theme === 'light' ? 'text-slate-600 font-medium' : 'text-slate-400'}`}>
                   <span>{d.controlsCount}</span>
                   <span className={`font-semibold ${theme === 'light' ? 'text-emerald-700' : 'text-emerald-400'}`}>{d.status}</span>
                 </div>
@@ -719,7 +719,7 @@ export const ExecutiveStakeholderView: React.FC<ExecutiveStakeholderViewProps> =
             </h3>
             <p className={`text-xs mt-0.5 ${theme === 'light' ? 'text-slate-600 font-medium' : 'text-slate-400'}`}>Formal sign-off for board submission and regulatory compliance filings</p>
           </div>
-          <span className={`text-[11px] font-mono px-2.5 py-0.5 rounded-md border font-semibold ${
+          <span className={`text-xs font-mono px-2.5 py-0.5 rounded-md border font-semibold ${
             theme === 'light'
               ? 'text-emerald-800 bg-emerald-50 border-emerald-300 shadow-2xs'
               : 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20'
@@ -732,12 +732,12 @@ export const ExecutiveStakeholderView: React.FC<ExecutiveStakeholderViewProps> =
           <div className={`p-4 rounded-xl border space-y-2 ${
             theme === 'light' ? 'bg-white/60 backdrop-blur-md border-slate-200/65 shadow-2xs hover:border-slate-300 transition-all' : 'bg-slate-950/80 border-slate-800'
           }`}>
-            <span className={`text-[10px] uppercase font-bold block tracking-wider ${
+            <span className={`text-xs uppercase font-bold block tracking-wider ${
               theme === 'light' ? 'text-slate-500' : 'text-slate-400'
             }`}>Lead Internal Auditor</span>
             <span className={`text-xs font-bold block ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>Marcus Vance, Lead ISMS Auditor</span>
-            <p className={`text-[11px] ${theme === 'light' ? 'text-slate-600 leading-relaxed' : 'text-slate-400'}`}>Attested compliance verification against ISO/IEC 27001:2022 clauses 4–10.</p>
-            <div className={`pt-2.5 border-t text-[10px] font-mono font-semibold ${
+            <p className={`text-xs ${theme === 'light' ? 'text-slate-600 leading-relaxed' : 'text-slate-400'}`}>Attested compliance verification against ISO/IEC 27001:2022 clauses 4–10.</p>
+            <div className={`pt-2.5 border-t text-xs font-mono font-semibold ${
               theme === 'light' ? 'border-slate-200 text-emerald-800 bg-emerald-50/60 -mx-1 px-2 py-1 rounded border border-emerald-200/60 shadow-2xs' : 'border-slate-800 text-emerald-400'
             }`}>
               ✓ Digital Signature Verified
@@ -747,12 +747,12 @@ export const ExecutiveStakeholderView: React.FC<ExecutiveStakeholderViewProps> =
           <div className={`p-4 rounded-xl border space-y-2 ${
             theme === 'light' ? 'bg-white/60 backdrop-blur-md border-slate-200/65 shadow-2xs hover:border-slate-300 transition-all' : 'bg-slate-950/80 border-slate-800'
           }`}>
-            <span className={`text-[10px] uppercase font-bold block tracking-wider ${
+            <span className={`text-xs uppercase font-bold block tracking-wider ${
               theme === 'light' ? 'text-slate-500' : 'text-slate-400'
             }`}>Chief Risk Officer (CRO)</span>
             <span className={`text-xs font-bold block ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>Evelyn Reed, CRO</span>
-            <p className={`text-[11px] ${theme === 'light' ? 'text-slate-600 leading-relaxed' : 'text-slate-400'}`}>Confirmed residual risk register adheres to board-ratified risk appetite.</p>
-            <div className={`pt-2.5 border-t text-[10px] font-mono font-semibold ${
+            <p className={`text-xs ${theme === 'light' ? 'text-slate-600 leading-relaxed' : 'text-slate-400'}`}>Confirmed residual risk register adheres to board-ratified risk appetite.</p>
+            <div className={`pt-2.5 border-t text-xs font-mono font-semibold ${
               theme === 'light' ? 'border-slate-200 text-emerald-800 bg-emerald-50/60 -mx-1 px-2 py-1 rounded border border-emerald-200/60 shadow-2xs' : 'border-slate-800 text-emerald-400'
             }`}>
               ✓ Risk Tolerance Ratified
@@ -762,12 +762,12 @@ export const ExecutiveStakeholderView: React.FC<ExecutiveStakeholderViewProps> =
           <div className={`p-4 rounded-xl border space-y-2 ${
             theme === 'light' ? 'bg-white/60 backdrop-blur-md border-slate-200/65 shadow-2xs hover:border-slate-300 transition-all' : 'bg-slate-950/80 border-slate-800'
           }`}>
-            <span className={`text-[10px] uppercase font-bold block tracking-wider ${
+            <span className={`text-xs uppercase font-bold block tracking-wider ${
               theme === 'light' ? 'text-slate-500' : 'text-slate-400'
             }`}>Chief Executive Officer</span>
             <span className={`text-xs font-bold block ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>Devon Chen, CEO & Board Chair</span>
-            <p className={`text-[11px] ${theme === 'light' ? 'text-slate-600 leading-relaxed' : 'text-slate-400'}`}>Approved for external certification body and regulatory reporting.</p>
-            <div className={`pt-2.5 border-t text-[10px] font-mono font-semibold ${
+            <p className={`text-xs ${theme === 'light' ? 'text-slate-600 leading-relaxed' : 'text-slate-400'}`}>Approved for external certification body and regulatory reporting.</p>
+            <div className={`pt-2.5 border-t text-xs font-mono font-semibold ${
               theme === 'light' ? 'border-slate-200 text-emerald-800 bg-emerald-50/60 -mx-1 px-2 py-1 rounded border border-emerald-200/60 shadow-2xs' : 'border-slate-800 text-emerald-400'
             }`}>
               ✓ Board Pack Approved

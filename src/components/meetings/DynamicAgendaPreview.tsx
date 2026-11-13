@@ -270,10 +270,10 @@ export const DynamicAgendaPreview: React.FC<DynamicAgendaPreviewProps> = ({
             <h3 className="text-sm font-bold text-white tracking-wide">
               Dynamic Agenda Preview
             </h3>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-950 text-indigo-300 border border-indigo-700/60">
+            <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-indigo-950 text-indigo-300 border border-indigo-700/60">
               ISO 19011:2018 Cl. 6.4 Protocol
             </span>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-700/60 flex items-center space-x-1">
+            <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-700/60 flex items-center space-x-1">
               <Sparkles className="w-3 h-3" />
               <span>{agenda.generatedBy || 'ISO Audit Engine'}</span>
             </span>
@@ -295,7 +295,7 @@ export const DynamicAgendaPreview: React.FC<DynamicAgendaPreviewProps> = ({
                 key={dur}
                 type="button"
                 onClick={() => handleDurationSelect(dur)}
-                className={`px-2.5 py-1 rounded-lg font-bold text-[11px] transition cursor-pointer ${
+                className={`px-2.5 py-1 rounded-lg font-bold text-xs transition cursor-pointer ${
                   selectedDuration === dur
                     ? 'bg-indigo-600 text-white shadow-sm'
                     : 'text-slate-400 hover:text-white hover:bg-slate-800'
@@ -352,7 +352,7 @@ export const DynamicAgendaPreview: React.FC<DynamicAgendaPreviewProps> = ({
       </div>
 
       {/* Visual Duration Meter */}
-      <div className="px-5 py-2.5 bg-slate-950/80 border-b border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+      <div className="px-5 py-2.5 bg-slate-950/80 border-b border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
         <div className="flex items-center space-x-3">
           <span className="font-semibold text-slate-300">
             Total Session Time: <strong className="text-white">{agenda.totalDurationMinutes} Minutes</strong>
@@ -367,7 +367,7 @@ export const DynamicAgendaPreview: React.FC<DynamicAgendaPreviewProps> = ({
           <button
             type="button"
             onClick={() => toggleAll(true)}
-            className="text-[10px] text-indigo-400 hover:text-indigo-300 transition"
+            className="text-xs text-indigo-400 hover:text-indigo-300 transition"
           >
             Expand All
           </button>
@@ -375,7 +375,7 @@ export const DynamicAgendaPreview: React.FC<DynamicAgendaPreviewProps> = ({
           <button
             type="button"
             onClick={() => toggleAll(false)}
-            className="text-[10px] text-slate-400 hover:text-slate-300 transition"
+            className="text-xs text-slate-400 hover:text-slate-300 transition"
           >
             Collapse All
           </button>
@@ -415,13 +415,13 @@ export const DynamicAgendaPreview: React.FC<DynamicAgendaPreviewProps> = ({
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center space-x-2 flex-wrap gap-y-1">
                       <span
-                        className={`text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.2 rounded border ${getPhaseBadgeColor(
+                        className={`text-xs font-mono font-bold uppercase tracking-wider px-2 py-0.2 rounded border ${getPhaseBadgeColor(
                           item.phase
                         )}`}
                       >
                         {item.phaseLabel}
                       </span>
-                      <span className="text-[10px] font-mono text-slate-400 bg-slate-950 px-1.5 py-0.5 rounded border border-slate-800">
+                      <span className="text-xs font-mono text-slate-400 bg-slate-950 px-1.5 py-0.5 rounded border border-slate-800">
                         {timeStr} ({item.durationMinutes}m)
                       </span>
                     </div>
@@ -433,7 +433,7 @@ export const DynamicAgendaPreview: React.FC<DynamicAgendaPreviewProps> = ({
                 </div>
 
                 <div className="flex items-center space-x-2 shrink-0">
-                  <span className="hidden lg:inline text-[10px] text-slate-400 bg-slate-950/60 px-2 py-1 rounded-md border border-slate-800">
+                  <span className="hidden lg:inline text-xs text-slate-400 bg-slate-950/60 px-2 py-1 rounded-md border border-slate-800">
                     Lead: {item.responsibleRole}
                   </span>
                   <button
@@ -450,7 +450,7 @@ export const DynamicAgendaPreview: React.FC<DynamicAgendaPreviewProps> = ({
                 <div className="p-4 pt-1 border-t border-slate-800/80 bg-slate-950/60 space-y-3.5 text-xs">
                   {/* 1. Explicit ISO Audit Points */}
                   <div className="space-y-1.5">
-                    <div className="flex items-center space-x-1.5 text-[10px] font-bold text-indigo-400 uppercase tracking-wider">
+                    <div className="flex items-center space-x-1.5 text-xs font-bold text-indigo-400 uppercase tracking-wider">
                       <ShieldCheck className="w-3.5 h-3.5 text-indigo-400" />
                       <span>Explicit ISO Audit Points & Standard Clauses</span>
                     </div>
@@ -459,7 +459,7 @@ export const DynamicAgendaPreview: React.FC<DynamicAgendaPreviewProps> = ({
                       {item.isoAuditPoints.map((pt, pIdx) => (
                         <span
                           key={pIdx}
-                          className="font-mono text-[11px] font-bold px-2.5 py-1 rounded-lg bg-indigo-950/60 text-indigo-200 border border-indigo-700/50 shadow-sm"
+                          className="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-indigo-950/60 text-indigo-200 border border-indigo-700/50 shadow-sm"
                         >
                           {pt}
                         </span>
@@ -469,12 +469,12 @@ export const DynamicAgendaPreview: React.FC<DynamicAgendaPreviewProps> = ({
 
                   {/* 2. Key Discussion Checkpoints & Audit Probes */}
                   <div className="space-y-1.5">
-                    <div className="flex items-center space-x-1.5 text-[10px] font-bold text-sky-400 uppercase tracking-wider">
+                    <div className="flex items-center space-x-1.5 text-xs font-bold text-sky-400 uppercase tracking-wider">
                       <FileCheck className="w-3.5 h-3.5 text-sky-400" />
                       <span>Discussion Checkpoints & Fieldwork Inquiries</span>
                     </div>
 
-                    <ul className="space-y-1 text-[11px] text-slate-300">
+                    <ul className="space-y-1 text-xs text-slate-300">
                       {item.discussionCheckpoints.map((cp, cIdx) => (
                         <li key={cIdx} className="flex items-start space-x-2">
                           <span className="text-sky-400 font-bold shrink-0 mt-0.5">•</span>
@@ -486,7 +486,7 @@ export const DynamicAgendaPreview: React.FC<DynamicAgendaPreviewProps> = ({
 
                   {/* 3. Mandatory Evidence / Records to Verify */}
                   <div className="space-y-1.5 pt-1 border-t border-slate-800/60">
-                    <div className="flex items-center space-x-1.5 text-[10px] font-bold text-emerald-400 uppercase tracking-wider">
+                    <div className="flex items-center space-x-1.5 text-xs font-bold text-emerald-400 uppercase tracking-wider">
                       <FileText className="w-3.5 h-3.5 text-emerald-400" />
                       <span>Mandatory Evidence & System Artifacts to Verify</span>
                     </div>
@@ -495,7 +495,7 @@ export const DynamicAgendaPreview: React.FC<DynamicAgendaPreviewProps> = ({
                       {item.mandatoryEvidence.map((ev, eIdx) => (
                         <div
                           key={eIdx}
-                          className="p-2 rounded-lg bg-slate-900 border border-slate-800 flex items-start space-x-2 text-[10px] text-slate-300"
+                          className="p-2 rounded-lg bg-slate-900 border border-slate-800 flex items-start space-x-2 text-xs text-slate-300"
                         >
                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
                           <span className="leading-snug">{ev}</span>
@@ -511,7 +511,7 @@ export const DynamicAgendaPreview: React.FC<DynamicAgendaPreviewProps> = ({
       </div>
 
       {/* Footer Audit Protocol Note */}
-      <div className="p-3 px-5 bg-slate-950 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between text-[11px] text-slate-400 gap-2">
+      <div className="p-3 px-5 bg-slate-950 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-400 gap-2">
         <div className="flex items-center space-x-2">
           <Layers className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
           <span>
@@ -521,7 +521,7 @@ export const DynamicAgendaPreview: React.FC<DynamicAgendaPreviewProps> = ({
           </span>
         </div>
 
-        <span className="text-[10px] font-mono text-slate-500">
+        <span className="text-xs font-mono text-slate-500">
           Last Synced: {new Date().toLocaleTimeString()}
         </span>
       </div>

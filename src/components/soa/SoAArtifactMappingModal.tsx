@@ -283,7 +283,7 @@ export const SoAArtifactMappingModal: React.FC<SoAArtifactMappingModalProps> = (
           {/* Quick Readiness Scorecard Badge */}
           <div className="flex items-center gap-3 bg-slate-900 p-2.5 rounded-xl border border-slate-800 shrink-0">
             <div className="text-right">
-              <div className="text-[10px] uppercase font-bold text-slate-400">Auditor Readiness</div>
+              <div className="text-xs uppercase font-bold text-slate-400">Auditor Readiness</div>
               <div
                 className={`text-sm font-black ${
                   readiness.readinessScore === 100
@@ -326,7 +326,7 @@ export const SoAArtifactMappingModal: React.FC<SoAArtifactMappingModalProps> = (
           >
             <FileText className="w-4 h-4" />
             <span>Internal Policies & Procedures</span>
-            <span className="px-1.5 py-0.2 rounded-full bg-slate-800 text-slate-300 text-[10px]">
+            <span className="px-1.5 py-0.2 rounded-full bg-slate-800 text-slate-300 text-xs">
               {selectedPolicyIds.length}
             </span>
           </button>
@@ -341,7 +341,7 @@ export const SoAArtifactMappingModal: React.FC<SoAArtifactMappingModalProps> = (
           >
             <Paperclip className="w-4 h-4" />
             <span>Audit Evidence Files</span>
-            <span className="px-1.5 py-0.2 rounded-full bg-slate-800 text-slate-300 text-[10px]">
+            <span className="px-1.5 py-0.2 rounded-full bg-slate-800 text-slate-300 text-xs">
               {selectedEvidenceIds.length}
             </span>
           </button>
@@ -388,7 +388,7 @@ export const SoAArtifactMappingModal: React.FC<SoAArtifactMappingModalProps> = (
                       <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
                       <span>Recommended Baseline Policies (ISO 27001 Crosswalk)</span>
                     </h4>
-                    <span className="text-[10px] text-indigo-400/80">
+                    <span className="text-xs text-indigo-400/80">
                       Based on 2022 Annex A Theme & Taxonomy
                     </span>
                   </div>
@@ -403,11 +403,11 @@ export const SoAArtifactMappingModal: React.FC<SoAArtifactMappingModalProps> = (
                         >
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center space-x-2">
-                              <span className="font-mono text-[11px] font-bold text-indigo-400">
+                              <span className="font-mono text-xs font-bold text-indigo-400">
                                 {doc.docCode}
                               </span>
                               <span
-                                className={`text-[9px] px-1.5 py-0.2 rounded font-semibold ${
+                                className={`text-xs px-1.5 py-0.2 rounded font-semibold ${
                                   confidence === 'HIGH'
                                     ? 'bg-emerald-950 text-emerald-400 border border-emerald-800'
                                     : 'bg-slate-800 text-slate-300'
@@ -419,7 +419,7 @@ export const SoAArtifactMappingModal: React.FC<SoAArtifactMappingModalProps> = (
                             <div className="text-xs font-bold text-white truncate mt-0.5" title={doc.title}>
                               {doc.title}
                             </div>
-                            <div className="text-[10px] text-slate-400 truncate mt-0.5">{rationale}</div>
+                            <div className="text-xs text-slate-400 truncate mt-0.5">{rationale}</div>
                           </div>
 
                           <button
@@ -471,7 +471,7 @@ export const SoAArtifactMappingModal: React.FC<SoAArtifactMappingModalProps> = (
                     <div className="text-xs font-bold text-slate-400">
                       No internal policies or procedures mapped yet
                     </div>
-                    <p className="text-[11px] text-slate-500 max-w-sm mx-auto">
+                    <p className="text-xs text-slate-500 max-w-sm mx-auto">
                       Link relevant governance documents below to establish defensible policy authority for this control.
                     </p>
                   </div>
@@ -491,14 +491,14 @@ export const SoAArtifactMappingModal: React.FC<SoAArtifactMappingModalProps> = (
                               <span className="font-mono text-xs font-bold text-indigo-400">
                                 {doc.docCode}
                               </span>
-                              <span className="text-[10px] px-1.5 py-0.2 rounded bg-slate-800 text-slate-300 font-medium">
+                              <span className="text-xs px-1.5 py-0.2 rounded bg-slate-800 text-slate-300 font-medium">
                                 {doc.version}
                               </span>
-                              <span className="text-[10px] px-1.5 py-0.2 rounded bg-slate-800 text-slate-400">
+                              <span className="text-xs px-1.5 py-0.2 rounded bg-slate-800 text-slate-400">
                                 {doc.category}
                               </span>
                               <span
-                                className={`text-[10px] px-1.5 py-0.2 rounded font-bold ${
+                                className={`text-xs px-1.5 py-0.2 rounded font-bold ${
                                   doc.status === 'PUBLISHED' || doc.status === 'LOCKED' || doc.status === 'APPROVED'
                                     ? 'bg-emerald-950 text-emerald-400 border border-emerald-800'
                                     : 'bg-amber-950 text-amber-400 border border-amber-800'
@@ -510,7 +510,7 @@ export const SoAArtifactMappingModal: React.FC<SoAArtifactMappingModalProps> = (
                             <h4 className="text-xs font-bold text-white mt-1 truncate" title={doc.title}>
                               {doc.title}
                             </h4>
-                            <div className="text-[11px] text-slate-400 mt-0.5 flex items-center space-x-3">
+                            <div className="text-xs text-slate-400 mt-0.5 flex items-center space-x-3">
                               <span>Owner: {doc.owner || 'CISO'}</span>
                               <span>•</span>
                               <span>Review Cycle: {doc.reviewCycle || 'Annual'}</span>
@@ -587,10 +587,10 @@ export const SoAArtifactMappingModal: React.FC<SoAArtifactMappingModalProps> = (
                       >
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center space-x-1.5">
-                            <span className="font-mono text-[10px] font-bold text-indigo-400">
+                            <span className="font-mono text-xs font-bold text-indigo-400">
                               {doc.docCode}
                             </span>
-                            <span className="text-[9px] text-slate-400">({doc.type})</span>
+                            <span className="text-xs text-slate-400">({doc.type})</span>
                           </div>
                           <div className="text-xs font-semibold truncate mt-0.5">{doc.title}</div>
                         </div>
@@ -637,7 +637,7 @@ export const SoAArtifactMappingModal: React.FC<SoAArtifactMappingModalProps> = (
                       <FileCheck className="w-4 h-4 text-emerald-400" />
                       <span>Expected Audit Evidence Artifacts (Standard Specification)</span>
                     </h4>
-                    <span className="text-[10px] text-slate-500">ISO 19011 Guide</span>
+                    <span className="text-xs text-slate-500">ISO 19011 Guide</span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
                     {meta.evidenceRequirements.map((req, rIdx) => (
@@ -646,7 +646,7 @@ export const SoAArtifactMappingModal: React.FC<SoAArtifactMappingModalProps> = (
                         className="p-2 rounded-lg bg-slate-900 border border-slate-800 flex items-center space-x-2 text-slate-300"
                       >
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
-                        <span className="truncate text-[11px]" title={req}>{req}</span>
+                        <span className="truncate text-xs" title={req}>{req}</span>
                       </div>
                     ))}
                   </div>
@@ -692,7 +692,7 @@ export const SoAArtifactMappingModal: React.FC<SoAArtifactMappingModalProps> = (
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-[10px] uppercase font-bold text-slate-400 mb-1">
+                        <label className="block text-xs uppercase font-bold text-slate-400 mb-1">
                           Evidence Title *
                         </label>
                         <input
@@ -706,7 +706,7 @@ export const SoAArtifactMappingModal: React.FC<SoAArtifactMappingModalProps> = (
                       </div>
 
                       <div>
-                        <label className="block text-[10px] uppercase font-bold text-slate-400 mb-1">
+                        <label className="block text-xs uppercase font-bold text-slate-400 mb-1">
                           File Name *
                         </label>
                         <input
@@ -720,7 +720,7 @@ export const SoAArtifactMappingModal: React.FC<SoAArtifactMappingModalProps> = (
                       </div>
 
                       <div>
-                        <label className="block text-[10px] uppercase font-bold text-slate-400 mb-1">
+                        <label className="block text-xs uppercase font-bold text-slate-400 mb-1">
                           Department
                         </label>
                         <input
@@ -732,7 +732,7 @@ export const SoAArtifactMappingModal: React.FC<SoAArtifactMappingModalProps> = (
                       </div>
 
                       <div>
-                        <label className="block text-[10px] uppercase font-bold text-slate-400 mb-1">
+                        <label className="block text-xs uppercase font-bold text-slate-400 mb-1">
                           Tags (comma separated)
                         </label>
                         <input
@@ -745,7 +745,7 @@ export const SoAArtifactMappingModal: React.FC<SoAArtifactMappingModalProps> = (
                     </div>
 
                     <div className="flex items-center justify-between pt-2">
-                      <span className="text-[11px] text-slate-400">
+                      <span className="text-xs text-slate-400">
                         Will be automatically hashed with SHA-256 for audit immutability.
                       </span>
                       <button
@@ -764,7 +764,7 @@ export const SoAArtifactMappingModal: React.FC<SoAArtifactMappingModalProps> = (
                     <div className="text-xs font-bold text-slate-400">
                       No evidence files attached to this control
                     </div>
-                    <p className="text-[11px] text-slate-500 max-w-sm mx-auto">
+                    <p className="text-xs text-slate-500 max-w-sm mx-auto">
                       Attach operational proof (reports, logs, screenshots, sign-offs) to prove compliance to external auditors.
                     </p>
                   </div>
@@ -785,7 +785,7 @@ export const SoAArtifactMappingModal: React.FC<SoAArtifactMappingModalProps> = (
                                 {evd.title}
                               </span>
                               <span
-                                className={`text-[10px] px-1.5 py-0.2 rounded font-bold ${
+                                className={`text-xs px-1.5 py-0.2 rounded font-bold ${
                                   evd.status === 'Verified'
                                     ? 'bg-emerald-950 text-emerald-400 border border-emerald-800'
                                     : evd.status === 'Pending Review'
@@ -797,7 +797,7 @@ export const SoAArtifactMappingModal: React.FC<SoAArtifactMappingModalProps> = (
                               </span>
                             </div>
 
-                            <div className="text-[11px] text-slate-400 mt-1 flex flex-wrap items-center gap-3">
+                            <div className="text-xs text-slate-400 mt-1 flex flex-wrap items-center gap-3">
                               <span className="font-mono text-slate-300">{evd.fileName}</span>
                               <span>•</span>
                               <span>{evd.fileSize}</span>
@@ -807,7 +807,7 @@ export const SoAArtifactMappingModal: React.FC<SoAArtifactMappingModalProps> = (
                                 <>
                                   <span>•</span>
                                   <span
-                                    className="font-mono text-[9px] text-slate-500 flex items-center gap-1"
+                                    className="font-mono text-xs text-slate-500 flex items-center gap-1"
                                     title={`SHA256: ${evd.sha256Hash}`}
                                   >
                                     <Hash className="w-3 h-3 text-slate-500" />
@@ -880,7 +880,7 @@ export const SoAArtifactMappingModal: React.FC<SoAArtifactMappingModalProps> = (
                           <div className="flex items-center space-x-1.5">
                             <span className="text-xs font-semibold truncate">{evd.title}</span>
                           </div>
-                          <div className="text-[10px] text-slate-400 truncate mt-0.5 font-mono">
+                          <div className="text-xs text-slate-400 truncate mt-0.5 font-mono">
                             {evd.fileName} ({evd.fileSize})
                           </div>
                         </div>
@@ -934,7 +934,7 @@ export const SoAArtifactMappingModal: React.FC<SoAArtifactMappingModalProps> = (
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-                    <div className="text-[10px] uppercase font-bold text-slate-400">
+                    <div className="text-xs uppercase font-bold text-slate-400">
                       1. Governance Authority
                     </div>
                     <div className="text-lg font-bold text-white">
@@ -950,11 +950,11 @@ export const SoAArtifactMappingModal: React.FC<SoAArtifactMappingModalProps> = (
                         </span>
                       )}
                     </div>
-                    <div className="text-[10px] text-slate-400">Clause 5 / ISMS manual</div>
+                    <div className="text-xs text-slate-400">Clause 5 / ISMS manual</div>
                   </div>
 
                   <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-                    <div className="text-[10px] uppercase font-bold text-slate-400">
+                    <div className="text-xs uppercase font-bold text-slate-400">
                       2. Operational Proof
                     </div>
                     <div className="text-lg font-bold text-white">
@@ -970,19 +970,19 @@ export const SoAArtifactMappingModal: React.FC<SoAArtifactMappingModalProps> = (
                         </span>
                       )}
                     </div>
-                    <div className="text-[10px] text-slate-400">
+                    <div className="text-xs text-slate-400">
                       {readiness.verifiedEvidenceCount} of {currentMappedEvidence.length} Verified
                     </div>
                   </div>
 
                   <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-                    <div className="text-[10px] uppercase font-bold text-slate-400">
+                    <div className="text-xs uppercase font-bold text-slate-400">
                       3. Cryptographic Proof
                     </div>
                     <div className="text-lg font-bold text-indigo-400">
                       SHA-256 Verified
                     </div>
-                    <div className="text-[10px] text-slate-400">Tamper-evident verification</div>
+                    <div className="text-xs text-slate-400">Tamper-evident verification</div>
                   </div>
                 </div>
               </div>
@@ -1025,7 +1025,7 @@ export const SoAArtifactMappingModal: React.FC<SoAArtifactMappingModalProps> = (
                 </h4>
                 <div className="space-y-2">
                   <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 text-xs space-y-1">
-                    <div className="text-[11px] font-bold text-indigo-400">Primary Codified Policies:</div>
+                    <div className="text-xs font-bold text-indigo-400">Primary Codified Policies:</div>
                     {currentMappedPolicies.length > 0 ? (
                       <ul className="list-disc list-inside text-slate-300 space-y-0.5">
                         {currentMappedPolicies.map(p => (
@@ -1035,19 +1035,19 @@ export const SoAArtifactMappingModal: React.FC<SoAArtifactMappingModalProps> = (
                         ))}
                       </ul>
                     ) : (
-                      <div className="text-red-400 text-[11px]">No formal policy mapped to this control requirement.</div>
+                      <div className="text-red-400 text-xs">No formal policy mapped to this control requirement.</div>
                     )}
                   </div>
 
                   <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 text-xs space-y-1">
-                    <div className="text-[11px] font-bold text-emerald-400">Corroborating Evidence Files:</div>
+                    <div className="text-xs font-bold text-emerald-400">Corroborating Evidence Files:</div>
                     {currentMappedEvidence.length > 0 ? (
                       <ul className="list-disc list-inside text-slate-300 space-y-0.5">
                         {currentMappedEvidence.map(e => (
                           <li key={e.id}>
                             <span className="font-bold">{e.title}</span> ({e.fileName} - {e.status})
                             {e.sha256Hash && (
-                              <span className="text-slate-500 font-mono text-[9px] ml-1">
+                              <span className="text-slate-500 font-mono text-xs ml-1">
                                 [SHA256: {e.sha256Hash.substring(0, 16)}...]
                               </span>
                             )}
@@ -1055,7 +1055,7 @@ export const SoAArtifactMappingModal: React.FC<SoAArtifactMappingModalProps> = (
                         ))}
                       </ul>
                     ) : (
-                      <div className="text-amber-400 text-[11px]">No corroborating evidence attached.</div>
+                      <div className="text-amber-400 text-xs">No corroborating evidence attached.</div>
                     )}
                   </div>
                 </div>
@@ -1066,7 +1066,7 @@ export const SoAArtifactMappingModal: React.FC<SoAArtifactMappingModalProps> = (
 
         {/* Modal Footer */}
         <div className="p-4 bg-slate-950 border-t border-slate-800 flex items-center justify-between gap-3 shrink-0">
-          <div className="text-[11px] text-slate-400">
+          <div className="text-xs text-slate-400">
             Mapping updates are cryptographically logged to the tenant audit trail.
           </div>
 

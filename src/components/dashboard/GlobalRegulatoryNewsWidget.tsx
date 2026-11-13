@@ -300,12 +300,12 @@ export const GlobalRegulatoryNewsWidget: React.FC<GlobalRegulatoryNewsProps> = (
                   Google Search Grounded
                 </span>
                 {isLiveGrounded ? (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                     Live Web Grounding
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
                     <span className="w-1.5 h-1.5 rounded-full bg-slate-400" />
                     Regulatory Knowledge Base
                   </span>
@@ -319,7 +319,7 @@ export const GlobalRegulatoryNewsWidget: React.FC<GlobalRegulatoryNewsProps> = (
 
           <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
             {lastUpdated && (
-              <span className="text-[11px] text-slate-400 dark:text-slate-500 hidden sm:inline">
+              <span className="text-xs text-slate-400 dark:text-slate-500 hidden sm:inline">
                 Updated {new Date(lastUpdated).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
               </span>
             )}
@@ -329,7 +329,7 @@ export const GlobalRegulatoryNewsWidget: React.FC<GlobalRegulatoryNewsProps> = (
             >
               <Radio className="w-3.5 h-3.5 text-blue-500" />
               <span>{showGroundingSources ? 'Hide Sources' : 'Search Sources'}</span>
-              <span className="ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-semibold">
+              <span className="ml-0.5 px-1.5 py-0.2 rounded-full text-xs bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-semibold">
                 {groundingSources.length}
               </span>
             </button>
@@ -352,7 +352,7 @@ export const GlobalRegulatoryNewsWidget: React.FC<GlobalRegulatoryNewsProps> = (
                 <Sparkles className="w-3.5 h-3.5 text-blue-500" />
                 <span>Active Google Search Queries & Verified Sources</span>
               </div>
-              <span className="text-[11px] text-slate-500 dark:text-slate-400">
+              <span className="text-xs text-slate-500 dark:text-slate-400">
                 Model: {modelLabel}
               </span>
             </div>
@@ -362,7 +362,7 @@ export const GlobalRegulatoryNewsWidget: React.FC<GlobalRegulatoryNewsProps> = (
                 {webSearchQueries.map((q, idx) => (
                   <span
                     key={idx}
-                    className="inline-flex items-center px-2 py-0.5 rounded text-[11px] bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200/50 dark:border-blue-900/40 font-mono"
+                    className="inline-flex items-center px-2 py-0.5 rounded text-xs bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200/50 dark:border-blue-900/40 font-mono"
                   >
                     "{q}"
                   </span>
@@ -391,11 +391,11 @@ export const GlobalRegulatoryNewsWidget: React.FC<GlobalRegulatoryNewsProps> = (
           <div className="mt-4 p-3.5 bg-slate-100/80 dark:bg-slate-800/60 rounded-lg border border-slate-200 dark:border-slate-700/70 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
             <div className="flex-1">
               <div className="flex items-center gap-2 mb-1 flex-wrap">
-                <span className="font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wider text-[10px]">
+                <span className="font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wider text-xs">
                   Global Regulatory Climate
                 </span>
                 <span
-                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-bold text-[10px] border ${getSentimentColor(
+                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-bold text-xs border ${getSentimentColor(
                     macroClimate.sentiment
                   )}`}
                 >
@@ -415,13 +415,13 @@ export const GlobalRegulatoryNewsWidget: React.FC<GlobalRegulatoryNewsProps> = (
                 <div className="text-lg font-bold text-slate-900 dark:text-white">
                   {macroClimate.activeMandatesCount}
                 </div>
-                <div className="text-[10px] text-slate-500 uppercase tracking-wider">Active Mandates</div>
+                <div className="text-xs text-slate-500 uppercase tracking-wider">Active Mandates</div>
               </div>
               <div className="text-center">
                 <div className="text-lg font-bold text-rose-600 dark:text-rose-400">
                   {macroClimate.criticalCount}
                 </div>
-                <div className="text-[10px] text-slate-500 uppercase tracking-wider">Critical SLA</div>
+                <div className="text-xs text-slate-500 uppercase tracking-wider">Critical SLA</div>
               </div>
             </div>
           </div>
@@ -445,14 +445,14 @@ export const GlobalRegulatoryNewsWidget: React.FC<GlobalRegulatoryNewsProps> = (
               <button
                 type="button"
                 onClick={handleClearSearch}
-                className="absolute right-12 top-1/2 -translate-y-1/2 text-[11px] text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-medium px-1"
+                className="absolute right-12 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-medium px-1"
               >
                 Clear
               </button>
             )}
             <button
               type="submit"
-              className="absolute right-1.5 top-1/2 -translate-y-1/2 px-2.5 py-1 text-[11px] font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded transition-colors"
+              className="absolute right-1.5 top-1/2 -translate-y-1/2 px-2.5 py-1 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded transition-colors"
             >
               Search
             </button>
@@ -486,7 +486,7 @@ export const GlobalRegulatoryNewsWidget: React.FC<GlobalRegulatoryNewsProps> = (
         {/* Secondary Category & Framework Filter Badges */}
         <div className="flex items-center justify-between gap-2 flex-wrap text-xs">
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="text-slate-400 dark:text-slate-500 font-medium text-[11px]">Domain:</span>
+            <span className="text-slate-400 dark:text-slate-500 font-medium text-xs">Domain:</span>
             {[
               { id: 'ALL', label: 'All Domains' },
               { id: 'AI_GOVERNANCE', label: 'AI Governance' },
@@ -497,7 +497,7 @@ export const GlobalRegulatoryNewsWidget: React.FC<GlobalRegulatoryNewsProps> = (
               <button
                 key={cat.id}
                 onClick={() => handleCategoryChange(cat.id)}
-                className={`px-2 py-0.5 rounded text-[11px] font-medium transition-colors ${
+                className={`px-2 py-0.5 rounded text-xs font-medium transition-colors ${
                   categoryFilter === cat.id
                     ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900'
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
@@ -511,7 +511,7 @@ export const GlobalRegulatoryNewsWidget: React.FC<GlobalRegulatoryNewsProps> = (
           <div className="flex items-center gap-2">
             <button
               onClick={() => setUrgencyFilter(!urgencyFilter)}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold border transition-colors ${
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold border transition-colors ${
                 urgencyFilter
                   ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30'
                   : 'bg-transparent text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -597,14 +597,14 @@ export const GlobalRegulatoryNewsWidget: React.FC<GlobalRegulatoryNewsProps> = (
                           {urgencyBadge.icon}
                           {urgencyBadge.label}
                         </span>
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
                           <Building2 className="w-3 h-3 text-slate-400" />
                           {article.authority}
                         </span>
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
                           {article.jurisdiction}
                         </span>
-                        <span className="text-[11px] text-slate-400 dark:text-slate-500">
+                        <span className="text-xs text-slate-400 dark:text-slate-500">
                           Published: {article.publishedDate}
                         </span>
                       </div>
@@ -653,16 +653,16 @@ export const GlobalRegulatoryNewsWidget: React.FC<GlobalRegulatoryNewsProps> = (
 
                     {/* Framework Tags */}
                     <div className="flex items-center gap-1.5 flex-wrap mb-3">
-                      <span className="text-[11px] text-slate-400 font-medium">Frameworks:</span>
+                      <span className="text-xs text-slate-400 font-medium">Frameworks:</span>
                       {article.frameworks.map((fw, idx) => (
                         <span
                           key={idx}
-                          className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200/50 dark:border-blue-900/40"
+                          className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200/50 dark:border-blue-900/40"
                         >
                           {fw}
                         </span>
                       ))}
-                      <span className="text-[11px] text-slate-400 ml-2">
+                      <span className="text-xs text-slate-400 ml-2">
                         Effective: <strong className="text-slate-600 dark:text-slate-300">{article.effectiveDate}</strong>
                       </span>
                     </div>
@@ -686,7 +686,7 @@ export const GlobalRegulatoryNewsWidget: React.FC<GlobalRegulatoryNewsProps> = (
                             <ListTodo className="w-3.5 h-3.5 text-blue-500" />
                             Actionable Compliance Readiness Checklist
                           </span>
-                          <span className="text-[11px] text-slate-400">
+                          <span className="text-xs text-slate-400">
                             {
                               article.actionChecklist.filter(
                                 (_, idx) => completedTasks[`${article.id}-${idx}`]

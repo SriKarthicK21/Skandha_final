@@ -119,7 +119,7 @@ export const CrossFrameworkGraphView: React.FC<CrossFrameworkGraphViewProps> = (
         <div className="lg:col-span-5 space-y-3">
           <div className="flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-300">
             <span>Canonical Control Library ({filteredControls.length})</span>
-            <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">1 Control → Multi-Framework</span>
+            <span className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">1 Control → Multi-Framework</span>
           </div>
 
           <div className="space-y-2.5 max-h-[620px] overflow-y-auto pr-1">
@@ -139,7 +139,7 @@ export const CrossFrameworkGraphView: React.FC<CrossFrameworkGraphViewProps> = (
                     <span className="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-100/50 dark:bg-indigo-900/40 px-2 py-0.5 rounded">
                       {ctrl.controlCode}
                     </span>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300">
+                    <span className="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300">
                       {ctrl.supportedFrameworks.length} Frameworks
                     </span>
                   </div>
@@ -147,18 +147,18 @@ export const CrossFrameworkGraphView: React.FC<CrossFrameworkGraphViewProps> = (
                   <h4 className="text-xs font-bold text-slate-900 dark:text-white line-clamp-1">
                     {ctrl.title}
                   </h4>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 mt-1">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mt-1">
                     {ctrl.description}
                   </p>
 
                   <div className="flex flex-wrap gap-1 mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">
                     {ctrl.supportedFrameworks.slice(0, 4).map(fwCode => (
-                      <span key={fwCode} className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                      <span key={fwCode} className="text-xs font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                         {fwCode.replace(/_/g, ' ')}
                       </span>
                     ))}
                     {ctrl.supportedFrameworks.length > 4 && (
-                      <span className="text-[9px] font-mono px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">
+                      <span className="text-xs font-mono px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">
                         +{ctrl.supportedFrameworks.length - 4}
                       </span>
                     )}
@@ -235,14 +235,14 @@ export const CrossFrameworkGraphView: React.FC<CrossFrameworkGraphViewProps> = (
                           <ArrowRightLeft className="w-3 h-3 text-slate-400" />
                           <span className="font-mono text-cyan-600 dark:text-cyan-400">{edge.targetRequirementCode}</span>
                         </div>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300">
+                        <span className="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300">
                           {edge.confidence} MATCH
                         </span>
                       </div>
                       <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                         {edge.mappingRationale}
                       </p>
-                      <div className="text-[10px] text-slate-400 font-mono">
+                      <div className="text-xs text-slate-400 font-mono">
                         Provenance: {edge.provenance} • Verified by {edge.verifiedBy}
                       </div>
                     </div>

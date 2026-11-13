@@ -53,10 +53,10 @@ export const BusinessDiscovery: React.FC = () => {
       <div className="p-6 bg-slate-900 border border-slate-800 rounded-2xl shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-2">
           <div className="flex items-center space-x-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">
+            <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">
               Governance & ISMS Scope Baseline
             </span>
-            <span className="text-[10px] text-slate-400 font-mono">
+            <span className="text-xs text-slate-400 font-mono">
               TENANT: {currentTenant?.id.toUpperCase()}
             </span>
           </div>
@@ -85,7 +85,7 @@ export const BusinessDiscovery: React.FC = () => {
 
         {/* Readiness Score Card */}
         <div className="flex flex-col items-center justify-center p-5 bg-slate-950/80 border border-slate-800 rounded-2xl min-w-[200px] shrink-0 text-center">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+          <div className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
             Audit Readiness Score
           </div>
           {!currentTenant || currentTenant.isDemo || !currentTenant.readinessScore || currentTenant.readinessScore === 0 ? (
@@ -130,7 +130,7 @@ export const BusinessDiscovery: React.FC = () => {
               <h4 className="text-xs font-bold text-amber-200">
                 Onboarding In Progress — Phase {currentTenant.onboardingPhase} of 4 Pending
               </h4>
-              <p className="text-[11px] text-amber-300/80 mt-0.5">
+              <p className="text-xs text-amber-300/80 mt-0.5">
                 {currentTenant.onboardingPhase === 1 && 'Complete legal registration and registered office address.'}
                 {currentTenant.onboardingPhase === 2 && 'Define business boundaries and lock the Statement of Applicability (SoA) baseline.'}
                 {currentTenant.onboardingPhase === 3 && 'Synthesize full ISO document suite and framework controls.'}
@@ -156,10 +156,10 @@ export const BusinessDiscovery: React.FC = () => {
           onClick={() => setActiveModule('control_library')}
           className="bg-slate-900 p-5 border border-slate-800 rounded-2xl hover:border-blue-500/50 transition cursor-pointer group"
         >
-          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Applicable Controls</p>
+          <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Applicable Controls</p>
           <div className="flex items-end gap-2">
             <span className="text-2xl font-black text-white leading-none">{applicableControls.length}</span>
-            <span className="text-[11px] text-slate-400 font-medium">/ {currentTenant?.controls.length || 0}</span>
+            <span className="text-xs text-slate-400 font-medium">/ {currentTenant?.controls.length || 0}</span>
           </div>
           <div className="w-full bg-slate-800 h-1.5 mt-3 rounded-full overflow-hidden">
             <div
@@ -174,10 +174,10 @@ export const BusinessDiscovery: React.FC = () => {
           onClick={() => setActiveModule('evidence_centre')}
           className="bg-slate-900 p-5 border border-slate-800 rounded-2xl hover:border-emerald-500/50 transition cursor-pointer group"
         >
-          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Evidence Verified</p>
+          <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Evidence Verified</p>
           <div className="flex items-end gap-2">
             <span className="text-2xl font-black text-white leading-none">{evidenceComplianceRate}%</span>
-            <span className="text-[11px] text-emerald-400 font-bold">{verifiedEvidence.length}/{tenantEvidence.length} items</span>
+            <span className="text-xs text-emerald-400 font-bold">{verifiedEvidence.length}/{tenantEvidence.length} items</span>
           </div>
           <div className="w-full bg-slate-800 h-1.5 mt-3 rounded-full overflow-hidden">
             <div className="bg-emerald-500 h-full rounded-full" style={{ width: `${evidenceComplianceRate}%` }} />
@@ -189,10 +189,10 @@ export const BusinessDiscovery: React.FC = () => {
           onClick={() => setActiveModule('risk_assessment')}
           className="bg-slate-900 p-5 border border-slate-800 rounded-2xl hover:border-rose-500/50 transition cursor-pointer group"
         >
-          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Critical / High Risks</p>
+          <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Critical / High Risks</p>
           <div className="flex items-end gap-2">
             <span className="text-2xl font-black text-white leading-none">{highRisks.length}</span>
-            <span className="text-[11px] text-slate-400 font-medium">/ {tenantRisks.length} in register</span>
+            <span className="text-xs text-slate-400 font-medium">/ {tenantRisks.length} in register</span>
           </div>
           <div className="flex gap-1.5 mt-3">
             <div className={`h-1.5 flex-1 rounded-full ${highRisks.length > 0 ? 'bg-rose-500' : 'bg-emerald-500'}`}></div>
@@ -207,10 +207,10 @@ export const BusinessDiscovery: React.FC = () => {
           onClick={() => setActiveModule('findings_capa')}
           className="bg-slate-900 p-5 border border-slate-800 rounded-2xl hover:border-amber-500/50 transition cursor-pointer group"
         >
-          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Open Findings (CAPA)</p>
+          <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Open Findings (CAPA)</p>
           <div className="flex items-end gap-2">
             <span className="text-2xl font-black text-white leading-none">{openFindings.length}</span>
-            <span className="text-[11px] text-amber-400 font-bold">Action Required</span>
+            <span className="text-xs text-amber-400 font-bold">Action Required</span>
           </div>
           <div className="mt-3 h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
             <div
@@ -232,7 +232,7 @@ export const BusinessDiscovery: React.FC = () => {
                 Auditor & Advisory Directives
               </h3>
             </div>
-            <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/40 font-mono">
+            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/40 font-mono">
               {tenantRecs.length} Directives
             </span>
           </div>
@@ -251,7 +251,7 @@ export const BusinessDiscovery: React.FC = () => {
                   <div className="flex items-center space-x-2">
                     <span className="text-xs font-bold text-white">{rec.title}</span>
                     <span
-                      className={`text-[9px] font-bold px-2 py-0.5 rounded-full uppercase border ${
+                      className={`text-xs font-bold px-2 py-0.5 rounded-full uppercase border ${
                         rec.priority === 'High'
                           ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
                           : rec.priority === 'Medium'
@@ -262,12 +262,12 @@ export const BusinessDiscovery: React.FC = () => {
                       {rec.priority}
                     </span>
                   </div>
-                  <span className="text-[10px] text-slate-400">Category: {rec.category}</span>
+                  <span className="text-xs text-slate-400">Category: {rec.category}</span>
                 </div>
 
                 <p className="text-xs text-slate-300 leading-relaxed">{rec.description}</p>
 
-                <div className="text-[10px] text-slate-400 flex items-center justify-between pt-2 border-t border-slate-800">
+                <div className="text-xs text-slate-400 flex items-center justify-between pt-2 border-t border-slate-800">
                   <span>Advised by <strong className="text-slate-200">{rec.issuedBy}</strong></span>
                   <span className="text-sky-400 font-mono font-bold">Status: {rec.status}</span>
                 </div>
@@ -290,7 +290,7 @@ export const BusinessDiscovery: React.FC = () => {
               >
                 <div>
                   <div className="text-xs font-bold text-slate-200 group-hover:text-sky-400">Upload Department Evidence</div>
-                  <div className="text-[10px] text-slate-400">Fulfill scheduled audit evidence requirements</div>
+                  <div className="text-xs text-slate-400">Fulfill scheduled audit evidence requirements</div>
                 </div>
                 <ArrowRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-sky-400" />
               </button>
@@ -301,7 +301,7 @@ export const BusinessDiscovery: React.FC = () => {
               >
                 <div>
                   <div className="text-xs font-bold text-slate-200 group-hover:text-sky-400">Open 5x5 Risk Heat Map</div>
-                  <div className="text-[10px] text-slate-400">Inspect inherent vs. residual risk distribution</div>
+                  <div className="text-xs text-slate-400">Inspect inherent vs. residual risk distribution</div>
                 </div>
                 <ArrowRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-sky-400" />
               </button>
@@ -312,7 +312,7 @@ export const BusinessDiscovery: React.FC = () => {
               >
                 <div>
                   <div className="text-xs font-bold text-slate-200 group-hover:text-sky-400">Policies & Procedures</div>
-                  <div className="text-[10px] text-slate-400">Review generated ISO documentation suite</div>
+                  <div className="text-xs text-slate-400">Review generated ISO documentation suite</div>
                 </div>
                 <ArrowRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-sky-400" />
               </button>
@@ -323,7 +323,7 @@ export const BusinessDiscovery: React.FC = () => {
               >
                 <div>
                   <div className="text-xs font-bold text-slate-200 group-hover:text-sky-400">Cryptographic Audit Ledger</div>
-                  <div className="text-[10px] text-slate-400">Inspect SHA-256 state transition hashes</div>
+                  <div className="text-xs text-slate-400">Inspect SHA-256 state transition hashes</div>
                 </div>
                 <ArrowRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-sky-400" />
               </button>
@@ -335,17 +335,17 @@ export const BusinessDiscovery: React.FC = () => {
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-white">Digital MoU Agreement</span>
               {currentTenant?.mou.executed ? (
-                <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold uppercase">
+                <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold uppercase">
                   Executed
                 </span>
               ) : (
-                <span className="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-bold uppercase">
+                <span className="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-bold uppercase">
                   Pending
                 </span>
               )}
             </div>
 
-            <p className="text-[11px] text-slate-300 leading-relaxed">
+            <p className="text-xs text-slate-300 leading-relaxed">
               {currentTenant?.mou.executed
                 ? `Signed by ${currentTenant.mou.signatoryName} (${currentTenant.mou.signatoryRole}). All policies and audit schedules active.`
                 : 'Digital MoU must be executed in Phase 4 to release official policies and activate external audit inspection window.'}

@@ -150,23 +150,23 @@ export const TranslationAdminWorkspace: React.FC = () => {
             <div className={`p-4 rounded-xl border ${
               isLight ? 'bg-white border-slate-200' : 'bg-slate-900 border-slate-800'
             }`}>
-              <div className="text-[10px] font-mono uppercase font-bold text-slate-400">Supported Languages</div>
+              <div className="text-xs font-mono uppercase font-bold text-slate-400">Supported Languages</div>
               <div className="text-2xl font-bold font-mono mt-1 text-indigo-500">{allLocales.length} Locales</div>
-              <div className="text-[11px] text-slate-400 mt-0.5">India, Singapore, Philippines</div>
+              <div className="text-xs text-slate-400 mt-0.5">India, Singapore, Philippines</div>
             </div>
             <div className={`p-4 rounded-xl border ${
               isLight ? 'bg-white border-slate-200' : 'bg-slate-900 border-slate-800'
             }`}>
-              <div className="text-[10px] font-mono uppercase font-bold text-slate-400">Mean Coverage Rate</div>
+              <div className="text-xs font-mono uppercase font-bold text-slate-400">Mean Coverage Rate</div>
               <div className="text-2xl font-bold font-mono mt-1 text-emerald-500">93.8%</div>
-              <div className="text-[11px] text-slate-400 mt-0.5">Core & GRC Modules Fully Covered</div>
+              <div className="text-xs text-slate-400 mt-0.5">Core & GRC Modules Fully Covered</div>
             </div>
             <div className={`p-4 rounded-xl border ${
               isLight ? 'bg-white border-slate-200' : 'bg-slate-900 border-slate-800'
             }`}>
-              <div className="text-[10px] font-mono uppercase font-bold text-slate-400">Protected Standard Identifiers</div>
+              <div className="text-xs font-mono uppercase font-bold text-slate-400">Protected Standard Identifiers</div>
               <div className="text-2xl font-bold font-mono mt-1 text-blue-500">100% Locked</div>
-              <div className="text-[11px] text-slate-400 mt-0.5">ISO, Annex A, SoA, RTP, CAPA</div>
+              <div className="text-xs text-slate-400 mt-0.5">ISO, Annex A, SoA, RTP, CAPA</div>
             </div>
           </div>
 
@@ -188,7 +188,7 @@ export const TranslationAdminWorkspace: React.FC = () => {
                         <span>{item.locale.nativeName}</span>
                         <span className="text-xs font-normal text-slate-400">({item.locale.name})</span>
                       </div>
-                      <div className="text-[11px] text-slate-400">
+                      <div className="text-xs text-slate-400">
                         {item.locale.countryName} • Currency: {item.locale.defaultCurrency} • TZ: {item.locale.defaultTimezone}
                       </div>
                     </div>
@@ -196,7 +196,7 @@ export const TranslationAdminWorkspace: React.FC = () => {
 
                   <div className="flex items-center space-x-4">
                     <div className="w-36 hidden sm:block">
-                      <div className="flex justify-between text-[10px] text-slate-400 mb-1 font-mono">
+                      <div className="flex justify-between text-xs text-slate-400 mb-1 font-mono">
                         <span>{item.translatedKeys}/{item.totalKeys} keys</span>
                         <span>{item.coveragePercent}%</span>
                       </div>
@@ -208,7 +208,7 @@ export const TranslationAdminWorkspace: React.FC = () => {
                       </div>
                     </div>
 
-                    <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+                    <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
                       {item.status}
                     </span>
                   </div>
@@ -250,13 +250,13 @@ export const TranslationAdminWorkspace: React.FC = () => {
                   <div className="flex items-center space-x-2">
                     <span className="font-bold text-indigo-500 font-mono">{term.key}</span>
                     {term.standardIdentifier && (
-                      <span className="px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-500 border border-blue-500/20 text-[10px] font-mono font-bold">
+                      <span className="px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-500 border border-blue-500/20 text-xs font-mono font-bold">
                         {term.standardIdentifier}
                       </span>
                     )}
                   </div>
                   {term.isImmutableStandardId && (
-                    <span className="flex items-center space-x-1 text-[10px] font-mono font-bold text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                    <span className="flex items-center space-x-1 text-xs font-mono font-bold text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
                       <Lock className="w-3 h-3" />
                       <span>IMMUTABLE STANDARD</span>
                     </span>
@@ -265,32 +265,32 @@ export const TranslationAdminWorkspace: React.FC = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50">
                   <div>
-                    <span className="text-[10px] font-bold text-slate-400">English: </span>
+                    <span className="text-xs font-bold text-slate-400">English: </span>
                     <span>{term.en}</span>
                   </div>
                   <div>
-                    <span className="text-[10px] font-bold text-slate-400">தமிழ் (Tamil): </span>
+                    <span className="text-xs font-bold text-slate-400">தமிழ் (Tamil): </span>
                     <span>{term.ta}</span>
                   </div>
                   <div>
-                    <span className="text-[10px] font-bold text-slate-400">हिन्दी (Hindi): </span>
+                    <span className="text-xs font-bold text-slate-400">हिन्दी (Hindi): </span>
                     <span>{term.hi}</span>
                   </div>
                   <div>
-                    <span className="text-[10px] font-bold text-slate-400">中文 (Chinese): </span>
+                    <span className="text-xs font-bold text-slate-400">中文 (Chinese): </span>
                     <span>{term.zh}</span>
                   </div>
                   <div>
-                    <span className="text-[10px] font-bold text-slate-400">Melayu (Malay): </span>
+                    <span className="text-xs font-bold text-slate-400">Melayu (Malay): </span>
                     <span>{term.ms}</span>
                   </div>
                   <div>
-                    <span className="text-[10px] font-bold text-slate-400">Filipino: </span>
+                    <span className="text-xs font-bold text-slate-400">Filipino: </span>
                     <span>{term.fil}</span>
                   </div>
                 </div>
 
-                <p className="text-[11px] text-slate-400 italic">{term.definition}</p>
+                <p className="text-xs text-slate-400 italic">{term.definition}</p>
               </div>
             ))}
           </div>
@@ -339,7 +339,7 @@ export const TranslationAdminWorkspace: React.FC = () => {
                     <span className="font-mono font-bold text-amber-500">[{item.locale}]</span>{' '}
                     <span className="font-bold">{item.namespace}</span> : <code>{item.key}</code>
                   </div>
-                  <span className="text-[10px] font-mono text-slate-400">Fallback: {item.fallbackUsed}</span>
+                  <span className="text-xs font-mono text-slate-400">Fallback: {item.fallbackUsed}</span>
                 </div>
               ))}
             </div>
@@ -363,7 +363,7 @@ export const TranslationAdminWorkspace: React.FC = () => {
             <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
               <div>
                 <h4 className="font-bold text-xs mb-1">Export Translation Package (JSON)</h4>
-                <p className="text-[11px] text-slate-400 mb-3">
+                <p className="text-xs text-slate-400 mb-3">
                   Downloads current dictionary manifests, cybersecurity glossaries, and coverage reports.
                 </p>
               </div>
@@ -380,7 +380,7 @@ export const TranslationAdminWorkspace: React.FC = () => {
             <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
               <div>
                 <h4 className="font-bold text-xs mb-1">Import Reviewed Translations</h4>
-                <p className="text-[11px] text-slate-400 mb-3">
+                <p className="text-xs text-slate-400 mb-3">
                   Upload vetted JSON translation files to update enterprise namespaces.
                 </p>
               </div>

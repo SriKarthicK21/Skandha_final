@@ -276,14 +276,14 @@ export const CopilotLauncher: React.FC<CopilotLauncherProps> = ({
               <span className="w-1.5 h-1.5 rounded-full bg-indigo-400" />
               <span>GRC AI Copilot</span>
             </span>
-            <span className="px-1.5 py-0.2 text-[9px] font-bold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+            <span className="px-1.5 py-0.2 text-xs font-bold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
               {statusLabel}
             </span>
           </div>
-          <p className="text-[10px] text-indigo-200/90 font-medium mt-1">
+          <p className="text-xs text-indigo-200/90 font-medium mt-1">
             Ask about risks, controls, evidence & audit readiness
           </p>
-          <div className="flex items-center justify-between text-[9px] text-slate-400 mt-1.5 pt-1.5 border-t border-slate-800 font-mono">
+          <div className="flex items-center justify-between text-xs text-slate-400 mt-1.5 pt-1.5 border-t border-slate-800 font-mono">
             <span className="text-slate-400 truncate max-w-[120px]">{currentFrameworkLabel}</span>
             <span className="text-indigo-300 font-sans font-semibold">⌘J</span>
           </div>

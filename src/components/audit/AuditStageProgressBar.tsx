@@ -439,14 +439,14 @@ export const AuditStageProgressBar: React.FC<AuditStageProgressBarProps> = ({
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div className="flex items-center space-x-2.5 flex-wrap gap-y-1">
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 flex items-center gap-1.5">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 flex items-center gap-1.5">
                 <FileCheck2 className="w-3.5 h-3.5 text-indigo-400" />
                 Auditor Workpapers Telemetry
               </span>
-              <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-900 border border-slate-800 text-slate-300">
+              <span className="px-2 py-0.5 rounded text-xs font-mono bg-slate-900 border border-slate-800 text-slate-300">
                 ISO 27001 • ISO 19011 • MAS TRM
               </span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center gap-1">
+              <span className="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center gap-1">
                 <Hash className="w-3 h-3" />
                 100% SHA-256 Validated
               </span>
@@ -521,7 +521,7 @@ export const AuditStageProgressBar: React.FC<AuditStageProgressBarProps> = ({
                 <div className="text-xs font-bold text-slate-200">
                   {overallProgress.totalVerified} of {overallProgress.totalDocs} Mandatory Artifacts Attested
                 </div>
-                <div className="text-[11px] text-slate-400 flex items-center gap-2">
+                <div className="text-xs text-slate-400 flex items-center gap-2">
                   <span className="text-emerald-400 font-semibold">{overallProgress.totalVerified} Verified</span>
                   <span>•</span>
                   <span className="text-sky-400 font-semibold">{overallProgress.totalPending} In Review</span>
@@ -580,7 +580,7 @@ export const AuditStageProgressBar: React.FC<AuditStageProgressBarProps> = ({
                     <div className="space-y-0.5">
                       <div className="flex items-center space-x-1.5">
                         <span className="w-2 h-2 rounded-full bg-indigo-400 animate-pulse" />
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-400 font-mono">
+                        <span className="text-xs font-bold uppercase tracking-wider text-indigo-400 font-mono">
                           Audit Stage Telemetry
                         </span>
                       </div>
@@ -589,7 +589,7 @@ export const AuditStageProgressBar: React.FC<AuditStageProgressBarProps> = ({
                       </h4>
                     </div>
                     <span
-                      className={`px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${
+                      className={`px-2 py-0.5 rounded-full text-xs font-bold shrink-0 ${
                         hoveredStageInfo.stage.gateStatus === 'CLEARED'
                           ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
                           : hoveredStageInfo.stage.gateStatus === 'ON_TRACK'
@@ -616,7 +616,7 @@ export const AuditStageProgressBar: React.FC<AuditStageProgressBarProps> = ({
                         <span className="text-xs font-mono font-semibold text-emerald-400">
                           {hoveredStageInfo.stage.verifiedCount} of {hoveredStageInfo.stage.totalRequired}
                         </span>
-                        <span className="text-[10px] text-slate-400 ml-1">Attested</span>
+                        <span className="text-xs text-slate-400 ml-1">Attested</span>
                       </div>
                     </div>
 
@@ -655,12 +655,12 @@ export const AuditStageProgressBar: React.FC<AuditStageProgressBarProps> = ({
                           </div>
 
                           {isCleared ? (
-                            <div className="text-[11px] text-emerald-400 flex items-center gap-1.5 pt-0.5">
+                            <div className="text-xs text-emerald-400 flex items-center gap-1.5 pt-0.5">
                               <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                               <span>All mandatory evidence artifacts for this milestone are sealed and verified.</span>
                             </div>
                           ) : (
-                            <div className="space-y-1 pt-0.5 text-[11px]">
+                            <div className="space-y-1 pt-0.5 text-xs">
                               <div className="flex items-center justify-between text-slate-400">
                                 <span className="flex items-center gap-1.5">
                                   <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
@@ -718,7 +718,7 @@ export const AuditStageProgressBar: React.FC<AuditStageProgressBarProps> = ({
                           className="h-full bg-rose-500/80 rounded-sm"
                         />
                       </div>
-                      <div className="flex items-center justify-between text-[10px] text-slate-500">
+                      <div className="flex items-center justify-between text-xs text-slate-500">
                         <span>Milestone Progress Fill</span>
                         <span>Strict Verified: {hoveredStageInfo.stage.strictVerifiedPercentage}%</span>
                       </div>
@@ -726,7 +726,7 @@ export const AuditStageProgressBar: React.FC<AuditStageProgressBarProps> = ({
                   </div>
 
                   {/* Gate Criteria & Interaction Prompt */}
-                  <div className="pt-2 border-t border-slate-800/80 flex flex-col gap-1 text-[10px] text-slate-400">
+                  <div className="pt-2 border-t border-slate-800/80 flex flex-col gap-1 text-xs text-slate-400">
                     <div className="line-clamp-2 leading-relaxed">
                       <span className="text-slate-300 font-semibold">Gate Requirement: </span>
                       <span>{hoveredStageInfo.stage.gateCriteria}</span>
@@ -776,7 +776,7 @@ export const AuditStageProgressBar: React.FC<AuditStageProgressBarProps> = ({
             </div>
 
             {/* Visual Milestones / Stage Labels under the bar */}
-            <div className="grid grid-cols-4 gap-2 pt-2 text-[10px] text-slate-400 font-medium">
+            <div className="grid grid-cols-4 gap-2 pt-2 text-xs text-slate-400 font-medium">
               {stageMetricsList.map(stage => (
                 <button
                   key={stage.key}
@@ -809,7 +809,7 @@ export const AuditStageProgressBar: React.FC<AuditStageProgressBarProps> = ({
                     />
                     <span className="truncate">{stage.shortLabel}</span>
                   </div>
-                  <div className="font-mono text-[10px] text-slate-500 pl-3">
+                  <div className="font-mono text-xs text-slate-500 pl-3">
                     {stage.fulfillmentPercentage}% • {stage.verifiedCount}/{stage.totalRequired}
                   </div>
                 </button>
@@ -853,11 +853,11 @@ export const AuditStageProgressBar: React.FC<AuditStageProgressBarProps> = ({
 
                 <div>
                   <div className="flex items-start justify-between gap-2">
-                    <span className="text-[11px] font-bold text-slate-300 line-clamp-1">
+                    <span className="text-xs font-bold text-slate-300 line-clamp-1">
                       {stage.shortLabel}
                     </span>
                     <span
-                      className={`px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${
+                      className={`px-2 py-0.5 rounded-full text-xs font-bold shrink-0 ${
                         stage.gateStatus === 'CLEARED'
                           ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
                           : stage.gateStatus === 'ON_TRACK'
@@ -881,7 +881,7 @@ export const AuditStageProgressBar: React.FC<AuditStageProgressBarProps> = ({
                   </div>
 
                   {/* Remaining Evidence Items Badge */}
-                  <div className="mt-1 flex items-center justify-between text-[11px]">
+                  <div className="mt-1 flex items-center justify-between text-xs">
                     <span className="text-slate-400">Milestone Gap:</span>
                     <span
                       className={`font-semibold font-mono flex items-center gap-1 ${
@@ -921,12 +921,12 @@ export const AuditStageProgressBar: React.FC<AuditStageProgressBarProps> = ({
                     />
                   </div>
 
-                  <p className="text-[11px] text-slate-400 mt-2 line-clamp-2 leading-relaxed">
+                  <p className="text-xs text-slate-400 mt-2 line-clamp-2 leading-relaxed">
                     {stage.description}
                   </p>
                 </div>
 
-                <div className="pt-3 mt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px]">
+                <div className="pt-3 mt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
                   <span className="text-slate-500">Criteria:</span>
                   <span className="text-slate-300 font-semibold truncate max-w-[140px]" title={stage.gateCriteria}>
                     {stage.gateCriteria}
@@ -966,7 +966,7 @@ export const AuditStageProgressBar: React.FC<AuditStageProgressBarProps> = ({
                     key={k}
                     type="button"
                     onClick={() => handleStageClick(k)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
                       selectedStageKey === k
                         ? 'bg-indigo-600 text-white shadow-sm'
                         : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
@@ -992,7 +992,7 @@ export const AuditStageProgressBar: React.FC<AuditStageProgressBarProps> = ({
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider text-[10px]">
+                  <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider text-xs">
                     <th className="py-2.5 px-3 font-semibold">Standard Clause</th>
                     <th className="py-2.5 px-3 font-semibold">Mandatory Document & Record</th>
                     <th className="py-2.5 px-3 font-semibold">Department & Owner</th>
@@ -1017,7 +1017,7 @@ export const AuditStageProgressBar: React.FC<AuditStageProgressBarProps> = ({
                           <span className="font-mono text-xs font-bold text-indigo-300 bg-indigo-950/60 px-2 py-0.5 rounded border border-indigo-800/60">
                             {item.checklistItem.clauseOrControl}
                           </span>
-                          <div className="text-[10px] text-slate-500 mt-1">
+                          <div className="text-xs text-slate-500 mt-1">
                             {item.checklistItem.category}
                           </div>
                         </td>
@@ -1027,15 +1027,15 @@ export const AuditStageProgressBar: React.FC<AuditStageProgressBarProps> = ({
                           <div className="font-bold text-slate-200">
                             {item.checklistItem.title}
                           </div>
-                          <div className="text-[11px] text-slate-400 mt-0.5 line-clamp-1">
+                          <div className="text-xs text-slate-400 mt-0.5 line-clamp-1">
                             {item.checklistItem.departmentKeyArtifact}
                           </div>
                           <div className="flex items-center space-x-2 mt-1.5 flex-wrap gap-y-1">
-                            <span className="px-1.5 py-0.2 rounded text-[9px] font-semibold bg-slate-900 text-slate-400 border border-slate-800">
+                            <span className="px-1.5 py-0.2 rounded text-xs font-semibold bg-slate-900 text-slate-400 border border-slate-800">
                               {item.checklistItem.type.replace(/_/g, ' ')}
                             </span>
                             {item.checklistItem.templateAvailable && (
-                              <span className="px-1.5 py-0.2 rounded text-[9px] font-semibold bg-emerald-950/60 text-emerald-400 border border-emerald-800/40">
+                              <span className="px-1.5 py-0.2 rounded text-xs font-semibold bg-emerald-950/60 text-emerald-400 border border-emerald-800/40">
                                 Template Ready
                               </span>
                             )}
@@ -1047,7 +1047,7 @@ export const AuditStageProgressBar: React.FC<AuditStageProgressBarProps> = ({
                           <div className="text-slate-300 font-medium">
                             {item.checklistItem.deptHeadRole}
                           </div>
-                          <div className="text-[10px] text-slate-500 mt-0.5">
+                          <div className="text-xs text-slate-500 mt-0.5">
                             {item.checklistItem.department}
                           </div>
                         </td>
@@ -1055,17 +1055,17 @@ export const AuditStageProgressBar: React.FC<AuditStageProgressBarProps> = ({
                         {/* Fulfillment Status */}
                         <td className="py-3 px-3 align-top text-center whitespace-nowrap">
                           {isVerified ? (
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                               <span>Verified & Attested</span>
                             </span>
                           ) : isPending ? (
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30">
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30">
                               <Clock className="w-3.5 h-3.5 text-sky-400" />
                               <span>Pending Sign-off</span>
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
                               <AlertOctagon className="w-3.5 h-3.5 text-rose-400" />
                               <span>Missing Artifact</span>
                             </span>
@@ -1073,14 +1073,14 @@ export const AuditStageProgressBar: React.FC<AuditStageProgressBarProps> = ({
                         </td>
 
                         {/* Auditor Testing Protocol */}
-                        <td className="py-3 px-3 align-top max-w-xs text-[11px]">
+                        <td className="py-3 px-3 align-top max-w-xs text-xs">
                           <span className="font-semibold text-slate-300">
                             {item.checklistItem.auditorGuide.testingMethod.replace(/_/g, ' ')}
                           </span>
                           <p className="text-slate-400 mt-0.5 line-clamp-2 leading-relaxed">
                             {item.checklistItem.auditorGuide.auditorExpectations}
                           </p>
-                          <div className="text-[10px] text-amber-400 mt-1">
+                          <div className="text-xs text-amber-400 mt-1">
                             Missing: {item.checklistItem.auditorGuide.classificationIfMissing.replace('_', ' ')}
                           </div>
                         </td>
@@ -1088,21 +1088,21 @@ export const AuditStageProgressBar: React.FC<AuditStageProgressBarProps> = ({
                         {/* Cryptographic Hash */}
                         <td className="py-3 px-3 align-top text-right whitespace-nowrap">
                           {item.sha256Hash ? (
-                            <div className="font-mono text-[10px] text-slate-400">
+                            <div className="font-mono text-xs text-slate-400">
                               <span className="text-emerald-400 font-bold mr-1">SHA:</span>
                               <span className="hover:text-white transition cursor-help" title={`Full Hash: ${item.sha256Hash}`}>
                                 {item.sha256Hash.substring(0, 10)}...{item.sha256Hash.substring(item.sha256Hash.length - 6)}
                               </span>
                             </div>
                           ) : (
-                            <span className="text-[10px] text-slate-600 font-mono italic">Unsealed</span>
+                            <span className="text-xs text-slate-600 font-mono italic">Unsealed</span>
                           )}
 
                           {onInspectEvidence && (
                             <button
                               type="button"
                               onClick={() => onInspectEvidence(item.checklistItem)}
-                              className="mt-1.5 inline-flex items-center space-x-1 text-[10px] font-bold text-indigo-400 hover:text-indigo-300 transition"
+                              className="mt-1.5 inline-flex items-center space-x-1 text-xs font-bold text-indigo-400 hover:text-indigo-300 transition"
                             >
                               <Eye className="w-3 h-3" />
                               <span>Inspect Doc</span>

@@ -286,7 +286,7 @@ export const CrossFrameworkInheritedComplianceWorkspace: React.FC<Props> = ({
               <span>Storage: <strong className="text-emerald-300">{summary.dataSource}</strong></span>
             </span>
           </div>
-          <span className="text-[11px] text-indigo-300 font-mono">
+          <span className="text-xs text-indigo-300 font-mono">
             Zero Fabricated Scores • RFC 6962 WORM Anchored
           </span>
         </div>
@@ -326,7 +326,7 @@ export const CrossFrameworkInheritedComplianceWorkspace: React.FC<Props> = ({
               {summary.totalEvidenceReuses} total applications
             </span>
           </div>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             Single-source proof without duplicating files
           </p>
         </div>
@@ -345,7 +345,7 @@ export const CrossFrameworkInheritedComplianceWorkspace: React.FC<Props> = ({
               {summary.evidenceReuseEfficiencyPercent}% efficiency
             </span>
           </div>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             Eliminates redundant sample collection
           </p>
         </div>
@@ -364,7 +364,7 @@ export const CrossFrameworkInheritedComplianceWorkspace: React.FC<Props> = ({
               +{summary.partiallySupportedCount} partial
             </span>
           </div>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             Across ISO 27001, SOC 2, and MAS TRM
           </p>
         </div>
@@ -383,7 +383,7 @@ export const CrossFrameworkInheritedComplianceWorkspace: React.FC<Props> = ({
               {summary.upcomingEvidenceExpirations.length} expiring soon
             </span>
           </div>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             Requires attention prior to audit window
           </p>
         </div>
@@ -557,7 +557,7 @@ export const CrossFrameworkInheritedComplianceWorkspace: React.FC<Props> = ({
                         <span className="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400 block">
                           {row.controlCode}
                         </span>
-                        <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                        <span className="text-xs text-slate-500 dark:text-slate-400">
                           {row.mappings[0]?.mappingRationale?.slice(0, 75)}...
                         </span>
                       </td>
@@ -570,11 +570,11 @@ export const CrossFrameworkInheritedComplianceWorkspace: React.FC<Props> = ({
                               <span className="font-mono font-semibold text-slate-900 dark:text-white">
                                 {isoMap.requirementId}
                               </span>
-                              <span className="text-[10px] uppercase font-bold text-indigo-500 bg-indigo-50 dark:bg-indigo-950 px-1.5 py-0.5 rounded border border-indigo-200 dark:border-indigo-800">
+                              <span className="text-xs uppercase font-bold text-indigo-500 bg-indigo-50 dark:bg-indigo-950 px-1.5 py-0.5 rounded border border-indigo-200 dark:border-indigo-800">
                                 {isoMap.relationshipType}
                               </span>
                             </div>
-                            <p className="text-[11px] text-slate-600 dark:text-slate-300">
+                            <p className="text-xs text-slate-600 dark:text-slate-300">
                               {isoMap.requirementTitle}
                             </p>
                             {primaryEvidence && (
@@ -588,7 +588,7 @@ export const CrossFrameworkInheritedComplianceWorkspace: React.FC<Props> = ({
                                   );
                                   setSelectedEvaluation(evalRes);
                                 }}
-                                className="text-[11px] text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1 cursor-pointer"
+                                className="text-xs text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1 cursor-pointer"
                               >
                                 {getStatusBadge(
                                   primaryEvidence.isRevoked
@@ -613,11 +613,11 @@ export const CrossFrameworkInheritedComplianceWorkspace: React.FC<Props> = ({
                               <span className="font-mono font-semibold text-slate-900 dark:text-white">
                                 {socMap.requirementId}
                               </span>
-                              <span className="text-[10px] uppercase font-bold text-cyan-500 bg-cyan-50 dark:bg-cyan-950 px-1.5 py-0.5 rounded border border-cyan-200 dark:border-cyan-800">
+                              <span className="text-xs uppercase font-bold text-cyan-500 bg-cyan-50 dark:bg-cyan-950 px-1.5 py-0.5 rounded border border-cyan-200 dark:border-cyan-800">
                                 {socMap.relationshipType}
                               </span>
                             </div>
-                            <p className="text-[11px] text-slate-600 dark:text-slate-300">
+                            <p className="text-xs text-slate-600 dark:text-slate-300">
                               {socMap.requirementTitle}
                             </p>
                             {primaryEvidence && (
@@ -631,7 +631,7 @@ export const CrossFrameworkInheritedComplianceWorkspace: React.FC<Props> = ({
                                   );
                                   setSelectedEvaluation(evalRes);
                                 }}
-                                className="text-[11px] text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-1 cursor-pointer"
+                                className="text-xs text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-1 cursor-pointer"
                               >
                                 {getStatusBadge(
                                   socMap.coverageLimitations.length > 0
@@ -654,11 +654,11 @@ export const CrossFrameworkInheritedComplianceWorkspace: React.FC<Props> = ({
                               <span className="font-mono font-semibold text-slate-900 dark:text-white">
                                 {masMap.requirementId}
                               </span>
-                              <span className="text-[10px] uppercase font-bold text-emerald-500 bg-emerald-50 dark:bg-emerald-950 px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">
+                              <span className="text-xs uppercase font-bold text-emerald-500 bg-emerald-50 dark:bg-emerald-950 px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">
                                 {masMap.relationshipType}
                               </span>
                             </div>
-                            <p className="text-[11px] text-slate-600 dark:text-slate-300">
+                            <p className="text-xs text-slate-600 dark:text-slate-300">
                               {masMap.requirementTitle}
                             </p>
                             {primaryEvidence && (
@@ -672,7 +672,7 @@ export const CrossFrameworkInheritedComplianceWorkspace: React.FC<Props> = ({
                                   );
                                   setSelectedEvaluation(evalRes);
                                 }}
-                                className="text-[11px] text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1 cursor-pointer"
+                                className="text-xs text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1 cursor-pointer"
                               >
                                 {getStatusBadge(
                                   masMap.relationshipType === 'PARTIAL'
@@ -693,16 +693,16 @@ export const CrossFrameworkInheritedComplianceWorkspace: React.FC<Props> = ({
                           <div className="flex flex-col items-end gap-1">
                             <button
                               onClick={() => setSelectedEvidenceForDrawer(primaryEvidence)}
-                              className="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950 text-indigo-600 dark:text-indigo-400 font-mono text-[11px] transition-colors cursor-pointer border border-slate-200 dark:border-slate-700"
+                              className="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950 text-indigo-600 dark:text-indigo-400 font-mono text-xs transition-colors cursor-pointer border border-slate-200 dark:border-slate-700"
                             >
                               {primaryEvidence.id}
                             </button>
-                            <span className="text-[10px] text-slate-400">
+                            <span className="text-xs text-slate-400">
                               Reused across 3 frameworks
                             </span>
                           </div>
                         ) : (
-                          <span className="text-rose-500 font-semibold text-[11px]">
+                          <span className="text-rose-500 font-semibold text-xs">
                             Missing Evidence
                           </span>
                         )}
@@ -747,7 +747,7 @@ export const CrossFrameworkInheritedComplianceWorkspace: React.FC<Props> = ({
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => handleSimulateExpiry(evidence.id)}
-                        className="px-2 py-1 rounded text-[11px] font-medium bg-amber-500/10 text-amber-600 dark:text-amber-400 hover:bg-amber-500/20 border border-amber-500/20 cursor-pointer"
+                        className="px-2 py-1 rounded text-xs font-medium bg-amber-500/10 text-amber-600 dark:text-amber-400 hover:bg-amber-500/20 border border-amber-500/20 cursor-pointer"
                         title="Simulate expiration to trigger change impact analysis"
                       >
                         Simulate Expiry
@@ -760,7 +760,7 @@ export const CrossFrameworkInheritedComplianceWorkspace: React.FC<Props> = ({
                   </p>
 
                   {/* Cryptographic & Audit Integrity Info */}
-                  <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-850 border border-slate-200/80 dark:border-slate-800 text-[11px] space-y-1 font-mono">
+                  <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-850 border border-slate-200/80 dark:border-slate-800 text-xs space-y-1 font-mono">
                     <div className="flex items-center justify-between">
                       <span className="text-slate-500">SHA-256 Digest:</span>
                       <span className="text-slate-800 dark:text-slate-200 truncate max-w-[200px]">
@@ -786,7 +786,7 @@ export const CrossFrameworkInheritedComplianceWorkspace: React.FC<Props> = ({
                     <div className="flex items-center gap-1.5">
                       <span className="text-slate-400">Reused for:</span>
                       {evidence.linkedFrameworkRequirements.map((req) => (
-                        <span key={req} className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 font-semibold">
+                        <span key={req} className="px-1.5 py-0.5 rounded text-xs font-mono bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 font-semibold">
                           {req}
                         </span>
                       ))}
@@ -836,7 +836,7 @@ export const CrossFrameworkInheritedComplianceWorkspace: React.FC<Props> = ({
                   <span className="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400">
                     {m.frameworkCode} • {m.requirementId}
                   </span>
-                  <span className="px-2 py-0.5 text-[10px] font-bold rounded bg-amber-50 dark:bg-amber-950 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800">
+                  <span className="px-2 py-0.5 text-xs font-bold rounded bg-amber-50 dark:bg-amber-950 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800">
                     PARTIAL_GAP
                   </span>
                 </div>
@@ -845,14 +845,14 @@ export const CrossFrameworkInheritedComplianceWorkspace: React.FC<Props> = ({
                   {m.requirementTitle}
                 </h4>
 
-                <div className="text-[11px] space-y-1 text-slate-600 dark:text-slate-300">
+                <div className="text-xs space-y-1 text-slate-600 dark:text-slate-300">
                   <p><strong>Rationale:</strong> {m.mappingRationale}</p>
                   <p className="text-rose-600 dark:text-rose-400 font-medium">
                     <strong>Coverage Limitation:</strong> {m.coverageLimitations.join('; ')}
                   </p>
                 </div>
 
-                <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+                <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-400">
                   <span>Authoritative Ref: {m.sourceReference}</span>
                   <span className="text-emerald-600 dark:text-emerald-400 font-medium">Review: {m.reviewer?.name || 'Verified'}</span>
                 </div>
@@ -890,10 +890,10 @@ export const CrossFrameworkInheritedComplianceWorkspace: React.FC<Props> = ({
                   className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 space-y-2 text-xs"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] font-bold text-indigo-600 dark:text-indigo-400">
+                    <span className="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400">
                       {ev.eventType} • {ev.evidenceId}
                     </span>
-                    <span className="text-slate-400 text-[11px]">
+                    <span className="text-slate-400 text-xs">
                       {new Date(ev.timestamp).toLocaleTimeString()}
                     </span>
                   </div>
@@ -903,11 +903,11 @@ export const CrossFrameworkInheritedComplianceWorkspace: React.FC<Props> = ({
                   </p>
 
                   <div className="flex flex-wrap items-center gap-2 pt-1">
-                    <span className="text-[11px] text-slate-500">Affected Requirements:</span>
+                    <span className="text-xs text-slate-500">Affected Requirements:</span>
                     {ev.affectedRequirementIds.map((reqId) => {
                       const state = ev.beforeAfterStates[reqId];
                       return (
-                        <span key={reqId} className="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-[11px] font-mono">
+                        <span key={reqId} className="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-xs font-mono">
                           {reqId}: <strong className="text-rose-500">{state?.after}</strong>
                         </span>
                       );
@@ -915,7 +915,7 @@ export const CrossFrameworkInheritedComplianceWorkspace: React.FC<Props> = ({
                   </div>
 
                   {ev.findingsGenerated.length > 0 && (
-                    <div className="text-[11px] text-rose-600 dark:text-rose-400 font-medium">
+                    <div className="text-xs text-rose-600 dark:text-rose-400 font-medium">
                       Generated Findings: {ev.findingsGenerated.map(f => f.title).join(', ')}
                     </div>
                   )}
@@ -982,7 +982,7 @@ export const CrossFrameworkInheritedComplianceWorkspace: React.FC<Props> = ({
                           </span>
                         )}
                       </td>
-                      <td className="p-2.5 text-[11px]">{d.findings}</td>
+                      <td className="p-2.5 text-xs">{d.findings}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -993,7 +993,7 @@ export const CrossFrameworkInheritedComplianceWorkspace: React.FC<Props> = ({
             <div className="space-y-2 text-xs">
               <div className="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200">
                 <strong className="block mb-1">Qualifying Rationale:</strong>
-                <ul className="list-disc list-inside space-y-0.5 text-[11px]">
+                <ul className="list-disc list-inside space-y-0.5 text-xs">
                   {selectedEvaluation.qualifyingReasons.map((r, i) => (
                     <li key={i}>{r}</li>
                   ))}
@@ -1003,7 +1003,7 @@ export const CrossFrameworkInheritedComplianceWorkspace: React.FC<Props> = ({
               {selectedEvaluation.limitations.length > 0 && (
                 <div className="p-3 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200">
                   <strong className="block mb-1">Documented Scope Limitations:</strong>
-                  <ul className="list-disc list-inside space-y-0.5 text-[11px]">
+                  <ul className="list-disc list-inside space-y-0.5 text-xs">
                     {selectedEvaluation.limitations.map((l, i) => (
                       <li key={i}>{l}</li>
                     ))}

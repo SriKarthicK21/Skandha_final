@@ -545,11 +545,11 @@ export const ComplianceAuditDataTable: React.FC<ComplianceAuditDataTableProps> =
               <div className="flex items-center gap-2 bg-sky-950/60 border border-sky-500/40 px-3 py-1.5 rounded-xl shadow-inner">
                 <History className="w-4 h-4 text-sky-400 animate-pulse shrink-0" />
                 <div className="text-left">
-                  <div className="text-[10px] text-sky-300 font-bold uppercase tracking-wider flex items-center gap-1">
+                  <div className="text-xs text-sky-300 font-bold uppercase tracking-wider flex items-center gap-1">
                     <span>Synchronized to Milestone:</span>
                     <span className="text-white font-mono">{selectedSnapshot.dateLabel}</span>
                   </div>
-                  <div className="text-[9.5px] text-slate-400">
+                  <div className="text-xs text-slate-400">
                     Cut-off: <strong className="text-slate-300">{selectedSnapshot.timestamp}</strong> • {selectedSnapshot.deficient} Deficiencies
                   </div>
                 </div>
@@ -567,10 +567,10 @@ export const ComplianceAuditDataTable: React.FC<ComplianceAuditDataTableProps> =
               <div className="flex items-center gap-2 bg-slate-800/80 border border-slate-700/80 px-3 py-1.5 rounded-xl">
                 <div className="w-2 h-2 rounded-full bg-emerald-400 animate-ping shrink-0" />
                 <div className="text-left">
-                  <div className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider">
+                  <div className="text-xs text-emerald-400 font-bold uppercase tracking-wider">
                     Synchronized to Live Telemetry
                   </div>
-                  <div className="text-[9.5px] text-slate-400">
+                  <div className="text-xs text-slate-400">
                     Horizon: <strong className="text-slate-300">{timeHorizon}</strong> • Real-time GRC posture
                   </div>
                 </div>
@@ -679,32 +679,32 @@ export const ComplianceAuditDataTable: React.FC<ComplianceAuditDataTableProps> =
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-slate-400 font-medium">Synchronized Filter Stack:</span>
               {selectedDomain !== 'ALL' && (
-                <span className="px-2 py-0.5 rounded bg-rose-500/10 text-rose-300 border border-rose-500/20 text-[11px] font-semibold">
+                <span className="px-2 py-0.5 rounded bg-rose-500/10 text-rose-300 border border-rose-500/20 text-xs font-semibold">
                   Domain {selectedDomain}
                 </span>
               )}
               {riskFilter !== 'ALL' && (
-                <span className="px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20 text-[11px] font-semibold">
+                <span className="px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20 text-xs font-semibold">
                   {riskFilter.replace(/_/g, ' ')}
                 </span>
               )}
               {statusFilter !== 'ALL' && (
-                <span className="px-2 py-0.5 rounded bg-sky-500/10 text-sky-300 border border-sky-500/20 text-[11px] font-semibold">
+                <span className="px-2 py-0.5 rounded bg-sky-500/10 text-sky-300 border border-sky-500/20 text-xs font-semibold">
                   Status: {statusFilter}
                 </span>
               )}
               {parentSearchQuery && (
-                <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 text-[11px]">
+                <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 text-xs">
                   Global: &quot;{parentSearchQuery}&quot;
                 </span>
               )}
               {tableSearch && (
-                <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 text-[11px]">
+                <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 text-xs">
                   Local: &quot;{tableSearch}&quot;
                 </span>
               )}
             </div>
-            <span className="text-[11px] text-slate-400">
+            <span className="text-xs text-slate-400">
               Showing <strong>{sortedRecords.length}</strong> of {allEnrichedRequirements.length} master clauses
             </span>
           </div>
@@ -714,7 +714,7 @@ export const ComplianceAuditDataTable: React.FC<ComplianceAuditDataTableProps> =
         <div className="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/50">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="bg-slate-900/90 text-slate-400 font-semibold border-b border-slate-800 text-[11px] uppercase tracking-wider">
+              <tr className="bg-slate-900/90 text-slate-400 font-semibold border-b border-slate-800 text-xs uppercase tracking-wider">
                 <th className="py-3 px-3 w-10 text-center">#</th>
                 <th
                   className="py-3 px-3 cursor-pointer hover:text-white transition-colors"
@@ -822,7 +822,7 @@ export const ComplianceAuditDataTable: React.FC<ComplianceAuditDataTableProps> =
                               <span className="font-mono font-bold text-sky-400 text-xs">
                                 {rec.requirement.requirementCode}
                               </span>
-                              <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-slate-800 text-slate-300 border border-slate-700">
+                              <span className="px-1.5 py-0.2 rounded text-xs font-mono bg-slate-800 text-slate-300 border border-slate-700">
                                 {rec.auditId}
                               </span>
                             </div>
@@ -843,7 +843,7 @@ export const ComplianceAuditDataTable: React.FC<ComplianceAuditDataTableProps> =
                             </div>
                             <div className="flex items-center gap-1">
                               <span
-                                className={`px-2 py-0.2 rounded text-[10px] font-semibold ${
+                                className={`px-2 py-0.2 rounded text-xs font-semibold ${
                                   isHighRisk
                                     ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
                                     : rec.requirement.riskTier === 'MEDIUM_RISK'
@@ -854,7 +854,7 @@ export const ComplianceAuditDataTable: React.FC<ComplianceAuditDataTableProps> =
                                 {rec.requirement.riskTier === 'HIGH_RISK' ? 'Critical / High' : rec.requirement.riskTier}
                               </span>
                               {rec.requirement.statutoryMandateType === 'NOTICE_655_CYBER_HYGIENE' && (
-                                <span className="px-1.5 py-0.2 rounded text-[9.5px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                                <span className="px-1.5 py-0.2 rounded text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
                                   Notice 655
                                 </span>
                               )}
@@ -871,7 +871,7 @@ export const ComplianceAuditDataTable: React.FC<ComplianceAuditDataTableProps> =
                                 {rec.policyCode}
                               </span>
                               <span
-                                className={`px-1.5 py-0.2 rounded text-[9.5px] font-mono font-semibold ${
+                                className={`px-1.5 py-0.2 rounded text-xs font-mono font-semibold ${
                                   rec.policyStatus === 'APPROVED'
                                     ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
                                     : 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
@@ -880,7 +880,7 @@ export const ComplianceAuditDataTable: React.FC<ComplianceAuditDataTableProps> =
                                 {rec.policyVersion}
                               </span>
                             </div>
-                            <div className="text-[11px] text-slate-300 truncate" title={rec.policyTitle}>
+                            <div className="text-xs text-slate-300 truncate" title={rec.policyTitle}>
                               {rec.policyTitle}
                             </div>
                           </div>
@@ -895,7 +895,7 @@ export const ComplianceAuditDataTable: React.FC<ComplianceAuditDataTableProps> =
                                 {rec.evidenceTitle}
                               </span>
                             </div>
-                            <div className="flex items-center gap-2 text-[10px] text-slate-400 font-mono">
+                            <div className="flex items-center gap-2 text-xs text-slate-400 font-mono">
                               <span className="truncate max-w-[140px]" title={rec.evidenceFileName}>
                                 [{rec.evidenceFileName}]
                               </span>
@@ -913,17 +913,17 @@ export const ComplianceAuditDataTable: React.FC<ComplianceAuditDataTableProps> =
                           <div className="space-y-1">
                             <ComplianceStatusBadge status={rec.requirement.complianceStatusBadge} size="sm" />
                             {rec.evidenceStatus === 'MISSING_DEFICIENT' && (
-                              <span className="block text-[9.5px] text-rose-400 font-medium">
+                              <span className="block text-xs text-rose-400 font-medium">
                                 Deficit: No Evidence
                               </span>
                             )}
                             {rec.evidenceStatus === 'REMEDIATED_LATER' && (
-                              <span className="block text-[9.5px] text-amber-300 font-medium">
+                              <span className="block text-xs text-amber-300 font-medium">
                                 Resolved Post-Milestone
                               </span>
                             )}
                             {rec.evidenceStatus === 'VERIFIED' && (
-                              <span className="block text-[9.5px] text-emerald-400/90 font-medium flex items-center gap-1">
+                              <span className="block text-xs text-emerald-400/90 font-medium flex items-center gap-1">
                                 <Check className="w-2.5 h-2.5" /> Sealed Valid
                               </span>
                             )}
@@ -969,15 +969,15 @@ export const ComplianceAuditDataTable: React.FC<ComplianceAuditDataTableProps> =
                               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                 {/* Column 1: Regulatory Intent & Clause Statement */}
                                 <div className="space-y-1.5">
-                                  <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+                                  <div className="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
                                     <Sparkles className="w-3.5 h-3.5 text-rose-400" />
                                     <span>MAS TRM Requirement Statement</span>
                                   </div>
-                                  <p className="text-slate-300 leading-relaxed text-[11px] bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
+                                  <p className="text-slate-300 leading-relaxed text-xs bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
                                     {rec.requirement.statement || rec.requirement.title}
                                   </p>
                                   {rec.requirement.intentAndGuidance && (
-                                    <p className="text-slate-400 text-[10.5px] italic pt-1">
+                                    <p className="text-slate-400 text-xs italic pt-1">
                                       Guidance: {rec.requirement.intentAndGuidance}
                                     </p>
                                   )}
@@ -985,7 +985,7 @@ export const ComplianceAuditDataTable: React.FC<ComplianceAuditDataTableProps> =
 
                                 {/* Column 2: Governing Policy Governance Details */}
                                 <div className="space-y-1.5">
-                                  <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+                                  <div className="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
                                     <ShieldCheck className="w-3.5 h-3.5 text-indigo-400" />
                                     <span>Policy Governance & Lifecycle</span>
                                   </div>
@@ -1015,13 +1015,13 @@ export const ComplianceAuditDataTable: React.FC<ComplianceAuditDataTableProps> =
 
                                 {/* Column 3: Evidence Cryptography & Audit Finding */}
                                 <div className="space-y-1.5">
-                                  <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+                                  <div className="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
                                     <Hash className="w-3.5 h-3.5 text-sky-400" />
                                     <span>Evidence Vault & Audit Finding</span>
                                   </div>
                                   <div className="bg-slate-900/60 p-2.5 rounded-lg border border-slate-800 space-y-2">
                                     <div>
-                                      <span className="text-slate-400 block text-[10px]">Verification Status:</span>
+                                      <span className="text-slate-400 block text-xs">Verification Status:</span>
                                       <span
                                         className={`font-semibold text-xs ${
                                           rec.evidenceStatus === 'VERIFIED'
@@ -1036,19 +1036,19 @@ export const ComplianceAuditDataTable: React.FC<ComplianceAuditDataTableProps> =
                                     </div>
 
                                     <div>
-                                      <span className="text-slate-400 block text-[10px]">SHA-256 Audit Seal:</span>
-                                      <code className="text-[10px] text-sky-300 font-mono break-all block bg-slate-950 p-1 rounded border border-slate-800">
+                                      <span className="text-slate-400 block text-xs">SHA-256 Audit Seal:</span>
+                                      <code className="text-xs text-sky-300 font-mono break-all block bg-slate-950 p-1 rounded border border-slate-800">
                                         {rec.evidenceHash}
                                       </code>
                                     </div>
 
                                     {rec.hasFinding && (
                                       <div className="pt-1 border-t border-slate-800">
-                                        <div className="flex items-center justify-between text-rose-300 text-[10.5px]">
+                                        <div className="flex items-center justify-between text-rose-300 text-xs">
                                           <span className="font-semibold">{rec.findingCode}</span>
                                           <span>SLA: {rec.remediationSla}</span>
                                         </div>
-                                        <div className="text-slate-400 text-[10px] mt-0.5">
+                                        <div className="text-slate-400 text-xs mt-0.5">
                                           Owner: <strong className="text-slate-300">{rec.remediationOwner}</strong>
                                         </div>
                                       </div>
@@ -1058,7 +1058,7 @@ export const ComplianceAuditDataTable: React.FC<ComplianceAuditDataTableProps> =
                               </div>
 
                               {/* Action Footer Inside Drawer */}
-                              <div className="flex items-center justify-between pt-2 border-t border-slate-800/80 text-[11px]">
+                              <div className="flex items-center justify-between pt-2 border-t border-slate-800/80 text-xs">
                                 <div className="text-slate-400">
                                   Audit Workpaper Ref: <strong className="font-mono text-slate-300">{rec.auditId}</strong> • Custodian Department: <strong className="text-slate-300">{rec.evidenceDepartment}</strong>
                                 </div>

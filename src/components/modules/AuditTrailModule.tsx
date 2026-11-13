@@ -41,7 +41,7 @@ export const AuditTrailModule: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center space-x-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800">
+              <span className="text-xs font-bold uppercase tracking-wider text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800">
                 Non-Repudiation Security Subsystem
               </span>
               <span className="text-xs text-slate-400">Total Immutable Records: {auditTrail.length}</span>
@@ -92,7 +92,7 @@ export const AuditTrailModule: React.FC = () => {
       <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs text-slate-300">
-            <thead className="bg-slate-800/80 text-[11px] uppercase tracking-wider text-slate-400 font-bold border-b border-slate-700">
+            <thead className="bg-slate-800/80 text-xs uppercase tracking-wider text-slate-400 font-bold border-b border-slate-700">
               <tr>
                 <th className="p-3.5">Timestamp (UTC)</th>
                 <th className="p-3.5">Action Event</th>
@@ -105,23 +105,23 @@ export const AuditTrailModule: React.FC = () => {
             <tbody className="divide-y divide-slate-800 font-mono">
               {filteredLogs.map(log => (
                 <tr key={log.id} className="hover:bg-slate-800/40 transition-colors">
-                  <td className="p-3.5 text-slate-400 whitespace-nowrap text-[11px]">
+                  <td className="p-3.5 text-slate-400 whitespace-nowrap text-xs">
                     {formatDateTime(log.timestamp)}
                   </td>
 
                   <td className="p-3.5 font-sans">
                     <span className="font-bold text-sky-400 text-xs">{log.action}</span>
-                    <div className="text-[10px] text-slate-500 font-mono">Tenant: {log.tenantId}</div>
+                    <div className="text-xs text-slate-500 font-mono">Tenant: {log.tenantId}</div>
                   </td>
 
                   <td className="p-3.5 font-sans">
                     <div className="font-semibold text-white">{log.actorName}</div>
-                    <div className="text-[10px] text-slate-400 font-mono">{log.actorRole}</div>
+                    <div className="text-xs text-slate-400 font-mono">{log.actorRole}</div>
                   </td>
 
-                  <td className="p-3.5 text-slate-400 text-[11px]">{log.ipAddress}</td>
+                  <td className="p-3.5 text-slate-400 text-xs">{log.ipAddress}</td>
 
-                  <td className="p-3.5 max-w-xs truncate text-[11px] text-emerald-400">
+                  <td className="p-3.5 max-w-xs truncate text-xs text-emerald-400">
                     <div className="flex items-center space-x-1">
                       <Hash className="w-3 h-3 shrink-0 text-emerald-500" />
                       <span className="truncate">{log.sha256Hash}</span>
@@ -173,7 +173,7 @@ export const AuditTrailModule: React.FC = () => {
               <label className="block text-xs font-bold text-slate-300 mb-1">
                 Serialized JSON Payload (Hashed Data)
               </label>
-              <pre className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-[11px] font-mono text-slate-200 overflow-x-auto max-h-60">
+              <pre className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono text-slate-200 overflow-x-auto max-h-60">
                 {JSON.stringify(selectedAuditLog.details, null, 2)}
               </pre>
             </div>

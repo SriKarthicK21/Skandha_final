@@ -149,13 +149,13 @@ export const TuvSoaMatrixView: React.FC<TuvSoaMatrixViewProps> = ({
               <FileSpreadsheet className="w-4 h-4 text-purple-400" />
               <span>TÜV Lead Auditor Statement of Applicability (SoA) Master Register</span>
             </span>
-            <span className="text-[10px] px-2 py-0.5 rounded-full font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold">
+            <span className="text-xs px-2 py-0.5 rounded-full font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold">
               Clause 6.1.3 d) Certified
             </span>
-            <span className="text-[10px] px-2 py-0.5 rounded-full font-mono bg-purple-500/10 text-purple-400 border border-purple-500/20 font-bold">
+            <span className="text-xs px-2 py-0.5 rounded-full font-mono bg-purple-500/10 text-purple-400 border border-purple-500/20 font-bold">
               6-Column TÜV Specification
             </span>
-            <span className="text-[10px] px-2 py-0.5 rounded-full font-mono bg-sky-500/10 text-sky-400 border border-sky-500/20 font-bold">
+            <span className="text-xs px-2 py-0.5 rounded-full font-mono bg-sky-500/10 text-sky-400 border border-sky-500/20 font-bold">
               93 / 93 Controls Mapped
             </span>
           </div>
@@ -170,7 +170,7 @@ export const TuvSoaMatrixView: React.FC<TuvSoaMatrixViewProps> = ({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 pt-1 text-[11px] font-mono text-slate-400">
+          <div className="flex flex-wrap items-center gap-3 pt-1 text-xs font-mono text-slate-400">
             <span className="flex items-center space-x-1">
               <strong className="text-slate-200">Executive Approver:</strong>
               <span className="text-indigo-300">{cisoName} & CEO</span>
@@ -224,12 +224,12 @@ export const TuvSoaMatrixView: React.FC<TuvSoaMatrixViewProps> = ({
           }`}
         >
           <div className="flex items-center justify-between mb-1">
-            <span className="text-[10px] uppercase font-bold text-slate-400">Total Evaluated</span>
+            <span className="text-xs uppercase font-bold text-slate-400">Total Evaluated</span>
             <Layers className="w-3.5 h-3.5 text-purple-400" />
           </div>
           <div className="text-xl font-bold text-slate-100 font-mono">{stats.total}</div>
           <div className="text-xs text-purple-400 font-semibold">100% Annex A Coverage</div>
-          <p className="text-[10px] text-slate-400 mt-1">Four themes harmonized</p>
+          <p className="text-xs text-slate-400 mt-1">Four themes harmonized</p>
         </div>
 
         <div
@@ -243,12 +243,12 @@ export const TuvSoaMatrixView: React.FC<TuvSoaMatrixViewProps> = ({
           }`}
         >
           <div className="flex items-center justify-between mb-1">
-            <span className="text-[10px] uppercase font-bold text-slate-400">Applicable</span>
+            <span className="text-xs uppercase font-bold text-slate-400">Applicable</span>
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
           </div>
           <div className="text-xl font-bold text-emerald-400 font-mono">{stats.applicable}</div>
           <div className="text-xs text-emerald-400 font-semibold">Implemented Controls</div>
-          <p className="text-[10px] text-slate-400 mt-1">Verified with technical evidence</p>
+          <p className="text-xs text-slate-400 mt-1">Verified with technical evidence</p>
         </div>
 
         <div
@@ -262,12 +262,12 @@ export const TuvSoaMatrixView: React.FC<TuvSoaMatrixViewProps> = ({
           }`}
         >
           <div className="flex items-center justify-between mb-1">
-            <span className="text-[10px] uppercase font-bold text-slate-400">Exclusions</span>
+            <span className="text-xs uppercase font-bold text-slate-400">Exclusions</span>
             <AlertCircle className="w-3.5 h-3.5 text-amber-400" />
           </div>
           <div className="text-xl font-bold text-amber-400 font-mono">{stats.excluded}</div>
           <div className="text-xs text-amber-400 font-semibold">Defensible Rationale</div>
-          <p className="text-[10px] text-slate-400 mt-1">Cloud Shared Responsibility</p>
+          <p className="text-xs text-slate-400 mt-1">Cloud Shared Responsibility</p>
         </div>
 
         <div
@@ -281,12 +281,12 @@ export const TuvSoaMatrixView: React.FC<TuvSoaMatrixViewProps> = ({
           }`}
         >
           <div className="flex items-center justify-between mb-1">
-            <span className="text-[10px] uppercase font-bold text-slate-400">2022 Revision</span>
+            <span className="text-xs uppercase font-bold text-slate-400">2022 Revision</span>
             <Sparkles className="w-3.5 h-3.5 text-sky-400" />
           </div>
           <div className="text-xl font-bold text-sky-400 font-mono">{stats.newIn2022}</div>
           <div className="text-xs text-sky-400 font-semibold">11 New 2022 Controls</div>
-          <p className="text-[10px] text-slate-400 mt-1">Threat Intel, Cloud, DLP, SAST</p>
+          <p className="text-xs text-slate-400 mt-1">Threat Intel, Cloud, DLP, SAST</p>
         </div>
       </div>
 
@@ -363,18 +363,18 @@ export const TuvSoaMatrixView: React.FC<TuvSoaMatrixViewProps> = ({
         <div className="p-3.5 bg-slate-950/90 border-b border-slate-800 flex items-center justify-between text-xs">
           <div className="flex items-center space-x-2">
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
-            <span className="font-bold text-slate-200 uppercase tracking-wider text-[11px]">
+            <span className="font-bold text-slate-200 uppercase tracking-wider text-xs">
               TÜV Lead Auditor 6-Column Matrix (Showing {filteredControls.length} of 93 Controls)
             </span>
           </div>
-          <span className="text-slate-400 font-mono text-[11px]">
+          <span className="text-slate-400 font-mono text-xs">
             ISO/IEC 27001:2022 §6.1.3 d) & Annex A
           </span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
-            <thead className="bg-slate-950 text-slate-400 uppercase text-[10px] font-bold border-b border-slate-800">
+            <thead className="bg-slate-950 text-slate-400 uppercase text-xs font-bold border-b border-slate-800">
               <tr>
                 <th className="p-3.5 w-60">1. Annex A Control ID & Title</th>
                 <th className="p-3.5 w-36 text-center">2. Applicability & Status</th>
@@ -402,14 +402,14 @@ export const TuvSoaMatrixView: React.FC<TuvSoaMatrixViewProps> = ({
                             {c.controlCode}
                           </span>
                           {c.isNewIn2022 && (
-                            <span className="text-[9px] px-1.5 py-0.2 rounded font-mono font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30">
+                            <span className="text-xs px-1.5 py-0.2 rounded font-mono font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30">
                               NEW 2022
                             </span>
                           )}
                         </div>
                         <div className="font-semibold text-slate-200 leading-snug">{c.title}</div>
                         <div className="flex items-center space-x-1.5">
-                          <span className="text-[10px] font-mono text-slate-400 px-1.5 py-0.2 rounded bg-slate-900 border border-slate-800">
+                          <span className="text-xs font-mono text-slate-400 px-1.5 py-0.2 rounded bg-slate-900 border border-slate-800">
                             {c.theme}
                           </span>
                         </div>
@@ -419,21 +419,21 @@ export const TuvSoaMatrixView: React.FC<TuvSoaMatrixViewProps> = ({
                       <td className="p-3.5 align-top text-center">
                         {c.defaultApplicable ? (
                           <div className="space-y-1">
-                            <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[10px] font-bold font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                            <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-xs font-bold font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                               <CheckCircle2 className="w-3 h-3 shrink-0" />
                               <span>APPLICABLE</span>
                             </span>
-                            <div className="text-[10px] font-mono text-slate-400">
+                            <div className="text-xs font-mono text-slate-400">
                               {c.defaultStatus}
                             </div>
                           </div>
                         ) : (
                           <div className="space-y-1">
-                            <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[10px] font-bold font-mono bg-amber-500/10 text-amber-400 border border-amber-500/30">
+                            <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-xs font-bold font-mono bg-amber-500/10 text-amber-400 border border-amber-500/30">
                               <AlertCircle className="w-3 h-3 shrink-0" />
                               <span>EXCLUDED</span>
                             </span>
-                            <div className="text-[9px] font-mono text-amber-400/90 font-semibold">
+                            <div className="text-xs font-mono text-amber-400/90 font-semibold">
                               Defensible
                             </div>
                           </div>
@@ -441,10 +441,10 @@ export const TuvSoaMatrixView: React.FC<TuvSoaMatrixViewProps> = ({
                       </td>
 
                       {/* Column 3: Tier 1 Specific Risk ID & Assessment Justification */}
-                      <td className="p-3.5 align-top space-y-1 text-slate-300 text-[11px] leading-relaxed">
+                      <td className="p-3.5 align-top space-y-1 text-slate-300 text-xs leading-relaxed">
                         {c.exclusionJustification ? (
-                          <div className="p-2 rounded-lg bg-amber-950/30 border border-amber-800/40 text-amber-300 text-[11px]">
-                            <strong className="block text-[10px] uppercase font-bold text-amber-400 mb-0.5">
+                          <div className="p-2 rounded-lg bg-amber-950/30 border border-amber-800/40 text-amber-300 text-xs">
+                            <strong className="block text-xs uppercase font-bold text-amber-400 mb-0.5">
                               Defensible Cloud Exclusion Defense:
                             </strong>
                             {c.exclusionJustification}
@@ -454,7 +454,7 @@ export const TuvSoaMatrixView: React.FC<TuvSoaMatrixViewProps> = ({
                             <span className="font-mono font-bold text-purple-400 block mb-0.5">
                               {c.riskId.split(':')[0]}
                             </span>
-                            <p className="text-slate-300 text-[11px]">
+                            <p className="text-slate-300 text-xs">
                               {c.riskId.substring(c.riskId.indexOf(':') + 1).trim()}
                             </p>
                           </div>
@@ -462,29 +462,29 @@ export const TuvSoaMatrixView: React.FC<TuvSoaMatrixViewProps> = ({
                       </td>
 
                       {/* Column 4: Tier 2 Legal, Statutory & Contractual Mandates */}
-                      <td className="p-3.5 align-top text-slate-300 text-[11px] leading-relaxed">
-                        <div className="p-2 rounded-lg bg-slate-900/60 border border-slate-800 font-mono text-[10px] text-sky-300">
+                      <td className="p-3.5 align-top text-slate-300 text-xs leading-relaxed">
+                        <div className="p-2 rounded-lg bg-slate-900/60 border border-slate-800 font-mono text-xs text-sky-300">
                           {c.legalRequirements}
                         </div>
                       </td>
 
                       {/* Column 5: Governing Policy & SOP Reference */}
-                      <td className="p-3.5 align-top text-slate-300 text-[11px] leading-relaxed space-y-1">
+                      <td className="p-3.5 align-top text-slate-300 text-xs leading-relaxed space-y-1">
                         <div className="font-semibold text-slate-200">
                           {c.governingSop}
                         </div>
-                        <div className="flex items-center space-x-1 text-[10px] text-indigo-400 font-mono">
+                        <div className="flex items-center space-x-1 text-xs text-indigo-400 font-mono">
                           <BookOpen className="w-3 h-3" />
                           <span>Binding ISMS Standard</span>
                         </div>
                       </td>
 
                       {/* Column 6: Auditable Evidence Record & Method */}
-                      <td className="p-3.5 align-top space-y-1 text-slate-300 text-[11px] leading-relaxed">
-                        <div className="font-mono text-[10px] text-emerald-300 bg-slate-950/60 p-2 rounded-lg border border-slate-800 break-words">
+                      <td className="p-3.5 align-top space-y-1 text-slate-300 text-xs leading-relaxed">
+                        <div className="font-mono text-xs text-emerald-300 bg-slate-950/60 p-2 rounded-lg border border-slate-800 break-words">
                           {c.artifactEvidence}
                         </div>
-                        <div className="flex items-center space-x-2 pt-0.5 text-[10px] font-mono">
+                        <div className="flex items-center space-x-2 pt-0.5 text-xs font-mono">
                           <span className="text-slate-400">Method:</span>
                           <span className="px-1.5 py-0.2 rounded font-bold bg-slate-800 text-indigo-300 border border-slate-700">
                             {c.auditorVerificationMethod}
@@ -505,31 +505,31 @@ export const TuvSoaMatrixView: React.FC<TuvSoaMatrixViewProps> = ({
                                   TÜV Lead Auditor Detailed Workpaper ({c.controlCode} - {c.title})
                                 </span>
                               </div>
-                              <span className="text-[11px] font-mono text-slate-400">
+                              <span className="text-xs font-mono text-slate-400">
                                 Conformance Status: {c.defaultApplicable ? 'CERTIFIED CONFORMING' : 'DEFENSIBLY EXCLUDED'}
                               </span>
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
                               <div className="p-3 rounded-lg bg-slate-900 border border-slate-800">
-                                <span className="text-[10px] uppercase font-bold text-purple-400 block mb-1">
+                                <span className="text-xs uppercase font-bold text-purple-400 block mb-1">
                                   Tier 1 Risk Rationale
                                 </span>
-                                <p className="text-slate-300 text-[11px] leading-relaxed">{c.riskId}</p>
+                                <p className="text-slate-300 text-xs leading-relaxed">{c.riskId}</p>
                               </div>
 
                               <div className="p-3 rounded-lg bg-slate-900 border border-slate-800">
-                                <span className="text-[10px] uppercase font-bold text-sky-400 block mb-1">
+                                <span className="text-xs uppercase font-bold text-sky-400 block mb-1">
                                   Tier 2 Statutory Citation
                                 </span>
-                                <p className="text-slate-300 text-[11px] leading-relaxed">{c.legalRequirements}</p>
+                                <p className="text-slate-300 text-xs leading-relaxed">{c.legalRequirements}</p>
                               </div>
 
                               <div className="p-3 rounded-lg bg-slate-900 border border-slate-800">
-                                <span className="text-[10px] uppercase font-bold text-emerald-400 block mb-1">
+                                <span className="text-xs uppercase font-bold text-emerald-400 block mb-1">
                                   Auditor Sampling Workpaper
                                 </span>
-                                <p className="text-slate-300 text-[11px] leading-relaxed">
+                                <p className="text-slate-300 text-xs leading-relaxed">
                                   Sampling Method: <strong className="text-emerald-300">{c.auditorVerificationMethod}</strong> pursuant to ISO 19011:2018 §B.3. Artifacts must be verified in read-only WORM storage vaults.
                                 </p>
                               </div>

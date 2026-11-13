@@ -78,7 +78,7 @@ export const ContinuousMonitoringWorkspace: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div className="flex items-center space-x-2 mb-1.5">
-              <span className="inline-flex items-center space-x-1 text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded border bg-rose-500/15 text-rose-400 border-rose-500/30">
+              <span className="inline-flex items-center space-x-1 text-xs uppercase font-bold tracking-wider px-2 py-0.5 rounded border bg-rose-500/15 text-rose-400 border-rose-500/30">
                 <span className="w-1.5 h-1.5 rounded-full bg-rose-400 animate-ping mr-1" />
                 Live Event Ingestion Pipeline
               </span>
@@ -100,33 +100,33 @@ export const ContinuousMonitoringWorkspace: React.FC = () => {
           <div className={`p-3 rounded-xl border ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-800/60 border-slate-700'}`}>
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-slate-900 dark:text-white">SecurityScorecard API</span>
-              <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-mono font-bold">CONNECTED</span>
+              <span className="text-xs px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-mono font-bold">CONNECTED</span>
             </div>
-            <span className="text-[10px] text-slate-400 mt-1 block">Freshness: 4m ago • Zero Lag</span>
+            <span className="text-xs text-slate-400 mt-1 block">Freshness: 4m ago • Zero Lag</span>
           </div>
 
           <div className={`p-3 rounded-xl border ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-800/60 border-slate-700'}`}>
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-slate-900 dark:text-white">Shodan TLS Scanner</span>
-              <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-mono font-bold">CONNECTED</span>
+              <span className="text-xs px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-mono font-bold">CONNECTED</span>
             </div>
-            <span className="text-[10px] text-slate-400 mt-1 block">Hourly Certificate Audit</span>
+            <span className="text-xs text-slate-400 mt-1 block">Hourly Certificate Audit</span>
           </div>
 
           <div className={`p-3 rounded-xl border ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-800/60 border-slate-700'}`}>
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-slate-900 dark:text-white">NVD CVE Watch Feed</span>
-              <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-mono font-bold">CONNECTED</span>
+              <span className="text-xs px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-mono font-bold">CONNECTED</span>
             </div>
-            <span className="text-[10px] text-slate-400 mt-1 block">Continuous Vulnerability Ingest</span>
+            <span className="text-xs text-slate-400 mt-1 block">Continuous Vulnerability Ingest</span>
           </div>
 
           <div className={`p-3 rounded-xl border ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-800/60 border-slate-700'}`}>
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-slate-900 dark:text-white">BitSight Telemetry</span>
-              <span className="text-[10px] px-2 py-0.5 rounded bg-slate-500/15 text-slate-400 font-mono font-bold">CONFIGURED</span>
+              <span className="text-xs px-2 py-0.5 rounded bg-slate-500/15 text-slate-400 font-mono font-bold">CONFIGURED</span>
             </div>
-            <span className="text-[10px] text-slate-400 mt-1 block">Ready for API credentials</span>
+            <span className="text-xs text-slate-400 mt-1 block">Ready for API credentials</span>
           </div>
         </div>
       </div>
@@ -146,7 +146,7 @@ export const ContinuousMonitoringWorkspace: React.FC = () => {
                 Active Telemetry & Signal Audit Stream ({allSignals.length})
               </h3>
             </div>
-            <span className="text-[11px] font-mono text-slate-400">Idempotent Deduplication Active</span>
+            <span className="text-xs font-mono text-slate-400">Idempotent Deduplication Active</span>
           </div>
 
           <div className="space-y-3">
@@ -161,11 +161,11 @@ export const ContinuousMonitoringWorkspace: React.FC = () => {
                   <div className="space-y-0.5">
                     <div className="flex items-center space-x-2">
                       <span className="text-xs font-bold text-slate-900 dark:text-white">{sig.vendorName}</span>
-                      <span className="text-[10px] font-mono px-1.5 py-0.2 rounded border bg-slate-800 text-slate-300 border-slate-700">
+                      <span className="text-xs font-mono px-1.5 py-0.2 rounded border bg-slate-800 text-slate-300 border-slate-700">
                         {sig.sourceAttribution}
                       </span>
                       {sig.reassessmentTriggered && (
-                        <span className="text-[10px] px-2 py-0.2 rounded bg-rose-500/20 text-rose-400 font-bold border border-rose-500/30 animate-pulse">
+                        <span className="text-xs px-2 py-0.2 rounded bg-rose-500/20 text-rose-400 font-bold border border-rose-500/30 animate-pulse">
                           REASSESSMENT TRIGGERED
                         </span>
                       )}
@@ -174,7 +174,7 @@ export const ContinuousMonitoringWorkspace: React.FC = () => {
                   </div>
 
                   <span
-                    className={`text-[10px] px-2 py-0.5 rounded font-bold border shrink-0 ${
+                    className={`text-xs px-2 py-0.5 rounded font-bold border shrink-0 ${
                       sig.severity === 'CRITICAL' || sig.severity === 'HIGH'
                         ? 'bg-rose-500/15 text-rose-400 border-rose-500/30'
                         : 'bg-sky-500/15 text-sky-400 border-sky-500/30'
@@ -186,7 +186,7 @@ export const ContinuousMonitoringWorkspace: React.FC = () => {
 
                 <p className="text-xs text-slate-300 leading-relaxed">{sig.details}</p>
 
-                <div className="text-[10px] font-mono text-slate-400 pt-1 border-t border-slate-700/60 flex items-center justify-between">
+                <div className="text-xs font-mono text-slate-400 pt-1 border-t border-slate-700/60 flex items-center justify-between">
                   <span>Timestamp: {sig.eventTimestamp}</span>
                   <span>Status: <strong className="text-emerald-400">{sig.status}</strong></span>
                 </div>

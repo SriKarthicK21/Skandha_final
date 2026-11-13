@@ -91,7 +91,7 @@ export const LeadAuditorDossierModal: React.FC<LeadAuditorDossierModalProps> = (
                 <h2 className="text-base font-bold text-white tracking-tight">
                   TÜV / BSI / PECB Lead Auditor Gold-Standard ISMS Dossier
                 </h2>
-                <span className="text-[10px] font-bold text-emerald-400 bg-emerald-950/80 border border-emerald-800 px-2 py-0.5 rounded-full">
+                <span className="text-xs font-bold text-emerald-400 bg-emerald-950/80 border border-emerald-800 px-2 py-0.5 rounded-full">
                   UKAS & EGAC Aligned
                 </span>
               </div>
@@ -144,7 +144,7 @@ export const LeadAuditorDossierModal: React.FC<LeadAuditorDossierModalProps> = (
             >
               <Layers className="w-4 h-4" />
               <span>2. 6-Column SoA Lead Register (Clause 6.1.3 d)</span>
-              <span className="px-1.5 py-0.2 rounded bg-slate-950 text-[10px] font-mono border border-slate-700">
+              <span className="px-1.5 py-0.2 rounded bg-slate-950 text-xs font-mono border border-slate-700">
                 93
               </span>
             </button>
@@ -159,7 +159,7 @@ export const LeadAuditorDossierModal: React.FC<LeadAuditorDossierModalProps> = (
             >
               <FileText className="w-4 h-4" />
               <span>3. Standard Operating Procedures (SOPs)</span>
-              <span className="px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-300 text-[10px] font-mono border border-emerald-800">
+              <span className="px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-300 text-xs font-mono border border-emerald-800">
                 4 Runbooks
               </span>
             </button>
@@ -177,7 +177,7 @@ export const LeadAuditorDossierModal: React.FC<LeadAuditorDossierModalProps> = (
             </button>
           </div>
 
-          <div className="text-[11px] text-slate-400 font-mono hidden md:block">
+          <div className="text-xs text-slate-400 font-mono hidden md:block">
             Accreditation Body: UKAS / EGAC (IAF MLA Signatory)
           </div>
         </div>
@@ -191,7 +191,7 @@ export const LeadAuditorDossierModal: React.FC<LeadAuditorDossierModalProps> = (
               <div className="p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
                   <div>
-                    <div className="text-[10px] uppercase font-bold text-indigo-400 tracking-wider">
+                    <div className="text-xs uppercase font-bold text-indigo-400 tracking-wider">
                       Formal Document Code: DOC-SCP-001 (Rev 3.2)
                     </div>
                     <h3 className="text-base font-bold text-white">
@@ -200,12 +200,12 @@ export const LeadAuditorDossierModal: React.FC<LeadAuditorDossierModalProps> = (
                   </div>
                   <div className="text-right text-xs text-slate-400">
                     <div>Issued to: <strong className="text-slate-200">{scopeDossier.companyName}</strong></div>
-                    <div className="text-[10px] text-slate-500">Corporate Reg: {scopeDossier.registrationNumber}</div>
+                    <div className="text-xs text-slate-500">Corporate Reg: {scopeDossier.registrationNumber}</div>
                   </div>
                 </div>
 
                 <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800 relative">
-                  <div className="text-[11px] uppercase font-bold text-slate-400 mb-1 flex items-center space-x-1.5">
+                  <div className="text-xs uppercase font-bold text-slate-400 mb-1 flex items-center space-x-1.5">
                     <ShieldCheck className="w-3.5 h-3.5 text-sky-400" />
                     <span>Auditor-Certified Scope Statement (Appearing on Certificate):</span>
                   </div>
@@ -222,12 +222,12 @@ export const LeadAuditorDossierModal: React.FC<LeadAuditorDossierModalProps> = (
                     <Globe2 className="w-4 h-4 text-indigo-400" />
                     <span>1. Clause 4.1 Context Analysis: Structured PESTLE Register</span>
                   </h4>
-                  <span className="text-[11px] text-slate-400">Mandatory External & Internal Factor Mapping</span>
+                  <span className="text-xs text-slate-400">Mandatory External & Internal Factor Mapping</span>
                 </div>
 
                 <div className="overflow-x-auto rounded-xl border border-slate-800">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-950 text-[10px] uppercase font-bold text-slate-400 border-b border-slate-800">
+                    <thead className="bg-slate-950 text-xs uppercase font-bold text-slate-400 border-b border-slate-800">
                       <tr>
                         <th className="p-3">PESTLE Pillar</th>
                         <th className="p-3">Context Issue & Threat Horizon</th>
@@ -245,7 +245,7 @@ export const LeadAuditorDossierModal: React.FC<LeadAuditorDossierModalProps> = (
                           </td>
                           <td className="p-3 text-slate-200">{item.contextIssue}</td>
                           <td className="p-3 text-center">
-                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                            <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                               item.internalOrExternal === 'External'
                                 ? 'bg-sky-950 text-sky-300 border border-sky-800'
                                 : 'bg-purple-950 text-purple-300 border border-purple-800'
@@ -253,8 +253,8 @@ export const LeadAuditorDossierModal: React.FC<LeadAuditorDossierModalProps> = (
                               {item.internalOrExternal}
                             </span>
                           </td>
-                          <td className="p-3 text-amber-300/90 text-[11px]">{item.riskImpact}</td>
-                          <td className="p-3 text-emerald-400 font-mono text-[11px]">{item.governingISMSControl}</td>
+                          <td className="p-3 text-amber-300/90 text-xs">{item.riskImpact}</td>
+                          <td className="p-3 text-emerald-400 font-mono text-xs">{item.governingISMSControl}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -269,12 +269,12 @@ export const LeadAuditorDossierModal: React.FC<LeadAuditorDossierModalProps> = (
                     <Users2 className="w-4 h-4 text-emerald-400" />
                     <span>2. Clause 4.2 Interested Parties & Statutory Obligations Register</span>
                   </h4>
-                  <span className="text-[11px] text-slate-400">Statutory, Regulatory & Contractual Compliance</span>
+                  <span className="text-xs text-slate-400">Statutory, Regulatory & Contractual Compliance</span>
                 </div>
 
                 <div className="overflow-x-auto rounded-xl border border-slate-800">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-950 text-[10px] uppercase font-bold text-slate-400 border-b border-slate-800">
+                    <thead className="bg-slate-950 text-xs uppercase font-bold text-slate-400 border-b border-slate-800">
                       <tr>
                         <th className="p-3">Stakeholder Group</th>
                         <th className="p-3">Party & Authority</th>
@@ -289,10 +289,10 @@ export const LeadAuditorDossierModal: React.FC<LeadAuditorDossierModalProps> = (
                         <tr key={idx} className="hover:bg-slate-900">
                           <td className="p-3 font-semibold text-white">{ob.stakeholderGroup}</td>
                           <td className="p-3 text-slate-300">{ob.interestedParty}</td>
-                          <td className="p-3 font-mono text-[11px] text-sky-400">{ob.mandateReference}</td>
-                          <td className="p-3 text-slate-200 text-[11px]">{ob.mandatoryRequirement}</td>
-                          <td className="p-3 text-emerald-400 text-[11px] font-mono">{ob.ismsFulfillmentControl}</td>
-                          <td className="p-3 text-rose-300 text-[11px]">{ob.penaltiesOrConsequence}</td>
+                          <td className="p-3 font-mono text-xs text-sky-400">{ob.mandateReference}</td>
+                          <td className="p-3 text-slate-200 text-xs">{ob.mandatoryRequirement}</td>
+                          <td className="p-3 text-emerald-400 text-xs font-mono">{ob.ismsFulfillmentControl}</td>
+                          <td className="p-3 text-rose-300 text-xs">{ob.penaltiesOrConsequence}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -307,7 +307,7 @@ export const LeadAuditorDossierModal: React.FC<LeadAuditorDossierModalProps> = (
                     <Server className="w-4 h-4 text-purple-400" />
                     <span>3. Clause 4.3 Technical, Cloud & Physical Perimeters</span>
                   </h4>
-                  <span className="text-[11px] text-slate-400">Strict Non-Ambiguous Scoping Boundaries</span>
+                  <span className="text-xs text-slate-400">Strict Non-Ambiguous Scoping Boundaries</span>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -322,15 +322,15 @@ export const LeadAuditorDossierModal: React.FC<LeadAuditorDossierModalProps> = (
                         <div key={idx} className="p-3 rounded-lg bg-slate-900 border border-slate-800 text-xs space-y-1">
                           <div className="font-bold text-sky-300 flex items-center justify-between">
                             <span>{env.provider}</span>
-                            <span className="text-[10px] text-slate-400">{env.accountIdOrSubscription}</span>
+                            <span className="text-xs text-slate-400">{env.accountIdOrSubscription}</span>
                           </div>
-                          <div className="text-slate-300 text-[11px]">
+                          <div className="text-slate-300 text-xs">
                             Regions: <span className="text-slate-200 font-mono">{env.primaryRegions.join(', ')}</span>
                           </div>
-                          <div className="text-slate-300 text-[11px]">
+                          <div className="text-slate-300 text-xs">
                             VPC CIDRs: <span className="text-emerald-400 font-mono">{env.vpcNetworkCIDRs.join(', ')}</span>
                           </div>
-                          <div className="text-slate-400 text-[10px] pt-1 border-t border-slate-800">
+                          <div className="text-slate-400 text-xs pt-1 border-t border-slate-800">
                             Data Tier: {env.dataClassificationStored}
                           </div>
                         </div>
@@ -349,7 +349,7 @@ export const LeadAuditorDossierModal: React.FC<LeadAuditorDossierModalProps> = (
                         <div key={idx} className="p-3 rounded-lg bg-slate-900 border border-slate-800 text-xs space-y-1">
                           <div className="flex items-center justify-between">
                             <span className="font-bold text-slate-200">{fac.locationType}</span>
-                            <span className={`px-2 py-0.2 rounded text-[10px] font-bold ${
+                            <span className={`px-2 py-0.2 rounded text-xs font-bold ${
                               fac.physicalScopeStatus === 'IN_SCOPE'
                                 ? 'bg-emerald-950 text-emerald-300 border border-emerald-800'
                                 : 'bg-slate-800 text-slate-300 border border-slate-700'
@@ -357,8 +357,8 @@ export const LeadAuditorDossierModal: React.FC<LeadAuditorDossierModalProps> = (
                               {fac.physicalScopeStatus}
                             </span>
                           </div>
-                          <p className="text-[11px] text-slate-300">{fac.addressOrModel}</p>
-                          <p className="text-[10px] text-slate-400">Controls: {fac.perimeterControls}</p>
+                          <p className="text-xs text-slate-300">{fac.addressOrModel}</p>
+                          <p className="text-xs text-slate-400">Controls: {fac.perimeterControls}</p>
                         </div>
                       ))}
                     </div>
@@ -375,7 +375,7 @@ export const LeadAuditorDossierModal: React.FC<LeadAuditorDossierModalProps> = (
                       Clause 4.3 & 6.1.3 d) Permissible Annex A Exclusions Dossier
                     </span>
                   </div>
-                  <span className="text-[10px] text-amber-300/80">
+                  <span className="text-xs text-amber-300/80">
                     Auditor-Defensible Statutory Rationales
                   </span>
                 </div>
@@ -385,12 +385,12 @@ export const LeadAuditorDossierModal: React.FC<LeadAuditorDossierModalProps> = (
                     <div key={idx} className="p-3 rounded-lg bg-slate-900 border border-amber-900/30 text-xs space-y-1.5">
                       <div className="flex items-center justify-between">
                         <span className="font-mono font-bold text-amber-300">{ex.annexAControl}: {ex.controlTitle}</span>
-                        <span className="text-[10px] text-slate-400 bg-slate-800 px-2 py-0.5 rounded">{ex.theme}</span>
+                        <span className="text-xs text-slate-400 bg-slate-800 px-2 py-0.5 rounded">{ex.theme}</span>
                       </div>
-                      <p className="text-slate-300 text-[11px] leading-relaxed">
+                      <p className="text-slate-300 text-xs leading-relaxed">
                         <strong className="text-amber-200">Justification: </strong>{ex.technicalJustification}
                       </p>
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-400 pt-1 border-t border-slate-800">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 pt-1 border-t border-slate-800">
                         <div>Compensating Control: <span className="text-emerald-400 font-mono">{ex.compensatingControl}</span></div>
                         <div className="text-sky-300 font-medium">Auditor Acceptance: {ex.auditorAcceptanceRationale}</div>
                       </div>
@@ -407,29 +407,29 @@ export const LeadAuditorDossierModal: React.FC<LeadAuditorDossierModalProps> = (
               {/* SoA Metrics Ribbon */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                  <div className="text-[10px] uppercase font-bold text-slate-400">Total Annex A Controls</div>
+                  <div className="text-xs uppercase font-bold text-slate-400">Total Annex A Controls</div>
                   <div className="text-xl font-mono font-bold text-white">{soaRows.length}</div>
-                  <div className="text-[10px] text-slate-500">ISO/IEC 27001:2022</div>
+                  <div className="text-xs text-slate-500">ISO/IEC 27001:2022</div>
                 </div>
 
                 <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                  <div className="text-[10px] uppercase font-bold text-slate-400">In-Scope (Applicable)</div>
+                  <div className="text-xs uppercase font-bold text-slate-400">In-Scope (Applicable)</div>
                   <div className="text-xl font-mono font-bold text-emerald-400">{applicableCount}</div>
-                  <div className="text-[10px] text-slate-500">Active safeguards</div>
+                  <div className="text-xs text-slate-500">Active safeguards</div>
                 </div>
 
                 <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                  <div className="text-[10px] uppercase font-bold text-slate-400">Justified Excluded</div>
+                  <div className="text-xs uppercase font-bold text-slate-400">Justified Excluded</div>
                   <div className="text-xl font-mono font-bold text-amber-400">{excludedCount}</div>
-                  <div className="text-[10px] text-slate-500">Defensible rationales</div>
+                  <div className="text-xs text-slate-500">Defensible rationales</div>
                 </div>
 
                 <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                  <div className="text-[10px] uppercase font-bold text-slate-400">Implementation Readiness</div>
+                  <div className="text-xs uppercase font-bold text-slate-400">Implementation Readiness</div>
                   <div className="text-xl font-mono font-bold text-sky-400">
                     {Math.round((implementedCount / applicableCount) * 100)}%
                   </div>
-                  <div className="text-[10px] text-slate-500">{implementedCount} fully verified</div>
+                  <div className="text-xs text-slate-500">{implementedCount} fully verified</div>
                 </div>
               </div>
 
@@ -465,7 +465,7 @@ export const LeadAuditorDossierModal: React.FC<LeadAuditorDossierModalProps> = (
               {/* 6-Column Lead Auditor SoA Table */}
               <div className="overflow-x-auto rounded-xl border border-slate-800">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-950 text-[10px] uppercase font-bold text-slate-400 border-b border-slate-800">
+                  <thead className="bg-slate-950 text-xs uppercase font-bold text-slate-400 border-b border-slate-800">
                     <tr>
                       <th className="p-3">1. Control Code & Title</th>
                       <th className="p-3 text-center">2. Status</th>
@@ -485,19 +485,19 @@ export const LeadAuditorDossierModal: React.FC<LeadAuditorDossierModalProps> = (
                               {row.controlCode}
                             </span>
                             {row.isNewIn2022 && (
-                              <span className="text-[9px] font-bold text-purple-300 bg-purple-950 border border-purple-800 px-1 rounded">
+                              <span className="text-xs font-bold text-purple-300 bg-purple-950 border border-purple-800 px-1 rounded">
                                 NEW 2022
                               </span>
                             )}
                           </div>
                           <div className="font-semibold text-white text-xs">{row.title}</div>
-                          <div className="text-[10px] text-slate-400">{row.theme} Controls</div>
+                          <div className="text-xs text-slate-400">{row.theme} Controls</div>
                         </td>
 
                         {/* 2. Applicability Status */}
                         <td className="p-3 text-center">
                           <span
-                            className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                            className={`px-2 py-0.5 rounded-full text-xs font-bold border ${
                               row.applicable
                                 ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                                 : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
@@ -509,10 +509,10 @@ export const LeadAuditorDossierModal: React.FC<LeadAuditorDossierModalProps> = (
 
                         {/* 3. Two-Tier Justification */}
                         <td className="p-3 space-y-1">
-                          <p className="text-[11px] text-slate-300 leading-relaxed">
+                          <p className="text-xs text-slate-300 leading-relaxed">
                             {row.justification}
                           </p>
-                          <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-slate-400">
+                          <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-400">
                             <span className="text-slate-500">Risks:</span>
                             {row.linkedRiskIds.map(rId => (
                               <span key={rId} className="font-mono text-sky-400 bg-sky-950/80 px-1 rounded border border-sky-800/60">
@@ -525,7 +525,7 @@ export const LeadAuditorDossierModal: React.FC<LeadAuditorDossierModalProps> = (
                         {/* 4. Implementation Status */}
                         <td className="p-3 text-center">
                           <span
-                            className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                            className={`px-2 py-0.5 rounded-full text-xs font-bold border ${
                               row.implementationStatus === 'Implemented'
                                 ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                                 : row.implementationStatus === 'Partially Implemented'
@@ -539,20 +539,20 @@ export const LeadAuditorDossierModal: React.FC<LeadAuditorDossierModalProps> = (
 
                         {/* 5. Governing Policy / SOP */}
                         <td className="p-3">
-                          <span className="font-mono text-[11px] text-indigo-300 bg-slate-950 px-2 py-1 rounded border border-slate-800 block">
+                          <span className="font-mono text-xs text-indigo-300 bg-slate-950 px-2 py-1 rounded border border-slate-800 block">
                             {row.governingPolicyOrSOP}
                           </span>
                         </td>
 
                         {/* 6. Auditable Evidence Record */}
                         <td className="p-3 space-y-1">
-                          <div className="font-mono text-[11px] text-emerald-400 flex items-center space-x-1">
+                          <div className="font-mono text-xs text-emerald-400 flex items-center space-x-1">
                             <FileText className="w-3 h-3 text-emerald-400 shrink-0" />
                             <span className="truncate max-w-[160px]" title={row.auditableEvidenceArtifact}>
                               {row.auditableEvidenceArtifact}
                             </span>
                           </div>
-                          <span className="text-[9px] uppercase font-semibold text-slate-400 bg-slate-950 px-1 py-0.2 rounded border border-slate-800">
+                          <span className="text-xs uppercase font-semibold text-slate-400 bg-slate-950 px-1 py-0.2 rounded border border-slate-800">
                             {row.verificationMethod}
                           </span>
                         </td>
@@ -579,9 +579,9 @@ export const LeadAuditorDossierModal: React.FC<LeadAuditorDossierModalProps> = (
                         : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200'
                     }`}
                   >
-                    <div className="font-mono text-[10px] font-bold text-indigo-400">{sop.sopCode}</div>
+                    <div className="font-mono text-xs font-bold text-indigo-400">{sop.sopCode}</div>
                     <div className="font-bold text-xs line-clamp-1 text-white">{sop.title}</div>
-                    <div className="text-[10px] text-slate-500 mt-1">{sop.clauseOrAnnexA.split('&')[0]}</div>
+                    <div className="text-xs text-slate-500 mt-1">{sop.clauseOrAnnexA.split('&')[0]}</div>
                   </button>
                 ))}
               </div>
@@ -604,11 +604,11 @@ export const LeadAuditorDossierModal: React.FC<LeadAuditorDossierModalProps> = (
 
                   <div className="flex flex-wrap items-center gap-3 text-xs">
                     <div className="p-2 rounded-lg bg-slate-900 border border-slate-800">
-                      <div className="text-[10px] text-slate-400 uppercase">Process Owner</div>
+                      <div className="text-xs text-slate-400 uppercase">Process Owner</div>
                       <div className="font-semibold text-white">{selectedSop.processOwner}</div>
                     </div>
                     <div className="p-2 rounded-lg bg-slate-900 border border-slate-800">
-                      <div className="text-[10px] text-slate-400 uppercase">Target SLA Duration</div>
+                      <div className="text-xs text-slate-400 uppercase">Target SLA Duration</div>
                       <div className="font-mono font-bold text-emerald-400">{selectedSop.maxSlaDuration}</div>
                     </div>
                   </div>
@@ -617,10 +617,10 @@ export const LeadAuditorDossierModal: React.FC<LeadAuditorDossierModalProps> = (
                 {/* Tooling Stack & Triggers */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                   <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-                    <span className="font-bold text-slate-300 uppercase text-[10px]">Operational Tooling Stack:</span>
+                    <span className="font-bold text-slate-300 uppercase text-xs">Operational Tooling Stack:</span>
                     <div className="flex flex-wrap gap-1.5 pt-1">
                       {selectedSop.toolingStack.map(t => (
-                        <span key={t} className="px-2 py-0.5 rounded bg-slate-950 text-indigo-300 text-[11px] font-mono border border-slate-800">
+                        <span key={t} className="px-2 py-0.5 rounded bg-slate-950 text-indigo-300 text-xs font-mono border border-slate-800">
                           {t}
                         </span>
                       ))}
@@ -628,8 +628,8 @@ export const LeadAuditorDossierModal: React.FC<LeadAuditorDossierModalProps> = (
                   </div>
 
                   <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-                    <span className="font-bold text-amber-400 uppercase text-[10px]">Operational Initiation Trigger:</span>
-                    <p className="text-slate-300 text-[11px]">{selectedSop.triggerCondition}</p>
+                    <span className="font-bold text-amber-400 uppercase text-xs">Operational Initiation Trigger:</span>
+                    <p className="text-slate-300 text-xs">{selectedSop.triggerCondition}</p>
                   </div>
                 </div>
 
@@ -639,7 +639,7 @@ export const LeadAuditorDossierModal: React.FC<LeadAuditorDossierModalProps> = (
                     <h4 className="text-xs font-bold uppercase tracking-wider text-slate-300">
                       Step-by-Step Operational Runbook & Audit Artifact Sequence
                     </h4>
-                    <span className="text-[10px] text-slate-400">
+                    <span className="text-xs text-slate-400">
                       Mandatory Four-Eyes Gates & Generated Artifacts
                     </span>
                   </div>
@@ -656,13 +656,13 @@ export const LeadAuditorDossierModal: React.FC<LeadAuditorDossierModalProps> = (
                               {step.stepNumber}
                             </span>
                             <span className="font-bold text-white text-xs">{step.actionName}</span>
-                            <span className="text-[10px] text-slate-400 bg-slate-800 px-2 py-0.5 rounded">
+                            <span className="text-xs text-slate-400 bg-slate-800 px-2 py-0.5 rounded">
                               Role: {step.performerRole}
                             </span>
                           </div>
 
                           {step.dualControlApprovalRequired && (
-                            <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-950 text-purple-300 border border-purple-800 flex items-center space-x-1">
+                            <span className="px-2 py-0.5 rounded text-xs font-bold bg-purple-950 text-purple-300 border border-purple-800 flex items-center space-x-1">
                               <Lock className="w-3 h-3" />
                               <span>Dual Control (Four-Eyes Approval Required)</span>
                             </span>
@@ -673,17 +673,17 @@ export const LeadAuditorDossierModal: React.FC<LeadAuditorDossierModalProps> = (
                           {step.detailedAction}
                         </p>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 border-t border-slate-800/80 text-[11px]">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 border-t border-slate-800/80 text-xs">
                           <div className="space-y-0.5">
-                            <span className="text-[10px] text-slate-400 uppercase font-semibold">Command / Portal Workflow:</span>
-                            <div className="font-mono text-sky-300 bg-slate-950 p-1.5 rounded border border-slate-800 text-[10px] truncate">
+                            <span className="text-xs text-slate-400 uppercase font-semibold">Command / Portal Workflow:</span>
+                            <div className="font-mono text-sky-300 bg-slate-950 p-1.5 rounded border border-slate-800 text-xs truncate">
                               {step.toolingCommandsOrPortal}
                             </div>
                           </div>
 
                           <div className="space-y-0.5">
-                            <span className="text-[10px] text-emerald-400 uppercase font-semibold">Required Auditor Proof Record:</span>
-                            <div className="font-mono text-emerald-300 bg-slate-950 p-1.5 rounded border border-emerald-950/80 text-[10px] flex items-center space-x-1">
+                            <span className="text-xs text-emerald-400 uppercase font-semibold">Required Auditor Proof Record:</span>
+                            <div className="font-mono text-emerald-300 bg-slate-950 p-1.5 rounded border border-emerald-950/80 text-xs flex items-center space-x-1">
                               <FileText className="w-3 h-3 text-emerald-400 shrink-0" />
                               <span>{step.requiredOutputArtifact}</span>
                             </div>
@@ -700,7 +700,7 @@ export const LeadAuditorDossierModal: React.FC<LeadAuditorDossierModalProps> = (
                     <strong className="text-slate-300">Auditor Testing Protocol: </strong>
                     {selectedSop.auditSamplingProcedure}
                   </div>
-                  <div className="text-[10px] font-mono text-indigo-300 shrink-0 ml-3">
+                  <div className="text-xs font-mono text-indigo-300 shrink-0 ml-3">
                     Retention: {selectedSop.recordRetentionYears} Years
                   </div>
                 </div>
@@ -714,7 +714,7 @@ export const LeadAuditorDossierModal: React.FC<LeadAuditorDossierModalProps> = (
               <div className="p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
                   <div>
-                    <div className="text-[10px] uppercase font-bold text-indigo-400 tracking-wider">
+                    <div className="text-xs uppercase font-bold text-indigo-400 tracking-wider">
                       Executive Governance Code: {ismsManual.documentCode}
                     </div>
                     <h3 className="text-base font-bold text-white">{ismsManual.title}</h3>
@@ -724,27 +724,27 @@ export const LeadAuditorDossierModal: React.FC<LeadAuditorDossierModalProps> = (
                     <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 font-bold">
                       {ismsManual.version}
                     </span>
-                    <div className="text-[10px] text-slate-500 mt-1">Approved by: {ismsManual.approvedBy}</div>
+                    <div className="text-xs text-slate-500 mt-1">Approved by: {ismsManual.approvedBy}</div>
                   </div>
                 </div>
 
                 {/* PDCA Visual Flow Ribbon */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
                   <div className="p-3 rounded-xl bg-slate-900 border border-indigo-500/40 space-y-1">
-                    <span className="font-bold text-indigo-400 uppercase text-[10px]">PLAN (Clauses 4, 5, 6)</span>
-                    <p className="text-[11px] text-slate-300">Context, Objectives, 5x5 Risk Assessment & SoA</p>
+                    <span className="font-bold text-indigo-400 uppercase text-xs">PLAN (Clauses 4, 5, 6)</span>
+                    <p className="text-xs text-slate-300">Context, Objectives, 5x5 Risk Assessment & SoA</p>
                   </div>
                   <div className="p-3 rounded-xl bg-slate-900 border border-sky-500/40 space-y-1">
-                    <span className="font-bold text-sky-400 uppercase text-[10px]">DO (Clauses 7, 8)</span>
-                    <p className="text-[11px] text-slate-300">Operational Runbooks, Awareness, 93 Safeguards</p>
+                    <span className="font-bold text-sky-400 uppercase text-xs">DO (Clauses 7, 8)</span>
+                    <p className="text-xs text-slate-300">Operational Runbooks, Awareness, 93 Safeguards</p>
                   </div>
                   <div className="p-3 rounded-xl bg-slate-900 border border-amber-500/40 space-y-1">
-                    <span className="font-bold text-amber-400 uppercase text-[10px]">CHECK (Clause 9)</span>
-                    <p className="text-[11px] text-slate-300">KPI Monitoring, Multi-Year Audit, Bi-Annual MRM</p>
+                    <span className="font-bold text-amber-400 uppercase text-xs">CHECK (Clause 9)</span>
+                    <p className="text-xs text-slate-300">KPI Monitoring, Multi-Year Audit, Bi-Annual MRM</p>
                   </div>
                   <div className="p-3 rounded-xl bg-slate-900 border border-emerald-500/40 space-y-1">
-                    <span className="font-bold text-emerald-400 uppercase text-[10px]">ACT (Clause 10)</span>
-                    <p className="text-[11px] text-slate-300">CAPA Non-Conformities, 5-Whys, Continual Audit</p>
+                    <span className="font-bold text-emerald-400 uppercase text-xs">ACT (Clause 10)</span>
+                    <p className="text-xs text-slate-300">CAPA Non-Conformities, 5-Whys, Continual Audit</p>
                   </div>
                 </div>
 

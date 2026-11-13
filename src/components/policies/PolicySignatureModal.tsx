@@ -86,7 +86,7 @@ export const PolicySignatureModal: React.FC<PolicySignatureModalProps> = ({
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 px-2 py-0.5 rounded bg-emerald-100 border border-emerald-200">
+                <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 px-2 py-0.5 rounded bg-emerald-100 border border-emerald-200">
                   ISO 27001 Cl. 5.1 Management Commitment
                 </span>
                 <span className="text-xs font-mono font-bold text-slate-500">{document.docCode}</span>
@@ -110,11 +110,11 @@ export const PolicySignatureModal: React.FC<PolicySignatureModalProps> = ({
           <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start justify-between gap-3">
             <div>
               <div className="text-xs font-bold text-slate-900">{document.title}</div>
-              <div className="text-[11px] text-slate-500 mt-0.5">
+              <div className="text-xs text-slate-500 mt-0.5">
                 Version: <span className="font-mono font-bold text-emerald-700">v{document.version}</span> • Classification: {document.classification || 'Private (Internal)'}
               </div>
             </div>
-            <div className="flex items-center space-x-1.5 px-2 py-1 rounded bg-emerald-50 border border-emerald-200 text-[10px] font-bold text-emerald-800 shrink-0">
+            <div className="flex items-center space-x-1.5 px-2 py-1 rounded bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800 shrink-0">
               <Lock className="w-3 h-3 text-emerald-600" />
               <span>SHA-256 HMAC Sealed</span>
             </div>
@@ -201,7 +201,7 @@ export const PolicySignatureModal: React.FC<PolicySignatureModalProps> = ({
               <Award className="w-4 h-4 text-emerald-700" />
               <span>Formal Auditor Compliance Attestation Declaration</span>
             </div>
-            <p className="text-[11px] text-slate-600 leading-relaxed">
+            <p className="text-xs text-slate-600 leading-relaxed">
               "I hereby attest and certify that this policy has been formally reviewed, validated against ISO/IEC 27001:2022 Clause 5.1/5.2, statutory data privacy guidelines, and organizational mandates. This cryptographic signature serves as immutable evidence of management endorsement for Stage 1 and Stage 2 external certification audits."
             </p>
             <label className="flex items-center space-x-2 pt-1 cursor-pointer select-none">
@@ -224,14 +224,14 @@ export const PolicySignatureModal: React.FC<PolicySignatureModalProps> = ({
               <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
               <div>
                 <p className="font-semibold">Segregation of Duties Warning (ISO 27001 Clause 7.5.2 &amp; A.5.3)</p>
-                <p className="text-[11px] mt-0.5">{sodWarning}</p>
-                <p className="text-[10px] text-amber-700 mt-1 font-mono">Clicking 'Apply Digital Signature' again will record this sign-off with an explicit single-role override in the audit log.</p>
+                <p className="text-xs mt-0.5">{sodWarning}</p>
+                <p className="text-xs text-amber-700 mt-1 font-mono">Clicking 'Apply Digital Signature' again will record this sign-off with an explicit single-role override in the audit log.</p>
               </div>
             </div>
           )}
 
           {/* Tamper Evidence Notice */}
-          <div className="flex items-center space-x-2 text-[11px] text-slate-500">
+          <div className="flex items-center space-x-2 text-xs text-slate-500">
             <Hash className="w-3.5 h-3.5 text-slate-400" />
             <span>
               Applying this signature generates a real SHA-256 digital seal tied to the document's content and authenticated actor.

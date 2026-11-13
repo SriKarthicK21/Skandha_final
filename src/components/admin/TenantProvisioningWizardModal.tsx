@@ -218,7 +218,7 @@ export const TenantProvisioningWizardModal: React.FC<TenantProvisioningWizardMod
                   : 'bg-slate-800/40 text-slate-400 hover:text-slate-200'
               }`}
             >
-              <span className="w-4 h-4 rounded-full bg-slate-700/80 flex items-center justify-center text-[10px]">
+              <span className="w-4 h-4 rounded-full bg-slate-700/80 flex items-center justify-center text-xs">
                 {s.n}
               </span>
               <span>{s.title}</span>
@@ -313,7 +313,7 @@ export const TenantProvisioningWizardModal: React.FC<TenantProvisioningWizardMod
                     <p className="text-xs text-slate-400 mb-2">{r.dataResidencyLaw}</p>
                     <div className="flex flex-wrap gap-1">
                       {r.complianceBadges.map(b => (
-                        <span key={b} className="text-[10px] bg-slate-700/50 text-slate-300 px-1.5 py-0.5 rounded">
+                        <span key={b} className="text-xs bg-slate-700/50 text-slate-300 px-1.5 py-0.5 rounded">
                           {b}
                         </span>
                       ))}
@@ -349,7 +349,7 @@ export const TenantProvisioningWizardModal: React.FC<TenantProvisioningWizardMod
                         <h4 className="text-base font-bold text-white mt-1">
                           {t === 'APEX_GLOBAL' ? '$48k/yr' : t === 'ENTERPRISE' ? '$36k/yr' : t === 'GROWTH' ? '$24k/yr' : '$12k/yr'}
                         </h4>
-                        <ul className="text-[11px] text-slate-400 space-y-1.5 mt-3">
+                        <ul className="text-xs text-slate-400 space-y-1.5 mt-3">
                           <li>• Frameworks: {ent.maxFrameworks === -1 ? 'Unlimited' : ent.maxFrameworks}</li>
                           <li>• User Seats: {ent.maxUsers === -1 ? 'Unlimited' : ent.maxUsers}</li>
                           <li>• Vault Storage: {ent.storageQuotaGb} GB</li>
@@ -357,7 +357,7 @@ export const TenantProvisioningWizardModal: React.FC<TenantProvisioningWizardMod
                         </ul>
                       </div>
                       {tier === t && (
-                        <div className="mt-3 flex items-center gap-1 text-[11px] text-blue-400 font-medium">
+                        <div className="mt-3 flex items-center gap-1 text-xs text-blue-400 font-medium">
                           <CheckCircle2 className="w-3.5 h-3.5" /> Selected Tier
                         </div>
                       )}

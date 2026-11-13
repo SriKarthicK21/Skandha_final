@@ -255,13 +255,13 @@ export const CommandCenterKeyMetrics: React.FC<CommandCenterKeyMetricsProps> = (
               <h2 className={`text-sm font-bold tracking-tight ${isLight ? 'text-slate-900' : 'text-[#FFFFFF]'}`}>
                 Key Metric Widgets
               </h2>
-              <span className={`text-[10px] font-mono px-2 py-0.5 rounded border ${
+              <span className={`text-xs font-mono px-2 py-0.5 rounded border ${
                 isLight ? 'bg-slate-100 text-slate-700 border-slate-300 font-semibold' : 'bg-[#111A2C] text-[#A7B0C0] border-[#1B2639]'
               }`}>
                 {visibleWidgets.length} Active
               </span>
             </div>
-            <p className={`text-[11px] hidden sm:block ${isLight ? 'text-slate-500' : 'text-[#7F8BA3]'}`}>
+            <p className={`text-xs hidden sm:block ${isLight ? 'text-slate-500' : 'text-[#7F8BA3]'}`}>
               Drag handles to rearrange order, or use the size toggle (1x, 2x, 3x) to customize widget prominence.
             </p>
           </div>
@@ -271,7 +271,7 @@ export const CommandCenterKeyMetrics: React.FC<CommandCenterKeyMetricsProps> = (
             <div className={`hidden xl:flex items-center space-x-1.5 px-2.5 py-1 rounded-lg border text-xs ${
               isLight ? 'bg-amber-50 border-amber-300 text-amber-900' : 'bg-amber-500/10 border-amber-500/30 text-amber-300'
             }`}>
-              <span className="text-[10px] uppercase font-bold text-amber-600 dark:text-amber-400">
+              <span className="text-xs uppercase font-bold text-amber-600 dark:text-amber-400">
                 #1 Focus:
               </span>
               <span className="font-semibold truncate max-w-[140px] text-slate-900 dark:text-[#F8FAFC]">
@@ -285,7 +285,7 @@ export const CommandCenterKeyMetrics: React.FC<CommandCenterKeyMetricsProps> = (
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           {/* Priority Areas Presets */}
           <div className="flex flex-wrap items-center gap-1">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1 hidden sm:inline">
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1 hidden sm:inline">
               Priority Focus:
             </span>
 

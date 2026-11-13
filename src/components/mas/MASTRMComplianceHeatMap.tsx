@@ -549,7 +549,7 @@ export const MASTRMComplianceHeatMap: React.FC = () => {
                   <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
                   MAS TRM Guidelines 2021/2026 &bull; Multi-Framework Risk Engine
                 </span>
-                <span className="text-[11px] text-slate-400 font-mono">
+                <span className="text-xs text-slate-400 font-mono">
                   14 Operational Domains &bull; Notice 644 / Notice 655
                 </span>
               </div>
@@ -567,21 +567,21 @@ export const MASTRMComplianceHeatMap: React.FC = () => {
                 <span className="text-indigo-300 font-bold text-sm block leading-tight font-mono">
                   {totalMappedTechRisks} / {tenantRisks.length}
                 </span>
-                <span className="text-[10px] text-slate-400">Tech Risks Mapped</span>
+                <span className="text-xs text-slate-400">Tech Risks Mapped</span>
               </div>
 
               <div className="px-3.5 py-2 rounded-xl bg-gradient-to-br from-orange-950/70 to-slate-950 border border-orange-500/30 text-xs shadow-xs">
                 <span className="text-orange-300 font-bold text-sm block leading-tight font-mono">
                   {masEnterpriseRiskProfile.overallExposureScore} / 100
                 </span>
-                <span className="text-[10px] text-slate-400">Enterprise Exposure Index</span>
+                <span className="text-xs text-slate-400">Enterprise Exposure Index</span>
               </div>
 
               <div className="px-3.5 py-2 rounded-xl bg-gradient-to-br from-rose-950/70 to-slate-950 border border-rose-500/30 text-xs shadow-xs">
                 <span className="text-rose-300 font-bold text-sm block leading-tight font-mono">
                   {criticalExposureCount + highExposureCount} Domains
                 </span>
-                <span className="text-[10px] text-slate-400">Elevated Exposure</span>
+                <span className="text-xs text-slate-400">Elevated Exposure</span>
               </div>
             </div>
           </div>
@@ -678,7 +678,7 @@ export const MASTRMComplianceHeatMap: React.FC = () => {
           {/* Quick Filter Row */}
           <div className="flex flex-wrap items-center justify-between gap-3 mt-3 pt-3 border-t border-slate-800/60">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-[11px] text-slate-400 font-medium flex items-center gap-1">
+              <span className="text-xs text-slate-400 font-medium flex items-center gap-1">
                 <Filter className="w-3 h-3 text-slate-500" />
                 Filter:
               </span>
@@ -756,41 +756,41 @@ export const MASTRMComplianceHeatMap: React.FC = () => {
             {/* Dynamic Legend based on Metric */}
             <div className="flex items-center justify-between text-xs bg-slate-950/90 p-3.5 rounded-xl border border-slate-800 shadow-sm flex-wrap gap-3">
               <div className="flex items-center gap-3 flex-wrap">
-                <span className="text-slate-400 text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5">
+                <span className="text-slate-400 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
                   <Sparkles className="w-3 h-3 text-indigo-400" />
                   {metricType === 'exposure' ? 'MAS Exposure Tiers:' : 'Compliance Posture:'}
                 </span>
 
                 {metricType === 'exposure' ? (
                   <>
-                    <div className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-rose-950/70 border border-rose-500/40 text-rose-300 text-[11px] font-medium">
+                    <div className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-rose-950/70 border border-rose-500/40 text-rose-300 text-xs font-medium">
                       <span className="w-2 h-2 rounded-full bg-rose-400 shadow-[0_0_8px_rgba(244,63,94,0.8)]" />
                       <span>&ge;70 Critical Exposure</span>
                     </div>
-                    <div className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-orange-950/70 border border-orange-500/40 text-orange-300 text-[11px] font-medium">
+                    <div className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-orange-950/70 border border-orange-500/40 text-orange-300 text-xs font-medium">
                       <span className="w-2 h-2 rounded-full bg-orange-400 shadow-[0_0_8px_rgba(249,115,22,0.8)]" />
                       <span>45 - 69 High Exposure</span>
                     </div>
-                    <div className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-amber-950/60 border border-amber-500/30 text-amber-300 text-[11px] font-medium">
+                    <div className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-amber-950/60 border border-amber-500/30 text-amber-300 text-xs font-medium">
                       <span className="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(234,179,8,0.8)]" />
                       <span>20 - 44 Medium Exposure</span>
                     </div>
-                    <div className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 text-[11px] font-medium">
+                    <div className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 text-xs font-medium">
                       <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
                       <span>&lt;20 Controlled</span>
                     </div>
                   </>
                 ) : (
                   <>
-                    <div className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 text-[11px] font-medium">
+                    <div className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 text-xs font-medium">
                       <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
                       <span>&ge; 85% Optimal</span>
                     </div>
-                    <div className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-amber-950/60 border border-amber-500/30 text-amber-300 text-[11px] font-medium">
+                    <div className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-amber-950/60 border border-amber-500/30 text-amber-300 text-xs font-medium">
                       <span className="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.8)]" />
                       <span>70% - 84% Watchlist</span>
                     </div>
-                    <div className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-rose-950/60 border border-rose-500/35 text-rose-300 text-[11px] font-medium">
+                    <div className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-rose-950/60 border border-rose-500/35 text-rose-300 text-xs font-medium">
                       <span className="w-2 h-2 rounded-full bg-rose-400 shadow-[0_0_8px_rgba(244,63,94,0.8)]" />
                       <span>&lt; 70% Statutory Risk</span>
                     </div>
@@ -798,7 +798,7 @@ export const MASTRMComplianceHeatMap: React.FC = () => {
                 )}
               </div>
 
-              <span className="text-slate-400 text-[11px]">
+              <span className="text-slate-400 text-xs">
                 Active: <strong className="text-white">Domain {activeDomain?.domainNumber || 'N/A'}</strong>
               </span>
             </div>
@@ -838,18 +838,18 @@ export const MASTRMComplianceHeatMap: React.FC = () => {
                               <span className="font-mono text-indigo-400 font-bold">
                                 Domain {item.domainNumber}
                               </span>
-                              <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${color.bg} ${color.text} border ${color.border}`}>
+                              <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${color.bg} ${color.text} border ${color.border}`}>
                                 {metricType === 'exposure' ? `${item.exposureScore} Exposure` : `${item.effectiveScore}%`}
                               </span>
                             </div>
                             <div className="text-white font-bold">{item.shortName}</div>
-                            <div className="text-slate-300 text-[11px] grid grid-cols-2 gap-2 pt-1 font-mono">
+                            <div className="text-slate-300 text-xs grid grid-cols-2 gap-2 pt-1 font-mono">
                               <div>Compliance: <strong className="text-white">{item.score}%</strong></div>
                               <div>Tech Exposure: <strong className="text-orange-300">{item.exposureScore}/100</strong></div>
                               <div>Mapped Risks: <strong className="text-amber-300">{item.mappedRisks.length}</strong></div>
                               <div>Statutory Gaps: <strong className="text-rose-300">{item.gapCount}</strong></div>
                             </div>
-                            <div className="text-slate-400 text-[10px] pt-1 border-t border-slate-800/80">
+                            <div className="text-slate-400 text-xs pt-1 border-t border-slate-800/80">
                               Click tile to inspect mapped Technology Risks &amp; statutory requirements.
                             </div>
                           </div>
@@ -904,7 +904,7 @@ export const MASTRMComplianceHeatMap: React.FC = () => {
                               {metricType === 'exposure' ? `Risk Exposure: ${item.exposureScore}/100` : `Compliance: ${item.score}%`}
                             </div>
                             <div className={color.text}>{color.label}</div>
-                            <div className="text-slate-400 text-[10px]">
+                            <div className="text-slate-400 text-xs">
                               {item.mappedRisks.length} mapped risk(s) &bull; {item.gapCount} gap(s)
                             </div>
                           </div>
@@ -970,7 +970,7 @@ export const MASTRMComplianceHeatMap: React.FC = () => {
                         <span className="font-mono font-bold text-indigo-300 text-xs">
                           {item.domainNumber}
                         </span>
-                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${color.bg} ${color.text} border ${color.border}`}>
+                        <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${color.bg} ${color.text} border ${color.border}`}>
                           {metricType === 'exposure' ? `${item.exposureScore} Exp` : `${item.effectiveScore}%`}
                         </span>
                       </div>
@@ -979,17 +979,17 @@ export const MASTRMComplianceHeatMap: React.FC = () => {
                         <h4 className="font-semibold text-white text-xs leading-snug line-clamp-2">
                           {item.shortName}
                         </h4>
-                        <span className="text-[10px] text-slate-400 block pt-0.5">
+                        <span className="text-xs text-slate-400 block pt-0.5">
                           {item.totalReqs} Controls &bull; {item.mappedRisks.length} Tech Risks
                         </span>
                       </div>
 
-                      <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[10px]">
+                      <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs">
                         <span className={item.exposureScore >= 45 ? 'text-orange-400 font-semibold' : 'text-emerald-400'}>
                           {item.exposureMetrics.exposureTier.replace(/_/g, ' ')}
                         </span>
                         {item.criticality === 'CRITICAL' && (
-                          <span className="px-1.5 py-0.5 rounded bg-rose-950/80 text-rose-300 text-[9px] font-mono font-bold border border-rose-800/50">
+                          <span className="px-1.5 py-0.5 rounded bg-rose-950/80 text-rose-300 text-xs font-mono font-bold border border-rose-800/50">
                             CRIT
                           </span>
                         )}
@@ -1001,7 +1001,7 @@ export const MASTRMComplianceHeatMap: React.FC = () => {
             )}
 
             {/* Quick Explanatory Footer */}
-            <div className="text-[11px] text-slate-400 flex items-center justify-between pt-1">
+            <div className="text-xs text-slate-400 flex items-center justify-between pt-1">
               <span>
                 Risk Engine calculates exposure based on mapped Technology Risks, Notice 644/655 statutory weighting &amp; treatment statuses.
               </span>
@@ -1043,14 +1043,14 @@ export const MASTRMComplianceHeatMap: React.FC = () => {
 
                   {/* Exposure & Compliance Dual KPI Metric Strip */}
                   <div className="grid grid-cols-2 gap-2 pt-2">
-                    <div className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-[11px]">
-                      <span className="text-slate-400 block text-[10px]">Exposure Tier</span>
+                    <div className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-xs">
+                      <span className="text-slate-400 block text-xs">Exposure Tier</span>
                       <strong className={activeDomain.exposureScore >= 45 ? 'text-rose-300 font-bold' : 'text-emerald-300 font-bold'}>
                         {activeDomain.exposureMetrics.exposureTier.replace(/_/g, ' ')}
                       </strong>
                     </div>
-                    <div className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-[11px]">
-                      <span className="text-slate-400 block text-[10px]">Residual Inherent Spread</span>
+                    <div className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-xs">
+                      <span className="text-slate-400 block text-xs">Residual Inherent Spread</span>
                       <strong className="text-white font-mono">
                         Res: {activeDomain.exposureMetrics.avgResidualScore} / Max: {activeDomain.exposureMetrics.maxInherentScore}
                       </strong>
@@ -1089,7 +1089,7 @@ export const MASTRMComplianceHeatMap: React.FC = () => {
                   <div className="space-y-3">
                     {/* Fast Risk Mapping Dropdown Form */}
                     <form onSubmit={handleCreateMapping} className="p-3 bg-slate-900/90 border border-indigo-900/40 rounded-xl space-y-2.5">
-                      <div className="flex items-center justify-between text-[11px] font-bold text-indigo-300">
+                      <div className="flex items-center justify-between text-xs font-bold text-indigo-300">
                         <span className="flex items-center gap-1">
                           <LinkIcon className="w-3 h-3 text-indigo-400" />
                           Map Existing Tech Risk to Domain {activeDomain.domainNumber}
@@ -1097,7 +1097,7 @@ export const MASTRMComplianceHeatMap: React.FC = () => {
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="text-[10px] text-slate-400 block">1. Select Technology Risk</label>
+                        <label className="text-xs text-slate-400 block">1. Select Technology Risk</label>
                         <select
                           value={selectedRiskToMap}
                           onChange={(e) => setSelectedRiskToMap(e.target.value)}
@@ -1113,7 +1113,7 @@ export const MASTRMComplianceHeatMap: React.FC = () => {
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="text-[10px] text-slate-400 block">2. Target MAS TRM Requirement ID</label>
+                        <label className="text-xs text-slate-400 block">2. Target MAS TRM Requirement ID</label>
                         <select
                           value={selectedReqToMap}
                           onChange={(e) => setSelectedReqToMap(e.target.value)}
@@ -1144,7 +1144,7 @@ export const MASTRMComplianceHeatMap: React.FC = () => {
                         <div className="p-4 bg-slate-950/60 border border-slate-800 rounded-xl text-center space-y-1">
                           <CheckCircle2 className="w-5 h-5 text-emerald-400 mx-auto" />
                           <p className="text-xs font-semibold text-slate-300">No Active Risks Mapped</p>
-                          <p className="text-[11px] text-slate-500">
+                          <p className="text-xs text-slate-500">
                             Use the selector above to link existing technology risks to Domain {activeDomain.domainNumber}.
                           </p>
                         </div>
@@ -1161,14 +1161,14 @@ export const MASTRMComplianceHeatMap: React.FC = () => {
                             >
                               <div className="flex items-start justify-between gap-1">
                                 <div className="flex items-center gap-1.5 flex-wrap">
-                                  <span className="px-1.5 py-0.5 rounded bg-slate-800 text-sky-300 font-mono font-bold text-[10px] border border-slate-700">
+                                  <span className="px-1.5 py-0.5 rounded bg-slate-800 text-sky-300 font-mono font-bold text-xs border border-slate-700">
                                     {rsk.riskCode}
                                   </span>
-                                  <span className="px-1.5 py-0.5 rounded bg-slate-950 text-slate-300 text-[10px]">
+                                  <span className="px-1.5 py-0.5 rounded bg-slate-950 text-slate-300 text-xs">
                                     {rsk.category}
                                   </span>
                                 </div>
-                                <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                                <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${
                                   rsk.residualScore >= 9 ? 'bg-rose-950 text-rose-300 border border-rose-800' : 'bg-emerald-950 text-emerald-300 border border-emerald-800'
                                 }`}>
                                   Residual: {rsk.residualScore}
@@ -1181,12 +1181,12 @@ export const MASTRMComplianceHeatMap: React.FC = () => {
 
                               {/* Mapped Requirement ID Badges with Unmap control */}
                               <div className="space-y-1 pt-1 border-t border-slate-800/80">
-                                <span className="text-[10px] text-slate-400 block font-medium">Mapped MAS Requirements:</span>
+                                <span className="text-xs text-slate-400 block font-medium">Mapped MAS Requirements:</span>
                                 <div className="flex flex-wrap gap-1">
                                   {mappedReqs.map(reqId => (
                                     <span
                                       key={reqId}
-                                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-950 text-indigo-300 border border-indigo-800 font-mono text-[10px]"
+                                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-950 text-indigo-300 border border-indigo-800 font-mono text-xs"
                                     >
                                       <span>{reqId}</span>
                                       <button
@@ -1216,7 +1216,7 @@ export const MASTRMComplianceHeatMap: React.FC = () => {
                       <div className="p-4 bg-emerald-950/20 border border-emerald-800/40 rounded-xl text-center space-y-1.5">
                         <CheckCircle2 className="w-6 h-6 text-emerald-400 mx-auto" />
                         <p className="text-xs font-bold text-emerald-300">All Requirements Met</p>
-                        <p className="text-[11px] text-slate-400">
+                        <p className="text-xs text-slate-400">
                           Zero statutory non-conformities identified in Domain {activeDomain.domainNumber}.
                         </p>
                       </div>
@@ -1227,10 +1227,10 @@ export const MASTRMComplianceHeatMap: React.FC = () => {
                           className="p-3 bg-slate-900/90 border border-slate-800 rounded-xl space-y-1.5 text-xs hover:border-slate-700 transition-colors"
                         >
                           <div className="flex items-start justify-between gap-1">
-                            <span className="px-1.5 py-0.5 rounded bg-slate-800 text-indigo-300 font-mono font-bold text-[10px] border border-slate-700">
+                            <span className="px-1.5 py-0.5 rounded bg-slate-800 text-indigo-300 font-mono font-bold text-xs border border-slate-700">
                               {req.requirementCode}
                             </span>
-                            <span className="px-2 py-0.5 rounded-full bg-amber-950/60 text-amber-300 text-[10px] font-semibold border border-amber-800/40">
+                            <span className="px-2 py-0.5 rounded-full bg-amber-950/60 text-amber-300 text-xs font-semibold border border-amber-800/40">
                               {req.complianceStatus.replace(/_/g, ' ')}
                             </span>
                           </div>
@@ -1240,13 +1240,13 @@ export const MASTRMComplianceHeatMap: React.FC = () => {
                           </h4>
 
                           {req.identifiedGaps && (
-                            <div className="p-2 bg-slate-950 rounded-lg text-[11px] text-amber-200 border border-amber-900/30">
+                            <div className="p-2 bg-slate-950 rounded-lg text-xs text-amber-200 border border-amber-900/30">
                               <strong className="text-amber-400">Gap:</strong> {req.identifiedGaps}
                             </div>
                           )}
 
                           {req.testedSamplesFailedCount > 0 && (
-                            <div className="text-[10px] text-rose-300 flex items-center gap-1">
+                            <div className="text-xs text-rose-300 flex items-center gap-1">
                               <span>Sample Exception:</span>
                               <strong>{req.testedSamplesFailedCount} of {req.testedSamplesCount} tested items failed</strong>
                             </div>

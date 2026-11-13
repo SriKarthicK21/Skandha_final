@@ -172,7 +172,7 @@ export const MASTRMDashboardModule: React.FC = () => {
           {/* Gauge 1: Overall MAS Compliance */}
           <div className="bg-gradient-to-br from-emerald-950/40 via-slate-950/90 to-slate-950 p-4 rounded-xl border border-emerald-500/25 shadow-lg space-y-2 relative overflow-hidden backdrop-blur-md">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] text-slate-400 font-bold uppercase tracking-wider block">
+              <span className="text-xs text-slate-400 font-bold uppercase tracking-wider block">
                 Overall Compliance Score
               </span>
               <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
@@ -187,7 +187,7 @@ export const MASTRMDashboardModule: React.FC = () => {
                 style={{ width: `${overallScore}%` }}
               />
             </div>
-            <span className="text-[10px] text-emerald-400/90 block pt-1 font-medium">
+            <span className="text-xs text-emerald-400/90 block pt-1 font-medium">
               &bull; 10/12 critical controls statutory verified
             </span>
           </div>
@@ -195,20 +195,20 @@ export const MASTRMDashboardModule: React.FC = () => {
           {/* Gauge 2: 1-Hour Incident SLA */}
           <div className="bg-gradient-to-br from-indigo-950/40 via-slate-950/90 to-slate-950 p-4 rounded-xl border border-indigo-500/25 shadow-lg space-y-2 relative overflow-hidden backdrop-blur-md">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] text-slate-400 font-bold uppercase tracking-wider block">
+              <span className="text-xs text-slate-400 font-bold uppercase tracking-wider block">
                 1-Hour MAS SLA Threshold
               </span>
               <span className="w-2 h-2 rounded-full bg-indigo-400 shadow-[0_0_8px_rgba(129,140,248,0.8)]" />
             </div>
             <div className="flex items-baseline gap-2">
               <span className="text-3xl font-extrabold text-indigo-300 font-mono tracking-tight">60 Mins</span>
-              <span className="text-[11px] text-emerald-400 font-mono font-bold">100% COMPLIANT</span>
+              <span className="text-xs text-emerald-400 font-mono font-bold">100% COMPLIANT</span>
             </div>
-            <div className="flex items-center gap-1.5 text-[11px] text-slate-300 pt-0.5">
+            <div className="flex items-center gap-1.5 text-xs text-slate-300 pt-0.5">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
               <span className="truncate">Automated Notification Pipeline Active</span>
             </div>
-            <span className="text-[10px] text-slate-400 block font-mono">
+            <span className="text-xs text-slate-400 block font-mono">
               Drill verified dispatch: 18 mins
             </span>
           </div>
@@ -216,7 +216,7 @@ export const MASTRMDashboardModule: React.FC = () => {
           {/* Gauge 3: Recovery Time & Point Objectives (RTO/RPO) */}
           <div className="bg-gradient-to-br from-amber-950/40 via-slate-950/90 to-slate-950 p-4 rounded-xl border border-amber-500/25 shadow-lg space-y-2 relative overflow-hidden backdrop-blur-md">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] text-slate-400 font-bold uppercase tracking-wider block">
+              <span className="text-xs text-slate-400 font-bold uppercase tracking-wider block">
                 Critical System RTO &amp; RPO
               </span>
               <span className="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.8)]" />
@@ -225,11 +225,11 @@ export const MASTRMDashboardModule: React.FC = () => {
               <span className="text-3xl font-extrabold text-amber-300 font-mono tracking-tight">2.0 Hours</span>
               <span className="text-xs text-slate-400 font-mono">RPO: 0.25h</span>
             </div>
-            <div className="flex items-center gap-1.5 text-[11px] text-emerald-400 pt-0.5">
+            <div className="flex items-center gap-1.5 text-xs text-emerald-400 pt-0.5">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
               <span>Within Statutory Cap (&le; 4.0h)</span>
             </div>
-            <span className="text-[10px] text-slate-400 block font-mono">
+            <span className="text-xs text-slate-400 block font-mono">
               3 of 3 Tier-1 critical engines verified
             </span>
           </div>
@@ -237,7 +237,7 @@ export const MASTRMDashboardModule: React.FC = () => {
           {/* Gauge 4: Max Annual Unscheduled Downtime */}
           <div className="bg-gradient-to-br from-sky-950/40 via-slate-950/90 to-slate-950 p-4 rounded-xl border border-sky-500/25 shadow-lg space-y-2 relative overflow-hidden backdrop-blur-md">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] text-slate-400 font-bold uppercase tracking-wider block">
+              <span className="text-xs text-slate-400 font-bold uppercase tracking-wider block">
                 Annual Cumulative Downtime
               </span>
               <span className="w-2 h-2 rounded-full bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.8)]" />
@@ -252,7 +252,7 @@ export const MASTRMDashboardModule: React.FC = () => {
                 style={{ width: `${(maxDowntime / 4) * 100}%` }}
               />
             </div>
-            <span className="text-[10px] text-slate-400 block pt-1 font-mono">
+            <span className="text-xs text-slate-400 block pt-1 font-mono">
               Trailing 12-month measured uptime: 99.98%
             </span>
           </div>
@@ -283,7 +283,7 @@ export const MASTRMDashboardModule: React.FC = () => {
           >
             <Calendar className="w-4 h-4 text-rose-300" />
             MAS TRM Compliance Roadmap
-            <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-rose-950 text-rose-200 border border-rose-800">
+            <span className="px-1.5 py-0.2 rounded-full text-xs font-mono bg-rose-950 text-rose-200 border border-rose-800">
               Q4-2026 Audit
             </span>
           </button>
@@ -297,7 +297,7 @@ export const MASTRMDashboardModule: React.FC = () => {
           >
             <Award className="w-4 h-4 text-amber-400" />
             Industry Risk Benchmark
-            <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-amber-950 text-amber-300 border border-amber-800">
+            <span className="px-1.5 py-0.2 rounded-full text-xs font-mono bg-amber-950 text-amber-300 border border-amber-800">
               Issue 1
             </span>
           </button>
@@ -352,7 +352,7 @@ export const MASTRMDashboardModule: React.FC = () => {
                           <span className="font-mono text-slate-400 w-7">{dom.domainNumber}</span>
                           <span className="font-semibold text-slate-200">{dom.name}</span>
                           {isCritical && (
-                            <span className="px-1.5 py-0.2 rounded bg-rose-950 text-rose-400 text-[9px] font-bold border border-rose-800/40">
+                            <span className="px-1.5 py-0.2 rounded bg-rose-950 text-rose-400 text-xs font-bold border border-rose-800/40">
                               CRITICAL
                             </span>
                           )}
@@ -384,7 +384,7 @@ export const MASTRMDashboardModule: React.FC = () => {
                   </h2>
                   <button
                     onClick={() => setDrillModal(true)}
-                    className="px-2 py-1 rounded bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-semibold transition-all cursor-pointer"
+                    className="px-2 py-1 rounded bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold transition-all cursor-pointer"
                   >
                     + New Drill
                   </button>
@@ -402,10 +402,10 @@ export const MASTRMDashboardModule: React.FC = () => {
                         className="p-3 bg-slate-950/80 border border-slate-800/80 rounded-lg space-y-2 text-xs"
                       >
                         <div className="flex items-start justify-between gap-2">
-                          <span className="px-2 py-0.5 rounded bg-rose-950 text-rose-300 font-mono text-[10px] font-bold">
+                          <span className="px-2 py-0.5 rounded bg-rose-950 text-rose-300 font-mono text-xs font-bold">
                             {inc.incidentCode}
                           </span>
-                          <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 text-[10px] font-semibold border border-emerald-800">
+                          <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 text-xs font-semibold border border-emerald-800">
                             {inc.masNotificationStatus.replace(/_/g, ' ')}
                           </span>
                         </div>
@@ -414,11 +414,11 @@ export const MASTRMDashboardModule: React.FC = () => {
                           {inc.title}
                         </h3>
 
-                        <p className="text-[11px] text-slate-400 line-clamp-2">
+                        <p className="text-xs text-slate-400 line-clamp-2">
                           {inc.executiveSummary}
                         </p>
 
-                        <div className="flex justify-between text-[10px] text-slate-500 pt-1 border-t border-slate-900">
+                        <div className="flex justify-between text-xs text-slate-500 pt-1 border-t border-slate-900">
                           <span>Affected: {inc.affectedCriticalSystems.join(', ')}</span>
                           <span>RCA Due: {inc.postIncidentReportDueDate}</span>
                         </div>
@@ -477,7 +477,7 @@ export const MASTRMDashboardModule: React.FC = () => {
                 </select>
               </div>
 
-              <div className="p-3 bg-rose-950/30 border border-rose-900/50 rounded-lg text-rose-300 text-[11px] leading-relaxed">
+              <div className="p-3 bg-rose-950/30 border border-rose-900/50 rounded-lg text-rose-300 text-xs leading-relaxed">
                 <strong>Statutory SLA Verification:</strong> This drill measures automated drafting of initial regulatory notification within 60 minutes of event declaration, in compliance with MAS Notice 644/655 Clause 4.
               </div>
             </div>

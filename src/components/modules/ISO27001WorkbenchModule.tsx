@@ -255,7 +255,7 @@ export const ISO27001WorkbenchModule: React.FC = () => {
                   {ctrl.controlCode}
                 </span>
                 <h3 className="text-sm font-bold text-white">{ctrl.title}</h3>
-                <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-slate-800 text-slate-300 border border-slate-700">
+                <span className="px-2 py-0.5 rounded text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">
                   {ctrl.category}
                 </span>
               </div>
@@ -311,7 +311,7 @@ export const ISO27001WorkbenchModule: React.FC = () => {
               </div>
             )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-[11px] text-slate-400">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-xs text-slate-400">
               <div>
                 <span className="text-slate-500 block">Department:</span>
                 <span className="text-slate-200 font-medium">{ctrl.responsibleDepartment}</span>

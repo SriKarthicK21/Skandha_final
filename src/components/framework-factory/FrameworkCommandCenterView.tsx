@@ -104,7 +104,7 @@ export const FrameworkCommandCenterView: React.FC<FrameworkCommandCenterViewProp
             <Layers className="w-4 h-4 text-indigo-500" />
           </div>
           <div className="text-2xl font-bold text-slate-900 dark:text-white">{frameworks.length}</div>
-          <div className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium mt-1 flex items-center gap-1">
+          <div className="text-xs text-emerald-600 dark:text-emerald-400 font-medium mt-1 flex items-center gap-1">
             <CheckCircle2 className="w-3 h-3" /> {activeFrameworks.length} Active in Stack
           </div>
         </div>
@@ -115,7 +115,7 @@ export const FrameworkCommandCenterView: React.FC<FrameworkCommandCenterViewProp
             <FileCheck className="w-4 h-4 text-cyan-500" />
           </div>
           <div className="text-2xl font-bold text-slate-900 dark:text-white">{totalRequirements}</div>
-          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+          <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             100% Zero-Fabricated
           </div>
         </div>
@@ -126,7 +126,7 @@ export const FrameworkCommandCenterView: React.FC<FrameworkCommandCenterViewProp
             <ArrowRightLeft className="w-4 h-4 text-emerald-500" />
           </div>
           <div className="text-2xl font-bold text-slate-900 dark:text-white">{reuseMetrics.controlReusePercent}%</div>
-          <div className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium mt-1">
+          <div className="text-xs text-emerald-600 dark:text-emerald-400 font-medium mt-1">
             Implement Once • Satisfy Many
           </div>
         </div>
@@ -137,7 +137,7 @@ export const FrameworkCommandCenterView: React.FC<FrameworkCommandCenterViewProp
             <Database className="w-4 h-4 text-purple-500" />
           </div>
           <div className="text-2xl font-bold text-slate-900 dark:text-white">{avgEvidenceCoverage}%</div>
-          <div className="text-[11px] text-purple-600 dark:text-purple-400 font-medium mt-1">
+          <div className="text-xs text-purple-600 dark:text-purple-400 font-medium mt-1">
             {reuseMetrics.evidenceReusePercent}% Cross-Reusability
           </div>
         </div>
@@ -148,7 +148,7 @@ export const FrameworkCommandCenterView: React.FC<FrameworkCommandCenterViewProp
             <Cpu className="w-4 h-4 text-sky-500" />
           </div>
           <div className="text-2xl font-bold text-slate-900 dark:text-white">{totalAutomated}</div>
-          <div className="text-[11px] text-sky-600 dark:text-sky-400 font-medium mt-1">
+          <div className="text-xs text-sky-600 dark:text-sky-400 font-medium mt-1">
             {avgAutomationCoverage}% Auto-Assurance
           </div>
         </div>
@@ -159,7 +159,7 @@ export const FrameworkCommandCenterView: React.FC<FrameworkCommandCenterViewProp
             <Award className="w-4 h-4 text-amber-500" />
           </div>
           <div className="text-2xl font-bold text-slate-900 dark:text-white">{continuouslyAssured.length}</div>
-          <div className="text-[11px] text-amber-600 dark:text-amber-400 font-medium mt-1">
+          <div className="text-xs text-amber-600 dark:text-amber-400 font-medium mt-1">
             Continuous Assurance
           </div>
         </div>
@@ -203,13 +203,13 @@ export const FrameworkCommandCenterView: React.FC<FrameworkCommandCenterViewProp
                         <h3 className="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors line-clamp-1">
                           {fw.shortName}
                         </h3>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">
+                        <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-1">
                           {fw.publisher}
                         </p>
                       </div>
                     </div>
 
-                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider shrink-0 ${
+                    <span className={`px-2 py-0.5 rounded-full text-xs font-semibold uppercase tracking-wider shrink-0 ${
                       isStatute
                         ? 'bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-300/40'
                         : isStandard
@@ -222,7 +222,7 @@ export const FrameworkCommandCenterView: React.FC<FrameworkCommandCenterViewProp
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2 py-2 my-2 border-y border-slate-100 dark:border-slate-800/80 text-[11px]">
+                  <div className="grid grid-cols-3 gap-2 py-2 my-2 border-y border-slate-100 dark:border-slate-800/80 text-xs">
                     <div>
                       <span className="text-slate-600 dark:text-slate-300 block">Reqs</span>
                       <span className="font-semibold text-slate-900 dark:text-white">{fw.totalRequirementsCount}</span>
@@ -237,8 +237,8 @@ export const FrameworkCommandCenterView: React.FC<FrameworkCommandCenterViewProp
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between pt-1 text-[11px] text-slate-500 dark:text-slate-400">
-                    <span className="inline-flex items-center gap-1 font-mono text-[10px] bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">
+                  <div className="flex items-center justify-between pt-1 text-xs text-slate-500 dark:text-slate-400">
+                    <span className="inline-flex items-center gap-1 font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">
                       {fw.maturityLevel.replace('LEVEL_', 'L').replace('_', ' ')}
                     </span>
                     <span className="text-indigo-600 dark:text-indigo-400 font-medium group-hover:translate-x-0.5 transition-transform flex items-center gap-0.5">
@@ -262,7 +262,7 @@ export const FrameworkCommandCenterView: React.FC<FrameworkCommandCenterViewProp
               </div>
               <button
                 onClick={() => onNavigateTab('changes')}
-                className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+                className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
               >
                 Impact Map
               </button>
@@ -272,15 +272,15 @@ export const FrameworkCommandCenterView: React.FC<FrameworkCommandCenterViewProp
               {changes.map(chg => (
                 <div key={chg.changeId} className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
+                    <span className="text-xs font-bold px-2 py-0.5 rounded bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
                       {chg.natureOfChange.replace(/_/g, ' ')}
                     </span>
-                    <span className="text-[10px] text-slate-600 dark:text-slate-300">{chg.effectiveDate}</span>
+                    <span className="text-xs text-slate-600 dark:text-slate-300">{chg.effectiveDate}</span>
                   </div>
                   <h4 className="text-xs font-semibold text-slate-900 dark:text-white leading-snug">
                     {chg.headline}
                   </h4>
-                  <div className="flex items-center gap-3 text-[10px] text-slate-500 dark:text-slate-400 pt-1">
+                  <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400 pt-1">
                     <span>{chg.impactMap.affectedRequirementIds.length} Reqs Affected</span>
                     <span>•</span>
                     <span>{chg.impactMap.affectedControlIds.length} Controls Impacted</span>
@@ -302,7 +302,7 @@ export const FrameworkCommandCenterView: React.FC<FrameworkCommandCenterViewProp
                 </div>
                 <div>
                   <div className="text-xs font-bold text-slate-900 dark:text-white">Cross-Framework Graph</div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400">Map controls across ISO, SOC 2, NIST, PCI & MAS</div>
+                  <div className="text-xs text-slate-500 dark:text-slate-400">Map controls across ISO, SOC 2, NIST, PCI & MAS</div>
                 </div>
               </div>
               <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all" />
@@ -318,7 +318,7 @@ export const FrameworkCommandCenterView: React.FC<FrameworkCommandCenterViewProp
                 </div>
                 <div>
                   <div className="text-xs font-bold text-slate-900 dark:text-white">Framework Comparison Matrix</div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400">Side-by-side legal vs standard overlap analysis</div>
+                  <div className="text-xs text-slate-500 dark:text-slate-400">Side-by-side legal vs standard overlap analysis</div>
                 </div>
               </div>
               <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-purple-600 group-hover:translate-x-0.5 transition-all" />
@@ -334,7 +334,7 @@ export const FrameworkCommandCenterView: React.FC<FrameworkCommandCenterViewProp
                 </div>
                 <div>
                   <div className="text-xs font-bold text-slate-900 dark:text-white">Version Migration & &ldquo;What Changed?&rdquo;</div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400">ISO 2013→2022, NIST 1.1→2.0, PCI 3.2.1→4.0.1</div>
+                  <div className="text-xs text-slate-500 dark:text-slate-400">ISO 2013→2022, NIST 1.1→2.0, PCI 3.2.1→4.0.1</div>
                 </div>
               </div>
               <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-emerald-600 group-hover:translate-x-0.5 transition-all" />

@@ -77,11 +77,11 @@ export const PremiumInput = forwardRef<HTMLInputElement, PremiumInputProps>(({
       </div>
 
       {error ? (
-        <p id={`${inputId}-error`} className="text-[11px] font-medium text-rose-500 dark:text-rose-400 tracking-tight">
+        <p id={`${inputId}-error`} className="text-xs font-medium text-rose-500 dark:text-rose-400 tracking-tight">
           {error}
         </p>
       ) : helperText ? (
-        <p id={`${inputId}-helper`} className="text-[11px] text-slate-500 dark:text-slate-400 tracking-tight">
+        <p id={`${inputId}-helper`} className="text-xs text-slate-500 dark:text-slate-400 tracking-tight">
           {helperText}
         </p>
       ) : null}

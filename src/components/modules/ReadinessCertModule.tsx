@@ -49,7 +49,7 @@ export const ReadinessCertModule: React.FC = () => {
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400 px-2 py-0.5 rounded bg-emerald-950 border border-emerald-800">
+                <span className="text-xs font-bold uppercase tracking-wider text-emerald-400 px-2 py-0.5 rounded bg-emerald-950 border border-emerald-800">
                   Audit Readiness & Scoring Engine
                 </span>
                 <span className="text-xs text-slate-400">Target Standard: {currentTenant?.selectedFrameworks.join(', ')}</span>
@@ -116,7 +116,7 @@ export const ReadinessCertModule: React.FC = () => {
             </svg>
             <div className="absolute flex flex-col items-center">
               <span className="text-4xl font-black text-white">{overallScore}%</span>
-              <span className="text-[10px] text-slate-400 uppercase tracking-wider font-bold">Maturity</span>
+              <span className="text-xs text-slate-400 uppercase tracking-wider font-bold">Maturity</span>
             </div>
           </div>
 
@@ -152,7 +152,7 @@ export const ReadinessCertModule: React.FC = () => {
               <div className="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden">
                 <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${scopeScore}%` }} />
               </div>
-              <div className="text-[10px] text-slate-400">
+              <div className="text-xs text-slate-400">
                 {currentTenant?.soaBaselineLocked ? 'Statement of Applicability locked with SHA-256 hash.' : 'SoA lock pending.'}
               </div>
             </div>
@@ -166,7 +166,7 @@ export const ReadinessCertModule: React.FC = () => {
               <div className="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden">
                 <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${docScore}%` }} />
               </div>
-              <div className="text-[10px] text-slate-400">
+              <div className="text-xs text-slate-400">
                 {currentTenant?.mou.executed ? 'Digital MoU executed; all 14 mandatory ISO documents unlocked.' : 'MoU signature pending.'}
               </div>
             </div>
@@ -180,7 +180,7 @@ export const ReadinessCertModule: React.FC = () => {
               <div className="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden">
                 <div className="h-full bg-sky-500 rounded-full" style={{ width: `${evidenceScore}%` }} />
               </div>
-              <div className="text-[10px] text-slate-400">
+              <div className="text-xs text-slate-400">
                 {verifiedEvidence.length} of {tenantEvidence.length} artefacts verified by internal/external auditors.
               </div>
             </div>
@@ -194,7 +194,7 @@ export const ReadinessCertModule: React.FC = () => {
               <div className="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden">
                 <div className="h-full bg-indigo-500 rounded-full" style={{ width: `${riskTreatmentScore}%` }} />
               </div>
-              <div className="text-[10px] text-slate-400">
+              <div className="text-xs text-slate-400">
                 All identified cybersecurity threats mapped to Annex A controls with active remediation plans.
               </div>
             </div>

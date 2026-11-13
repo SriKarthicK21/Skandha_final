@@ -44,7 +44,7 @@ export const DPDPPurposeGovernanceStudio: React.FC<DPDPPurposeGovernanceStudioPr
             <FileText className="w-4 h-4 text-indigo-600" />
             <span>Purpose Governance & Limitation Studio</span>
           </h2>
-          <p className="text-[11px] text-slate-500">
+          <p className="text-xs text-slate-500">
             Enforces Section 6(1) itemized purpose limitation across personal data processing pipelines and flags orphaned elements.
           </p>
         </div>
@@ -56,7 +56,7 @@ export const DPDPPurposeGovernanceStudio: React.FC<DPDPPurposeGovernanceStudioPr
           <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
           <div>
             <div className="text-xs font-bold text-emerald-900 dark:text-emerald-200">Zero Orphaned Data</div>
-            <div className="text-[11px] text-emerald-700 dark:text-emerald-300">100% of PII elements map to valid purposes</div>
+            <div className="text-xs text-emerald-700 dark:text-emerald-300">100% of PII elements map to valid purposes</div>
           </div>
         </div>
 
@@ -64,7 +64,7 @@ export const DPDPPurposeGovernanceStudio: React.FC<DPDPPurposeGovernanceStudioPr
           <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
           <div>
             <div className="text-xs font-bold text-emerald-900 dark:text-emerald-200">100% Notice Coverage</div>
-            <div className="text-[11px] text-emerald-700 dark:text-emerald-300">All processing activities linked to published notices</div>
+            <div className="text-xs text-emerald-700 dark:text-emerald-300">All processing activities linked to published notices</div>
           </div>
         </div>
 
@@ -72,7 +72,7 @@ export const DPDPPurposeGovernanceStudio: React.FC<DPDPPurposeGovernanceStudioPr
           <ShieldCheck className="w-5 h-5 text-indigo-600 shrink-0" />
           <div>
             <div className="text-xs font-bold text-indigo-900 dark:text-indigo-200">Itemisation Verified</div>
-            <div className="text-[11px] text-indigo-700 dark:text-indigo-300">No bundled or open-ended purpose declarations</div>
+            <div className="text-xs text-indigo-700 dark:text-indigo-300">No bundled or open-ended purpose declarations</div>
           </div>
         </div>
       </div>
@@ -86,25 +86,25 @@ export const DPDPPurposeGovernanceStudio: React.FC<DPDPPurposeGovernanceStudioPr
           >
             <div className="flex items-start justify-between">
               <div>
-                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800">
+                <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800">
                   {purp.purposeCode}
                 </span>
                 <h3 className="text-xs font-bold text-slate-900 dark:text-white mt-1.5">{purp.name}</h3>
               </div>
-              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-200">
+              <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-200">
                 {purp.status}
               </span>
             </div>
 
             <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{purp.description}</p>
 
-            <div className="pt-2 border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 gap-2 text-[11px]">
+            <div className="pt-2 border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 gap-2 text-xs">
               <div>
-                <span className="text-slate-400 text-[10px] font-bold uppercase block">Lawful Basis</span>
+                <span className="text-slate-400 text-xs font-bold uppercase block">Lawful Basis</span>
                 <span className="font-semibold text-slate-800 dark:text-slate-200">{purp.lawfulBasis}</span>
               </div>
               <div>
-                <span className="text-slate-400 text-[10px] font-bold uppercase block">Retention Window</span>
+                <span className="text-slate-400 text-xs font-bold uppercase block">Retention Window</span>
                 <span className="font-semibold text-slate-800 dark:text-slate-200">{purp.retentionPeriodMonths} Months</span>
               </div>
             </div>

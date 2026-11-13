@@ -60,14 +60,14 @@ export const IndustryTechRiskBenchmarkPanel: React.FC<{
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 relative z-10">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center gap-1.5">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center gap-1.5">
                 <Award className="w-3.5 h-3.5" />
                 Industry Technology Risk Advisory & Supervisory Intelligence
               </span>
-              <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-800 text-slate-300 border border-slate-700">
+              <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">
                 Issue 1 • Industry Benchmarks & Practice Precedents
               </span>
-              <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-rose-500/20 text-rose-300 border border-rose-500/30">
+              <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-rose-500/20 text-rose-300 border border-rose-500/30">
                 MAS Notice & TRM Guidelines Aligned
               </span>
             </div>
@@ -84,9 +84,9 @@ export const IndustryTechRiskBenchmarkPanel: React.FC<{
 
           <div className="flex items-center gap-2 shrink-0">
             <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-right space-y-0.5">
-              <div className="text-[10px] uppercase font-bold tracking-wider text-slate-400">Highest Risk Area</div>
+              <div className="text-xs uppercase font-bold tracking-wider text-slate-400">Highest Risk Area</div>
               <div className="text-sm font-bold text-rose-400">Infra Security (27%–31%)</div>
-              <div className="text-[10px] text-amber-300 font-medium">Most Common: Outsourcing (7%)</div>
+              <div className="text-xs text-amber-300 font-medium">Most Common: Outsourcing (7%)</div>
             </div>
           </div>
         </div>
@@ -212,12 +212,12 @@ export const IndustryTechRiskBenchmarkPanel: React.FC<{
                     <div className="flex items-center gap-2">
                       <span className="text-xs sm:text-sm font-bold text-white">{item.domain}</span>
                       {item.isHighestIssueArea && (
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">
+                        <span className="px-2 py-0.5 rounded text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">
                           Highest Volume of Issues
                         </span>
                       )}
                       {item.isMostPopularIssueArea && (
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                        <span className="px-2 py-0.5 rounded text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
                           Single Most Popular Issue
                         </span>
                       )}
@@ -234,26 +234,26 @@ export const IndustryTechRiskBenchmarkPanel: React.FC<{
                   <div className="space-y-1.5">
                     {/* Banking Bar */}
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-mono text-slate-400 w-12 text-right">Bank</span>
+                      <span className="text-xs font-mono text-slate-400 w-12 text-right">Bank</span>
                       <div className="flex-1 bg-slate-800/80 rounded-full h-2 overflow-hidden">
                         <div
                           className="h-2 rounded-full bg-gradient-to-r from-amber-500 to-orange-400 transition-all duration-500"
                           style={{ width: `${(item.bankingPercentage / 35) * 100}%` }}
                         />
                       </div>
-                      <span className="text-[10px] font-mono text-amber-300 w-8">{item.bankingPercentage}%</span>
+                      <span className="text-xs font-mono text-amber-300 w-8">{item.bankingPercentage}%</span>
                     </div>
 
                     {/* Insurance Bar */}
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-mono text-slate-400 w-12 text-right">Ins</span>
+                      <span className="text-xs font-mono text-slate-400 w-12 text-right">Ins</span>
                       <div className="flex-1 bg-slate-800/80 rounded-full h-2 overflow-hidden">
                         <div
                           className="h-2 rounded-full bg-gradient-to-r from-sky-500 to-blue-400 transition-all duration-500"
                           style={{ width: `${(item.insurancePercentage / 35) * 100}%` }}
                         />
                       </div>
-                      <span className="text-[10px] font-mono text-sky-300 w-8">{item.insurancePercentage}%</span>
+                      <span className="text-xs font-mono text-sky-300 w-8">{item.insurancePercentage}%</span>
                     </div>
                   </div>
 
@@ -262,7 +262,7 @@ export const IndustryTechRiskBenchmarkPanel: React.FC<{
                     <div className="md:col-span-7 text-slate-300 leading-relaxed">
                       {item.description}
                     </div>
-                    <div className="md:col-span-5 p-2 rounded-lg bg-slate-900/90 border border-slate-800 text-amber-200/90 leading-relaxed text-[11px]">
+                    <div className="md:col-span-5 p-2 rounded-lg bg-slate-900/90 border border-slate-800 text-amber-200/90 leading-relaxed text-xs">
                       <span className="font-semibold text-amber-400 mr-1">Auditor Takeaway:</span>
                       {item.auditTakeaway}
                     </div>
@@ -289,17 +289,17 @@ export const IndustryTechRiskBenchmarkPanel: React.FC<{
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <span className="w-5 h-5 rounded-full bg-amber-500/20 text-amber-300 font-mono text-[10px] font-bold flex items-center justify-center border border-amber-500/30">
+                    <span className="w-5 h-5 rounded-full bg-amber-500/20 text-amber-300 font-mono text-xs font-bold flex items-center justify-center border border-amber-500/30">
                       {area.id}
                     </span>
-                    <span className={`text-[9px] font-bold uppercase px-1.5 py-0.2 rounded ${
+                    <span className={`text-xs font-bold uppercase px-1.5 py-0.2 rounded ${
                       area.costImpact === 'HIGH' ? 'bg-rose-500/20 text-rose-300' : 'bg-slate-800 text-slate-300'
                     }`}>
                       {area.costImpact}
                     </span>
                   </div>
                   <div className="text-xs font-bold truncate">{area.name}</div>
-                  <div className="text-[10px] text-slate-400 truncate mt-0.5">{area.badge}</div>
+                  <div className="text-xs text-slate-400 truncate mt-0.5">{area.badge}</div>
                 </button>
               ))}
             </div>
@@ -326,17 +326,17 @@ export const IndustryTechRiskBenchmarkPanel: React.FC<{
 
                 {/* Impact Scope Badges */}
                 <div className="flex items-center gap-2 text-xs shrink-0">
-                  <span className={`px-2.5 py-1 rounded-lg border font-semibold text-[11px] ${
+                  <span className={`px-2.5 py-1 rounded-lg border font-semibold text-xs ${
                     activeArea.frameworkImpact ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30' : 'bg-slate-800 text-slate-500 border-slate-700'
                   }`}>
                     Framework {activeArea.frameworkImpact ? '✓' : '—'}
                   </span>
-                  <span className={`px-2.5 py-1 rounded-lg border font-semibold text-[11px] ${
+                  <span className={`px-2.5 py-1 rounded-lg border font-semibold text-xs ${
                     activeArea.processImpact ? 'bg-sky-500/10 text-sky-300 border-sky-500/30' : 'bg-slate-800 text-slate-500 border-slate-700'
                   }`}>
                     Process {activeArea.processImpact ? '✓' : '—'}
                   </span>
-                  <span className={`px-2.5 py-1 rounded-lg border font-semibold text-[11px] ${
+                  <span className={`px-2.5 py-1 rounded-lg border font-semibold text-xs ${
                     activeArea.systemsImpact ? 'bg-purple-500/10 text-purple-300 border-purple-500/30' : 'bg-slate-800 text-slate-500 border-slate-700'
                   }`}>
                     Systems {activeArea.systemsImpact ? '✓' : '—'}
@@ -347,7 +347,7 @@ export const IndustryTechRiskBenchmarkPanel: React.FC<{
               {/* Consultation Paper Baseline vs. Final TRM Guidelines */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
-                  <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+                  <div className="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5 text-slate-400" />
                     <span>Prior Consultation Paper Proposal</span>
                   </div>
@@ -357,7 +357,7 @@ export const IndustryTechRiskBenchmarkPanel: React.FC<{
                 </div>
 
                 <div className="p-4 rounded-xl bg-amber-950/20 border border-amber-900/50 space-y-1.5">
-                  <div className="text-[11px] font-bold text-amber-300 uppercase tracking-wider flex items-center gap-1.5">
+                  <div className="text-xs font-bold text-amber-300 uppercase tracking-wider flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-amber-400" />
                     <span>Enacted MAS TRM Guidelines & Notice Mandate</span>
                   </div>
@@ -434,14 +434,14 @@ export const IndustryTechRiskBenchmarkPanel: React.FC<{
                         </span>
                         <div>
                           <h4 className="text-sm font-bold text-white">{step.name}</h4>
-                          <span className="text-[10px] text-amber-300 font-medium">{step.phaseLabel}</span>
+                          <span className="text-xs text-amber-300 font-medium">{step.phaseLabel}</span>
                         </div>
                       </div>
                     </div>
 
                     {/* Activities */}
                     <div className="space-y-2">
-                      <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                      <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">
                         Core Activities
                       </div>
                       <ul className="space-y-1.5 text-xs text-slate-300 leading-relaxed">
@@ -456,7 +456,7 @@ export const IndustryTechRiskBenchmarkPanel: React.FC<{
 
                     {/* Deliverables */}
                     <div className="space-y-2 pt-2 border-t border-slate-800/80">
-                      <div className="text-[11px] font-bold text-emerald-400 uppercase tracking-wider">
+                      <div className="text-xs font-bold text-emerald-400 uppercase tracking-wider">
                         Tangible Deliverables
                       </div>
                       <ul className="space-y-1 text-xs text-emerald-200/90 leading-relaxed">
@@ -470,7 +470,7 @@ export const IndustryTechRiskBenchmarkPanel: React.FC<{
                     </div>
                   </div>
 
-                  <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-amber-200/90 leading-relaxed mt-2">
+                  <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-xs text-amber-200/90 leading-relaxed mt-2">
                     <span className="font-semibold text-amber-300 mr-1">Executive Focus:</span>
                     {step.executiveFocus}
                   </div>
@@ -496,7 +496,7 @@ export const IndustryTechRiskBenchmarkPanel: React.FC<{
                   }`}
                 >
                   <div className="text-xs font-bold text-white">{cs.title}</div>
-                  <div className="text-[10px] text-amber-300 font-medium mt-0.5">{cs.institutionType}</div>
+                  <div className="text-xs text-amber-300 font-medium mt-0.5">{cs.institutionType}</div>
                 </button>
               ))}
             </div>
@@ -640,7 +640,7 @@ export const IndustryTechRiskBenchmarkPanel: React.FC<{
                         )}
                       </td>
                       <td className="p-3.5 text-center">
-                        <span className={`px-2 py-0.5 rounded font-mono font-bold text-[10px] ${
+                        <span className={`px-2 py-0.5 rounded font-mono font-bold text-xs ${
                           row.costLevel === 'HIGH'
                             ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
                             : row.costLevel === 'MEDIUM_TO_HIGH'
@@ -653,7 +653,7 @@ export const IndustryTechRiskBenchmarkPanel: React.FC<{
                       <td className="p-3.5 text-slate-300 max-w-xs">
                         {row.costDescription}
                       </td>
-                      <td className="p-3.5 font-mono text-[11px] text-sky-300 whitespace-nowrap">
+                      <td className="p-3.5 font-mono text-xs text-sky-300 whitespace-nowrap">
                         {row.statutoryRef}
                       </td>
                     </tr>
@@ -682,7 +682,7 @@ export const IndustryTechRiskBenchmarkPanel: React.FC<{
                 <div key={fi.code} className="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-white">{fi.category}</span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30">
+                    <span className="text-xs font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30">
                       {fi.enablingAct}
                     </span>
                   </div>

@@ -244,16 +244,16 @@ ${advisoryPack.complianceExplanation.penaltiesAndEnforcementRisk}`;
                   <Sparkles className="w-3.5 h-3.5 text-rose-400 animate-pulse" />
                   MAS Regulatory AI Advisor
                 </span>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-slate-800 text-slate-300 border border-slate-700 flex items-center gap-1">
+                <span className="px-2 py-0.5 rounded-full text-xs font-mono font-semibold bg-slate-800 text-slate-300 border border-slate-700 flex items-center gap-1">
                   <Building2 className="w-3 h-3 text-rose-400" />
                   MAS TRM Guidelines (January 2021 Edition • 57 Pages)
                 </span>
                 {isAIModel ? (
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-950 text-emerald-300 border border-emerald-800/80">
+                  <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-emerald-950 text-emerald-300 border border-emerald-800/80">
                     Live Model: {modelName}
                   </span>
                 ) : (
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-slate-800 text-slate-400 border border-slate-700">
+                  <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-slate-800 text-slate-400 border border-slate-700">
                     Deterministic RAG Engine
                   </span>
                 )}
@@ -288,7 +288,7 @@ ${advisoryPack.complianceExplanation.penaltiesAndEnforcementRisk}`;
           {/* Control Quick Switcher */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-3 mt-4 pt-3 border-t border-slate-800/80">
             <div className="md:col-span-4">
-              <label className="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">
+              <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">
                 Filter by Chapter / Annex:
               </label>
               <select
@@ -315,7 +315,7 @@ ${advisoryPack.complianceExplanation.penaltiesAndEnforcementRisk}`;
             </div>
 
             <div className="md:col-span-5">
-              <label className="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">
+              <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">
                 Target MAS TRM Control:
               </label>
               <div className="relative">
@@ -337,7 +337,7 @@ ${advisoryPack.complianceExplanation.penaltiesAndEnforcementRisk}`;
             </div>
 
             <div className="md:col-span-3">
-              <label className="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">
+              <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">
                 Statutory Authority Reference:
               </label>
               <div className="p-2 bg-slate-950 border border-slate-800 rounded-lg text-xs font-mono text-rose-300 truncate">
@@ -356,20 +356,20 @@ ${advisoryPack.complianceExplanation.penaltiesAndEnforcementRisk}`;
             <span className="font-semibold text-white">
               {currentReq.title}
             </span>
-            <span className="text-slate-400 text-[11px]">
+            <span className="text-slate-400 text-xs">
               (Domain {currentReq.domainNumber}: {currentReq.domainName})
             </span>
           </div>
 
           <div className="flex items-center gap-2">
             {currentReq.criticalSystemsMandate && (
-              <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-rose-950 text-rose-300 border border-rose-800 flex items-center gap-1">
+              <span className="px-2 py-0.5 rounded text-xs font-semibold bg-rose-950 text-rose-300 border border-rose-800 flex items-center gap-1">
                 <Flame className="w-3 h-3 text-rose-400" />
                 Critical Information Systems Mandate
               </span>
             )}
             {activeAssessment && (
-              <span className={`px-2 py-0.5 rounded text-[10px] font-bold border ${
+              <span className={`px-2 py-0.5 rounded text-xs font-bold border ${
                 activeAssessment.complianceStatus === 'COMPLIANT'
                   ? 'bg-emerald-950 text-emerald-300 border-emerald-800'
                   : activeAssessment.complianceStatus === 'PARTIALLY_COMPLIANT'
@@ -409,7 +409,7 @@ ${advisoryPack.complianceExplanation.penaltiesAndEnforcementRisk}`;
           </div>
 
           {/* Quick Consultation Chips */}
-          <div className="flex items-center gap-1.5 mt-2.5 overflow-x-auto pb-1 text-[11px] scrollbar-none">
+          <div className="flex items-center gap-1.5 mt-2.5 overflow-x-auto pb-1 text-xs scrollbar-none">
             <span className="text-slate-500 font-semibold shrink-0">2021 Focus Areas:</span>
             {[
               'API Security & Token Expiry (Sec 6.4)',
@@ -460,7 +460,7 @@ ${advisoryPack.complianceExplanation.penaltiesAndEnforcementRisk}`;
             <FileCheck className="w-4 h-4" />
             <span>Suggested Evidence Alignment</span>
             {advisoryPack && (
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-rose-950 text-rose-300 border border-rose-800">
+              <span className="px-1.5 py-0.2 rounded-full text-xs bg-rose-950 text-rose-300 border border-rose-800">
                 {advisoryPack.suggestedEvidenceAlignment.length}
               </span>
             )}
@@ -501,7 +501,7 @@ ${advisoryPack.complianceExplanation.penaltiesAndEnforcementRisk}`;
             <BarChart3 className="w-4 h-4 text-amber-400" />
             <span>Supervisory Benchmark</span>
             {advisoryPack?.industryRegulatoryBenchmark && (
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-950 text-amber-300 border border-amber-800">
+              <span className="px-1.5 py-0.2 rounded-full text-xs bg-amber-950 text-amber-300 border border-amber-800">
                 Bank {advisoryPack.industryRegulatoryBenchmark.bankingFindingRate}% / Ins {advisoryPack.industryRegulatoryBenchmark.insuranceFindingRate}%
               </span>
             )}
@@ -556,7 +556,7 @@ ${advisoryPack.complianceExplanation.penaltiesAndEnforcementRisk}`;
                           MAS Regulatory Intent & Statutory Rationale
                         </h3>
                       </div>
-                      <span className="text-[11px] font-mono text-slate-400">
+                      <span className="text-xs font-mono text-slate-400">
                         {advisoryPack.statutoryCitations.trmGuidelinesRef}
                       </span>
                     </div>
@@ -600,7 +600,7 @@ ${advisoryPack.complianceExplanation.penaltiesAndEnforcementRisk}`;
                         <ShieldAlert className="w-4 h-4 text-rose-400" />
                         Statutory Notice Non-Negotiables ({advisoryPack.statutoryCitations.masNoticeRef || 'Mandatory Cyber Hygiene'})
                       </h3>
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-950 text-rose-300 border border-rose-800">
+                      <span className="px-2 py-0.5 rounded text-xs font-bold bg-rose-950 text-rose-300 border border-rose-800">
                         Statutory Notice Mandate
                       </span>
                     </div>
@@ -614,7 +614,7 @@ ${advisoryPack.complianceExplanation.penaltiesAndEnforcementRisk}`;
                       ))}
                     </div>
 
-                    <div className="pt-2 text-[11px] text-slate-400 border-t border-slate-800/80 leading-relaxed">
+                    <div className="pt-2 text-xs text-slate-400 border-t border-slate-800/80 leading-relaxed">
                       <strong className="text-slate-300">Legal Penalty Risk: </strong>
                       {advisoryPack.complianceExplanation.penaltiesAndEnforcementRisk}
                     </div>
@@ -676,13 +676,13 @@ ${advisoryPack.complianceExplanation.penaltiesAndEnforcementRisk}`;
                         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
                           <div className="space-y-1">
                             <div className="flex items-center gap-2 flex-wrap">
-                              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-900 text-rose-300 border border-slate-800">
+                              <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-slate-900 text-rose-300 border border-slate-800">
                                 {item.id}
                               </span>
-                              <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-800 text-slate-300">
+                              <span className="px-2 py-0.5 rounded text-xs font-semibold bg-slate-800 text-slate-300">
                                 {item.category}
                               </span>
-                              <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-slate-900 text-sky-300 border border-sky-900/40">
+                              <span className="px-2 py-0.5 rounded text-xs font-medium bg-slate-900 text-sky-300 border border-sky-900/40">
                                 Dept: {item.department}
                               </span>
                             </div>
@@ -691,7 +691,7 @@ ${advisoryPack.complianceExplanation.penaltiesAndEnforcementRisk}`;
                             </h4>
                           </div>
 
-                          <span className={`px-2 py-0.5 rounded text-[10px] font-bold self-start border ${
+                          <span className={`px-2 py-0.5 rounded text-xs font-bold self-start border ${
                             item.priority === 'MANDATORY'
                               ? 'bg-rose-950 text-rose-300 border-rose-800'
                               : item.priority === 'HIGH_PRIORITY'
@@ -704,7 +704,7 @@ ${advisoryPack.complianceExplanation.penaltiesAndEnforcementRisk}`;
 
                         {/* Audit Verification Procedure */}
                         <div className="p-3 bg-slate-900/80 rounded-lg border border-slate-800/80 text-xs space-y-1">
-                          <span className="text-[11px] font-semibold text-slate-400 block uppercase tracking-wider">
+                          <span className="text-xs font-semibold text-slate-400 block uppercase tracking-wider">
                             Auditor Verification Procedure:
                           </span>
                           <p className="text-slate-300 leading-relaxed">
@@ -715,20 +715,20 @@ ${advisoryPack.complianceExplanation.penaltiesAndEnforcementRisk}`;
                         {/* Format & Retention & Trap */}
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
                           <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800/60">
-                            <span className="text-[10px] text-slate-500 font-semibold block uppercase">
+                            <span className="text-xs text-slate-500 font-semibold block uppercase">
                               Format & Cryptographic Retention:
                             </span>
-                            <span className="text-slate-300 text-[11px] font-mono">
+                            <span className="text-slate-300 text-xs font-mono">
                               {item.retentionAndFormat}
                             </span>
                           </div>
 
                           <div className="p-2.5 rounded-lg bg-amber-950/20 border border-amber-900/40 text-amber-200">
-                            <span className="text-[10px] text-amber-400 font-semibold block uppercase flex items-center gap-1">
+                            <span className="text-xs text-amber-400 font-semibold block uppercase flex items-center gap-1">
                               <AlertTriangle className="w-3 h-3" />
                               Lead Auditor Inspection Trap:
                             </span>
-                            <span className="text-[11px]">
+                            <span className="text-xs">
                               {item.inspectionTrapAvoidance}
                             </span>
                           </div>
@@ -757,7 +757,7 @@ ${advisoryPack.complianceExplanation.penaltiesAndEnforcementRisk}`;
                       <div key={idx} className="bg-slate-950 border border-slate-800 rounded-xl p-5 space-y-4">
                         <div className="space-y-1">
                           <div className="flex items-center gap-2">
-                            <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-rose-950 text-rose-300 border border-rose-800">
+                            <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-rose-950 text-rose-300 border border-rose-800">
                               Inspection Question #{idx + 1}
                             </span>
                             <span className="text-xs text-slate-400 italic">
@@ -776,7 +776,7 @@ ${advisoryPack.complianceExplanation.penaltiesAndEnforcementRisk}`;
                               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                               <span>Model Compliant Defense (CISO / Risk Lead)</span>
                             </div>
-                            <p className="text-slate-300 leading-relaxed text-[11px]">
+                            <p className="text-slate-300 leading-relaxed text-xs">
                               "{qa.modelAnswer}"
                             </p>
                           </div>
@@ -787,7 +787,7 @@ ${advisoryPack.complianceExplanation.penaltiesAndEnforcementRisk}`;
                               <AlertTriangle className="w-3.5 h-3.5 text-rose-400" />
                               <span>Fatal Audit Trap (Common Unprepared Answer)</span>
                             </div>
-                            <p className="text-rose-200/90 leading-relaxed text-[11px]">
+                            <p className="text-rose-200/90 leading-relaxed text-xs">
                               "{qa.fatalAuditTrapAnswer}"
                             </p>
                           </div>
@@ -800,7 +800,7 @@ ${advisoryPack.complianceExplanation.penaltiesAndEnforcementRisk}`;
                             <strong className="text-slate-300 font-semibold block">
                               Required Live Demonstration Artifact:
                             </strong>
-                            <span className="text-slate-400 text-[11px]">
+                            <span className="text-slate-400 text-xs">
                               {qa.demonstrationArtifact}
                             </span>
                           </div>
@@ -820,7 +820,7 @@ ${advisoryPack.complianceExplanation.penaltiesAndEnforcementRisk}`;
                         <Sliders className="w-4 h-4 text-amber-400" />
                         Compensating Controls Architecture for Legacy Constraints
                       </h3>
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-950 text-amber-300 border border-amber-800">
+                      <span className="px-2 py-0.5 rounded text-xs font-bold bg-amber-950 text-amber-300 border border-amber-800">
                         Conditional Regulatory Acceptance
                       </span>
                     </div>
@@ -832,7 +832,7 @@ ${advisoryPack.complianceExplanation.penaltiesAndEnforcementRisk}`;
                   {/* Constraint Scenario */}
                   <div className="bg-slate-950 border border-slate-800 rounded-xl p-5 space-y-4">
                     <div>
-                      <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider block">
+                      <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
                         Recognized Legacy Technical Constraint:
                       </span>
                       <p className="text-xs text-slate-300 font-medium mt-1">
@@ -842,7 +842,7 @@ ${advisoryPack.complianceExplanation.penaltiesAndEnforcementRisk}`;
 
                     {/* Allowable Compensating Measures */}
                     <div className="space-y-2">
-                      <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">
+                      <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">
                         MAS Acceptable Compensating Measures:
                       </span>
                       {advisoryPack.compensatingControlsGuidance.allowableCompensatingMeasures.map((measure, idx) => (
@@ -856,18 +856,18 @@ ${advisoryPack.complianceExplanation.penaltiesAndEnforcementRisk}`;
                     {/* Governance and Approval Standard */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-slate-800 text-xs">
                       <div>
-                        <span className="text-[10px] text-slate-500 uppercase font-semibold block">
+                        <span className="text-xs text-slate-500 uppercase font-semibold block">
                           Documentation Standard:
                         </span>
-                        <span className="text-slate-300 text-[11px]">
+                        <span className="text-slate-300 text-xs">
                           {advisoryPack.compensatingControlsGuidance.mandatoryDocumentationStandard}
                         </span>
                       </div>
                       <div>
-                        <span className="text-[10px] text-slate-500 uppercase font-semibold block">
+                        <span className="text-xs text-slate-500 uppercase font-semibold block">
                           Mandatory Approval Authority:
                         </span>
-                        <span className="text-rose-300 font-semibold text-[11px]">
+                        <span className="text-rose-300 font-semibold text-xs">
                           {advisoryPack.compensatingControlsGuidance.approvalAuthorityRequired}
                         </span>
                       </div>
@@ -905,7 +905,7 @@ ${advisoryPack.complianceExplanation.penaltiesAndEnforcementRisk}`;
                           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
                             <div className="space-y-1">
                               <div className="flex items-center gap-2">
-                                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center gap-1.5">
+                                <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center gap-1.5">
                                   <Award className="w-3.5 h-3.5" />
                                   Industry Technology Risk Study
                                 </span>
@@ -969,7 +969,7 @@ ${advisoryPack.complianceExplanation.penaltiesAndEnforcementRisk}`;
 
                           {/* Auditor Takeaway */}
                           <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200/90 leading-relaxed space-y-1">
-                            <div className="font-bold text-amber-300 flex items-center gap-1.5 uppercase text-[11px] tracking-wider">
+                            <div className="font-bold text-amber-300 flex items-center gap-1.5 uppercase text-xs tracking-wider">
                               <Sparkles className="w-3.5 h-3.5 text-amber-400" />
                               Lead Auditor Advisory Takeaway
                             </div>
@@ -990,13 +990,13 @@ ${advisoryPack.complianceExplanation.penaltiesAndEnforcementRisk}`;
                                   {benchmarkData.matchedImpactAreaName}
                                 </span>
                               </div>
-                              <span className="text-[10px] font-mono px-2 py-0.5 rounded font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">
+                              <span className="text-xs font-mono px-2 py-0.5 rounded font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">
                                 Cost: {benchmarkData.costImpact}
                               </span>
                             </div>
 
                             <div className="space-y-1.5 text-xs">
-                              <span className="text-slate-400 text-[11px] font-semibold uppercase tracking-wider block">
+                              <span className="text-slate-400 text-xs font-semibold uppercase tracking-wider block">
                                 Regulatory Evolution & Enforcement Mandate:
                               </span>
                               <p className="text-slate-300 leading-relaxed bg-slate-900/80 p-3 rounded-lg border border-slate-800/80">
@@ -1015,7 +1015,7 @@ ${advisoryPack.complianceExplanation.penaltiesAndEnforcementRisk}`;
                                     {benchmarkData.applicableCaseStudy.institutionType}
                                   </span>
                                 </div>
-                                <span className="text-[10px] text-amber-300 font-semibold px-2 py-0.5 rounded bg-slate-900 border border-slate-800">
+                                <span className="text-xs text-amber-300 font-semibold px-2 py-0.5 rounded bg-slate-900 border border-slate-800">
                                   Empirical Case Study
                                 </span>
                               </div>
@@ -1059,7 +1059,7 @@ ${advisoryPack.complianceExplanation.penaltiesAndEnforcementRisk}`;
                             <BookOpen className="w-3.5 h-3.5 text-rose-400" />
                             {source.documentTitle}
                           </span>
-                          <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-900 text-rose-300 border border-slate-800">
+                          <span className="px-2 py-0.5 rounded text-xs font-mono bg-slate-900 text-rose-300 border border-slate-800">
                             {source.section}
                           </span>
                         </div>

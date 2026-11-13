@@ -234,7 +234,7 @@ export const EnterpriseRiskWorkspaceModal: React.FC<EnterpriseRiskWorkspaceModal
                 <h2 id="risk-workspace-modal-title" className="text-base sm:text-lg font-bold tracking-tight">
                   ENTERPRISE RISK INTELLIGENCE & HEATMAP WORKSPACE
                 </h2>
-                <span className={`text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full border ${
+                <span className={`text-xs font-mono font-bold px-2.5 py-0.5 rounded-full border ${
                   summary.withinAppetite
                     ? isLight ? 'bg-emerald-50 text-emerald-800 border-emerald-300' : 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
                     : 'bg-rose-500/15 text-rose-400 border-rose-500/30'
@@ -390,7 +390,7 @@ export const EnterpriseRiskWorkspaceModal: React.FC<EnterpriseRiskWorkspaceModal
                     {selectedCell && (
                       <button
                         onClick={() => setSelectedCell(null)}
-                        className="text-[11px] font-semibold text-indigo-500 hover:underline"
+                        className="text-xs font-semibold text-indigo-500 hover:underline"
                       >
                         Clear Filter (L:{selectedCell.l}, I:{selectedCell.i})
                       </button>
@@ -400,7 +400,7 @@ export const EnterpriseRiskWorkspaceModal: React.FC<EnterpriseRiskWorkspaceModal
                   <div className="space-y-1.5">
                     {[5, 4, 3, 2, 1].map(l => (
                       <div key={l} className="flex items-center space-x-1.5">
-                        <span className="w-14 text-[10px] font-mono text-right shrink-0 text-[var(--skanda-text-muted)]">
+                        <span className="w-14 text-xs font-mono text-right shrink-0 text-[var(--skanda-text-muted)]">
                           {l === 5 ? '5-Almost' : l === 4 ? '4-Likely' : l === 3 ? '3-Mod' : l === 2 ? '2-Unlikely' : '1-Rare'}
                         </span>
                         <div className="grid grid-cols-5 gap-1.5 flex-1">
@@ -421,7 +421,7 @@ export const EnterpriseRiskWorkspaceModal: React.FC<EnterpriseRiskWorkspaceModal
                                 <span className="text-sm font-black font-mono">
                                   {count > 0 ? count : '·'}
                                 </span>
-                                <span className="text-[8px] font-mono opacity-70">
+                                <span className="text-xs font-mono opacity-70">
                                   {l * i}
                                 </span>
                               </button>
@@ -434,7 +434,7 @@ export const EnterpriseRiskWorkspaceModal: React.FC<EnterpriseRiskWorkspaceModal
                     {/* X-axis labels */}
                     <div className="flex items-center space-x-1.5 pt-1.5">
                       <span className="w-14 shrink-0" />
-                      <div className="grid grid-cols-5 gap-1.5 flex-1 text-center text-[9px] font-mono text-[var(--skanda-text-muted)]">
+                      <div className="grid grid-cols-5 gap-1.5 flex-1 text-center text-xs font-mono text-[var(--skanda-text-muted)]">
                         <span>1-Insign</span>
                         <span>2-Minor</span>
                         <span>3-Mod</span>
@@ -442,7 +442,7 @@ export const EnterpriseRiskWorkspaceModal: React.FC<EnterpriseRiskWorkspaceModal
                         <span>5-Catas</span>
                       </div>
                     </div>
-                    <div className="text-center pt-1 text-[10px] font-bold uppercase tracking-wider text-[var(--skanda-text-muted)]">
+                    <div className="text-center pt-1 text-xs font-bold uppercase tracking-wider text-[var(--skanda-text-muted)]">
                       Impact Severity
                     </div>
                   </div>
@@ -464,7 +464,7 @@ export const EnterpriseRiskWorkspaceModal: React.FC<EnterpriseRiskWorkspaceModal
                             : 'Threat Inspector (Select any cell or risk below)'}
                         </span>
                       </div>
-                      <span className="text-[10px] font-mono text-[var(--skanda-text-muted)]">
+                      <span className="text-xs font-mono text-[var(--skanda-text-muted)]">
                         {perspective === 'residual' ? 'Residual Profile' : 'Inherent Profile'}
                       </span>
                     </div>
@@ -488,24 +488,24 @@ export const EnterpriseRiskWorkspaceModal: React.FC<EnterpriseRiskWorkspaceModal
 
                         <div className="grid grid-cols-2 gap-2 text-xs">
                           <div className="p-2 rounded-lg bg-black/20 border border-slate-800">
-                            <span className="text-[10px] text-slate-400 block font-semibold">Department</span>
+                            <span className="text-xs text-slate-400 block font-semibold">Department</span>
                             <span className="font-medium text-white">{selectedRisk.department}</span>
                           </div>
                           <div className="p-2 rounded-lg bg-black/20 border border-slate-800">
-                            <span className="text-[10px] text-slate-400 block font-semibold">Category</span>
+                            <span className="text-xs text-slate-400 block font-semibold">Category</span>
                             <span className="font-medium text-white">{selectedRisk.category}</span>
                           </div>
                         </div>
 
                         <div className="text-xs space-y-1">
-                          <span className="text-[10px] uppercase font-bold text-slate-400 block">Threat Description</span>
+                          <span className="text-xs uppercase font-bold text-slate-400 block">Threat Description</span>
                           <p className="text-slate-300 bg-black/20 p-2 rounded-lg border border-slate-800">
                             {selectedRisk.threatDescription}
                           </p>
                         </div>
 
                         <div className="text-xs space-y-1">
-                          <span className="text-[10px] uppercase font-bold text-slate-400 block">Mitigation Control</span>
+                          <span className="text-xs uppercase font-bold text-slate-400 block">Mitigation Control</span>
                           <p className="text-slate-300 bg-black/20 p-2 rounded-lg border border-slate-800">
                             {selectedRisk.mitigationControl}
                           </p>
@@ -536,12 +536,12 @@ export const EnterpriseRiskWorkspaceModal: React.FC<EnterpriseRiskWorkspaceModal
                           >
                             <div className="flex items-center justify-between">
                               <span className="font-mono text-xs font-bold text-indigo-400">{r.riskCode}</span>
-                              <span className="text-[10px] px-2 py-0.5 rounded font-semibold border border-emerald-500/30 text-emerald-400">
+                              <span className="text-xs px-2 py-0.5 rounded font-semibold border border-emerald-500/30 text-emerald-400">
                                 {r.treatmentOption || 'Mitigate'}
                               </span>
                             </div>
                             <p className="text-xs font-semibold text-white truncate">{r.title}</p>
-                            <p className="text-[11px] text-slate-400">{r.department} • Inherent: {r.inherentScore || 12} → Residual: {r.residualScore || 3}</p>
+                            <p className="text-xs text-slate-400">{r.department} • Inherent: {r.inherentScore || 12} → Residual: {r.residualScore || 3}</p>
                           </div>
                         ))}
                       </div>
@@ -566,7 +566,7 @@ export const EnterpriseRiskWorkspaceModal: React.FC<EnterpriseRiskWorkspaceModal
                       Enterprise Risk Register ({filteredRisks.length} In-Scope Risks)
                     </h3>
                     {selectedCell && (
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                         Filtered by Cell L:{selectedCell.l}, I:{selectedCell.i}
                       </span>
                     )}
@@ -606,7 +606,7 @@ export const EnterpriseRiskWorkspaceModal: React.FC<EnterpriseRiskWorkspaceModal
                   isLight ? 'border-slate-200 shadow-xs' : 'border-[#1E293B]'
                 }`}>
                   <table className="w-full text-left text-xs">
-                    <thead className={`font-bold uppercase text-[10px] tracking-wider border-b ${
+                    <thead className={`font-bold uppercase text-xs tracking-wider border-b ${
                       isLight ? 'bg-slate-100 text-slate-700 border-slate-200' : 'bg-[#0E1626] text-slate-400 border-[#1E293B]'
                     }`}>
                       <tr>
@@ -641,7 +641,7 @@ export const EnterpriseRiskWorkspaceModal: React.FC<EnterpriseRiskWorkspaceModal
                             {r.department}
                           </td>
                           <td className="py-2.5 px-3">
-                            <span className="text-[10px] px-2 py-0.5 rounded border border-slate-700 bg-black/20">
+                            <span className="text-xs px-2 py-0.5 rounded border border-slate-700 bg-black/20">
                               {r.category}
                             </span>
                           </td>
@@ -652,7 +652,7 @@ export const EnterpriseRiskWorkspaceModal: React.FC<EnterpriseRiskWorkspaceModal
                             {r.residualScore || 3}
                           </td>
                           <td className="py-2.5 px-3">
-                            <span className="text-[10px] px-2 py-0.5 rounded font-bold border border-emerald-500/30 text-emerald-400">
+                            <span className="text-xs px-2 py-0.5 rounded font-bold border border-emerald-500/30 text-emerald-400">
                               {r.treatmentOption || 'Mitigate'}
                             </span>
                           </td>
@@ -660,7 +660,7 @@ export const EnterpriseRiskWorkspaceModal: React.FC<EnterpriseRiskWorkspaceModal
                             {r.treatmentOwner || 'Security Lead'}
                           </td>
                           <td className="py-2.5 px-3">
-                            <span className="text-[10px] font-medium text-emerald-400">
+                            <span className="text-xs font-medium text-emerald-400">
                               {r.status}
                             </span>
                           </td>
@@ -670,7 +670,7 @@ export const EnterpriseRiskWorkspaceModal: React.FC<EnterpriseRiskWorkspaceModal
                                 e.stopPropagation();
                                 setSelectedRisk(r);
                               }}
-                              className="text-[11px] font-bold text-indigo-400 hover:text-indigo-300 underline cursor-pointer"
+                              className="text-xs font-bold text-indigo-400 hover:text-indigo-300 underline cursor-pointer"
                             >
                               Inspect
                             </button>
@@ -715,13 +715,13 @@ export const EnterpriseRiskWorkspaceModal: React.FC<EnterpriseRiskWorkspaceModal
                   >
                     <div>
                       <div className="flex items-center justify-between text-xs font-mono mb-1">
-                        <span className="text-[10px] text-slate-500 font-bold">0{idx + 1}</span>
+                        <span className="text-xs text-slate-500 font-bold">0{idx + 1}</span>
                         <span className="text-xs font-bold px-2 py-0.2 rounded-full bg-indigo-500/20 text-indigo-300">
                           {stage.count}
                         </span>
                       </div>
                       <h4 className="text-xs font-bold text-white leading-tight" style={{ color: '#F8FAFC' }}>{stage.stage}</h4>
-                      <p className="text-[10px] text-slate-300 mt-1 leading-snug">{stage.description}</p>
+                      <p className="text-xs text-slate-300 mt-1 leading-snug">{stage.description}</p>
                     </div>
 
                     <div className="space-y-1 pt-2 border-t border-slate-800">
@@ -732,14 +732,14 @@ export const EnterpriseRiskWorkspaceModal: React.FC<EnterpriseRiskWorkspaceModal
                             setSelectedRisk(r);
                             setActiveTab('matrix_register');
                           }}
-                          className="p-1 rounded bg-black/30 hover:bg-indigo-900/30 text-[10px] font-mono text-indigo-300 truncate cursor-pointer"
+                          className="p-1 rounded bg-black/30 hover:bg-indigo-900/30 text-xs font-mono text-indigo-300 truncate cursor-pointer"
                           title={r.title}
                         >
                           {r.riskCode}
                         </div>
                       ))}
                       {stage.risks.length > 3 && (
-                        <span className="text-[9px] text-slate-500 block text-center">
+                        <span className="text-xs text-slate-500 block text-center">
                           +{stage.risks.length - 3} more
                         </span>
                       )}
@@ -756,7 +756,7 @@ export const EnterpriseRiskWorkspaceModal: React.FC<EnterpriseRiskWorkspaceModal
                 </h4>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="text-[10px] font-mono text-slate-400 uppercase border-b border-slate-800 pb-2">
+                    <thead className="text-xs font-mono text-slate-400 uppercase border-b border-slate-800 pb-2">
                       <tr>
                         <th className="py-2">Risk Code</th>
                         <th className="py-2">Mitigation Control</th>
@@ -808,19 +808,19 @@ export const EnterpriseRiskWorkspaceModal: React.FC<EnterpriseRiskWorkspaceModal
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs">
                   <div className="p-3 rounded-lg bg-black/40 border border-slate-800">
-                    <span className="text-[10px] text-slate-400 block font-semibold">Tolerance Ceiling</span>
+                    <span className="text-xs text-slate-400 block font-semibold">Tolerance Ceiling</span>
                     <span className="text-base font-black text-white font-mono" style={{ color: '#FFFFFF' }}>Score ≤ 4.0</span>
-                    <span className="text-[10px] text-emerald-400 block mt-0.5">100% Within Ceiling</span>
+                    <span className="text-xs text-emerald-400 block mt-0.5">100% Within Ceiling</span>
                   </div>
                   <div className="p-3 rounded-lg bg-black/40 border border-slate-800">
-                    <span className="text-[10px] text-slate-400 block font-semibold">Critical Breaches</span>
+                    <span className="text-xs text-slate-400 block font-semibold">Critical Breaches</span>
                     <span className="text-base font-black text-emerald-400 font-mono" style={{ color: '#34D399' }}>0 Breaches</span>
-                    <span className="text-[10px] text-slate-400 block mt-0.5">Active Surveillance</span>
+                    <span className="text-xs text-slate-400 block mt-0.5">Active Surveillance</span>
                   </div>
                   <div className="p-3 rounded-lg bg-black/40 border border-slate-800">
-                    <span className="text-[10px] text-slate-400 block font-semibold">CISO Acceptance Record</span>
+                    <span className="text-xs text-slate-400 block font-semibold">CISO Acceptance Record</span>
                     <span className="text-xs font-bold text-white block mt-1" style={{ color: '#FFFFFF' }}>SriKarthiK (CISO)</span>
-                    <span className="text-[10px] font-mono text-slate-400 block">Ref: Q3-2026-BOR-MIN-04</span>
+                    <span className="text-xs font-mono text-slate-400 block">Ref: Q3-2026-BOR-MIN-04</span>
                   </div>
                 </div>
               </div>
@@ -834,30 +834,30 @@ export const EnterpriseRiskWorkspaceModal: React.FC<EnterpriseRiskWorkspaceModal
                   <div className="p-3 rounded-lg border border-rose-500/30 bg-rose-500/10 space-y-1">
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-rose-400">Critical (17–25)</span>
-                      <span className="text-[10px] font-mono font-bold bg-rose-500/20 px-1.5 py-0.5 rounded text-rose-300">SLA: 24 Hours</span>
+                      <span className="text-xs font-mono font-bold bg-rose-500/20 px-1.5 py-0.5 rounded text-rose-300">SLA: 24 Hours</span>
                     </div>
-                    <p className="text-[11px] text-slate-300">Immediate Board escalation. Emergency change moratorium.</p>
+                    <p className="text-xs text-slate-300">Immediate Board escalation. Emergency change moratorium.</p>
                   </div>
                   <div className="p-3 rounded-lg border border-amber-500/30 bg-amber-500/10 space-y-1">
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-amber-400">High (10–16)</span>
-                      <span className="text-[10px] font-mono font-bold bg-amber-500/20 px-1.5 py-0.5 rounded text-amber-300">SLA: 60 Days</span>
+                      <span className="text-xs font-mono font-bold bg-amber-500/20 px-1.5 py-0.5 rounded text-amber-300">SLA: 60 Days</span>
                     </div>
-                    <p className="text-[11px] text-slate-300">Requires formal treatment plan and weekly CRO briefing.</p>
+                    <p className="text-xs text-slate-300">Requires formal treatment plan and weekly CRO briefing.</p>
                   </div>
                   <div className="p-3 rounded-lg border border-yellow-500/30 bg-yellow-500/10 space-y-1">
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-yellow-400">Medium (5–9)</span>
-                      <span className="text-[10px] font-mono font-bold bg-yellow-500/20 px-1.5 py-0.5 rounded text-yellow-300">SLA: 90 Days</span>
+                      <span className="text-xs font-mono font-bold bg-yellow-500/20 px-1.5 py-0.5 rounded text-yellow-300">SLA: 90 Days</span>
                     </div>
-                    <p className="text-[11px] text-slate-300">Controls operating normally with automated monitoring.</p>
+                    <p className="text-xs text-slate-300">Controls operating normally with automated monitoring.</p>
                   </div>
                   <div className="p-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 space-y-1">
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-emerald-400">Low (1–4)</span>
-                      <span className="text-[10px] font-mono font-bold bg-emerald-500/20 px-1.5 py-0.5 rounded text-emerald-300">Routine</span>
+                      <span className="text-xs font-mono font-bold bg-emerald-500/20 px-1.5 py-0.5 rounded text-emerald-300">Routine</span>
                     </div>
-                    <p className="text-[11px] text-slate-300">Within baseline tolerance. Quarterly re-attestation.</p>
+                    <p className="text-xs text-slate-300">Within baseline tolerance. Quarterly re-attestation.</p>
                   </div>
                 </div>
               </div>
@@ -897,7 +897,7 @@ export const EnterpriseRiskWorkspaceModal: React.FC<EnterpriseRiskWorkspaceModal
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded ${
+                        <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded ${
                           rec.priority === 'CRITICAL'
                             ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
                             : rec.priority === 'HIGH'
@@ -917,20 +917,20 @@ export const EnterpriseRiskWorkspaceModal: React.FC<EnterpriseRiskWorkspaceModal
                       </div>
 
                       <div className="p-2.5 rounded-lg bg-black/30 border border-slate-800 space-y-1">
-                        <span className="text-[10px] uppercase font-bold text-slate-400 block">Recommended Action</span>
+                        <span className="text-xs uppercase font-bold text-slate-400 block">Recommended Action</span>
                         <p className="text-xs text-indigo-200">{rec.recommendedAction}</p>
                       </div>
 
                       <div className="flex flex-wrap gap-1.5 pt-1">
                         {rec.mappedFrameworkControls.map(c => (
-                          <span key={c} className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                          <span key={c} className="text-xs font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
                             {c}
                           </span>
                         ))}
                       </div>
 
                       <div className="flex items-center justify-between pt-2 border-t border-slate-800 text-xs">
-                        <span className="text-[10px] text-slate-400">Owner: {rec.suggestedOwner}</span>
+                        <span className="text-xs text-slate-400">Owner: {rec.suggestedOwner}</span>
                         <button
                           onClick={() => handleApplyAiRecommendation(rec.id, rec.targetRiskId)}
                           disabled={isApplied}
@@ -995,17 +995,17 @@ export const EnterpriseRiskWorkspaceModal: React.FC<EnterpriseRiskWorkspaceModal
 
                     <div className="grid grid-cols-2 gap-2 text-xs">
                       <div className="p-2 rounded bg-black/20 border border-slate-800">
-                        <span className="text-[10px] text-slate-400 block font-semibold">Avg Inherent</span>
+                        <span className="text-xs text-slate-400 block font-semibold">Avg Inherent</span>
                         <span className="text-sm font-bold text-rose-400 font-mono">{dept.avgInherentScore}</span>
                       </div>
                       <div className="p-2 rounded bg-black/20 border border-slate-800">
-                        <span className="text-[10px] text-slate-400 block font-semibold">Avg Residual</span>
+                        <span className="text-xs text-slate-400 block font-semibold">Avg Residual</span>
                         <span className="text-sm font-bold text-emerald-400 font-mono">{dept.avgResidualScore}</span>
                       </div>
                     </div>
 
                     <div className="space-y-1">
-                      <div className="flex items-center justify-between text-[11px]">
+                      <div className="flex items-center justify-between text-xs">
                         <span className="text-slate-400">Risk Reduction</span>
                         <span className="font-mono font-bold text-sky-400">-{dept.riskReductionPct}%</span>
                       </div>
@@ -1017,7 +1017,7 @@ export const EnterpriseRiskWorkspaceModal: React.FC<EnterpriseRiskWorkspaceModal
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between pt-2 border-t border-slate-800 text-[11px] text-slate-400">
+                    <div className="flex items-center justify-between pt-2 border-t border-slate-800 text-xs text-slate-400">
                       <span>Lead: {dept.leadOwner}</span>
                       <span className="text-emerald-400 font-mono font-semibold">{dept.avgControlEffectiveness}% Effective</span>
                     </div>

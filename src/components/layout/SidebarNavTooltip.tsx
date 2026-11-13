@@ -40,7 +40,7 @@ export const SidebarNavTooltip: React.FC<SidebarNavTooltipProps> = ({ tooltip })
         <span>{tooltip.title}</span>
         {tooltip.badge !== undefined && (
           <span
-            className={`text-[10px] font-bold px-1.5 py-0.5 rounded leading-none ${
+            className={`text-xs font-bold px-1.5 py-0.5 rounded leading-none ${
               tooltip.badgeColor || 'bg-slate-700 text-slate-200'
             }`}
           >

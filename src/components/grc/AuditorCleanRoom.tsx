@@ -100,7 +100,7 @@ export const AuditorCleanRoom: React.FC<AuditorCleanRoomProps> = ({ onOpen360Dra
                     <PremiumBadge variant="neutral">Mandatory</PremiumBadge>
                   </div>
                   <h4 className="text-xs font-bold text-slate-900 dark:text-white mb-1">{req.title}</h4>
-                  <p className="text-[11px] text-slate-600 dark:text-slate-400 line-clamp-2">{req.statement}</p>
+                  <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2">{req.statement}</p>
                 </div>
               );
             })}
@@ -145,7 +145,7 @@ export const AuditorCleanRoom: React.FC<AuditorCleanRoomProps> = ({ onOpen360Dra
                           <span className="font-mono text-xs font-bold text-blue-600 dark:text-cyan-400">{ctrl.code}</span>
                           <span className="text-xs font-bold text-slate-900 dark:text-slate-200">{ctrl.title}</span>
                         </div>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{ctrl.owner} • Tested {ctrl.frequency}</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{ctrl.owner} • Tested {ctrl.frequency}</p>
                       </div>
                       <PremiumBadge variant="success">✓ {ctrl.operatingEffectiveness}</PremiumBadge>
                     </div>
@@ -166,11 +166,11 @@ export const AuditorCleanRoom: React.FC<AuditorCleanRoomProps> = ({ onOpen360Dra
                           <FileText className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                           <span className="font-medium text-slate-900 dark:text-slate-200">{ev.name}</span>
                         </div>
-                        <span className="font-mono text-[11px] text-emerald-700 bg-emerald-50 dark:text-emerald-400 dark:bg-emerald-950 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/50">
+                        <span className="font-mono text-xs text-emerald-700 bg-emerald-50 dark:text-emerald-400 dark:bg-emerald-950 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/50">
                           {ev.evidenceCode}
                         </span>
                       </div>
-                      <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate">
+                      <div className="text-xs font-mono text-slate-500 dark:text-slate-400 truncate">
                         SHA-256: {ev.sha256Hash}
                       </div>
                     </div>

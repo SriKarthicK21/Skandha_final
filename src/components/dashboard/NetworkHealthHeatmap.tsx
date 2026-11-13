@@ -501,7 +501,7 @@ export const NetworkHealthHeatmap: React.FC<NetworkHealthHeatmapProps> = ({
               <div className="flex items-center space-x-2">
                 <h3 className="text-base font-bold tracking-tight text-white flex items-center space-x-2">
                   <span>Network Health Heatmap</span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 font-semibold border border-emerald-500/30 inline-flex items-center space-x-1">
+                  <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 font-semibold border border-emerald-500/30 inline-flex items-center space-x-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
                     <span>Real-Time Ingress Mesh</span>
                   </span>
@@ -547,7 +547,7 @@ export const NetworkHealthHeatmap: React.FC<NetworkHealthHeatmapProps> = ({
           </div>
 
           {/* Metric Dimension Selector */}
-          <div className="hidden sm:flex items-center space-x-1 p-0.5 rounded-lg border bg-slate-900/90 border-slate-800 text-[11px] font-mono">
+          <div className="hidden sm:flex items-center space-x-1 p-0.5 rounded-lg border bg-slate-900/90 border-slate-800 text-xs font-mono">
             {[
               { id: 'strength', label: 'Signal Strength' },
               { id: 'latency', label: 'RTT Latency' },
@@ -599,7 +599,7 @@ export const NetworkHealthHeatmap: React.FC<NetworkHealthHeatmapProps> = ({
           >
             <ShieldAlert className="w-3.5 h-3.5 text-amber-300" />
             <span className="hidden sm:inline">Threat Timeline</span>
-            <span className="px-1.5 py-0.2 rounded text-[9px] bg-rose-950 text-rose-300 font-bold border border-rose-700/50">
+            <span className="px-1.5 py-0.2 rounded text-xs bg-rose-950 text-rose-300 font-bold border border-rose-700/50">
               Live
             </span>
           </button>
@@ -621,7 +621,7 @@ export const NetworkHealthHeatmap: React.FC<NetworkHealthHeatmapProps> = ({
       {/* 2. SUMMARY KPI METRIC STRIP */}
       <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 border-b border-slate-800/80 bg-slate-950/40 divide-x divide-slate-800/60 text-xs font-mono">
         <div className="p-3 pl-4 sm:pl-5 space-y-0.5">
-          <span className="text-[10px] text-slate-400 uppercase font-semibold">Global Health</span>
+          <span className="text-xs text-slate-400 uppercase font-semibold">Global Health</span>
           <div className="flex items-center space-x-1.5">
             <span className={`text-base font-black ${
               aggregateMetrics.avgScore >= 98
@@ -632,43 +632,43 @@ export const NetworkHealthHeatmap: React.FC<NetworkHealthHeatmapProps> = ({
             }`}>
               {aggregateMetrics.avgScore}%
             </span>
-            <span className="text-[10px] text-slate-500">Score</span>
+            <span className="text-xs text-slate-500">Score</span>
           </div>
         </div>
 
         <div className="p-3 space-y-0.5">
-          <span className="text-[10px] text-slate-400 uppercase font-semibold">Avg RTT Latency</span>
+          <span className="text-xs text-slate-400 uppercase font-semibold">Avg RTT Latency</span>
           <div className="flex items-center space-x-1.5">
             <span className="text-base font-black text-indigo-400">
               {aggregateMetrics.avgLatency}ms
             </span>
-            <span className="text-[10px] text-slate-500">&lt;50ms SLA</span>
+            <span className="text-xs text-slate-500">&lt;50ms SLA</span>
           </div>
         </div>
 
         <div className="p-3 space-y-0.5">
-          <span className="text-[10px] text-slate-400 uppercase font-semibold">Total Ingress</span>
+          <span className="text-xs text-slate-400 uppercase font-semibold">Total Ingress</span>
           <div className="flex items-center space-x-1.5">
             <span className="text-base font-black text-white">
               {aggregateMetrics.totalThroughput}
             </span>
-            <span className="text-[10px] text-slate-500">pkts/min</span>
+            <span className="text-xs text-slate-500">pkts/min</span>
           </div>
         </div>
 
         <div className="p-3 space-y-0.5">
-          <span className="text-[10px] text-slate-400 uppercase font-semibold">Aggregate Bandwidth</span>
+          <span className="text-xs text-slate-400 uppercase font-semibold">Aggregate Bandwidth</span>
           <div className="flex items-center space-x-1.5">
             <span className="text-base font-black text-cyan-400">
               {aggregateMetrics.totalBandwidth}
             </span>
-            <span className="text-[10px] text-slate-500">Mbps</span>
+            <span className="text-xs text-slate-500">Mbps</span>
           </div>
         </div>
 
         <div className="p-3 space-y-0.5 hidden lg:block">
-          <span className="text-[10px] text-slate-400 uppercase font-semibold">Regional Status</span>
-          <div className="flex items-center space-x-2 text-[11px]">
+          <span className="text-xs text-slate-400 uppercase font-semibold">Regional Status</span>
+          <div className="flex items-center space-x-2 text-xs">
             <span className="text-emerald-400 font-bold">{aggregateMetrics.optimalCount} Optimal</span>
             {aggregateMetrics.fairCount > 0 && (
               <span className="text-amber-400 font-bold">{aggregateMetrics.fairCount} Fair</span>
@@ -680,7 +680,7 @@ export const NetworkHealthHeatmap: React.FC<NetworkHealthHeatmapProps> = ({
         </div>
 
         <div className="p-3 space-y-0.5 hidden lg:block">
-          <span className="text-[10px] text-slate-400 uppercase font-semibold">WORM Node Peering</span>
+          <span className="text-xs text-slate-400 uppercase font-semibold">WORM Node Peering</span>
           <div className="flex items-center space-x-1.5 text-emerald-400 font-semibold">
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>9/9 Certified</span>
@@ -696,7 +696,7 @@ export const NetworkHealthHeatmap: React.FC<NetworkHealthHeatmapProps> = ({
           <div className="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px] opacity-40 pointer-events-none" />
 
           {/* Canvas Toolbar Overlays */}
-          <div className="relative z-10 flex items-center justify-between pb-2 flex-wrap gap-2 text-[11px]">
+          <div className="relative z-10 flex items-center justify-between pb-2 flex-wrap gap-2 text-xs">
             <div className="flex items-center space-x-2">
               <span className="text-slate-400 font-mono">Heatmap Metric:</span>
               <span className="px-2 py-0.5 rounded-full bg-slate-800 text-indigo-300 font-bold font-mono border border-slate-700 capitalize">
@@ -704,7 +704,7 @@ export const NetworkHealthHeatmap: React.FC<NetworkHealthHeatmapProps> = ({
               </span>
             </div>
 
-            <div className="flex items-center space-x-3 text-slate-400 font-mono text-[10px]">
+            <div className="flex items-center space-x-3 text-slate-400 font-mono text-xs">
               <label className="flex items-center space-x-1 cursor-pointer">
                 <input
                   type="checkbox"
@@ -1346,16 +1346,16 @@ export const NetworkHealthHeatmap: React.FC<NetworkHealthHeatmapProps> = ({
                       <div className="flex items-start justify-between border-b border-slate-800/90 pb-2">
                         <div className="space-y-0.5">
                           <div className="flex items-center space-x-1.5">
-                            <span className="px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 font-mono text-[9px] font-bold tracking-wider uppercase border border-indigo-500/30 flex items-center space-x-1">
+                            <span className="px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 font-mono text-xs font-bold tracking-wider uppercase border border-indigo-500/30 flex items-center space-x-1">
                               <Zap className="w-2.5 h-2.5 text-indigo-400" />
                               <span>Quick Summary</span>
                             </span>
-                            <span className="text-[10px] font-mono text-slate-400 font-bold">{node.code}</span>
+                            <span className="text-xs font-mono text-slate-400 font-bold">{node.code}</span>
                           </div>
                           <h4 className="text-xs font-bold text-white tracking-tight leading-snug pt-0.5">
                             {node.name}
                           </h4>
-                          <p className="text-[10px] text-slate-400 font-mono flex items-center space-x-1">
+                          <p className="text-xs text-slate-400 font-mono flex items-center space-x-1">
                             <span>{node.city}, {node.country}</span>
                             <span>•</span>
                             <span className="text-indigo-400 font-semibold">{node.cloudProvider} Edge</span>
@@ -1364,7 +1364,7 @@ export const NetworkHealthHeatmap: React.FC<NetworkHealthHeatmapProps> = ({
 
                         {/* Node Gateway Status Pill */}
                         <span
-                          className={`text-[9px] px-2 py-0.5 rounded-full font-bold font-mono uppercase tracking-wider shrink-0 border ${
+                          className={`text-xs px-2 py-0.5 rounded-full font-bold font-mono uppercase tracking-wider shrink-0 border ${
                             node.status === 'OPTIMAL'
                               ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
                               : node.status === 'FAIR'
@@ -1398,9 +1398,9 @@ export const NetworkHealthHeatmap: React.FC<NetworkHealthHeatmapProps> = ({
                           </div>
                           <div>
                             <div className="flex items-center space-x-2">
-                              <span className="font-bold text-white text-[11px]">Active Alerts:</span>
+                              <span className="font-bold text-white text-xs">Active Alerts:</span>
                               <span
-                                className={`font-mono font-bold text-[10px] px-1.5 py-0.2 rounded ${
+                                className={`font-mono font-bold text-xs px-1.5 py-0.2 rounded ${
                                   activeAlertsCount > 0
                                     ? 'bg-rose-500 text-white'
                                     : 'bg-emerald-500/20 text-emerald-300'
@@ -1409,7 +1409,7 @@ export const NetworkHealthHeatmap: React.FC<NetworkHealthHeatmapProps> = ({
                                 {activeAlertsCount} {activeAlertsCount === 1 ? 'Alert' : 'Alerts'}
                               </span>
                             </div>
-                            <p className="text-[10px] text-slate-400 font-mono mt-0.5">
+                            <p className="text-xs text-slate-400 font-mono mt-0.5">
                               {activeAlertsCount > 0
                                 ? threatSummary.criticalAlertsCount > 0
                                   ? `${threatSummary.criticalAlertsCount} Critical Breach Active • Mitigation Needed`
@@ -1420,7 +1420,7 @@ export const NetworkHealthHeatmap: React.FC<NetworkHealthHeatmapProps> = ({
                         </div>
 
                         {activeAlertsCount > 0 && (
-                          <span className="text-[8.5px] font-mono px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold border border-rose-500/30 shrink-0">
+                          <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold border border-rose-500/30 shrink-0">
                             ACTION REQ
                           </span>
                         )}
@@ -1428,34 +1428,34 @@ export const NetworkHealthHeatmap: React.FC<NetworkHealthHeatmapProps> = ({
 
                       {/* SECTION 2: Most Recent Threat Detection Timestamp */}
                       <div className="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1.5">
-                        <div className="flex items-center justify-between text-[10px] font-mono border-b border-slate-800/80 pb-1">
+                        <div className="flex items-center justify-between text-xs font-mono border-b border-slate-800/80 pb-1">
                           <div className="flex items-center space-x-1.5 text-slate-400">
                             <Clock className="w-3.5 h-3.5 text-indigo-400" />
-                            <span className="font-semibold uppercase tracking-wider text-[9px] text-slate-300">
+                            <span className="font-semibold uppercase tracking-wider text-xs text-slate-300">
                               Most Recent Threat Detection
                             </span>
                           </div>
-                          <span className="text-amber-400 font-bold text-[10px]">
+                          <span className="text-amber-400 font-bold text-xs">
                             {threatSummary.latestThreatTimeAgo}
                           </span>
                         </div>
 
                         <div className="space-y-1 pt-0.5">
-                          <div className="flex items-baseline justify-between text-[10px] font-mono">
+                          <div className="flex items-baseline justify-between text-xs font-mono">
                             <span className="text-slate-400">Timestamp:</span>
                             <span className="text-white font-bold tracking-tight">
                               {threatSummary.latestThreatDisplayTime}{' '}
-                              <span className="text-[9px] text-slate-400 font-normal">
+                              <span className="text-xs text-slate-400 font-normal">
                                 ({threatSummary.latestThreatTimestamp.split('T')[0]})
                               </span>
                             </span>
                           </div>
 
                           <div className="pt-1 border-t border-slate-800/50">
-                            <div className="text-[11px] font-medium text-slate-100 truncate">
+                            <div className="text-xs font-medium text-slate-100 truncate">
                               {threatSummary.latestThreatTitle}
                             </div>
-                            <div className="flex items-center justify-between text-[9px] font-mono text-slate-400 mt-1">
+                            <div className="flex items-center justify-between text-xs font-mono text-slate-400 mt-1">
                               <span className="truncate max-w-[150px]">{threatSummary.latestThreatCategory}</span>
                               <div className="flex items-center space-x-1">
                                 <span
@@ -1481,19 +1481,19 @@ export const NetworkHealthHeatmap: React.FC<NetworkHealthHeatmapProps> = ({
                       </div>
 
                       {/* SECTION 3: Live Telemetry & Breathing Pulse */}
-                      <div className="grid grid-cols-2 gap-1.5 text-[10px] font-mono bg-slate-900/60 p-2 rounded-xl border border-slate-800/60">
+                      <div className="grid grid-cols-2 gap-1.5 text-xs font-mono bg-slate-900/60 p-2 rounded-xl border border-slate-800/60">
                         <div className="flex flex-col">
-                          <span className="text-slate-500 text-[9px]">Latency (RTT):</span>
+                          <span className="text-slate-500 text-xs">Latency (RTT):</span>
                           <div className="flex items-baseline space-x-1">
                             <span className="text-indigo-300 font-bold text-xs">{node.latencyMs}ms</span>
-                            <span className="text-[8.5px] text-cyan-400 flex items-center space-x-0.5 ml-auto">
+                            <span className="text-xs text-cyan-400 flex items-center space-x-0.5 ml-auto">
                               <HeartPulse className="w-2.5 h-2.5 animate-pulse inline" />
                               <span>{breathingBpm} bpm</span>
                             </span>
                           </div>
                         </div>
                         <div className="flex flex-col">
-                          <span className="text-slate-500 text-[9px]">Packet Loss:</span>
+                          <span className="text-slate-500 text-xs">Packet Loss:</span>
                           <span
                             className={`font-bold text-xs ${
                               node.packetLossPercent > 1 ? 'text-rose-400' : 'text-emerald-400'
@@ -1503,17 +1503,17 @@ export const NetworkHealthHeatmap: React.FC<NetworkHealthHeatmapProps> = ({
                           </span>
                         </div>
                         <div className="flex flex-col">
-                          <span className="text-slate-500 text-[9px]">Throughput:</span>
+                          <span className="text-slate-500 text-xs">Throughput:</span>
                           <span className="text-slate-300 font-bold">{node.throughputPktsMin} pkts/min</span>
                         </div>
                         <div className="flex flex-col">
-                          <span className="text-slate-500 text-[9px]">Health Score:</span>
+                          <span className="text-slate-500 text-xs">Health Score:</span>
                           <span className="text-emerald-400 font-bold">{node.connectivityScore}%</span>
                         </div>
                       </div>
 
                       {/* Footer Guidance */}
-                      <div className="flex items-center justify-between text-[9px] font-mono text-slate-500 pt-0.5">
+                      <div className="flex items-center justify-between text-xs font-mono text-slate-500 pt-0.5">
                         <span className="text-indigo-400 font-semibold flex items-center space-x-1">
                           <Maximize2 className="w-2.5 h-2.5" />
                           <span>Click node to expand Detail Card</span>
@@ -1552,9 +1552,9 @@ export const NetworkHealthHeatmap: React.FC<NetworkHealthHeatmapProps> = ({
           </div>
 
           {/* Bottom Map Legend */}
-          <div className="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono">
+          <div className="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
             <div className="flex items-center space-x-3 text-slate-400">
-              <span className="font-semibold uppercase text-[10px]">Signal Health:</span>
+              <span className="font-semibold uppercase text-xs">Signal Health:</span>
               <div className="flex items-center space-x-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 <span>Optimal (&gt;98%)</span>
@@ -1570,7 +1570,7 @@ export const NetworkHealthHeatmap: React.FC<NetworkHealthHeatmapProps> = ({
             </div>
 
             {/* Breathing Animation Indicator */}
-            <div className="flex items-center space-x-2 text-[10px]">
+            <div className="flex items-center space-x-2 text-xs">
               <div className="flex items-center space-x-1 text-cyan-400 font-semibold">
                 <HeartPulse className="w-3.5 h-3.5 animate-pulse text-cyan-300" />
                 <span>Node Breathing Pulse:</span>
@@ -1601,7 +1601,7 @@ export const NetworkHealthHeatmap: React.FC<NetworkHealthHeatmapProps> = ({
               >
                 <ShieldAlert className="w-3.5 h-3.5 text-amber-300" />
                 <span>Threat Timeline</span>
-                <span className="px-1.5 py-0.2 rounded text-[9px] bg-rose-950 text-rose-300 font-black border border-rose-700/50">
+                <span className="px-1.5 py-0.2 rounded text-xs bg-rose-950 text-rose-300 font-black border border-rose-700/50">
                   Live
                 </span>
               </button>
@@ -1619,7 +1619,7 @@ export const NetworkHealthHeatmap: React.FC<NetworkHealthHeatmapProps> = ({
               </button>
             </div>
 
-            <span className="text-[10px] text-slate-500 font-mono hidden sm:inline">
+            <span className="text-xs text-slate-500 font-mono hidden sm:inline">
               {sidePanelTab === 'threats' ? 'SOC-2 Event Correlation' : `${activeSelectedNode?.code || 'Edge'}`}
             </span>
           </div>
@@ -1642,7 +1642,7 @@ export const NetworkHealthHeatmap: React.FC<NetworkHealthHeatmapProps> = ({
                 <div className="space-y-4 flex-1">
                   {/* Active Threat Correlation Alert Banner */}
                   {activeSelectedNode.status !== 'OPTIMAL' && (
-                    <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-between text-[11px] font-mono">
+                    <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-between text-xs font-mono">
                       <div className="flex items-center space-x-2 text-rose-300">
                         <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 animate-pulse" />
                         <span className="truncate">Security breach correlated with latency spike.</span>
@@ -1650,7 +1650,7 @@ export const NetworkHealthHeatmap: React.FC<NetworkHealthHeatmapProps> = ({
                       <button
                         type="button"
                         onClick={() => setSidePanelTab('threats')}
-                        className="px-2 py-0.5 rounded bg-rose-600 hover:bg-rose-500 text-white text-[10px] font-bold transition flex items-center space-x-1 shrink-0 ml-2"
+                        className="px-2 py-0.5 rounded bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition flex items-center space-x-1 shrink-0 ml-2"
                       >
                         <span>Timeline</span>
                         <ArrowUpRight className="w-3 h-3" />
@@ -1662,11 +1662,11 @@ export const NetworkHealthHeatmap: React.FC<NetworkHealthHeatmapProps> = ({
                   <div className="flex items-start justify-between">
                     <div>
                       <div className="flex items-center space-x-2">
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-400 font-bold border border-indigo-500/30 uppercase">
+                        <span className="text-xs font-mono px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-400 font-bold border border-indigo-500/30 uppercase">
                           {activeSelectedNode.cloudProvider} Edge
                         </span>
                         <span
-                          className={`text-[10px] font-mono px-2 py-0.5 rounded font-bold uppercase ${
+                          className={`text-xs font-mono px-2 py-0.5 rounded font-bold uppercase ${
                             activeSelectedNode.status === 'OPTIMAL'
                               ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
                               : activeSelectedNode.status === 'FAIR'
@@ -1682,7 +1682,7 @@ export const NetworkHealthHeatmap: React.FC<NetworkHealthHeatmapProps> = ({
                         <MapPin className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
                         <span>{activeSelectedNode.name}</span>
                       </h4>
-                      <p className="text-[11px] text-slate-400 font-mono mt-0.5">
+                      <p className="text-xs text-slate-400 font-mono mt-0.5">
                         {activeSelectedNode.city}, {activeSelectedNode.country} • {activeSelectedNode.code}
                       </p>
                     </div>
@@ -1691,42 +1691,42 @@ export const NetworkHealthHeatmap: React.FC<NetworkHealthHeatmapProps> = ({
                       <div className="text-lg font-black font-mono text-emerald-400">
                         {activeSelectedNode.connectivityScore}%
                       </div>
-                      <span className="text-[9px] font-mono text-slate-500 uppercase">Health Score</span>
+                      <span className="text-xs font-mono text-slate-500 uppercase">Health Score</span>
                     </div>
                   </div>
 
                   {/* Node Telemetry Grid */}
                   <div className="grid grid-cols-2 gap-2 text-xs font-mono">
                     <div className="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800">
-                      <span className="text-[10px] text-slate-400 block">Round-Trip Latency</span>
+                      <span className="text-xs text-slate-400 block">Round-Trip Latency</span>
                       <div className="flex items-baseline space-x-1 mt-0.5">
                         <span className="text-sm font-bold text-white">{activeSelectedNode.latencyMs}</span>
-                        <span className="text-[10px] text-slate-400">ms</span>
-                        <span className="text-[9px] px-1.5 py-0.2 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 flex items-center space-x-1 font-mono ml-auto">
+                        <span className="text-xs text-slate-400">ms</span>
+                        <span className="text-xs px-1.5 py-0.2 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 flex items-center space-x-1 font-mono ml-auto">
                           <HeartPulse className="w-2.5 h-2.5 text-cyan-400 animate-pulse" />
                           <span>{getLatencyBreathingBpm(getLatencyBreathingDurationSec(activeSelectedNode.latencyMs))} bpm</span>
                         </span>
                       </div>
-                      <span className="text-[9px] text-slate-500 mt-1 block">
+                      <span className="text-xs text-slate-500 mt-1 block">
                         Jitter: ±{activeSelectedNode.jitterMs}ms • Pulse: {getLatencyBreathingDurationSec(activeSelectedNode.latencyMs)}s/cycle
                       </span>
                     </div>
 
                     <div className="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800">
-                      <span className="text-[10px] text-slate-400 block">Throughput Volume</span>
+                      <span className="text-xs text-slate-400 block">Throughput Volume</span>
                       <div className="flex items-baseline space-x-1 mt-0.5">
                         <span className="text-sm font-bold text-white">
                           {activeSelectedNode.throughputPktsMin}
                         </span>
-                        <span className="text-[10px] text-slate-400">p/min</span>
+                        <span className="text-xs text-slate-400">p/min</span>
                       </div>
-                      <span className="text-[9px] text-cyan-400 mt-1 block">
+                      <span className="text-xs text-cyan-400 mt-1 block">
                         {activeSelectedNode.throughputBandwidthMbps} Mbps
                       </span>
                     </div>
 
                     <div className="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800">
-                      <span className="text-[10px] text-slate-400 block">Packet Loss</span>
+                      <span className="text-xs text-slate-400 block">Packet Loss</span>
                       <div className="flex items-baseline space-x-1 mt-0.5">
                         <span
                           className={`text-sm font-bold ${
@@ -1740,11 +1740,11 @@ export const NetworkHealthHeatmap: React.FC<NetworkHealthHeatmapProps> = ({
                           {activeSelectedNode.packetLossPercent}%
                         </span>
                       </div>
-                      <span className="text-[9px] text-slate-500 mt-1 block">0 Dropped Frames</span>
+                      <span className="text-xs text-slate-500 mt-1 block">0 Dropped Frames</span>
                     </div>
 
                     <div className="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800">
-                      <span className="text-[10px] text-slate-400 block">Active Incidents</span>
+                      <span className="text-xs text-slate-400 block">Active Incidents</span>
                       <div className="flex items-baseline space-x-1 mt-0.5">
                         <span
                           className={`text-sm font-bold ${
@@ -1756,13 +1756,13 @@ export const NetworkHealthHeatmap: React.FC<NetworkHealthHeatmapProps> = ({
                           {activeSelectedNode.activeIncidents} Active
                         </span>
                       </div>
-                      <span className="text-[9px] text-slate-500 mt-1 block">SLA Conformant</span>
+                      <span className="text-xs text-slate-500 mt-1 block">SLA Conformant</span>
                     </div>
                   </div>
 
                   {/* Connected Compliance Sensors in this Region */}
                   <div className="space-y-1.5">
-                    <span className="text-[10px] font-mono uppercase text-slate-400 font-bold block">
+                    <span className="text-xs font-mono uppercase text-slate-400 font-bold block">
                       Connected Regional Sensors ({activeSelectedNode.connectedSensors.length})
                     </span>
                     <div className="flex flex-wrap gap-1.5">
@@ -1771,7 +1771,7 @@ export const NetworkHealthHeatmap: React.FC<NetworkHealthHeatmapProps> = ({
                           key={sensor}
                           type="button"
                           onClick={() => onSelectSensor?.(sensor)}
-                          className="px-2 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-300 hover:text-white hover:border-indigo-500 transition cursor-pointer flex items-center space-x-1"
+                          className="px-2 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-slate-300 hover:text-white hover:border-indigo-500 transition cursor-pointer flex items-center space-x-1"
                         >
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                           <span>{sensor}</span>
@@ -1781,15 +1781,15 @@ export const NetworkHealthHeatmap: React.FC<NetworkHealthHeatmapProps> = ({
                   </div>
 
                   {/* Compliance & Sovereign Jurisdiction */}
-                  <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-[11px] font-mono space-y-1">
-                    <div className="flex items-center justify-between text-slate-400 text-[10px]">
+                  <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-xs font-mono space-y-1">
+                    <div className="flex items-center justify-between text-slate-400 text-xs">
                       <span>Sovereign Boundary:</span>
                       <span className="text-emerald-400 font-bold">Encrypted In-Transit</span>
                     </div>
                     <div className="text-slate-200 font-semibold truncate">
                       {activeSelectedNode.sovereignJurisdiction}
                     </div>
-                    <div className="text-[9px] text-slate-500 pt-0.5 flex items-center justify-between">
+                    <div className="text-xs text-slate-500 pt-0.5 flex items-center justify-between">
                       <span>Audit Seal: {activeSelectedNode.auditSeal}</span>
                       <ShieldCheck className="w-3 h-3 text-emerald-400" />
                     </div>
@@ -1797,7 +1797,7 @@ export const NetworkHealthHeatmap: React.FC<NetworkHealthHeatmapProps> = ({
 
                   {/* Simulated Ping Traceroute Console Output */}
                   {pingTestLogs.length > 0 && (
-                    <div className="p-2.5 rounded-xl bg-black/80 border border-slate-800 font-mono text-[10px] space-y-1 max-h-32 overflow-y-auto animate-in fade-in duration-150">
+                    <div className="p-2.5 rounded-xl bg-black/80 border border-slate-800 font-mono text-xs space-y-1 max-h-32 overflow-y-auto animate-in fade-in duration-150">
                       <div className="flex items-center justify-between text-slate-400 border-b border-slate-800 pb-0.5">
                         <span>SYNTHETIC TRACEROUTE LOG</span>
                         <span className="text-emerald-400">200 OK</span>

@@ -68,7 +68,7 @@ export const BrandGuardWipoDossierModal: React.FC<Props> = ({
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-500/20 text-indigo-300">
+                <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-indigo-500/20 text-indigo-300">
                   ICANN UDRP / URS COMPLAINT PACK
                 </span>
                 <span className="text-xs text-slate-400 font-mono">Dossier #{dossier.dossierId}</span>
@@ -96,51 +96,51 @@ export const BrandGuardWipoDossierModal: React.FC<Props> = ({
           {/* Prong 1 */}
           <div className="p-4 rounded-xl bg-slate-800/60 border border-slate-700/80 space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold text-slate-400">Prong 1 (Para 4(a)(i))</span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300">
+              <span className="text-xs font-bold text-slate-400">Prong 1 (Para 4(a)(i))</span>
+              <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/20 text-emerald-300">
                 ESTABLISHED
               </span>
             </div>
             <h4 className="text-xs font-bold text-white">Identical or Confusingly Similar</h4>
-            <div className="text-[11px] text-slate-300 space-y-1">
+            <div className="text-xs text-slate-300 space-y-1">
               <p>Phonetic Equivalence: <span className="font-bold text-indigo-300">{dossier.prong1_ConfusingSimilarity.phoneticEquivalenceScore}%</span></p>
-              <p className="text-[10px] text-slate-400">{dossier.prong1_ConfusingSimilarity.visualCloningEvidenceSummary}</p>
+              <p className="text-xs text-slate-400">{dossier.prong1_ConfusingSimilarity.visualCloningEvidenceSummary}</p>
             </div>
           </div>
 
           {/* Prong 2 */}
           <div className="p-4 rounded-xl bg-slate-800/60 border border-slate-700/80 space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold text-slate-400">Prong 2 (Para 4(a)(ii))</span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300">
+              <span className="text-xs font-bold text-slate-400">Prong 2 (Para 4(a)(ii))</span>
+              <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/20 text-emerald-300">
                 ESTABLISHED
               </span>
             </div>
             <h4 className="text-xs font-bold text-white">No Legitimate Rights / Interests</h4>
-            <div className="text-[11px] text-slate-300 space-y-1">
+            <div className="text-xs text-slate-300 space-y-1">
               <p>License Authorization: <span className="font-bold text-rose-400">NONE</span></p>
-              <p className="text-[10px] text-slate-400">{dossier.prong2_LackOfLegitimateRights.findingEvidence}</p>
+              <p className="text-xs text-slate-400">{dossier.prong2_LackOfLegitimateRights.findingEvidence}</p>
             </div>
           </div>
 
           {/* Prong 3 */}
           <div className="p-4 rounded-xl bg-slate-800/60 border border-slate-700/80 space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold text-slate-400">Prong 3 (Para 4(a)(iii))</span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300">
+              <span className="text-xs font-bold text-slate-400">Prong 3 (Para 4(a)(iii))</span>
+              <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/20 text-emerald-300">
                 ESTABLISHED
               </span>
             </div>
             <h4 className="text-xs font-bold text-white">Registered & Used in Bad Faith</h4>
-            <div className="text-[11px] text-slate-300 space-y-1">
+            <div className="text-xs text-slate-300 space-y-1">
               <p>Credential Theft: <span className="font-bold text-rose-400">CONFIRMED</span></p>
-              <p className="text-[10px] text-slate-400">{dossier.prong3_BadFaithRegistrationAndUse.evidenceNotes}</p>
+              <p className="text-xs text-slate-400">{dossier.prong3_BadFaithRegistrationAndUse.evidenceNotes}</p>
             </div>
           </div>
         </div>
 
         {/* ISO 27037 Forensic Chain of Custody Seals */}
-        <div className="p-4 rounded-xl bg-indigo-950/30 border border-indigo-500/30 font-mono text-[11px] space-y-2">
+        <div className="p-4 rounded-xl bg-indigo-950/30 border border-indigo-500/30 font-mono text-xs space-y-2">
           <div className="flex items-center space-x-2 text-indigo-300 font-bold">
             <Lock className="w-3.5 h-3.5" />
             <span>ISO/IEC 27037 Digital Forensics Chain-of-Custody Seals</span>
@@ -186,7 +186,7 @@ export const BrandGuardWipoDossierModal: React.FC<Props> = ({
               </button>
             </div>
           </div>
-          <div className="p-4 rounded-xl bg-black font-mono text-[11px] text-slate-300 border border-slate-800 max-h-64 overflow-y-auto whitespace-pre">
+          <div className="p-4 rounded-xl bg-black font-mono text-xs text-slate-300 border border-slate-800 max-h-64 overflow-y-auto whitespace-pre">
             {fullComplaintText}
           </div>
         </div>

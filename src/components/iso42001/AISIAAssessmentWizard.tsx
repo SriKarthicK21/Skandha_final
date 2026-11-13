@@ -886,11 +886,11 @@ ${current.mandatoryControls.map(c => `- **${c}**: In-scope for periodic third-pa
           <div className="space-y-0.5">
             <div className="flex items-center space-x-2">
               <span className="text-xs font-semibold text-slate-100">{info.title}</span>
-              <span className="text-[10px] px-2 py-0.5 rounded bg-purple-950/60 text-purple-300 border border-purple-800/50">
+              <span className="text-xs px-2 py-0.5 rounded bg-purple-950/60 text-purple-300 border border-purple-800/50">
                 Weight: {info.weight}x
               </span>
             </div>
-            <p className="text-[11px] text-slate-400 max-w-xl">{info.subtitle}</p>
+            <p className="text-xs text-slate-400 max-w-xl">{info.subtitle}</p>
           </div>
 
           {/* Quick 1-5 Button Selectors */}
@@ -918,7 +918,7 @@ ${current.mandatoryControls.map(c => `- **${c}**: In-scope for periodic third-pa
 
         {/* Range Slider for granular/tactile interaction */}
         <div className="flex items-center space-x-3 pt-1">
-          <span className="text-[10px] text-slate-500 font-mono">1</span>
+          <span className="text-xs text-slate-500 font-mono">1</span>
           <input
             type="range"
             min={1}
@@ -928,14 +928,14 @@ ${current.mandatoryControls.map(c => `- **${c}**: In-scope for periodic third-pa
             onChange={(e) => onChange(Number(e.target.value))}
             className="flex-1 h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-purple-500"
           />
-          <span className="text-[10px] text-slate-500 font-mono">5</span>
+          <span className="text-xs text-slate-500 font-mono">5</span>
           <span className="text-xs font-mono font-bold text-purple-300 w-12 text-right">
             Rating: {value}/5
           </span>
         </div>
 
         {/* Active Anchor Description Box */}
-        <div className="text-[11px] bg-slate-900/80 p-2.5 rounded-lg border border-slate-750 flex items-start space-x-2">
+        <div className="text-xs bg-slate-900/80 p-2.5 rounded-lg border border-slate-750 flex items-start space-x-2">
           <Info className="w-3.5 h-3.5 text-purple-400 shrink-0 mt-0.5" />
           <div className="text-slate-300">
             <span className="font-semibold text-white">Level {value}: </span>
@@ -957,7 +957,7 @@ ${current.mandatoryControls.map(c => `- **${c}**: In-scope for periodic third-pa
               Assessment automatically synchronized & stored in secure GRC store ({lastAutoSaveTime})
             </span>
           </div>
-          <span className="text-[10px] font-mono text-emerald-400/80">Local Storage Active</span>
+          <span className="text-xs font-mono text-emerald-400/80">Local Storage Active</span>
         </div>
       )}
 
@@ -972,7 +972,7 @@ ${current.mandatoryControls.map(c => `- **${c}**: In-scope for periodic third-pa
               <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30">
                 EU AI Act Art. 27 FRIA
               </span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-slate-800 text-emerald-400 border border-emerald-500/30 flex items-center space-x-1">
+              <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-slate-800 text-emerald-400 border border-emerald-500/30 flex items-center space-x-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                 <span>Auto-Storage Synchronized</span>
               </span>
@@ -1069,7 +1069,7 @@ ${current.mandatoryControls.map(c => `- **${c}**: In-scope for periodic third-pa
                   className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 hover:text-white transition flex items-center space-x-1.5"
                 >
                   <span className="font-medium">{p.name}</span>
-                  <span className={`text-[10px] px-1.5 py-0.2 rounded font-mono ${p.badgeColor}`}>
+                  <span className={`text-xs px-1.5 py-0.2 rounded font-mono ${p.badgeColor}`}>
                     {p.badge}
                   </span>
                 </button>
@@ -1408,7 +1408,7 @@ ${current.mandatoryControls.map(c => `- **${c}**: In-scope for periodic third-pa
                           <div className="flex items-center space-x-2">
                             <span className="text-xs font-semibold">{mitigation.name}</span>
                           </div>
-                          <div className="flex items-center space-x-2 text-[10px]">
+                          <div className="flex items-center space-x-2 text-xs">
                             <span className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
                               {mitigation.category}
                             </span>
@@ -1459,19 +1459,19 @@ ${current.mandatoryControls.map(c => `- **${c}**: In-scope for periodic third-pa
                 {/* Summary Scorecard */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="bg-slate-800/80 p-4 rounded-xl border border-slate-700 text-center">
-                    <div className="text-[11px] text-slate-400 uppercase tracking-wider font-semibold">Inherent Risk Score</div>
+                    <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold">Inherent Risk Score</div>
                     <div className="text-2xl font-bold text-amber-400 mt-1">{inherentScore} <span className="text-xs text-slate-400 font-normal">/ 100</span></div>
-                    <div className="text-[11px] text-slate-400 mt-1">Pre-Mitigation Level</div>
+                    <div className="text-xs text-slate-400 mt-1">Pre-Mitigation Level</div>
                   </div>
 
                   <div className="bg-slate-800/80 p-4 rounded-xl border border-slate-700 text-center">
-                    <div className="text-[11px] text-slate-400 uppercase tracking-wider font-semibold">Residual Risk Score</div>
+                    <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold">Residual Risk Score</div>
                     <div className="text-2xl font-bold text-emerald-400 mt-1">{residualScore} <span className="text-xs text-slate-400 font-normal">/ 100</span></div>
-                    <div className="text-[11px] text-emerald-400/80 mt-1">-{mitigationPercent}% Safeguards Applied</div>
+                    <div className="text-xs text-emerald-400/80 mt-1">-{mitigationPercent}% Safeguards Applied</div>
                   </div>
 
                   <div className="bg-slate-800/80 p-4 rounded-xl border border-slate-700 text-center flex flex-col justify-center items-center">
-                    <div className="text-[11px] text-slate-400 uppercase tracking-wider font-semibold">Derived Risk Tier</div>
+                    <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold">Derived Risk Tier</div>
                     <div className="mt-2">{getTierBadge(currentRiskTier)}</div>
                   </div>
                 </div>
@@ -1541,7 +1541,7 @@ ${current.mandatoryControls.map(c => `- **${c}**: In-scope for periodic third-pa
                 </div>
 
                 <div className="pt-3 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-slate-800">
-                  <div className="text-[11px] text-slate-400 flex items-center space-x-1.5">
+                  <div className="text-xs text-slate-400 flex items-center space-x-1.5">
                     <Lock className="w-3.5 h-3.5 text-purple-400" />
                     <span>Calculates cryptographic SHA-256 integrity hash upon saving.</span>
                   </div>
@@ -1609,7 +1609,7 @@ ${current.mandatoryControls.map(c => `- **${c}**: In-scope for periodic third-pa
                 <div>
                   <div className="text-xs font-semibold text-purple-300 uppercase tracking-wider">Live AI-SIA Evaluator</div>
                   <h4 className="text-sm font-bold text-white mt-0.5">{systemName}</h4>
-                  <div className="text-[11px] text-slate-400">ID: {systemId}</div>
+                  <div className="text-xs text-slate-400">ID: {systemId}</div>
                 </div>
                 <button
                   onClick={handleAutoSaveDraft}
@@ -1622,8 +1622,8 @@ ${current.mandatoryControls.map(c => `- **${c}**: In-scope for periodic third-pa
 
               {/* Mathematical breakdown preview */}
               <div className="bg-slate-850 p-3 rounded-xl border border-slate-750 space-y-2 text-xs">
-                <div className="text-[11px] font-semibold text-slate-300">Weighted Dimension Calculation:</div>
-                <div className="space-y-1 font-mono text-[11px]">
+                <div className="text-xs font-semibold text-slate-300">Weighted Dimension Calculation:</div>
+                <div className="space-y-1 font-mono text-xs">
                   <div className="flex justify-between text-slate-400">
                     <span>Individual Rights (5.0x):</span>
                     <span className="text-slate-200">{individualSubtotal.toFixed(1)} pts</span>
@@ -1691,12 +1691,12 @@ ${current.mandatoryControls.map(c => `- **${c}**: In-scope for periodic third-pa
 
               {/* Tier Callout */}
               <div className="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700/80 space-y-2">
-                <div className="text-[11px] text-slate-400 font-semibold uppercase">Classification Tier</div>
+                <div className="text-xs text-slate-400 font-semibold uppercase">Classification Tier</div>
                 <div className="flex items-center justify-between">
                   {getTierBadge(currentRiskTier)}
                   <span className="text-xs text-slate-400 font-mono">Res: {residualScore}/100</span>
                 </div>
-                <p className="text-[11px] text-slate-400 leading-relaxed pt-1">
+                <p className="text-xs text-slate-400 leading-relaxed pt-1">
                   {currentRiskTier === 'HIGH_RISK'
                     ? 'Triggers EU AI Act Annex III conformity evaluation and mandatory ISO 42001 HITL oversight.'
                     : currentRiskTier === 'CRITICAL_UNACCEPTABLE'
@@ -1707,7 +1707,7 @@ ${current.mandatoryControls.map(c => `- **${c}**: In-scope for periodic third-pa
 
               {/* Autonomy Level Indicator */}
               <div className="p-3 rounded-xl bg-slate-800/40 border border-slate-700/40 space-y-1">
-                <div className="text-[11px] text-slate-400">Configured Autonomy:</div>
+                <div className="text-xs text-slate-400">Configured Autonomy:</div>
                 <div className="text-xs font-semibold text-slate-200">
                   {autonomyLevel === 'HUMAN_IN_THE_LOOP' ? 'Human-in-the-Loop (Highest Oversight)' :
                    autonomyLevel === 'HUMAN_ON_THE_LOOP' ? 'Human-on-the-Loop (Supervisory)' : 'Fully Autonomous'}
@@ -1729,9 +1729,9 @@ ${current.mandatoryControls.map(c => `- **${c}**: In-scope for periodic third-pa
                     >
                       <div className="truncate pr-2">
                         <div className="font-medium text-slate-200 truncate">{a.systemName}</div>
-                        <div className="text-[10px] text-slate-400">{a.id} • {a.assessmentDate}</div>
+                        <div className="text-xs text-slate-400">{a.id} • {a.assessmentDate}</div>
                       </div>
-                      <span className="text-[10px] font-bold text-purple-400 shrink-0">
+                      <span className="text-xs font-bold text-purple-400 shrink-0">
                         {a.residualImpactScore}/100
                       </span>
                     </div>
@@ -1796,7 +1796,7 @@ ${current.mandatoryControls.map(c => `- **${c}**: In-scope for periodic third-pa
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs text-slate-300">
-                <thead className="bg-slate-800/60 text-[11px] text-slate-400 uppercase tracking-wider">
+                <thead className="bg-slate-800/60 text-xs text-slate-400 uppercase tracking-wider">
                   <tr>
                     <th className="p-3.5">Assessment ID</th>
                     <th className="p-3.5">AI System Asset</th>
@@ -1822,14 +1822,14 @@ ${current.mandatoryControls.map(c => `- **${c}**: In-scope for periodic third-pa
                         <td className="p-3.5 font-mono text-slate-400 font-semibold">{rec.id}</td>
                         <td className="p-3.5">
                           <div className="font-medium text-white">{rec.systemName}</div>
-                          <div className="text-[11px] text-slate-400">{rec.systemId}</div>
+                          <div className="text-xs text-slate-400">{rec.systemId}</div>
                         </td>
                         <td className="p-3.5">
                           <div className="text-slate-200">{rec.assessorName}</div>
-                          <div className="text-[10px] text-slate-400">{rec.assessmentDate}</div>
+                          <div className="text-xs text-slate-400">{rec.assessmentDate}</div>
                         </td>
                         <td className="p-3.5">
-                          <span className="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-slate-300 border border-slate-700">
+                          <span className="px-2 py-0.5 rounded text-xs bg-slate-800 text-slate-300 border border-slate-700">
                             {rec.autonomyLevel.replace(/_/g, ' ')}
                           </span>
                         </td>
@@ -1837,7 +1837,7 @@ ${current.mandatoryControls.map(c => `- **${c}**: In-scope for periodic third-pa
                         <td className="p-3.5 text-center font-bold text-emerald-400">{rec.residualImpactScore}</td>
                         <td className="p-3.5">{getTierBadge(rec.derivedRiskTier)}</td>
                         <td className="p-3.5">
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                          <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                             {rec.approvalStatus}
                           </span>
                         </td>
@@ -1933,15 +1933,15 @@ ${current.mandatoryControls.map(c => `- **${c}**: In-scope for periodic third-pa
               {/* Scores breakdown */}
               <div className="grid grid-cols-3 gap-3 text-center">
                 <div className="p-3 rounded-lg bg-slate-800 border border-slate-700">
-                  <div className="text-slate-400 text-[10px]">Inherent Score</div>
+                  <div className="text-slate-400 text-xs">Inherent Score</div>
                   <div className="text-lg font-bold text-amber-400">{showAssessmentReportModal.inherentImpactScore}/100</div>
                 </div>
                 <div className="p-3 rounded-lg bg-slate-800 border border-slate-700">
-                  <div className="text-slate-400 text-[10px]">Mitigation Reduction</div>
+                  <div className="text-slate-400 text-xs">Mitigation Reduction</div>
                   <div className="text-lg font-bold text-emerald-400">-{showAssessmentReportModal.mitigationEffectiveness}%</div>
                 </div>
                 <div className="p-3 rounded-lg bg-slate-800 border border-slate-700">
-                  <div className="text-slate-400 text-[10px]">Residual Score</div>
+                  <div className="text-slate-400 text-xs">Residual Score</div>
                   <div className="text-lg font-bold text-purple-300">{showAssessmentReportModal.residualImpactScore}/100</div>
                 </div>
               </div>
@@ -1961,7 +1961,7 @@ ${current.mandatoryControls.map(c => `- **${c}**: In-scope for periodic third-pa
                 <div className="font-semibold text-slate-300">Mandatory Triggered ISO 42001 Controls:</div>
                 <div className="flex flex-wrap gap-1.5">
                   {showAssessmentReportModal.mandatoryControls.map((c) => (
-                    <span key={c} className="px-2 py-0.5 rounded text-[11px] font-mono bg-purple-950/80 text-purple-300 border border-purple-800/40">
+                    <span key={c} className="px-2 py-0.5 rounded text-xs font-mono bg-purple-950/80 text-purple-300 border border-purple-800/40">
                       {c}
                     </span>
                   ))}
@@ -1970,15 +1970,15 @@ ${current.mandatoryControls.map(c => `- **${c}**: In-scope for periodic third-pa
 
               {/* Signatures */}
               <div className="bg-purple-950/20 border border-purple-500/30 rounded-xl p-4 space-y-2">
-                <div className="flex justify-between items-center text-[11px]">
+                <div className="flex justify-between items-center text-xs">
                   <span className="text-slate-400">Lead AI Assessor:</span>
                   <span className="font-medium text-white">{showAssessmentReportModal.assessorName} ({showAssessmentReportModal.assessorTitle})</span>
                 </div>
-                <div className="flex justify-between items-center text-[11px]">
+                <div className="flex justify-between items-center text-xs">
                   <span className="text-slate-400">Authorizing AI Ethics Officer:</span>
                   <span className="font-medium text-white">{showAssessmentReportModal.approvedBy || 'Elena Rostova, CISO'}</span>
                 </div>
-                <div className="pt-2 border-t border-purple-500/20 flex justify-between items-center text-[10px] text-slate-400 font-mono">
+                <div className="pt-2 border-t border-purple-500/20 flex justify-between items-center text-xs text-slate-400 font-mono">
                   <span>Cryptographic Digest:</span>
                   <span className="truncate max-w-[280px]">{showAssessmentReportModal.cryptographicDigest || 'sha256-verified-aims-attestation'}</span>
                 </div>

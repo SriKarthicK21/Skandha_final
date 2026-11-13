@@ -198,21 +198,21 @@ export const RegulatoryMilestoneTracker: React.FC<RegulatoryMilestoneTrackerProp
     switch (status) {
       case 'Completed':
         return (
-          <span className="px-2 py-0.5 rounded-md text-[9px] font-bold font-mono bg-emerald-950/80 text-emerald-300 border border-emerald-700/60 flex items-center gap-1 shadow-sm">
+          <span className="px-2 py-0.5 rounded-md text-xs font-bold font-mono bg-emerald-950/80 text-emerald-300 border border-emerald-700/60 flex items-center gap-1 shadow-sm">
             <CheckCircle2 className="w-2.5 h-2.5 text-emerald-400 stroke-[2.5]" />
             <span>Completed</span>
           </span>
         );
       case 'Active':
         return (
-          <span className="px-2 py-0.5 rounded-md text-[9px] font-bold font-mono bg-amber-950/80 text-amber-300 border border-amber-600/60 flex items-center gap-1 shadow-sm ring-1 ring-amber-500/30 animate-pulse">
+          <span className="px-2 py-0.5 rounded-md text-xs font-bold font-mono bg-amber-950/80 text-amber-300 border border-amber-600/60 flex items-center gap-1 shadow-sm ring-1 ring-amber-500/30 animate-pulse">
             <span className="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
             <span>Active</span>
           </span>
         );
       case 'Overdue':
         return (
-          <span className="px-2 py-0.5 rounded-md text-[9px] font-bold font-mono bg-rose-950/90 text-rose-300 border border-rose-600 flex items-center gap-1 shadow-md ring-1 ring-rose-500/40 animate-pulse">
+          <span className="px-2 py-0.5 rounded-md text-xs font-bold font-mono bg-rose-950/90 text-rose-300 border border-rose-600 flex items-center gap-1 shadow-md ring-1 ring-rose-500/40 animate-pulse">
             <AlertTriangle className="w-2.5 h-2.5 text-rose-400" />
             <span>Overdue</span>
           </span>
@@ -220,7 +220,7 @@ export const RegulatoryMilestoneTracker: React.FC<RegulatoryMilestoneTrackerProp
       case 'Pending':
       default:
         return (
-          <span className="px-2 py-0.5 rounded-md text-[9px] font-bold font-mono bg-slate-900/80 text-slate-400 border border-slate-700/60 flex items-center gap-1">
+          <span className="px-2 py-0.5 rounded-md text-xs font-bold font-mono bg-slate-900/80 text-slate-400 border border-slate-700/60 flex items-center gap-1">
             <Clock className="w-2.5 h-2.5 text-slate-500" />
             <span>Pending</span>
           </span>
@@ -289,19 +289,19 @@ export const RegulatoryMilestoneTracker: React.FC<RegulatoryMilestoneTrackerProp
           <div>
             <h3 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
               Regulatory Milestone Tracker
-              <span className="px-2 py-0.5 rounded text-[9px] font-mono bg-rose-950/90 text-rose-300 border border-rose-800 font-bold">
+              <span className="px-2 py-0.5 rounded text-xs font-mono bg-rose-950/90 text-rose-300 border border-rose-800 font-bold">
                 MAS Notice 644
               </span>
             </h3>
-            <p className="text-[10px] text-slate-400">
+            <p className="text-xs text-slate-400">
               Horizontal sequence of statutory milestones with real-time Pending, Active, Completed, and Overdue status tracking.
             </p>
           </div>
         </div>
 
         {/* 4 Status Badges Legend */}
-        <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono">
-          <span className="text-slate-400 mr-1 text-[10px]">Status Key:</span>
+        <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
+          <span className="text-slate-400 mr-1 text-xs">Status Key:</span>
           <span className="px-1.5 py-0.5 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-700/60 flex items-center gap-1">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Completed
           </span>
@@ -350,10 +350,10 @@ export const RegulatoryMilestoneTracker: React.FC<RegulatoryMilestoneTrackerProp
                       <h4 className="text-xs font-bold text-white leading-tight">
                         {milestone.name}
                       </h4>
-                      <span className="text-[9px] text-slate-400 block mt-0.5 font-mono">
+                      <span className="text-xs text-slate-400 block mt-0.5 font-mono">
                         {milestone.shortClause}
                       </span>
-                      <p className="text-[10px] text-slate-300 mt-1 leading-snug line-clamp-2">
+                      <p className="text-xs text-slate-300 mt-1 leading-snug line-clamp-2">
                         {milestone.description}
                       </p>
                     </div>
@@ -362,7 +362,7 @@ export const RegulatoryMilestoneTracker: React.FC<RegulatoryMilestoneTrackerProp
                   {/* Bottom Row: Timestamp / Deadline / Action Button */}
                   <div className="mt-2.5 pt-2 border-t border-slate-800/80 flex flex-col gap-1.5">
                     {milestone.timestampOrDeadline && (
-                      <div className="text-[9px] font-mono text-slate-400 flex items-center justify-between">
+                      <div className="text-xs font-mono text-slate-400 flex items-center justify-between">
                         <span className="text-slate-400">{milestone.slaLabel}:</span>
                         <span className={`font-semibold ${
                           milestone.status === 'Completed'
@@ -381,7 +381,7 @@ export const RegulatoryMilestoneTracker: React.FC<RegulatoryMilestoneTrackerProp
                     {milestone.actionButton && (
                       <button
                         onClick={milestone.actionButton.onClick}
-                        className={`w-full py-1 px-1.5 rounded-lg font-bold text-[9px] flex items-center justify-center space-x-1 transition shadow ${milestone.actionButton.buttonClass}`}
+                        className={`w-full py-1 px-1.5 rounded-lg font-bold text-xs flex items-center justify-center space-x-1 transition shadow ${milestone.actionButton.buttonClass}`}
                       >
                         {milestone.actionButton.icon}
                         <span>{milestone.actionButton.label}</span>

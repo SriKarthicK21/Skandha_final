@@ -35,7 +35,7 @@ export const SkandaLogo: React.FC<SkandaLogoProps> = ({
         } ${onClick ? 'cursor-pointer hover:border-indigo-500 transition-all' : ''} ${className}`}
       >
         <span className="font-bold text-xs tracking-wider">SKANDA</span>
-        <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">
+        <span className="text-xs font-mono px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">
           GRC
         </span>
       </div>
@@ -61,7 +61,7 @@ export const SkandaLogo: React.FC<SkandaLogoProps> = ({
         SKANDA
       </span>
       <span
-        className={`text-[9px] font-mono font-bold tracking-widest px-1.5 py-0.5 rounded border uppercase shrink-0 ${
+        className={`text-xs font-mono font-bold tracking-widest px-1.5 py-0.5 rounded border uppercase shrink-0 ${
           theme === 'light'
             ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
             : 'bg-indigo-950/70 text-indigo-300 border-indigo-800/60'

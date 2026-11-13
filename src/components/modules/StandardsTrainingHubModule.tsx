@@ -193,25 +193,25 @@ export const StandardsTrainingHubModule: React.FC = () => {
           <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
             <div className="text-xs text-slate-400 font-medium">Standards Ingested</div>
             <div className="text-xl font-bold text-white mt-0.5">17 Standards</div>
-            <div className="text-[11px] text-amber-400/90 mt-0.5">100% Standards Catalog</div>
+            <div className="text-xs text-amber-400/90 mt-0.5">100% Standards Catalog</div>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
             <div className="text-xs text-slate-400 font-medium">Mandatory Documents</div>
             <div className="text-xl font-bold text-emerald-400 mt-0.5">{trainingMetrics.totalMandatoryDocsIndexed}+ Files</div>
-            <div className="text-[11px] text-slate-400 mt-0.5">Auditor-Verified Templates</div>
+            <div className="text-xs text-slate-400 mt-0.5">Auditor-Verified Templates</div>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
             <div className="text-xs text-slate-400 font-medium">Auditor Q&A Flashcards</div>
             <div className="text-xl font-bold text-purple-400 mt-0.5">{trainingMetrics.totalAuditorQuestionsIndexed} Scenarios</div>
-            <div className="text-[11px] text-slate-400 mt-0.5">Stage 1 & Stage 2 Defense</div>
+            <div className="text-xs text-slate-400 mt-0.5">Stage 1 & Stage 2 Defense</div>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
             <div className="text-xs text-slate-400 font-medium">Last Knowledge Sync</div>
             <div className="text-xl font-bold text-sky-400 mt-0.5">{trainingMetrics.lastTrainedDate}</div>
-            <div className="text-[11px] text-slate-400 mt-0.5">RAG Embedding v3.8</div>
+            <div className="text-xs text-slate-400 mt-0.5">RAG Embedding v3.8</div>
           </div>
         </div>
       </div>
@@ -226,7 +226,7 @@ export const StandardsTrainingHubModule: React.FC = () => {
                 <BookOpen className="w-4 h-4 text-amber-400" />
                 <span>Global Standards & Frameworks (17)</span>
               </h2>
-              <span className="text-[11px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full font-mono">
+              <span className="text-xs bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full font-mono">
                 {filteredStandards.length} shown
               </span>
             </div>
@@ -249,7 +249,7 @@ export const StandardsTrainingHubModule: React.FC = () => {
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`text-[10px] px-2.5 py-1 rounded-lg font-medium transition cursor-pointer ${
+                  className={`text-xs px-2.5 py-1 rounded-lg font-medium transition cursor-pointer ${
                     selectedCategory === cat
                       ? 'bg-amber-500 text-slate-950 font-bold'
                       : 'bg-slate-800/80 hover:bg-slate-750 text-slate-400 hover:text-slate-200'
@@ -282,12 +282,12 @@ export const StandardsTrainingHubModule: React.FC = () => {
                         <span className={`font-mono text-xs font-bold ${isSelected ? 'text-amber-300' : 'text-slate-200'}`}>
                           {std.code}
                         </span>
-                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-medium">
+                        <span className="text-xs px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-medium">
                           {std.badge}
                         </span>
                       </div>
                       {std.annexSlCompatible && (
-                        <span className="text-[9px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-1.5 py-0.5 rounded font-mono">
+                        <span className="text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-1.5 py-0.5 rounded font-mono">
                           Annex SL
                         </span>
                       )}
@@ -295,7 +295,7 @@ export const StandardsTrainingHubModule: React.FC = () => {
                     <div className="text-xs text-slate-300 font-medium truncate mt-1">
                       {std.name}
                     </div>
-                    <div className="text-[11px] text-slate-400 line-clamp-1 mt-0.5">
+                    <div className="text-xs text-slate-400 line-clamp-1 mt-0.5">
                       {std.summary}
                     </div>
                   </button>
@@ -430,7 +430,7 @@ export const StandardsTrainingHubModule: React.FC = () => {
             >
               <ShieldCheck className="w-3.5 h-3.5 text-indigo-400" />
               <span>Audit-Ready Policy Engine</span>
-              <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-indigo-500/30 text-indigo-200 font-mono">
+              <span className="text-xs px-1.5 py-0.2 rounded-full bg-indigo-500/30 text-indigo-200 font-mono">
                 11 Docs
               </span>
             </button>
@@ -523,10 +523,10 @@ export const StandardsTrainingHubModule: React.FC = () => {
                     <div key={idx} className="p-3 rounded-xl border border-slate-800 bg-slate-950/60 space-y-1">
                       <div className="flex items-center justify-between">
                         <span className="font-mono text-xs font-bold text-amber-300">{clause.clause}</span>
-                        <span className="text-[10px] text-slate-400 font-medium">{clause.title}</span>
+                        <span className="text-xs text-slate-400 font-medium">{clause.title}</span>
                       </div>
-                      <p className="text-[11px] text-slate-300">{clause.description}</p>
-                      <div className="text-[11px] text-emerald-400/90 font-medium pt-1 border-t border-slate-850">
+                      <p className="text-xs text-slate-300">{clause.description}</p>
+                      <div className="text-xs text-emerald-400/90 font-medium pt-1 border-t border-slate-850">
                         <strong>Mandate:</strong> {clause.keyRequirement}
                       </div>
                     </div>
@@ -582,7 +582,7 @@ export const StandardsTrainingHubModule: React.FC = () => {
                         </span>
                         <h4 className="text-xs font-bold text-white">{doc.title}</h4>
                       </div>
-                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase font-mono ${
+                      <span className={`text-xs font-bold px-2 py-0.5 rounded uppercase font-mono ${
                         doc.isMandatory
                           ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
                           : 'bg-sky-500/20 text-sky-300 border border-sky-500/40'
@@ -607,7 +607,7 @@ export const StandardsTrainingHubModule: React.FC = () => {
               <div className="p-4 rounded-xl bg-gradient-to-r from-amber-500/10 to-slate-900 border border-amber-500/30 flex items-center justify-between">
                 <div>
                   <div className="text-xs font-bold text-amber-300">Need to generate these documents for {selectedStandard.code}?</div>
-                  <div className="text-[11px] text-slate-300">Use Skanda’s Auditor-Grade Policy Synthesis Engine bound to your tenant infrastructure.</div>
+                  <div className="text-xs text-slate-300">Use Skanda’s Auditor-Grade Policy Synthesis Engine bound to your tenant infrastructure.</div>
                 </div>
                 <button
                   onClick={() => setActiveModule('policies')}
@@ -645,7 +645,7 @@ export const StandardsTrainingHubModule: React.FC = () => {
 
                   return (
                     <div key={step.stepNumber} className="relative group">
-                      <div className="absolute -left-[31px] top-0 w-6 h-6 rounded-full bg-slate-900 border-2 border-amber-400 flex items-center justify-center text-[10px] font-bold text-amber-300 font-mono">
+                      <div className="absolute -left-[31px] top-0 w-6 h-6 rounded-full bg-slate-900 border-2 border-amber-400 flex items-center justify-center text-xs font-bold text-amber-300 font-mono">
                         {step.stepNumber}
                       </div>
 
@@ -654,12 +654,12 @@ export const StandardsTrainingHubModule: React.FC = () => {
                           <h4 className="text-xs font-bold text-white">
                             Step {step.stepNumber}: {step.title}
                           </h4>
-                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded font-mono ${phaseColors[step.phase] || 'bg-slate-700 text-white'}`}>
+                          <span className={`text-xs font-bold px-2 py-0.5 rounded font-mono ${phaseColors[step.phase] || 'bg-slate-700 text-white'}`}>
                             {step.phase}
                           </span>
                         </div>
                         <p className="text-xs text-slate-300">{step.description}</p>
-                        <div className="text-[11px] text-slate-400 pt-1 flex items-center space-x-1.5">
+                        <div className="text-xs text-slate-400 pt-1 flex items-center space-x-1.5">
                           <strong className="text-slate-300">Deliverables:</strong>
                           <span className="text-amber-300/90">{step.deliverables.join(' • ')}</span>
                         </div>
@@ -731,7 +731,7 @@ export const StandardsTrainingHubModule: React.FC = () => {
                       <span>Auditor: "{qa.question}"</span>
                     </div>
 
-                    <div className="text-[11px] text-slate-400 bg-slate-900/60 p-2 rounded border border-slate-800">
+                    <div className="text-xs text-slate-400 bg-slate-900/60 p-2 rounded border border-slate-800">
                       <strong className="text-slate-300">Auditor Intent:</strong> {qa.auditorIntent}
                     </div>
 
@@ -740,7 +740,7 @@ export const StandardsTrainingHubModule: React.FC = () => {
                       "{qa.recommendedAnswer}"
                     </div>
 
-                    <div className="text-[11px] text-purple-300 flex items-center space-x-2 pt-1 border-t border-slate-850">
+                    <div className="text-xs text-purple-300 flex items-center space-x-2 pt-1 border-t border-slate-850">
                       <strong>Mandatory Evidence to Produce:</strong>
                       <span className="text-slate-300">{qa.evidenceToProduce}</span>
                     </div>
@@ -767,7 +767,7 @@ export const StandardsTrainingHubModule: React.FC = () => {
 
               {/* Sample Prompts */}
               <div className="space-y-1.5">
-                <span className="text-[11px] font-semibold text-slate-400">Sample Standards Queries:</span>
+                <span className="text-xs font-semibold text-slate-400">Sample Standards Queries:</span>
                 <div className="flex flex-wrap gap-2">
                   {[
                     'What are the strictly mandatory documents for ISO 13485?',
@@ -780,7 +780,7 @@ export const StandardsTrainingHubModule: React.FC = () => {
                     <button
                       key={idx}
                       onClick={() => setSandboxPrompt(p)}
-                      className="text-[11px] px-2.5 py-1 rounded-lg bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 border border-purple-500/30 transition text-left cursor-pointer"
+                      className="text-xs px-2.5 py-1 rounded-lg bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 border border-purple-500/30 transition text-left cursor-pointer"
                     >
                       {p}
                     </button>
@@ -815,12 +815,12 @@ export const StandardsTrainingHubModule: React.FC = () => {
               {sandboxResponse && (
                 <div className="p-4 rounded-xl bg-slate-950 border border-purple-500/30 space-y-3 font-sans text-xs text-slate-200">
                   <div className="flex items-center justify-between pb-2 border-b border-slate-850">
-                    <span className="text-[11px] font-mono text-purple-300 font-bold">
+                    <span className="text-xs font-mono text-purple-300 font-bold">
                       ✓ Response Grounded in Standards and Training Knowledge Engine
                     </span>
                     <button
                       onClick={() => handleCopyText(sandboxResponse, 'sandbox_out')}
-                      className="text-[11px] text-slate-400 hover:text-white flex items-center space-x-1"
+                      className="text-xs text-slate-400 hover:text-white flex items-center space-x-1"
                     >
                       {copiedId === 'sandbox_out' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
                       <span>{copiedId === 'sandbox_out' ? 'Copied' : 'Copy'}</span>
@@ -851,7 +851,7 @@ export const StandardsTrainingHubModule: React.FC = () => {
 
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border border-slate-800 rounded-xl overflow-hidden">
-                  <thead className="bg-slate-950 text-slate-400 uppercase font-mono text-[10px]">
+                  <thead className="bg-slate-950 text-slate-400 uppercase font-mono text-xs">
                     <tr>
                       <th className="p-3">Annex SL Clause</th>
                       <th className="p-3">ISO 27001 (Security)</th>

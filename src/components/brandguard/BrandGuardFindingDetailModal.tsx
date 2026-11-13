@@ -287,13 +287,13 @@ export const BrandGuardFindingDetailModal: React.FC<BrandGuardFindingDetailModal
                   }`}>
                     {finding.findingCode}
                   </span>
-                  <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${getSeverityBadge()}`}>
+                  <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full border ${getSeverityBadge()}`}>
                     {finding.severity} SEVERITY
                   </span>
-                  <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">
+                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">
                     {finding.findingType.replace(/_/g, ' ')}
                   </span>
-                  <span className={`text-[11px] font-bold px-2 py-0.5 rounded border ${
+                  <span className={`text-xs font-bold px-2 py-0.5 rounded border ${
                     theme === 'light'
                       ? 'bg-emerald-50 text-emerald-700 border-emerald-300'
                       : 'bg-slate-800/80 text-emerald-400 border border-emerald-500/30'
@@ -339,13 +339,13 @@ export const BrandGuardFindingDetailModal: React.FC<BrandGuardFindingDetailModal
                 <div className="min-w-0">
                   <div className="font-bold text-amber-300 flex items-center space-x-2 flex-wrap">
                     <span>Domain Ignored as False Positive</span>
-                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">HIDDEN FROM ACTIVE THREATS</span>
+                    <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">HIDDEN FROM ACTIVE THREATS</span>
                   </div>
                   <p className="text-amber-200/90 text-xs mt-0.5 truncate">
                     {finding.ignoredReason || 'Marked as false positive / benign domain.'}
                   </p>
                   {finding.ignoredBy && (
-                    <span className="text-[10px] text-amber-400/80 block mt-0.5">
+                    <span className="text-xs text-amber-400/80 block mt-0.5">
                       Logged by {finding.ignoredBy} {finding.ignoredAt ? `• ${new Date(finding.ignoredAt).toLocaleDateString()}` : ''}
                     </span>
                   )}
@@ -367,28 +367,28 @@ export const BrandGuardFindingDetailModal: React.FC<BrandGuardFindingDetailModal
             theme === 'light' ? 'bg-slate-100/60 border-slate-200' : 'bg-slate-950/40 border-slate-800'
           }`}>
             <div>
-              <span className="text-slate-400 block text-[10px] uppercase font-bold tracking-wider">Explainable Risk</span>
+              <span className="text-slate-400 block text-xs uppercase font-bold tracking-wider">Explainable Risk</span>
               <div className="flex items-center space-x-1.5 mt-0.5">
                 <span className="text-base font-extrabold text-rose-500">{finding.riskScore.totalScore}</span>
-                <span className="text-[10px] text-slate-400 font-mono">/ 100</span>
+                <span className="text-xs text-slate-400 font-mono">/ 100</span>
               </div>
             </div>
             <div>
-              <span className="text-slate-400 block text-[10px] uppercase font-bold tracking-wider">Logo Similarity</span>
+              <span className="text-slate-400 block text-xs uppercase font-bold tracking-wider">Logo Similarity</span>
               <div className="flex items-center space-x-1 mt-0.5 font-bold text-indigo-400 text-sm">
                 <span>{finding.logoSimilarityScore}%</span>
-                <span className="text-[10px] text-slate-400 font-normal">Vector</span>
+                <span className="text-xs text-slate-400 font-normal">Vector</span>
               </div>
             </div>
             <div>
-              <span className="text-slate-400 block text-[10px] uppercase font-bold tracking-wider">Domain Match</span>
+              <span className="text-slate-400 block text-xs uppercase font-bold tracking-wider">Domain Match</span>
               <div className="flex items-center space-x-1 mt-0.5 font-bold text-sky-400 text-sm">
                 <span>{finding.domainSimilarityScore}%</span>
-                <span className="text-[10px] text-slate-400 font-normal">Squat</span>
+                <span className="text-xs text-slate-400 font-normal">Squat</span>
               </div>
             </div>
             <div>
-              <span className="text-slate-400 block text-[10px] uppercase font-bold tracking-wider">Login Harvester</span>
+              <span className="text-slate-400 block text-xs uppercase font-bold tracking-wider">Login Harvester</span>
               <span className={`font-bold mt-0.5 inline-block text-xs ${
                 finding.webPageAnalysis.detectedForms.hasLoginForm ? 'text-rose-500' : 'text-slate-400'
               }`}>
@@ -396,7 +396,7 @@ export const BrandGuardFindingDetailModal: React.FC<BrandGuardFindingDetailModal
               </span>
             </div>
             <div className="col-span-2 sm:col-span-1">
-              <span className="text-slate-400 block text-[10px] uppercase font-bold tracking-wider">Overall Confidence</span>
+              <span className="text-slate-400 block text-xs uppercase font-bold tracking-wider">Overall Confidence</span>
               <span className="font-extrabold text-emerald-500 mt-0.5 inline-block text-sm">
                 {finding.overallConfidence}%
               </span>
@@ -467,7 +467,7 @@ export const BrandGuardFindingDetailModal: React.FC<BrandGuardFindingDetailModal
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                     <div>
-                      <span className="text-slate-500 text-[11px] block">Offending URL:</span>
+                      <span className="text-slate-500 text-xs block">Offending URL:</span>
                       <a
                         href={finding.targetUrl}
                         target="_blank"
@@ -479,31 +479,31 @@ export const BrandGuardFindingDetailModal: React.FC<BrandGuardFindingDetailModal
                       </a>
                     </div>
                     <div>
-                      <span className="text-slate-500 text-[11px] block">Registrar:</span>
+                      <span className="text-slate-500 text-xs block">Registrar:</span>
                       <span className="font-semibold text-slate-200 block mt-0.5">
                         {finding.domainIntel.registrar}
                       </span>
                     </div>
                     <div>
-                      <span className="text-slate-500 text-[11px] block">Hosting & ASN:</span>
+                      <span className="text-slate-500 text-xs block">Hosting & ASN:</span>
                       <span className="font-semibold text-slate-200 block mt-0.5">
                         {finding.domainIntel.hostingProvider} ({finding.domainIntel.asn})
                       </span>
                     </div>
                     <div>
-                      <span className="text-slate-500 text-[11px] block">Resolved IP(s):</span>
+                      <span className="text-slate-500 text-xs block">Resolved IP(s):</span>
                       <span className="font-mono text-slate-300 block mt-0.5">
                         {finding.domainIntel.resolvedIPs.join(', ')} [{finding.domainIntel.countryCode}]
                       </span>
                     </div>
                     <div>
-                      <span className="text-slate-500 text-[11px] block">Nameservers:</span>
+                      <span className="text-slate-500 text-xs block">Nameservers:</span>
                       <span className="font-mono text-slate-300 block mt-0.5 truncate">
                         {finding.domainIntel.nameservers.join(', ')}
                       </span>
                     </div>
                     <div>
-                      <span className="text-slate-500 text-[11px] block">Registration Date:</span>
+                      <span className="text-slate-500 text-xs block">Registration Date:</span>
                       <span className="text-slate-300 block mt-0.5">
                         {new Date(finding.domainIntel.registrationDate).toLocaleDateString()}
                       </span>
@@ -522,7 +522,7 @@ export const BrandGuardFindingDetailModal: React.FC<BrandGuardFindingDetailModal
                         <ShieldCheck className="w-4 h-4" />
                         <span>Registered Official Brand Asset</span>
                       </span>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
                         Authorized Reference
                       </span>
                     </div>
@@ -563,7 +563,7 @@ export const BrandGuardFindingDetailModal: React.FC<BrandGuardFindingDetailModal
                         <ShieldAlert className="w-4 h-4" />
                         <span>Discovered Candidate Logo / Image</span>
                       </span>
-                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded border ${
+                      <span className={`text-xs font-bold px-2 py-0.5 rounded border ${
                         finding.logoSimilarityScore >= 80
                           ? 'bg-rose-500/20 text-rose-300 border-rose-500/30'
                           : finding.logoSimilarityScore >= 65
@@ -584,11 +584,11 @@ export const BrandGuardFindingDetailModal: React.FC<BrandGuardFindingDetailModal
                       />
                       {/* Bounding box overlay */}
                       {finding.logoSimilarityScore >= 70 ? (
-                        <div className="absolute top-4 left-6 border-2 border-rose-500 bg-rose-500/10 px-2 py-0.5 rounded text-[10px] font-mono text-rose-300 flex items-center space-x-1 shadow-lg">
+                        <div className="absolute top-4 left-6 border-2 border-rose-500 bg-rose-500/10 px-2 py-0.5 rounded text-xs font-mono text-rose-300 flex items-center space-x-1 shadow-lg">
                           <span>Matched Area ({finding.logoSimilarityScore}%)</span>
                         </div>
                       ) : (
-                        <div className="absolute top-3 left-4 border border-blue-500/60 bg-slate-950/85 px-2.5 py-1 rounded text-[10px] font-mono text-blue-300 flex items-center space-x-1 shadow-lg backdrop-blur-xs">
+                        <div className="absolute top-3 left-4 border border-blue-500/60 bg-slate-950/85 px-2.5 py-1 rounded text-xs font-mono text-blue-300 flex items-center space-x-1 shadow-lg backdrop-blur-xs">
                           <span>No Matching Logo in Photograph (pHash dist: 28/64 bits)</span>
                         </div>
                       )}
@@ -596,7 +596,7 @@ export const BrandGuardFindingDetailModal: React.FC<BrandGuardFindingDetailModal
                     <div className="mt-3 text-xs space-y-1 text-slate-300">
                       <div className="flex justify-between">
                         <span className="text-slate-500">Comparison Engine:</span>
-                        <span className="font-semibold text-indigo-400 font-mono text-[11px]">
+                        <span className="font-semibold text-indigo-400 font-mono text-xs">
                           {finding.matchedBrandAsset?.detectionMethod || 'pHash-DCT-64 (Bit-Hamming Metric)'}
                         </span>
                       </div>
@@ -606,7 +606,7 @@ export const BrandGuardFindingDetailModal: React.FC<BrandGuardFindingDetailModal
                           {finding.websiteVisualSimilarityScore}% Structural Mimicry
                         </span>
                       </div>
-                      <div className="flex justify-between text-[11px]">
+                      <div className="flex justify-between text-xs">
                         <span className="text-slate-500">Evaluation Status:</span>
                         <span className={`font-mono ${finding.logoSimilarityScore >= 70 ? 'text-emerald-400' : 'text-sky-400'}`}>
                           {finding.logoSimilarityScore >= 70 ? 'PERCEPTUAL_MATCH' : 'NO_MATCHING_LOGO_FOUND'}
@@ -629,7 +629,7 @@ export const BrandGuardFindingDetailModal: React.FC<BrandGuardFindingDetailModal
                         <h4 className="font-bold text-amber-300 text-sm">
                           Executive Impersonation Detected: {finding.matchedExecutive.fullName}
                         </h4>
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                        <span className="text-xs font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
                           {finding.matchedExecutive.title}
                         </span>
                       </div>
@@ -649,7 +649,7 @@ export const BrandGuardFindingDetailModal: React.FC<BrandGuardFindingDetailModal
                       <FileCheck2 className="w-4 h-4 text-emerald-400" />
                       <span>OCR Extracted Text & Normalized Page Copy</span>
                     </span>
-                    <span className="text-[10px] font-normal text-slate-500">
+                    <span className="text-xs font-normal text-slate-500">
                       Confidence: {finding.webPageAnalysis.ocrConfidence}%
                     </span>
                   </h4>
@@ -691,13 +691,13 @@ export const BrandGuardFindingDetailModal: React.FC<BrandGuardFindingDetailModal
                     >
                       <div className="min-w-0 pr-4">
                         <span className="text-xs font-bold text-slate-200 block">{factor.factorName}</span>
-                        <span className="text-[11px] text-slate-400 leading-relaxed block mt-0.5">
+                        <span className="text-xs text-slate-400 leading-relaxed block mt-0.5">
                           {factor.description}
                         </span>
                       </div>
                       <div className="text-right shrink-0">
                         <span className="text-sm font-extrabold text-indigo-400">+{factor.pointsAwarded}</span>
-                        <span className="text-[10px] text-slate-500 block font-mono">points</span>
+                        <span className="text-xs text-slate-500 block font-mono">points</span>
                       </div>
                     </div>
                   ))}
@@ -706,7 +706,7 @@ export const BrandGuardFindingDetailModal: React.FC<BrandGuardFindingDetailModal
                 {/* Formula Transparency Box */}
                 <div className="p-3.5 rounded-xl border border-slate-800 bg-slate-950 text-xs text-slate-400 space-y-1">
                   <span className="font-bold text-slate-300 block">Algorithmic Weight Distribution:</span>
-                  <p className="text-[11px] leading-relaxed">
+                  <p className="text-xs leading-relaxed">
                     Logo Similarity (25%) + Brand Name (15%) + Domain Similarity (15%) + Executive Likeness (10%) +
                     Visual Layout (10%) + Phishing/Login Harvester (15%) + Infrastructure (5%) + Reputation (5%) = 100% Max Score.
                   </p>
@@ -724,7 +724,7 @@ export const BrandGuardFindingDetailModal: React.FC<BrandGuardFindingDetailModal
                       <Lock className="w-4 h-4 text-amber-400" />
                       <span>Tamper-Evident Cryptographic SHA-256 Digest</span>
                     </span>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                    <span className="px-2 py-0.5 rounded text-xs font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                       INTEGRITY VERIFIED
                     </span>
                   </div>
@@ -744,21 +744,21 @@ export const BrandGuardFindingDetailModal: React.FC<BrandGuardFindingDetailModal
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-400 pt-2">
                     <div>
-                      <span className="text-slate-500 text-[11px] block">Evidence Reference ID:</span>
+                      <span className="text-slate-500 text-xs block">Evidence Reference ID:</span>
                       <span className="font-mono text-slate-200 font-bold">{finding.evidence.evidenceId}</span>
                     </div>
                     <div>
-                      <span className="text-slate-500 text-[11px] block">First Discovered:</span>
+                      <span className="text-slate-500 text-xs block">First Discovered:</span>
                       <span className="text-slate-200">{new Date(finding.firstSeen).toLocaleString()}</span>
                     </div>
                     <div>
-                      <span className="text-slate-500 text-[11px] block">Digital Seal Signature:</span>
-                      <span className="font-mono text-slate-300 text-[11px] truncate block">
+                      <span className="text-slate-500 text-xs block">Digital Seal Signature:</span>
+                      <span className="font-mono text-slate-300 text-xs truncate block">
                         {finding.evidence.cryptographicSignature}
                       </span>
                     </div>
                     <div>
-                      <span className="text-slate-500 text-[11px] block">Discovery Provider:</span>
+                      <span className="text-slate-500 text-xs block">Discovery Provider:</span>
                       <span className="text-slate-200">{finding.evidence.discoveryProvider}</span>
                     </div>
                   </div>
@@ -809,12 +809,12 @@ export const BrandGuardFindingDetailModal: React.FC<BrandGuardFindingDetailModal
                         <span className="font-bold text-slate-200">
                           {entry.actorName} ({entry.actorRole})
                         </span>
-                        <span className="text-[11px] font-mono text-slate-500">
+                        <span className="text-xs font-mono text-slate-500">
                           {new Date(entry.timestamp).toLocaleString()}
                         </span>
                       </div>
                       <div className="flex items-center space-x-2 my-1">
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-indigo-300 border border-slate-700">
+                        <span className="px-2 py-0.5 rounded text-xs font-bold bg-slate-800 text-indigo-300 border border-slate-700">
                           ACTION: {entry.action}
                         </span>
                       </div>

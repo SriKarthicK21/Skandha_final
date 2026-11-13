@@ -3,6 +3,7 @@
 // Path: src/components/compliance/EvidencePipelineWorkspaceModal.tsx
 // ============================================================================
 
+import { useToast } from '../common/ToastContainer';
 import React, { useState, useEffect } from 'react';
 import { useGRC } from '../../context/GRCContext';
 import {
@@ -44,7 +45,9 @@ export const EvidencePipelineWorkspaceModal: React.FC<EvidencePipelineWorkspaceM
   onClose,
   initialStep = 1
 }) => {
-  const { theme, showToast } = useGRC();
+  const {theme } = useGRC();
+  const { showToast: pushToast } = useToast();
+  const showToast = (message: string, type: 'success' | 'error' | 'warning' | 'info' = 'info') => pushToast({ title: message, type });
   const isLight = theme === 'light';
 
   const [activeStep, setActiveStep] = useState<1 | 2 | 3 | 4 | 5>(initialStep);
@@ -202,10 +205,10 @@ export const EvidencePipelineWorkspaceModal: React.FC<EvidencePipelineWorkspaceM
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
                   EVIDENCE INTELLIGENCE PIPELINE
                 </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold">
+                <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold">
                   SHA-256 WORM VAULT ACTIVE
                 </span>
               </div>
@@ -255,7 +258,7 @@ export const EvidencePipelineWorkspaceModal: React.FC<EvidencePipelineWorkspaceM
                 </div>
                 <div className="truncate">
                   <span className="text-xs font-bold block truncate">{desk.title}</span>
-                  <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400 block truncate mt-0.5">
+                  <span className="text-xs font-mono text-slate-500 dark:text-slate-400 block truncate mt-0.5">
                     {desk.sub}
                   </span>
                 </div>
@@ -295,11 +298,11 @@ export const EvidencePipelineWorkspaceModal: React.FC<EvidencePipelineWorkspaceM
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-[10px] font-mono text-slate-400 truncate max-w-[150px]">
+                      <span className="text-xs font-mono text-slate-400 truncate max-w-[150px]">
                         {item.filename}
                       </span>
                       <span
-                        className={`text-[9px] font-mono font-bold px-1.5 py-0.2 rounded ${
+                        className={`text-xs font-mono font-bold px-1.5 py-0.2 rounded ${
                           item.status === 'VERIFIED'
                             ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
                             : item.status === 'MAPPED'
@@ -313,7 +316,7 @@ export const EvidencePipelineWorkspaceModal: React.FC<EvidencePipelineWorkspaceM
 
                     <h4 className="text-xs font-bold text-slate-200 line-clamp-2">{item.title}</h4>
 
-                    <div className="flex items-center justify-between mt-2 pt-1.5 border-t border-slate-800/60 text-[10px] text-slate-400">
+                    <div className="flex items-center justify-between mt-2 pt-1.5 border-t border-slate-800/60 text-xs text-slate-400">
                       <span>{item.department}</span>
                       <span className="font-mono">Step {item.pipelineStep}/5</span>
                     </div>
@@ -382,13 +385,13 @@ export const EvidencePipelineWorkspaceModal: React.FC<EvidencePipelineWorkspaceM
                   <div className="border-2 border-dashed border-slate-700 rounded-xl p-6 text-center hover:border-indigo-500 transition-colors">
                     <Upload className="w-8 h-8 text-indigo-400 mx-auto mb-2" />
                     <p className="text-xs font-medium text-slate-300">Drag & Drop official artifacts here</p>
-                    <p className="text-[11px] text-slate-500 mt-1 font-mono">
+                    <p className="text-xs text-slate-500 mt-1 font-mono">
                       PDF, DOCX, XLSX, CSV, JSON, LOG, PNG (Up to 100 MB with EICAR / ClamAV scan)
                     </p>
                   </div>
 
                   <div className="flex items-center justify-between pt-2">
-                    <div className="text-[11px] font-mono text-slate-400 flex items-center space-x-1.5">
+                    <div className="text-xs font-mono text-slate-400 flex items-center space-x-1.5">
                       <Shield className="w-3.5 h-3.5 text-emerald-400" />
                       <span>Zero-Trust Ingestion Engine Active</span>
                     </div>
@@ -431,21 +434,21 @@ export const EvidencePipelineWorkspaceModal: React.FC<EvidencePipelineWorkspaceM
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div className="p-3.5 rounded-xl border border-slate-800 bg-slate-900/60">
-                    <span className="text-slate-400 text-[10px] font-mono block">AI Category</span>
+                    <span className="text-slate-400 text-xs font-mono block">AI Category</span>
                     <span className="text-xs font-bold text-slate-100 mt-1 block">
                       {selectedItem.aiClassification?.category || 'Cryptographic Controls'}
                     </span>
                   </div>
 
                   <div className="p-3.5 rounded-xl border border-slate-800 bg-slate-900/60">
-                    <span className="text-slate-400 text-[10px] font-mono block">Confidence Score</span>
+                    <span className="text-slate-400 text-xs font-mono block">Confidence Score</span>
                     <span className="text-xs font-bold text-emerald-400 mt-1 block font-mono">
                       {Math.round((selectedItem.aiClassification?.confidenceScore || 0.98) * 100)}% Match
                     </span>
                   </div>
 
                   <div className="p-3.5 rounded-xl border border-slate-800 bg-slate-900/60">
-                    <span className="text-slate-400 text-[10px] font-mono block">Classification</span>
+                    <span className="text-slate-400 text-xs font-mono block">Classification</span>
                     <span className="text-xs font-bold text-blue-400 mt-1 block font-mono">
                       {selectedItem.aiClassification?.confidentiality || 'CONFIDENTIAL'}
                     </span>
@@ -493,7 +496,7 @@ export const EvidencePipelineWorkspaceModal: React.FC<EvidencePipelineWorkspaceM
                       <div>
                         <div className="flex items-center space-x-2">
                           <span className="text-xs font-mono font-bold text-blue-400">{mapping.controlId}</span>
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-300 border border-blue-500/20">
+                          <span className="text-xs font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-300 border border-blue-500/20">
                             {mapping.standard}
                           </span>
                         </div>
@@ -501,10 +504,10 @@ export const EvidencePipelineWorkspaceModal: React.FC<EvidencePipelineWorkspaceM
                       </div>
 
                       <div className="text-right">
-                        <span className="text-[11px] font-mono text-emerald-400 font-bold block">
+                        <span className="text-xs font-mono text-emerald-400 font-bold block">
                           {Math.round(mapping.mappingConfidence * 100)}% Confidence
                         </span>
-                        <span className="text-[10px] font-mono text-slate-500 block">AI Automated Link</span>
+                        <span className="text-xs font-mono text-slate-500 block">AI Automated Link</span>
                       </div>
                     </div>
                   ))}
@@ -626,7 +629,7 @@ export const EvidencePipelineWorkspaceModal: React.FC<EvidencePipelineWorkspaceM
                       <Lock className="w-3.5 h-3.5" />
                       <span>CRYPTOGRAPHICALLY SEALED</span>
                     </span>
-                    <span className="text-[11px] font-mono text-slate-400">
+                    <span className="text-xs font-mono text-slate-400">
                       Block #{selectedItem.wormLedger?.blockNumber || 4210}
                     </span>
                   </div>

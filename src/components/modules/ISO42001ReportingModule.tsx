@@ -134,15 +134,15 @@ export const ISO42001ReportingModule: React.FC = () => {
                 <div className="grid grid-cols-3 gap-3 text-center">
                   <div className="p-3 rounded-xl bg-slate-950/50 border border-slate-800">
                     <span className="text-2xl font-bold text-white">{effectiveControls.length}</span>
-                    <span className="text-[10px] text-slate-400 block mt-0.5">Total Controls</span>
+                    <span className="text-xs text-slate-400 block mt-0.5">Total Controls</span>
                   </div>
                   <div className="p-3 rounded-xl bg-slate-950/50 border border-slate-800">
                     <span className="text-2xl font-bold text-emerald-400">{implementedControls.length}</span>
-                    <span className="text-[10px] text-slate-400 block mt-0.5">Implemented</span>
+                    <span className="text-xs text-slate-400 block mt-0.5">Implemented</span>
                   </div>
                   <div className="p-3 rounded-xl bg-slate-950/50 border border-slate-800">
                     <span className="text-2xl font-bold text-amber-400">{applicableControls.length - implementedControls.length}</span>
-                    <span className="text-[10px] text-slate-400 block mt-0.5">In Progress</span>
+                    <span className="text-xs text-slate-400 block mt-0.5">In Progress</span>
                   </div>
                 </div>
               </div>
@@ -162,11 +162,11 @@ export const ISO42001ReportingModule: React.FC = () => {
                           <span className="text-xs font-mono font-bold text-purple-400">{ctrl.controlCode}</span>
                           <span className="text-xs font-bold text-white">{ctrl.title}</span>
                         </div>
-                        <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-emerald-500/20 text-emerald-300">
+                        <span className="px-2 py-0.5 rounded text-xs font-medium bg-emerald-500/20 text-emerald-300">
                           {ctrl.implementationStatus}
                         </span>
                       </div>
-                      <p className="text-[11px] text-slate-400">{ctrl.justification || 'Mandatory foundational policy establishing organizational AI governance.'}</p>
+                      <p className="text-xs text-slate-400">{ctrl.justification || 'Mandatory foundational policy establishing organizational AI governance.'}</p>
                     </div>
                   ))}
                 </div>
@@ -178,11 +178,11 @@ export const ISO42001ReportingModule: React.FC = () => {
               <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 space-y-4">
                 <h3 className="text-sm font-bold text-white">Cryptographic Certification Hash</h3>
                 <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-                  <span className="text-[10px] font-mono text-purple-400 uppercase">SHA-256 Digest:</span>
-                  <p className="font-mono text-[10px] text-slate-300 break-all bg-slate-900 p-2 rounded border border-slate-800">
+                  <span className="text-xs font-mono text-purple-400 uppercase">SHA-256 Digest:</span>
+                  <p className="font-mono text-xs text-slate-300 break-all bg-slate-900 p-2 rounded border border-slate-800">
                     8f92a1b7c4d5e6f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2
                   </p>
-                  <span className="text-[10px] text-slate-500 block">Locked on 2026-08-20 by Lead AI Ethics Officer</span>
+                  <span className="text-xs text-slate-500 block">Locked on 2026-08-20 by Lead AI Ethics Officer</span>
                 </div>
               </div>
 

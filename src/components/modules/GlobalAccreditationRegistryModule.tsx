@@ -141,11 +141,11 @@ export const GlobalAccreditationRegistryModule: React.FC = () => {
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-400 px-2.5 py-0.5 rounded bg-indigo-950 border border-indigo-800 flex items-center space-x-1">
+                <span className="text-xs font-bold uppercase tracking-wider text-indigo-400 px-2.5 py-0.5 rounded bg-indigo-950 border border-indigo-800 flex items-center space-x-1">
                   <Globe2 className="w-3.5 h-3.5 mr-1" />
                   <span>ISO/IEC Master Data • Global Accreditation Registry</span>
                 </span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
+                <span className="text-xs font-bold px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
                   Global ACI / IAF MLA Verified
                 </span>
               </div>
@@ -241,7 +241,7 @@ export const GlobalAccreditationRegistryModule: React.FC = () => {
                 <ShieldCheck className="w-5 h-5 text-indigo-400" />
                 <h2 className="text-sm font-bold text-white">ISO Certificate Verification Query</h2>
               </div>
-              <span className="text-[10px] font-mono text-slate-400 bg-slate-800 px-2 py-0.5 rounded">
+              <span className="text-xs font-mono text-slate-400 bg-slate-800 px-2 py-0.5 rounded">
                 Strict Deterministic Logic
               </span>
             </div>
@@ -388,7 +388,7 @@ export const GlobalAccreditationRegistryModule: React.FC = () => {
                 {/* Result Header & Trust Badge */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-slate-950 border border-slate-800">
                   <div>
-                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                    <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">
                       Accreditation Trust Verdict
                     </span>
                     <div className="flex items-center space-x-2.5 mt-1">
@@ -402,10 +402,10 @@ export const GlobalAccreditationRegistryModule: React.FC = () => {
                   </div>
 
                   <div className="text-right">
-                    <span className="text-[10px] text-slate-400 font-mono block">
+                    <span className="text-xs text-slate-400 font-mono block">
                       Ledger ID: {verificationResult.id}
                     </span>
-                    <span className="text-[10px] text-slate-500 font-mono block truncate max-w-xs">
+                    <span className="text-xs text-slate-500 font-mono block truncate max-w-xs">
                       SHA256: {verificationResult.auditTrailHash.substring(0, 20)}...
                     </span>
                   </div>
@@ -420,7 +420,7 @@ export const GlobalAccreditationRegistryModule: React.FC = () => {
                   <p className="text-xs text-slate-200 leading-relaxed">
                     {verificationResult.auditorSummary}
                   </p>
-                  <div className="mt-2 pt-2 border-t border-slate-800/60 text-[11px] text-sky-300 flex items-start space-x-1.5">
+                  <div className="mt-2 pt-2 border-t border-slate-800/60 text-xs text-sky-300 flex items-start space-x-1.5">
                     <span className="font-bold shrink-0">Actionable Directive:</span>
                     <span>{verificationResult.recommendedAction}</span>
                   </div>
@@ -450,7 +450,7 @@ export const GlobalAccreditationRegistryModule: React.FC = () => {
                           <div className="flex items-center justify-between">
                             <span className="font-bold text-white">{step.step}</span>
                             <span
-                              className={`text-[9px] font-bold px-1.5 py-0.2 rounded uppercase ${
+                              className={`text-xs font-bold px-1.5 py-0.2 rounded uppercase ${
                                 step.passed === true
                                   ? 'bg-emerald-950 text-emerald-400 border border-emerald-800'
                                   : step.passed === false
@@ -461,8 +461,8 @@ export const GlobalAccreditationRegistryModule: React.FC = () => {
                               {step.passed === true ? 'VERIFIED' : step.passed === false ? 'FAILED' : 'MANUAL REVIEW'}
                             </span>
                           </div>
-                          <p className="text-[11px] text-slate-400 mt-0.5">{step.description}</p>
-                          <p className="text-[11px] text-slate-200 mt-1 font-medium bg-slate-900/60 p-2 rounded border border-slate-800/60">
+                          <p className="text-xs text-slate-400 mt-0.5">{step.description}</p>
+                          <p className="text-xs text-slate-200 mt-1 font-medium bg-slate-900/60 p-2 rounded border border-slate-800/60">
                             {step.detail}
                           </p>
                         </div>
@@ -474,14 +474,14 @@ export const GlobalAccreditationRegistryModule: React.FC = () => {
                 {/* Authoritative Sources & Direct Verification Links */}
                 {verificationResult.authoritativeSources.length > 0 && (
                   <div className="pt-2">
-                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">
+                    <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-1">
                       Authoritative Sources & Reference Registries
                     </span>
                     <div className="flex flex-wrap gap-2">
                       {verificationResult.authoritativeSources.map((source, i) => (
                         <div
                           key={i}
-                          className="flex items-center space-x-1 text-[10px] bg-slate-950 border border-slate-800 px-2.5 py-1 rounded-lg text-slate-300"
+                          className="flex items-center space-x-1 text-xs bg-slate-950 border border-slate-800 px-2.5 py-1 rounded-lg text-slate-300"
                         >
                           <Database className="w-3 h-3 text-indigo-400" />
                           <span>{source}</span>
@@ -540,7 +540,7 @@ export const GlobalAccreditationRegistryModule: React.FC = () => {
                     <span className="text-xs font-black text-indigo-400 font-mono tracking-wider px-2 py-0.5 rounded bg-indigo-950 border border-indigo-800">
                       {ab.code}
                     </span>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
+                    <span className="text-xs font-bold px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
                       {ab.recognitionStatus.replace(/_/g, ' ')}
                     </span>
                   </div>
@@ -548,7 +548,7 @@ export const GlobalAccreditationRegistryModule: React.FC = () => {
                   <h3 className="text-sm font-bold text-white mt-2 group-hover:text-indigo-300 transition">
                     {ab.brandName}
                   </h3>
-                  <p className="text-[11px] text-slate-400 line-clamp-1">{ab.legalName}</p>
+                  <p className="text-xs text-slate-400 line-clamp-1">{ab.legalName}</p>
                   <p className="text-xs text-slate-300 mt-1 flex items-center space-x-1">
                     <span className="font-semibold text-slate-400">Jurisdiction:</span>
                     <span className="text-white font-medium">{ab.country}</span>
@@ -556,7 +556,7 @@ export const GlobalAccreditationRegistryModule: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="space-y-2 pt-2 border-t border-slate-800 text-[11px]">
+                <div className="space-y-2 pt-2 border-t border-slate-800 text-xs">
                   <div className="flex items-center justify-between text-slate-400">
                     <span>Accreditation Schemes:</span>
                     <span className="text-slate-200 font-bold font-mono">{ab.accreditedSchemes.slice(0, 4).join(', ')}...</span>
@@ -564,7 +564,7 @@ export const GlobalAccreditationRegistryModule: React.FC = () => {
 
                   <div className="flex items-center justify-between text-slate-400">
                     <span>Peer Review Cycle:</span>
-                    <span className="text-emerald-400 font-mono text-[10px]">Next: {ab.nextPeerReviewDate}</span>
+                    <span className="text-emerald-400 font-mono text-xs">Next: {ab.nextPeerReviewDate}</span>
                   </div>
 
                   <div className="flex items-center justify-between text-slate-400 pt-1">
@@ -573,7 +573,7 @@ export const GlobalAccreditationRegistryModule: React.FC = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={e => e.stopPropagation()}
-                      className="text-indigo-400 hover:underline flex items-center space-x-1 text-[10px] font-semibold"
+                      className="text-indigo-400 hover:underline flex items-center space-x-1 text-xs font-semibold"
                     >
                       <span>Official Portal</span>
                       <ExternalLink className="w-3 h-3" />
@@ -632,7 +632,7 @@ export const GlobalAccreditationRegistryModule: React.FC = () => {
                     <span className="text-xs font-black text-amber-400 font-mono tracking-wider px-2 py-0.5 rounded bg-amber-950 border border-amber-800">
                       {cb.code}
                     </span>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
+                    <span className="text-xs font-bold px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
                       {cb.status.replace(/_/g, ' ')}
                     </span>
                   </div>
@@ -640,13 +640,13 @@ export const GlobalAccreditationRegistryModule: React.FC = () => {
                   <h3 className="text-sm font-bold text-white mt-2 group-hover:text-amber-300 transition">
                     {cb.brandName}
                   </h3>
-                  <p className="text-[11px] text-slate-400 line-clamp-1">{cb.legalName}</p>
+                  <p className="text-xs text-slate-400 line-clamp-1">{cb.legalName}</p>
                   <p className="text-xs text-slate-300 mt-1">
                     <span className="text-slate-400 font-semibold">Headquarters:</span> {cb.headquartersCity}, {cb.headquartersCountry}
                   </p>
                 </div>
 
-                <div className="space-y-2 pt-2 border-t border-slate-800 text-[11px]">
+                <div className="space-y-2 pt-2 border-t border-slate-800 text-xs">
                   <div className="flex items-center justify-between text-slate-400">
                     <span>Accrediting ABs:</span>
                     <span className="text-slate-200 font-bold font-mono">
@@ -666,13 +666,13 @@ export const GlobalAccreditationRegistryModule: React.FC = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={e => e.stopPropagation()}
-                        className="text-amber-400 hover:underline flex items-center space-x-1 text-[10px] font-semibold"
+                        className="text-amber-400 hover:underline flex items-center space-x-1 text-xs font-semibold"
                       >
                         <span>CB Public Directory</span>
                         <ExternalLink className="w-3 h-3" />
                       </a>
                     ) : (
-                      <span className="text-[10px] text-slate-500">Directory via AB</span>
+                      <span className="text-xs text-slate-500">Directory via AB</span>
                     )}
 
                     <span className="text-xs text-slate-400 group-hover:text-amber-400 font-bold transition flex items-center">
@@ -714,7 +714,7 @@ export const GlobalAccreditationRegistryModule: React.FC = () => {
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-black text-white font-mono">{std.standardNumber}</span>
                   <span
-                    className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase border ${
+                    className={`text-xs font-bold px-2 py-0.5 rounded uppercase border ${
                       std.isCertifiable
                         ? 'bg-emerald-950 text-emerald-300 border-emerald-800'
                         : 'bg-amber-950 text-amber-300 border-amber-800'
@@ -733,12 +733,12 @@ export const GlobalAccreditationRegistryModule: React.FC = () => {
                   </div>
                   <div className="flex items-center justify-between text-slate-400">
                     <span>Accreditation Standard:</span>
-                    <span className="text-indigo-400 font-mono text-[11px]">{std.applicableAccreditationStandard}</span>
+                    <span className="text-indigo-400 font-mono text-xs">{std.applicableAccreditationStandard}</span>
                   </div>
                   {std.schemeSpecificRequirementStandard && (
                     <div className="flex items-center justify-between text-slate-400">
                       <span>Scheme Sector Spec:</span>
-                      <span className="text-sky-300 font-mono text-[11px]">{std.schemeSpecificRequirementStandard}</span>
+                      <span className="text-sky-300 font-mono text-xs">{std.schemeSpecificRequirementStandard}</span>
                     </div>
                   )}
                   {std.controlsCount && (
@@ -775,7 +775,7 @@ export const GlobalAccreditationRegistryModule: React.FC = () => {
                     <span className="text-xs font-black text-teal-400 font-mono tracking-wider px-2 py-0.5 rounded bg-teal-950 border border-teal-800">
                       {coop.code}
                     </span>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
+                    <span className="text-xs font-bold px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
                       {coop.type}
                     </span>
                   </div>
@@ -784,7 +784,7 @@ export const GlobalAccreditationRegistryModule: React.FC = () => {
                   <p className="text-xs text-slate-300 mt-1">
                     <span className="text-slate-400 font-semibold">Region:</span> {coop.region}
                   </p>
-                  <p className="text-[11px] text-slate-400 mt-2">{coop.notes}</p>
+                  <p className="text-xs text-slate-400 mt-2">{coop.notes}</p>
                 </div>
 
                 <div className="space-y-2 pt-2 border-t border-slate-800 text-xs">
@@ -803,7 +803,7 @@ export const GlobalAccreditationRegistryModule: React.FC = () => {
                       href={coop.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-teal-400 hover:underline flex items-center space-x-1 text-[11px] font-semibold"
+                      className="text-teal-400 hover:underline flex items-center space-x-1 text-xs font-semibold"
                     >
                       <span>Official MLA Signatories Register</span>
                       <ExternalLink className="w-3 h-3" />
@@ -848,10 +848,10 @@ export const GlobalAccreditationRegistryModule: React.FC = () => {
             </div>
 
             <div className="space-y-2 text-xs">
-              <h3 className="font-bold text-slate-200 uppercase tracking-wider text-[11px]">Accredited Schemes</h3>
+              <h3 className="font-bold text-slate-200 uppercase tracking-wider text-xs">Accredited Schemes</h3>
               <div className="flex flex-wrap gap-1.5">
                 {selectedABDetail.accreditedSchemes.map((sch, idx) => (
-                  <span key={idx} className="px-2.5 py-1 rounded-lg bg-indigo-950 text-indigo-300 border border-indigo-800 font-mono text-[11px] font-bold">
+                  <span key={idx} className="px-2.5 py-1 rounded-lg bg-indigo-950 text-indigo-300 border border-indigo-800 font-mono text-xs font-bold">
                     {sch}
                   </span>
                 ))}
@@ -859,7 +859,7 @@ export const GlobalAccreditationRegistryModule: React.FC = () => {
             </div>
 
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-xs">
-              <span className="text-slate-400 font-semibold block uppercase text-[10px] tracking-wider">
+              <span className="text-slate-400 font-semibold block uppercase text-xs tracking-wider">
                 Authoritative Source & Peer Review Evidence
               </span>
               <p className="text-slate-300">
@@ -910,7 +910,7 @@ export const GlobalAccreditationRegistryModule: React.FC = () => {
             </div>
 
             <div className="space-y-3 text-xs">
-              <h3 className="font-bold text-slate-200 uppercase tracking-wider text-[11px]">
+              <h3 className="font-bold text-slate-200 uppercase tracking-wider text-xs">
                 Authorized Accreditation Body Schedules ({selectedCBDetail.accreditations.length})
               </h3>
 
@@ -921,12 +921,12 @@ export const GlobalAccreditationRegistryModule: React.FC = () => {
                       <span className="text-xs font-bold text-indigo-400">
                         Accreditation Body: {acc.accreditationBodyCode}
                       </span>
-                      <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800">
+                      <span className="text-xs font-mono text-emerald-400 bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800">
                         Accr. No: {acc.accreditationNumber}
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-300">
+                    <div className="grid grid-cols-2 gap-2 text-xs text-slate-300">
                       <div>
                         <span className="text-slate-500 block">Cycle Start:</span>
                         <span className="font-mono">{acc.currentCycleStartDate}</span>
@@ -938,17 +938,17 @@ export const GlobalAccreditationRegistryModule: React.FC = () => {
                     </div>
 
                     <div>
-                      <span className="text-[10px] text-slate-500 uppercase font-bold block mb-1">Accredited Standards</span>
+                      <span className="text-xs text-slate-500 uppercase font-bold block mb-1">Accredited Standards</span>
                       <div className="flex flex-wrap gap-1">
                         {acc.standardsAccredited.map((std, sidx) => (
-                          <span key={sidx} className="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[10px] font-mono text-slate-300">
+                          <span key={sidx} className="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-xs font-mono text-slate-300">
                             {std}
                           </span>
                         ))}
                       </div>
                     </div>
 
-                    <div className="pt-2 flex items-center justify-between border-t border-slate-900 text-[10px]">
+                    <div className="pt-2 flex items-center justify-between border-t border-slate-900 text-xs">
                       <span className="text-slate-500 font-mono truncate max-w-xs">
                         Scope SHA-256: {acc.scopeHashSHA256.substring(0, 24)}...
                       </span>

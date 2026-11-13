@@ -302,17 +302,17 @@ export const SoAJustificationWorkflowModal: React.FC<SoAJustificationWorkflowMod
               <span className="font-mono text-sm font-black text-indigo-400 bg-indigo-950/80 border border-indigo-800/80 px-2 py-0.5 rounded">
                 {control.controlCode}
               </span>
-              <span className="text-[11px] font-bold text-slate-300 px-2 py-0.5 rounded bg-slate-800 border border-slate-700">
+              <span className="text-xs font-bold text-slate-300 px-2 py-0.5 rounded bg-slate-800 border border-slate-700">
                 {control.category}
               </span>
               {meta?.isNewIn2022 && (
-                <span className="text-[10px] font-bold text-purple-300 px-2 py-0.5 rounded bg-purple-950/80 border border-purple-800 flex items-center gap-1">
+                <span className="text-xs font-bold text-purple-300 px-2 py-0.5 rounded bg-purple-950/80 border border-purple-800 flex items-center gap-1">
                   <Sparkles className="w-3 h-3 text-purple-400" />
                   NEW ISO 27001:2022 Control
                 </span>
               )}
               {meta?.iso2013Mapping && (
-                <span className="text-[10px] text-slate-400 bg-slate-800/60 px-1.5 py-0.5 rounded" title="Crosswalk from ISO 27001:2013">
+                <span className="text-xs text-slate-400 bg-slate-800/60 px-1.5 py-0.5 rounded" title="Crosswalk from ISO 27001:2013">
                   Prev: {meta.iso2013Mapping}
                 </span>
               )}
@@ -334,7 +334,7 @@ export const SoAJustificationWorkflowModal: React.FC<SoAJustificationWorkflowMod
         <div className="p-5 space-y-5 overflow-y-auto text-xs text-slate-300 flex-1">
           {/* ISO 27002 Attribute Tags Bar */}
           {meta && (
-            <div className="p-3 rounded-xl bg-slate-950 border border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+            <div className="p-3 rounded-xl bg-slate-950 border border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="flex items-center gap-1.5 text-slate-400">
                 <Tag className="w-3.5 h-3.5 text-indigo-400" />
                 <span className="font-semibold text-slate-300">Type:</span>
@@ -371,7 +371,7 @@ export const SoAJustificationWorkflowModal: React.FC<SoAJustificationWorkflowMod
                 <CheckCircle2 className={`w-4 h-4 mt-0.5 shrink-0 ${applicable ? 'text-emerald-400' : 'text-slate-500'}`} />
                 <div>
                   <div className="font-bold text-sm text-white">Applicable (In-Scope)</div>
-                  <div className="text-[11px] text-slate-400 mt-0.5">
+                  <div className="text-xs text-slate-400 mt-0.5">
                     Required control implemented to safeguard assets or treat assessed risk.
                   </div>
                 </div>
@@ -389,7 +389,7 @@ export const SoAJustificationWorkflowModal: React.FC<SoAJustificationWorkflowMod
                 <XCircle className={`w-4 h-4 mt-0.5 shrink-0 ${!applicable ? 'text-amber-400' : 'text-slate-500'}`} />
                 <div>
                   <div className="font-bold text-sm text-white">Excluded (Out-of-Scope)</div>
-                  <div className="text-[11px] text-slate-400 mt-0.5">
+                  <div className="text-xs text-slate-400 mt-0.5">
                     Not applicable. Requires legally defensible justification for auditor review.
                   </div>
                 </div>
@@ -433,7 +433,7 @@ export const SoAJustificationWorkflowModal: React.FC<SoAJustificationWorkflowMod
                       key={mech.id}
                       type="button"
                       onClick={() => setImplementationMechanism(mech.id)}
-                      className={`px-2.5 py-1.5 rounded-lg border text-left text-[11px] font-semibold transition ${
+                      className={`px-2.5 py-1.5 rounded-lg border text-left text-xs font-semibold transition ${
                         implementationMechanism === mech.id
                           ? 'bg-indigo-950 border-indigo-600 text-indigo-200'
                           : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
@@ -453,7 +453,7 @@ export const SoAJustificationWorkflowModal: React.FC<SoAJustificationWorkflowMod
                   <button
                     type="button"
                     onClick={handleApplySuggestedJustification}
-                    className="text-[11px] font-bold text-indigo-400 hover:text-indigo-300 flex items-center space-x-1"
+                    className="text-xs font-bold text-indigo-400 hover:text-indigo-300 flex items-center space-x-1"
                   >
                     <Sparkles className="w-3 h-3" />
                     <span>Auto-fill Standard Rationale</span>
@@ -532,7 +532,7 @@ export const SoAJustificationWorkflowModal: React.FC<SoAJustificationWorkflowMod
                 <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                 <div>
                   <strong>Mandatory ISO 27001 Clause 6.1.3 d Requirement:</strong>
-                  <p className="mt-0.5 text-[11px] text-amber-200/90">
+                  <p className="mt-0.5 text-xs text-amber-200/90">
                     External certification auditors require rigorous, documented proof that excluded controls are genuinely outside the organization's ISMS boundary or that risks are treated via alternative safeguards.
                   </p>
                 </div>
@@ -544,14 +544,14 @@ export const SoAJustificationWorkflowModal: React.FC<SoAJustificationWorkflowMod
                     <AlertTriangle className="w-4 h-4 text-red-400" />
                     <span>Auditor Conflict Detected! Active Risks depend on this control:</span>
                   </div>
-                  <ul className="list-disc list-inside text-[11px] text-red-200/90">
+                  <ul className="list-disc list-inside text-xs text-red-200/90">
                     {contradictingRisks.map(r => (
                       <li key={r.id}>
                         <span className="font-mono font-bold text-white">{r.riskCode}</span>: {r.title} ({getRiskSeverity(r)} Severity)
                       </li>
                     ))}
                   </ul>
-                  <p className="text-[10px] text-red-300 italic pt-1">
+                  <p className="text-xs text-red-300 italic pt-1">
                     Excluding this control without reassigning these risks will generate an ISO non-conformity during Stage 2 audit.
                   </p>
                 </div>
@@ -587,13 +587,13 @@ export const SoAJustificationWorkflowModal: React.FC<SoAJustificationWorkflowMod
                       <div className="text-xs font-bold text-amber-300">
                         Mandatory 3-Part Exclusion Defense (ISO/IEC 27001:2022 Cl. 6.1.3.d)
                       </div>
-                      <div className="text-[10px] text-slate-400">
+                      <div className="text-xs text-slate-400">
                         Lead auditor defense: Scope Citation, Risk Reference, & Compensating Safeguard
                       </div>
                     </div>
                   </div>
                   <span
-                    className={`px-2.5 py-1 rounded-full text-[10px] font-mono font-bold border ${
+                    className={`px-2.5 py-1 rounded-full text-xs font-mono font-bold border ${
                       is3PartComplete
                         ? 'bg-emerald-950/80 text-emerald-300 border-emerald-700/80'
                         : 'bg-amber-950/80 text-amber-300 border-amber-700/80'
@@ -610,10 +610,10 @@ export const SoAJustificationWorkflowModal: React.FC<SoAJustificationWorkflowMod
                       <AlertOctagon className="w-4 h-4 text-rose-400 shrink-0" />
                       <span>Exclusion Blocked: All 3 Mandatory Sections Must Be Populated</span>
                     </div>
-                    <p className="text-[11px] text-rose-200/90 leading-relaxed">
+                    <p className="text-xs text-rose-200/90 leading-relaxed">
                       ISO 27001 Clause 6.1.3(d) mandates that no Annex A control can be excluded without a documented scope boundary citation, risk assessment reference, and compensating control link.
                     </p>
-                    <div className="flex flex-wrap gap-1.5 pt-1 text-[10px] font-mono">
+                    <div className="flex flex-wrap gap-1.5 pt-1 text-xs font-mono">
                       {!isScopePopulated && (
                         <span className="px-2 py-0.5 rounded bg-rose-900/60 border border-rose-500/50 text-rose-200">
                           Missing: 1. Scope Boundary (Cl. 4.3)
@@ -636,10 +636,10 @@ export const SoAJustificationWorkflowModal: React.FC<SoAJustificationWorkflowMod
                 {/* Part 1: Scope Boundary Citation */}
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="block text-[11px] font-semibold text-slate-300">
+                    <label className="block text-xs font-semibold text-slate-300">
                       1. Scope Boundary Citation (Clause 4.3 Linkage) <span className="text-red-400">*</span>
                     </label>
-                    <span className="text-[10px] font-mono text-slate-400">
+                    <span className="text-xs font-mono text-slate-400">
                       {isScopePopulated ? <span className="text-emerald-400 font-bold">✓ Populated</span> : <span className="text-amber-400">Required</span>}
                     </span>
                   </div>
@@ -660,7 +660,7 @@ export const SoAJustificationWorkflowModal: React.FC<SoAJustificationWorkflowMod
                     }`}
                   />
                   {!isScopePopulated && attemptedSubmit && (
-                    <p className="text-[10px] text-rose-400 mt-1 flex items-center gap-1 font-medium">
+                    <p className="text-xs text-rose-400 mt-1 flex items-center gap-1 font-medium">
                       <AlertCircle className="w-3 h-3 text-rose-400 shrink-0" />
                       <span>Scope boundary citation (Cl. 4.3) is required to exclude this control from ISMS scope.</span>
                     </p>
@@ -670,10 +670,10 @@ export const SoAJustificationWorkflowModal: React.FC<SoAJustificationWorkflowMod
                 {/* Part 2: Risk Assessment Citation */}
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="block text-[11px] font-semibold text-slate-300">
+                    <label className="block text-xs font-semibold text-slate-300">
                       2. Risk Assessment Citation (Clause 6.1.2 Linkage - Residual Risk Proof) <span className="text-red-400">*</span>
                     </label>
-                    <span className="text-[10px] font-mono text-slate-400">
+                    <span className="text-xs font-mono text-slate-400">
                       {isRiskPopulated ? <span className="text-emerald-400 font-bold">✓ Populated</span> : <span className="text-amber-400">Required</span>}
                     </span>
                   </div>
@@ -691,7 +691,7 @@ export const SoAJustificationWorkflowModal: React.FC<SoAJustificationWorkflowMod
                     }`}
                   />
                   {!isRiskPopulated && attemptedSubmit && (
-                    <p className="text-[10px] text-rose-400 mt-1 flex items-center gap-1 font-medium">
+                    <p className="text-xs text-rose-400 mt-1 flex items-center gap-1 font-medium">
                       <AlertCircle className="w-3 h-3 text-rose-400 shrink-0" />
                       <span>Risk assessment reference (Cl. 6.1.2) is required to substantiate residual risk acceptance.</span>
                     </p>
@@ -701,10 +701,10 @@ export const SoAJustificationWorkflowModal: React.FC<SoAJustificationWorkflowMod
                 {/* Part 3: Compensating Control Reference */}
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="block text-[11px] font-semibold text-slate-300">
+                    <label className="block text-xs font-semibold text-slate-300">
                       3. Compensating Control / CSP Attestation Reference (Clause 6.1.3 Linkage) <span className="text-red-400">*</span>
                     </label>
-                    <span className="text-[10px] font-mono text-slate-400">
+                    <span className="text-xs font-mono text-slate-400">
                       {isCompensatingPopulated ? <span className="text-emerald-400 font-bold">✓ Populated</span> : <span className="text-amber-400">Required</span>}
                     </span>
                   </div>
@@ -722,7 +722,7 @@ export const SoAJustificationWorkflowModal: React.FC<SoAJustificationWorkflowMod
                     }`}
                   />
                   {!isCompensatingPopulated && attemptedSubmit && (
-                    <p className="text-[10px] text-rose-400 mt-1 flex items-center gap-1 font-medium">
+                    <p className="text-xs text-rose-400 mt-1 flex items-center gap-1 font-medium">
                       <AlertCircle className="w-3 h-3 text-rose-400 shrink-0" />
                       <span>Compensating control link (Cl. 6.1.3) is required to document alternative safeguards or CSP assurance.</span>
                     </p>
@@ -730,7 +730,7 @@ export const SoAJustificationWorkflowModal: React.FC<SoAJustificationWorkflowMod
                 </div>
 
                 {/* Rigor Checklist Indicators */}
-                <div className="pt-2 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-2 gap-1 text-[10px]">
+                <div className="pt-2 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-2 gap-1 text-xs">
                   {exclusionChecks.map(check => (
                     <div
                       key={check.id}
@@ -753,7 +753,7 @@ export const SoAJustificationWorkflowModal: React.FC<SoAJustificationWorkflowMod
                   <button
                     type="button"
                     onClick={handleApplySuggestedJustification}
-                    className="text-[11px] font-bold text-amber-400 hover:text-amber-300 flex items-center space-x-1"
+                    className="text-xs font-bold text-amber-400 hover:text-amber-300 flex items-center space-x-1"
                   >
                     <Sparkles className="w-3 h-3" />
                     <span>Load Standard Exemption Argument</span>
@@ -771,7 +771,7 @@ export const SoAJustificationWorkflowModal: React.FC<SoAJustificationWorkflowMod
                   }`}
                 />
                 {!isNarrativePopulated && attemptedSubmit && (
-                  <p className="text-[10px] text-rose-400 mt-1 flex items-center gap-1 font-medium">
+                  <p className="text-xs text-rose-400 mt-1 flex items-center gap-1 font-medium">
                     <AlertCircle className="w-3 h-3 text-rose-400 shrink-0" />
                     <span>Exclusion narrative is required to provide context for external certification auditors.</span>
                   </p>
@@ -786,7 +786,7 @@ export const SoAJustificationWorkflowModal: React.FC<SoAJustificationWorkflowMod
               <label className="block text-xs font-bold text-white uppercase tracking-wider">
                 2. Risk Register Alignment (Clause 6.1.2 & 6.1.3 Linkage)
               </label>
-              <span className="text-[10px] text-slate-400">
+              <span className="text-xs text-slate-400">
                 {selectedRiskCodes.length} Risk(s) mapped
               </span>
             </div>
@@ -802,7 +802,7 @@ export const SoAJustificationWorkflowModal: React.FC<SoAJustificationWorkflowMod
                   return (
                     <label
                       key={risk.id}
-                      className={`flex items-center justify-between p-2 rounded-lg cursor-pointer transition text-[11px] ${
+                      className={`flex items-center justify-between p-2 rounded-lg cursor-pointer transition text-xs ${
                         isChecked
                           ? 'bg-indigo-950/60 border border-indigo-800/80 text-white'
                           : 'hover:bg-slate-850 text-slate-300'
@@ -819,7 +819,7 @@ export const SoAJustificationWorkflowModal: React.FC<SoAJustificationWorkflowMod
                         <span className="truncate">{risk.title}</span>
                       </div>
                       <span
-                        className={`text-[9px] font-bold px-1.5 py-0.5 rounded shrink-0 ${
+                        className={`text-xs font-bold px-1.5 py-0.5 rounded shrink-0 ${
                           getRiskSeverity(risk) === 'Critical'
                             ? 'bg-red-950 text-red-300'
                             : getRiskSeverity(risk) === 'High'
@@ -843,7 +843,7 @@ export const SoAJustificationWorkflowModal: React.FC<SoAJustificationWorkflowMod
                 <FileText className="w-3.5 h-3.5 text-indigo-400" />
                 <span>Auditor Objective Evidence Artifacts (ISO 19011)</span>
               </div>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-[11px] text-slate-400">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-xs text-slate-400">
                 {meta.evidenceRequirements.map((req, rIdx) => (
                   <li key={rIdx} className="flex items-center space-x-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0" />
@@ -857,7 +857,7 @@ export const SoAJustificationWorkflowModal: React.FC<SoAJustificationWorkflowMod
 
         {/* Modal Footer */}
         <div className="p-4 bg-slate-950 border-t border-slate-800 flex items-center justify-between gap-3 shrink-0">
-          <div className="text-[11px] text-slate-500">
+          <div className="text-xs text-slate-500">
             Updates will be immutably recorded in the Tenant Audit Trail.
           </div>
 

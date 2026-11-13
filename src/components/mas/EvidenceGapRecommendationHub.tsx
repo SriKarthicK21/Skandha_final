@@ -339,44 +339,44 @@ export const EvidenceGapRecommendationHub: React.FC<EvidenceGapRecommendationHub
         {/* Executive Metric Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-slate-800">
           <div className="bg-slate-950/60 border border-slate-800 rounded-lg p-3">
-            <div className="text-[11px] text-slate-400 uppercase font-medium tracking-wider">Total Gaps Identified</div>
+            <div className="text-xs text-slate-400 uppercase font-medium tracking-wider">Total Gaps Identified</div>
             <div className="flex items-baseline gap-2 mt-1">
               <span className="text-2xl font-bold font-mono text-white">
                 {summary.totalDeficientRequirements + summary.totalPendingEvidenceRequirements}
               </span>
-              <span className="text-[10px] text-rose-400 font-medium">
+              <span className="text-xs text-rose-400 font-medium">
                 {summary.totalDeficientRequirements} Deficient
               </span>
             </div>
           </div>
 
           <div className="bg-slate-950/60 border border-emerald-900/30 rounded-lg p-3">
-            <div className="text-[11px] text-emerald-400 uppercase font-medium tracking-wider">Immediate Vault Wins</div>
+            <div className="text-xs text-emerald-400 uppercase font-medium tracking-wider">Immediate Vault Wins</div>
             <div className="flex items-baseline gap-2 mt-1">
               <span className="text-2xl font-bold font-mono text-emerald-300">
                 {summary.totalBridgeableWithVault}
               </span>
-              <span className="text-[10px] text-emerald-400/80">Ready to Link</span>
+              <span className="text-xs text-emerald-400/80">Ready to Link</span>
             </div>
           </div>
 
           <div className="bg-slate-950/60 border border-amber-900/30 rounded-lg p-3">
-            <div className="text-[11px] text-amber-400 uppercase font-medium tracking-wider">Requests to Scaffold</div>
+            <div className="text-xs text-amber-400 uppercase font-medium tracking-wider">Requests to Scaffold</div>
             <div className="flex items-baseline gap-2 mt-1">
               <span className="text-2xl font-bold font-mono text-amber-300">
                 {summary.totalNeedingCollection}
               </span>
-              <span className="text-[10px] text-amber-400/80">Templates Ready</span>
+              <span className="text-xs text-amber-400/80">Templates Ready</span>
             </div>
           </div>
 
           <div className="bg-slate-950/60 border border-indigo-900/30 rounded-lg p-3">
-            <div className="text-[11px] text-indigo-400 uppercase font-medium tracking-wider">Potential Readiness Uplift</div>
+            <div className="text-xs text-indigo-400 uppercase font-medium tracking-wider">Potential Readiness Uplift</div>
             <div className="flex items-baseline gap-2 mt-1">
               <span className="text-2xl font-bold font-mono text-indigo-300">
                 +{summary.projectedAverageReadinessIncrease}%
               </span>
-              <span className="text-[10px] text-indigo-400/80">Avg Post-Remediation</span>
+              <span className="text-xs text-indigo-400/80">Avg Post-Remediation</span>
             </div>
           </div>
         </div>
@@ -471,7 +471,7 @@ export const EvidenceGapRecommendationHub: React.FC<EvidenceGapRecommendationHub
                         {rec.requirementCode}
                       </span>
                       <ComplianceStatusBadge status={rec.complianceStatus} size="sm" />
-                      <span className={`text-[10px] font-semibold px-2 py-0.5 rounded ${
+                      <span className={`text-xs font-semibold px-2 py-0.5 rounded ${
                         rec.riskTier === 'HIGH_RISK'
                           ? 'bg-rose-500/15 text-rose-300 border border-rose-500/30'
                           : 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
@@ -491,7 +491,7 @@ export const EvidenceGapRecommendationHub: React.FC<EvidenceGapRecommendationHub
                   {/* Readiness Score & Drilldown Link */}
                   <div className="flex items-center gap-3 shrink-0">
                     <div className="text-right">
-                      <div className="text-[10px] text-slate-400 uppercase font-medium">Readiness</div>
+                      <div className="text-xs text-slate-400 uppercase font-medium">Readiness</div>
                       <div className="font-mono text-sm font-bold text-white">
                         {rec.readinessScore}%
                       </div>
@@ -514,7 +514,7 @@ export const EvidenceGapRecommendationHub: React.FC<EvidenceGapRecommendationHub
                   <div className="text-xs space-y-0.5">
                     <span className="font-semibold text-rose-200">Regulatory Gap Cause: </span>
                     <span className="text-rose-300/90">{rec.primaryDeficiencyReason}</span>
-                    <div className="text-[11px] text-slate-400 pt-0.5 font-mono">
+                    <div className="text-xs text-slate-400 pt-0.5 font-mono">
                       {rec.statutoryMandateNote}
                     </div>
                   </div>
@@ -530,7 +530,7 @@ export const EvidenceGapRecommendationHub: React.FC<EvidenceGapRecommendationHub
                     {rec.matchedVaultItems.length > 0 && onNavigateToVault && (
                       <button
                         onClick={() => onNavigateToVault(rec.requirementCode)}
-                        className="text-[11px] text-indigo-400 hover:text-indigo-300 flex items-center gap-1 font-medium transition-colors"
+                        className="text-xs text-indigo-400 hover:text-indigo-300 flex items-center gap-1 font-medium transition-colors"
                       >
                         <span>Explore in Central Vault</span>
                         <ExternalLink className="w-3 h-3" />
@@ -546,7 +546,7 @@ export const EvidenceGapRecommendationHub: React.FC<EvidenceGapRecommendationHub
                       </div>
                       <button
                         onClick={() => toggleTemplate(rec.requirementCode)}
-                        className="px-2.5 py-1 bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 border border-indigo-500/40 rounded text-[11px] font-semibold transition-colors flex items-center gap-1 shrink-0"
+                        className="px-2.5 py-1 bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 border border-indigo-500/40 rounded text-xs font-semibold transition-colors flex items-center gap-1 shrink-0"
                       >
                         <Plus className="w-3 h-3" />
                         <span>View Prescribed Template</span>
@@ -567,7 +567,7 @@ export const EvidenceGapRecommendationHub: React.FC<EvidenceGapRecommendationHub
                             <div className="flex items-start justify-between gap-2">
                               <div className="space-y-0.5">
                                 <div className="flex items-center gap-1.5 flex-wrap">
-                                  <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold ${
+                                  <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold ${
                                     match.confidenceLevel === 'HIGH_CONFIDENCE'
                                       ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
                                       : 'bg-sky-500/20 text-sky-300 border border-sky-500/30'
@@ -575,14 +575,14 @@ export const EvidenceGapRecommendationHub: React.FC<EvidenceGapRecommendationHub
                                     <Sparkles className="w-3 h-3" />
                                     {match.confidenceScore}% Match
                                   </span>
-                                  <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] ${
+                                  <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs ${
                                     isVerified
                                       ? 'bg-emerald-950/40 text-emerald-400 border border-emerald-800/40'
                                       : 'bg-amber-950/40 text-amber-400 border border-amber-800/40'
                                   }`}>
                                     {isVerified ? 'Verified' : 'Pending Review'}
                                   </span>
-                                  <span className="font-mono text-[10px] text-slate-400">
+                                  <span className="font-mono text-xs text-slate-400">
                                     {match.evidence.controlCode}
                                   </span>
                                 </div>
@@ -591,18 +591,18 @@ export const EvidenceGapRecommendationHub: React.FC<EvidenceGapRecommendationHub
                                 </h4>
                               </div>
 
-                              <span className="text-[10px] font-mono text-emerald-400 font-bold shrink-0 bg-emerald-950/40 px-1.5 py-0.5 rounded border border-emerald-800/30">
+                              <span className="text-xs font-mono text-emerald-400 font-bold shrink-0 bg-emerald-950/40 px-1.5 py-0.5 rounded border border-emerald-800/30">
                                 +{match.projectedReadinessUplift}% Uplift
                               </span>
                             </div>
 
                             {/* Rationale */}
-                            <p className="text-[11px] text-slate-400 leading-relaxed line-clamp-2">
+                            <p className="text-xs text-slate-400 leading-relaxed line-clamp-2">
                               {match.gapBridgingRationale}
                             </p>
 
                             {/* Matching Factor Badges */}
-                            <div className="flex flex-wrap items-center gap-1 text-[10px] text-slate-400">
+                            <div className="flex flex-wrap items-center gap-1 text-xs text-slate-400">
                               {match.matchingFactors.isoControlMatched && (
                                 <span className="bg-slate-800 px-1.5 py-0.5 rounded text-indigo-300 font-mono">
                                   {match.matchingFactors.isoControlMatched}
@@ -622,12 +622,12 @@ export const EvidenceGapRecommendationHub: React.FC<EvidenceGapRecommendationHub
 
                             {/* Action Button */}
                             <div className="pt-1 flex items-center justify-between gap-2 border-t border-slate-800/60">
-                              <span className="text-[10px] text-slate-500 font-mono">
+                              <span className="text-xs text-slate-500 font-mono">
                                 {match.evidence.fileName}
                               </span>
 
                               {match.recommendedAction === 'ALREADY_LINKED' ? (
-                                <span className="inline-flex items-center gap-1 text-[11px] text-emerald-400 font-semibold">
+                                <span className="inline-flex items-center gap-1 text-xs text-emerald-400 font-semibold">
                                   <Check className="w-3.5 h-3.5" />
                                   <span>Linked to Assessment</span>
                                 </span>
@@ -635,7 +635,7 @@ export const EvidenceGapRecommendationHub: React.FC<EvidenceGapRecommendationHub
                                 <button
                                   onClick={() => handleLinkEvidence(rec.requirementCode, match)}
                                   disabled={isLinkingThis}
-                                  className="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white rounded text-[11px] font-semibold transition-colors flex items-center gap-1.5 shadow-sm disabled:opacity-50"
+                                  className="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white rounded text-xs font-semibold transition-colors flex items-center gap-1.5 shadow-sm disabled:opacity-50"
                                 >
                                   <LinkIcon className={`w-3 h-3 ${isLinkingThis ? 'animate-spin' : ''}`} />
                                   <span>{isLinkingThis ? 'Linking...' : 'Link Evidence to Bridge Gap'}</span>
@@ -670,7 +670,7 @@ export const EvidenceGapRecommendationHub: React.FC<EvidenceGapRecommendationHub
                     <div className="mt-3 bg-slate-950 border border-slate-800 rounded-lg p-4 space-y-3 animate-in fade-in duration-150">
                       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                         <div className="space-y-1">
-                          <span className="text-[10px] text-indigo-400 uppercase tracking-wider font-semibold font-mono">
+                          <span className="text-xs text-indigo-400 uppercase tracking-wider font-semibold font-mono">
                             Recommended Artifact Specification
                           </span>
                           <h4 className="text-sm font-bold text-white">
@@ -697,7 +697,7 @@ export const EvidenceGapRecommendationHub: React.FC<EvidenceGapRecommendationHub
 
                       {/* Safeguards Checklist */}
                       <div className="bg-slate-900/80 rounded-md p-3 border border-slate-800 space-y-1.5">
-                        <span className="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">
+                        <span className="text-xs text-slate-400 font-semibold uppercase tracking-wider">
                           Mandatory Safeguards to Verify:
                         </span>
                         <ul className="space-y-1 text-xs text-slate-300">
@@ -711,7 +711,7 @@ export const EvidenceGapRecommendationHub: React.FC<EvidenceGapRecommendationHub
                       </div>
 
                       {/* Metadata Row */}
-                      <div className="flex flex-wrap items-center gap-4 text-[11px] text-slate-400 pt-1 font-mono">
+                      <div className="flex flex-wrap items-center gap-4 text-xs text-slate-400 pt-1 font-mono">
                         <div>Department: <strong className="text-slate-200">{rec.prescribedTemplate.department}</strong></div>
                         <div>Cadence: <strong className="text-slate-200">{rec.prescribedTemplate.recommendedCadence}</strong></div>
                         <div>Suggested File: <strong className="text-slate-200">{rec.prescribedTemplate.suggestedFileName}</strong></div>

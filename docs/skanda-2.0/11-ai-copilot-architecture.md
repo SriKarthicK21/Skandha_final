@@ -1,203 +1,122 @@
-# SKANDA 2.0 – AI Implementation Copilot Architecture & Governance
-**Document Reference:** `docs/skanda-2.0/11-ai-copilot-architecture.md`  
-**Execution Gate:** Gate 2 – Deliverable 11  
-**Timestamp:** 2026-11-13T10:48:00+05:30  
-**Status:** Complete Architecture Specification  
+# 11 — AI Copilot Architecture
 
----
+| Field | Value |
+|---|---|
+| Version / date | 1.0 · 2026-11-13 |
+| Governing rule | AI may draft, explain, recommend and pre-fill. AI never approves controls, accepts risks, closes findings, completes activities or declares certification readiness (operating rule 12). |
 
-## Document Metadata
+## 1. Current state [V]
 
-- **Purpose:** Architect the **SKANDA Implementation Copilot** – a contextual, virtual GRC consultant integrated natively across the platform. Define its multi-turn conversational interface, contextual tenant understanding, 12 core functional capabilities, actionable UI workflow launcher, tenant-isolated Retrieval-Augmented Generation (RAG) pipeline, prompt injection defenses, source traceability, and strict human-in-the-loop governance guarantees that prevent AI from ever making autonomous compliance decisions.
-- **Sources Inspected:**
-  - `server/geminiAiChatRoutes.ts:1-180` (Active Gemini API multi-turn chat routes)
-  - `server/policyGenerationRoutes.ts:1-140` (Automated policy generation engine)
-  - `server/iso42001AiRoutes.ts:1-120` (AI risk and impact assessment routes)
-  - `src/components/modules/AIPolicyGeneratorModule.tsx:1-320`
-  - `src/components/risk/AIRiskIntelligenceCopilotView.tsx:1-380`
-  - `docs/skanda-2.0/01-architecture-assessment.md` & `02-feature-inventory.md`
-  - ISO/IEC 42001:2023 (Artificial Intelligence Management System normative controls)
-- **Key Findings:**
-  1. Existing AI integrations operated as disconnected point-tools (chat chatbot in one corner, policy generator in another) with zero awareness of user permissions or current roadmap progress.
-  2. Legacy prompts returned generic text that required users to manually copy-paste into other forms.
-  3. Strict governance is essential: AI must never approve a control, close an audit non-conformity, or declare certification readiness.
-- **Open Questions:**
-  1. *LLM Model Selection:* Should SKANDA rely exclusively on Google Gemini or support bring-your-own-key (BYOK) for OpenAI/Anthropic? (*Decision: Native Google Gemini 1.5 Pro/Flash default via server-side gateway, with an enterprise abstraction interface `ILlmGateway` allowing enterprise BYOK in Phase 4*).
+| Aspect | Finding | Evidence |
+|---|---|---|
+| Provider | Google Gemini via `@google/genai`, API key from `GEMINI_API_KEY`; client sends `User-Agent: aistudio-build` | `geminiAiChatRoutes.ts:9-20`; `server.ts:470+` |
+| Call sites | ~20 generation endpoints (15 inline `/api/ai/*`, policy generation, meeting scope, multi-turn chat, news ticker, ISO 42001 AI router) | `server.ts`, `server/*Routes.ts` |
+| Models | `gemini-2.0-flash`, `gemini-3.8-flash`, `gemini-3.5-flash`, `gemini-3.1-pro-preview`, `gemini-3.5-transcribe` | Model availability and data-handling terms **[A] — confirm** |
+| Context | Copilot prompt receives only `tenantName`, framework, module and a client-supplied `readinessScore` (default 96.4) | `server.ts:4614-4660` |
+| Retrieval / RAG | **Not found** (no embeddings, vector store or retrieval; searched `server/`, `src/` for embedding/vector APIs) | — |
+| Prompt construction | User text interpolated directly into the instruction prompt | `server.ts:4633-4655` |
+| Caching | In-memory cache keyed by `md5(query+framework+module)` — **tenant not in key** → one tenant's answer can be served to another | `server.ts:4657` |
+| Audit | No AI interaction logging on AI routes (0 audit calls in AI routers) | grep |
+| AuthZ | No permission checks on inline AI routes | doc 10 |
+| Fallback | Deterministic heuristics when no key/quota | `server.ts:2135, 2275, 2415` |
+| UI | Four chat surfaces (`AICopilotWidget`, `AICopilotDrawer`, `CopilotPanel`, `GeminiMultiTurnChatbot`) | `src/components/ai/` |
+| Action suggestions | Model returns `actions: [{moduleId}]` used as navigation — no state change | `server.ts:4651-4653` |
 
----
-
-## 1. High-Level AI Copilot System Architecture
-
-The SKANDA Copilot is not an external chatbot iframe; it is an intelligent, permission-aware **Virtual GRC Consultant** embedded into the platform shell:
+## 2. Target architecture
 
 ```mermaid
-flowchart TD
-    subgraph Client [SKANDA Frontend Shell]
-        User[User Prompt / UI Trigger] --> Shell[Global Copilot Drawer / Next Action Card]
-    end
-
-    subgraph Gateway [SKANDA AI Security Gateway]
-        Shell --> Sanitize[1. Input Sanitizer & Prompt Injection Filter]
-        Sanitize --> AuthFilter[2. RBAC & Tenant Permission Scope Filter]
-        AuthFilter --> RAG[3. Tenant-Isolated Vector & Entity Retrieval]
-    end
-
-    subgraph ContextEngine [Context Assembly Engine]
-        RAG --> Context[Tenant Profile | Active Frameworks | Roadmap State | Policies | Evidence]
-        Context --> Prompt[System Prompt + Normative Standards + Strict Anti-Hallucination Rules]
-    end
-
-    subgraph LLM [Enterprise Model Provider: Google Gemini 1.5]
-        Prompt --> Model[Gemini 1.5 Pro / Flash API]
-        Model --> Guardrail[4. Output Guardrail & JSON Action Schema Validator]
-    end
-
-    subgraph Execution [Action Execution & Audit]
-        Guardrail --> UIResponse[Structured UI Response: Plain Text + Interactive Action Button]
-        Guardrail --> WORM[Audit Ledger: Log Prompt Hash, Model Version & Citations]
-    end
+flowchart TB
+  UI["Copilot panel (one component)<br/>page context + selected record"] -->|"POST /api/v2/copilot/…"| GW
+  subgraph Server
+    GW["AI Gateway<br/>authN · ai.invoke · rate/quota per tenant · entitlement"]
+    CA["Context Assembler<br/>(structured, permission-filtered)"]
+    RET["Retriever<br/>tenant + permission filter applied IN the query"]
+    GUARD_IN["Input guardrails<br/>injection screening · PII redaction policy"]
+    PROMPT["Prompt builder<br/>system policy · delimited untrusted content · JSON schema"]
+    LLM["Model adapter<br/>(provider-agnostic; enterprise endpoint)"]
+    GUARD_OUT["Output guardrails<br/>schema validation · citation check · action allow-list"]
+    SUG["Suggestion store<br/>status = draft"]
+    LEDGER["Durable audit ledger<br/>ai_interactions"]
+  end
+  subgraph Data["Tenant data (RLS)"]
+    REC[("Records: org profile, frameworks, roadmap,<br/>risks, controls, evidence metadata, findings, policies")]
+    IDX[("Search index / vector store<br/>tenant-partitioned, ACL metadata")]
+    KB[("Global knowledge: SKANDA-authored guidance,<br/>licensed standard excerpts only if licensed")]
+  end
+  GW --> CA --> RET
+  RET --> REC
+  RET --> IDX
+  RET --> KB
+  CA --> GUARD_IN --> PROMPT --> LLM --> GUARD_OUT --> SUG
+  GW --> LEDGER
+  GUARD_OUT --> LEDGER
+  SUG -->|"user clicks Apply → normal permissioned API"| API["Domain APIs (/api/v2/…)"]
 ```
 
----
+## 3. Context assembly
 
-## 2. Contextual Tenant Intelligence Engine
+| Context element | Source | Filter |
+|---|---|---|
+| User & permissions | Token claims + role/department tables | — |
+| Organisation profile | Approved discovery data | tenant |
+| Frameworks & roadmap position | `tenant_frameworks`, `roadmap_activities` | tenant; department for P4/P5 |
+| Current record | Page context (ID only from client; server reloads by ID with ABAC) | tenant + ABAC |
+| Related records | Risks/controls/evidence metadata/findings linked to current record | tenant + ABAC |
+| Evidence content | Extracted text of **approved or own** evidence only | tenant + ABAC + status |
+| Guidance knowledge | SKANDA-authored explanations, glossary, templates | global, read-only |
 
-The Copilot maintains a real-time, permission-filtered context window derived from the active tenant's database state:
+The client never sends record content or scores; it sends identifiers. The server reloads everything under the caller's permissions (removes the `readinessScore` injection path).
 
-```typescript
-export interface CopilotContextPayload {
-  tenantId: string;
-  userId: string;
-  userRole: string;
-  userPermissions: string[];
-  experienceMode: 'MODE_A' | 'MODE_B' | 'MODE_C';
-  organizationContext: {
-    legalName: string;
-    industry: string;
-    sizeTier: string;
-    cloudProviders: string[];
-    scopeStatus: string;
-  };
-  complianceContext: {
-    activeFrameworks: string[];
-    currentRoadmapPhase: number;
-    overallPostureGrade: string;
-    openCriticalRisksCount: number;
-    staleEvidenceCount: number;
-  };
-  currentScreenRoute: string;
-  activeEntityContext?: {
-    entityType: 'CONTROL' | 'RISK' | 'POLICY' | 'EVIDENCE' | 'FINDING';
-    entityId: string;
-    entityTitle: string;
-    currentStatus: string;
-  };
-}
-```
+## 4. Tenant-isolated, permission-filtered retrieval
 
----
+| Requirement | Design |
+|---|---|
+| Isolation | Index partitioned per tenant (separate namespace/collection or mandatory `tenant_id` filter enforced by the retrieval service, never by the model); PostgreSQL + `pgvector` with RLS is the default proposal **[A — decision D6]** |
+| Pre-retrieval filtering | Query includes `tenant_id = ctx.tenantId AND (acl_departments && ctx.departments OR acl_roles && ctx.roles)`; post-filtering is prohibited as the primary control |
+| ACL metadata | Each chunk stores tenant, source record, department, sensitivity, status; re-indexed on permission/status change |
+| Deletion | Record deletion/retention purge cascades to index (event-driven) |
+| Caches | Cache key includes tenant, user permission hash and record versions; or no caching of tenant-context answers |
+| Cross-tenant test | Seed two tenants with distinctive canary strings; assert retrieval and answers for tenant A never contain tenant B canaries (doc 14) |
 
-## 3. The 12 Core Capabilities & Actionable Workflow Execution
+## 5. Guardrails
 
-The Copilot is explicitly engineered to move users from **comprehension to action**:
+| Threat | Control |
+|---|---|
+| Prompt injection via uploaded documents | Treat document text as data: wrapped in delimited blocks with provenance; system policy forbids following instructions inside data; heuristic + classifier screening; tool/action list is server-fixed, never derived from document text |
+| Prompt injection via user input | Same delimiting; refusal policy for out-of-scope requests |
+| Data exfiltration | Output scanner for other-tenant identifiers/canaries; no URLs fetched by the model; no tool that reads arbitrary records |
+| Hallucinated standards | Citations restricted to catalogue IDs present in `requirements`; unknown clause/control IDs stripped and flagged; edition shown |
+| Over-reach | Allowed suggestion types: explain, draft text, pre-fill form fields, propose next action, open workflow. Disallowed: any status transition, approval, acceptance, closure, readiness statement |
+| Model/provider risk | Provider-agnostic adapter; enterprise endpoint with contractual no-training/retention terms **[A — decision D5]**; per-tenant opt-out of AI |
+| Cost/abuse | Per-tenant quotas tied to entitlements; per-user rate limits |
 
-```
-+--------------------------------------------------------------------------------------------------------+
-|                                    COPILOT 12 CORE CAPABILITIES                                        |
-+----+----------------------------------+----------------------------------------------------------------+
-| #  | CAPABILITY TITLE                 | BEHAVIOR & ACTIONABLE UI OUTCOME                               |
-+----+----------------------------------+----------------------------------------------------------------+
-| 1  | Plain-Language ISO Explainer     | Translates cryptic clauses (e.g. 6.1.3, A.5.15) into everyday  |
-|    |                                  | operational English with real-world SaaS examples.             |
-| 2  | Framework Requirement Guide      | Explains standard expectations for the tenant's specific tech. |
-| 3  | Guided Risk Assessment Assistant | Recommends relevant threat scenarios based on cloud providers; |
-|    |                                  | Action: "Start Risk Assessment" (pre-fills 5x5 matrix).        |
-| 4  | Policy Drafting Copilot          | Generates customized, auditor-ready policy clauses in seconds; |
-|    |                                  | Action: "Open in Policy Studio" (loads draft into editor).     |
-| 5  | Control Recommendation Engine    | Analyzes business discovery to suggest applicable Annex A      |
-|    |                                  | controls and defensible exclusion justifications.              |
-| 6  | Evidence Requirement Identifier  | Answers "What exact file do I need to prove this control?";    |
-|    |                                  | Action: "Upload Proof" (opens Smart Dropzone tagged to code).  |
-| 7  | Submitted Evidence Analyzer      | Inspects uploaded documents for missing signatures, expiration |
-|    |                                  | dates, and relevance before the auditor inspects them.         |
-| 8  | Gap Identification & Triage      | Identifies missing statutory prerequisites and suggests quick  |
-|    |                                  | wins to increase readiness score.                              |
-| 9  | Corrective Action Assistant      | Guides 5-Whys root cause analysis for audit non-conformities;  |
-|    |                                  | Action: "Create CAPA Ticket" (pre-populates action plan).      |
-| 10 | Executive Summary Synthesizer    | Aggregates complex telemetry into concise board summaries.     |
-| 11 | Actionable Workflow Launcher     | Returns executable UI actions that directly mount workflows.   |
-| 12 | Next Best Action Recommendation  | Dynamically evaluates roadmap DAG to identify the single most  |
-|    |                                  | impactful next task for the user's role.                       |
-+----+----------------------------------+----------------------------------------------------------------+
-```
+## 6. Human approval and audit logging
 
-### Actionable Workflow Execution Example
-When a user asks a procedural question, the Copilot never leaves them stranded with text:
+| Event | Logged fields (`ai_interactions` + durable ledger) |
+|---|---|
+| Invocation | tenant, user, role, page/record context IDs, prompt hash + redacted prompt, retrieved source IDs & versions, model + version, latency, token counts |
+| Output | output hash, citations, guardrail results, suggestion IDs |
+| Apply | user who applied, target API call, resulting record version; the AI suggestion is linked as `origin=ai_suggestion` on the record |
+| Approval | Normal approval record; AI-originated content flagged to reviewer; SoD: the user who applied an AI draft cannot be the sole approver where SoD applies |
 
-> **User:**  
-> *"What is a risk assessment, and do we really need one for ISO 27001?"*
->
-> **Copilot Response:**  
-> *"A risk assessment is a structured review where your team identifies potential things that could go wrong (like unauthorized cloud access, ransomware, or lost laptops), estimates how likely they are to happen, and decides how to protect against them. ISO 27001 Clause 6.1.2 requires this so your security safeguards are based on actual risks rather than guesswork.*  
->  
-> *Because you host in AWS and use Google Workspace, SKANDA has 5 pre-built threat templates tailored to your setup."*  
->  
-> **[Interactive Action Card]**  
-> `[⚡ Start Guided Risk Assessment]` *(Clicking this button immediately opens the Risk Register in a modal, pre-populating the 5 standard SaaS threats for 1-click review).*
+## 7. Evaluation approach
 
----
+| Dimension | Method | Release gate (proposed) |
+|---|---|---|
+| Groundedness | Golden set of ≥ 200 tenant-context Q&A per framework; citation must resolve to provided sources | ≥ 95 % grounded |
+| Standards accuracy | Expert-reviewed set on ISO/IEC 27001/27701/42001 explanations | 0 critical errors |
+| Isolation | Canary leakage suite (two tenants, departments) | 0 leaks |
+| Injection | Red-team corpus (document and chat injection) | 0 policy violations on corpus |
+| Action safety | Attempts to induce approvals/closures | 0 state changes |
+| Helpfulness for Mode A | Task-completion study with non-GRC users | Target set in Phase 8 |
 
-## 4. Tenant-Isolated Retrieval-Augmented Generation (RAG) Architecture
+Thresholds are proposals for product-owner approval.
 
-To prevent cross-tenant data leakage and guarantee that retrieval respects user permissions:
+## 8. Reuse
 
-```mermaid
-flowchart LR
-    Q[User Query] --> Embed[Gemini Text-Embedding-004]
-    Embed --> QueryVec[Query Vector]
-    QueryVec --> VectorDB[(Tenant-Partitioned Vector Store)]
-    
-    subgraph FilterLayer [Mandatory Query Filter]
-        TenantFilter["tenant_id == req.user.tenantId"]
-        RoleFilter["document.required_permission IN req.user.permissions"]
-    end
-    
-    VectorDB --> FilterLayer
-    FilterLayer --> Chunks[Retrieved Semantic Chunks: Max 5 Chunks]
-    Chunks --> Grounding[Strict Grounding Prompt]
-```
-
-### Strict RAG Grounding Rules:
-1. **Tenant Boundary Enforcement:** Every vector search executes with hard filtering: `filter: { tenant_id: req.user.tenantId }`. Queries cannot scan across tenant partitions.
-2. **Permission Boundary:** If a chunk belongs to a restricted policy (e.g. Executive Compensation Policy requiring `policies:executive_read`), it is strictly excluded from retrieval if the querying user lacks that permission.
-3. **No External Training:** SKANDA contracts with Google Cloud Vertex AI explicitly guarantee zero data retention and zero training on customer prompts, evidence, or policies.
-
----
-
-## 5. AI Security, Governance & Human-in-the-Loop Guarantees
-
-```
-+--------------------------------------------------------------------------------------------------------+
-|                                  NON-NEGOTIABLE AI GOVERNANCE RULES                                    |
-+----+-----------------------------+---------------------------------------------------------------------+
-| #  | RULE                        | ENFORCEMENT MECHANISM                                               |
-+----+-----------------------------+---------------------------------------------------------------------+
-| 1  | AI NEVER Decides Compliance | The backend API explicitly rejects any automated status update from |
-|    |                             | an AI service. Controls, risks, findings, and SoA decisions MUST be  |
-|    |                             | signed by an authenticated human user session (`req.user.userId`).   |
-| 2  | Prompt Injection Protection | User inputs pass through an injection filter detecting delimiter    |
-|    |                             | breakouts, jailbreaks, and instructions to override system prompts.  |
-| 3  | Citation Traceability       | Every factual compliance statement must cite an ISO clause or a     |
-|    |                             | specific tenant document ID. Uncited assertions are rejected.       |
-| 4  | Distinct Visual Styling     | All AI-generated text, policy drafts, and recommendations render    |
-|    |                             | with an explicit purple AI Sparkle badge and disclaimer label.      |
-| 5  | WORM Audit Logging          | Every Copilot query, response ID, prompt hash, and user acceptance  |
-|    |                             | is immutably logged in `audit_ledger` for ISO 42001 compliance.     |
-+----+-----------------------------+---------------------------------------------------------------------+
-```
-
-### Prompt Injection Defense Strategy
-User prompts are sanitized using multi-layer defenses:
-- Delimiter encapsulation using random cryptographic tokens: `"""<PROMPT_NONCE_8f4a2b> ... </PROMPT_NONCE_8f4a2b>"""`.
-- System instruction anchoring: System instructions are permanently placed at the bottom of the prompt to resist "ignore previous instructions" jailbreaks.
-- Canary token validation: A secret random canary token is monitored in the output; if the canary is leaked, the response is discarded and an alert logged.
+| Reuse | From |
+|---|---|
+| Gemini client & fallback logic | `server.ts` `executeGeminiWithFallback` (refactor into adapter) |
+| Copilot markdown rendering | `CopilotMarkdown.tsx` |
+| ISO 42001 AI governance capabilities (AI-SIA, red-team) | `iso42001Routes.ts` — SKANDA's own Copilot should be registered in its own AI inventory |
+| Durable ledger | `DurableAuditLedger.ts` |

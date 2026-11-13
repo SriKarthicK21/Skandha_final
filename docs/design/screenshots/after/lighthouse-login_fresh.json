@@ -1,0 +1,14 @@
+{
+ "login_fresh": {
+  "perf": 64,
+  "a11y": 95,
+  "bp": 100,
+  "FCP": "1.4 s",
+  "LCP": "1.4 s",
+  "TBT": "670 ms",
+  "CLS": "0",
+  "TTI": "2.3 s",
+  "unusedJS": "Est savings of 731 KiB",
+  "totalBytes": "Total size was 11 KiB"
+ }
+}

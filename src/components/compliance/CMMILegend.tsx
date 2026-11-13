@@ -226,11 +226,11 @@ export const CMMILegend: React.FC<CMMILegendProps> = ({
                   <h3 className={`text-sm sm:text-base font-bold ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
                     CMMI Process &amp; Regulatory Maturity Legend
                   </h3>
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                  <span className="px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
                     Levels 1 – 5
                   </span>
                   {activeTierFilter !== 'ALL' && (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30 flex items-center space-x-1">
+                    <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30 flex items-center space-x-1">
                       <Filter className="w-2.5 h-2.5" />
                       <span>Filtered to Level {activeTierFilter}</span>
                       <button
@@ -328,7 +328,7 @@ export const CMMILegend: React.FC<CMMILegendProps> = ({
 
       {/* 5-Column CMMI Level Cards Grid */}
       <div className="p-4 sm:p-5">
-        <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3 flex items-center justify-between">
+        <div className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3 flex items-center justify-between">
           <span>Click any tier card below to spotlight/isolate matching matrix cells:</span>
           {activeTierFilter !== 'ALL' && (
             <button
@@ -380,7 +380,7 @@ export const CMMILegend: React.FC<CMMILegendProps> = ({
                     </div>
 
                     <span
-                      className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded border ${
+                      className={`text-xs font-mono font-bold px-1.5 py-0.5 rounded border ${
                         level.riskRating === 'CRITICAL'
                           ? 'bg-rose-500/20 text-rose-700 dark:text-rose-300 border-rose-500/30'
                           : level.riskRating === 'HIGH'
@@ -406,7 +406,7 @@ export const CMMILegend: React.FC<CMMILegendProps> = ({
                       <span className="text-xs font-mono font-bold opacity-90">
                         Score: {level.scoreRange}
                       </span>
-                      <span className="text-[11px] font-mono font-semibold opacity-75">
+                      <span className="text-xs font-mono font-semibold opacity-75">
                         {cellCount} areas ({cellPercentage}%)
                       </span>
                     </div>
@@ -414,7 +414,7 @@ export const CMMILegend: React.FC<CMMILegendProps> = ({
 
                   {/* Process State Description */}
                   <div className="mt-2.5 pt-2 border-t border-black/10 dark:border-white/10">
-                    <span className="text-[10px] uppercase font-bold tracking-wider opacity-70 block">
+                    <span className="text-xs uppercase font-bold tracking-wider opacity-70 block">
                       Process Characteristics
                     </span>
                     <p className="text-xs leading-relaxed mt-0.5 font-medium line-clamp-3">
@@ -424,9 +424,9 @@ export const CMMILegend: React.FC<CMMILegendProps> = ({
 
                   {/* Expanded Section: Audit Evidence, Action, and Cadence */}
                   {isExpanded && (
-                    <div className="mt-3 pt-2.5 border-t border-black/10 dark:border-white/10 space-y-2 text-[11px]">
+                    <div className="mt-3 pt-2.5 border-t border-black/10 dark:border-white/10 space-y-2 text-xs">
                       <div>
-                        <span className="text-[10px] uppercase font-bold tracking-wider opacity-70 block">
+                        <span className="text-xs uppercase font-bold tracking-wider opacity-70 block">
                           Audit Evidence Expectation
                         </span>
                         <p className="leading-snug mt-0.5 opacity-90">
@@ -435,7 +435,7 @@ export const CMMILegend: React.FC<CMMILegendProps> = ({
                       </div>
 
                       <div>
-                        <span className="text-[10px] uppercase font-bold tracking-wider opacity-70 block">
+                        <span className="text-xs uppercase font-bold tracking-wider opacity-70 block">
                           Mandatory Remediation Action
                         </span>
                         <p className="leading-snug mt-0.5 opacity-90 font-medium">
@@ -443,7 +443,7 @@ export const CMMILegend: React.FC<CMMILegendProps> = ({
                         </p>
                       </div>
 
-                      <div className="pt-1 flex items-center justify-between text-[10px] opacity-75">
+                      <div className="pt-1 flex items-center justify-between text-xs opacity-75">
                         <span>Review Cadence:</span>
                         <span className="font-semibold">{level.auditFrequency}</span>
                       </div>
@@ -452,7 +452,7 @@ export const CMMILegend: React.FC<CMMILegendProps> = ({
                 </div>
 
                 {/* Footer Filter Prompt */}
-                <div className="mt-3 pt-2 border-t border-black/10 dark:border-white/10 flex items-center justify-between text-[10px] font-semibold">
+                <div className="mt-3 pt-2 border-t border-black/10 dark:border-white/10 flex items-center justify-between text-xs font-semibold">
                   <span className="opacity-75">
                     {isSelected ? '✓ Active in Matrix' : 'Click to spotlight'}
                   </span>
@@ -489,7 +489,7 @@ export const CMMILegend: React.FC<CMMILegendProps> = ({
                   <Activity className="w-4 h-4 text-indigo-500" />
                   <span>Audit Trajectory &amp; Sparklines</span>
                 </div>
-                <div className="space-y-1.5 text-[11px] text-slate-600 dark:text-slate-400">
+                <div className="space-y-1.5 text-xs text-slate-600 dark:text-slate-400">
                   <div className="flex items-center space-x-2">
                     <span className="inline-flex items-center text-emerald-500 font-bold font-mono">
                       <ArrowUp className="w-3 h-3 mr-0.5" /> +Δ%
@@ -508,7 +508,7 @@ export const CMMILegend: React.FC<CMMILegendProps> = ({
                     </span>
                     <span>Stable maturity across consecutive assessments.</span>
                   </div>
-                  <div className="pt-1 text-[10px] text-slate-500 border-t border-slate-200 dark:border-slate-800">
+                  <div className="pt-1 text-xs text-slate-500 border-t border-slate-200 dark:border-slate-800">
                     Micro-sparklines trace 5 historical audit cycles (Cycle 1 &rarr; Active Assessment).
                   </div>
                 </div>
@@ -522,10 +522,10 @@ export const CMMILegend: React.FC<CMMILegendProps> = ({
                   <ShieldCheck className="w-4 h-4 text-rose-500" />
                   <span>Residual Risk Calculation</span>
                 </div>
-                <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
+                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                   Residual risk is synthesized from <strong>Inherent Threat Weight</strong> (configured in the Threat Engine) combined with <strong>Control Effectiveness</strong> and <strong>Unresolved Findings</strong>:
                 </p>
-                <div className="grid grid-cols-2 gap-1.5 mt-2 text-[10px] font-mono font-bold">
+                <div className="grid grid-cols-2 gap-1.5 mt-2 text-xs font-mono font-bold">
                   <span className="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30 text-center">
                     CRITICAL (&ge;75)
                   </span>
@@ -549,11 +549,11 @@ export const CMMILegend: React.FC<CMMILegendProps> = ({
                   <FileCheck className="w-4 h-4 text-emerald-500" />
                   <span>Forensic Drill-Down &amp; CAPA</span>
                 </div>
-                <div className="space-y-1.5 text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
+                <div className="space-y-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                   <p>
                     <strong>Click any cell</strong> in the matrix to open the forensic inspection drawer or modal.
                   </p>
-                  <ul className="list-disc pl-3.5 space-y-0.5 text-[10px]">
+                  <ul className="list-disc pl-3.5 space-y-0.5 text-xs">
                     <li>Inspect specific underlying controls &amp; test logs.</li>
                     <li>Verify cryptographic evidence hashes &amp; owners.</li>
                     <li>Launch immediate CAPA remediation tasks.</li>

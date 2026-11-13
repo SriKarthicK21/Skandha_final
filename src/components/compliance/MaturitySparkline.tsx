@@ -310,7 +310,7 @@ export const MaturitySparkline: React.FC<MaturitySparklineProps> = ({
       {showDeltaText && (
         <span
           className={`font-mono font-bold leading-none shrink-0 ${colors.text} ${
-            size === 'xs' ? 'text-[9px]' : size === 'sm' ? 'text-[10px]' : 'text-xs'
+            size === 'xs' ? 'text-xs' : size === 'sm' ? 'text-xs' : 'text-xs'
           }`}
         >
           {delta > 0 ? `+${delta}%` : delta < 0 ? `-${Math.abs(delta)}%` : '0%'}

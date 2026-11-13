@@ -212,7 +212,7 @@ export const SmartBusinessGapAssessment: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="space-y-1">
             <div className="flex items-center space-x-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
                 Non-Expert Business Assessment
               </span>
               <span className="text-xs text-slate-400">•</span>
@@ -231,7 +231,7 @@ export const SmartBusinessGapAssessment: React.FC = () => {
           {/* Quick Metrics */}
           <div className="flex items-center space-x-3 bg-slate-50 dark:bg-slate-800/80 p-3 rounded-xl border border-slate-200 dark:border-slate-700 shrink-0">
             <div>
-              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+              <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
                 Calculated Maturity
               </div>
               <div className="text-2xl font-black text-blue-600 dark:text-blue-400">
@@ -314,7 +314,7 @@ export const SmartBusinessGapAssessment: React.FC = () => {
                       [{q.category}]
                     </span>
                     <span
-                      className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase ${
+                      className={`text-xs font-bold px-2 py-0.5 rounded uppercase ${
                         q.priority === 'CRITICAL'
                           ? 'bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-300 border border-rose-200 dark:border-rose-800'
                           : 'bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300 border border-amber-200 dark:border-amber-800'
@@ -332,7 +332,7 @@ export const SmartBusinessGapAssessment: React.FC = () => {
                     💡 <strong>Consultant Context:</strong> {q.contextWhy}
                   </p>
 
-                  <div className="flex items-center space-x-2 text-[11px] text-slate-500 dark:text-slate-400 pt-1 flex-wrap">
+                  <div className="flex items-center space-x-2 text-xs text-slate-500 dark:text-slate-400 pt-1 flex-wrap">
                     <span>Mapped Controls: <strong className="text-slate-800 dark:text-slate-200">{q.mappedControl}</strong></span>
                     <span>•</span>
                     <span>Frameworks: {q.frameworks.join(', ')}</span>
@@ -409,34 +409,34 @@ export const SmartBusinessGapAssessment: React.FC = () => {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
                     <div>
-                      <div className="text-[10px] uppercase font-bold text-slate-500">Identified Gap</div>
+                      <div className="text-xs uppercase font-bold text-slate-500">Identified Gap</div>
                       <div className="font-medium text-slate-800 dark:text-slate-200 mt-0.5">
                         {q.gapIfNo}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[10px] uppercase font-bold text-slate-500">Associated Risk</div>
+                      <div className="text-xs uppercase font-bold text-slate-500">Associated Risk</div>
                       <div className="font-medium text-rose-600 dark:text-rose-400 mt-0.5">
                         {q.riskIfNo}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[10px] uppercase font-bold text-slate-500">Required Evidence</div>
+                      <div className="text-xs uppercase font-bold text-slate-500">Required Evidence</div>
                       <div className="font-medium text-slate-800 dark:text-slate-200 mt-0.5">
                         {q.requiredEvidence}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[10px] uppercase font-bold text-slate-500">Remediation Action & Owner</div>
+                      <div className="text-xs uppercase font-bold text-slate-500">Remediation Action & Owner</div>
                       <div className="font-medium text-blue-600 dark:text-blue-400 mt-0.5">
                         {q.remediationAction}
                       </div>
-                      <div className="text-[10px] text-slate-500 mt-0.5">Owner: {q.defaultOwner}</div>
+                      <div className="text-xs text-slate-500 mt-0.5">Owner: {q.defaultOwner}</div>
                     </div>
                   </div>
 
                   <div className="mt-3 pt-2.5 border-t border-rose-200 dark:border-rose-900/60 flex items-center justify-between flex-wrap gap-2">
-                    <span className="text-[11px] text-slate-600 dark:text-slate-400">
+                    <span className="text-xs text-slate-600 dark:text-slate-400">
                       This will automatically generate a CAPA ticket and assign it to <strong>{q.defaultOwner}</strong>.
                     </span>
                     <button

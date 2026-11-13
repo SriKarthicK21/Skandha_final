@@ -73,6 +73,7 @@ import { policyGenerationRouter } from './server/policyGenerationRoutes.js';
 import { governanceFoundationRouter } from './server/governanceFoundationRoutes.js';
 import { implementationRouter } from './server/implementationRoutes.js';
 import { iso42001Router, iso42001AiRouter } from './server/iso42001Routes.js';
+import './server/services/audit/registerDurableAudit.js'; // durable append-only audit ledger (ADR-008)
 import { ztnaRouter } from './server/ztnaRoutes.js';
 
 const app = express();
@@ -1518,7 +1519,7 @@ app.get('/api/telemetry/stream', (req, res) => {
 
 app.post('/api/webhooks/incoming', (req, res) => {
   try {
-    const tenantId = (req.query.tenantId as string) || req.body.tenantId || 'tenant-default';
+    const legacyTenantId = (req.query.tenantId as string) || req.body.tenantId || 'tenant-default';
     const source = req.body.source || req.headers['x-source'] || 'External Webhook';
     const eventType = req.body.eventType || req.body.type || 'GenericAuditSignal';
     const severity = req.body.severity || 'INFO';
@@ -1526,7 +1527,14 @@ app.post('/api/webhooks/incoming', (req, res) => {
 
     // HMAC Signature Verification & Replay Defense
     const signatureHeader = (req.headers['x-hub-signature-256'] || req.headers['x-skanda-signature'] || req.query.signature) as string | undefined;
-    const secretKey = (req.headers['x-webhook-secret'] || req.query.secret || 'skanda-ccm-default-secret') as string;
+    // The signing secret is held by the server (finding F-02). Callers can no longer
+    // supply their own secret. Without SKANDA_WEBHOOK_SECRET, a development-only
+    // default is used and only when the authentication gate is off.
+    const configuredSecret = process.env.SKANDA_WEBHOOK_SECRET || '';
+    const secretKey = configuredSecret || (enforceAuth ? '' : 'skanda-ccm-default-secret');
+    if (!secretKey) {
+      return res.status(503).json({ error: 'Webhook ingestion is not configured (set SKANDA_WEBHOOK_SECRET).' });
+    }
     const nonce = req.headers['x-nonce'] as string | undefined;
 
     let hmacStatus: 'VERIFIED' | 'UNSIGNED' | 'MISMATCH' = 'UNSIGNED';
@@ -1540,6 +1548,18 @@ app.post('/api/webhooks/incoming', (req, res) => {
         hmacStatus = 'MISMATCH';
       }
     }
+
+    if (hmacStatus === 'MISMATCH') {
+      return res.status(401).json({ error: 'Webhook signature does not match.' });
+    }
+    if (hmacStatus === 'UNSIGNED' && (enforceAuth || configuredSecret)) {
+      return res.status(401).json({ error: 'Webhook must be signed (X-Skanda-Signature: sha256=<hmac>).' });
+    }
+    // Tenant: trusted only from a signed body; unsigned development calls keep the old behaviour.
+    const tenantId =
+      hmacStatus === 'VERIFIED'
+        ? (typeof req.body.tenantId === 'string' && req.body.tenantId) || 'tenant-default'
+        : legacyTenantId;
 
     if (nonce) {
       if (processedNonces.has(nonce)) {
@@ -1563,7 +1583,7 @@ app.post('/api/webhooks/incoming', (req, res) => {
       isoMapping: req.body.isoMapping || 'A.8.16 Monitoring activities',
       masMapping: req.body.masMapping || 'Sec 13.0 Cyber Incident Management',
       timestamp: new Date().toISOString(),
-      autoEvidenceGenerated: true
+      autoEvidenceGenerated: false // a monitoring signal is not evidence until a reviewer approves it
     };
 
     liveEvents.unshift(newEvent);
@@ -1586,7 +1606,7 @@ app.post('/api/webhooks/incoming', (req, res) => {
       hmacStatus,
       ledgerBlockHeight: block.blockHeight,
       merkleRoot: block.merkleRoot,
-      evidenceVaultAttached: true
+      evidenceVaultAttached: false
     });
   } catch (err: any) {
     return res.status(500).json({ error: err.message });

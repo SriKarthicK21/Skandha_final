@@ -178,7 +178,7 @@ export const StandardsPolicySynthesisWorkbench: React.FC<StandardsPolicySynthesi
       <div className="p-5 rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border border-slate-800 text-slate-100 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center space-x-2">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+            <span className="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
               Standards and Training ISO 27001:2022 Synthesis Engine
             </span>
             <span className="text-xs text-slate-400">
@@ -303,16 +303,16 @@ export const StandardsPolicySynthesisWorkbench: React.FC<StandardsPolicySynthesi
                         <span className="font-mono text-xs font-bold text-slate-800 px-2 py-0.5 rounded bg-slate-100 border border-slate-200">
                           {template.code}
                         </span>
-                        <span className="ml-2 text-[10px] font-semibold text-slate-500 uppercase">
+                        <span className="ml-2 text-xs font-semibold text-slate-500 uppercase">
                           {template.level.split(':')[0]}
                         </span>
                       </div>
                       {template.isMandatory ? (
-                        <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200 shrink-0">
+                        <span className="text-xs font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200 shrink-0">
                           STRICTLY MANDATORY
                         </span>
                       ) : (
-                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 shrink-0">
+                        <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 shrink-0">
                           ANNEX A TOPIC
                         </span>
                       )}
@@ -327,12 +327,12 @@ export const StandardsPolicySynthesisWorkbench: React.FC<StandardsPolicySynthesi
                     </p>
 
                     {/* Standard Clause */}
-                    <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/80 text-[11px] space-y-1">
+                    <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/80 text-xs space-y-1">
                       <div className="text-indigo-800 font-semibold flex items-center gap-1">
                         <ShieldCheck className="w-3 h-3 text-indigo-600 shrink-0" />
                         <span>{template.isoClauseOrAnnexA}</span>
                       </div>
-                      <p className="text-slate-500 text-[10px] line-clamp-1">
+                      <p className="text-slate-500 text-xs line-clamp-1">
                         <strong>Auditor Focus:</strong> {template.auditorSamplingFocus}
                       </p>
                     </div>
@@ -398,7 +398,7 @@ export const StandardsPolicySynthesisWorkbench: React.FC<StandardsPolicySynthesi
                   <span className="w-6 h-6 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold flex items-center justify-center">
                     {rule.step}
                   </span>
-                  <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">
+                  <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">
                     {rule.isoRequirement.split('(')[0]}
                   </span>
                 </div>
@@ -411,7 +411,7 @@ export const StandardsPolicySynthesisWorkbench: React.FC<StandardsPolicySynthesi
                   <p>
                     <strong className="text-slate-800">Standard Formula:</strong> {rule.standardBestPractice}
                   </p>
-                  <p className="text-[11px] text-emerald-800 bg-emerald-50/60 p-2 rounded border border-emerald-100">
+                  <p className="text-xs text-emerald-800 bg-emerald-50/60 p-2 rounded border border-emerald-100">
                     <strong>Auditor Verification Target:</strong> {rule.auditorVerificationGoal}
                   </p>
                 </div>
@@ -566,7 +566,7 @@ export const StandardsPolicySynthesisWorkbench: React.FC<StandardsPolicySynthesi
                     return (
                       <label
                         key={tmpl.code}
-                        className={`flex items-center space-x-2 p-1.5 rounded text-[11px] cursor-pointer transition-colors ${
+                        className={`flex items-center space-x-2 p-1.5 rounded text-xs cursor-pointer transition-colors ${
                           isChecked ? 'bg-indigo-50 text-indigo-900 font-semibold' : 'text-slate-600 hover:bg-slate-100'
                         }`}
                       >
@@ -648,15 +648,15 @@ export const StandardsPolicySynthesisWorkbench: React.FC<StandardsPolicySynthesi
                   <div className="p-2.5 rounded-lg bg-indigo-50/50 border border-indigo-100 text-xs space-y-1">
                     <div className="flex items-center justify-between font-bold text-indigo-900">
                       <span>{previewDoc.docCode}</span>
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-white text-indigo-700 border border-indigo-200">
+                      <span className="text-xs px-1.5 py-0.5 rounded bg-white text-indigo-700 border border-indigo-200">
                         {previewDoc.standard}
                       </span>
                     </div>
                     <p className="text-slate-700 font-semibold">{previewDoc.title}</p>
-                    <p className="text-slate-500 text-[11px]">Owner: {previewDoc.owner} | Effective: {previewDoc.effectiveDate}</p>
+                    <p className="text-slate-500 text-xs">Owner: {previewDoc.owner} | Effective: {previewDoc.effectiveDate}</p>
                   </div>
 
-                  <div className="p-3 bg-slate-900 text-slate-200 rounded-lg text-[11px] font-mono max-h-96 overflow-y-auto whitespace-pre-wrap leading-relaxed">
+                  <div className="p-3 bg-slate-900 text-slate-200 rounded-lg text-xs font-mono max-h-96 overflow-y-auto whitespace-pre-wrap leading-relaxed">
                     {previewDoc.content}
                   </div>
                 </div>
@@ -683,7 +683,7 @@ export const StandardsPolicySynthesisWorkbench: React.FC<StandardsPolicySynthesi
                 </span>
                 <div>
                   <h3 className="text-sm font-bold text-slate-900">{previewDoc.title}</h3>
-                  <p className="text-[11px] text-slate-500">ISO/IEC 27001:2022 Standards & Training Compliant Specification</p>
+                  <p className="text-xs text-slate-500">ISO/IEC 27001:2022 Standards & Training Compliant Specification</p>
                 </div>
               </div>
 

@@ -144,7 +144,7 @@ export const TelemetryExplorerWorkspace: React.FC = () => {
                       <div className="font-semibold text-slate-900 dark:text-white truncate">
                         {obs.title}
                       </div>
-                      <div className="text-[11px] text-slate-400">
+                      <div className="text-xs text-slate-400">
                         {obs.normalizedCategory}
                       </div>
                     </td>
@@ -164,7 +164,7 @@ export const TelemetryExplorerWorkspace: React.FC = () => {
                     </td>
 
                     <td className="py-3 px-4">
-                      <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
+                      <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${
                         obs.severity === 'CRITICAL'
                           ? 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-300'
                           : obs.severity === 'HIGH'
@@ -176,7 +176,7 @@ export const TelemetryExplorerWorkspace: React.FC = () => {
                     </td>
 
                     <td className="py-3 px-4">
-                      <span className={`px-2 py-0.5 rounded font-semibold text-[11px] ${
+                      <span className={`px-2 py-0.5 rounded font-semibold text-xs ${
                         obs.complianceResult === 'PASS'
                           ? 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800'
                           : 'bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-800'
@@ -187,7 +187,7 @@ export const TelemetryExplorerWorkspace: React.FC = () => {
 
                     <td className="py-3 px-4">
                       {obs.driftDetected ? (
-                        <span className="px-2 py-0.5 rounded bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300 font-bold text-[10px] animate-pulse">
+                        <span className="px-2 py-0.5 rounded bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300 font-bold text-xs animate-pulse">
                           DRIFT
                         </span>
                       ) : (
@@ -251,14 +251,14 @@ export const TelemetryExplorerWorkspace: React.FC = () => {
 
               <div>
                 <span className="text-slate-400 block mb-1">Cryptographic Evidence SHA-256</span>
-                <div className="p-2.5 rounded-lg bg-slate-100 dark:bg-slate-950 font-mono text-[11px] text-slate-600 dark:text-slate-400 break-all border border-slate-200 dark:border-slate-800">
+                <div className="p-2.5 rounded-lg bg-slate-100 dark:bg-slate-950 font-mono text-xs text-slate-600 dark:text-slate-400 break-all border border-slate-200 dark:border-slate-800">
                   {activeObservation.payloadHash}
                 </div>
               </div>
 
               <div>
                 <span className="text-slate-400 block mb-1">Raw Telemetry JSON Ingest</span>
-                <pre className="p-3 rounded-lg bg-slate-950 text-emerald-400 font-mono text-[11px] overflow-x-auto border border-slate-800">
+                <pre className="p-3 rounded-lg bg-slate-950 text-emerald-400 font-mono text-xs overflow-x-auto border border-slate-800">
                   {JSON.stringify(activeObservation.rawPayload, null, 2)}
                 </pre>
               </div>

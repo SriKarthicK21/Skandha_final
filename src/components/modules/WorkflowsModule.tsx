@@ -116,7 +116,7 @@ export const WorkflowsModule: React.FC = () => {
                 <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white">
                   Enterprise Workflows & Approvals
                 </h1>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 font-bold uppercase">
+                <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 font-bold uppercase">
                   SLA Monitored
                 </span>
               </div>
@@ -140,25 +140,25 @@ export const WorkflowsModule: React.FC = () => {
         {/* Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60">
-            <span className="text-[10px] font-mono uppercase text-slate-400 font-bold">Pending Approvals</span>
+            <span className="text-xs font-mono uppercase text-slate-400 font-bold">Pending Approvals</span>
             <p className="text-2xl font-black text-slate-900 dark:text-white mt-1">
               {workflows.filter(w => w.status !== 'APPROVED' && w.status !== 'REJECTED').length}
             </p>
           </div>
           <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60">
-            <span className="text-[10px] font-mono uppercase text-rose-400 font-bold">SLA &lt; 24h</span>
+            <span className="text-xs font-mono uppercase text-rose-400 font-bold">SLA &lt; 24h</span>
             <p className="text-2xl font-black text-rose-400 mt-1">
               {workflows.filter(w => w.slaHoursRemaining < 24 && w.status !== 'APPROVED').length}
             </p>
           </div>
           <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60">
-            <span className="text-[10px] font-mono uppercase text-indigo-400 font-bold">Evidence Queue</span>
+            <span className="text-xs font-mono uppercase text-indigo-400 font-bold">Evidence Queue</span>
             <p className="text-2xl font-black text-indigo-400 mt-1">
               {workflows.filter(w => w.type === 'EVIDENCE_APPROVAL').length}
             </p>
           </div>
           <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60">
-            <span className="text-[10px] font-mono uppercase text-emerald-400 font-bold">Audit Trail Sign-Offs</span>
+            <span className="text-xs font-mono uppercase text-emerald-400 font-bold">Audit Trail Sign-Offs</span>
             <p className="text-2xl font-black text-emerald-400 mt-1">100% Immutable</p>
           </div>
         </div>
@@ -208,11 +208,11 @@ export const WorkflowsModule: React.FC = () => {
                 <div>
                   <div className="flex items-center space-x-2.5">
                     <span className="font-mono text-xs font-bold text-indigo-400">{wf.id}</span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-500/10 text-slate-400 border border-slate-600 font-semibold uppercase">
+                    <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-500/10 text-slate-400 border border-slate-600 font-semibold uppercase">
                       {wf.type.replace('_', ' ')}
                     </span>
                     <span
-                      className={`text-[10px] font-mono px-2 py-0.5 rounded-full font-bold uppercase ${
+                      className={`text-xs font-mono px-2 py-0.5 rounded-full font-bold uppercase ${
                         wf.priority === 'CRITICAL'
                           ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20'
                           : 'bg-amber-500/10 text-amber-400 border border-amber-500/20'
@@ -220,7 +220,7 @@ export const WorkflowsModule: React.FC = () => {
                     >
                       {wf.priority}
                     </span>
-                    <span className="text-[10px] font-mono text-rose-400 flex items-center gap-1 font-bold">
+                    <span className="text-xs font-mono text-rose-400 flex items-center gap-1 font-bold">
                       <Clock className="w-3 h-3" />
                       {wf.slaHoursRemaining}h SLA
                     </span>

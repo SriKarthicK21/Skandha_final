@@ -303,10 +303,10 @@ export const CreateDepartmentScopeModal: React.FC<Props> = ({
         <div className="p-5 bg-gradient-to-r from-slate-900 via-slate-900 to-sky-950/50 border-b border-slate-800 flex items-start justify-between">
           <div className="space-y-1">
             <div className="flex items-center space-x-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-950 text-sky-400 border border-sky-800">
+              <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-950 text-sky-400 border border-sky-800">
                 ISO 27001 Clause 4.3 & 5.3 Scope Data Entry
               </span>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+              <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
                 New Organizational Unit
               </span>
             </div>
@@ -344,7 +344,7 @@ export const CreateDepartmentScopeModal: React.FC<Props> = ({
                 key={preset.label}
                 type="button"
                 onClick={() => applyCategoryTemplate(preset.cat)}
-                className="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition"
+                className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition"
               >
                 {preset.label}
               </button>
@@ -531,7 +531,7 @@ export const CreateDepartmentScopeModal: React.FC<Props> = ({
                     <Cpu className="w-4 h-4 text-sky-400" />
                     <span>Core Business Processes (ISO 27001 Clause 8.1 Operational Planning)</span>
                   </h4>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-xs text-slate-400">
                     Document the operational procedures and business workflows executed by this department that require ISO risk assessment and procedural SOPs.
                   </p>
                 </div>
@@ -562,7 +562,7 @@ export const CreateDepartmentScopeModal: React.FC<Props> = ({
                       className="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between group hover:border-slate-700 transition"
                     >
                       <div className="flex items-center space-x-2.5">
-                        <span className="w-5 h-5 rounded-full bg-sky-950 text-sky-400 border border-sky-800 text-[10px] font-bold flex items-center justify-center font-mono">
+                        <span className="w-5 h-5 rounded-full bg-sky-950 text-sky-400 border border-sky-800 text-xs font-bold flex items-center justify-center font-mono">
                           {idx + 1}
                         </span>
                         <span className="text-xs text-slate-200 font-medium">{proc}</span>
@@ -593,7 +593,7 @@ export const CreateDepartmentScopeModal: React.FC<Props> = ({
                     <Shield className="w-4 h-4 text-emerald-400" />
                     <span>Critical Information Assets & Systems (ISO Annex A.5.9 / A.5.10)</span>
                   </h4>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-xs text-slate-400">
                     List the primary technical systems, databases, cloud repositories, or SaaS platforms managed or accessed by this team.
                   </p>
                 </div>
@@ -624,7 +624,7 @@ export const CreateDepartmentScopeModal: React.FC<Props> = ({
                       className="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between group hover:border-slate-700 transition"
                     >
                       <div className="flex items-center space-x-2.5">
-                        <span className="w-5 h-5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800 text-[10px] font-bold flex items-center justify-center font-mono">
+                        <span className="w-5 h-5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800 text-xs font-bold flex items-center justify-center font-mono">
                           {idx + 1}
                         </span>
                         <span className="text-xs text-slate-200 font-medium">{ast}</span>
@@ -673,7 +673,7 @@ export const CreateDepartmentScopeModal: React.FC<Props> = ({
                             <span>{cls}</span>
                             {sel && <Check className="w-3.5 h-3.5 text-sky-400" />}
                           </div>
-                          <p className="text-[10px] text-slate-400 mt-1">
+                          <p className="text-xs text-slate-400 mt-1">
                             {cls === 'Confidential' && 'Customer PII, payment tokens, API keys'}
                             {cls === 'Restricted' && 'Source code, intellectual property, board minutes'}
                             {cls === 'Internal' && 'Internal wikis, team Slack channels'}
@@ -691,7 +691,7 @@ export const CreateDepartmentScopeModal: React.FC<Props> = ({
                     <label className="block text-xs font-bold text-slate-300">
                       Identified Departmental Threat Vectors (Clause 6.1.2)
                     </label>
-                    <span className="text-[11px] text-slate-400">{threatVectors.length} threats logged</span>
+                    <span className="text-xs text-slate-400">{threatVectors.length} threats logged</span>
                   </div>
 
                   <div className="flex items-center space-x-2">
@@ -780,7 +780,7 @@ export const CreateDepartmentScopeModal: React.FC<Props> = ({
                       <Sparkles className="w-4 h-4 text-sky-400" />
                       <span>ISO 27001 & ISO 42001 Policy & Procedure Mapping</span>
                     </h4>
-                    <p className="text-[11px] text-slate-400">
+                    <p className="text-xs text-slate-400">
                       Auto-link standard policies and standard operating procedures (SOPs) based on your selected department category and critical assets.
                     </p>
                   </div>
@@ -801,7 +801,7 @@ export const CreateDepartmentScopeModal: React.FC<Props> = ({
                       <div className="text-slate-400">
                         Mapped Policies & SOPs: <strong className="text-white">{policyRequirements.length}</strong>
                       </div>
-                      <div className="flex items-center space-x-3 text-[11px]">
+                      <div className="flex items-center space-x-3 text-xs">
                         <span className="text-emerald-400 font-semibold">{compliantCount} Approved</span>
                         {gapCount > 0 && <span className="text-rose-400 font-semibold">{gapCount} Gaps</span>}
                       </div>
@@ -815,13 +815,13 @@ export const CreateDepartmentScopeModal: React.FC<Props> = ({
                         >
                           <div className="space-y-0.5 min-w-0 flex-1">
                             <div className="flex items-center space-x-2">
-                              <span className="font-mono text-[11px] font-bold text-sky-400">{req.docCode}</span>
+                              <span className="font-mono text-xs font-bold text-sky-400">{req.docCode}</span>
                               <span className="text-xs font-bold text-white truncate">{req.title}</span>
-                              <span className="text-[9px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">
+                              <span className="text-xs px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">
                                 {req.type}
                               </span>
                             </div>
-                            <div className="text-[10px] text-slate-400">
+                            <div className="text-xs text-slate-400">
                               {req.isoClause} • {req.annexAControl}
                             </div>
                           </div>

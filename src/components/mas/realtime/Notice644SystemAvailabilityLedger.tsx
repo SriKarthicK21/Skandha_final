@@ -249,10 +249,10 @@ On ${selectedSystem.lastDrExerciseDate.split(' ')[0]}, ${selectedSystem.name} ex
                 <Clock className="w-3.5 h-3.5 text-rose-400" />
                 MAS NOTICE 644 STATUTORY DOWNTIME BUDGET
               </span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+              <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
                 Max 4 Hours / 12-Month Rolling Period
               </span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono text-slate-400">
+              <span className="px-2 py-0.5 rounded text-xs font-mono text-slate-400">
                 1-Hour Mandatory Regulatory Notification
               </span>
             </div>
@@ -305,11 +305,11 @@ On ${selectedSystem.lastDrExerciseDate.split(' ')[0]}, ${selectedSystem.name} ex
               }`}
             >
               <div className="flex items-center justify-between mb-2">
-                <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-sky-300 border border-slate-700">
+                <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-800 text-sky-300 border border-slate-700">
                   {sys.id}
                 </span>
                 <span
-                  className={`px-2 py-0.5 rounded text-[9.5px] font-bold ${
+                  className={`px-2 py-0.5 rounded text-xs font-bold ${
                     sys.activeStatus === 'HEALTHY'
                       ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
                       : 'bg-rose-500/20 text-rose-300 border border-rose-500/50 animate-pulse'
@@ -320,11 +320,11 @@ On ${selectedSystem.lastDrExerciseDate.split(' ')[0]}, ${selectedSystem.name} ex
               </div>
 
               <h4 className="text-sm font-bold text-white line-clamp-1">{sys.name}</h4>
-              <p className="text-[11px] text-slate-400 mt-1 line-clamp-2">{sys.description}</p>
+              <p className="text-xs text-slate-400 mt-1 line-clamp-2">{sys.description}</p>
 
               {/* Mini Downtime Gauge */}
               <div className="pt-3 border-t border-slate-800/80 mt-3 space-y-1">
-                <div className="flex justify-between text-[11px]">
+                <div className="flex justify-between text-xs">
                   <span className="text-slate-400">Consumed:</span>
                   <span className={`font-mono font-bold ${isWarning ? 'text-rose-400' : 'text-slate-200'}`}>
                     {sys.consumedDowntimeMinutes} / 240 mins
@@ -370,7 +370,7 @@ On ${selectedSystem.lastDrExerciseDate.split(' ')[0]}, ${selectedSystem.name} ex
         {/* 4 Metric Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-1.5">
-            <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">
+            <span className="text-xs uppercase font-bold text-slate-400 block tracking-wider">
               Remaining Downtime Budget
             </span>
             <div className="flex items-baseline gap-2">
@@ -381,13 +381,13 @@ On ${selectedSystem.lastDrExerciseDate.split(' ')[0]}, ${selectedSystem.name} ex
               </span>
               <span className="text-xs text-slate-400">minutes left</span>
             </div>
-            <span className="text-[10.5px] text-slate-400 block">
+            <span className="text-xs text-slate-400 block">
               Budget Consumed: {budgetConsumedPct}% ({selectedSystem.consumedDowntimeMinutes} of 240m)
             </span>
           </div>
 
           <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-1.5">
-            <span className="text-[10px] uppercase font-bold text-amber-400 block tracking-wider">
+            <span className="text-xs uppercase font-bold text-amber-400 block tracking-wider">
               Recovery Time Objective (RTO)
             </span>
             <div className="flex items-baseline gap-2">
@@ -396,13 +396,13 @@ On ${selectedSystem.lastDrExerciseDate.split(' ')[0]}, ${selectedSystem.name} ex
               </span>
               <span className="text-xs text-slate-400">minutes</span>
             </div>
-            <span className="text-[10.5px] text-slate-400 block">
+            <span className="text-xs text-slate-400 block">
               MAS Limit: ≤ 240 mins (Notice 644 §5)
             </span>
           </div>
 
           <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-1.5">
-            <span className="text-[10px] uppercase font-bold text-cyan-400 block tracking-wider">
+            <span className="text-xs uppercase font-bold text-cyan-400 block tracking-wider">
               Recovery Point Objective (RPO)
             </span>
             <div className="flex items-baseline gap-2">
@@ -411,20 +411,20 @@ On ${selectedSystem.lastDrExerciseDate.split(' ')[0]}, ${selectedSystem.name} ex
               </span>
               <span className="text-xs text-slate-400">minutes data loss</span>
             </div>
-            <span className="text-[10.5px] text-slate-400 block">
+            <span className="text-xs text-slate-400 block">
               Synchronous active-active replication
             </span>
           </div>
 
           <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-1.5">
-            <span className="text-[10px] uppercase font-bold text-emerald-400 block tracking-wider">
+            <span className="text-xs uppercase font-bold text-emerald-400 block tracking-wider">
               Annual DR Exercise Status
             </span>
             <div className="flex items-center gap-1.5 pt-1">
               <CheckCircle2 className="w-5 h-5 text-emerald-400" />
               <span className="text-sm font-bold text-white">Full Failover Passed</span>
             </div>
-            <span className="text-[10.5px] text-slate-400 block">
+            <span className="text-xs text-slate-400 block">
               Last Test: {selectedSystem.lastDrExerciseDate}
             </span>
           </div>
@@ -450,7 +450,7 @@ On ${selectedSystem.lastDrExerciseDate.split(' ')[0]}, ${selectedSystem.name} ex
               title={`Consumed: ${selectedSystem.consumedDowntimeMinutes} minutes`}
             />
           </div>
-          <div className="flex justify-between text-[10px] text-slate-500">
+          <div className="flex justify-between text-xs text-slate-500">
             <span>0 min (Zero Outage)</span>
             <span>60 min (1 hr)</span>
             <span>120 min (2 hr)</span>

@@ -146,7 +146,7 @@ export const PremiumKpi: React.FC<PremiumKpiProps> = ({
     >
       {/* Subtle Alert Indicator */}
       {isAlert && (
-        <div className="absolute top-3 right-3 flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
+        <div className="absolute top-3 right-3 flex items-center gap-1 px-1.5 py-0.5 rounded-md text-xs font-semibold bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
           <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
           <span>Action Required</span>
         </div>
@@ -171,7 +171,7 @@ export const PremiumKpi: React.FC<PremiumKpiProps> = ({
         </div>
 
         {secondaryBadge && !isAlert && (
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700 shrink-0">
+          <span className="text-xs font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700 shrink-0">
             {secondaryBadge}
           </span>
         )}
@@ -185,7 +185,7 @@ export const PremiumKpi: React.FC<PremiumKpiProps> = ({
 
         {trend && (
           <div
-            className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-md border ${
+            className={`inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-md border ${
               (trend.direction === 'up' && !trend.invertColor) || (trend.direction === 'down' && trend.invertColor)
                 ? isLight
                   ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
@@ -227,12 +227,12 @@ export const PremiumKpi: React.FC<PremiumKpiProps> = ({
         </div>
       ) : statusPill ? (
         <div className="pt-1 flex items-center justify-between text-xs">
-          <span className={`inline-flex items-center px-2 py-0.5 rounded text-[10.5px] font-medium border ${statusClasses}`}>
+          <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium border ${statusClasses}`}>
             {statusPill}
           </span>
           {tooltipContent && (
             <Tooltip content={tooltipContent}>
-              <span className="text-[10.5px] text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 cursor-help">
+              <span className="text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 cursor-help">
                 Details
               </span>
             </Tooltip>

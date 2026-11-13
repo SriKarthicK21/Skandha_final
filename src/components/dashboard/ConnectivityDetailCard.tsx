@@ -289,13 +289,13 @@ export const ConnectivityDetailCard: React.FC<ConnectivityDetailCardProps> = ({
         <div className="p-4 sm:p-5 border-b border-slate-800 bg-gradient-to-r from-slate-900 via-indigo-950/30 to-slate-900 flex items-start justify-between gap-3">
           <div className="space-y-1">
             <div className="flex items-center space-x-2">
-              <span className="px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 font-mono text-[10px] font-bold tracking-wider uppercase border border-indigo-500/30 flex items-center space-x-1">
+              <span className="px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 font-mono text-xs font-bold tracking-wider uppercase border border-indigo-500/30 flex items-center space-x-1">
                 <Activity className="w-3 h-3 text-indigo-400" />
                 <span>Connectivity Detail Card</span>
               </span>
               <span className="text-xs font-mono text-slate-400 font-bold">{node.code}</span>
               <span
-                className={`text-[9px] px-2 py-0.5 rounded-full font-bold font-mono uppercase tracking-wider border ${
+                className={`text-xs px-2 py-0.5 rounded-full font-bold font-mono uppercase tracking-wider border ${
                   node.status === 'OPTIMAL'
                     ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
                     : node.status === 'FAIR'
@@ -344,7 +344,7 @@ export const ConnectivityDetailCard: React.FC<ConnectivityDetailCardProps> = ({
               ) : (
                 <Bell className="w-3.5 h-3.5 text-slate-400 shrink-0" />
               )}
-              <span className="hidden sm:inline text-[10px] font-bold tracking-tight">
+              <span className="hidden sm:inline text-xs font-bold tracking-tight">
                 {isAlertsMuted ? 'ALERTS MUTED' : 'MUTE ALERTS'}
               </span>
               {/* Toggle switch track and thumb */}
@@ -372,7 +372,7 @@ export const ConnectivityDetailCard: React.FC<ConnectivityDetailCardProps> = ({
               title={isLiveStreaming ? 'Live Telemetry Active' : 'Live Stream Paused'}
             >
               <Zap className={`w-3.5 h-3.5 ${isLiveStreaming ? 'animate-pulse text-emerald-300' : ''}`} />
-              <span className="hidden sm:inline text-[10px]">{isLiveStreaming ? 'STREAMING' : 'PAUSED'}</span>
+              <span className="hidden sm:inline text-xs">{isLiveStreaming ? 'STREAMING' : 'PAUSED'}</span>
             </button>
 
             <button
@@ -440,7 +440,7 @@ export const ConnectivityDetailCard: React.FC<ConnectivityDetailCardProps> = ({
           >
             <FileText className="w-3.5 h-3.5" />
             <span>Recent Audit Logs</span>
-            <span className="px-1.5 py-0.2 rounded-full text-[9px] bg-slate-800 text-slate-300 font-mono">
+            <span className="px-1.5 py-0.2 rounded-full text-xs bg-slate-800 text-slate-300 font-mono">
               {auditLogs.length}
             </span>
           </button>
@@ -457,7 +457,7 @@ export const ConnectivityDetailCard: React.FC<ConnectivityDetailCardProps> = ({
             <ShieldAlert className="w-3.5 h-3.5" />
             <span>Threat Incidents</span>
             {nodeThreatEvents.length > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full text-[9px] bg-rose-500/20 text-rose-300 font-bold border border-rose-500/30">
+              <span className="px-1.5 py-0.2 rounded-full text-xs bg-rose-500/20 text-rose-300 font-bold border border-rose-500/30">
                 {nodeThreatEvents.length}
               </span>
             )}
@@ -472,12 +472,12 @@ export const ConnectivityDetailCard: React.FC<ConnectivityDetailCardProps> = ({
               {/* Telemetry Metric Cards */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
-                  <span className="text-[10px] text-slate-400 uppercase font-mono block">Throughput Rate</span>
+                  <span className="text-xs text-slate-400 uppercase font-mono block">Throughput Rate</span>
                   <div className="flex items-baseline space-x-1.5">
                     <span className="text-xl font-bold font-mono text-white">{liveThroughput}</span>
-                    <span className="text-[10px] text-slate-400 font-mono">pkts/min</span>
+                    <span className="text-xs text-slate-400 font-mono">pkts/min</span>
                   </div>
-                  <span className="text-[10px] text-emerald-400 font-mono block">
+                  <span className="text-xs text-emerald-400 font-mono block">
                     {liveBandwidth} Mbps Allocated
                   </span>
                 </div>
@@ -488,24 +488,24 @@ export const ConnectivityDetailCard: React.FC<ConnectivityDetailCardProps> = ({
                   title="Click to view full 60-Minute Jitter & Latency Sparkline"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] text-slate-400 uppercase font-mono block">RTT Latency</span>
-                    <span className="text-[9px] text-cyan-400 font-mono opacity-80 group-hover:opacity-100 transition flex items-center space-x-0.5">
+                    <span className="text-xs text-slate-400 uppercase font-mono block">RTT Latency</span>
+                    <span className="text-xs text-cyan-400 font-mono opacity-80 group-hover:opacity-100 transition flex items-center space-x-0.5">
                       <span>60m</span>
                       <ArrowUpRight className="w-2.5 h-2.5" />
                     </span>
                   </div>
                   <div className="flex items-baseline space-x-1.5">
                     <span className="text-xl font-bold font-mono text-cyan-400">{liveLatency}</span>
-                    <span className="text-[10px] text-slate-400 font-mono">ms</span>
+                    <span className="text-xs text-slate-400 font-mono">ms</span>
                   </div>
-                  <div className="flex items-center justify-between text-[10px] text-slate-400 font-mono">
+                  <div className="flex items-center justify-between text-xs text-slate-400 font-mono">
                     <span>Jitter: ±{node.jitterMs}ms</span>
-                    <span className="text-[9px] text-emerald-400">Stable</span>
+                    <span className="text-xs text-emerald-400">Stable</span>
                   </div>
                 </div>
 
                 <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
-                  <span className="text-[10px] text-slate-400 uppercase font-mono block">Packet Loss</span>
+                  <span className="text-xs text-slate-400 uppercase font-mono block">Packet Loss</span>
                   <div className="flex items-baseline space-x-1.5">
                     <span
                       className={`text-xl font-bold font-mono ${
@@ -518,21 +518,21 @@ export const ConnectivityDetailCard: React.FC<ConnectivityDetailCardProps> = ({
                     >
                       {node.packetLossPercent}%
                     </span>
-                    <span className="text-[10px] text-slate-400 font-mono">loss</span>
+                    <span className="text-xs text-slate-400 font-mono">loss</span>
                   </div>
-                  <span className="text-[10px] text-emerald-400 font-mono block">
+                  <span className="text-xs text-emerald-400 font-mono block">
                     0 Frame Discards
                   </span>
                 </div>
 
                 <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
-                  <span className="text-[10px] text-slate-400 uppercase font-mono block">Health Index</span>
+                  <span className="text-xs text-slate-400 uppercase font-mono block">Health Index</span>
                   <div className="flex items-baseline space-x-1.5">
                     <span className="text-xl font-bold font-mono text-emerald-400">
                       {node.connectivityScore}%
                     </span>
                   </div>
-                  <span className="text-[10px] text-slate-400 font-mono block">
+                  <span className="text-xs text-slate-400 font-mono block">
                     SLA Conformant
                   </span>
                 </div>
@@ -561,9 +561,9 @@ export const ConnectivityDetailCard: React.FC<ConnectivityDetailCardProps> = ({
                   <div className="flex items-center space-x-2">
                     <Activity className="w-4 h-4 text-indigo-400" />
                     <span className="font-bold text-white">Live Ingress Traffic Distribution</span>
-                    <span className="text-[10px] text-slate-400">(Last 12 Rolling Windows)</span>
+                    <span className="text-xs text-slate-400">(Last 12 Rolling Windows)</span>
                   </div>
-                  <span className="text-[10px] text-cyan-400 font-mono">Peak: {maxTrafficVal} pkts/min</span>
+                  <span className="text-xs text-cyan-400 font-mono">Peak: {maxTrafficVal} pkts/min</span>
                 </div>
 
                 {/* Histogram Bars */}
@@ -574,7 +574,7 @@ export const ConnectivityDetailCard: React.FC<ConnectivityDetailCardProps> = ({
                     return (
                       <div key={idx} className="flex-1 flex flex-col items-center gap-1 group relative">
                         {/* Hover Tooltip on Bar */}
-                        <div className="absolute -top-7 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800 text-[9px] font-mono text-white px-1.5 py-0.5 rounded shadow pointer-events-none whitespace-nowrap z-20">
+                        <div className="absolute -top-7 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800 text-xs font-mono text-white px-1.5 py-0.5 rounded shadow pointer-events-none whitespace-nowrap z-20">
                           {val} pkts/m
                         </div>
                         <div
@@ -590,7 +590,7 @@ export const ConnectivityDetailCard: React.FC<ConnectivityDetailCardProps> = ({
                   })}
                 </div>
 
-                <div className="flex items-center justify-between text-[9px] font-mono text-slate-500">
+                <div className="flex items-center justify-between text-xs font-mono text-slate-500">
                   <span>-12m</span>
                   <span>-6m</span>
                   <span className="text-indigo-400 font-bold">Now (Live)</span>
@@ -600,10 +600,10 @@ export const ConnectivityDetailCard: React.FC<ConnectivityDetailCardProps> = ({
               {/* Connected Sensors in this Gateway */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs font-mono">
-                  <span className="text-slate-400 font-bold uppercase text-[10px]">
+                  <span className="text-slate-400 font-bold uppercase text-xs">
                     Integrated Compliance Sensors ({node.connectedSensors.length})
                   </span>
-                  <span className="text-[10px] text-emerald-400">All Heartbeats Verified</span>
+                  <span className="text-xs text-emerald-400">All Heartbeats Verified</span>
                 </div>
 
                 <div className="flex flex-wrap gap-2">
@@ -624,11 +624,11 @@ export const ConnectivityDetailCard: React.FC<ConnectivityDetailCardProps> = ({
 
               {/* Sovereign Jurisdiction & WORM Security Banner */}
               <div className="p-3.5 rounded-xl bg-slate-950/90 border border-slate-800 text-xs font-mono space-y-1.5">
-                <div className="flex items-center justify-between text-[11px]">
+                <div className="flex items-center justify-between text-xs">
                   <span className="text-slate-400">Jurisdiction &amp; Regulatory Standard:</span>
                   <span className="text-indigo-300 font-bold">{node.sovereignJurisdiction}</span>
                 </div>
-                <div className="flex items-center justify-between text-[11px] pt-1 border-t border-slate-800/80">
+                <div className="flex items-center justify-between text-xs pt-1 border-t border-slate-800/80">
                   <span className="text-slate-400">WORM Ledger Consensus:</span>
                   <span className="text-emerald-400 font-bold flex items-center space-x-1">
                     <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
@@ -657,10 +657,10 @@ export const ConnectivityDetailCard: React.FC<ConnectivityDetailCardProps> = ({
                     <Activity className="w-4 h-4" />
                     <span className="font-bold text-white">Packet Delay Variation</span>
                   </div>
-                  <p className="text-[11px] text-slate-400 leading-relaxed">
+                  <p className="text-xs text-slate-400 leading-relaxed">
                     RFC 3393 inter-arrival jitter measured via sub-millisecond continuous ICMP/UDP probes.
                   </p>
-                  <div className="pt-2 border-t border-slate-800/80 space-y-1.5 text-[10px]">
+                  <div className="pt-2 border-t border-slate-800/80 space-y-1.5 text-xs">
                     <div className="flex justify-between">
                       <span className="text-slate-500">Jitter Variance:</span>
                       <span className="text-slate-300 font-bold">±{(node.jitterMs * 0.75).toFixed(2)} ms²</span>
@@ -682,10 +682,10 @@ export const ConnectivityDetailCard: React.FC<ConnectivityDetailCardProps> = ({
                     <Server className="w-4 h-4" />
                     <span className="font-bold text-white">BGP Route Stability</span>
                   </div>
-                  <p className="text-[11px] text-slate-400 leading-relaxed">
+                  <p className="text-xs text-slate-400 leading-relaxed">
                     Autonomous System Path (AS-PATH) hop stability and edge gateway peering health.
                   </p>
-                  <div className="pt-2 border-t border-slate-800/80 space-y-1.5 text-[10px]">
+                  <div className="pt-2 border-t border-slate-800/80 space-y-1.5 text-xs">
                     <div className="flex justify-between">
                       <span className="text-slate-500">Active AS Hops:</span>
                       <span className="text-slate-300 font-bold">4 Hops (Direct Peer)</span>
@@ -707,10 +707,10 @@ export const ConnectivityDetailCard: React.FC<ConnectivityDetailCardProps> = ({
                     <ShieldCheck className="w-4 h-4" />
                     <span className="font-bold text-white">SLA Conformance</span>
                   </div>
-                  <p className="text-[11px] text-slate-400 leading-relaxed">
+                  <p className="text-xs text-slate-400 leading-relaxed">
                     Contractual latency and jitter limits monitored for regulatory and financial reporting.
                   </p>
-                  <div className="pt-2 border-t border-slate-800/80 space-y-1.5 text-[10px]">
+                  <div className="pt-2 border-t border-slate-800/80 space-y-1.5 text-xs">
                     <div className="flex justify-between">
                       <span className="text-slate-500">SLA Latency Cap:</span>
                       <span className="text-slate-300 font-bold">60.0 ms</span>
@@ -778,30 +778,30 @@ export const ConnectivityDetailCard: React.FC<ConnectivityDetailCardProps> = ({
                       Automated Link Outage Mitigation Protocol
                     </span>
                   </div>
-                  <span className="text-[10px] text-emerald-400">Autonomous SRE v4.2</span>
+                  <span className="text-xs text-emerald-400">Autonomous SRE v4.2</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-mono">
                   <div className="p-3 rounded-lg bg-slate-900/60 border border-slate-800/80 space-y-1">
-                    <span className="text-[10px] text-slate-400 uppercase">Trigger Threshold 1</span>
+                    <span className="text-xs text-slate-400 uppercase">Trigger Threshold 1</span>
                     <p className="text-slate-200 font-bold">Score &gt; 25 (Warning)</p>
-                    <p className="text-[11px] text-slate-400 leading-tight">
+                    <p className="text-xs text-slate-400 leading-tight">
                       Arm backup transit fibers and increase heartbeat polling from 2s to 500ms.
                     </p>
                   </div>
 
                   <div className="p-3 rounded-lg bg-slate-900/60 border border-slate-800/80 space-y-1">
-                    <span className="text-[10px] text-slate-400 uppercase">Trigger Threshold 2</span>
+                    <span className="text-xs text-slate-400 uppercase">Trigger Threshold 2</span>
                     <p className="text-amber-300 font-bold">Score &gt; 50 (Elevated)</p>
-                    <p className="text-[11px] text-slate-400 leading-tight">
+                    <p className="text-xs text-slate-400 leading-tight">
                       Dynamically route 40% non-critical ingress payloads via alternate peering points.
                     </p>
                   </div>
 
                   <div className="p-3 rounded-lg bg-slate-900/60 border border-slate-800/80 space-y-1">
-                    <span className="text-[10px] text-slate-400 uppercase">Trigger Threshold 3</span>
+                    <span className="text-xs text-slate-400 uppercase">Trigger Threshold 3</span>
                     <p className="text-rose-400 font-bold">Score &gt; 75 (Critical)</p>
-                    <p className="text-[11px] text-slate-400 leading-tight">
+                    <p className="text-xs text-slate-400 leading-tight">
                       Execute hitless BGP AS-Path withdrawal and activate standby sovereign gateway.
                     </p>
                   </div>
@@ -817,24 +817,24 @@ export const ConnectivityDetailCard: React.FC<ConnectivityDetailCardProps> = ({
                 <div className="space-y-0.5">
                   <div className="flex items-center space-x-2">
                     <FileText className="w-3.5 h-3.5 text-indigo-400" />
-                    <span className="text-slate-300 text-[11px] uppercase font-bold font-mono">
+                    <span className="text-slate-300 text-xs uppercase font-bold font-mono">
                       Immutable Audit Ledger ({node.code})
                     </span>
                     {isAlertsMuted && (
-                      <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 border border-amber-500/30 text-[9px] font-mono flex items-center space-x-1">
+                      <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 border border-amber-500/30 text-xs font-mono flex items-center space-x-1">
                         <BellOff className="w-2.5 h-2.5" />
                         <span>Muted</span>
                       </span>
                     )}
                   </div>
-                  <p className="text-[10px] text-slate-400 font-mono">
+                  <p className="text-xs text-slate-400 font-mono">
                     WORM hardware root attested across sovereign jurisdiction perimeters.
                   </p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
                   {/* Incident Severity Filter Chips */}
-                  <div className="flex items-center space-x-1 bg-slate-900/90 p-0.5 rounded-lg border border-slate-800 text-[10px] font-mono shrink-0">
+                  <div className="flex items-center space-x-1 bg-slate-900/90 p-0.5 rounded-lg border border-slate-800 text-xs font-mono shrink-0">
                     <button
                       type="button"
                       onClick={() => setAuditSeverityFilter('ALL')}
@@ -896,7 +896,7 @@ export const ConnectivityDetailCard: React.FC<ConnectivityDetailCardProps> = ({
                     role="switch"
                     aria-checked={isAlertsMuted}
                     onClick={handleToggleMuteAlerts}
-                    className={`px-2 py-1 rounded-lg border text-[10px] font-mono transition cursor-pointer flex items-center space-x-1.5 shrink-0 ${
+                    className={`px-2 py-1 rounded-lg border text-xs font-mono transition cursor-pointer flex items-center space-x-1.5 shrink-0 ${
                       isAlertsMuted
                         ? 'bg-amber-500/20 text-amber-300 border-amber-500/40 shadow-xs'
                         : 'bg-slate-900/90 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border-slate-800'
@@ -933,14 +933,14 @@ export const ConnectivityDetailCard: React.FC<ConnectivityDetailCardProps> = ({
                 <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-amber-950/25 border border-amber-500/30 text-amber-200 text-xs font-mono">
                   <div className="flex items-center space-x-2">
                     <BellOff className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                    <span className="text-[11px] leading-snug">
+                    <span className="text-xs leading-snug">
                       <strong className="text-amber-300">Alert Fatigue Guard Active:</strong> Non-critical severity badges (<span className="text-amber-300 font-semibold">Warning</span> &amp; <span className="text-sky-300 font-semibold">Info</span>) are temporarily suppressed for {node.name}. Critical badges remain active.
                     </span>
                   </div>
                   <button
                     type="button"
                     onClick={handleToggleMuteAlerts}
-                    className="text-[10px] font-bold text-amber-300 underline hover:text-white cursor-pointer shrink-0 ml-2"
+                    className="text-xs font-bold text-amber-300 underline hover:text-white cursor-pointer shrink-0 ml-2"
                   >
                     Unmute
                   </button>
@@ -962,13 +962,13 @@ export const ConnectivityDetailCard: React.FC<ConnectivityDetailCardProps> = ({
                         : 'bg-slate-950/80 border-slate-800 hover:border-slate-700'
                     }`}
                   >
-                    <div className="flex items-center justify-between text-[11px] font-mono flex-wrap gap-2">
+                    <div className="flex items-center justify-between text-xs font-mono flex-wrap gap-2">
                       <div className="flex items-center space-x-2 flex-wrap gap-y-1">
                         <span className="font-bold text-white tracking-wide">{log.eventType}</span>
 
                         {/* Critical Severity Badge: Always rendered (unsuppressed) */}
                         {log.severity === 'Critical' && (
-                          <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-500/40 shadow-[0_0_8px_rgba(244,63,94,0.3)] animate-pulse">
+                          <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-500/40 shadow-[0_0_8px_rgba(244,63,94,0.3)] animate-pulse">
                             <AlertOctagon className="w-3 h-3 text-rose-400 shrink-0" />
                             <span>Critical</span>
                           </span>
@@ -978,14 +978,14 @@ export const ConnectivityDetailCard: React.FC<ConnectivityDetailCardProps> = ({
                         {log.severity === 'Warning' && (
                           isAlertsMuted ? (
                             <span
-                              className="inline-flex items-center space-x-1 px-1.5 py-0.5 rounded text-[9px] font-mono text-slate-500 border border-slate-800 bg-slate-900/60"
+                              className="inline-flex items-center space-x-1 px-1.5 py-0.5 rounded text-xs font-mono text-slate-500 border border-slate-800 bg-slate-900/60"
                               title="Non-critical Warning badge suppressed by Mute Alerts to reduce fatigue"
                             >
                               <BellOff className="w-2.5 h-2.5 text-slate-500 shrink-0" />
                               <span className="italic">Warning (Suppressed)</span>
                             </span>
                           ) : (
-                            <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/40 shadow-[0_0_8px_rgba(245,158,11,0.25)]">
+                            <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/40 shadow-[0_0_8px_rgba(245,158,11,0.25)]">
                               <AlertTriangle className="w-3 h-3 text-amber-400 shrink-0" />
                               <span>Warning</span>
                             </span>
@@ -996,26 +996,26 @@ export const ConnectivityDetailCard: React.FC<ConnectivityDetailCardProps> = ({
                         {log.severity === 'Info' && (
                           isAlertsMuted ? (
                             <span
-                              className="inline-flex items-center space-x-1 px-1.5 py-0.5 rounded text-[9px] font-mono text-slate-500 border border-slate-800 bg-slate-900/60"
+                              className="inline-flex items-center space-x-1 px-1.5 py-0.5 rounded text-xs font-mono text-slate-500 border border-slate-800 bg-slate-900/60"
                               title="Non-critical Info badge suppressed by Mute Alerts to reduce fatigue"
                             >
                               <BellOff className="w-2.5 h-2.5 text-slate-500 shrink-0" />
                               <span className="italic">Info (Suppressed)</span>
                             </span>
                           ) : (
-                            <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-sky-500/20 text-sky-300 border border-sky-500/40 shadow-[0_0_8px_rgba(56,189,248,0.2)]">
+                            <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-sky-500/20 text-sky-300 border border-sky-500/40 shadow-[0_0_8px_rgba(56,189,248,0.2)]">
                               <Info className="w-3 h-3 text-sky-400 shrink-0" />
                               <span>Info</span>
                             </span>
                           )
                         )}
 
-                        <span className="text-[9px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700 font-mono">
+                        <span className="text-xs px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700 font-mono">
                           {log.jurisdictionTag}
                         </span>
                       </div>
 
-                      <div className="flex items-center space-x-1 text-slate-400 text-[10px] shrink-0">
+                      <div className="flex items-center space-x-1 text-slate-400 text-xs shrink-0">
                         <Clock className="w-3 h-3 text-slate-500" />
                         <span>{log.displayTime}</span>
                       </div>
@@ -1023,7 +1023,7 @@ export const ConnectivityDetailCard: React.FC<ConnectivityDetailCardProps> = ({
 
                     <p className="text-xs text-slate-300 leading-relaxed font-sans">{log.summary}</p>
 
-                    <div className="flex items-center justify-between text-[9px] font-mono text-slate-500 pt-1 border-t border-slate-900">
+                    <div className="flex items-center justify-between text-xs font-mono text-slate-500 pt-1 border-t border-slate-900">
                       <span>Actor: {log.actorOrSystem}</span>
                       <span className="text-indigo-400 font-mono">Ledger Hash: {log.wormHashSnippet}</span>
                     </div>
@@ -1038,11 +1038,11 @@ export const ConnectivityDetailCard: React.FC<ConnectivityDetailCardProps> = ({
             <div className="space-y-3 animate-in fade-in duration-150">
               <div className="flex items-center justify-between text-xs font-mono pb-1 border-b border-slate-800">
                 <div className="flex items-center space-x-2">
-                  <span className="text-slate-400 text-[10px] uppercase font-bold">
+                  <span className="text-slate-400 text-xs uppercase font-bold">
                     Regional Threat Detections ({nodeThreatEvents.length})
                   </span>
                   {isAlertsMuted && (
-                    <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 border border-amber-500/30 text-[9px] font-mono flex items-center space-x-1">
+                    <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 border border-amber-500/30 text-xs font-mono flex items-center space-x-1">
                       <BellOff className="w-2.5 h-2.5" />
                       <span>Muted</span>
                     </span>
@@ -1052,7 +1052,7 @@ export const ConnectivityDetailCard: React.FC<ConnectivityDetailCardProps> = ({
                   <button
                     type="button"
                     onClick={onOpenThreatTimeline}
-                    className="text-[10px] text-indigo-400 hover:text-indigo-300 font-bold transition flex items-center space-x-1 cursor-pointer"
+                    className="text-xs text-indigo-400 hover:text-indigo-300 font-bold transition flex items-center space-x-1 cursor-pointer"
                   >
                     <span>Open SOC-2 Timeline</span>
                     <ArrowUpRight className="w-3 h-3" />
@@ -1065,14 +1065,14 @@ export const ConnectivityDetailCard: React.FC<ConnectivityDetailCardProps> = ({
                 <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-amber-950/25 border border-amber-500/30 text-amber-200 text-xs font-mono">
                   <div className="flex items-center space-x-2">
                     <BellOff className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                    <span className="text-[11px] leading-snug">
+                    <span className="text-xs leading-snug">
                       <strong className="text-amber-300">Alert Fatigue Guard Active:</strong> Non-critical threat badges (High &amp; Medium) are suppressed. Critical threats remain active.
                     </span>
                   </div>
                   <button
                     type="button"
                     onClick={handleToggleMuteAlerts}
-                    className="text-[10px] font-bold text-amber-300 underline hover:text-white cursor-pointer shrink-0 ml-2"
+                    className="text-xs font-bold text-amber-300 underline hover:text-white cursor-pointer shrink-0 ml-2"
                   >
                     Unmute
                   </button>
@@ -1104,13 +1104,13 @@ export const ConnectivityDetailCard: React.FC<ConnectivityDetailCardProps> = ({
                         <div>
                           <div className="flex items-center space-x-2">
                             {evt.severity === 'CRITICAL' ? (
-                              <span className="text-[9px] px-2 py-0.5 rounded font-mono font-bold uppercase border bg-rose-500/20 text-rose-300 border-rose-500/40 shadow-[0_0_8px_rgba(244,63,94,0.3)] animate-pulse flex items-center space-x-1">
+                              <span className="text-xs px-2 py-0.5 rounded font-mono font-bold uppercase border bg-rose-500/20 text-rose-300 border-rose-500/40 shadow-[0_0_8px_rgba(244,63,94,0.3)] animate-pulse flex items-center space-x-1">
                                 <AlertOctagon className="w-3 h-3 text-rose-400 shrink-0" />
                                 <span>CRITICAL</span>
                               </span>
                             ) : isAlertsMuted ? (
                               <span
-                                className="text-[9px] px-1.5 py-0.5 rounded font-mono text-slate-500 border border-slate-800 bg-slate-900/60 flex items-center space-x-1"
+                                className="text-xs px-1.5 py-0.5 rounded font-mono text-slate-500 border border-slate-800 bg-slate-900/60 flex items-center space-x-1"
                                 title={`Non-critical ${evt.severity} badge suppressed by Mute Alerts to reduce fatigue`}
                               >
                                 <BellOff className="w-2.5 h-2.5 text-slate-500 shrink-0" />
@@ -1118,7 +1118,7 @@ export const ConnectivityDetailCard: React.FC<ConnectivityDetailCardProps> = ({
                               </span>
                             ) : (
                               <span
-                                className={`text-[9px] px-2 py-0.5 rounded font-mono font-bold uppercase border ${
+                                className={`text-xs px-2 py-0.5 rounded font-mono font-bold uppercase border ${
                                   evt.severity === 'HIGH'
                                     ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
                                     : 'bg-yellow-500/20 text-yellow-300 border-yellow-500/40'
@@ -1129,19 +1129,19 @@ export const ConnectivityDetailCard: React.FC<ConnectivityDetailCardProps> = ({
                             )}
                             <span className="text-xs font-bold text-white">{evt.threatTitle}</span>
                           </div>
-                          <p className="text-[11px] text-slate-400 font-mono mt-0.5">
+                          <p className="text-xs text-slate-400 font-mono mt-0.5">
                             {evt.threatCategory} • {evt.timeAgo}
                           </p>
                         </div>
 
-                        <span className="text-[9px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono shrink-0">
+                        <span className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono shrink-0">
                           {evt.mitigationStatus.replace('_', ' ')}
                         </span>
                       </div>
 
                       <p className="text-xs text-slate-300 leading-relaxed font-sans">{evt.description}</p>
 
-                      <div className="p-2 rounded-lg bg-black/60 font-mono text-[9px] text-slate-400 space-y-0.5 border border-slate-900">
+                      <div className="p-2 rounded-lg bg-black/60 font-mono text-xs text-slate-400 space-y-0.5 border border-slate-900">
                         <div>Target Vector: {evt.targetVector}</div>
                         <div>Compliance: {evt.complianceImpact}</div>
                       </div>
@@ -1157,7 +1157,7 @@ export const ConnectivityDetailCard: React.FC<ConnectivityDetailCardProps> = ({
         <div className="p-3.5 sm:p-4 border-t border-slate-800 bg-slate-950/80 flex items-center justify-between text-xs font-mono text-slate-400">
           <div className="flex items-center space-x-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-[11px] text-slate-300">Continuous Audit Stream Active</span>
+            <span className="text-xs text-slate-300">Continuous Audit Stream Active</span>
           </div>
 
           <button

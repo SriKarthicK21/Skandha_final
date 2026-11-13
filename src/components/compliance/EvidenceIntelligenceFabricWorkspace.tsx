@@ -263,7 +263,7 @@ export const EvidenceIntelligenceFabricWorkspace: React.FC<Props> = ({
               <Icon className="w-3.5 h-3.5" />
               {tab.label}
               {tab.badge !== undefined && tab.badge > 0 && (
-                <span className="px-1.5 py-0.2 text-[10px] rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/30">
+                <span className="px-1.5 py-0.2 text-xs rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/30">
                   {tab.badge}
                 </span>
               )}
@@ -371,10 +371,10 @@ export const EvidenceIntelligenceFabricWorkspace: React.FC<Props> = ({
                             <span className="text-xs font-mono font-bold text-indigo-400">
                               {ev.id}
                             </span>
-                            <span className="px-2 py-0.5 text-[10px] font-mono rounded bg-slate-800 text-slate-300">
+                            <span className="px-2 py-0.5 text-xs font-mono rounded bg-slate-800 text-slate-300">
                               {ev.evidenceCategory}
                             </span>
-                            <span className="px-2 py-0.5 text-[10px] font-mono rounded bg-emerald-950 text-emerald-400 border border-emerald-500/30">
+                            <span className="px-2 py-0.5 text-xs font-mono rounded bg-emerald-950 text-emerald-400 border border-emerald-500/30">
                               {ev.freshnessStatus}
                             </span>
                           </div>
@@ -382,13 +382,13 @@ export const EvidenceIntelligenceFabricWorkspace: React.FC<Props> = ({
                           <p className="text-xs text-slate-400 mt-0.5 line-clamp-1">{ev.description}</p>
                         </div>
                         <div className="text-right whitespace-nowrap">
-                          <span className="text-[10px] font-mono text-slate-400">
+                          <span className="text-xs font-mono text-slate-400">
                             SHA-256: {ev.contentHash.substring(0, 8)}...
                           </span>
                         </div>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-2 mt-3 pt-2 border-t border-slate-800/60 text-[11px] text-slate-400">
+                      <div className="flex flex-wrap items-center gap-2 mt-3 pt-2 border-t border-slate-800/60 text-xs text-slate-400">
                         <span>Source: <strong className="text-slate-200">{ev.sourceSystem}</strong></span>
                         <span>•</span>
                         <span>Controls: <strong className="text-slate-200">{ev.controlIds.join(', ')}</strong></span>
@@ -431,13 +431,13 @@ export const EvidenceIntelligenceFabricWorkspace: React.FC<Props> = ({
 
                   {copilotResponse && (
                     <div className="mt-4 p-3 rounded-lg bg-slate-950 border border-indigo-500/30 space-y-2">
-                      <div className="flex items-center justify-between text-[10px] font-mono text-indigo-300">
+                      <div className="flex items-center justify-between text-xs font-mono text-indigo-300">
                         <span>PROVENANCE: {copilotResponse.provenance}</span>
                         <span>{copilotResponse.groundedEvidenceIds.length} Sources Grounded</span>
                       </div>
                       <p className="text-xs text-slate-200">{copilotResponse.answer}</p>
                       {copilotResponse.recommendedActions.length > 0 && (
-                        <div className="pt-2 border-t border-slate-800 text-[11px] text-amber-300">
+                        <div className="pt-2 border-t border-slate-800 text-xs text-amber-300">
                           <strong>Action:</strong> {copilotResponse.recommendedActions[0]}
                         </div>
                       )}
@@ -445,7 +445,7 @@ export const EvidenceIntelligenceFabricWorkspace: React.FC<Props> = ({
                   )}
                 </div>
 
-                <div className="p-3 rounded-lg bg-slate-950/60 border border-slate-800 text-[11px] text-slate-400">
+                <div className="p-3 rounded-lg bg-slate-950/60 border border-slate-800 text-xs text-slate-400">
                   <div className="flex items-center gap-1.5 text-emerald-400 font-semibold mb-1">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     Zero-Hallucination Safe
@@ -480,7 +480,7 @@ export const EvidenceIntelligenceFabricWorkspace: React.FC<Props> = ({
 
             <div className="overflow-x-auto rounded-xl border border-slate-800 bg-slate-900">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-950 text-slate-400 uppercase tracking-wider text-[10px] border-b border-slate-800">
+                <thead className="bg-slate-950 text-slate-400 uppercase tracking-wider text-xs border-b border-slate-800">
                   <tr>
                     <th className="p-3">Evidence ID & Title</th>
                     <th className="p-3">Category & Type</th>
@@ -499,28 +499,28 @@ export const EvidenceIntelligenceFabricWorkspace: React.FC<Props> = ({
                         <div className="text-slate-200 mt-0.5">{e.title}</div>
                       </td>
                       <td className="p-3">
-                        <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300">
+                        <span className="px-2 py-0.5 rounded text-xs font-mono bg-slate-800 text-slate-300">
                           {e.evidenceCategory}
                         </span>
-                        <div className="text-[10px] text-slate-400 mt-1">{e.evidenceType}</div>
+                        <div className="text-xs text-slate-400 mt-1">{e.evidenceType}</div>
                       </td>
                       <td className="p-3">
                         <div className="font-semibold text-slate-200">{e.sourceSystem}</div>
-                        <div className="text-[10px] text-slate-400">{e.collectionMethod}</div>
+                        <div className="text-xs text-slate-400">{e.collectionMethod}</div>
                       </td>
                       <td className="p-3">
-                        <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-950 text-emerald-400 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded text-xs font-mono bg-emerald-950 text-emerald-400 border border-emerald-500/30">
                           {e.freshnessStatus}
                         </span>
-                        <div className="text-[10px] text-slate-400 mt-0.5">Max {e.expectedMaxAgeHours}h</div>
+                        <div className="text-xs text-slate-400 mt-0.5">Max {e.expectedMaxAgeHours}h</div>
                       </td>
-                      <td className="p-3 font-mono text-[10px] text-slate-400">
+                      <td className="p-3 font-mono text-xs text-slate-400">
                         {e.contentHash.substring(0, 12)}...
                       </td>
                       <td className="p-3">
                         <div className="flex flex-wrap gap-1">
                           {e.controlIds.map(cid => (
-                            <span key={cid} className="px-1.5 py-0.5 rounded text-[10px] bg-indigo-950 text-indigo-300 border border-indigo-500/30">
+                            <span key={cid} className="px-1.5 py-0.5 rounded text-xs bg-indigo-950 text-indigo-300 border border-indigo-500/30">
                               {cid}
                             </span>
                           ))}
@@ -532,7 +532,7 @@ export const EvidenceIntelligenceFabricWorkspace: React.FC<Props> = ({
                             setSelectedEvidenceId(e.id);
                             setActiveTab('LINEAGE');
                           }}
-                          className="px-2.5 py-1 text-[11px] font-medium rounded bg-indigo-600/20 hover:bg-indigo-600/40 text-indigo-300 border border-indigo-500/40 transition"
+                          className="px-2.5 py-1 text-xs font-medium rounded bg-indigo-600/20 hover:bg-indigo-600/40 text-indigo-300 border border-indigo-500/40 transition"
                         >
                           View Lineage
                         </button>
@@ -571,17 +571,17 @@ export const EvidenceIntelligenceFabricWorkspace: React.FC<Props> = ({
                     className="p-3.5 rounded-lg bg-slate-950 border border-slate-800 flex flex-col justify-between space-y-2 relative"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-500/30">
+                      <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-500/30">
                         {node.type}
                       </span>
-                      <span className="text-[10px] font-mono text-emerald-400">
+                      <span className="text-xs font-mono text-emerald-400">
                         {node.status}
                       </span>
                     </div>
                     <div className="text-xs font-semibold text-white">
                       {node.label}
                     </div>
-                    <div className="text-[10px] font-mono text-slate-500">
+                    <div className="text-xs font-mono text-slate-500">
                       {new Date(node.timestamp).toLocaleTimeString()}
                     </div>
                   </div>
@@ -621,7 +621,7 @@ export const EvidenceIntelligenceFabricWorkspace: React.FC<Props> = ({
                 <div key={conf.id} className="p-5 rounded-xl bg-slate-900 border border-amber-500/30 space-y-3">
                   <div className="flex items-start justify-between">
                     <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 text-[10px] font-mono rounded bg-rose-950 text-rose-400 border border-rose-500/30">
+                      <span className="px-2 py-0.5 text-xs font-mono rounded bg-rose-950 text-rose-400 border border-rose-500/30">
                         {conf.severity}
                       </span>
                       <h4 className="text-sm font-bold text-white">{conf.title}</h4>
@@ -633,11 +633,11 @@ export const EvidenceIntelligenceFabricWorkspace: React.FC<Props> = ({
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
                     <div className="p-3 rounded-lg bg-slate-950 border border-slate-800">
-                      <span className="text-[10px] font-mono text-indigo-400 uppercase">Design Effectiveness (Policy)</span>
+                      <span className="text-xs font-mono text-indigo-400 uppercase">Design Effectiveness (Policy)</span>
                       <p className="text-xs text-slate-200 mt-1">{conf.designEvidenceSummary}</p>
                     </div>
                     <div className="p-3 rounded-lg bg-slate-950 border border-slate-800">
-                      <span className="text-[10px] font-mono text-rose-400 uppercase">Operating Telemetry (Drift)</span>
+                      <span className="text-xs font-mono text-rose-400 uppercase">Operating Telemetry (Drift)</span>
                       <p className="text-xs text-slate-200 mt-1">{conf.operatingEvidenceSummary}</p>
                     </div>
                   </div>
@@ -684,7 +684,7 @@ export const EvidenceIntelligenceFabricWorkspace: React.FC<Props> = ({
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-mono font-bold text-emerald-400">{pkg.packageCode}</span>
-                        <span className="px-2 py-0.5 text-[10px] font-mono rounded bg-emerald-950 text-emerald-300 border border-emerald-500/40">
+                        <span className="px-2 py-0.5 text-xs font-mono rounded bg-emerald-950 text-emerald-300 border border-emerald-500/40">
                           {pkg.packageStatus}
                         </span>
                       </div>

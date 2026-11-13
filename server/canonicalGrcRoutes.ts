@@ -1,3 +1,4 @@
+import { resolveTenantId, resolveActor } from './lib/requestIdentity.js';
 import { Router, Request, Response } from 'express';
 import { complianceProgramService } from '../src/services/canonical/ComplianceProgramService.js';
 import { controlTestingService } from '../src/services/canonical/ControlTestingService.js';
@@ -174,10 +175,18 @@ canonicalGrcRouter.get('/evidence/assertions/:id/traceability', (req: Request, r
 
 canonicalGrcRouter.post('/evidence/upload-secure', denyExternalAuditors, denyExecutiveViewerMutations, requirePerm(PERMISSIONS.EVIDENCE_UPLOAD), async (req: Request, res: Response) => {
   try {
-    const { fileName, fileBase64, mimeType, tenantId = 'tenant-acme-corp', userId = 'admin-user' } = req.body;
+    const { fileName, fileBase64, mimeType } = req.body;
     if (!fileName || !fileBase64) {
       return res.status(400).json({ success: false, error: 'Missing fileName or fileBase64' });
     }
+    // Tenant and uploader come from the verified token only (finding F-03). The body's
+    // tenantId/userId are ignored when signed in; without sign-in (local dev) they are
+    // accepted only if they are safe identifiers.
+    const tenantId = resolveTenantId(req, () => req.body.tenantId || 'tenant-acme-corp');
+    if (!tenantId) {
+      return res.status(400).json({ success: false, error: 'Invalid tenant identifier' });
+    }
+    const userId = resolveActor(req, () => (typeof req.body.userId === 'string' ? req.body.userId : 'admin-user'));
 
     const buffer = Buffer.from(fileBase64, 'base64');
     const result = await secureEvidenceService.uploadEvidence(
@@ -197,8 +206,11 @@ canonicalGrcRouter.post('/evidence/upload-secure', denyExternalAuditors, denyExe
 // ============================================================================
 // 5. UNIVERSAL WORKFLOW ENGINE
 // ============================================================================
-canonicalGrcRouter.get('/workflows/tasks', (_req: Request, res: Response) => {
-  const tasks = universalWorkflowService.getAllTasks();
+canonicalGrcRouter.get('/workflows/tasks', (req: Request, res: Response) => {
+  // Only the caller's own tenant's tasks (finding F-11).
+  const tenantId = req.tenantContext?.tenantId;
+  const all = universalWorkflowService.getAllTasks();
+  const tasks = tenantId ? all.filter((t: any) => t.tenantId === tenantId) : all;
   res.json({ success: true, count: tasks.length, data: tasks });
 });
 

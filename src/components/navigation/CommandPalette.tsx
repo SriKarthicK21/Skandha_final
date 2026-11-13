@@ -1204,7 +1204,7 @@ export const CommandPalette: React.FC<{ isOpen: boolean; onClose: () => void }> 
             onKeyDown={handleKeyDown}
             className="w-full bg-transparent text-slate-100 placeholder-slate-500 text-sm focus:outline-none"
           />
-          <kbd className="hidden sm:inline-flex items-center space-x-1 px-2 py-0.5 text-[10px] font-mono font-medium text-slate-400 bg-slate-800 border border-slate-700 rounded-md">
+          <kbd className="hidden sm:inline-flex items-center space-x-1 px-2 py-0.5 text-xs font-mono font-medium text-slate-400 bg-slate-800 border border-slate-700 rounded-md">
             ESC
           </kbd>
         </div>
@@ -1249,7 +1249,7 @@ export const CommandPalette: React.FC<{ isOpen: boolean; onClose: () => void }> 
                         </span>
                         {item.badge && (
                           <span
-                            className={`text-[9px] font-semibold px-1.5 py-0.2 rounded font-mono ${
+                            className={`text-xs font-semibold px-1.5 py-0.2 rounded font-mono ${
                               isSelected
                                 ? 'bg-white/20 text-white'
                                 : 'bg-slate-800 text-blue-400 border border-blue-500/20'
@@ -1261,7 +1261,7 @@ export const CommandPalette: React.FC<{ isOpen: boolean; onClose: () => void }> 
                       </div>
                       {item.subtitle && (
                         <p
-                          className={`text-[11px] truncate mt-0.5 ${
+                          className={`text-xs truncate mt-0.5 ${
                             isSelected ? 'text-blue-100' : 'text-slate-400'
                           }`}
                         >
@@ -1271,7 +1271,7 @@ export const CommandPalette: React.FC<{ isOpen: boolean; onClose: () => void }> 
                     </div>
                   </div>
 
-                  <div className="flex items-center space-x-2 shrink-0 text-[10px]">
+                  <div className="flex items-center space-x-2 shrink-0 text-xs">
                     <span
                       className={`px-1.5 py-0.5 rounded font-mono uppercase tracking-wider ${
                         isSelected ? 'bg-white/20 text-white' : 'bg-slate-800 text-slate-400'
@@ -1292,15 +1292,15 @@ export const CommandPalette: React.FC<{ isOpen: boolean; onClose: () => void }> 
         </div>
 
         {/* Footer info & shortcut tips */}
-        <div className="px-4 py-2 bg-slate-950/80 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+        <div className="px-4 py-2 bg-slate-950/80 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
           <div className="flex items-center space-x-3">
             <span className="flex items-center space-x-1">
-              <kbd className="px-1.5 py-0.5 bg-slate-800 rounded text-[9px] font-mono text-slate-300 border border-slate-700">↑</kbd>
-              <kbd className="px-1.5 py-0.5 bg-slate-800 rounded text-[9px] font-mono text-slate-300 border border-slate-700">↓</kbd>
+              <kbd className="px-1.5 py-0.5 bg-slate-800 rounded text-xs font-mono text-slate-300 border border-slate-700">↑</kbd>
+              <kbd className="px-1.5 py-0.5 bg-slate-800 rounded text-xs font-mono text-slate-300 border border-slate-700">↓</kbd>
               <span>to navigate</span>
             </span>
             <span className="flex items-center space-x-1">
-              <kbd className="px-1.5 py-0.5 bg-slate-800 rounded text-[9px] font-mono text-slate-300 border border-slate-700">↵</kbd>
+              <kbd className="px-1.5 py-0.5 bg-slate-800 rounded text-xs font-mono text-slate-300 border border-slate-700">↵</kbd>
               <span>to select</span>
             </span>
           </div>

@@ -173,7 +173,7 @@ export const FrameworkComplianceCard: React.FC<FrameworkComplianceCardProps> = (
                 {display.title}
               </h4>
               <p
-                className="text-[11px] font-mono leading-tight mt-0.5 truncate text-[var(--skanda-text-secondary)] font-medium"
+                className="text-xs font-mono leading-tight mt-0.5 truncate text-[var(--skanda-text-secondary)] font-medium"
                 title={framework.standardVersion}
               >
                 {display.edition}
@@ -183,7 +183,7 @@ export const FrameworkComplianceCard: React.FC<FrameworkComplianceCardProps> = (
 
           {/* Compact Authority / Scope Badge */}
           <span
-            className={`text-[10px] font-mono px-2 py-0.5 rounded-md shrink-0 border font-semibold whitespace-nowrap ${
+            className={`text-xs font-mono px-2 py-0.5 rounded-md shrink-0 border font-semibold whitespace-nowrap ${
               theme === 'light'
                 ? 'bg-slate-100 text-slate-700 border-slate-200 shadow-2xs'
                 : 'bg-slate-950 text-slate-300 border-slate-800'
@@ -219,7 +219,7 @@ export const FrameworkComplianceCard: React.FC<FrameworkComplianceCardProps> = (
                     {currentScore.toFixed(1)}%
                   </span>
                   <span
-                    className="text-[11px] font-mono uppercase font-semibold text-[var(--skanda-text-secondary)]"
+                    className="text-xs font-mono uppercase font-semibold text-[var(--skanda-text-secondary)]"
                   >
                     score
                   </span>
@@ -268,7 +268,7 @@ export const FrameworkComplianceCard: React.FC<FrameworkComplianceCardProps> = (
 
         {/* Visual Progress Bar with Baseline Metadata Row */}
         <div className="mt-2.5 space-y-1">
-          <div className="flex items-center justify-between text-[10px] font-mono">
+          <div className="flex items-center justify-between text-xs font-mono">
             <span
               className="truncate max-w-[155px] text-[var(--skanda-text-secondary)]"
               title={`Previous Audit Baseline (${selectedPeriod.shortLabel}): ${previousScore.toFixed(1)}%`}
@@ -319,10 +319,10 @@ export const FrameworkComplianceCard: React.FC<FrameworkComplianceCardProps> = (
 
         {/* Secondary Sub-metrics Grid (3 crisp columns) */}
         <div
-          className="grid grid-cols-3 gap-1.5 mt-3 pt-2.5 border-t border-[var(--skanda-border)] text-[11px]"
+          className="grid grid-cols-3 gap-1.5 mt-3 pt-2.5 border-t border-[var(--skanda-border)] text-xs"
         >
           <div className="min-w-0">
-            <span className="text-[10px] block font-medium truncate text-[var(--skanda-text-secondary)]">Controls</span>
+            <span className="text-xs block font-medium truncate text-[var(--skanda-text-secondary)]">Controls</span>
             <span
               className="font-mono font-bold truncate block text-[var(--skanda-text-primary)]"
             >
@@ -330,7 +330,7 @@ export const FrameworkComplianceCard: React.FC<FrameworkComplianceCardProps> = (
             </span>
           </div>
           <div className="min-w-0">
-            <span className="text-[10px] block font-medium truncate text-[var(--skanda-text-secondary)]">Evidence</span>
+            <span className="text-xs block font-medium truncate text-[var(--skanda-text-secondary)]">Evidence</span>
             <span
               className="font-mono font-bold truncate block text-[var(--skanda-text-primary)]"
             >
@@ -338,7 +338,7 @@ export const FrameworkComplianceCard: React.FC<FrameworkComplianceCardProps> = (
             </span>
           </div>
           <div className="min-w-0">
-            <span className="text-[10px] block font-medium truncate text-[var(--skanda-text-secondary)]">Findings</span>
+            <span className="text-xs block font-medium truncate text-[var(--skanda-text-secondary)]">Findings</span>
             <span
               className={`font-mono font-bold flex items-center space-x-0.5 truncate ${
                 framework.openFindings === 0
@@ -365,7 +365,7 @@ export const FrameworkComplianceCard: React.FC<FrameworkComplianceCardProps> = (
             }`}
           />
           <span
-            className="text-[11px] font-semibold truncate text-[var(--skanda-text-secondary)]"
+            className="text-xs font-semibold truncate text-[var(--skanda-text-secondary)]"
             title={framework.status}
           >
             {display.statusShort}
@@ -378,7 +378,7 @@ export const FrameworkComplianceCard: React.FC<FrameworkComplianceCardProps> = (
               e.stopPropagation();
               onNavigateModule(framework.targetModuleId);
             }}
-            className={`px-2 py-1 rounded-lg border transition flex items-center space-x-1 text-[11px] font-semibold shrink-0 cursor-pointer ${
+            className={`px-2 py-1 rounded-lg border transition flex items-center space-x-1 text-xs font-semibold shrink-0 cursor-pointer ${
               theme === 'light'
                 ? 'bg-slate-50 hover:bg-indigo-50 text-indigo-700 border-slate-200 hover:border-indigo-300'
                 : 'bg-slate-950 hover:bg-indigo-950/50 text-indigo-300 border-slate-800 hover:border-indigo-500/50'

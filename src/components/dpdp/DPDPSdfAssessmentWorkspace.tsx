@@ -129,7 +129,7 @@ export const DPDPSdfAssessmentWorkspace: React.FC<DPDPSdfAssessmentWorkspaceProp
                 {assessment.isDesignatedSdf ? 'DESIGNATED SDF' : 'NON-SDF STANDARD FIDUCIARY'}
               </span>
               <span className="text-xs text-slate-400 font-mono">ID: {assessment.id}</span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300 border border-slate-700">
+              <span className="px-2 py-0.5 rounded text-xs font-mono bg-slate-800 text-slate-300 border border-slate-700">
                 {assessment.approvalStatus}
               </span>
             </div>
@@ -143,7 +143,7 @@ export const DPDPSdfAssessmentWorkspace: React.FC<DPDPSdfAssessmentWorkspaceProp
             <div className="bg-slate-950 p-3.5 rounded-2xl border border-slate-800 space-y-1 text-xs">
               <div className="text-slate-400">Assessed by: <span className="text-white font-semibold">{assessment.evaluatedBy}</span></div>
               <div className="text-slate-400">Resident DPO: <span className="text-emerald-400 font-semibold">{assessment.dpoName}</span></div>
-              <div className="text-slate-400 font-mono text-[11px]">Assessment Date: {assessment.assessmentDate}</div>
+              <div className="text-slate-400 font-mono text-xs">Assessment Date: {assessment.assessmentDate}</div>
             </div>
           </div>
         </div>
@@ -164,12 +164,12 @@ export const DPDPSdfAssessmentWorkspace: React.FC<DPDPSdfAssessmentWorkspaceProp
             <div key={idx} className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1.5">
               <div className="flex items-center justify-between">
                 <div className="text-xs font-semibold text-slate-400">{idx + 1}. {f.factor}</div>
-                <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold ${f.thresholdTriggered ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'}`}>
+                <span className={`px-2 py-0.5 rounded text-xs font-mono font-bold ${f.thresholdTriggered ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'}`}>
                   Score: {f.evaluatedScore}/5
                 </span>
               </div>
               <div className="text-xs text-slate-200 leading-snug">{f.rationale}</div>
-              <div className="text-[10px] text-indigo-400 font-mono pt-1">Evidence: {f.evidenceId}</div>
+              <div className="text-xs text-indigo-400 font-mono pt-1">Evidence: {f.evidenceId}</div>
             </div>
           ))}
         </div>
@@ -190,11 +190,11 @@ export const DPDPSdfAssessmentWorkspace: React.FC<DPDPSdfAssessmentWorkspaceProp
             >
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                  <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
                     {ob.section}
                   </span>
                   <span
-                    className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                    className={`px-2 py-0.5 rounded-full text-xs font-bold border ${
                       ob.status === 'COMPLIANT'
                         ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                         : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
@@ -211,7 +211,7 @@ export const DPDPSdfAssessmentWorkspace: React.FC<DPDPSdfAssessmentWorkspaceProp
                 <span className="text-slate-500 font-mono">
                   Evidence: <span className="text-indigo-400">{ob.evidenceId || 'N/A'}</span>
                 </span>
-                <span className="text-emerald-400 font-semibold flex items-center gap-1 text-[11px]">
+                <span className="text-emerald-400 font-semibold flex items-center gap-1 text-xs">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>Audited</span>
                 </span>
@@ -233,22 +233,22 @@ export const DPDPSdfAssessmentWorkspace: React.FC<DPDPSdfAssessmentWorkspaceProp
           <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
             <div className="text-slate-400">Designated DPO</div>
             <div className="font-bold text-white text-sm mt-0.5">{assessment.dpoName}</div>
-            <div className="text-slate-500 text-[11px]">Chief Privacy Officer & DPO</div>
+            <div className="text-slate-500 text-xs">Chief Privacy Officer & DPO</div>
           </div>
           <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
             <div className="text-slate-400">Physical Location (India Based)</div>
             <div className="font-bold text-white text-sm mt-0.5">Bengaluru & Mumbai, India</div>
-            <div className="text-emerald-400 text-[11px] font-semibold">✓ In-Jurisdiction Resident</div>
+            <div className="text-emerald-400 text-xs font-semibold">✓ In-Jurisdiction Resident</div>
           </div>
           <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
             <div className="text-slate-400">Contact & Redressal</div>
             <div className="font-mono text-indigo-300 text-xs mt-0.5">dpo@skanda-enterprisegrc.com</div>
-            <div className="text-slate-500 text-[11px]">+91 (80) 4122-9080</div>
+            <div className="text-slate-500 text-xs">+91 (80) 4122-9080</div>
           </div>
           <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
             <div className="text-slate-400">Appointment Evidence</div>
             <div className="font-mono text-emerald-400 text-xs mt-0.5">ev_sdf_dpo_resolution</div>
-            <div className="text-slate-500 text-[11px]">Board Resolution Attached</div>
+            <div className="text-slate-500 text-xs">Board Resolution Attached</div>
           </div>
         </div>
       </div>

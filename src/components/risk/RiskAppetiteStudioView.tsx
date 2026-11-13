@@ -114,28 +114,28 @@ export const RiskAppetiteStudioView: React.FC<RiskAppetiteStudioProps> = ({
               <div className="flex items-center justify-between">
                 <h4 className="text-xs font-bold text-white line-clamp-1">{dim.dimension}</h4>
                 {hasBreach ? (
-                  <span className="text-[10px] font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20 flex items-center gap-1">
+                  <span className="text-xs font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20 flex items-center gap-1">
                     <AlertTriangle className="w-3 h-3" /> Breach
                   </span>
                 ) : (
-                  <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 flex items-center gap-1">
+                  <span className="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 flex items-center gap-1">
                     <CheckCircle2 className="w-3 h-3" /> Nominal
                   </span>
                 )}
               </div>
 
-              <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-300">
+              <div className="grid grid-cols-2 gap-2 text-xs text-slate-300">
                 <div className="bg-slate-800/40 p-2 rounded border border-slate-700/30">
-                  <span className="text-slate-500 block text-[10px]">Appetite Limit</span>
+                  <span className="text-slate-500 block text-xs">Appetite Limit</span>
                   <strong className="font-mono text-white text-xs">{dim.maxAcceptableScore}/25 Score</strong>
                 </div>
                 <div className="bg-slate-800/40 p-2 rounded border border-slate-700/30">
-                  <span className="text-slate-500 block text-[10px]">Max Fin. Loss</span>
+                  <span className="text-slate-500 block text-xs">Max Fin. Loss</span>
                   <strong className="font-mono text-white text-xs">${(dim.maxFinancialLossUSD / 1000).toFixed(0)}K USD</strong>
                 </div>
               </div>
 
-              <div className="text-[11px] text-slate-400 pt-1 border-t border-slate-800 flex justify-between items-center">
+              <div className="text-xs text-slate-400 pt-1 border-t border-slate-800 flex justify-between items-center">
                 <span>Escalation: <strong>{dim.escalationRole}</strong></span>
                 <span>{dim.requiresBoardApproval ? 'Board Approval Required' : 'Executive Delegated'}</span>
               </div>
@@ -179,7 +179,7 @@ export const RiskAppetiteStudioView: React.FC<RiskAppetiteStudioProps> = ({
                       {risk.riskCode}
                     </span>
                     <span className="text-xs text-slate-400">{risk.category}</span>
-                    <span className="text-[10px] font-bold text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded border border-rose-500/30">
+                    <span className="text-xs font-bold text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded border border-rose-500/30">
                       Score: {risk.residualRiskScore} &gt; Appetite: {risk.riskAppetiteScore}
                     </span>
                   </div>
@@ -230,7 +230,7 @@ export const RiskAppetiteStudioView: React.FC<RiskAppetiteStudioProps> = ({
               <div className="bg-slate-800/40 p-3 rounded-lg border border-slate-700/40 space-y-1">
                 <span className="font-mono text-indigo-400 font-bold">[{selectedRiskForAcceptance.riskCode}]</span>
                 <div className="font-semibold text-white">{selectedRiskForAcceptance.title}</div>
-                <div className="text-slate-400 text-[11px]">
+                <div className="text-slate-400 text-xs">
                   Owner: {selectedRiskForAcceptance.riskOwner} | Residual Score: {selectedRiskForAcceptance.residualRiskScore}/25
                 </div>
               </div>

@@ -192,14 +192,14 @@ export const BrandGuardZipExportModal: React.FC<BrandGuardZipExportModalProps> =
             </div>
 
             <div className="flex items-center space-x-2 pt-1 flex-wrap">
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 flex items-center space-x-1">
+              <span className="text-xs font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 flex items-center space-x-1">
                 <CheckCircle2 className="w-3 h-3" />
                 <span>ISO/IEC 27037:2012</span>
               </span>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
+              <span className="text-xs font-bold px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
                 FRE RULE 902(14) SELF-AUTHENTICATING
               </span>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20">
+              <span className="text-xs font-bold px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20">
                 WIPO UDRP ¶ 4(a) & 15 U.S.C. § 1125(d) ACPA
               </span>
             </div>
@@ -220,21 +220,21 @@ export const BrandGuardZipExportModal: React.FC<BrandGuardZipExportModalProps> =
           <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800/90 space-y-3 font-mono">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-800/80 pb-3">
               <div>
-                <span className="text-[10px] text-slate-400 uppercase tracking-wider block font-sans">
+                <span className="text-xs text-slate-400 uppercase tracking-wider block font-sans">
                   {isBatch ? 'Consolidated Litigation Target' : 'Disputed Infringing Domain'}
                 </span>
                 <span className="text-sm font-bold text-white mt-0.5 block">{targetDomain}</span>
               </div>
               {!isBatch && bundle && (
                 <div className="sm:text-right">
-                  <span className="text-[10px] text-slate-400 uppercase tracking-wider block font-sans">Bundle Identifier</span>
+                  <span className="text-xs text-slate-400 uppercase tracking-wider block font-sans">Bundle Identifier</span>
                   <span className="text-xs text-amber-400 font-bold">{bundle.bundleId}</span>
                 </div>
               )}
             </div>
 
             {!isBatch && bundle && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-[11px]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs">
                 <div>
                   <span className="text-slate-500 block">SHA-256 Merkle Master Root:</span>
                   <div className="flex items-center space-x-1.5 mt-0.5">
@@ -258,7 +258,7 @@ export const BrandGuardZipExportModal: React.FC<BrandGuardZipExportModalProps> =
             )}
 
             {isBatch && (
-              <div className="text-[11px] text-slate-300">
+              <div className="text-xs text-slate-300">
                 Packaging <strong className="text-amber-300 font-bold">{bundles.length} independent domains</strong> into a structured multi-folder ZIP container with master UDRP arbitration exhibit catalog.
               </div>
             )}
@@ -278,10 +278,10 @@ export const BrandGuardZipExportModal: React.FC<BrandGuardZipExportModalProps> =
                   <Camera className="w-4 h-4 text-indigo-400" />
                   <span>1. Captured Viewport Screenshots</span>
                 </div>
-                <p className="text-[11px] text-slate-400 leading-relaxed">
+                <p className="text-xs text-slate-400 leading-relaxed">
                   High-resolution 1920x1080 PNG rendered with embedded evidentiary watermark stamp (RFC 3161 timestamp, egress IP, SHA-256 hash) and rendering metadata.
                 </p>
-                <div className="text-[10px] font-mono text-slate-500 pt-1">
+                <div className="text-xs font-mono text-slate-500 pt-1">
                   Path: /screenshots/evidence_screenshot_fullpage.png
                 </div>
               </div>
@@ -292,10 +292,10 @@ export const BrandGuardZipExportModal: React.FC<BrandGuardZipExportModalProps> =
                   <Network className="w-4 h-4 text-indigo-400" />
                   <span>2. Full HTTP Archive (HAR v1.2)</span>
                 </div>
-                <p className="text-[11px] text-slate-400 leading-relaxed">
+                <p className="text-xs text-slate-400 leading-relaxed">
                   Standard HAR archive containing all HTTP/2 socket requests, headers, cookies, timings, and dedicated credential harvest POST exfiltration analysis.
                 </p>
-                <div className="text-[10px] font-mono text-slate-500 pt-1">
+                <div className="text-xs font-mono text-slate-500 pt-1">
                   Path: /network_har/network_traffic_capture.har
                 </div>
               </div>
@@ -306,10 +306,10 @@ export const BrandGuardZipExportModal: React.FC<BrandGuardZipExportModalProps> =
                   <Globe className="w-4 h-4 text-indigo-400" />
                   <span>3. Authoritative DNS Records</span>
                 </div>
-                <p className="text-[11px] text-slate-400 leading-relaxed">
+                <p className="text-xs text-slate-400 leading-relaxed">
                   RFC 1035 BIND 9 zone configuration file, recursive root-to-leaf query delegation tree, DNSSEC status, and tabular CSV for judicial workpapers.
                 </p>
-                <div className="text-[10px] font-mono text-slate-500 pt-1">
+                <div className="text-xs font-mono text-slate-500 pt-1">
                   Path: /dns_records/authoritative_zone_file.bind
                 </div>
               </div>
@@ -320,10 +320,10 @@ export const BrandGuardZipExportModal: React.FC<BrandGuardZipExportModalProps> =
                   <Scale className="w-4 h-4 text-amber-400" />
                   <span>4. UDRP & ACPA Legal Pleadings</span>
                 </div>
-                <p className="text-[11px] text-slate-400 leading-relaxed">
+                <p className="text-xs text-slate-400 leading-relaxed">
                   WIPO UDRP Policy ¶ 4(a) 3-prong analysis, ACPA 15 U.S.C. § 1125(d) claims, and verified Custodian Declaration executed under penalty of perjury (FRE 902(14)).
                 </p>
-                <div className="text-[10px] font-mono text-slate-500 pt-1">
+                <div className="text-xs font-mono text-slate-500 pt-1">
                   Path: /00_LEGAL_FILING_DOSSIER_FRE902_UDRP.md
                 </div>
               </div>
@@ -332,7 +332,7 @@ export const BrandGuardZipExportModal: React.FC<BrandGuardZipExportModalProps> =
             {/* Cryptographic Manifest Note */}
             <div className="p-3 rounded-xl bg-indigo-950/30 border border-indigo-500/20 flex items-start space-x-2.5">
               <Lock className="w-4 h-4 text-indigo-400 shrink-0 mt-0.5" />
-              <div className="text-[11px] text-indigo-200 leading-relaxed">
+              <div className="text-xs text-indigo-200 leading-relaxed">
                 Includes <code className="text-amber-300 font-mono">SHA256SUMS.txt</code> containing SHA-256 hashes of every individual file inside the ZIP. Legal counsel and courts can verify complete non-repudiation using standard terminal verification: <code className="text-white font-mono bg-slate-900 px-1 py-0.5 rounded">sha256sum -c SHA256SUMS.txt</code>.
               </div>
             </div>
@@ -357,7 +357,7 @@ export const BrandGuardZipExportModal: React.FC<BrandGuardZipExportModalProps> =
                 />
               </div>
 
-              <div className="text-[10px] font-mono text-slate-400 truncate">
+              <div className="text-xs font-mono text-slate-400 truncate">
                 Processing: {progress.currentFile}
               </div>
             </div>
@@ -371,24 +371,24 @@ export const BrandGuardZipExportModal: React.FC<BrandGuardZipExportModalProps> =
                   <CheckCircle2 className="w-5 h-5 text-emerald-400" />
                   <span className="text-sm">Cryptographic ZIP Bundle Successfully Downloaded!</span>
                 </div>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold">
+                <span className="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold">
                   SEALED & READY
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 font-mono text-[11px] pt-1">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 font-mono text-xs pt-1">
                 <div className="p-2.5 rounded-lg bg-slate-950/60 border border-slate-800/80">
-                  <span className="text-slate-400 block text-[10px]">FILE NAME</span>
+                  <span className="text-slate-400 block text-xs">FILE NAME</span>
                   <span className="text-white truncate block font-bold mt-0.5" title={exportResult.fileName}>
                     {exportResult.fileName}
                   </span>
                 </div>
                 <div className="p-2.5 rounded-lg bg-slate-950/60 border border-slate-800/80">
-                  <span className="text-slate-400 block text-[10px]">TOTAL EXHIBITS</span>
+                  <span className="text-slate-400 block text-xs">TOTAL EXHIBITS</span>
                   <span className="text-white font-bold mt-0.5 block">{exportResult.fileCount} Files</span>
                 </div>
                 <div className="p-2.5 rounded-lg bg-slate-950/60 border border-slate-800/80">
-                  <span className="text-slate-400 block text-[10px]">PACKAGE SIZE</span>
+                  <span className="text-slate-400 block text-xs">PACKAGE SIZE</span>
                   <span className="text-white font-bold mt-0.5 block">
                     {(exportResult.blob.size / 1024).toFixed(1)} KB (Deflate)
                   </span>
@@ -396,8 +396,8 @@ export const BrandGuardZipExportModal: React.FC<BrandGuardZipExportModalProps> =
               </div>
 
               {/* SHA-256 Checksum Copy Box */}
-              <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 font-mono text-[11px] space-y-1">
-                <div className="flex items-center justify-between text-slate-400 text-[10px]">
+              <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 font-mono text-xs space-y-1">
+                <div className="flex items-center justify-between text-slate-400 text-xs">
                   <span>ZIP CONTAINER SHA-256 HASH:</span>
                   <button
                     onClick={() => handleCopy(exportResult.sha256Checksum, 'zip_hash')}
@@ -420,8 +420,8 @@ export const BrandGuardZipExportModal: React.FC<BrandGuardZipExportModalProps> =
               </div>
 
               {/* Terminal Verification Snippet */}
-              <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 font-mono text-[11px] space-y-1">
-                <div className="flex items-center justify-between text-slate-400 text-[10px]">
+              <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 font-mono text-xs space-y-1">
+                <div className="flex items-center justify-between text-slate-400 text-xs">
                   <span className="flex items-center space-x-1">
                     <Terminal className="w-3 h-3 text-slate-400" />
                     <span>LEGAL WORKPAPERS VERIFICATION COMMAND:</span>

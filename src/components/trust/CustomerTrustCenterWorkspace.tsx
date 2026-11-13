@@ -525,10 +525,10 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
             </span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-[11px]">
+            <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs">
               Tenant: {currentTenant?.id || 'tenant_apex'}
             </span>
-            <span className="px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-semibold text-[11px]">
+            <span className="px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-semibold text-xs">
               Multi-Region AWS Singapore
             </span>
           </div>
@@ -554,11 +554,11 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
               </span>
               <span className="text-xs font-medium text-slate-500">/ {totalControlsCount}</span>
             </div>
-            <p className="text-[11px] text-blue-600 dark:text-blue-400 font-semibold mt-1">
+            <p className="text-xs text-blue-600 dark:text-blue-400 font-semibold mt-1">
               93 Annex A in SoA v2.0
             </p>
           </div>
-          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 text-[10px] text-slate-500 flex items-center justify-between">
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 flex items-center justify-between">
             <span title="Stage 1 Passed; Stage 2 External Audit Scheduled">Scope: Stage 1 Passed</span>
             <span className="font-mono text-blue-600 dark:text-blue-400 font-semibold">STAGE 2 DUE</span>
           </div>
@@ -576,7 +576,7 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
                 ISO Clause 7.5
                 <Info className="w-3 h-3 text-blue-500 opacity-70 group-hover:opacity-100" />
               </span>
-              <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-600 text-white">
+              <span className="px-1.5 py-0.5 rounded text-xs font-bold bg-blue-600 text-white">
                 Cl. 7.5
               </span>
             </div>
@@ -586,11 +586,11 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
               </span>
               <span className="text-xs font-medium text-blue-700/70 dark:text-blue-400">Indexed</span>
             </div>
-            <p className="text-[11px] text-blue-800 dark:text-blue-300 font-medium mt-1 line-clamp-1">
+            <p className="text-xs text-blue-800 dark:text-blue-300 font-medium mt-1 line-clamp-1">
               Documented Information Control
             </p>
           </div>
-          <div className="mt-3 pt-2.5 border-t border-blue-200/60 dark:border-blue-900/60 text-[10px] text-blue-700 dark:text-blue-400 flex items-center justify-between">
+          <div className="mt-3 pt-2.5 border-t border-blue-200/60 dark:border-blue-900/60 text-xs text-blue-700 dark:text-blue-400 flex items-center justify-between">
             <span>Retention Mapped to Law</span>
             <span className="font-semibold group-hover:underline flex items-center gap-0.5">
               Inspect <ChevronRight className="w-2.5 h-2.5" />
@@ -610,7 +610,7 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
                 ISO Clause 9.3
                 <Info className="w-3 h-3 text-purple-500 opacity-70 group-hover:opacity-100" />
               </span>
-              <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-purple-600 text-white">
+              <span className="px-1.5 py-0.5 rounded text-xs font-bold bg-purple-600 text-white">
                 Cl. 9.3
               </span>
             </div>
@@ -620,11 +620,11 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
               </span>
               <span className="text-xs font-medium text-purple-700/70 dark:text-purple-400">Inputs Ratified</span>
             </div>
-            <p className="text-[11px] text-purple-800 dark:text-purple-300 font-medium mt-1 line-clamp-1">
+            <p className="text-xs text-purple-800 dark:text-purple-300 font-medium mt-1 line-clamp-1">
               Top Management Review (MRM)
             </p>
           </div>
-          <div className="mt-3 pt-2.5 border-t border-purple-200/60 dark:border-purple-900/60 text-[10px] text-purple-700 dark:text-purple-400 flex items-center justify-between">
+          <div className="mt-3 pt-2.5 border-t border-purple-200/60 dark:border-purple-900/60 text-xs text-purple-700 dark:text-purple-400 flex items-center justify-between">
             <span>Signed: 2026-06-25</span>
             <span className="font-semibold group-hover:underline flex items-center gap-0.5">
               Inspect <ChevronRight className="w-2.5 h-2.5" />
@@ -647,11 +647,11 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
               </span>
               <span className="text-xs font-medium text-slate-500">Fresh ({verifiedEvidenceCount} Proofs)</span>
             </div>
-            <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold mt-1">
+            <p className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold mt-1">
               SHA-256 Digest Verified
             </p>
           </div>
-          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 text-[10px] text-slate-500 flex items-center justify-between">
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 flex items-center justify-between">
             <span>{freshnessData.stale} Stale · {freshnessData.expiring} Expiring</span>
             <span className="font-mono text-emerald-600 dark:text-emerald-400 font-semibold">VERIFIED</span>
           </div>
@@ -672,11 +672,11 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
               </span>
               <span className="text-xs font-medium text-slate-500">/ 0 High</span>
             </div>
-            <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1">
+            <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
               CREST Pentest Scope (Aug 2026)
             </p>
           </div>
-          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 text-[10px] text-slate-500 flex items-center justify-between">
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 flex items-center justify-between">
             <span title="Absence of findings does not guarantee immunity from zero-days. Container scanning active.">Scope Limitations Apply</span>
             <span className="font-mono text-emerald-600 dark:text-emerald-400 font-semibold">AUDITED</span>
           </div>
@@ -697,11 +697,11 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
               </span>
               <span className="text-xs font-medium text-slate-500">RoPA</span>
             </div>
-            <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold mt-1">
+            <p className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold mt-1">
               0 Overdue DSR Requests
             </p>
           </div>
-          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 text-[10px] text-slate-500 flex items-center justify-between">
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 flex items-center justify-between">
             <span>DPO Operating</span>
             <span className="font-mono text-emerald-600 dark:text-emerald-400 font-semibold">COMPLIANT</span>
           </div>
@@ -736,7 +736,7 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
               <Icon className="w-3.5 h-3.5" />
               {tab.label}
               {tab.id === 'iso_governance' && (
-                <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800">
+                <span className="px-1.5 py-0.5 rounded text-xs font-bold bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800">
                   7.5 & 9.3
                 </span>
               )}
@@ -775,7 +775,7 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
               <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                 PostgreSQL Row-Level Security (RLS) policies enforce mathematical tenant separation at the database kernel. Direct SQL queries cannot access cross-tenant records, guaranteeing isolation under regulatory audits.
               </p>
-              <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px]">
+              <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
                 <span className="text-slate-500">Standard: ISO 27001 A.8.31</span>
                 <span className="text-emerald-600 dark:text-emerald-400 font-semibold">100% Enforced</span>
               </div>
@@ -789,7 +789,7 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
               <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                 All customer data is encrypted in transit using TLS 1.3 with Perfect Forward Secrecy, and at rest using AES-256-GCM envelope encryption anchored in dedicated AWS KMS Customer Master Keys (CMKs).
               </p>
-              <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px]">
+              <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
                 <span className="text-slate-500">Standard: FIPS 140-2 / A.8.24</span>
                 <span className="text-blue-600 dark:text-blue-400 font-semibold">AWS KMS CMK</span>
               </div>
@@ -803,7 +803,7 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
               <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                 Compliance documents and audit workpapers are hashed using SHA-256. Calculated digests are compared in real time against stored files to detect any tampering or unauthorized modifications.
               </p>
-              <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px]">
+              <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
                 <span className="text-slate-500">Clause: ISO 27001 Cl. 7.5</span>
                 <span className="text-purple-600 dark:text-purple-400 font-semibold">Binary Integrity</span>
               </div>
@@ -835,11 +835,11 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
                     <tr key={cert.id} className="hover:bg-slate-50 dark:hover:bg-slate-850/50 transition">
                       <td className="py-3 px-4 font-semibold text-slate-900 dark:text-white">
                         {cert.name}
-                        <span className="block text-[11px] font-normal text-slate-500">{cert.issuingBody}</span>
+                        <span className="block text-xs font-normal text-slate-500">{cert.issuingBody}</span>
                       </td>
                       <td className="py-3 px-4">
                         <span
-                          className={`inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold ${
+                          className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold ${
                             cert.status === 'VERIFIED' || cert.status === 'COMPLIANT'
                               ? 'bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800'
                               : cert.status === 'STAGE_2_SCHEDULED'
@@ -869,7 +869,7 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
                               cert.scopeSummary
                             )
                           }
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-[11px] transition cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs transition cursor-pointer"
                         >
                           <Eye className="w-3 h-3 text-blue-500" />
                           Verify Digest
@@ -914,7 +914,7 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <span className="text-[10px] font-bold tracking-wider uppercase text-blue-600 dark:text-blue-400">
+                      <span className="text-xs font-bold tracking-wider uppercase text-blue-600 dark:text-blue-400">
                         {cert.standardCode}
                       </span>
                       <h3 className="text-base font-bold text-slate-900 dark:text-white">{cert.name}</h3>
@@ -963,7 +963,7 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
                           cert.scopeSummary
                         )
                       }
-                      className="text-[11px] text-blue-600 dark:text-blue-400 font-mono flex items-center gap-1 hover:underline cursor-pointer"
+                      className="text-xs text-blue-600 dark:text-blue-400 font-mono flex items-center gap-1 hover:underline cursor-pointer"
                     >
                       <Eye className="w-3 h-3" />
                       Verify Digest
@@ -1090,10 +1090,10 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                    <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                       {pol.code} · v{pol.version}
                     </span>
-                    <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
+                    <span className="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
                       {pol.approvalStatus}
                     </span>
                   </div>
@@ -1102,7 +1102,7 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
                   <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{pol.summary}</p>
 
                   <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-100 dark:border-slate-800/80">
-                    <span className="text-[10px] uppercase font-bold text-slate-400 block mb-1">
+                    <span className="text-xs uppercase font-bold text-slate-400 block mb-1">
                       Customer Assurance Excerpt:
                     </span>
                     <p className="text-xs italic text-slate-700 dark:text-slate-300">
@@ -1111,7 +1111,7 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2 text-[11px]">
+                <div className="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2 text-xs">
                   <div className="flex items-center justify-between text-slate-500">
                     <span>Approved By: <strong className="text-slate-700 dark:text-slate-300">{pol.approvedBy}</strong></span>
                     <span>Review: <strong className="text-slate-700 dark:text-slate-300">{pol.nextReviewDate}</strong></span>
@@ -1178,14 +1178,14 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-sm font-bold text-slate-900 dark:text-white">{d.title}</span>
-                      <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                      <span className="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                         {d.status} · v{d.version}
                       </span>
                     </div>
                     <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                       {d.publicContent}
                     </p>
-                    <div className="text-[11px] text-slate-500 flex items-center justify-between pt-1 border-t border-slate-100 dark:border-slate-800">
+                    <div className="text-xs text-slate-500 flex items-center justify-between pt-1 border-t border-slate-100 dark:border-slate-800">
                       <span>Category: <strong>{d.category}</strong></span>
                       {d.authorizedBy && <span>Authorized by: <strong>{d.authorizedBy}</strong></span>}
                     </div>
@@ -1208,14 +1208,14 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="space-y-1">
-                      <span className="text-[10px] font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-wider">
+                      <span className="text-xs font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-wider">
                         {faq.category}
                       </span>
                       <h4 className="text-sm font-bold text-slate-900 dark:text-white">
                         {faq.question}
                       </h4>
                     </div>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 shrink-0">
+                    <span className="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 shrink-0">
                       APPROVED ANSWER
                     </span>
                   </div>
@@ -1224,11 +1224,11 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
                     {faq.approvedAnswer}
                   </p>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500">
                     <div className="flex flex-wrap items-center gap-2">
                       <span>Mapped Controls:</span>
                       {faq.mappedControls.map((ctrl, i) => (
-                        <span key={i} className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-[10px] text-slate-700 dark:text-slate-300">
+                        <span key={i} className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs text-slate-700 dark:text-slate-300">
                           {ctrl}
                         </span>
                       ))}
@@ -1268,13 +1268,13 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <span className="text-[10px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">
+                      <span className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">
                         {sub.processingCategory}
                       </span>
                       <h3 className="text-base font-bold text-slate-900 dark:text-white">{sub.name}</h3>
                       <p className="text-xs text-slate-500">{sub.corporateEntity}</p>
                     </div>
-                    <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
+                    <span className="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
                       DPA ACTIVE
                     </span>
                   </div>
@@ -1288,7 +1288,7 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
                       <span className="font-semibold text-slate-700 dark:text-slate-300 block mb-1">Data Locations:</span>
                       <div className="flex flex-wrap gap-1.5">
                         {sub.dataCenterLocations.map((loc, i) => (
-                          <span key={i} className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px]">
+                          <span key={i} className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs">
                             {loc}
                           </span>
                         ))}
@@ -1299,7 +1299,7 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
                       <span className="font-semibold text-slate-700 dark:text-slate-300 block mb-1">Audited Certifications:</span>
                       <div className="flex flex-wrap gap-1.5">
                         {sub.certifications.map((c, i) => (
-                          <span key={i} className="px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-mono text-[10px]">
+                          <span key={i} className="px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-mono text-xs">
                             {c}
                           </span>
                         ))}
@@ -1308,7 +1308,7 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500">
+                <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
                   <span>Last Audit Review: <strong>{sub.lastSecurityAuditReview}</strong></span>
                   <span className="font-mono text-emerald-600 dark:text-emerald-400 font-semibold">
                     {sub.zeroPiiRetention ? 'Zero PII Retained' : 'Encrypted RDS Vault'}
@@ -1367,7 +1367,7 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
               </div>
               <div className="text-right">
                 <span className="text-2xl font-bold text-blue-600 dark:text-blue-400 font-mono">100%</span>
-                <p className="text-[11px] text-slate-500">Statutory Conformance</p>
+                <p className="text-xs text-slate-500">Statutory Conformance</p>
               </div>
             </div>
 
@@ -1391,12 +1391,12 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 {STATUTORY_CLAUSES['7.5'].statutoryRequirements.map((req, i) => (
                   <div key={i} className="p-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-2">
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200">
+                    <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200">
                       §{req.subclause}
                     </span>
                     <h5 className="text-xs font-bold text-slate-900 dark:text-white">{req.requirementTitle}</h5>
-                    <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">{req.description}</p>
-                    <div className="pt-2 border-t border-slate-200 dark:border-slate-800/80 text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">
+                    <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{req.description}</p>
+                    <div className="pt-2 border-t border-slate-200 dark:border-slate-800/80 text-xs text-emerald-600 dark:text-emerald-400 font-semibold">
                       Proof: {req.evidenceProof}
                     </div>
                   </div>
@@ -1421,7 +1421,7 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
               </div>
               <div className="text-right">
                 <span className="text-2xl font-bold text-purple-600 dark:text-purple-400 font-mono">7 / 7</span>
-                <p className="text-[11px] text-slate-500">Mandatory Inputs Ratified</p>
+                <p className="text-xs text-slate-500">Mandatory Inputs Ratified</p>
               </div>
             </div>
 
@@ -1445,12 +1445,12 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                 {STATUTORY_CLAUSES['9.3'].statutoryRequirements.map((req, i) => (
                   <div key={i} className="p-3.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-1.5">
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200">
+                    <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200">
                       Subclause {req.subclause}
                     </span>
                     <h5 className="text-xs font-bold text-slate-900 dark:text-white">{req.requirementTitle}</h5>
-                    <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">{req.description}</p>
-                    <div className="pt-2 border-t border-slate-200 dark:border-slate-800/80 text-[10px] text-purple-600 dark:text-purple-400 font-semibold">
+                    <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{req.description}</p>
+                    <div className="pt-2 border-t border-slate-200 dark:border-slate-800/80 text-xs text-purple-600 dark:text-purple-400 font-semibold">
                       Proof: {req.evidenceProof}
                     </div>
                   </div>
@@ -1524,7 +1524,7 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
                         </>
                       )}
                     </div>
-                    <div className="mt-2 space-y-1 font-mono text-[11px] text-slate-700 dark:text-slate-300 break-all">
+                    <div className="mt-2 space-y-1 font-mono text-xs text-slate-700 dark:text-slate-300 break-all">
                       <div>Calculated: <strong>{digestResult.calculatedDigest}</strong></div>
                       <div>File Size: {(digestResult.sizeBytes / 1024).toFixed(1)} KB</div>
                       <div>Verified At: {new Date(digestResult.verifiedAt).toLocaleTimeString()}</div>
@@ -1532,7 +1532,7 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
                   </div>
 
                   {/* Storage Tier and WORM Disclosure */}
-                  <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-400">
+                  <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400">
                     <strong className="text-slate-800 dark:text-slate-200 block mb-0.5">Storage Architecture Disclosure:</strong>
                     {digestResult.storageArchitecture.wormDisclaimer}
                   </div>
@@ -1540,13 +1540,13 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
               ) : (
                 <div>
                   <span className="text-slate-500 dark:text-slate-400 block mb-0.5">Reference Hash:</span>
-                  <div className="p-2.5 rounded bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-[11px] text-slate-800 dark:text-slate-200 break-all select-all">
+                  <div className="p-2.5 rounded bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-xs text-slate-800 dark:text-slate-200 break-all select-all">
                     {selectedProofHash.hash}
                   </div>
                 </div>
               )}
 
-              <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-600 dark:text-slate-400 pt-1">
+              <div className="grid grid-cols-2 gap-2 text-xs text-slate-600 dark:text-slate-400 pt-1">
                 <div>
                   <span className="text-slate-500 block">Assessment Date:</span>
                   <strong>{selectedProofHash.timestamp}</strong>
@@ -1557,7 +1557,7 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
                 </div>
               </div>
 
-              <p className="text-[11px] text-slate-500 leading-relaxed pt-2 border-t border-slate-100 dark:border-slate-800">
+              <p className="text-xs text-slate-500 leading-relaxed pt-2 border-t border-slate-100 dark:border-slate-800">
                 SHA-256 proves mathematical data integrity. Any bit modification to the underlying document invalidates this signature.
               </p>
             </div>
@@ -1614,7 +1614,7 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
                   <p className="text-xs text-emerald-800 dark:text-emerald-300 leading-relaxed">
                     Access token generated for <strong className="font-semibold">{ndaSuccessData.documentTitle}</strong>. Watermarked copies include your corporate identifier and are valid for 30 calendar days.
                   </p>
-                  <div className="p-2 bg-white dark:bg-slate-950 rounded border border-emerald-200 dark:border-emerald-900 font-mono text-[11px] text-slate-800 dark:text-slate-200 select-all break-all">
+                  <div className="p-2 bg-white dark:bg-slate-950 rounded border border-emerald-200 dark:border-emerald-900 font-mono text-xs text-slate-800 dark:text-slate-200 select-all break-all">
                     Token: {ndaSuccessData.token}
                   </div>
                 </div>
@@ -1691,7 +1691,7 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
                   />
                 </div>
 
-                <p className="text-[11px] text-slate-500 leading-relaxed pt-1">
+                <p className="text-xs text-slate-500 leading-relaxed pt-1">
                   By clicking Ratify & Request, you certify that you have authority to bind your organization and agree to maintain all received reports strictly confidential under Clause 7.5.
                 </p>
 

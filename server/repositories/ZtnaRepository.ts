@@ -2,30 +2,125 @@
 // SKANDA ZERO TRUST NETWORK ACCESS (ZTNA) REPOSITORY
 // Path: server/repositories/ZtnaRepository.ts
 //
-// Tenant-isolated persistence layer for all ZTNA entities using SQLite / node:sqlite.
-// Strict multi-tenant isolation enforced on every query.
+// Tenant-isolated persistence for all ZTNA entities (SQLite via node:sqlite).
+//
+// Rules enforced here (see docs/ztna/04-defect-register.md):
+//  - Every query is scoped by tenant_id taken from the caller (never from data).
+//  - No sample, seeded or fabricated values. Unknown data is returned as null /
+//    'UNKNOWN' / 'UNVERIFIED', and fail-closed booleans default to false.
+//  - Canonical domain records are stored as JSON (record_json) alongside the
+//    indexed columns used for filtering, so what is read back is exactly what
+//    was written. Legacy rows (pre-hardening) are mapped as LEGACY_UNVERIFIED.
+//  - Writes fail closed (PERSISTENCE_UNAVAILABLE) when no durable SQLite backend
+//    is available, instead of silently succeeding.
 // ============================================================================
 
 import crypto from 'crypto';
-import { sqliteManager } from '../db/sqliteManager.js';
+import { sqliteManager, isSqliteBackendAvailable, getSqliteDriverInfo } from '../db/sqliteManager.js';
+import { ZtnaError } from '../services/ztna/ZtnaErrors.js';
+import { enterpriseAuditService } from '../services/EnterpriseAuditService.js';
 import {
   ZtnaApplication,
   ZtnaConnector,
   ZtnaIdentityLink,
   DevicePostureRecord,
   ZtnaPolicy,
-  ZtnaPolicyRule,
+  ZtnaPolicyVersion,
   ZtnaAccessRequest,
   ZtnaSession,
   ZtnaAccessDecision,
   ZtnaSecurityEvent,
-  ZtnaJitGrant,
   ZtnaProviderConnection,
   ZtnaOverviewKpis,
+  ZtnaEnforcementAction,
+  ZtnaDriftFinding,
+  ZtnaProviderType,
 } from '../../src/types/ztnaTypes.js';
+
+const ADDITIVE_COLUMNS: Record<string, Array<[string, string]>> = {
+  ztna_applications: [['record_json', 'TEXT']],
+  ztna_connectors: [['record_json', 'TEXT']],
+  ztna_identity_links: [['record_json', 'TEXT']],
+  ztna_device_postures: [['record_json', 'TEXT']],
+  ztna_policies: [['record_json', 'TEXT'], ['status', 'TEXT']],
+  ztna_access_requests: [['record_json', 'TEXT']],
+  ztna_sessions: [['record_json', 'TEXT'], ['provider_type', 'TEXT'], ['enforcement_status', 'TEXT']],
+  ztna_decisions: [['record_json', 'TEXT']],
+};
+
+const NEW_TABLES_DDL = `
+  CREATE TABLE IF NOT EXISTS ztna_policy_versions (
+    id TEXT PRIMARY KEY,
+    tenant_id TEXT NOT NULL,
+    policy_id TEXT NOT NULL,
+    version_number INTEGER NOT NULL,
+    record_json TEXT NOT NULL,
+    hash_signature TEXT NOT NULL,
+    published_by TEXT NOT NULL,
+    published_at TEXT NOT NULL,
+    UNIQUE (tenant_id, policy_id, version_number)
+  );
+  CREATE TABLE IF NOT EXISTS ztna_feature_flags (
+    tenant_id TEXT PRIMARY KEY,
+    flags_json TEXT NOT NULL,
+    updated_by TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS ztna_enforcement_actions (
+    id TEXT PRIMARY KEY,
+    tenant_id TEXT NOT NULL,
+    session_id TEXT,
+    subject_user_id TEXT,
+    provider_type TEXT,
+    action_type TEXT NOT NULL,
+    status TEXT NOT NULL,
+    requested_at TEXT NOT NULL,
+    confirmed_at TEXT,
+    record_json TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS idx_ztna_enf_tenant_status ON ztna_enforcement_actions(tenant_id, status);
+  CREATE TABLE IF NOT EXISTS ztna_drift_findings (
+    id TEXT PRIMARY KEY,
+    tenant_id TEXT NOT NULL,
+    finding_type TEXT NOT NULL,
+    status TEXT NOT NULL,
+    record_json TEXT NOT NULL,
+    detected_at TEXT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS idx_ztna_drift_tenant ON ztna_drift_findings(tenant_id, status);
+`;
+
+function parseJson<T>(raw: unknown, fallback: T): T {
+  if (typeof raw !== 'string' || raw.length === 0) return fallback;
+  try {
+    return JSON.parse(raw) as T;
+  } catch {
+    return fallback;
+  }
+}
+
+/** Canonical JSON (sorted keys) for stable hashing of policy content. */
+export function canonicalJson(value: unknown): string {
+  if (value === null || value === undefined) return 'null';
+  if (Array.isArray(value)) return '[' + value.map(canonicalJson).join(',') + ']';
+  if (typeof value === 'object') {
+    const keys = Object.keys(value as Record<string, unknown>).filter(k => (value as any)[k] !== undefined).sort();
+    return '{' + keys.map(k => JSON.stringify(k) + ':' + canonicalJson((value as any)[k])).join(',') + '}';
+  }
+  return JSON.stringify(value);
+}
+
+export function percentile(values: number[], p: number): number | null {
+  const sorted = values.filter(v => typeof v === 'number' && Number.isFinite(v)).sort((a, b) => a - b);
+  if (sorted.length === 0) return null;
+  const rank = Math.ceil((p / 100) * sorted.length) - 1;
+  return sorted[Math.min(Math.max(rank, 0), sorted.length - 1)];
+}
 
 export class ZtnaRepository {
   private static instance: ZtnaRepository;
+  private schemaReady = false;
 
   private constructor() {}
 
@@ -36,7 +131,59 @@ export class ZtnaRepository {
     return ZtnaRepository.instance;
   }
 
+  // --------------------------------------------------------------------------
+  // INFRASTRUCTURE
+  // --------------------------------------------------------------------------
+  /** Additive, idempotent schema upgrade for ZTNA-owned tables only. */
+  public ensureSchema(): void {
+    if (this.schemaReady) return;
+    if (!isSqliteBackendAvailable()) return; // nothing to migrate on the non-persistent fallback
+    const db: any = sqliteManager.getDb();
+    db.exec(NEW_TABLES_DDL);
+    for (const [table, cols] of Object.entries(ADDITIVE_COLUMNS)) {
+      const existing = new Set((db.prepare(`PRAGMA table_info(${table})`).all() as any[]).map(c => c.name));
+      for (const [col, type] of cols) {
+        if (!existing.has(col)) {
+          db.exec(`ALTER TABLE ${table} ADD COLUMN ${col} ${type}`);
+        }
+      }
+    }
+    this.schemaReady = true;
+  }
+
+  public isPersistent(): boolean {
+    return isSqliteBackendAvailable();
+  }
+
+  /**
+   * ADR-007 storage policy: in production ZTNA writes require a STABLE SQLite driver
+   * (better-sqlite3). The experimental node:sqlite driver is accepted in production
+   * only with explicit operator acceptance (SKANDA_ALLOW_EXPERIMENTAL_SQLITE=1).
+   */
+  public storageStatus(): { durable: boolean; driver: string; supportLevel: string; acceptedForWrites: boolean; reason?: string } {
+    const info = getSqliteDriverInfo();
+    if (!isSqliteBackendAvailable()) {
+      return { durable: false, driver: info.driver, supportLevel: info.supportLevel, acceptedForWrites: false, reason: 'No SQLite driver available' };
+    }
+    if (process.env.NODE_ENV === 'production' && !enterpriseAuditService.health().durable) {
+      return { durable: true, driver: info.driver, supportLevel: info.supportLevel, acceptedForWrites: false, reason: 'Production requires a durable audit ledger (ADR-008)' };
+    }
+    if (process.env.NODE_ENV === 'production' && info.supportLevel !== 'STABLE' && process.env.SKANDA_ALLOW_EXPERIMENTAL_SQLITE !== '1') {
+      return { durable: true, driver: info.driver, supportLevel: info.supportLevel, acceptedForWrites: false, reason: 'Production requires the stable better-sqlite3 driver (or explicit SKANDA_ALLOW_EXPERIMENTAL_SQLITE=1)' };
+    }
+    return { durable: true, driver: info.driver, supportLevel: info.supportLevel, acceptedForWrites: true };
+  }
+
+  private assertWritable(): void {
+    const st = this.storageStatus();
+    if (!st.acceptedForWrites) {
+      throw new ZtnaError('PERSISTENCE_UNAVAILABLE', `ZTNA persistence is not accepted for writes: ${st.reason}. The change was not applied.`);
+    }
+    this.ensureSchema();
+  }
+
   private queryRows<T = any>(sql: string, params: unknown[] = []): T[] {
+    this.ensureSchema();
     const res = sqliteManager.query<T>(sql, params);
     return res && Array.isArray(res.rows) ? res.rows : [];
   }
@@ -46,304 +193,150 @@ export class ZtnaRepository {
     return rows.length > 0 ? rows[0] : null;
   }
 
+  private exec(sql: string, params: unknown[]): void {
+    this.assertWritable();
+    sqliteManager.execute(sql, params);
+  }
+
   // --------------------------------------------------------------------------
   // APPLICATIONS
   // --------------------------------------------------------------------------
   public getApplications(tenantId: string): ZtnaApplication[] {
-    const rows = this.queryRows<any>(
+    return this.queryRows<any>(
       `SELECT * FROM ztna_applications WHERE tenant_id = ? ORDER BY created_at DESC`,
       [tenantId]
-    );
-    return rows.map(r => this.mapApplicationRow(r));
+    ).map(r => this.mapApplicationRow(r));
   }
 
   public getApplicationById(tenantId: string, appId: string): ZtnaApplication | null {
-    const row = this.queryRow<any>(
-      `SELECT * FROM ztna_applications WHERE tenant_id = ? AND id = ?`,
-      [tenantId, appId]
-    );
+    const row = this.queryRow<any>(`SELECT * FROM ztna_applications WHERE tenant_id = ? AND id = ?`, [tenantId, appId]);
     return row ? this.mapApplicationRow(row) : null;
   }
 
-  public createApplication(tenantId: string, app: Partial<ZtnaApplication>): ZtnaApplication {
-    const id = app.id || `app-${crypto.randomUUID()}`;
-    const now = new Date().toISOString();
-    const newApp: ZtnaApplication = {
-      id,
-      tenantId,
-      name: app.name || 'Unnamed Application',
-      description: app.description || '',
-      resourceType: app.resourceType || 'INTERNAL_WEB_APP',
-      environment: app.environment || 'PRODUCTION',
-      internalHostOrIp: app.internalHostOrIp || '10.0.0.1',
-      internalPort: app.internalPort || 443,
-      protocol: app.protocol || 'HTTPS',
-      externalAliasUrl: app.externalAliasUrl || `${app.name?.toLowerCase().replace(/\s+/g, '-') || 'app'}.internal.skanda.io`,
-      sensitivity: app.sensitivity || 'CONFIDENTIAL',
-      dataClassification: app.dataClassification || 'RESTRICTED',
-      businessOwner: app.businessOwner || 'SecOps Team',
-      technicalOwner: app.technicalOwner || 'Cloud Infrastructure',
-      department: app.department || 'Security',
-      providerConnectionId: app.providerConnectionId || 'conn-default',
-      assignedConnectorIds: app.assignedConnectorIds || [],
-      requiredIdentityAssurance: app.requiredIdentityAssurance || 'MFA_REQUIRED',
-      requiredDevicePostureProfileId: app.requiredDevicePostureProfileId || 'tier-compliant',
-      approvedGroupIds: app.approvedGroupIds || ['grp-all-employees'],
-      enforcementStatus: app.enforcementStatus || 'FULLY_PROTECTED',
-      lastHealthCheckAt: now,
-      healthCheckResult: 'HEALTHY',
-      createdAt: now,
-      updatedAt: now,
-    };
-
-    sqliteManager.execute(
+  /** Caller (service layer) is responsible for validating the record. */
+  public createApplication(tenantId: string, app: ZtnaApplication): ZtnaApplication {
+    const record: ZtnaApplication = { ...app, tenantId };
+    this.exec(
       `INSERT INTO ztna_applications (
         id, tenant_id, name, description, protocol, host, port, internal_url, external_alias,
         sensitivity, required_posture_tier, provider_connection_id, cmdb_asset_id,
         health_status, mtls_enabled, allowed_groups, data_classification, is_active,
-        created_at, updated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        created_at, updated_at, record_json
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
-        newApp.id,
-        tenantId,
-        newApp.name,
-        newApp.description,
-        newApp.protocol,
-        newApp.internalHostOrIp,
-        newApp.internalPort,
-        `${newApp.protocol.toLowerCase()}://${newApp.internalHostOrIp}:${newApp.internalPort}`,
-        newApp.externalAliasUrl,
-        newApp.sensitivity,
-        newApp.requiredDevicePostureProfileId,
-        newApp.providerConnectionId,
-        newApp.assetId || null,
-        newApp.healthCheckResult,
-        1,
-        JSON.stringify(newApp.approvedGroupIds),
-        newApp.dataClassification,
-        1,
-        newApp.createdAt,
-        newApp.updatedAt,
+        record.id, tenantId, record.name, record.description, record.protocol,
+        record.internalHostOrIp, record.internalPort,
+        `${record.protocol.toLowerCase()}://${record.internalHostOrIp}:${record.internalPort}`,
+        record.externalAliasUrl || record.id,
+        record.sensitivity, record.requiredDevicePostureProfileId || 'UNSPECIFIED',
+        record.providerConnectionId || null, record.assetId || null,
+        record.healthCheckResult, 0, JSON.stringify(record.approvedGroupIds || []),
+        record.dataClassification, 1, record.createdAt, record.updatedAt, JSON.stringify(record),
       ]
     );
-
-    return newApp;
+    return record;
   }
 
   public updateApplication(tenantId: string, appId: string, updates: Partial<ZtnaApplication>): ZtnaApplication | null {
     const existing = this.getApplicationById(tenantId, appId);
     if (!existing) return null;
-
-    const updated: ZtnaApplication = {
-      ...existing,
-      ...updates,
-      updatedAt: new Date().toISOString(),
-    };
-
-    sqliteManager.execute(
-      `UPDATE ztna_applications SET
-        name = ?, description = ?, protocol = ?, host = ?, port = ?,
-        sensitivity = ?, required_posture_tier = ?, health_status = ?,
-        allowed_groups = ?, data_classification = ?, updated_at = ?
-      WHERE tenant_id = ? AND id = ?`,
+    const now = new Date().toISOString();
+    const merged: ZtnaApplication = { ...existing, ...updates, id: existing.id, tenantId, updatedAt: now };
+    this.exec(
+      `UPDATE ztna_applications SET name = ?, description = ?, sensitivity = ?, health_status = ?,
+         allowed_groups = ?, data_classification = ?, updated_at = ?, record_json = ?
+       WHERE tenant_id = ? AND id = ?`,
       [
-        updated.name,
-        updated.description,
-        updated.protocol,
-        updated.internalHostOrIp,
-        updated.internalPort,
-        updated.sensitivity,
-        updated.requiredDevicePostureProfileId,
-        updated.healthCheckResult,
-        JSON.stringify(updated.approvedGroupIds),
-        updated.dataClassification,
-        updated.updatedAt,
-        tenantId,
-        appId,
+        merged.name, merged.description, merged.sensitivity, merged.healthCheckResult,
+        JSON.stringify(merged.approvedGroupIds || []), merged.dataClassification, now,
+        JSON.stringify(merged), tenantId, appId,
       ]
     );
-
-    return updated;
+    return merged;
   }
 
   // --------------------------------------------------------------------------
   // CONNECTORS
   // --------------------------------------------------------------------------
   public getConnectors(tenantId: string): ZtnaConnector[] {
-    const rows = this.queryRows<any>(
+    return this.queryRows<any>(
       `SELECT * FROM ztna_connectors WHERE tenant_id = ? ORDER BY created_at DESC`,
       [tenantId]
-    );
-    return rows.map(r => this.mapConnectorRow(r));
+    ).map(r => this.mapConnectorRow(r));
   }
 
   public getConnectorById(tenantId: string, connectorId: string): ZtnaConnector | null {
-    const row = this.queryRow<any>(
-      `SELECT * FROM ztna_connectors WHERE tenant_id = ? AND id = ?`,
-      [tenantId, connectorId]
-    );
+    const row = this.queryRow<any>(`SELECT * FROM ztna_connectors WHERE tenant_id = ? AND id = ?`, [tenantId, connectorId]);
     return row ? this.mapConnectorRow(row) : null;
   }
 
-  public createConnector(tenantId: string, conn: Partial<ZtnaConnector>): ZtnaConnector {
-    const id = conn.id || `conn-${crypto.randomUUID()}`;
-    const now = new Date().toISOString();
-    const newConn: ZtnaConnector = {
-      id,
-      tenantId,
-      providerConnectionId: conn.providerConnectionId || 'prov-conn-entra-1',
-      name: conn.name || 'SKANDA Gateway Edge',
-      version: conn.version || '2.4.0',
-      deploymentLocation: conn.deploymentLocation || 'AWS ap-southeast-1 VPC',
-      hostPlatform: conn.hostPlatform || 'LINUX_CONTAINER',
-      status: conn.status || 'ONLINE',
-      outboundIpAddress: conn.outboundIpAddress || '13.250.14.92',
-      isMutualTlsActive: conn.isMutualTlsActive !== undefined ? conn.isMutualTlsActive : true,
-      certificateThumbprint: conn.certificateThumbprint || crypto.randomBytes(20).toString('hex').toUpperCase(),
-      certificateExpiresAt: conn.certificateExpiresAt || new Date(Date.now() + 365 * 86400000).toISOString(),
-      lastHeartbeatAt: now,
-      activeWorkloadCount: conn.activeWorkloadCount || 4,
-      cpuUtilizationPercent: conn.cpuUtilizationPercent || 14.5,
-      memoryUtilizationPercent: conn.memoryUtilizationPercent || 38.2,
-      enrolledBy: conn.enrolledBy || 'admin@skanda-ops.com',
-      createdAt: now,
-      updatedAt: now,
-    };
-
-    sqliteManager.execute(
+  /** Stores the connector and the SHA-256 hash of its one-time enrollment token (never the token itself). */
+  public createConnector(tenantId: string, conn: ZtnaConnector, enrollmentTokenHash: string): ZtnaConnector {
+    const record: ZtnaConnector = { ...conn, tenantId };
+    this.exec(
       `INSERT INTO ztna_connectors (
-        id, tenant_id, name, type, status, health, version, public_ip,
-        active_sessions_count, p95_latency_ms, throughput_mbps, tls_fingerprint,
-        certificate_expires_at, last_heartbeat_at, metadata, created_at, updated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        id, tenant_id, name, type, status, health, version, public_ip, tls_fingerprint,
+        certificate_expires_at, last_heartbeat_at, metadata, created_at, updated_at, record_json
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
-        newConn.id,
-        tenantId,
-        newConn.name,
-        'STANDALONE_CONNECTOR',
-        newConn.status,
-        newConn.status === 'ONLINE' ? 'HEALTHY' : 'WARNING',
-        newConn.version,
-        newConn.outboundIpAddress,
-        newConn.activeWorkloadCount,
-        12.5,
-        45.2,
-        newConn.certificateThumbprint,
-        newConn.certificateExpiresAt,
-        newConn.lastHeartbeatAt,
-        JSON.stringify({ location: newConn.deploymentLocation, platform: newConn.hostPlatform }),
-        newConn.createdAt,
-        newConn.updatedAt,
+        record.id, tenantId, record.name, 'STANDALONE_CONNECTOR', record.status, 'UNKNOWN',
+        record.version, record.outboundIpAddress, record.certificateThumbprint,
+        record.certificateExpiresAt, record.lastHeartbeatAt,
+        JSON.stringify({ enrollmentTokenSha256: enrollmentTokenHash, enrollmentTokenConsumed: false }),
+        record.createdAt, record.updatedAt, JSON.stringify(record),
       ]
     );
-
-    return newConn;
+    return record;
   }
 
   // --------------------------------------------------------------------------
   // IDENTITY LINKS
   // --------------------------------------------------------------------------
   public getIdentityLinks(tenantId: string): ZtnaIdentityLink[] {
-    const rows = this.queryRows<any>(
-      `SELECT * FROM ztna_identity_links WHERE tenant_id = ? ORDER BY last_synced_at DESC`,
+    return this.queryRows<any>(
+      `SELECT * FROM ztna_identity_links WHERE tenant_id = ? ORDER BY updated_at DESC`,
       [tenantId]
-    );
-    return rows.map(r => this.mapIdentityRow(r));
+    ).map(r => this.mapIdentityRow(r));
   }
 
   public getIdentityLinkByUserId(tenantId: string, userId: string): ZtnaIdentityLink | null {
-    const row = this.queryRow<any>(
-      `SELECT * FROM ztna_identity_links WHERE tenant_id = ? AND user_id = ?`,
-      [tenantId, userId]
-    );
+    const row = this.queryRow<any>(`SELECT * FROM ztna_identity_links WHERE tenant_id = ? AND user_id = ?`, [tenantId, userId]);
     return row ? this.mapIdentityRow(row) : null;
   }
 
-  public upsertIdentityLink(tenantId: string, link: Partial<ZtnaIdentityLink>): ZtnaIdentityLink {
-    const existing = link.userId ? this.getIdentityLinkByUserId(tenantId, link.userId) : null;
+  /** Persists a complete identity record (validated by the service layer). */
+  public upsertIdentityLink(tenantId: string, link: ZtnaIdentityLink): ZtnaIdentityLink {
+    const existing = this.getIdentityLinkByUserId(tenantId, link.userId);
     const now = new Date().toISOString();
-    const id = existing ? existing.id : link.id || `idp-link-${crypto.randomUUID()}`;
-
-    const record: ZtnaIdentityLink = {
-      id,
-      tenantId,
-      userId: link.userId || `user-${Date.now()}`,
-      userEmail: link.userEmail || 'user@skanda.io',
-      idpProvider: link.idpProvider || 'ENTRA_ID',
-      externalSubjectId: link.externalSubjectId || `ext-${Date.now()}`,
-      accountStatus: link.accountStatus || 'ACTIVE',
-      mfaEnrolled: link.mfaEnrolled !== undefined ? link.mfaEnrolled : true,
-      mfaMethods: link.mfaMethods || ['MICROSOFT_AUTHENTICATOR_PUSH', 'FIDO2_SECURITY_KEY'],
-      lastAuthenticationAt: link.lastAuthenticationAt || now,
-      currentRiskScore: link.currentRiskScore !== undefined ? link.currentRiskScore : 10,
-      identityRiskLevel: link.identityRiskLevel || 'LOW',
-      identityRiskReasons: link.identityRiskReasons || [],
-      assignedRoles: link.assignedRoles || ['GRC_ANALYST'],
-      groups: link.groups || ['grp-all-employees', 'grp-cloud-engineers'],
-      isPrivileged: link.isPrivileged || false,
-      updatedAt: now,
-    };
-
+    const record: ZtnaIdentityLink = { ...link, id: existing ? existing.id : link.id, tenantId, updatedAt: now };
+    const suspended = record.accountStatus === 'ACTIVE' ? 0 : 1;
     if (existing) {
-      sqliteManager.execute(
-        `UPDATE ztna_identity_links SET
-          email = ?,
-          risk_level = ?,
-          risk_factors = ?,
-          auth_strength = ?,
-          last_mfa_at = ?,
-          roles = ?,
-          groups = ?,
-          is_suspended = ?,
-          last_synced_at = ?,
-          updated_at = ?
-        WHERE tenant_id = ? AND user_id = ?`,
+      this.exec(
+        `UPDATE ztna_identity_links SET email = ?, risk_level = ?, risk_factors = ?, roles = ?, groups = ?,
+           is_suspended = ?, last_synced_at = ?, updated_at = ?, record_json = ?
+         WHERE tenant_id = ? AND user_id = ?`,
         [
-          record.userEmail,
-          record.identityRiskLevel,
-          JSON.stringify(record.identityRiskReasons),
-          record.mfaEnrolled ? 'PHISHING_RESISTANT_MFA' : 'PASSWORD_ONLY',
-          record.lastAuthenticationAt,
-          JSON.stringify(record.assignedRoles),
-          JSON.stringify(record.groups),
-          record.accountStatus === 'SUSPENDED' ? 1 : 0,
-          now,
-          now,
-          tenantId,
-          record.userId,
+          record.userEmail, record.identityRiskLevel, JSON.stringify(record.identityRiskReasons),
+          JSON.stringify(record.assignedRoles), JSON.stringify(record.groups), suspended, now, now,
+          JSON.stringify(record), tenantId, record.userId,
         ]
       );
     } else {
-      sqliteManager.execute(
+      this.exec(
         `INSERT INTO ztna_identity_links (
-          id, tenant_id, user_id, email, display_name, idp_provider, external_user_id,
-          risk_level, risk_factors, auth_strength, last_mfa_at, session_timeout_minutes,
-          roles, groups, is_suspended, metadata, last_synced_at, created_at, updated_at
+          id, tenant_id, user_id, email, display_name, idp_provider, external_user_id, risk_level,
+          risk_factors, auth_strength, last_mfa_at, roles, groups, is_suspended, metadata,
+          last_synced_at, created_at, updated_at, record_json
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
-          record.id,
-          tenantId,
-          record.userId,
-          record.userEmail,
-          record.userEmail.split('@')[0],
-          record.idpProvider,
-          record.externalSubjectId,
-          record.identityRiskLevel,
-          JSON.stringify(record.identityRiskReasons),
-          record.mfaEnrolled ? 'PHISHING_RESISTANT_MFA' : 'PASSWORD_ONLY',
-          record.lastAuthenticationAt,
-          480,
-          JSON.stringify(record.assignedRoles),
-          JSON.stringify(record.groups),
-          record.accountStatus === 'SUSPENDED' ? 1 : 0,
-          JSON.stringify({ riskScore: record.currentRiskScore }),
-          now,
-          now,
-          now,
+          record.id, tenantId, record.userId, record.userEmail, null, record.idpProvider,
+          record.externalSubjectId, record.identityRiskLevel, JSON.stringify(record.identityRiskReasons),
+          record.mfaEnrolled ? 'MFA_ENROLLED' : 'NO_MFA_ENROLLED', record.lastAuthenticationAt,
+          JSON.stringify(record.assignedRoles), JSON.stringify(record.groups), suspended, '{}',
+          now, now, now, JSON.stringify(record),
         ]
       );
     }
-
     return record;
   }
 
@@ -351,575 +344,409 @@ export class ZtnaRepository {
   // DEVICE POSTURE
   // --------------------------------------------------------------------------
   public getDevicePostures(tenantId: string): DevicePostureRecord[] {
-    const rows = this.queryRows<any>(
-      `SELECT * FROM ztna_device_postures WHERE tenant_id = ? ORDER BY evaluated_at DESC`,
+    return this.queryRows<any>(
+      `SELECT * FROM ztna_device_postures WHERE tenant_id = ? ORDER BY updated_at DESC`,
       [tenantId]
-    );
-    return rows.map(r => this.mapDeviceRow(r));
+    ).map(r => this.mapDeviceRow(r));
   }
 
   public getDevicePostureByDeviceId(tenantId: string, deviceId: string): DevicePostureRecord | null {
-    const row = this.queryRow<any>(
-      `SELECT * FROM ztna_device_postures WHERE tenant_id = ? AND device_id = ?`,
-      [tenantId, deviceId]
-    );
+    const row = this.queryRow<any>(`SELECT * FROM ztna_device_postures WHERE tenant_id = ? AND device_id = ?`, [tenantId, deviceId]);
     return row ? this.mapDeviceRow(row) : null;
   }
 
-  public upsertDevicePosture(tenantId: string, posture: Partial<DevicePostureRecord>): DevicePostureRecord {
+  /** Persists a complete, already-evaluated posture record (validated by the service layer). */
+  public upsertDevicePosture(tenantId: string, posture: DevicePostureRecord): DevicePostureRecord {
+    const existing = this.getDevicePostureByDeviceId(tenantId, posture.deviceId);
     const now = new Date().toISOString();
-    const deviceId = posture.deviceId || `device-mac-${crypto.randomBytes(6).toString('hex')}`;
-    const existing = this.getDevicePostureByDeviceId(tenantId, deviceId);
-    const id = existing ? existing.id : posture.id || `dev-${crypto.randomUUID()}`;
-
     const record: DevicePostureRecord = {
-      id,
+      ...posture,
+      id: existing ? existing.id : posture.id,
       tenantId,
-      deviceId,
-      hardwareSerial: posture.hardwareSerial || existing?.hardwareSerial || `SN-${crypto.randomBytes(4).toString('hex').toUpperCase()}`,
-      userId: posture.userId || existing?.userId || 'user-001',
-      deviceHostname: posture.deviceHostname || existing?.deviceHostname || 'mbp-arjun-ciso.local',
-      osName: posture.osName || existing?.osName || 'MACOS',
-      osVersion: posture.osVersion || existing?.osVersion || '15.1.0 (Sequoia)',
-      deviceType: posture.deviceType || existing?.deviceType || 'CORPORATE_MANAGED',
-      telemetrySource: posture.telemetrySource || existing?.telemetrySource || 'DEFENDER_FOR_ENDPOINT',
-      sourceAttestationTimestamp: now,
-      freshnessTtlSeconds: posture.freshnessTtlSeconds || existing?.freshnessTtlSeconds || 3600,
-      isStale: false,
-      isEncrypted: posture.isEncrypted !== undefined ? posture.isEncrypted : (existing?.isEncrypted ?? true),
-      endpointProtectionActive: posture.endpointProtectionActive !== undefined ? posture.endpointProtectionActive : (existing?.endpointProtectionActive ?? true),
-      edrAgentVersion: posture.edrAgentVersion || existing?.edrAgentVersion || '7.12.1804',
-      edrDefinitionFresh: posture.edrDefinitionFresh !== undefined ? posture.edrDefinitionFresh : (existing?.edrDefinitionFresh ?? true),
-      patchLevelDaysOld: posture.patchLevelDaysOld !== undefined ? posture.patchLevelDaysOld : (existing?.patchLevelDaysOld ?? 2),
-      jailbrokenOrRooted: posture.jailbrokenOrRooted !== undefined ? posture.jailbrokenOrRooted : (existing?.jailbrokenOrRooted ?? false),
-      postureStatus: posture.postureStatus || existing?.postureStatus || 'COMPLIANT',
-      failedConditions: posture.failedConditions || [],
-      createdAt: existing ? existing.createdAt : now,
+      createdAt: existing ? existing.createdAt : posture.createdAt,
       updatedAt: now,
     };
-
     if (existing) {
-      sqliteManager.execute(
-        `UPDATE ztna_device_postures SET
-          os_version = ?,
-          disk_encryption = ?,
-          edr_health = ?,
-          posture_score = ?,
-          posture_status = ?,
-          last_telemetry_at = ?,
-          evaluated_at = ?,
-          is_stale = ?,
-          updated_at = ?
-        WHERE tenant_id = ? AND device_id = ?`,
+      this.exec(
+        `UPDATE ztna_device_postures SET user_id = ?, device_name = ?, os_type = ?, os_version = ?,
+           disk_encryption = ?, edr_health = ?, posture_status = ?, telemetry_source = ?,
+           last_telemetry_at = ?, evaluated_at = ?, ttl_seconds = ?, is_stale = 0, updated_at = ?, record_json = ?
+         WHERE tenant_id = ? AND device_id = ?`,
         [
-          record.osVersion,
-          record.isEncrypted ? 1 : 0,
-          record.endpointProtectionActive ? 'HEALTHY' : 'OUTDATED',
-          record.postureStatus === 'COMPLIANT' ? 98 : record.postureStatus === 'QUARANTINED' ? 5 : 45,
-          record.postureStatus,
-          now,
-          now,
-          0,
-          now,
-          tenantId,
-          record.deviceId,
+          record.userId, record.deviceHostname, record.osName, record.osVersion,
+          record.isEncrypted ? 1 : 0, record.endpointProtectionActive ? 'HEALTHY' : 'NOT_ACTIVE',
+          record.postureStatus, record.telemetrySource, record.sourceAttestationTimestamp, now,
+          record.freshnessTtlSeconds, now, JSON.stringify(record), tenantId, record.deviceId,
         ]
       );
     } else {
-      sqliteManager.execute(
+      this.exec(
         `INSERT INTO ztna_device_postures (
           id, tenant_id, device_id, user_id, device_name, os_type, os_version, serial_number,
           managed_by, edr_agent, edr_health, firewall_enabled, disk_encryption, biometrics_enabled,
           secure_boot_enabled, posture_score, posture_status, confidence_level, telemetry_source,
-          last_telemetry_at, evaluated_at, ttl_seconds, is_stale, created_at, updated_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          last_telemetry_at, evaluated_at, ttl_seconds, is_stale, created_at, updated_at, record_json
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
-          record.id,
-          tenantId,
-          record.deviceId,
-          record.userId,
-          record.deviceHostname,
-          record.osName,
-          record.osVersion,
-          record.hardwareSerial,
-          record.deviceType === 'CORPORATE_MANAGED' ? 'INTUNE' : 'UNMANAGED',
-          'CROWDSTRIKE',
-          record.endpointProtectionActive ? 'HEALTHY' : 'OUTDATED',
-          1,
-          record.isEncrypted ? 1 : 0,
-          1,
-          1,
-          record.postureStatus === 'COMPLIANT' ? 98 : record.postureStatus === 'QUARANTINED' ? 5 : 45,
-          record.postureStatus,
-          'HIGH',
-          record.telemetrySource,
-          now,
-          now,
-          record.freshnessTtlSeconds,
-          0,
-          now,
-          now,
+          record.id, tenantId, record.deviceId, record.userId, record.deviceHostname, record.osName,
+          record.osVersion, record.hardwareSerial, record.deviceType, 'UNKNOWN',
+          record.endpointProtectionActive ? 'HEALTHY' : 'NOT_ACTIVE', 0, record.isEncrypted ? 1 : 0, 0, 0,
+          0, record.postureStatus, record.recordSource === 'MDM_EDR_INTEGRATION' ? 'ATTESTED' : 'SUBMITTED',
+          record.telemetrySource, record.sourceAttestationTimestamp, now, record.freshnessTtlSeconds, 0,
+          record.createdAt, now, JSON.stringify(record),
         ]
       );
     }
+    return record;
+  }
 
+  /** Updates only SKANDA-side posture status (e.g. CAE quarantine on a verified EDR event). */
+  public setDevicePostureStatus(tenantId: string, deviceId: string, status: DevicePostureRecord['postureStatus'], reason: string): DevicePostureRecord | null {
+    const existing = this.getDevicePostureByDeviceId(tenantId, deviceId);
+    if (!existing) return null;
+    const now = new Date().toISOString();
+    const record: DevicePostureRecord = {
+      ...existing,
+      postureStatus: status,
+      failedConditions: Array.from(new Set([...(existing.failedConditions || []), reason])),
+      updatedAt: now,
+    };
+    this.exec(
+      `UPDATE ztna_device_postures SET posture_status = ?, updated_at = ?, record_json = ? WHERE tenant_id = ? AND device_id = ?`,
+      [status, now, JSON.stringify(record), tenantId, deviceId]
+    );
     return record;
   }
 
   // --------------------------------------------------------------------------
-  // POLICIES
+  // POLICIES (versioned, rules persisted exactly as authored)
   // --------------------------------------------------------------------------
   public getPolicies(tenantId: string): ZtnaPolicy[] {
-    const rows = this.queryRows<any>(
-      `SELECT * FROM ztna_policies WHERE tenant_id = ? ORDER BY priority ASC, created_at DESC`,
+    return this.queryRows<any>(
+      `SELECT * FROM ztna_policies WHERE tenant_id = ? ORDER BY created_at DESC`,
       [tenantId]
-    );
-    return rows.map(r => this.mapPolicyRow(r));
+    ).map(r => this.mapPolicyRow(r));
   }
 
   public getPolicyById(tenantId: string, policyId: string): ZtnaPolicy | null {
-    const row = this.queryRow<any>(
-      `SELECT * FROM ztna_policies WHERE tenant_id = ? AND id = ?`,
-      [tenantId, policyId]
-    );
+    const row = this.queryRow<any>(`SELECT * FROM ztna_policies WHERE tenant_id = ? AND id = ?`, [tenantId, policyId]);
     return row ? this.mapPolicyRow(row) : null;
   }
 
-  public createPolicy(tenantId: string, policy: Partial<ZtnaPolicy>): ZtnaPolicy {
-    const id = policy.id || `pol-${crypto.randomUUID()}`;
-    const now = new Date().toISOString();
-    const rules = policy.rules || [
-      {
-        ruleId: `rule-${crypto.randomUUID()}`,
-        name: 'Default Zero Trust Access Control',
-        description: 'Mandates MFA and managed device for sensitive resource access',
-        priority: 10,
-        effect: 'ALLOW',
-        conditions: {
-          requireCorporateManagedDevice: true,
-          requireDiskEncryption: true,
-          requireActiveEdr: true,
-          maxIdentityRiskScore: 30,
-        },
-        obligations: {
-          enforceMfaStepUp: false,
-          requireContinuousPostureRecheck: true,
-          maxSessionDurationMinutes: 480,
-        },
-      },
-    ];
+  public static hashPolicyContent(p: Pick<ZtnaPolicy, 'rules' | 'ruleCombiningAlgorithm' | 'applicationIds'>): string {
+    return crypto
+      .createHash('sha256')
+      .update(canonicalJson({ rules: p.rules, ruleCombiningAlgorithm: p.ruleCombiningAlgorithm, applicationIds: p.applicationIds }))
+      .digest('hex');
+  }
 
-    const newPol: ZtnaPolicy = {
-      id,
-      tenantId,
-      name: policy.name || 'Enterprise Zero Trust Core Policy',
-      description: policy.description || 'NIST SP 800-207 compliant baseline policy',
-      applicationIds: policy.applicationIds || ['*'],
-      currentVersion: 1,
-      status: policy.status || 'DRAFT',
-      ruleCombiningAlgorithm: policy.ruleCombiningAlgorithm || 'DENY_OVERRIDES',
-      authorUserId: policy.authorUserId || 'ciso@skanda-ops.com',
-      publishedByUserId: policy.publishedByUserId,
-      publishedAt: policy.status === 'PUBLISHED' ? now : undefined,
-      hashSignature: crypto.createHash('sha256').update(JSON.stringify(rules)).digest('hex'),
-      rules,
-      createdAt: now,
-      updatedAt: now,
-    };
-
-    sqliteManager.execute(
+  /** Inserts a new DRAFT policy. Validation of rules happens in the service layer. */
+  public insertPolicy(tenantId: string, policy: ZtnaPolicy): ZtnaPolicy {
+    const record: ZtnaPolicy = { ...policy, tenantId, hashSignature: ZtnaRepository.hashPolicyContent(policy) };
+    this.exec(
       `INSERT INTO ztna_policies (
         id, tenant_id, name, description, priority, is_active, target_application_ids,
         identity_conditions, posture_requirements, context_conditions, decision,
-        obligations, rule_logic, version, created_by, created_at, updated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        obligations, rule_logic, version, created_by, created_at, updated_at, record_json, status
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
-        newPol.id,
-        tenantId,
-        newPol.name,
-        newPol.description,
-        10,
-        newPol.status === 'PUBLISHED' ? 1 : 0,
-        JSON.stringify(newPol.applicationIds),
-        JSON.stringify({ allowedGroups: ['grp-all-employees'] }),
-        JSON.stringify({ managedOnly: true, minScore: 80 }),
-        JSON.stringify({ allowedCountries: ['SG', 'US', 'IN'] }),
-        'ALLOW',
-        JSON.stringify(rules[0].obligations || {}),
-        newPol.ruleCombiningAlgorithm,
-        1,
-        newPol.authorUserId,
-        now,
-        now,
+        record.id, tenantId, record.name, record.description, 100,
+        record.status === 'PUBLISHED' ? 1 : 0, JSON.stringify(record.applicationIds),
+        '{}', '{}', '{}', 'SEE_RECORD_JSON', '{}', record.ruleCombiningAlgorithm,
+        record.currentVersion, record.authorUserId, record.createdAt, record.updatedAt,
+        JSON.stringify(record), record.status,
       ]
     );
-
-    return newPol;
+    return record;
   }
 
-  /**
-   * Separation of Duties: Policy Author cannot be the sole approver / publisher
-   */
-  public publishPolicy(tenantId: string, policyId: string, approverUserId: string): ZtnaPolicy {
-    const policy = this.getPolicies(tenantId).find(p => p.id === policyId);
-    if (!policy) {
-      throw new Error(`Policy ${policyId} not found`);
-    }
-
-    if (policy.authorUserId.toLowerCase() === approverUserId.toLowerCase()) {
-      throw new Error('Separation of duties violation: A policy author cannot be the sole approver or publisher of their own policy');
-    }
-
+  /** Marks a policy PUBLISHED and stores an immutable version snapshot (same transaction scope). */
+  public markPolicyPublished(tenantId: string, policy: ZtnaPolicy, publisher: { userId: string; email: string }): ZtnaPolicy {
     const now = new Date().toISOString();
-    policy.status = 'PUBLISHED';
-    policy.publishedByUserId = approverUserId;
-    policy.publishedAt = now;
-    policy.updatedAt = now;
-
-    sqliteManager.execute(
-      `UPDATE ztna_policies SET is_active = 1, updated_at = ? WHERE tenant_id = ? AND id = ?`,
-      [now, tenantId, policyId]
+    const record: ZtnaPolicy = {
+      ...policy,
+      status: 'PUBLISHED',
+      publishedByUserId: publisher.userId,
+      publishedByEmail: publisher.email,
+      publishedAt: now,
+      updatedAt: now,
+      hashSignature: ZtnaRepository.hashPolicyContent(policy),
+    };
+    this.exec(
+      `INSERT INTO ztna_policy_versions (id, tenant_id, policy_id, version_number, record_json, hash_signature, published_by, published_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      [`polv-${crypto.randomUUID()}`, tenantId, record.id, record.currentVersion, JSON.stringify(record), record.hashSignature, publisher.userId, now]
     );
+    this.exec(
+      `UPDATE ztna_policies SET is_active = 1, status = 'PUBLISHED', updated_at = ?, record_json = ? WHERE tenant_id = ? AND id = ?`,
+      [now, JSON.stringify(record), tenantId, record.id]
+    );
+    return record;
+  }
 
-    return policy;
+  public getPolicyVersions(tenantId: string, policyId: string): ZtnaPolicyVersion[] {
+    return this.queryRows<any>(
+      `SELECT * FROM ztna_policy_versions WHERE tenant_id = ? AND policy_id = ? ORDER BY version_number DESC`,
+      [tenantId, policyId]
+    ).map(r => {
+      const p = parseJson<ZtnaPolicy>(r.record_json, null as any);
+      return {
+        id: r.id,
+        policyId: r.policy_id,
+        tenantId: r.tenant_id,
+        versionNumber: r.version_number,
+        rules: p?.rules || [],
+        ruleCombiningAlgorithm: p?.ruleCombiningAlgorithm || 'DENY_OVERRIDES',
+        publishedByUserId: r.published_by,
+        publishedAt: r.published_at,
+        hashSignature: r.hash_signature,
+        changeSummary: '',
+      };
+    });
   }
 
   // --------------------------------------------------------------------------
   // SESSIONS
   // --------------------------------------------------------------------------
-  public getSessions(tenantId: string, filter?: { state?: string; userId?: string }): ZtnaSession[] {
+  public getSessions(tenantId: string, filter?: { state?: string; userId?: string; deviceId?: string; applicationId?: string }): ZtnaSession[] {
     let sql = `SELECT * FROM ztna_sessions WHERE tenant_id = ?`;
     const params: any[] = [tenantId];
-
-    if (filter?.state) {
-      sql += ` AND state = ?`;
-      params.push(filter.state);
-    }
-    if (filter?.userId) {
-      sql += ` AND user_id = ?`;
-      params.push(filter.userId);
-    }
+    if (filter?.state) { sql += ` AND state = ?`; params.push(filter.state); }
+    if (filter?.userId) { sql += ` AND user_id = ?`; params.push(filter.userId); }
+    if (filter?.deviceId) { sql += ` AND device_id = ?`; params.push(filter.deviceId); }
+    if (filter?.applicationId) { sql += ` AND application_id = ?`; params.push(filter.applicationId); }
     sql += ` ORDER BY last_active_at DESC`;
-
-    const rows = this.queryRows<any>(sql, params);
-    return rows.map(r => this.mapSessionRow(r));
+    return this.queryRows<any>(sql, params).map(r => this.mapSessionRow(r));
   }
 
   public getSessionById(tenantId: string, sessionId: string): ZtnaSession | null {
-    const row = this.queryRow<any>(
-      `SELECT * FROM ztna_sessions WHERE tenant_id = ? AND id = ?`,
-      [tenantId, sessionId]
-    );
+    const row = this.queryRow<any>(`SELECT * FROM ztna_sessions WHERE tenant_id = ? AND id = ?`, [tenantId, sessionId]);
     return row ? this.mapSessionRow(row) : null;
   }
 
-  public createSession(tenantId: string, session: Partial<ZtnaSession>): ZtnaSession {
-    const id = session.id || `sess-${crypto.randomUUID()}`;
+  /**
+   * Records a session observed at a provider (provider sync / tests). All identifying
+   * fields are mandatory: nothing is defaulted or invented.
+   */
+  public createSession(tenantId: string, s: Omit<ZtnaSession, 'tenantId' | 'createdAt' | 'id' | 'lastEvaluatedAt' | 'sessionRiskLevel' | 'enforcementStatus'> & { id?: string; enforcementStatus?: ZtnaSession['enforcementStatus'] }): ZtnaSession {
+    const required: Array<keyof typeof s> = ['subjectUserId', 'subjectUserEmail', 'applicationId', 'applicationName', 'providerType', 'externalProviderSessionId', 'sourceIp', 'startedAt', 'expiresAt'];
+    for (const k of required) {
+      if (s[k] === undefined || s[k] === null || s[k] === '') {
+        throw new ZtnaError('VALIDATION_ERROR', `Session field '${String(k)}' is required`);
+      }
+    }
     const now = new Date().toISOString();
-    const expiresAt = session.expiresAt || new Date(Date.now() + 8 * 3600000).toISOString();
-
-    const newSess: ZtnaSession = {
-      id,
+    const record: ZtnaSession = {
+      ...s,
+      id: s.id || `sess-${crypto.randomUUID()}`,
       tenantId,
-      subjectUserId: session.subjectUserId || 'usr-001',
-      subjectUserEmail: session.subjectUserEmail || 'arjun.mehta@skanda-ops.com',
-      applicationId: session.applicationId || 'app-001',
-      applicationName: session.applicationName || 'Production AWS Management Console',
-      providerType: session.providerType || 'MICROSOFT_ENTRA_PRIVATE_ACCESS',
-      externalProviderSessionId: session.externalProviderSessionId || `ext-sess-${crypto.randomBytes(8).toString('hex')}`,
-      deviceId: session.deviceId || 'dev-mac-001',
-      deviceHostname: session.deviceHostname || 'mbp-arjun.local',
-      sourceIp: session.sourceIp || '203.116.45.12',
-      sourceCountry: session.sourceCountry || 'SG',
-      state: session.state || 'ACTIVE',
-      authMethod: session.authMethod || 'FIDO2_PASSKEY',
-      mfaVerified: session.mfaVerified !== undefined ? session.mfaVerified : true,
-      startedAt: session.startedAt || now,
-      lastActivityAt: now,
-      expiresAt,
-      sessionRiskScore: session.sessionRiskScore !== undefined ? session.sessionRiskScore : 12,
-      sessionRiskLevel: session.sessionRiskLevel || 'LOW',
+      sessionRiskLevel: s.sessionRiskScore < 25 ? 'LOW' : s.sessionRiskScore < 60 ? 'MEDIUM' : s.sessionRiskScore < 85 ? 'HIGH' : 'CRITICAL',
       lastEvaluatedAt: now,
-      enforcementStatus: session.enforcementStatus || 'ENFORCEMENT_CONFIRMED',
+      enforcementStatus: s.enforcementStatus || 'NOT_REQUESTED',
       createdAt: now,
+      updatedAt: now,
     };
-
-    sqliteManager.execute(
+    this.exec(
       `INSERT INTO ztna_sessions (
-        id, tenant_id, session_token, user_id, user_email, user_display_name,
-        device_id, application_id, application_name, provider_connection_id,
-        provider_session_id, client_ip, egress_ip, geo_country, geo_city,
-        authenticated_at, expires_at, last_active_at, state, current_risk_score,
-        posture_status, restriction_reason, revocation_status, confirmed_revocation_at,
-        created_at, updated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        id, tenant_id, session_token, user_id, user_email, user_display_name, device_id,
+        application_id, application_name, provider_connection_id, provider_session_id, client_ip,
+        egress_ip, geo_country, geo_city, authenticated_at, expires_at, last_active_at, state,
+        current_risk_score, posture_status, restriction_reason, revocation_status,
+        confirmed_revocation_at, created_at, updated_at, record_json, provider_type, enforcement_status
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
-        newSess.id,
-        tenantId,
-        newSess.externalProviderSessionId,
-        newSess.subjectUserId,
-        newSess.subjectUserEmail,
-        newSess.subjectUserEmail.split('@')[0],
-        newSess.deviceId || 'dev-default',
-        newSess.applicationId,
-        newSess.applicationName,
-        'prov-conn-entra-1',
-        newSess.externalProviderSessionId,
-        newSess.sourceIp,
-        '13.250.14.92',
-        newSess.sourceCountry,
-        'Singapore',
-        newSess.startedAt,
-        newSess.expiresAt,
-        newSess.lastActivityAt,
-        newSess.state,
-        newSess.sessionRiskScore,
-        'VERIFIED_HEALTHY',
-        null,
-        'NONE',
-        null,
-        now,
-        now,
+        record.id, tenantId, `${record.providerType}:${record.externalProviderSessionId}`, record.subjectUserId,
+        record.subjectUserEmail, null, record.deviceId || '', record.applicationId, record.applicationName,
+        null, record.externalProviderSessionId, record.sourceIp, null, record.sourceCountry || null, null,
+        record.startedAt, record.expiresAt, record.lastActivityAt || now, record.state,
+        record.sessionRiskScore, 'UNVERIFIED', null, record.enforcementStatus, null, now, now,
+        JSON.stringify(record), record.providerType, record.enforcementStatus,
       ]
     );
-
-    return newSess;
+    return record;
   }
 
-  public updateSessionState(
+  /**
+   * Updates session enforcement bookkeeping. `state` is only changed when explicitly
+   * supplied — callers pass a terminal state ONLY after provider confirmation.
+   */
+  public updateSessionEnforcement(
     tenantId: string,
     sessionId: string,
-    state: ZtnaSession['state'],
-    enforcementStatus: ZtnaSession['enforcementStatus'],
-    reason?: string
+    update: { state?: ZtnaSession['state']; enforcementStatus: ZtnaSession['enforcementStatus']; reason?: string; actionId?: string; failureReason?: string }
   ): ZtnaSession | null {
     const existing = this.getSessionById(tenantId, sessionId);
     if (!existing) return null;
-
     const now = new Date().toISOString();
-    sqliteManager.execute(
-      `UPDATE ztna_sessions SET
-        state = ?,
-        restriction_reason = ?,
-        revocation_status = ?,
-        confirmed_revocation_at = ?,
-        updated_at = ?
-      WHERE tenant_id = ? AND id = ?`,
+    const record: ZtnaSession = {
+      ...existing,
+      state: update.state || existing.state,
+      enforcementStatus: update.enforcementStatus,
+      enforcementActionId: update.actionId || existing.enforcementActionId,
+      enforcementFailureReason: update.failureReason,
+      lastEvaluatedAt: now,
+      updatedAt: now,
+    };
+    const terminal = record.state === 'REVOKED' || record.state === 'TERMINATED';
+    this.exec(
+      `UPDATE ztna_sessions SET state = ?, restriction_reason = ?, revocation_status = ?, enforcement_status = ?,
+         confirmed_revocation_at = ?, updated_at = ?, record_json = ?
+       WHERE tenant_id = ? AND id = ?`,
       [
-        state,
-        reason || null,
-        enforcementStatus,
-        state === 'REVOKED' || state === 'TERMINATED' ? now : null,
-        now,
-        tenantId,
-        sessionId,
+        record.state, update.reason || null, record.enforcementStatus, record.enforcementStatus,
+        terminal && update.state ? now : null, now, JSON.stringify(record), tenantId, sessionId,
       ]
     );
-
-    return this.getSessionById(tenantId, sessionId);
+    return record;
   }
 
   // --------------------------------------------------------------------------
   // ACCESS REQUESTS & JIT
   // --------------------------------------------------------------------------
   public getAccessRequests(tenantId: string): ZtnaAccessRequest[] {
-    const rows = this.queryRows<any>(
+    return this.queryRows<any>(
       `SELECT * FROM ztna_access_requests WHERE tenant_id = ? ORDER BY requested_at DESC`,
       [tenantId]
-    );
-    return rows.map(r => this.mapAccessRequestRow(r));
+    ).map(r => this.mapAccessRequestRow(r));
   }
 
   public getAccessRequestById(tenantId: string, requestId: string): ZtnaAccessRequest | null {
-    const row = this.queryRow<any>(
-      `SELECT * FROM ztna_access_requests WHERE tenant_id = ? AND id = ?`,
-      [tenantId, requestId]
-    );
+    const row = this.queryRow<any>(`SELECT * FROM ztna_access_requests WHERE tenant_id = ? AND id = ?`, [tenantId, requestId]);
     return row ? this.mapAccessRequestRow(row) : null;
   }
 
-  public createAccessRequest(tenantId: string, req: Partial<ZtnaAccessRequest>): ZtnaAccessRequest {
-    const id = req.id || `req-${crypto.randomUUID()}`;
-    const now = new Date().toISOString();
-    const reqNumber = req.requestNumber || `ZT-REQ-${Date.now().toString().slice(-6)}`;
-
-    const newReq: ZtnaAccessRequest = {
-      id,
-      tenantId,
-      requestNumber: reqNumber,
-      applicantUserId: req.applicantUserId || 'usr-contractor-01',
-      applicantEmail: req.applicantEmail || 'auditor.contractor@external-firm.com',
-      applicantType: req.applicantType || 'AUDITOR',
-      sponsorUserId: req.sponsorUserId || 'ciso@skanda-ops.com',
-      sponsorEmail: req.sponsorEmail || 'ciso@skanda-ops.com',
-      targetApplicationId: req.targetApplicationId || 'app-001',
-      targetApplicationName: req.targetApplicationName || 'Production Security Audit Vault',
-      justification: req.justification || 'Q4 SOC 2 Type II Evidence Attestation & Walkthrough',
-      requestedDurationHours: req.requestedDurationHours || 4,
-      devicePostureRequired: req.devicePostureRequired !== undefined ? req.devicePostureRequired : true,
-      status: req.status || 'PENDING_SPONSOR_APPROVAL',
-      requestedAt: now,
-      createdAt: now,
-      updatedAt: now,
-    };
-
-    sqliteManager.execute(
+  public insertAccessRequest(tenantId: string, req: ZtnaAccessRequest): ZtnaAccessRequest {
+    const record: ZtnaAccessRequest = { ...req, tenantId };
+    this.exec(
       `INSERT INTO ztna_access_requests (
         id, tenant_id, request_number, applicant_user_id, applicant_email, applicant_type,
         sponsor_user_id, sponsor_email, target_application_id, justification, validity_hours,
         requested_at, approved_by, approved_at, status, rejection_reason, provider_sync_status,
-        created_at, updated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        expires_at, created_at, updated_at, record_json
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
-        newReq.id,
-        tenantId,
-        newReq.requestNumber,
-        newReq.applicantUserId,
-        newReq.applicantEmail,
-        newReq.applicantType,
-        newReq.sponsorUserId,
-        newReq.sponsorEmail,
-        newReq.targetApplicationId,
-        newReq.justification,
-        newReq.requestedDurationHours,
-        newReq.requestedAt,
-        null,
-        null,
-        newReq.status,
-        null,
-        'SYNC_PENDING',
-        now,
-        now,
+        record.id, tenantId, record.requestNumber, record.applicantUserId, record.applicantEmail,
+        record.applicantType, record.sponsorUserId || null, record.sponsorEmail || null,
+        record.targetApplicationId, record.justification, record.requestedDurationHours,
+        record.requestedAt, null, null, record.status, null, record.providerSyncStatus || null,
+        null, record.createdAt, record.updatedAt, JSON.stringify(record),
       ]
     );
-
-    return newReq;
+    return record;
   }
 
-  public updateAccessRequestStatus(
-    tenantId: string,
-    requestId: string,
-    status: ZtnaAccessRequest['status'],
-    approver?: string,
-    rejectionReason?: string
-  ): ZtnaAccessRequest | null {
-    const existing = this.getAccessRequestById(tenantId, requestId);
-    if (!existing) return null;
-
+  /** Persists a full access-request record after a validated state transition. */
+  public saveAccessRequest(tenantId: string, req: ZtnaAccessRequest): ZtnaAccessRequest {
     const now = new Date().toISOString();
-    sqliteManager.execute(
-      `UPDATE ztna_access_requests SET
-        status = ?,
-        approved_by = ?,
-        approved_at = ?,
-        rejection_reason = ?,
-        updated_at = ?
-      WHERE tenant_id = ? AND id = ?`,
+    const record: ZtnaAccessRequest = { ...req, tenantId, updatedAt: now };
+    this.exec(
+      `UPDATE ztna_access_requests SET status = ?, approved_by = ?, approved_at = ?, rejection_reason = ?,
+         provider_sync_status = ?, expires_at = ?, updated_at = ?, record_json = ?
+       WHERE tenant_id = ? AND id = ?`,
       [
-        status,
-        approver || null,
-        status === 'APPROVED' || status === 'PROVISIONED' ? now : null,
-        rejectionReason || null,
-        now,
-        tenantId,
-        requestId,
+        record.status, record.securityApprovedBy || null, record.securityApprovedAt || null,
+        record.rejectionReason || null, record.providerSyncStatus || null, record.expiresAt || null,
+        now, JSON.stringify(record), tenantId, record.id,
       ]
     );
-
-    return this.getAccessRequestById(tenantId, requestId);
+    return record;
   }
 
   // --------------------------------------------------------------------------
   // DECISIONS
   // --------------------------------------------------------------------------
   public recordDecision(tenantId: string, decision: ZtnaAccessDecision): void {
-    sqliteManager.execute(
+    if (decision.isSimulation) {
+      throw new ZtnaError('VALIDATION_ERROR', 'Simulated decisions must never be written to the decision ledger');
+    }
+    this.exec(
       `INSERT INTO ztna_decisions (
-        id, tenant_id, request_id, subject_user_id, application_id,
-        evaluated_policy_ids, matched_policy_id, decision, decision_reasons,
-        obligations_applied, evaluation_duration_ms, risk_snapshot, evaluated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        id, tenant_id, request_id, subject_user_id, application_id, evaluated_policy_ids,
+        matched_policy_id, decision, decision_reasons, obligations_applied, evaluation_duration_ms,
+        risk_snapshot, evaluated_at, record_json
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
-        decision.decisionId,
-        tenantId,
-        decision.correlationId,
-        decision.subjectUserId,
-        decision.applicationId,
-        JSON.stringify([decision.policyId]),
-        decision.policyId,
-        decision.decision,
-        JSON.stringify(decision.reasons),
-        JSON.stringify(decision.obligations),
-        decision.evaluationLatencyMs,
-        JSON.stringify(decision.evaluatedContext),
-        decision.evaluatedAt,
+        decision.decisionId, tenantId, decision.correlationId, decision.subjectUserId, decision.applicationId,
+        JSON.stringify([decision.policyId]), decision.policyId, decision.decision,
+        JSON.stringify(decision.reasons), JSON.stringify(decision.obligations),
+        decision.evaluationLatencyMs, JSON.stringify(decision.evaluatedContext), decision.evaluatedAt,
+        JSON.stringify({ ...decision, tenantId }),
       ]
     );
   }
 
   public getDecisions(tenantId: string, limit: number = 50): ZtnaAccessDecision[] {
-    const rows = this.queryRows<any>(
+    const safeLimit = Math.min(Math.max(Math.floor(Number(limit) || 50), 1), 500);
+    return this.queryRows<any>(
       `SELECT * FROM ztna_decisions WHERE tenant_id = ? ORDER BY evaluated_at DESC LIMIT ?`,
-      [tenantId, limit]
-    );
-    return rows.map(r => ({
-      decisionId: r.id,
-      correlationId: r.request_id,
-      tenantId: r.tenant_id,
-      subjectUserId: r.subject_user_id,
-      applicationId: r.application_id,
-      policyId: r.matched_policy_id || 'pol-default',
-      policyVersion: 1,
-      engineVersion: 'NIST-SP800-207-v2.1',
-      decision: r.decision,
-      obligations: JSON.parse(r.obligations_applied || '{}'),
-      reasons: JSON.parse(r.decision_reasons || '[]'),
-      machineReadableCode: `DEC_${r.decision}`,
-      evaluatedContext: JSON.parse(r.risk_snapshot || '{}'),
-      evaluationLatencyMs: r.evaluation_duration_ms,
-      evaluatedAt: r.evaluated_at,
-      expiresAt: new Date(new Date(r.evaluated_at).getTime() + 3600000).toISOString(),
-    }));
+      [tenantId, safeLimit]
+    ).map(r => {
+      const rec = parseJson<ZtnaAccessDecision | null>(r.record_json, null);
+      if (rec) return { ...rec, tenantId: r.tenant_id };
+      return {
+        decisionId: r.id,
+        correlationId: r.request_id,
+        tenantId: r.tenant_id,
+        subjectUserId: r.subject_user_id,
+        applicationId: r.application_id,
+        policyId: r.matched_policy_id || 'NONE',
+        policyVersion: 0,
+        engineVersion: 'LEGACY_UNVERIFIED',
+        decision: r.decision,
+        obligations: parseJson(r.obligations_applied, {}),
+        reasons: parseJson(r.decision_reasons, []),
+        machineReadableCode: `DEC_${r.decision}`,
+        evaluatedContext: parseJson(r.risk_snapshot, {} as any),
+        evaluationLatencyMs: r.evaluation_duration_ms,
+        evaluatedAt: r.evaluated_at,
+        expiresAt: r.evaluated_at,
+      };
+    });
   }
 
   // --------------------------------------------------------------------------
   // SECURITY EVENTS
   // --------------------------------------------------------------------------
-  public recordSecurityEvent(tenantId: string, event: ZtnaSecurityEvent): void {
-    sqliteManager.execute(
+  public hasSecurityEvent(tenantId: string, idempotencyKey: string): boolean {
+    return !!this.queryRow<any>(
+      `SELECT id FROM ztna_security_events WHERE tenant_id = ? AND idempotency_key = ?`,
+      [tenantId, idempotencyKey]
+    );
+  }
+
+  /** Returns false when the (tenant, idempotency key) pair already exists. */
+  public recordSecurityEvent(tenantId: string, event: ZtnaSecurityEvent): boolean {
+    this.assertWritable();
+    const res = sqliteManager.execute(
       `INSERT OR IGNORE INTO ztna_security_events (
         id, event_id, tenant_id, idempotency_key, event_type, subject_user_id,
         device_id, application_id, session_id, severity, source, timestamp,
         signature_verified, payload, processed, cae_result, created_at
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
-        crypto.randomUUID(),
-        event.eventId,
-        tenantId,
-        event.idempotencyKey,
-        event.eventType,
-        event.subjectUserId || null,
-        event.deviceId || null,
-        event.applicationId || null,
-        event.sessionId || null,
-        event.severity,
-        event.source,
-        event.timestamp,
-        event.signatureVerified ? 1 : 0,
-        JSON.stringify(event.payload || {}),
-        event.processed ? 1 : 0,
-        JSON.stringify(event.continuousAccessEvaluationResult || {}),
-        new Date().toISOString(),
+        crypto.randomUUID(), event.eventId, tenantId, event.idempotencyKey, event.eventType,
+        event.subjectUserId || null, event.deviceId || null, event.applicationId || null,
+        event.sessionId || null, event.severity, event.source, event.timestamp,
+        event.signatureVerified ? 1 : 0, JSON.stringify(event.payload || {}), event.processed ? 1 : 0,
+        JSON.stringify(event.continuousAccessEvaluationResult || {}), new Date().toISOString(),
       ]
+    );
+    return Number(res.changes) > 0;
+  }
+
+  public markSecurityEventProcessed(tenantId: string, eventId: string, result: ZtnaSecurityEvent['continuousAccessEvaluationResult']): void {
+    this.exec(
+      `UPDATE ztna_security_events SET processed = 1, cae_result = ? WHERE tenant_id = ? AND event_id = ?`,
+      [JSON.stringify(result || {}), tenantId, eventId]
     );
   }
 
   public getSecurityEvents(tenantId: string, limit: number = 50): ZtnaSecurityEvent[] {
-    const rows = this.queryRows<any>(
+    const safeLimit = Math.min(Math.max(Math.floor(Number(limit) || 50), 1), 500);
+    return this.queryRows<any>(
       `SELECT * FROM ztna_security_events WHERE tenant_id = ? ORDER BY timestamp DESC LIMIT ?`,
-      [tenantId, limit]
-    );
-    return rows.map(r => ({
+      [tenantId, safeLimit]
+    ).map(r => ({
       eventId: r.event_id,
       tenantId: r.tenant_id,
       idempotencyKey: r.idempotency_key,
@@ -932,56 +759,35 @@ export class ZtnaRepository {
       source: r.source,
       timestamp: r.timestamp,
       signatureVerified: r.signature_verified === 1,
-      payload: JSON.parse(r.payload || '{}'),
+      payload: parseJson(r.payload, {}),
       processed: r.processed === 1,
-      continuousAccessEvaluationResult: JSON.parse(r.cae_result || '{}'),
+      continuousAccessEvaluationResult: parseJson(r.cae_result, undefined as any),
     }));
   }
 
   // --------------------------------------------------------------------------
-  // PROVIDER CONNECTIONS
+  // PROVIDER CONNECTIONS (no fabricated defaults)
   // --------------------------------------------------------------------------
   public getProviderConnections(tenantId: string): ZtnaProviderConnection[] {
-    const rows = this.queryRows<any>(
+    return this.queryRows<any>(
       `SELECT * FROM ztna_provider_connections WHERE tenant_id = ? ORDER BY created_at DESC`,
       [tenantId]
-    );
-    return rows.map(r => {
-      const config = JSON.parse(r.config || '{}');
+    ).map(r => {
+      const config = parseJson<any>(r.config, {});
       return {
         id: r.id,
         tenantId: r.tenant_id,
         providerType: r.provider_type,
         name: r.name,
         status: r.status,
-        apiEndpoint: config.apiEndpoint || 'https://graph.microsoft.com/v1.0',
-        credentialVaultKey: config.vaultKey || 'vault:secrets/ztna/entra',
-        tenantExternalIdentifier: config.externalId || 'tenant-id-default',
-        capabilityManifest: config.capabilityManifest || {
-          provider: r.provider_type,
-          providerDisplayName: r.name,
-          documentationUrl: 'https://learn.microsoft.com/en-us/entra/global-secure-access/',
-          verifiedAt: '2026-11-12',
-          verificationStatus: 'VERIFIED_API',
-          capabilities: {
-            userGroupSync: true,
-            appInventorySync: true,
-            policyPushSupported: true,
-            sessionVisibility: true,
-            sessionRevocationSupported: true,
-            realtimeEventStreaming: true,
-            continuousAccessEvaluation: true,
-            jitAccountProvisioning: true,
-            connectorHealthTelemetry: true,
-          },
-          supportedAuthMethods: ['OAUTH2_CLIENT_CREDENTIALS'],
-          requiredApiScopes: [
-            { scope: 'NetworkAccess.ReadWrite.All', purpose: 'Manage private apps & ZTNA policies', isMandatory: true },
-          ],
-        },
-        lastSyncAt: r.last_sync_at,
-        lastHeartbeatAt: r.last_sync_at,
-        isProductionReady: r.status === 'ACTIVE',
+        apiEndpoint: config.apiEndpoint ?? null,
+        credentialVaultKey: config.vaultKey ?? null,
+        tenantExternalIdentifier: config.externalId ?? null,
+        capabilityManifest: null,
+        isEnabled: r.is_enabled === 1,
+        lastSyncAt: r.last_sync_at || null,
+        lastHeartbeatAt: null,
+        isProductionReady: false,
         circuitBreakerTripped: false,
         createdAt: r.created_at,
         updatedAt: r.updated_at,
@@ -989,409 +795,300 @@ export class ZtnaRepository {
     });
   }
 
+  public getActiveProviderConnection(tenantId: string, providerType: ZtnaProviderType): ZtnaProviderConnection | null {
+    return this.getProviderConnections(tenantId).find(
+      c => c.providerType === providerType && c.isEnabled !== false && c.status === 'ACTIVE'
+    ) || null;
+  }
+
+  /** Registers a provider connection. Credentials are referenced by vault key only, never stored in plaintext. */
+  public upsertProviderConnection(tenantId: string, conn: { id?: string; providerType: ZtnaProviderType; name: string; apiEndpoint: string; vaultKey: string; externalId: string; status: ZtnaProviderConnection['status']; isEnabled: boolean }): ZtnaProviderConnection {
+    const now = new Date().toISOString();
+    const id = conn.id || `prov-${crypto.randomUUID()}`;
+    this.exec(
+      `INSERT INTO ztna_provider_connections (id, tenant_id, provider_type, name, is_enabled, config, status, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(tenant_id, provider_type, name) DO UPDATE SET is_enabled = excluded.is_enabled,
+         config = excluded.config, status = excluded.status, updated_at = excluded.updated_at`,
+      [id, tenantId, conn.providerType, conn.name, conn.isEnabled ? 1 : 0,
+        JSON.stringify({ apiEndpoint: conn.apiEndpoint, vaultKey: conn.vaultKey, externalId: conn.externalId }),
+        conn.status, now, now]
+    );
+    return this.getProviderConnections(tenantId).find(c => c.providerType === conn.providerType && c.name === conn.name)!;
+  }
+
   // --------------------------------------------------------------------------
-  // OVERVIEW KPIS
+  // FEATURE FLAGS (persisted per tenant)
+  // --------------------------------------------------------------------------
+  public getFeatureFlagsRow(tenantId: string): { flags: Record<string, unknown>; updatedBy: string; updatedAt: string } | null {
+    const row = this.queryRow<any>(`SELECT * FROM ztna_feature_flags WHERE tenant_id = ?`, [tenantId]);
+    if (!row) return null;
+    return { flags: parseJson(row.flags_json, {}), updatedBy: row.updated_by, updatedAt: row.updated_at };
+  }
+
+  public saveFeatureFlagsRow(tenantId: string, flags: Record<string, unknown>, updatedBy: string): void {
+    const now = new Date().toISOString();
+    this.exec(
+      `INSERT INTO ztna_feature_flags (tenant_id, flags_json, updated_by, updated_at) VALUES (?, ?, ?, ?)
+       ON CONFLICT(tenant_id) DO UPDATE SET flags_json = excluded.flags_json, updated_by = excluded.updated_by, updated_at = excluded.updated_at`,
+      [tenantId, JSON.stringify(flags), updatedBy, now]
+    );
+  }
+
+  public getTenantsWithFeatureFlags(): string[] {
+    return this.queryRows<any>(`SELECT tenant_id FROM ztna_feature_flags`, []).map(r => r.tenant_id);
+  }
+
+  // --------------------------------------------------------------------------
+  // ENFORCEMENT ACTIONS & DRIFT FINDINGS
+  // --------------------------------------------------------------------------
+  public insertEnforcementAction(tenantId: string, a: ZtnaEnforcementAction): ZtnaEnforcementAction {
+    const record = { ...a, tenantId, updatedAt: a.updatedAt || a.requestedAt };
+    this.exec(
+      `INSERT INTO ztna_enforcement_actions (id, tenant_id, session_id, subject_user_id, provider_type, action_type, status, requested_at, confirmed_at, record_json, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [record.actionId, tenantId, record.sessionId || null, record.subjectUserId || null, record.providerType || null,
+        record.actionType, record.status, record.requestedAt, record.confirmedAt || null, JSON.stringify(record), record.updatedAt]
+    );
+    return record;
+  }
+
+  public saveEnforcementAction(tenantId: string, a: ZtnaEnforcementAction): ZtnaEnforcementAction {
+    const now = new Date().toISOString();
+    const record = { ...a, tenantId, updatedAt: now };
+    this.exec(
+      `UPDATE ztna_enforcement_actions SET status = ?, confirmed_at = ?, record_json = ?, updated_at = ? WHERE tenant_id = ? AND id = ?`,
+      [record.status, record.confirmedAt || null, JSON.stringify(record), now, tenantId, record.actionId]
+    );
+    return record;
+  }
+
+  public getEnforcementActions(tenantId: string, filter?: { status?: string; sessionId?: string; sinceIso?: string; limit?: number }): ZtnaEnforcementAction[] {
+    let sql = `SELECT record_json FROM ztna_enforcement_actions WHERE tenant_id = ?`;
+    const params: any[] = [tenantId];
+    if (filter?.status) { sql += ` AND status = ?`; params.push(filter.status); }
+    if (filter?.sessionId) { sql += ` AND session_id = ?`; params.push(filter.sessionId); }
+    if (filter?.sinceIso) { sql += ` AND requested_at >= ?`; params.push(filter.sinceIso); }
+    sql += ` ORDER BY requested_at DESC LIMIT ?`;
+    params.push(Math.min(Math.max(Math.floor(filter?.limit || 200), 1), 5000));
+    return this.queryRows<any>(sql, params).map(r => parseJson<ZtnaEnforcementAction>(r.record_json, null as any)).filter(Boolean);
+  }
+
+  public getEnforcementActionById(tenantId: string, actionId: string): ZtnaEnforcementAction | null {
+    const row = this.queryRow<any>(`SELECT record_json FROM ztna_enforcement_actions WHERE tenant_id = ? AND id = ?`, [tenantId, actionId]);
+    return row ? parseJson<ZtnaEnforcementAction>(row.record_json, null as any) : null;
+  }
+
+  public insertDriftFinding(tenantId: string, f: ZtnaDriftFinding): ZtnaDriftFinding {
+    const record = { ...f, tenantId };
+    this.exec(
+      `INSERT INTO ztna_drift_findings (id, tenant_id, finding_type, status, record_json, detected_at) VALUES (?, ?, ?, ?, ?, ?)`,
+      [record.id, tenantId, record.findingType, record.status, JSON.stringify(record), record.detectedAt]
+    );
+    return record;
+  }
+
+  public getDriftFindings(tenantId: string, status?: 'OPEN' | 'RESOLVED'): ZtnaDriftFinding[] {
+    const rows = status
+      ? this.queryRows<any>(`SELECT record_json FROM ztna_drift_findings WHERE tenant_id = ? AND status = ? ORDER BY detected_at DESC`, [tenantId, status])
+      : this.queryRows<any>(`SELECT record_json FROM ztna_drift_findings WHERE tenant_id = ? ORDER BY detected_at DESC`, [tenantId]);
+    return rows.map(r => parseJson<ZtnaDriftFinding>(r.record_json, null as any)).filter(Boolean);
+  }
+
+  // --------------------------------------------------------------------------
+  // OVERVIEW KPIS (all computed from stored data; no constants)
   // --------------------------------------------------------------------------
   public getOverviewKpis(tenantId: string): ZtnaOverviewKpis {
-    const appsCount = this.queryRow<{ cnt: number }>(
-      `SELECT COUNT(*) as cnt FROM ztna_applications WHERE tenant_id = ?`,
-      [tenantId]
-    )?.cnt || 0;
+    const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
+    const count = (sql: string, params: unknown[]) => Number(this.queryRow<{ cnt: number }>(sql, params)?.cnt || 0);
 
-    const activeSessionsCount = this.queryRow<{ cnt: number }>(
-      `SELECT COUNT(*) as cnt FROM ztna_sessions WHERE tenant_id = ? AND state = 'ACTIVE'`,
-      [tenantId]
-    )?.cnt || 0;
-
-    const activeUsersCount = this.queryRow<{ cnt: number }>(
-      `SELECT COUNT(DISTINCT user_id) as cnt FROM ztna_sessions WHERE tenant_id = ? AND state = 'ACTIVE'`,
-      [tenantId]
-    )?.cnt || 0;
-
-    const verifiedDevices = this.queryRow<{ cnt: number }>(
-      `SELECT COUNT(*) as cnt FROM ztna_device_postures WHERE tenant_id = ? AND posture_status = 'VERIFIED_HEALTHY'`,
-      [tenantId]
-    )?.cnt || 0;
-
-    const untrustedDevices = this.queryRow<{ cnt: number }>(
-      `SELECT COUNT(*) as cnt FROM ztna_device_postures WHERE tenant_id = ? AND posture_status != 'VERIFIED_HEALTHY'`,
-      [tenantId]
-    )?.cnt || 0;
-
-    const requests24h = this.queryRow<{ cnt: number }>(
-      `SELECT COUNT(*) as cnt FROM ztna_access_requests WHERE tenant_id = ?`,
-      [tenantId]
-    )?.cnt || 0;
-
-    const granted24h = this.queryRow<{ cnt: number }>(
-      `SELECT COUNT(*) as cnt FROM ztna_access_requests WHERE tenant_id = ? AND status IN ('APPROVED', 'PROVISIONED')`,
-      [tenantId]
-    )?.cnt || 0;
-
-    const denied24h = this.queryRow<{ cnt: number }>(
-      `SELECT COUNT(*) as cnt FROM ztna_access_requests WHERE tenant_id = ? AND status = 'REJECTED'`,
-      [tenantId]
-    )?.cnt || 0;
-
-    const gateways = this.queryRow<{ cnt: number }>(
-      `SELECT COUNT(*) as cnt FROM ztna_connectors WHERE tenant_id = ? AND status = 'ONLINE'`,
-      [tenantId]
-    )?.cnt || 0;
+    const devices = this.getDevicePostures(tenantId);
+    const nowMs = Date.now();
+    const isFreshCompliant = (d: DevicePostureRecord) => {
+      const age = (nowMs - new Date(d.sourceAttestationTimestamp).getTime()) / 1000;
+      return d.postureStatus === 'COMPLIANT' && Number.isFinite(age) && age <= d.freshnessTtlSeconds;
+    };
+    const verifiedDevices = devices.filter(isFreshCompliant).length;
+    const latencies = this.queryRows<{ ms: number }>(
+      `SELECT evaluation_duration_ms AS ms FROM ztna_decisions WHERE tenant_id = ? AND evaluated_at >= ?`,
+      [tenantId, since]
+    ).map(r => Number(r.ms));
+    const heartbeatCutoff = new Date(Date.now() - 5 * 60 * 1000).toISOString();
 
     return {
-      protectedApplications: appsCount,
-      activeSessions: activeSessionsCount,
-      activeUsers: activeUsersCount,
+      protectedApplications: count(`SELECT COUNT(*) AS cnt FROM ztna_applications WHERE tenant_id = ?`, [tenantId]),
+      activeSessions: count(`SELECT COUNT(*) AS cnt FROM ztna_sessions WHERE tenant_id = ? AND state = 'ACTIVE'`, [tenantId]),
+      activeUsers: count(`SELECT COUNT(DISTINCT user_id) AS cnt FROM ztna_sessions WHERE tenant_id = ? AND state = 'ACTIVE'`, [tenantId]),
       verifiedDevices,
-      untrustedDevices,
-      accessRequests24h: requests24h,
-      grantedRequests24h: granted24h,
-      deniedRequests24h: denied24h,
-      highRiskAttempts24h: 0,
-      activeSecurityIncidents: 0,
-      connectedGateways: gateways,
-      policyViolations24h: 1,
-      p95EvaluationLatencyMs: 4.8,
+      untrustedDevices: devices.length - verifiedDevices,
+      accessRequests24h: count(`SELECT COUNT(*) AS cnt FROM ztna_access_requests WHERE tenant_id = ? AND requested_at >= ?`, [tenantId, since]),
+      grantedRequests24h: count(`SELECT COUNT(*) AS cnt FROM ztna_access_requests WHERE tenant_id = ? AND status IN ('APPROVED','PROVISIONED') AND approved_at >= ?`, [tenantId, since]),
+      deniedRequests24h: count(`SELECT COUNT(*) AS cnt FROM ztna_access_requests WHERE tenant_id = ? AND status = 'REJECTED' AND updated_at >= ?`, [tenantId, since]),
+      highRiskAttempts24h: count(`SELECT COUNT(*) AS cnt FROM ztna_security_events WHERE tenant_id = ? AND severity IN ('HIGH','CRITICAL') AND timestamp >= ?`, [tenantId, since]),
+      activeSecurityIncidents: null,
+      connectedGateways: count(`SELECT COUNT(*) AS cnt FROM ztna_connectors WHERE tenant_id = ? AND status = 'ONLINE' AND last_heartbeat_at >= ?`, [tenantId, heartbeatCutoff]),
+      policyViolations24h: count(`SELECT COUNT(*) AS cnt FROM ztna_decisions WHERE tenant_id = ? AND decision = 'DENY' AND evaluated_at >= ?`, [tenantId, since]),
+      p95EvaluationLatencyMs: percentile(latencies, 95),
+      decisionsMeasured24h: latencies.length,
+      computedAt: new Date().toISOString(),
     };
   }
 
   // --------------------------------------------------------------------------
-  // SEED DEFAULT ENTERPRISE DATA IF EMPTY
-  // --------------------------------------------------------------------------
-  public seedDefaultTenantData(tenantId: string): void {
-    const existingApps = this.getApplications(tenantId);
-    if (existingApps.length > 0) return;
-
-    // 1. Applications
-    this.createApplication(tenantId, {
-      id: `app-aws-prod-${tenantId}`,
-      name: 'Production AWS Management Console & IAM',
-      description: 'Core cloud production workloads and Kubernetes administrative interface',
-      resourceType: 'INTERNAL_WEB_APP',
-      environment: 'PRODUCTION',
-      internalHostOrIp: '10.240.10.15',
-      internalPort: 443,
-      protocol: 'HTTPS',
-      externalAliasUrl: 'aws-console.internal.skanda.io',
-      sensitivity: 'CRITICAL',
-      dataClassification: 'RESTRICTED',
-      requiredIdentityAssurance: 'FIDO2_PASSKEY',
-      requiredDevicePostureProfileId: 'TIER-1-PRIVILEGED',
-      approvedGroupIds: ['grp-cloud-engineers', 'grp-ciso-leadership'],
-      enforcementStatus: 'FULLY_PROTECTED',
-    });
-
-    this.createApplication(tenantId, {
-      id: `app-sap-erp-${tenantId}`,
-      name: 'SAP S/4HANA Enterprise Financial ERP',
-      description: 'Core financial transactions, ledger journals, and banking integrations',
-      resourceType: 'ENTERPRISE_ERP_SAP',
-      environment: 'PRODUCTION',
-      internalHostOrIp: '10.240.20.40',
-      internalPort: 8443,
-      protocol: 'HTTPS',
-      externalAliasUrl: 'sap-erp.internal.skanda.io',
-      sensitivity: 'CONFIDENTIAL',
-      dataClassification: 'FINANCIAL',
-      requiredIdentityAssurance: 'MFA_REQUIRED',
-      requiredDevicePostureProfileId: 'TIER-2-MANAGED',
-      approvedGroupIds: ['grp-finance', 'grp-executives'],
-      enforcementStatus: 'FULLY_PROTECTED',
-    });
-
-    this.createApplication(tenantId, {
-      id: `app-prod-db-${tenantId}`,
-      name: 'Production PostgreSQL Data Vault (PII & Cardholder)',
-      description: 'Encrypted database cluster holding customer telemetry and identity tokens',
-      resourceType: 'SQL_DATABASE',
-      environment: 'PRODUCTION',
-      internalHostOrIp: '10.240.30.8',
-      internalPort: 5432,
-      protocol: 'TCP',
-      externalAliasUrl: 'db-vault.internal.skanda.io',
-      sensitivity: 'HIGHLY_SENSITIVE',
-      dataClassification: 'PII',
-      requiredIdentityAssurance: 'HARDWARE_TOKEN',
-      requiredDevicePostureProfileId: 'TIER-1-PRIVILEGED',
-      approvedGroupIds: ['grp-dba-leads'],
-      enforcementStatus: 'FULLY_PROTECTED',
-    });
-
-    // 2. Connectors
-    this.createConnector(tenantId, {
-      id: `conn-sg-primary-${tenantId}`,
-      name: 'Singapore Primary Service Edge (AWS ap-southeast-1)',
-      deploymentLocation: 'AWS ap-southeast-1 VPC',
-      hostPlatform: 'LINUX_CONTAINER',
-      status: 'ONLINE',
-      outboundIpAddress: '13.250.14.92',
-      isMutualTlsActive: true,
-      activeWorkloadCount: 8,
-      cpuUtilizationPercent: 12.8,
-      memoryUtilizationPercent: 34.2,
-    });
-
-    this.createConnector(tenantId, {
-      id: `conn-in-dr-${tenantId}`,
-      name: 'Mumbai Disaster Recovery Connector (AWS ap-south-1)',
-      deploymentLocation: 'AWS ap-south-1 VPC',
-      hostPlatform: 'LINUX_CONTAINER',
-      status: 'ONLINE',
-      outboundIpAddress: '15.206.84.11',
-      isMutualTlsActive: true,
-      activeWorkloadCount: 4,
-      cpuUtilizationPercent: 8.4,
-      memoryUtilizationPercent: 26.5,
-    });
-
-    // 3. Provider Connection
-    sqliteManager.execute(
-      `INSERT OR IGNORE INTO ztna_provider_connections (
-        id, tenant_id, provider_type, name, is_enabled, config, last_sync_at, status, error_message, created_at, updated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      [
-        `prov-entra-${tenantId}`,
-        tenantId,
-        'MICROSOFT_ENTRA_PRIVATE_ACCESS',
-        'Microsoft Entra Private Access (Tenant Global Secure Access)',
-        1,
-        JSON.stringify({
-          apiEndpoint: 'https://graph.microsoft.com/v1.0',
-          vaultKey: 'kms:skanda/ztna/entra-secret',
-          externalId: 'entra-tenant-72f988bf',
-          capabilityManifest: {
-            provider: 'MICROSOFT_ENTRA_PRIVATE_ACCESS',
-            providerDisplayName: 'Microsoft Entra Private Access',
-            documentationUrl: 'https://learn.microsoft.com/en-us/entra/global-secure-access/',
-            verifiedAt: '2026-11-12',
-            verificationStatus: 'VERIFIED_API',
-            capabilities: {
-              userGroupSync: true,
-              appInventorySync: true,
-              policyPushSupported: true,
-              sessionVisibility: true,
-              sessionRevocationSupported: true,
-              realtimeEventStreaming: true,
-              continuousAccessEvaluation: true,
-              jitAccountProvisioning: true,
-              connectorHealthTelemetry: true,
-            },
-            supportedAuthMethods: ['OAUTH2_CLIENT_CREDENTIALS'],
-            requiredApiScopes: [
-              { scope: 'NetworkAccess.ReadWrite.All', purpose: 'ZTNA PEP policy & session management', isMandatory: true },
-            ],
-          },
-        }),
-        new Date().toISOString(),
-        'ACTIVE',
-        null,
-        new Date().toISOString(),
-        new Date().toISOString(),
-      ]
-    );
-
-    // 4. Default Policy
-    this.createPolicy(tenantId, {
-      id: `pol-core-${tenantId}`,
-      name: 'NIST SP 800-207 Core Zero Trust Access Policy',
-      description: 'Enforces strict identity assurance, compliant device posture, and denies anonymous/untrusted networks',
-      applicationIds: ['*'],
-      status: 'PUBLISHED',
-      ruleCombiningAlgorithm: 'DENY_OVERRIDES',
-      authorUserId: 'ciso@skanda-ops.com',
-    });
-
-    // 5. Sample Active Session
-    this.createSession(tenantId, {
-      id: `sess-live-${tenantId}-1`,
-      subjectUserId: 'usr-arjun-ciso',
-      subjectUserEmail: 'arjun.mehta@skanda-ops.com',
-      applicationId: `app-aws-prod-${tenantId}`,
-      applicationName: 'Production AWS Management Console & IAM',
-      sourceIp: '118.200.12.98',
-      sourceCountry: 'SG',
-      state: 'ACTIVE',
-      authMethod: 'FIDO2_PASSKEY',
-      sessionRiskScore: 8,
-      sessionRiskLevel: 'LOW',
-      enforcementStatus: 'ENFORCEMENT_CONFIRMED',
-    });
-
-    // 6. Device Posture
-    this.upsertDevicePosture(tenantId, {
-      id: `dev-arjun-${tenantId}`,
-      deviceId: 'dev-mac-arjun-01',
-      userId: 'usr-arjun-ciso',
-      deviceHostname: 'mbp-ciso-sg.local',
-      osName: 'MACOS',
-      osVersion: '15.1.0',
-      deviceType: 'CORPORATE_MANAGED',
-      postureStatus: 'COMPLIANT',
-      isEncrypted: true,
-      endpointProtectionActive: true,
-      edrAgentVersion: '7.12.1804',
-      edrDefinitionFresh: true,
-      patchLevelDaysOld: 1,
-    });
-
-    // 7. Identity Link
-    this.upsertIdentityLink(tenantId, {
-      id: `idp-arjun-${tenantId}`,
-      userId: 'usr-arjun-ciso',
-      userEmail: 'arjun.mehta@skanda-ops.com',
-      idpProvider: 'ENTRA_ID',
-      accountStatus: 'ACTIVE',
-      mfaEnrolled: true,
-      identityRiskLevel: 'LOW',
-      currentRiskScore: 5,
-      assignedRoles: ['CISO', 'SUPER_ADMINISTRATOR'],
-      groups: ['grp-ciso-leadership', 'grp-cloud-engineers'],
-      isPrivileged: true,
-    });
-  }
-
-  // --------------------------------------------------------------------------
-  // PRIVATE MAPPER HELPERS
+  // ROW MAPPERS — record_json is authoritative; legacy rows are marked unverified
+  // and never fabricate values.
   // --------------------------------------------------------------------------
   private mapApplicationRow(r: any): ZtnaApplication {
+    const rec = parseJson<ZtnaApplication | null>(r.record_json, null);
+    if (rec) return { ...rec, id: r.id, tenantId: r.tenant_id };
     return {
       id: r.id,
       tenantId: r.tenant_id,
+      assetId: r.cmdb_asset_id || undefined,
       name: r.name,
       description: r.description || '',
-      resourceType: (r.protocol === 'TCP' ? 'SQL_DATABASE' : r.protocol === 'SSH' ? 'SSH_BASTION' : 'INTERNAL_WEB_APP'),
+      resourceType: 'INTERNAL_WEB_APP',
       environment: 'PRODUCTION',
       internalHostOrIp: r.host,
       internalPort: r.port,
       protocol: r.protocol,
       externalAliasUrl: r.external_alias,
       sensitivity: r.sensitivity,
-      dataClassification: r.data_classification || 'RESTRICTED',
-      businessOwner: 'SecOps Team',
-      technicalOwner: 'Cloud Infrastructure',
-      department: 'Security',
-      providerConnectionId: r.provider_connection_id || 'conn-default',
-      assignedConnectorIds: ['conn-sg-primary'],
+      dataClassification: 'UNCLASSIFIED',
+      businessOwner: 'UNASSIGNED',
+      technicalOwner: 'UNASSIGNED',
+      department: 'UNASSIGNED',
+      providerConnectionId: r.provider_connection_id || '',
+      assignedConnectorIds: [],
       requiredIdentityAssurance: 'MFA_REQUIRED',
       requiredDevicePostureProfileId: r.required_posture_tier,
-      approvedGroupIds: JSON.parse(r.allowed_groups || '[]'),
-      enforcementStatus: r.is_active === 1 ? 'FULLY_PROTECTED' : 'NOT_ENFORCED',
-      lastHealthCheckAt: r.updated_at,
-      healthCheckResult: r.health_status,
+      approvedGroupIds: parseJson(r.allowed_groups, []),
+      enforcementStatus: 'UNVERIFIED',
+      lastHealthCheckAt: null,
+      healthCheckResult: 'UNKNOWN',
       createdAt: r.created_at,
       updatedAt: r.updated_at,
     };
   }
 
   private mapConnectorRow(r: any): ZtnaConnector {
-    const meta = JSON.parse(r.metadata || '{}');
+    const rec = parseJson<ZtnaConnector | null>(r.record_json, null);
+    if (rec) return { ...rec, id: r.id, tenantId: r.tenant_id, status: r.status, lastHeartbeatAt: r.last_heartbeat_at || rec.lastHeartbeatAt || null };
     return {
       id: r.id,
       tenantId: r.tenant_id,
-      providerConnectionId: 'prov-conn-entra-1',
+      providerConnectionId: '',
       name: r.name,
       version: r.version,
-      deploymentLocation: meta.location || 'AWS ap-southeast-1 VPC',
-      hostPlatform: meta.platform || 'LINUX_CONTAINER',
-      status: r.status,
-      outboundIpAddress: r.public_ip || '13.250.14.92',
-      isMutualTlsActive: true,
-      certificateThumbprint: r.tls_fingerprint || 'AB12CD34EF56',
-      certificateExpiresAt: r.certificate_expires_at || new Date(Date.now() + 864000000).toISOString(),
-      lastHeartbeatAt: r.last_heartbeat_at || r.updated_at,
-      activeWorkloadCount: r.active_sessions_count || 0,
-      cpuUtilizationPercent: 12.5,
-      memoryUtilizationPercent: 32.0,
-      enrolledBy: 'admin@skanda-ops.com',
+      deploymentLocation: 'UNKNOWN',
+      hostPlatform: 'LINUX_CONTAINER',
+      // Legacy rows were created as ONLINE without any heartbeat; never report that as online.
+      status: r.last_heartbeat_at ? r.status : 'PENDING_ENROLLMENT',
+      outboundIpAddress: r.public_ip || null,
+      isMutualTlsActive: false,
+      certificateThumbprint: r.tls_fingerprint || null,
+      certificateExpiresAt: r.certificate_expires_at || null,
+      lastHeartbeatAt: r.last_heartbeat_at || null,
+      activeWorkloadCount: 0,
+      cpuUtilizationPercent: null,
+      memoryUtilizationPercent: null,
+      enrolledBy: 'UNKNOWN',
       createdAt: r.created_at,
       updatedAt: r.updated_at,
     };
   }
 
   private mapIdentityRow(r: any): ZtnaIdentityLink {
-    const meta = JSON.parse(r.metadata || '{}');
+    const rec = parseJson<ZtnaIdentityLink | null>(r.record_json, null);
+    if (rec) return { ...rec, id: r.id, tenantId: r.tenant_id };
     return {
       id: r.id,
       tenantId: r.tenant_id,
       userId: r.user_id,
       userEmail: r.email,
       idpProvider: r.idp_provider,
-      externalSubjectId: r.external_user_id || r.user_id,
+      externalSubjectId: r.external_user_id || '',
+      // Legacy rows cannot distinguish SUSPENDED from TERMINATED: anything flagged is treated as SUSPENDED.
       accountStatus: r.is_suspended === 1 ? 'SUSPENDED' : 'ACTIVE',
-      mfaEnrolled: r.auth_strength !== 'PASSWORD_ONLY',
-      mfaMethods: ['MICROSOFT_AUTHENTICATOR_PUSH'],
-      lastAuthenticationAt: r.last_mfa_at || r.updated_at,
-      currentRiskScore: meta.riskScore !== undefined ? meta.riskScore : (r.risk_level === 'LOW' ? 10 : 65),
-      identityRiskLevel: r.risk_level,
-      identityRiskReasons: JSON.parse(r.risk_factors || '[]'),
-      assignedRoles: JSON.parse(r.roles || '[]'),
-      groups: JSON.parse(r.groups || '[]'),
-      isPrivileged: (r.roles || '').includes('CISO') || (r.roles || '').includes('ADMIN'),
+      mfaEnrolled: false,
+      mfaMethods: [],
+      lastAuthenticationAt: r.last_mfa_at || null,
+      currentRiskScore: 100,
+      identityRiskLevel: r.risk_level || 'HIGH',
+      identityRiskReasons: [...parseJson<string[]>(r.risk_factors, []), 'LEGACY_UNVERIFIED: record predates verified identity sync'],
+      assignedRoles: parseJson(r.roles, []),
+      groups: parseJson(r.groups, []),
+      isPrivileged: false,
+      recordSource: 'LEGACY_UNVERIFIED',
       updatedAt: r.updated_at,
     };
   }
 
   private mapDeviceRow(r: any): DevicePostureRecord {
+    const rec = parseJson<DevicePostureRecord | null>(r.record_json, null);
+    if (rec) return { ...rec, id: r.id, tenantId: r.tenant_id };
     return {
       id: r.id,
       tenantId: r.tenant_id,
       deviceId: r.device_id,
-      hardwareSerial: r.serial_number || 'SN-UNKNOWN',
-      userId: r.user_id || 'usr-default',
+      hardwareSerial: r.serial_number || '',
+      userId: r.user_id || '',
       deviceHostname: r.device_name,
       osName: r.os_type,
       osVersion: r.os_version,
-      deviceType: r.managed_by === 'INTUNE' ? 'CORPORATE_MANAGED' : 'BYOD',
-      telemetrySource: 'DEFENDER_FOR_ENDPOINT',
+      deviceType: 'BYOD',
+      telemetrySource: r.telemetry_source,
       sourceAttestationTimestamp: r.last_telemetry_at || r.updated_at,
       freshnessTtlSeconds: r.ttl_seconds,
       isStale: r.is_stale === 1,
-      isEncrypted: r.disk_encryption === 1,
-      endpointProtectionActive: r.edr_health === 'HEALTHY',
-      edrAgentVersion: '7.12.1804',
-      edrDefinitionFresh: true,
-      patchLevelDaysOld: 2,
+      isEncrypted: false,
+      endpointProtectionActive: false,
+      edrAgentVersion: null,
+      edrDefinitionFresh: false,
+      patchLevelDaysOld: null,
       jailbrokenOrRooted: r.posture_status === 'QUARANTINED',
-      postureStatus: (r.posture_status as any) || 'COMPLIANT',
-      failedConditions: [],
+      // Legacy statuses (e.g. VERIFIED_HEALTHY from table defaults) were never attested.
+      postureStatus: r.posture_status === 'QUARANTINED' ? 'QUARANTINED' : 'UNVERIFIED',
+      failedConditions: ['LEGACY_UNVERIFIED: posture record predates attested telemetry ingestion'],
+      recordSource: 'LEGACY_UNVERIFIED',
       createdAt: r.created_at,
       updatedAt: r.updated_at,
     };
   }
 
   private mapPolicyRow(r: any): ZtnaPolicy {
+    const rec = parseJson<ZtnaPolicy | null>(r.record_json, null);
+    if (rec) return { ...rec, id: r.id, tenantId: r.tenant_id, status: (r.status as ZtnaPolicy['status']) || rec.status };
+    // Legacy rows never persisted their rules; they are surfaced but never evaluated.
     return {
       id: r.id,
       tenantId: r.tenant_id,
       name: r.name,
       description: r.description || '',
-      applicationIds: JSON.parse(r.target_application_ids || '["*"]'),
+      applicationIds: parseJson(r.target_application_ids, []),
       currentVersion: r.version,
-      status: r.is_active === 1 ? 'PUBLISHED' : 'DRAFT',
-      ruleCombiningAlgorithm: (r.rule_logic as any) || 'DENY_OVERRIDES',
+      status: 'DRAFT',
+      ruleCombiningAlgorithm: 'DENY_OVERRIDES',
       authorUserId: r.created_by,
-      hashSignature: 'sha256-verified-policy',
-      rules: [
-        {
-          ruleId: `rule-${r.id}`,
-          name: r.name,
-          description: r.description || '',
-          priority: r.priority,
-          effect: r.decision as any,
-          conditions: {
-            requireCorporateManagedDevice: true,
-            requireDiskEncryption: true,
-            requireActiveEdr: true,
-          },
-          obligations: JSON.parse(r.obligations || '{}'),
-        },
-      ],
+      hashSignature: '',
+      rules: [],
+      legacyUnverified: true,
       createdAt: r.created_at,
       updatedAt: r.updated_at,
     };
   }
 
   private mapSessionRow(r: any): ZtnaSession {
+    const rec = parseJson<ZtnaSession | null>(r.record_json, null);
+    if (rec) {
+      return {
+        ...rec,
+        id: r.id,
+        tenantId: r.tenant_id,
+        state: r.state,
+        enforcementStatus: (r.enforcement_status as ZtnaSession['enforcementStatus']) || rec.enforcementStatus,
+      };
+    }
     return {
       id: r.id,
       tenantId: r.tenant_id,
@@ -1399,46 +1096,52 @@ export class ZtnaRepository {
       subjectUserEmail: r.user_email,
       applicationId: r.application_id,
       applicationName: r.application_name,
-      providerType: 'MICROSOFT_ENTRA_PRIVATE_ACCESS',
+      providerType: (r.provider_type as ZtnaProviderType) || ('UNKNOWN' as ZtnaProviderType),
       externalProviderSessionId: r.provider_session_id || r.session_token,
-      deviceId: r.device_id,
-      deviceHostname: `${r.user_email.split('@')[0]}-workstation`,
+      deviceId: r.device_id || undefined,
+      deviceHostname: undefined,
       sourceIp: r.client_ip,
-      sourceCountry: r.geo_country || 'SG',
-      state: r.state as any,
-      authMethod: 'FIDO2_PASSKEY',
-      mfaVerified: true,
+      sourceCountry: r.geo_country || 'UNKNOWN',
+      state: r.state,
+      authMethod: 'UNKNOWN',
+      mfaVerified: false,
       startedAt: r.authenticated_at,
       lastActivityAt: r.last_active_at,
       expiresAt: r.expires_at,
       sessionRiskScore: r.current_risk_score,
       sessionRiskLevel: r.current_risk_score < 25 ? 'LOW' : r.current_risk_score < 60 ? 'MEDIUM' : 'HIGH',
       lastEvaluatedAt: r.updated_at,
-      enforcementStatus: (r.revocation_status as any) || 'ENFORCEMENT_CONFIRMED',
+      // Legacy rows defaulted to ENFORCEMENT_CONFIRMED without any provider call; do not repeat that claim.
+      enforcementStatus: r.revocation_status === 'NONE' || !r.revocation_status ? 'NOT_REQUESTED' : 'ENFORCEMENT_UNSUPPORTED',
       createdAt: r.created_at,
+      updatedAt: r.updated_at,
     };
   }
 
   private mapAccessRequestRow(r: any): ZtnaAccessRequest {
+    const rec = parseJson<ZtnaAccessRequest | null>(r.record_json, null);
+    if (rec) return { ...rec, id: r.id, tenantId: r.tenant_id };
     return {
       id: r.id,
       tenantId: r.tenant_id,
       requestNumber: r.request_number,
       applicantUserId: r.applicant_user_id,
       applicantEmail: r.applicant_email,
-      applicantType: r.applicant_type as any,
+      applicantType: r.applicant_type,
       sponsorUserId: r.sponsor_user_id,
       sponsorEmail: r.sponsor_email,
       targetApplicationId: r.target_application_id,
-      targetApplicationName: 'Protected Resource',
+      targetApplicationName: '',
       justification: r.justification,
       requestedDurationHours: r.validity_hours,
       devicePostureRequired: true,
-      status: r.status as any,
-      rejectionReason: r.rejection_reason,
+      status: r.status,
+      requestedAt: r.requested_at,
       approvedBy: r.approved_by,
       approvedAt: r.approved_at,
-      requestedAt: r.requested_at,
+      rejectionReason: r.rejection_reason,
+      expiresAt: r.expires_at,
+      providerSyncStatus: r.provider_sync_status,
       createdAt: r.created_at,
       updatedAt: r.updated_at,
     };

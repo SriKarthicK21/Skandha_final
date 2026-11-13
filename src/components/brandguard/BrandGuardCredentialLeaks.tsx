@@ -111,10 +111,10 @@ export const BrandGuardCredentialLeaks: React.FC<BrandGuardCredentialLeaksProps>
             <div>
               <div className="flex items-center space-x-2">
                 <h3 className="text-base font-bold">Credential Spill & Brand Asset Leakage Monitoring</h3>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
                   {activeCreds.length + activeCode.length} Active Exposures
                 </span>
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300">
+                <span className="px-2 py-0.5 rounded text-xs font-mono bg-slate-800 text-slate-300">
                   ISO 27001 A.8.5 / SOC 2 CC6.1
                 </span>
               </div>
@@ -154,27 +154,27 @@ export const BrandGuardCredentialLeaks: React.FC<BrandGuardCredentialLeaksProps>
         {/* Aggregate KPI Strip */}
         <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-800 text-xs">
           <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
-            <span className="text-slate-400 block text-[11px]">Compromised Corporate Accounts</span>
+            <span className="text-slate-400 block text-xs">Compromised Corporate Accounts</span>
             <span className="text-base font-bold text-rose-400 mt-0.5 block">{activeCreds.length} Identities</span>
-            <span className="text-[10px] text-slate-500">Exposed in stealer malware logs</span>
+            <span className="text-xs text-slate-500">Exposed in stealer malware logs</span>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
-            <span className="text-slate-400 block text-[11px]">C-Suite / Executive Exposure</span>
+            <span className="text-slate-400 block text-xs">C-Suite / Executive Exposure</span>
             <span className="text-base font-bold text-amber-400 mt-0.5 block">1 High Priority (CTO)</span>
-            <span className="text-[10px] text-rose-400 font-semibold">Immediate action recommended</span>
+            <span className="text-xs text-rose-400 font-semibold">Immediate action recommended</span>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
-            <span className="text-slate-400 block text-[11px]">Exposed Code Repository Secrets</span>
+            <span className="text-slate-400 block text-xs">Exposed Code Repository Secrets</span>
             <span className="text-base font-bold text-indigo-400 mt-0.5 block">{activeCode.length} Secrets</span>
-            <span className="text-[10px] text-slate-400">AWS, Stripe, Gemini API keys</span>
+            <span className="text-xs text-slate-400">AWS, Stripe, Gemini API keys</span>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
-            <span className="text-slate-400 block text-[11px]">Remediation Automation SLA</span>
+            <span className="text-slate-400 block text-xs">Remediation Automation SLA</span>
             <span className="text-base font-bold text-emerald-400 mt-0.5 block">&lt; 15 Minutes</span>
-            <span className="text-[10px] text-emerald-400">Direct Okta & GitHub integration</span>
+            <span className="text-xs text-emerald-400">Direct Okta & GitHub integration</span>
           </div>
         </div>
       </div>
@@ -201,15 +201,15 @@ export const BrandGuardCredentialLeaks: React.FC<BrandGuardCredentialLeaksProps>
                           {cred.email}
                         </span>
                         {cred.compromisedEmployee && (
-                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                          <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                             {cred.compromisedEmployee.name} ({cred.compromisedEmployee.role})
                           </span>
                         )}
-                        <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300 border border-slate-700">
+                        <span className="px-2 py-0.5 rounded text-xs font-mono bg-slate-800 text-slate-300 border border-slate-700">
                           {cred.leakSource}
                         </span>
                         <span
-                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
+                          className={`px-2.5 py-0.5 rounded-full text-xs font-bold border ${
                             isRemediated
                               ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
                               : 'bg-rose-500/20 text-rose-300 border-rose-500/30'
@@ -220,7 +220,7 @@ export const BrandGuardCredentialLeaks: React.FC<BrandGuardCredentialLeaksProps>
                       </div>
 
                       {/* Password snippet */}
-                      <div className="flex items-center space-x-3 text-[11px] flex-wrap gap-y-1">
+                      <div className="flex items-center space-x-3 text-xs flex-wrap gap-y-1">
                         <span className="text-slate-400">Compromised Password:</span>
                         <div className="flex items-center space-x-1.5 font-mono px-2 py-1 rounded bg-slate-950 border border-slate-800 text-rose-300">
                           <span>{isRevealed ? (cred.cleartextPasswordMasked || '••••••••••••') : '••••••••••••'}</span>
@@ -245,7 +245,7 @@ export const BrandGuardCredentialLeaks: React.FC<BrandGuardCredentialLeaksProps>
                       </div>
 
                       {/* Metadata */}
-                      <div className="flex items-center space-x-3 text-[11px] text-slate-500 flex-wrap gap-y-1">
+                      <div className="flex items-center space-x-3 text-xs text-slate-500 flex-wrap gap-y-1">
                         <span>Exposed Assets: <strong className="text-slate-400">{cred.exposedDataTypes.join(', ')}</strong></span>
                         <span>•</span>
                         <span>Exposed: {new Date(cred.exposureDate).toLocaleString()}</span>
@@ -304,11 +304,11 @@ export const BrandGuardCredentialLeaks: React.FC<BrandGuardCredentialLeaksProps>
                         <span className="font-mono text-sm font-bold text-indigo-300">
                           {leak.matchedSecretType}
                         </span>
-                        <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300 border border-slate-700">
+                        <span className="px-2 py-0.5 rounded text-xs font-mono bg-slate-800 text-slate-300 border border-slate-700">
                           {leak.repoPlatform}
                         </span>
                         <span
-                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
+                          className={`px-2.5 py-0.5 rounded-full text-xs font-bold border ${
                             leak.severity === 'CRITICAL'
                               ? 'bg-rose-500/20 text-rose-300 border-rose-500/30'
                               : 'bg-amber-500/20 text-amber-300 border-amber-500/30'
@@ -317,7 +317,7 @@ export const BrandGuardCredentialLeaks: React.FC<BrandGuardCredentialLeaksProps>
                           {leak.severity}
                         </span>
                         <span
-                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
+                          className={`px-2.5 py-0.5 rounded-full text-xs font-bold border ${
                             isRemediated
                               ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
                               : 'bg-rose-500/20 text-rose-300 border-rose-500/30'
@@ -327,7 +327,7 @@ export const BrandGuardCredentialLeaks: React.FC<BrandGuardCredentialLeaksProps>
                         </span>
                       </div>
 
-                      <div className="flex items-center space-x-2 text-[11px] text-slate-400 flex-wrap">
+                      <div className="flex items-center space-x-2 text-xs text-slate-400 flex-wrap">
                         <GitBranch className="w-3.5 h-3.5 text-slate-500 shrink-0" />
                         <span className="font-mono text-slate-300 truncate">{leak.repoUrl}</span>
                         <span className="text-slate-600">•</span>
@@ -337,11 +337,11 @@ export const BrandGuardCredentialLeaks: React.FC<BrandGuardCredentialLeaksProps>
                       </div>
 
                       {/* Obfuscated secret */}
-                      <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-800 font-mono text-[11px] text-amber-300">
+                      <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-800 font-mono text-xs text-amber-300">
                         <code>{leak.secretMasked}</code>
                       </div>
 
-                      <div className="text-[10px] text-slate-500">
+                      <div className="text-xs text-slate-500">
                         Exposure Date: {new Date(leak.exposureDate).toLocaleString()} • Risk Score: {leak.riskScore}/100
                       </div>
                     </div>

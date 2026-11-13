@@ -255,7 +255,7 @@ Target: Monetary Authority of Singapore (MAS) TRSD
             </div>
             <div className="flex items-center gap-3">
               <div className="text-right">
-                <div className="text-[10px] text-slate-400 uppercase tracking-wider">Supervisory Status</div>
+                <div className="text-xs text-slate-400 uppercase tracking-wider">Supervisory Status</div>
                 <div className="text-xs font-bold text-emerald-400 flex items-center gap-1 justify-end">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   100% Audit Grounded
@@ -263,7 +263,7 @@ Target: Monetary Authority of Singapore (MAS) TRSD
               </div>
               <div className="h-8 w-px bg-slate-800" />
               <div className="text-right">
-                <div className="text-[10px] text-slate-400 uppercase tracking-wider">Board Approval</div>
+                <div className="text-xs text-slate-400 uppercase tracking-wider">Board Approval</div>
                 <div className="text-xs font-mono text-slate-200">
                   {currentDossier.policy.boardMinuteRef}
                 </div>
@@ -292,7 +292,7 @@ Target: Monetary Authority of Singapore (MAS) TRSD
           >
             <FileText className="w-3.5 h-3.5" />
             1. Board-Approved Policy
-            <span className="px-1.5 py-0.2 rounded text-[10px] bg-slate-950/50 text-slate-300 font-mono">
+            <span className="px-1.5 py-0.2 rounded text-xs bg-slate-950/50 text-slate-300 font-mono">
               {currentDossier.policy.version}
             </span>
           </button>
@@ -306,7 +306,7 @@ Target: Monetary Authority of Singapore (MAS) TRSD
           >
             <Layers className="w-3.5 h-3.5" />
             2. Standard Operating Procedures (SOP)
-            <span className="px-1.5 py-0.2 rounded text-[10px] bg-slate-950/50 text-slate-300 font-mono">
+            <span className="px-1.5 py-0.2 rounded text-xs bg-slate-950/50 text-slate-300 font-mono">
               {currentDossier.sop.content.sopSteps?.length} Steps
             </span>
           </button>
@@ -320,7 +320,7 @@ Target: Monetary Authority of Singapore (MAS) TRSD
           >
             <FileCheck className="w-3.5 h-3.5" />
             3. Sample Evidence Pool
-            <span className="px-1.5 py-0.2 rounded text-[10px] bg-emerald-950 text-emerald-400 font-mono border border-emerald-800">
+            <span className="px-1.5 py-0.2 rounded text-xs bg-emerald-950 text-emerald-400 font-mono border border-emerald-800">
               {currentDossier.evidencePool.content.sampleEvidence?.length} Verified
             </span>
           </button>
@@ -334,7 +334,7 @@ Target: Monetary Authority of Singapore (MAS) TRSD
           >
             <Award className="w-3.5 h-3.5" />
             4. Internal IT Audit & CAPA Ledger
-            <span className="px-1.5 py-0.2 rounded text-[10px] bg-slate-950/50 text-slate-300 font-mono">
+            <span className="px-1.5 py-0.2 rounded text-xs bg-slate-950/50 text-slate-300 font-mono">
               {currentDossier.auditCapa.content.auditFindings?.length} Findings
             </span>
           </button>
@@ -356,7 +356,7 @@ Target: Monetary Authority of Singapore (MAS) TRSD
           <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-sm space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
               <div>
-                <span className="text-[10px] font-mono text-rose-400 uppercase tracking-wider font-semibold">
+                <span className="text-xs font-mono text-rose-400 uppercase tracking-wider font-semibold">
                   Formal Supervisory Document Ref: {currentDossier.policy.documentNumber}
                 </span>
                 <h3 className="text-xl font-bold text-white mt-0.5">
@@ -376,19 +376,19 @@ Target: Monetary Authority of Singapore (MAS) TRSD
             {/* Document Metadata Table */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs bg-slate-950/80 p-4 rounded-lg border border-slate-800">
               <div>
-                <span className="text-slate-400 block text-[10px] uppercase">Effective Date</span>
+                <span className="text-slate-400 block text-xs uppercase">Effective Date</span>
                 <span className="font-semibold text-white font-mono">{currentDossier.policy.effectiveDate}</span>
               </div>
               <div>
-                <span className="text-slate-400 block text-[10px] uppercase">Board Approval Date</span>
+                <span className="text-slate-400 block text-xs uppercase">Board Approval Date</span>
                 <span className="font-semibold text-emerald-400 font-mono">{currentDossier.policy.boardApprovalDate}</span>
               </div>
               <div>
-                <span className="text-slate-400 block text-[10px] uppercase">Board Minute Ref</span>
+                <span className="text-slate-400 block text-xs uppercase">Board Minute Ref</span>
                 <span className="font-semibold text-rose-300 font-mono">{currentDossier.policy.boardMinuteRef}</span>
               </div>
               <div>
-                <span className="text-slate-400 block text-[10px] uppercase">Review Cycle</span>
+                <span className="text-slate-400 block text-xs uppercase">Review Cycle</span>
                 <span className="font-semibold text-slate-200">{currentDossier.policy.reviewCycle}</span>
               </div>
             </div>
@@ -439,7 +439,7 @@ Target: Monetary Authority of Singapore (MAS) TRSD
                 <Building2 className="w-4 h-4 text-rose-400" />
                 <span>Entity: <strong className="text-white">{currentTenant?.name || 'Apex FinTech Solutions Ltd'}</strong></span>
               </div>
-              <div className="flex items-center gap-2 font-mono text-[11px] text-emerald-400 bg-emerald-950/40 px-2.5 py-1 rounded border border-emerald-900/60">
+              <div className="flex items-center gap-2 font-mono text-xs text-emerald-400 bg-emerald-950/40 px-2.5 py-1 rounded border border-emerald-900/60">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 Dossier Verified for MAS Section 15 Supervisory Inspection
               </div>
@@ -452,7 +452,7 @@ Target: Monetary Authority of Singapore (MAS) TRSD
           <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-sm space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
               <div>
-                <span className="text-[10px] font-mono text-purple-400 uppercase tracking-wider font-semibold">
+                <span className="text-xs font-mono text-purple-400 uppercase tracking-wider font-semibold">
                   Standard Operating Procedure Ref: {currentDossier.sop.documentNumber}
                 </span>
                 <h3 className="text-xl font-bold text-white mt-0.5">
@@ -488,7 +488,7 @@ Target: Monetary Authority of Singapore (MAS) TRSD
                         </span>
                         <span className="text-xs font-bold text-white">{step.name}</span>
                       </div>
-                      <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-800 text-purple-300 border border-slate-700">
+                      <span className="px-2 py-0.5 rounded text-xs font-mono bg-slate-800 text-purple-300 border border-slate-700">
                         RACI Role: {step.role}
                       </span>
                     </div>
@@ -508,7 +508,7 @@ Target: Monetary Authority of Singapore (MAS) TRSD
           <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-sm space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
               <div>
-                <span className="text-[10px] font-mono text-emerald-400 uppercase tracking-wider font-semibold">
+                <span className="text-xs font-mono text-emerald-400 uppercase tracking-wider font-semibold">
                   Evidence Pool Ref: {currentDossier.evidencePool.documentNumber}
                 </span>
                 <h3 className="text-xl font-bold text-white mt-0.5">
@@ -537,18 +537,18 @@ Target: Monetary Authority of Singapore (MAS) TRSD
                         {ev.artifactName}
                       </h4>
                     </div>
-                    <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-950 text-emerald-300 border border-emerald-800">
+                    <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-950 text-emerald-300 border border-emerald-800">
                       {ev.status}
                     </span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs bg-slate-900/60 p-2.5 rounded-lg border border-slate-800/80">
                     <div>
-                      <span className="text-slate-400 text-[10px] uppercase block">System Source</span>
+                      <span className="text-slate-400 text-xs uppercase block">System Source</span>
                       <span className="text-slate-200 font-medium">{ev.systemSource}</span>
                     </div>
                     <div>
-                      <span className="text-slate-400 text-[10px] uppercase block">Timestamp</span>
+                      <span className="text-slate-400 text-xs uppercase block">Timestamp</span>
                       <span className="text-slate-200 font-mono">{ev.timestamp}</span>
                     </div>
                   </div>
@@ -558,7 +558,7 @@ Target: Monetary Authority of Singapore (MAS) TRSD
                     {ev.auditorNotes}
                   </div>
 
-                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-900 text-[11px] font-mono text-slate-400">
+                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-900 text-xs font-mono text-slate-400">
                     <div className="flex items-center gap-1.5 truncate">
                       <Hash className="w-3 h-3 text-slate-500 shrink-0" />
                       <span className="truncate">SHA-256: {ev.hashSHA256}</span>
@@ -582,7 +582,7 @@ Target: Monetary Authority of Singapore (MAS) TRSD
           <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-sm space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
               <div>
-                <span className="text-[10px] font-mono text-amber-400 uppercase tracking-wider font-semibold">
+                <span className="text-xs font-mono text-amber-400 uppercase tracking-wider font-semibold">
                   Audit Report Ref: {currentDossier.auditCapa.documentNumber}
                 </span>
                 <h3 className="text-xl font-bold text-white mt-0.5">
@@ -627,15 +627,15 @@ Target: Monetary Authority of Singapore (MAS) TRSD
 
                   <div className="text-xs text-slate-300 space-y-2 bg-slate-900/60 p-3 rounded-lg border border-slate-800">
                     <div>
-                      <strong className="text-slate-400 block text-[10px] uppercase">Audit Observation</strong>
+                      <strong className="text-slate-400 block text-xs uppercase">Audit Observation</strong>
                       <span>{find.observation}</span>
                     </div>
                     <div>
-                      <strong className="text-slate-400 block text-[10px] uppercase">Root Cause Analysis</strong>
+                      <strong className="text-slate-400 block text-xs uppercase">Root Cause Analysis</strong>
                       <span>{find.rootCause}</span>
                     </div>
                     <div>
-                      <strong className="text-slate-400 block text-[10px] uppercase">Management Corrective Action (CAPA)</strong>
+                      <strong className="text-slate-400 block text-xs uppercase">Management Corrective Action (CAPA)</strong>
                       <span className="text-emerald-300">{find.managementResponse}</span>
                     </div>
                   </div>
@@ -655,7 +655,7 @@ Target: Monetary Authority of Singapore (MAS) TRSD
           <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-sm space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
               <div>
-                <span className="text-[10px] font-mono text-sky-400 uppercase tracking-wider font-semibold">
+                <span className="text-xs font-mono text-sky-400 uppercase tracking-wider font-semibold">
                   Questionnaire Code: {currentDossier.inspectionQuestionnaireId}
                 </span>
                 <h3 className="text-xl font-bold text-white mt-0.5">

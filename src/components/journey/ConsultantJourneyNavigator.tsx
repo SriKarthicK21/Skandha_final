@@ -224,7 +224,7 @@ export const ConsultantJourneyNavigator: React.FC<Props> = ({
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center space-x-2 mb-1.5">
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blue-500/20 text-blue-200 border border-blue-400/30">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-500/20 text-blue-200 border border-blue-400/30">
                 Skanda Implementation Journey
               </span>
               <span className="text-xs text-blue-300">•</span>
@@ -240,7 +240,7 @@ export const ConsultantJourneyNavigator: React.FC<Props> = ({
 
           <div className="flex items-center space-x-4 bg-white/10 backdrop-blur-md px-4 py-3 rounded-xl border border-white/15 shrink-0">
             <div>
-              <div className="text-[11px] uppercase tracking-wider text-blue-200 font-semibold">
+              <div className="text-xs uppercase tracking-wider text-blue-200 font-semibold">
                 Overall Progress
               </div>
               <div className="text-2xl font-black text-white">{overallProgress}%</div>
@@ -314,7 +314,7 @@ export const ConsultantJourneyNavigator: React.FC<Props> = ({
                     >
                       {isCompleted ? <Check className="w-3.5 h-3.5 stroke-[3]" /> : idx + 1}
                     </div>
-                    <span className="text-[10px] font-bold font-mono">
+                    <span className="text-xs font-bold font-mono">
                       {stage.completionPct}%
                     </span>
                   </div>
@@ -322,7 +322,7 @@ export const ConsultantJourneyNavigator: React.FC<Props> = ({
                   <div className="text-xs font-bold truncate text-[#0F172A] dark:text-white">
                     {stage.shortName}
                   </div>
-                  <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
+                  <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
                     {stage.status.replace('_', ' ')}
                   </div>
                 </button>
@@ -353,7 +353,7 @@ export const ConsultantJourneyNavigator: React.FC<Props> = ({
               <div>
                 <div className="flex items-center space-x-2">
                   <span
-                    className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                    className={`px-2 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider ${
                       selectedStage.status === 'COMPLETED'
                         ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300'
                         : selectedStage.status === 'IN_PROGRESS'
@@ -420,7 +420,7 @@ export const ConsultantJourneyNavigator: React.FC<Props> = ({
             }`}
           >
             <div>
-              <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+              <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
                 Consultant Recommended Action
               </div>
               <p className="text-xs font-semibold text-[#0F172A] dark:text-white leading-relaxed mb-4">

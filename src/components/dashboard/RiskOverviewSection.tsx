@@ -80,7 +80,7 @@ export const RiskOverviewSection: React.FC<RiskOverviewSectionProps> = ({
                 benchmark="Appetite: 0 Critical Risks, ≤ 2 High Risks under active remediation."
                 position="bottom"
               >
-                <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full font-bold cursor-help ${
+                <span className={`text-xs font-mono px-2 py-0.5 rounded-full font-bold cursor-help ${
                   isLight
                     ? 'bg-emerald-50 text-emerald-800 border border-emerald-300'
                     : 'bg-emerald-500/20 text-emerald-400'
@@ -126,7 +126,7 @@ export const RiskOverviewSection: React.FC<RiskOverviewSectionProps> = ({
                 ? 'bg-slate-50 hover:bg-slate-100/80 border-slate-200'
                 : 'bg-slate-950/70 hover:border-slate-700 border-slate-800/80'
             }`}>
-              <span className={`text-[10px] font-bold uppercase tracking-wider block ${
+              <span className={`text-xs font-bold uppercase tracking-wider block ${
                 isLight ? 'text-slate-600' : 'text-slate-400'
               }`}>Critical</span>
               <span className={`text-base font-bold font-mono mt-2 block ${
@@ -149,7 +149,7 @@ export const RiskOverviewSection: React.FC<RiskOverviewSectionProps> = ({
                 ? 'bg-rose-50/70 hover:bg-rose-100/80 border-rose-200 text-rose-800'
                 : 'bg-slate-950/70 hover:border-rose-900/50 border-slate-800/80'
             }`}>
-              <span className={`text-[10px] font-bold uppercase tracking-wider block ${
+              <span className={`text-xs font-bold uppercase tracking-wider block ${
                 isLight ? 'text-rose-700' : 'text-rose-400'
               }`}>High</span>
               <span className={`text-base font-bold font-mono mt-2 block ${
@@ -171,7 +171,7 @@ export const RiskOverviewSection: React.FC<RiskOverviewSectionProps> = ({
                 ? 'bg-amber-50/70 hover:bg-amber-100/80 border-amber-200 text-amber-800'
                 : 'bg-slate-950/70 hover:border-amber-900/50 border-slate-800/80'
             }`}>
-              <span className={`text-[10px] font-bold uppercase tracking-wider block ${
+              <span className={`text-xs font-bold uppercase tracking-wider block ${
                 isLight ? 'text-amber-700' : 'text-amber-400'
               }`}>Medium</span>
               <span className={`text-base font-bold font-mono mt-2 block ${
@@ -192,7 +192,7 @@ export const RiskOverviewSection: React.FC<RiskOverviewSectionProps> = ({
                 ? 'bg-blue-50/70 hover:bg-blue-100/80 border-blue-200 text-blue-800'
                 : 'bg-slate-950/70 hover:border-blue-900/50 border-slate-800/80'
             }`}>
-              <span className={`text-[10px] font-bold uppercase tracking-wider block ${
+              <span className={`text-xs font-bold uppercase tracking-wider block ${
                 isLight ? 'text-blue-700' : 'text-blue-400'
               }`}>Low</span>
               <span className={`text-base font-bold font-mono mt-2 block ${
@@ -214,7 +214,7 @@ export const RiskOverviewSection: React.FC<RiskOverviewSectionProps> = ({
                 ? 'bg-slate-50 hover:bg-slate-100/80 border-slate-200'
                 : 'bg-slate-950/70 hover:border-slate-700 border-slate-800/80'
             }`}>
-              <span className={`text-[10px] font-bold uppercase tracking-wider block ${
+              <span className={`text-xs font-bold uppercase tracking-wider block ${
                 isLight ? 'text-slate-600' : 'text-slate-400'
               }`}>Accepted</span>
               <span className={`text-base font-bold font-mono mt-2 block ${
@@ -226,7 +226,7 @@ export const RiskOverviewSection: React.FC<RiskOverviewSectionProps> = ({
 
         {/* Top Risk Categories List */}
         <div className="mt-4 space-y-2">
-          <span className={`text-[11px] font-bold uppercase tracking-wider block ${
+          <span className={`text-xs font-bold uppercase tracking-wider block ${
             isLight ? 'text-slate-600' : 'text-slate-400'
           }`}>
             Top Risk Categories
@@ -248,7 +248,7 @@ export const RiskOverviewSection: React.FC<RiskOverviewSectionProps> = ({
                   <span className={`font-medium truncate ${isLight ? 'text-slate-800' : 'text-slate-300'}`}>{cat.name}</span>
                 </div>
                 <div className="flex items-center space-x-2 shrink-0">
-                  <span className={`text-[10px] font-mono ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>{cat.count} risks</span>
+                  <span className={`text-xs font-mono ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>{cat.count} risks</span>
                   <ChevronRight className={`w-3 h-3 ${isLight ? 'text-slate-400' : 'text-slate-600'}`} />
                 </div>
               </div>
@@ -276,7 +276,7 @@ export const RiskOverviewSection: React.FC<RiskOverviewSectionProps> = ({
         </Tooltip>
         <button
           onClick={() => onNavigateModule('risk_simulator')}
-          className={`text-[11px] font-semibold transition ${
+          className={`text-xs font-semibold transition ${
             isLight ? 'text-indigo-600 hover:text-indigo-800' : 'text-indigo-400 hover:text-indigo-300'
           }`}
         >

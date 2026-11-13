@@ -334,7 +334,7 @@ export const DocumentReviewWorkflowHub: React.FC<DocumentReviewWorkflowHubProps>
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className={`text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border flex items-center space-x-1.5 ${
+              <span className={`text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border flex items-center space-x-1.5 ${
                 theme === 'light'
                   ? 'text-indigo-700 bg-indigo-50 border-indigo-200'
                   : 'text-indigo-300 bg-indigo-950/70 border-indigo-700/50'
@@ -394,7 +394,7 @@ export const DocumentReviewWorkflowHub: React.FC<DocumentReviewWorkflowHubProps>
             <div className="text-2xl font-bold text-slate-900 dark:text-white mt-1">
               {stats.total}
             </div>
-            <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+            <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               {stats.approvedCount} Approved & Enacted
             </div>
           </div>
@@ -407,7 +407,7 @@ export const DocumentReviewWorkflowHub: React.FC<DocumentReviewWorkflowHubProps>
             <div className="text-2xl font-bold text-slate-900 dark:text-white mt-1">
               {stats.draftCount + stats.inReviewCount}
             </div>
-            <div className="text-[11px] text-amber-700 dark:text-amber-400 mt-0.5 font-medium">
+            <div className="text-xs text-amber-700 dark:text-amber-400 mt-0.5 font-medium">
               {stats.draftCount} in Draft • {stats.inReviewCount} in Review
             </div>
           </div>
@@ -420,7 +420,7 @@ export const DocumentReviewWorkflowHub: React.FC<DocumentReviewWorkflowHubProps>
             <div className="text-2xl font-bold text-slate-900 dark:text-white mt-1">
               {stats.approachingCount}
             </div>
-            <div className="text-[11px] text-amber-600 dark:text-amber-400 mt-0.5">
+            <div className="text-xs text-amber-600 dark:text-amber-400 mt-0.5">
               Due within 30-day review window
             </div>
           </div>
@@ -433,7 +433,7 @@ export const DocumentReviewWorkflowHub: React.FC<DocumentReviewWorkflowHubProps>
             <div className="text-2xl font-bold text-slate-900 dark:text-white mt-1">
               {stats.overdueCount}
             </div>
-            <div className={`text-[11px] font-medium mt-0.5 ${
+            <div className={`text-xs font-medium mt-0.5 ${
               stats.overdueCount > 0 ? 'text-rose-600 dark:text-rose-400 font-bold' : 'text-emerald-600 dark:text-emerald-400'
             }`}>
               {stats.overdueCount > 0 ? 'Clause 9.2 Non-Conformance Risk' : 'Zero Overdue Policies'}
@@ -502,7 +502,7 @@ export const DocumentReviewWorkflowHub: React.FC<DocumentReviewWorkflowHubProps>
             <Bell className="w-4 h-4" />
             <span>Review Cadence & Automated Alerts</span>
             {stats.needAttention > 0 && (
-              <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
+              <span className={`px-1.5 py-0.5 rounded-full text-xs font-bold ${
                 activeTab === 'cadence_notifications' ? 'bg-indigo-800 text-white' : 'bg-amber-100 text-amber-800'
               }`}>
                 {stats.needAttention}
@@ -631,7 +631,7 @@ export const DocumentReviewWorkflowHub: React.FC<DocumentReviewWorkflowHubProps>
                           {isCompleted ? <Check className="w-3.5 h-3.5" /> : idx + 1}
                         </span>
 
-                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider ${
+                        <span className={`text-xs font-bold px-2 py-0.5 rounded uppercase tracking-wider ${
                           isCompleted
                             ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200'
                             : isCurrent
@@ -645,11 +645,11 @@ export const DocumentReviewWorkflowHub: React.FC<DocumentReviewWorkflowHubProps>
                       <h3 className="text-xs font-bold text-slate-900 dark:text-white">
                         {macro.label}
                       </h3>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
                         {macro.description}
                       </p>
 
-                      <div className="mt-3 pt-2.5 border-t border-slate-200/60 dark:border-slate-800 text-[10px] text-slate-500 dark:text-slate-400">
+                      <div className="mt-3 pt-2.5 border-t border-slate-200/60 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
                         <div className="font-semibold text-slate-700 dark:text-slate-300">Mandatory Gate Criteria:</div>
                         <ul className="mt-1 space-y-0.5 list-disc list-inside">
                           {macro.mandatoryCriteria.map((c, i) => (
@@ -706,7 +706,7 @@ export const DocumentReviewWorkflowHub: React.FC<DocumentReviewWorkflowHubProps>
                   Multi-Stage Approval Audit Trail ({approvalHistory.length} Sign-Off Events)
                 </h3>
               </div>
-              <span className="text-[11px] font-mono text-slate-400">Four-Eyes Governance Ledger</span>
+              <span className="text-xs font-mono text-slate-400">Four-Eyes Governance Ledger</span>
             </div>
 
             <div className="divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
@@ -729,14 +729,14 @@ export const DocumentReviewWorkflowHub: React.FC<DocumentReviewWorkflowHubProps>
                           <span className="text-slate-300 dark:text-slate-600">•</span>
                           <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">{record.approverRole}</span>
                         </div>
-                        <div className="text-[11px] text-slate-400 mt-0.5">
+                        <div className="text-xs text-slate-400 mt-0.5">
                           Stage: <strong className="text-indigo-600 dark:text-indigo-400">{record.stage}</strong> • Timestamp: {record.actionDate ? formatDateTime(record.actionDate) : 'Recorded'}
                         </div>
                       </div>
                     </div>
 
                     <div>
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                      <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                         record.status === 'APPROVED'
                           ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800'
                           : 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800'
@@ -765,7 +765,7 @@ export const DocumentReviewWorkflowHub: React.FC<DocumentReviewWorkflowHubProps>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <div className="flex items-center space-x-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400 px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800">
+                  <span className="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400 px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800">
                     ISO/IEC 27001 Clause 7.5.3 Version Control
                   </span>
                   <span className="text-xs font-mono font-bold text-slate-500">{activeDoc.docCode}</span>
@@ -807,7 +807,7 @@ export const DocumentReviewWorkflowHub: React.FC<DocumentReviewWorkflowHubProps>
                         <tr key={index} className="hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition-colors">
                           <td className="py-3.5 px-4 font-mono text-slate-500">{rev.sNo || String(index + 1).padStart(2, '0')}</td>
                           <td className="py-3.5 px-4">
-                            <span className="px-2 py-0.5 rounded font-mono font-bold text-[11px] bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800">
+                            <span className="px-2 py-0.5 rounded font-mono font-bold text-xs bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800">
                               v{rev.issueNo}
                             </span>
                           </td>
@@ -823,7 +823,7 @@ export const DocumentReviewWorkflowHub: React.FC<DocumentReviewWorkflowHubProps>
                       <tr>
                         <td className="py-3.5 px-4 font-mono text-slate-500">01</td>
                         <td className="py-3.5 px-4">
-                          <span className="px-2 py-0.5 rounded font-mono font-bold text-[11px] bg-indigo-50 text-indigo-700 border border-indigo-200">
+                          <span className="px-2 py-0.5 rounded font-mono font-bold text-xs bg-indigo-50 text-indigo-700 border border-indigo-200">
                             v{activeDoc.version || '1.0'}
                           </span>
                         </td>
@@ -847,12 +847,12 @@ export const DocumentReviewWorkflowHub: React.FC<DocumentReviewWorkflowHubProps>
                   <Eye className="w-4 h-4 text-indigo-600" />
                   <span>Version Integrity & Anti-Tamper Checksum</span>
                 </span>
-                <span className="text-[11px] font-mono text-slate-500">SHA-256 Digest Verified</span>
+                <span className="text-xs font-mono text-slate-500">SHA-256 Digest Verified</span>
               </div>
               <div className="p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs text-slate-600 dark:text-slate-400 break-all">
                 {activeDoc.contentSha256 || `sha256_${activeDoc.docCode.toLowerCase()}_e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f`}
               </div>
-              <div className="text-[11px] text-slate-500 dark:text-slate-400">
+              <div className="text-xs text-slate-500 dark:text-slate-400">
                 Any modifications to the policy text invalidate this cryptographic seal and require re-initiation of Stage 1 Draft review and re-certification.
               </div>
             </div>
@@ -928,19 +928,19 @@ export const DocumentReviewWorkflowHub: React.FC<DocumentReviewWorkflowHubProps>
                           </td>
                           <td className="py-3 px-4">
                             <div className="font-bold text-slate-900 dark:text-white line-clamp-1">{doc.title}</div>
-                            <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                            <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                               Owner: {doc.documentOwner || doc.owner || 'Alex Vance'} • {doc.reviewCycle || 'Annual'}
                             </div>
                           </td>
                           <td className="py-3 px-4">
                             <span className="font-mono font-bold text-slate-700 dark:text-slate-300">v{doc.version}</span>
-                            <span className="text-[10px] text-slate-400 block mt-0.5">({mStage})</span>
+                            <span className="text-xs text-slate-400 block mt-0.5">({mStage})</span>
                           </td>
                           <td className="py-3 px-4 font-mono text-slate-700 dark:text-slate-300">
                             {health.dueDate}
                           </td>
                           <td className="py-3 px-4">
-                            <span className={`px-2 py-0.5 rounded text-[11px] border inline-flex items-center space-x-1 ${health.badgeClass}`}>
+                            <span className={`px-2 py-0.5 rounded text-xs border inline-flex items-center space-x-1 ${health.badgeClass}`}>
                               {health.isOverdue ? <AlertCircle className="w-3 h-3 mr-1" /> : <Clock className="w-3 h-3 mr-1" />}
                               <span>{health.label}</span>
                             </span>
@@ -953,7 +953,7 @@ export const DocumentReviewWorkflowHub: React.FC<DocumentReviewWorkflowHubProps>
                                   setSelectedDocId(doc.id);
                                   setIsTriggerNotificationModalOpen(true);
                                 }}
-                                className="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 border border-indigo-200 dark:border-indigo-800 transition-colors cursor-pointer"
+                                className="px-2.5 py-1 text-xs font-bold rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 border border-indigo-200 dark:border-indigo-800 transition-colors cursor-pointer"
                                 title="Send automated review notice to stakeholders"
                               >
                                 <Send className="w-3 h-3 inline mr-1" />
@@ -965,7 +965,7 @@ export const DocumentReviewWorkflowHub: React.FC<DocumentReviewWorkflowHubProps>
                                   setSelectedDocId(doc.id);
                                   setActiveTab('pipeline');
                                 }}
-                                className="px-2 py-1 text-[11px] font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200"
+                                className="px-2 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200"
                                 title="Open in multi-stage approval workflow"
                               >
                                 Review ➔
@@ -990,7 +990,7 @@ export const DocumentReviewWorkflowHub: React.FC<DocumentReviewWorkflowHubProps>
                   Stakeholder Review Notification Dispatch Ledger ({allNotifications.length} Messages Dispatched)
                 </h3>
               </div>
-              <span className="text-[11px] font-mono text-slate-400">Automated Webhook & Email Triggers</span>
+              <span className="text-xs font-mono text-slate-400">Automated Webhook & Email Triggers</span>
             </div>
 
             <div className="divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
@@ -1006,16 +1006,16 @@ export const DocumentReviewWorkflowHub: React.FC<DocumentReviewWorkflowHubProps>
                           <span className="text-xs font-mono font-bold text-indigo-700 dark:text-indigo-400">{notif.documentCode}</span>
                           <span className="text-slate-300 dark:text-slate-600">•</span>
                           <span className="text-xs font-bold text-slate-900 dark:text-white">{notif.recipientName}</span>
-                          <span className="text-[11px] text-slate-500">({notif.recipientRole})</span>
+                          <span className="text-xs text-slate-500">({notif.recipientRole})</span>
                         </div>
-                        <div className="text-[11px] text-slate-400 mt-0.5">
+                        <div className="text-xs text-slate-400 mt-0.5">
                           Channel: <strong className="text-slate-600 dark:text-slate-300">{notif.channel}</strong> • Dispatched: {formatDateTime(notif.sentTimestamp)}
                         </div>
                       </div>
                     </div>
 
                     <div className="flex items-center space-x-2">
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                      <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                         notif.triggerType.includes('OVERDUE')
                           ? 'bg-rose-50 text-rose-800 border border-rose-200'
                           : notif.triggerType.includes('7_DAY')
@@ -1027,7 +1027,7 @@ export const DocumentReviewWorkflowHub: React.FC<DocumentReviewWorkflowHubProps>
                         {notif.triggerType.replace(/_/g, ' ')}
                       </span>
 
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                      <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
                         {notif.deliveryStatus}
                       </span>
                     </div>
@@ -1387,16 +1387,16 @@ export const DocumentReviewWorkflowHub: React.FC<DocumentReviewWorkflowHubProps>
                   <div>
                     <div className="flex items-center space-x-2">
                       <span className="text-xs font-bold text-slate-900 dark:text-white">{rule.label}</span>
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                      <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                         rule.severity === 'CRITICAL' ? 'bg-rose-100 text-rose-800' : rule.severity === 'HIGH' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800'
                       }`}>
                         {rule.daysThreshold} Days Window
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                       {rule.description}
                     </p>
-                    <div className="text-[10px] text-slate-400 mt-1.5 flex flex-wrap gap-2">
+                    <div className="text-xs text-slate-400 mt-1.5 flex flex-wrap gap-2">
                       <span>Recipients: <strong className="text-slate-700 dark:text-slate-300">{rule.recipientRoles.join(', ')}</strong></span>
                       <span>•</span>
                       <span>Channels: <strong className="text-indigo-600 dark:text-indigo-400">{rule.channels.join(', ')}</strong></span>
@@ -1404,7 +1404,7 @@ export const DocumentReviewWorkflowHub: React.FC<DocumentReviewWorkflowHubProps>
                   </div>
 
                   <div className="flex items-center space-x-1 shrink-0">
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                       Active SLA
                     </span>
                   </div>

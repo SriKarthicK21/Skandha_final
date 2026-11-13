@@ -87,11 +87,11 @@ export const DPDPPrivacyCopilotDrawer: React.FC<DPDPPrivacyCopilotDrawerProps> =
             <div>
               <div className="flex items-center space-x-1.5">
                 <h2 className="text-sm font-bold text-slate-900 dark:text-white">SKANDA Privacy Copilot</h2>
-                <span className="text-[10px] px-1.5 py-0.5 rounded-full font-mono bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800">
+                <span className="text-xs px-1.5 py-0.5 rounded-full font-mono bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800">
                   DPDP AI 2.0
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">Source-Grounded Privacy Intelligence</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Source-Grounded Privacy Intelligence</p>
             </div>
           </div>
           <button
@@ -103,7 +103,7 @@ export const DPDPPrivacyCopilotDrawer: React.FC<DPDPPrivacyCopilotDrawerProps> =
         </div>
 
         {/* Governance Disclaimer Banner */}
-        <div className="px-4 py-2 bg-amber-50 dark:bg-amber-950/40 border-b border-amber-200/60 dark:border-amber-900/60 flex items-center space-x-2 text-[11px] text-amber-800 dark:text-amber-300">
+        <div className="px-4 py-2 bg-amber-50 dark:bg-amber-950/40 border-b border-amber-200/60 dark:border-amber-900/60 flex items-center space-x-2 text-xs text-amber-800 dark:text-amber-300">
           <AlertTriangle className="w-3.5 h-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
           <span>
             <strong>AI-GENERATED // HUMAN VALIDATION REQUIRED.</strong> All responses cite authoritative tenant records. AI cannot make legal determinations.
@@ -114,7 +114,7 @@ export const DPDPPrivacyCopilotDrawer: React.FC<DPDPPrivacyCopilotDrawerProps> =
         <div className="flex-1 overflow-y-auto p-4 space-y-4">
           {/* Quick Preset Buttons */}
           <div className="space-y-1.5">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Suggested Queries</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Suggested Queries</span>
             <div className="flex flex-wrap gap-1.5">
               {presetQueries.map((pq, idx) => (
                 <button
@@ -122,7 +122,7 @@ export const DPDPPrivacyCopilotDrawer: React.FC<DPDPPrivacyCopilotDrawerProps> =
                   onClick={() => {
                     setQuery(pq);
                   }}
-                  className="text-left text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 hover:text-indigo-600 dark:hover:text-indigo-400 border border-slate-200 dark:border-slate-700 transition-colors"
+                  className="text-left text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 hover:text-indigo-600 dark:hover:text-indigo-400 border border-slate-200 dark:border-slate-700 transition-colors"
                 >
                   {pq}
                 </button>
@@ -132,7 +132,7 @@ export const DPDPPrivacyCopilotDrawer: React.FC<DPDPPrivacyCopilotDrawerProps> =
 
           {conversation.map((msg, idx) => (
             <div key={idx} className="space-y-2 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 shadow-xs">
-              <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+              <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                 <span className="font-semibold text-indigo-600 dark:text-indigo-400">Q: {msg.query}</span>
                 <span>{new Date(msg.generatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
               </div>
@@ -143,12 +143,12 @@ export const DPDPPrivacyCopilotDrawer: React.FC<DPDPPrivacyCopilotDrawerProps> =
               {/* Citations */}
               {msg.citedRecordIds.length > 0 && (
                 <div className="pt-2 border-t border-slate-200/60 dark:border-slate-700/60 space-y-1">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Cited SKANDA Records:</span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Cited SKANDA Records:</span>
                   <div className="flex flex-wrap gap-1.5">
                     {msg.citedRecordIds.map((c, i) => (
                       <span
                         key={i}
-                        className="inline-flex items-center space-x-1 px-2 py-0.5 rounded text-[10px] font-mono bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300"
+                        className="inline-flex items-center space-x-1 px-2 py-0.5 rounded text-xs font-mono bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300"
                       >
                         <FileText className="w-2.5 h-2.5 text-indigo-500" />
                         <span>{c.title}</span>

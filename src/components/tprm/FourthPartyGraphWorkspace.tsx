@@ -39,7 +39,7 @@ export const FourthPartyGraphWorkspace: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div className="flex items-center space-x-2 mb-1.5">
-              <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded border bg-indigo-500/15 text-indigo-400 border-indigo-500/30">
+              <span className="text-xs uppercase font-bold tracking-wider px-2 py-0.5 rounded border bg-indigo-500/15 text-indigo-400 border-indigo-500/30">
                 Multi-Tier Supply Chain Governance
               </span>
               <span className="text-xs text-slate-400 font-mono">
@@ -58,29 +58,29 @@ export const FourthPartyGraphWorkspace: React.FC = () => {
         {/* 4 Concentration Summary Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-4 border-t border-slate-200 dark:border-slate-800">
           <div className={`p-3 rounded-xl border ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-800/60 border-slate-700'}`}>
-            <span className="text-[10px] uppercase font-bold text-slate-400 block">Single Points of Failure</span>
+            <span className="text-xs uppercase font-bold text-slate-400 block">Single Points of Failure</span>
             <div className="text-lg font-black text-rose-500 mt-0.5">{concentrationSummary.singlePointsOfFailureCount} Infrastructure Nodes</div>
-            <span className="text-[10px] text-slate-400">AWS & Visa/MC Rails</span>
+            <span className="text-xs text-slate-400">AWS & Visa/MC Rails</span>
           </div>
 
           <div className={`p-3 rounded-xl border ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-800/60 border-slate-700'}`}>
-            <span className="text-[10px] uppercase font-bold text-slate-400 block">AWS Cloud Concentration</span>
+            <span className="text-xs uppercase font-bold text-slate-400 block">AWS Cloud Concentration</span>
             <div className="text-lg font-black text-amber-500 mt-0.5">
               {concentrationSummary.hyperscaleCloudConcentration.find(c => c.cloudProvider === 'AWS')?.percentage || 67}%
             </div>
-            <span className="text-[10px] text-slate-400">6 of 9 vendors hosted on AWS</span>
+            <span className="text-xs text-slate-400">6 of 9 vendors hosted on AWS</span>
           </div>
 
           <div className={`p-3 rounded-xl border ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-800/60 border-slate-700'}`}>
-            <span className="text-[10px] uppercase font-bold text-slate-400 block">Unmapped Dependencies</span>
+            <span className="text-xs uppercase font-bold text-slate-400 block">Unmapped Dependencies</span>
             <div className="text-lg font-black text-indigo-400 mt-0.5">{concentrationSummary.unmappedUnknownDependenciesCount} Unknown</div>
-            <span className="text-[10px] text-slate-400">Explicitly flagged as UNKNOWN</span>
+            <span className="text-xs text-slate-400">Explicitly flagged as UNKNOWN</span>
           </div>
 
           <div className={`p-3 rounded-xl border ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-800/60 border-slate-700'}`}>
-            <span className="text-[10px] uppercase font-bold text-slate-400 block">Failover Plan Verified</span>
+            <span className="text-xs uppercase font-bold text-slate-400 block">Failover Plan Verified</span>
             <div className="text-lg font-black text-emerald-400 mt-0.5">100% Core Services</div>
-            <span className="text-[10px] text-slate-400">Multi-AZ & Cross-Region DR</span>
+            <span className="text-xs text-slate-400">Multi-AZ & Cross-Region DR</span>
           </div>
         </div>
       </div>
@@ -100,7 +100,7 @@ export const FourthPartyGraphWorkspace: React.FC = () => {
                 Downstream 4th-Party Nodes & Concentration Heatmap
               </h3>
             </div>
-            <span className="text-[11px] font-mono text-slate-400">Click node for blast radius inspection</span>
+            <span className="text-xs font-mono text-slate-400">Click node for blast radius inspection</span>
           </div>
 
           <div className="space-y-3">
@@ -121,12 +121,12 @@ export const FourthPartyGraphWorkspace: React.FC = () => {
                     <div className="flex items-center space-x-2">
                       <h4 className="text-sm font-bold text-slate-900 dark:text-white">{node.name}</h4>
                       {node.singlePointOfFailureFlag && (
-                        <span className="text-[10px] px-2 py-0.2 rounded bg-rose-500/20 text-rose-400 font-bold border border-rose-500/30">
+                        <span className="text-xs px-2 py-0.2 rounded bg-rose-500/20 text-rose-400 font-bold border border-rose-500/30">
                           SINGLE POINT OF FAILURE
                         </span>
                       )}
                       {!node.isKnownDownstreamDependency && (
-                        <span className="text-[10px] px-2 py-0.2 rounded bg-amber-500/20 text-amber-400 font-bold border border-amber-500/30">
+                        <span className="text-xs px-2 py-0.2 rounded bg-amber-500/20 text-amber-400 font-bold border border-amber-500/30">
                           UNKNOWN DEPENDENCY
                         </span>
                       )}
@@ -135,7 +135,7 @@ export const FourthPartyGraphWorkspace: React.FC = () => {
                   </div>
 
                   <span
-                    className={`text-[10px] px-2.5 py-0.5 rounded font-bold border shrink-0 ${
+                    className={`text-xs px-2.5 py-0.5 rounded font-bold border shrink-0 ${
                       node.concentrationRiskRating === 'HIGH_SYSTEMIC'
                         ? 'bg-rose-500/15 text-rose-400 border-rose-500/30'
                         : 'bg-sky-500/15 text-sky-400 border-sky-500/30'
@@ -145,7 +145,7 @@ export const FourthPartyGraphWorkspace: React.FC = () => {
                   </span>
                 </div>
 
-                <div className="pt-2 border-t border-slate-700/60 flex items-center justify-between text-[11px]">
+                <div className="pt-2 border-t border-slate-700/60 flex items-center justify-between text-xs">
                   <span className="text-slate-400 font-mono">
                     Directly Connected Enterprise Vendors: <strong className="text-sky-400">{node.directVendorsCount}</strong>
                   </span>
@@ -171,7 +171,7 @@ export const FourthPartyGraphWorkspace: React.FC = () => {
                 <h3 className={`text-sm font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>
                   Blast Radius Inspector
                 </h3>
-                <span className="text-[10px] text-slate-400 font-mono">{selectedNode.name}</span>
+                <span className="text-xs text-slate-400 font-mono">{selectedNode.name}</span>
               </div>
             </div>
 
@@ -187,7 +187,7 @@ export const FourthPartyGraphWorkspace: React.FC = () => {
               </div>
 
               <div className="p-3 rounded-xl border border-sky-500/30 bg-sky-500/10 space-y-1.5">
-                <span className="text-[10px] uppercase font-bold text-sky-400 block">Upstream Impacted Direct Vendors:</span>
+                <span className="text-xs uppercase font-bold text-sky-400 block">Upstream Impacted Direct Vendors:</span>
                 <div className="space-y-1">
                   {vendors
                     .filter(v => selectedNode.dependentVendorIds.includes(v.id))
@@ -198,10 +198,10 @@ export const FourthPartyGraphWorkspace: React.FC = () => {
                           setSelectedVendorId(v.id);
                           setActiveTab('vendor_360');
                         }}
-                        className="p-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-white flex items-center justify-between cursor-pointer"
+                        className="p-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-white flex items-center justify-between cursor-pointer"
                       >
                         <span>{v.profile.legalName}</span>
-                        <span className="text-[10px] text-sky-400 font-mono">{v.relationship.criticalityTier === 'TIER_1_STRATEGIC_CRITICAL' ? 'Tier-1' : 'Tier-2'} &rarr;</span>
+                        <span className="text-xs text-sky-400 font-mono">{v.relationship.criticalityTier === 'TIER_1_STRATEGIC_CRITICAL' ? 'Tier-1' : 'Tier-2'} &rarr;</span>
                       </div>
                     ))}
                 </div>

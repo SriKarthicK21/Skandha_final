@@ -99,19 +99,19 @@ export const MASTRMImplementationJourney: React.FC<Props> = ({ onSelectStage }) 
             <div className="text-2xl font-bold text-emerald-400 mt-0.5">
               {completedCount} <span className="text-xs text-slate-400">/ 18</span>
             </div>
-            <span className="text-[11px] text-slate-400 block mt-1">Stage gates verified</span>
+            <span className="text-xs text-slate-400 block mt-1">Stage gates verified</span>
           </div>
 
           <div>
             <span className="text-xs text-slate-400">In Progress Stages</span>
             <div className="text-2xl font-bold text-amber-400 mt-0.5">{inProgressCount}</div>
-            <span className="text-[11px] text-slate-400 block mt-1">Active implementation</span>
+            <span className="text-xs text-slate-400 block mt-1">Active implementation</span>
           </div>
 
           <div>
             <span className="text-xs text-slate-400">Phase Gate Status</span>
             <div className="text-2xl font-bold text-white mt-0.5">Phase 2 Active</div>
-            <span className="text-[11px] text-emerald-400 block mt-1">Phase 1 Foundation Cleared</span>
+            <span className="text-xs text-emerald-400 block mt-1">Phase 1 Foundation Cleared</span>
           </div>
         </div>
       </div>
@@ -173,13 +173,13 @@ export const MASTRMImplementationJourney: React.FC<Props> = ({ onSelectStage }) 
                       <div className="flex items-center gap-2">
                         <h4 className="text-sm font-semibold text-white">{stage.shortTitle}</h4>
                       </div>
-                      <span className="text-[11px] text-slate-400 block mt-0.5">{stage.phase}</span>
+                      <span className="text-xs text-slate-400 block mt-0.5">{stage.phase}</span>
                     </div>
                   </div>
 
                   <div className="flex flex-col items-end gap-1">
                     <span
-                      className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
+                      className={`px-2 py-0.5 rounded-full text-xs font-semibold ${
                         isCompleted
                           ? 'bg-emerald-500/20 text-emerald-300'
                           : isInProgress
@@ -189,7 +189,7 @@ export const MASTRMImplementationJourney: React.FC<Props> = ({ onSelectStage }) 
                     >
                       {stage.status}
                     </span>
-                    <span className="text-[11px] font-bold text-slate-300">
+                    <span className="text-xs font-bold text-slate-300">
                       {stage.completionPercentage}%
                     </span>
                   </div>
@@ -251,7 +251,7 @@ export const MASTRMImplementationJourney: React.FC<Props> = ({ onSelectStage }) 
                 <span className="text-xs text-slate-400 block mb-1">Applicable TRM Sections</span>
                 <div className="flex flex-wrap gap-1 mt-1">
                   {selectedStage.applicableTrmSections.map(sec => (
-                    <span key={sec} className="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-700 text-slate-200">
+                    <span key={sec} className="px-2 py-0.5 rounded text-xs font-semibold bg-slate-700 text-slate-200">
                       {sec}
                     </span>
                   ))}
@@ -279,7 +279,7 @@ export const MASTRMImplementationJourney: React.FC<Props> = ({ onSelectStage }) 
                       <span className="text-xs font-medium text-slate-200">{del}</span>
                     </div>
 
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-slate-700 text-slate-300 font-mono">
+                    <span className="text-xs px-2 py-0.5 rounded bg-slate-700 text-slate-300 font-mono">
                       Evidence Artifact
                     </span>
                   </div>

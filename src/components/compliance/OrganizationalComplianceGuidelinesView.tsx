@@ -120,10 +120,10 @@ ${fw.mandatoryPoliciesAndSops.map(s => `• [${s.code}] ${s.name} (${s.priority}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center space-x-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-sky-400 px-2.5 py-0.5 rounded-full bg-sky-950 border border-sky-800">
+              <span className="text-xs font-bold uppercase tracking-wider text-sky-400 px-2.5 py-0.5 rounded-full bg-sky-950 border border-sky-800">
                 Authoritative Multi-Framework Guide
               </span>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+              <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
                 ISO • MAS TRM • DPDP • GDPR • NDPR
               </span>
             </div>
@@ -221,7 +221,7 @@ ${fw.mandatoryPoliciesAndSops.map(s => `• [${s.code}] ${s.name} (${s.priority}
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs text-slate-300">
-              <thead className="bg-slate-950/80 text-[10px] uppercase font-bold text-slate-400 border-b border-slate-800">
+              <thead className="bg-slate-950/80 text-xs uppercase font-bold text-slate-400 border-b border-slate-800">
                 <tr>
                   <th className="p-3">Standard / Law</th>
                   <th className="p-3">Jurisdiction</th>
@@ -281,14 +281,14 @@ ${fw.mandatoryPoliciesAndSops.map(s => `• [${s.code}] ${s.name} (${s.priority}
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-xs font-bold text-sky-400">{fw.code}</span>
-                      <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-slate-800 text-slate-300">
+                      <span className="text-xs px-2 py-0.5 rounded-full font-bold bg-slate-800 text-slate-300">
                         {fw.jurisdiction.split('/')[0]}
                       </span>
                     </div>
 
                     <h5 className="text-xs font-bold text-white line-clamp-1">{fw.title}</h5>
 
-                    <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1 border-t border-slate-800/60">
+                    <div className="flex items-center justify-between text-xs text-slate-400 pt-1 border-t border-slate-800/60">
                       <span>Authority: {fw.authority.split('(')[0]}</span>
                       <span className="text-rose-400 font-bold">
                         {fw.incidentNotificationWindow.authorityWindow.split(' ')[0]} {fw.incidentNotificationWindow.authorityWindow.split(' ')[1] || ''}
@@ -310,10 +310,10 @@ ${fw.mandatoryPoliciesAndSops.map(s => `• [${s.code}] ${s.name} (${s.priority}
                     <span className="font-mono text-xs font-bold text-sky-400 px-2.5 py-0.5 rounded-full bg-sky-950 border border-sky-800">
                       {activeFw.code}
                     </span>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">
+                    <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">
                       {activeFw.jurisdiction}
                     </span>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                    <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
                       {activeFw.enforceability.replace('_', ' ')}
                     </span>
                   </div>
@@ -344,12 +344,12 @@ ${fw.mandatoryPoliciesAndSops.map(s => `• [${s.code}] ${s.name} (${s.priority}
               {/* Scope & Penalty Box */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
                 <div className="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1">
-                  <span className="text-[10px] uppercase font-bold text-slate-400">Scope of Application</span>
+                  <span className="text-xs uppercase font-bold text-slate-400">Scope of Application</span>
                   <p className="text-xs text-slate-300 leading-relaxed">{activeFw.scopeSummary}</p>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-rose-950/30 border border-rose-800/40 space-y-1">
-                  <span className="text-[10px] uppercase font-bold text-rose-400">Non-Compliance Penalties</span>
+                  <span className="text-xs uppercase font-bold text-rose-400">Non-Compliance Penalties</span>
                   <p className="text-xs text-rose-300 font-medium leading-relaxed">{activeFw.maximumPenalties}</p>
                 </div>
               </div>
@@ -359,15 +359,15 @@ ${fw.mandatoryPoliciesAndSops.map(s => `• [${s.code}] ${s.name} (${s.priority}
                 <Clock className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
                 <div className="space-y-1 text-xs">
                   <div className="flex items-center space-x-2">
-                    <strong className="text-amber-300 uppercase tracking-wider text-[10px]">
+                    <strong className="text-amber-300 uppercase tracking-wider text-xs">
                       Mandatory Incident Reporting SLA:
                     </strong>
-                    <span className="px-2 py-0.5 rounded bg-amber-950 text-amber-300 font-mono font-bold text-[11px] border border-amber-800/80">
+                    <span className="px-2 py-0.5 rounded bg-amber-950 text-amber-300 font-mono font-bold text-xs border border-amber-800/80">
                       {activeFw.incidentNotificationWindow.authorityWindow}
                     </span>
                   </div>
                   <p className="text-slate-300">{activeFw.incidentNotificationWindow.description}</p>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-xs text-slate-400">
                     Designated Recipient: <strong className="text-slate-200">{activeFw.incidentNotificationWindow.regulatoryBody}</strong>
                   </p>
                 </div>
@@ -393,7 +393,7 @@ ${fw.mandatoryPoliciesAndSops.map(s => `• [${s.code}] ${s.name} (${s.priority}
                     </h5>
                     <p className="text-xs text-slate-300 leading-relaxed">{principle.description}</p>
                     <div className="text-xs bg-slate-900 p-2.5 rounded-lg border border-slate-800 flex items-start space-x-2 text-slate-200">
-                      <strong className="text-indigo-400 shrink-0 text-[11px] uppercase">Practical Action:</strong>
+                      <strong className="text-indigo-400 shrink-0 text-xs uppercase">Practical Action:</strong>
                       <span>{principle.practicalAction}</span>
                     </div>
                   </div>
@@ -409,7 +409,7 @@ ${fw.mandatoryPoliciesAndSops.map(s => `• [${s.code}] ${s.name} (${s.priority}
                     <Building2 className="w-4 h-4 text-indigo-400" />
                     <span>Departmental Duties & Operational Execution</span>
                   </h3>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-xs text-slate-400">
                     What each specific department must execute for {activeFw.code}
                   </p>
                 </div>
@@ -418,7 +418,7 @@ ${fw.mandatoryPoliciesAndSops.map(s => `• [${s.code}] ${s.name} (${s.priority}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {(selectedDepartmentFilter === 'ALL' || selectedDepartmentFilter === 'ENGINEERING') && (
                   <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800">
+                    <span className="text-xs font-bold uppercase tracking-wider text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800">
                       Technology & DevOps Engineering
                     </span>
                     <ul className="space-y-1.5 pt-1">
@@ -434,7 +434,7 @@ ${fw.mandatoryPoliciesAndSops.map(s => `• [${s.code}] ${s.name} (${s.priority}
 
                 {(selectedDepartmentFilter === 'ALL' || selectedDepartmentFilter === 'INFOSEC') && (
                   <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-400 px-2 py-0.5 rounded bg-indigo-950 border border-indigo-800">
+                    <span className="text-xs font-bold uppercase tracking-wider text-indigo-400 px-2 py-0.5 rounded bg-indigo-950 border border-indigo-800">
                       InfoSec & Risk Management
                     </span>
                     <ul className="space-y-1.5 pt-1">
@@ -450,7 +450,7 @@ ${fw.mandatoryPoliciesAndSops.map(s => `• [${s.code}] ${s.name} (${s.priority}
 
                 {(selectedDepartmentFilter === 'ALL' || selectedDepartmentFilter === 'HR') && (
                   <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-teal-400 px-2 py-0.5 rounded bg-teal-950 border border-teal-800">
+                    <span className="text-xs font-bold uppercase tracking-wider text-teal-400 px-2 py-0.5 rounded bg-teal-950 border border-teal-800">
                       People Operations & HR
                     </span>
                     <ul className="space-y-1.5 pt-1">
@@ -466,7 +466,7 @@ ${fw.mandatoryPoliciesAndSops.map(s => `• [${s.code}] ${s.name} (${s.priority}
 
                 {(selectedDepartmentFilter === 'ALL' || selectedDepartmentFilter === 'LEGAL') && (
                   <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400 px-2 py-0.5 rounded bg-amber-950 border border-amber-800">
+                    <span className="text-xs font-bold uppercase tracking-wider text-amber-400 px-2 py-0.5 rounded bg-amber-950 border border-amber-800">
                       Legal, Privacy & Procurement
                     </span>
                     <ul className="space-y-1.5 pt-1">
@@ -482,7 +482,7 @@ ${fw.mandatoryPoliciesAndSops.map(s => `• [${s.code}] ${s.name} (${s.priority}
 
                 {(selectedDepartmentFilter === 'ALL' || selectedDepartmentFilter === 'BOARD') && (
                   <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2 col-span-1 md:col-span-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-purple-400 px-2 py-0.5 rounded bg-purple-950 border border-purple-800">
+                    <span className="text-xs font-bold uppercase tracking-wider text-purple-400 px-2 py-0.5 rounded bg-purple-950 border border-purple-800">
                       Executive Leadership & Board of Directors
                     </span>
                     <ul className="space-y-1.5 pt-1">
@@ -513,7 +513,7 @@ ${fw.mandatoryPoliciesAndSops.map(s => `• [${s.code}] ${s.name} (${s.priority}
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-xs font-bold text-sky-400">{item.code}</span>
-                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${
+                      <span className={`text-xs font-bold px-2 py-0.5 rounded ${
                         item.priority === 'CRITICAL'
                           ? 'bg-rose-950 text-rose-300 border border-rose-800'
                           : 'bg-indigo-950 text-indigo-300 border border-indigo-800'
@@ -522,7 +522,7 @@ ${fw.mandatoryPoliciesAndSops.map(s => `• [${s.code}] ${s.name} (${s.priority}
                       </span>
                     </div>
                     <h5 className="text-xs font-bold text-white">{item.name}</h5>
-                    <p className="text-[11px] text-slate-400">{item.description}</p>
+                    <p className="text-xs text-slate-400">{item.description}</p>
                   </div>
                 ))}
               </div>
@@ -536,7 +536,7 @@ ${fw.mandatoryPoliciesAndSops.map(s => `• [${s.code}] ${s.name} (${s.priority}
                     <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                     <span>Step-by-Step Implementation Roadmap & Readiness</span>
                   </h3>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-xs text-slate-400">
                     Track the organization's execution milestones for {activeFw.code}
                   </p>
                 </div>
@@ -572,11 +572,11 @@ ${fw.mandatoryPoliciesAndSops.map(s => `• [${s.code}] ${s.name} (${s.priority}
                           <span className="font-bold text-white">
                             Step {step.stepNumber}: {step.task}
                           </span>
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                          <span className="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
                             {step.phase}
                           </span>
                         </div>
-                        <p className="text-slate-400 text-[11px]">
+                        <p className="text-slate-400 text-xs">
                           Target Deliverable: <strong className="text-slate-300">{step.deliverable}</strong> • Lead: {step.responsibleOwner}
                         </p>
                       </div>

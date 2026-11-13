@@ -656,12 +656,12 @@ export const AuditTeamAvailabilityWidget: React.FC = () => {
           {/* Card 1: Team Utilization */}
           <div className="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800/80">
             <div className="flex items-center justify-between text-slate-400">
-              <span className="text-[11px] uppercase font-semibold">Active Team Utilization</span>
+              <span className="text-xs uppercase font-semibold">Active Team Utilization</span>
               <Activity className="w-3.5 h-3.5 text-sky-400" />
             </div>
             <div className="flex items-baseline gap-2 mt-1">
               <span className="text-2xl font-bold text-white">{teamMetrics.avgUtilization}%</span>
-              <span className="text-[11px] text-slate-400">
+              <span className="text-xs text-slate-400">
                 ({teamMetrics.totalBooked}h / {teamMetrics.totalCapacity}h)
               </span>
             </div>
@@ -678,18 +678,18 @@ export const AuditTeamAvailabilityWidget: React.FC = () => {
           {/* Card 2: Overbooked Alert */}
           <div className="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800/80">
             <div className="flex items-center justify-between text-slate-400">
-              <span className="text-[11px] uppercase font-semibold">Fatigue & Overload Risk</span>
+              <span className="text-xs uppercase font-semibold">Fatigue & Overload Risk</span>
               <Flame className="w-3.5 h-3.5 text-rose-400" />
             </div>
             <div className="flex items-baseline gap-2 mt-1">
               <span className="text-2xl font-bold text-rose-400">
                 {teamMetrics.totalOverbookedDays} Days
               </span>
-              <span className="text-[11px] text-slate-400">
+              <span className="text-xs text-slate-400">
                 ({teamMetrics.highBurnoutAuditors} auditor at risk)
               </span>
             </div>
-            <p className="text-[10px] text-slate-400 mt-1">
+            <p className="text-xs text-slate-400 mt-1">
               {teamMetrics.totalOverbookedDays > 0 ? 'Exceeding 8h daily capacity baseline' : 'Zero fatigue risks detected'}
             </p>
           </div>
@@ -697,16 +697,16 @@ export const AuditTeamAvailabilityWidget: React.FC = () => {
           {/* Card 3: Scheduling Gaps */}
           <div className="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800/80">
             <div className="flex items-center justify-between text-slate-400">
-              <span className="text-[11px] uppercase font-semibold">Open Scheduling Gaps</span>
+              <span className="text-xs uppercase font-semibold">Open Scheduling Gaps</span>
               <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />
             </div>
             <div className="flex items-baseline gap-2 mt-1">
               <span className="text-2xl font-bold text-amber-400">
                 {teamMetrics.openGapsCount} Scopes
               </span>
-              <span className="text-[11px] text-slate-400">Unassigned controls</span>
+              <span className="text-xs text-slate-400">Unassigned controls</span>
             </div>
-            <p className="text-[10px] text-slate-400 mt-1">
+            <p className="text-xs text-slate-400 mt-1">
               Action required to ensure 100% clause coverage
             </p>
           </div>
@@ -714,14 +714,14 @@ export const AuditTeamAvailabilityWidget: React.FC = () => {
           {/* Card 4: Certified Lead Count */}
           <div className="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800/80">
             <div className="flex items-center justify-between text-slate-400">
-              <span className="text-[11px] uppercase font-semibold">Qualified Audit Pool</span>
+              <span className="text-xs uppercase font-semibold">Qualified Audit Pool</span>
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
             </div>
             <div className="flex items-baseline gap-2 mt-1">
               <span className="text-2xl font-bold text-emerald-400">{auditors.length} Auditors</span>
-              <span className="text-[11px] text-slate-400">6 Domains</span>
+              <span className="text-xs text-slate-400">6 Domains</span>
             </div>
-            <p className="text-[10px] text-slate-400 mt-1">
+            <p className="text-xs text-slate-400 mt-1">
               ISO 27001 LA, CISSP, CISA, MAS TRM certified
             </p>
           </div>
@@ -740,7 +740,7 @@ export const AuditTeamAvailabilityWidget: React.FC = () => {
                 Unassigned Audit Scope Gaps Detected ({gaps.length})
               </h3>
             </div>
-            <span className="text-[11px] text-slate-400">
+            <span className="text-xs text-slate-400">
               Select an unallocated audit below to auto-assign to an auditor with open capacity
             </span>
           </div>
@@ -755,10 +755,10 @@ export const AuditTeamAvailabilityWidget: React.FC = () => {
                 >
                   <div className="space-y-1">
                     <div className="flex items-center justify-between">
-                      <span className="px-1.5 py-0.5 rounded bg-amber-950 text-amber-300 font-mono text-[10px] font-bold border border-amber-800/80">
+                      <span className="px-1.5 py-0.5 rounded bg-amber-950 text-amber-300 font-mono text-xs font-bold border border-amber-800/80">
                         {gap.auditCode}
                       </span>
-                      <span className="text-[10px] text-slate-400 font-mono font-semibold">
+                      <span className="text-xs text-slate-400 font-mono font-semibold">
                         {gap.dateStr} • {gap.estimatedHours}h
                       </span>
                     </div>
@@ -767,7 +767,7 @@ export const AuditTeamAvailabilityWidget: React.FC = () => {
                       {gap.title}
                     </h4>
 
-                    <div className="text-[10px] text-slate-400">
+                    <div className="text-xs text-slate-400">
                       Req: <span className="text-slate-300 font-semibold">{gap.requiredSpecialty}</span>
                     </div>
                   </div>
@@ -775,14 +775,14 @@ export const AuditTeamAvailabilityWidget: React.FC = () => {
                   <div className="pt-2 border-t border-slate-900 flex items-center justify-between gap-1.5">
                     <button
                       onClick={() => setSelectedGap(gap)}
-                      className="text-[11px] text-slate-400 hover:text-sky-300 font-medium transition-colors"
+                      className="text-xs text-slate-400 hover:text-sky-300 font-medium transition-colors"
                     >
                       Inspect
                     </button>
                     {suggestedAud && (
                       <button
                         onClick={() => handleAssignGap(gap, suggestedAud.id)}
-                        className="px-2 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-[10px] flex items-center gap-1 transition-all shadow-sm cursor-pointer"
+                        className="px-2 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs flex items-center gap-1 transition-all shadow-sm cursor-pointer"
                         title={`Assign to ${suggestedAud.name}`}
                       >
                         <UserCheck className="w-3 h-3" />
@@ -802,7 +802,7 @@ export const AuditTeamAvailabilityWidget: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs">
           {/* Filters */}
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-slate-400 font-semibold uppercase text-[10px]">Filter Specialty:</span>
+            <span className="text-slate-400 font-semibold uppercase text-xs">Filter Specialty:</span>
             <select
               value={specialtyFilter}
               onChange={(e) => setSpecialtyFilter(e.target.value)}
@@ -843,7 +843,7 @@ export const AuditTeamAvailabilityWidget: React.FC = () => {
         </div>
 
         {/* Heatmap Color Scale Legend */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-800/80 text-[11px] text-slate-400">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-800/80 text-xs text-slate-400">
           <div className="flex items-center gap-1.5 font-semibold text-slate-300">
             <SlidersHorizontal className="w-3.5 h-3.5 text-sky-400" />
             <span>Heatmap Capacity Scale:</span>
@@ -883,7 +883,7 @@ export const AuditTeamAvailabilityWidget: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[950px]">
             <thead>
-              <tr className="bg-slate-950/90 border-b border-slate-800 text-[11px] text-slate-400 uppercase tracking-wider">
+              <tr className="bg-slate-950/90 border-b border-slate-800 text-xs text-slate-400 uppercase tracking-wider">
                 <th className="p-3.5 pl-5 w-64 sticky left-0 bg-slate-950/95 z-10 border-r border-slate-800">
                   Auditor & Role
                 </th>
@@ -895,9 +895,9 @@ export const AuditTeamAvailabilityWidget: React.FC = () => {
                     }`}
                   >
                     <div className="font-bold text-white text-xs">{day.dayNumber}</div>
-                    <div className="text-[10px] text-slate-400 font-normal">{day.dayLabel}</div>
+                    <div className="text-xs text-slate-400 font-normal">{day.dayLabel}</div>
                     {day.isMilestone && (
-                      <span className="mt-0.5 inline-block text-[9px] font-mono text-sky-400 px-1 py-0.2 bg-sky-950 rounded border border-sky-800 whitespace-nowrap">
+                      <span className="mt-0.5 inline-block text-xs font-mono text-sky-400 px-1 py-0.2 bg-sky-950 rounded border border-sky-800 whitespace-nowrap">
                         {day.milestoneTitle}
                       </span>
                     )}
@@ -936,13 +936,13 @@ export const AuditTeamAvailabilityWidget: React.FC = () => {
                           <div className="flex items-center gap-1.5">
                             <span className="font-bold text-white truncate">{auditor.name}</span>
                             {isOverloaded && (
-                              <span className="px-1 py-0.2 rounded bg-rose-950 text-rose-400 font-bold text-[9px] border border-rose-800" title="Overbooked Schedule">
+                              <span className="px-1 py-0.2 rounded bg-rose-950 text-rose-400 font-bold text-xs border border-rose-800" title="Overbooked Schedule">
                                 Overload
                               </span>
                             )}
                           </div>
-                          <div className="text-[11px] text-slate-400 truncate">{auditor.role}</div>
-                          <div className="text-[10px] text-slate-500 font-mono truncate">
+                          <div className="text-xs text-slate-400 truncate">{auditor.role}</div>
+                          <div className="text-xs text-slate-500 font-mono truncate">
                             {auditor.certifications[0]} • {auditor.weeklyCapacityHours}h/wk
                           </div>
                         </div>
@@ -966,19 +966,19 @@ export const AuditTeamAvailabilityWidget: React.FC = () => {
                             className={`h-14 rounded-xl border p-1.5 flex flex-col justify-between items-center transition-all ${style.bg}`}
                             title={`Click to inspect ${auditor.name}'s schedule on ${day.dateStr}`}
                           >
-                            <span className={`px-1.5 py-0.2 rounded text-[10px] font-mono border ${style.badge}`}>
+                            <span className={`px-1.5 py-0.2 rounded text-xs font-mono border ${style.badge}`}>
                               {isOOO ? 'OOO' : cellData.hours > 0 ? `${cellData.hours}h` : 'Free'}
                             </span>
 
                             {cellData.slots.length > 0 ? (
-                              <div className="text-[10px] text-slate-300 font-medium truncate max-w-[70px] leading-tight text-center">
+                              <div className="text-xs text-slate-300 font-medium truncate max-w-[70px] leading-tight text-center">
                                 {cellData.slots[0].auditCode}
                                 {cellData.slots.length > 1 && (
-                                  <span className="text-[9px] text-sky-400 block">+{cellData.slots.length - 1} more</span>
+                                  <span className="text-xs text-sky-400 block">+{cellData.slots.length - 1} more</span>
                                 )}
                               </div>
                             ) : (
-                              <span className="text-[9px] text-slate-600 font-mono">--</span>
+                              <span className="text-xs text-slate-600 font-mono">--</span>
                             )}
                           </div>
                         </td>
@@ -994,18 +994,18 @@ export const AuditTeamAvailabilityWidget: React.FC = () => {
                           }`}>
                             {totalBooked}h
                           </span>
-                          <span className="text-[10px] text-slate-500 font-mono">/ 80h</span>
+                          <span className="text-xs text-slate-500 font-mono">/ 80h</span>
                         </div>
 
                         <div className="flex items-center justify-end gap-1.5">
-                          <span className={`text-[11px] font-bold ${
+                          <span className={`text-xs font-bold ${
                             utilRate > 95 ? 'text-rose-400' :
                             utilRate >= 60 ? 'text-emerald-400' :
                             'text-slate-400'
                           }`}>
                             {utilRate}%
                           </span>
-                          <span className="text-[10px] text-slate-500">Util</span>
+                          <span className="text-xs text-slate-500">Util</span>
                         </div>
 
                         <div className="w-20 ml-auto bg-slate-800 h-1.5 rounded-full overflow-hidden">
@@ -1075,7 +1075,7 @@ export const AuditTeamAvailabilityWidget: React.FC = () => {
                     className="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-2 text-xs"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="px-2 py-0.5 bg-slate-900 text-sky-400 font-mono font-bold text-[10px] rounded border border-slate-800">
+                      <span className="px-2 py-0.5 bg-slate-900 text-sky-400 font-mono font-bold text-xs rounded border border-slate-800">
                         {slot.auditCode}
                       </span>
                       <span className="font-mono font-bold text-emerald-400 text-xs">
@@ -1087,7 +1087,7 @@ export const AuditTeamAvailabilityWidget: React.FC = () => {
                       {slot.auditTitle}
                     </h4>
 
-                    <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1 border-t border-slate-900">
+                    <div className="flex items-center justify-between text-xs text-slate-400 pt-1 border-t border-slate-900">
                       <span>Category: <strong className="text-slate-300">{slot.category}</strong></span>
                       {slot.linkedClause && (
                         <span>Clause: <strong className="text-sky-400 font-mono">{slot.linkedClause}</strong></span>
@@ -1158,7 +1158,7 @@ export const AuditTeamAvailabilityWidget: React.FC = () => {
               </div>
 
               <div className="bg-amber-950/40 p-3 rounded-xl border border-amber-900/50 text-amber-200">
-                <strong className="block text-[11px] font-bold uppercase mb-0.5">Urgency Rationale:</strong>
+                <strong className="block text-xs font-bold uppercase mb-0.5">Urgency Rationale:</strong>
                 {selectedGap.urgencyReason}
               </div>
             </div>
@@ -1180,7 +1180,7 @@ export const AuditTeamAvailabilityWidget: React.FC = () => {
                     </div>
                     <div className="min-w-0">
                       <div className="font-bold text-white text-xs truncate">{aud.name}</div>
-                      <div className="text-[10px] text-slate-400 truncate">{aud.certifications[0]}</div>
+                      <div className="text-xs text-slate-400 truncate">{aud.certifications[0]}</div>
                     </div>
                   </button>
                 ))}
@@ -1226,7 +1226,7 @@ export const AuditTeamAvailabilityWidget: React.FC = () => {
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-white">Shift 3.5h Terraform Drift Audit:</strong>
-                    <p className="text-slate-400 text-[11px]">
+                    <p className="text-slate-400 text-xs">
                       From David Chen (9.5h on Sep 09) to Marcus Brody (Free Capacity).
                     </p>
                   </div>
@@ -1236,7 +1236,7 @@ export const AuditTeamAvailabilityWidget: React.FC = () => {
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-white">Transfer 4h Cloud SIEM Review:</strong>
-                    <p className="text-slate-400 text-[11px]">
+                    <p className="text-slate-400 text-xs">
                       From David Chen (9.5h on Sep 16) to Michael Torres (Threat Specialist).
                     </p>
                   </div>
@@ -1246,7 +1246,7 @@ export const AuditTeamAvailabilityWidget: React.FC = () => {
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-white">Fill Open Scheduling Gaps:</strong>
-                    <p className="text-slate-400 text-[11px]">
+                    <p className="text-slate-400 text-xs">
                       Auto-assign {gaps.length} unallocated audit scopes to qualified auditors.
                     </p>
                   </div>

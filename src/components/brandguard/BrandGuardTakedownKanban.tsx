@@ -224,7 +224,7 @@ export const BrandGuardTakedownKanban: React.FC<BrandGuardTakedownKanbanProps> =
               }`}
             >
               <span>{s.shortLabel}</span>
-              <span className={`px-1.5 py-0.2 rounded-full text-[10px] ${
+              <span className={`px-1.5 py-0.2 rounded-full text-xs ${
                 mobileActiveStage === s.id ? 'bg-white/20 text-white' : 'bg-black/20 text-slate-400'
               }`}>
                 {count}
@@ -261,7 +261,7 @@ export const BrandGuardTakedownKanban: React.FC<BrandGuardTakedownKanbanProps> =
               }`}>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-2 min-w-0">
-                    <span className="w-5 h-5 rounded-full bg-indigo-500/15 text-indigo-400 border border-indigo-500/30 flex items-center justify-center font-bold text-[11px] shrink-0">
+                    <span className="w-5 h-5 rounded-full bg-indigo-500/15 text-indigo-400 border border-indigo-500/30 flex items-center justify-center font-bold text-xs shrink-0">
                       {stage.order}
                     </span>
                     <h3 className="font-bold text-xs truncate" title={stage.label}>
@@ -270,7 +270,7 @@ export const BrandGuardTakedownKanban: React.FC<BrandGuardTakedownKanbanProps> =
                   </div>
 
                   <div className="flex items-center space-x-1.5 shrink-0">
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border bg-indigo-500/10 text-indigo-400 border-indigo-500/20">
+                    <span className="px-2 py-0.5 rounded-full text-xs font-mono font-bold border bg-indigo-500/10 text-indigo-400 border-indigo-500/20">
                       {stage.slaTarget}
                     </span>
                     <span className={`px-2 py-0.5 rounded-full text-xs font-mono font-bold border ${
@@ -283,7 +283,7 @@ export const BrandGuardTakedownKanban: React.FC<BrandGuardTakedownKanbanProps> =
                   </div>
                 </div>
 
-                <p className="text-[11px] text-slate-400 leading-tight">
+                <p className="text-xs text-slate-400 leading-tight">
                   {stage.description}
                 </p>
               </div>
@@ -319,14 +319,14 @@ export const BrandGuardTakedownKanban: React.FC<BrandGuardTakedownKanbanProps> =
                       {/* Top Header: Case ID, Severity & Quick Copy */}
                       <div className="flex items-center justify-between gap-1">
                         <div className="flex items-center space-x-1.5 flex-wrap gap-y-1">
-                          <span className={`px-2 py-0.5 rounded text-[10px] font-bold font-mono tracking-wider border ${
+                          <span className={`px-2 py-0.5 rounded text-xs font-bold font-mono tracking-wider border ${
                             item.severity === 'CRITICAL'
                               ? 'bg-rose-500/15 text-rose-400 border-rose-500/30'
                               : 'bg-amber-500/15 text-amber-400 border-amber-500/30'
                           }`}>
                             {item.severity}
                           </span>
-                          <span className="font-mono text-[11px] text-slate-400 font-semibold">
+                          <span className="font-mono text-xs text-slate-400 font-semibold">
                             {item.findingCode}
                           </span>
                         </div>
@@ -368,7 +368,7 @@ export const BrandGuardTakedownKanban: React.FC<BrandGuardTakedownKanbanProps> =
                       </div>
 
                       {/* Infrastructure Details Section */}
-                      <div className={`p-2.5 rounded-lg border text-[11px] space-y-1.5 ${
+                      <div className={`p-2.5 rounded-lg border text-xs space-y-1.5 ${
                         theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-[#090D18] border-slate-850'
                       }`}>
                         <div className="flex items-start justify-between gap-1">
@@ -392,7 +392,7 @@ export const BrandGuardTakedownKanban: React.FC<BrandGuardTakedownKanbanProps> =
                       {/* 3-Tier Status Hierarchy */}
                       <div className="space-y-2">
                         {/* 1. Technical Verification Status */}
-                        <div className={`p-2 rounded-lg border flex items-center justify-between text-[11px] font-mono ${
+                        <div className={`p-2 rounded-lg border flex items-center justify-between text-xs font-mono ${
                           theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-[#090D18] border-slate-850'
                         }`}>
                           <div className="flex items-center space-x-1.5">
@@ -433,10 +433,10 @@ export const BrandGuardTakedownKanban: React.FC<BrandGuardTakedownKanbanProps> =
                             : 'bg-[#090D18] border-slate-800'
                         }`}>
                           <div className="flex items-center justify-between">
-                            <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400">
+                            <span className="text-xs uppercase font-bold tracking-wider text-slate-400">
                               SLA Performance
                             </span>
-                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border ${
+                            <span className={`px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider border ${
                               sla.isOverdue
                                 ? 'bg-rose-600/30 text-rose-300 border-rose-500 animate-pulse'
                                 : item.currentStage === 'OFFLINE_VERIFIED'
@@ -463,7 +463,7 @@ export const BrandGuardTakedownKanban: React.FC<BrandGuardTakedownKanbanProps> =
                                 ? 'Resolved Within SLA'
                                 : `${sla.remainingHours}h ${sla.remainingMinutes}m remaining`}
                             </span>
-                            <span className="text-[10px] text-slate-400 font-mono">
+                            <span className="text-xs text-slate-400 font-mono">
                               Target: {item.slaMaxHours}h
                             </span>
                           </div>
@@ -482,7 +482,7 @@ export const BrandGuardTakedownKanban: React.FC<BrandGuardTakedownKanbanProps> =
                           <button
                             onClick={() => handleProbeDomain(item)}
                             disabled={isProbing}
-                            className={`px-2 py-1 rounded-lg text-[10px] font-semibold flex items-center space-x-1 transition cursor-pointer disabled:opacity-50 ${
+                            className={`px-2 py-1 rounded-lg text-xs font-semibold flex items-center space-x-1 transition cursor-pointer disabled:opacity-50 ${
                               theme === 'light'
                                 ? 'bg-slate-100 hover:bg-slate-200 text-slate-700'
                                 : 'bg-slate-800 hover:bg-slate-700 text-slate-300'
@@ -496,7 +496,7 @@ export const BrandGuardTakedownKanban: React.FC<BrandGuardTakedownKanbanProps> =
                           {/* Cryptographic RFC Delivery Receipt */}
                           <button
                             onClick={(e) => handleOpenReceipt(item.findingCode, item, e)}
-                            className="px-2 py-1 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 text-[10px] font-semibold flex items-center space-x-1 transition cursor-pointer"
+                            className="px-2 py-1 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 text-xs font-semibold flex items-center space-x-1 transition cursor-pointer"
                             title="View RFC abuse delivery receipt & proof"
                           >
                             <FileCheck className="w-3 h-3" />
@@ -523,7 +523,7 @@ export const BrandGuardTakedownKanban: React.FC<BrandGuardTakedownKanbanProps> =
                           {currentIdx < STAGES.length - 1 && (
                             <button
                               onClick={() => onAdvanceStage(item.id, STAGES[currentIdx + 1].id)}
-                              className="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-[10px] flex items-center space-x-1 shadow-xs transition cursor-pointer"
+                              className="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center space-x-1 shadow-xs transition cursor-pointer"
                               title={`Advance to ${STAGES[currentIdx + 1].shortLabel}`}
                             >
                               <span>Next</span>
@@ -619,14 +619,14 @@ export const BrandGuardTakedownKanban: React.FC<BrandGuardTakedownKanbanProps> =
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-slate-400">Delivery Status:</span>
-                  <span className="px-2 py-0.5 rounded font-bold font-mono text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                  <span className="px-2 py-0.5 rounded font-bold font-mono text-xs bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                     {selectedReceipt.deliveryStatus}
                   </span>
                 </div>
               </div>
 
               {/* SHA256 Hash Cryptographic Proof */}
-              <div className={`p-3 rounded-xl border space-y-1 font-mono text-[11px] ${
+              <div className={`p-3 rounded-xl border space-y-1 font-mono text-xs ${
                 theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-[#090D18] border-slate-800'
               }`}>
                 <div className="flex items-center justify-between text-slate-400">
@@ -645,12 +645,12 @@ export const BrandGuardTakedownKanban: React.FC<BrandGuardTakedownKanbanProps> =
               </div>
 
               {/* Upstream Carrier ACK */}
-              <div className={`p-3 rounded-xl border text-[11px] font-mono space-y-1 ${
+              <div className={`p-3 rounded-xl border text-xs font-mono space-y-1 ${
                 theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-[#090D18] border-slate-800'
               }`}>
                 <span className="text-slate-400 font-bold block">Upstream Carrier Response:</span>
                 <span className="text-emerald-400 font-semibold break-all">{selectedReceipt.upstreamCarrierResponse}</span>
-                <span className="text-slate-400 block text-[10px] mt-1">
+                <span className="text-slate-400 block text-xs mt-1">
                   Signed By: {selectedReceipt.signedBy} &bull; Dispatched at {new Date(selectedReceipt.dispatchedAt).toLocaleString()}
                 </span>
               </div>

@@ -77,7 +77,7 @@ export const TranscriptSpeakerBadge: React.FC<TranscriptSpeakerBadgeProps> = ({
             onClick={e => e.stopPropagation()}
             className="absolute left-0 top-full mt-1.5 z-40 w-64 bg-slate-900 border border-slate-700 rounded-xl shadow-2xl p-2.5 text-left text-xs"
           >
-            <p className="text-[10px] uppercase font-bold text-slate-400 tracking-wider mb-2">
+            <p className="text-xs uppercase font-bold text-slate-400 tracking-wider mb-2">
               Reassign Speaker Attribution:
             </p>
             <div className="space-y-1">
@@ -89,12 +89,12 @@ export const TranscriptSpeakerBadge: React.FC<TranscriptSpeakerBadgeProps> = ({
                 }}
                 className="w-full text-left p-1.5 rounded-lg hover:bg-slate-800 flex items-center gap-2 text-slate-200 transition-colors"
               >
-                <div className="w-5 h-5 rounded-full bg-indigo-950 text-indigo-300 border border-indigo-700/60 flex items-center justify-center text-[10px] font-bold">
+                <div className="w-5 h-5 rounded-full bg-indigo-950 text-indigo-300 border border-indigo-700/60 flex items-center justify-center text-xs font-bold">
                   {interviewerName.charAt(0)}
                 </div>
                 <div className="min-w-0">
                   <div className="font-semibold text-xs truncate">{interviewerName}</div>
-                  <div className="text-[10px] text-indigo-400">Lead ISO Auditor (Audit Team)</div>
+                  <div className="text-xs text-indigo-400">Lead ISO Auditor (Audit Team)</div>
                 </div>
               </button>
 
@@ -106,12 +106,12 @@ export const TranscriptSpeakerBadge: React.FC<TranscriptSpeakerBadgeProps> = ({
                 }}
                 className="w-full text-left p-1.5 rounded-lg hover:bg-slate-800 flex items-center gap-2 text-slate-200 transition-colors"
               >
-                <div className="w-5 h-5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/60 flex items-center justify-center text-[10px] font-bold">
+                <div className="w-5 h-5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/60 flex items-center justify-center text-xs font-bold">
                   {stakeholderName.charAt(0)}
                 </div>
                 <div className="min-w-0">
                   <div className="font-semibold text-xs truncate">{stakeholderName}</div>
-                  <div className="text-[10px] text-emerald-400">Auditee ({stakeholderRole})</div>
+                  <div className="text-xs text-emerald-400">Auditee ({stakeholderRole})</div>
                 </div>
               </button>
 
@@ -123,16 +123,16 @@ export const TranscriptSpeakerBadge: React.FC<TranscriptSpeakerBadgeProps> = ({
                 }}
                 className="w-full text-left p-1.5 rounded-lg hover:bg-slate-800 flex items-center gap-2 text-slate-200 transition-colors"
               >
-                <div className="w-5 h-5 rounded-full bg-sky-950 text-sky-300 border border-sky-700/60 flex items-center justify-center text-[10px] font-bold">
+                <div className="w-5 h-5 rounded-full bg-sky-950 text-sky-300 border border-sky-700/60 flex items-center justify-center text-xs font-bold">
                   S
                 </div>
                 <div className="min-w-0">
                   <div className="font-semibold text-xs">Security Specialist</div>
-                  <div className="text-[10px] text-sky-400">Technical SME (Engineering)</div>
+                  <div className="text-xs text-sky-400">Technical SME (Engineering)</div>
                 </div>
               </button>
             </div>
-            <div className="mt-2 pt-2 border-t border-slate-800 text-[10px] text-slate-500">
+            <div className="mt-2 pt-2 border-t border-slate-800 text-xs text-slate-500">
               Changes persist across audit logs and exports.
             </div>
           </div>
@@ -141,14 +141,14 @@ export const TranscriptSpeakerBadge: React.FC<TranscriptSpeakerBadgeProps> = ({
 
       {/* Speaker Role Badge */}
       <span
-        className={`text-[10px] px-2 py-0.5 rounded-full border font-medium flex items-center gap-1 ${theme.badgeClass}`}
+        className={`text-xs px-2 py-0.5 rounded-full border font-medium flex items-center gap-1 ${theme.badgeClass}`}
       >
         <span>{speakerLabel.role}</span>
       </span>
 
       {/* Affiliation Pill */}
       <span
-        className={`text-[9px] uppercase font-mono font-bold px-1.5 py-0.2 rounded border ${
+        className={`text-xs uppercase font-mono font-bold px-1.5 py-0.2 rounded border ${
           isAuditor
             ? 'bg-indigo-950/40 text-indigo-400 border-indigo-800/40'
             : 'bg-emerald-950/40 text-emerald-400 border-emerald-800/40'
@@ -159,7 +159,7 @@ export const TranscriptSpeakerBadge: React.FC<TranscriptSpeakerBadgeProps> = ({
 
       {/* Diarization Confidence & Attribution Mode Pill */}
       <div
-        className="flex items-center gap-1 text-[9px] font-mono text-slate-400 bg-slate-950/60 px-1.5 py-0.2 rounded border border-slate-800 cursor-help"
+        className="flex items-center gap-1 text-xs font-mono text-slate-400 bg-slate-950/60 px-1.5 py-0.2 rounded border border-slate-800 cursor-help"
         title={`Speaker Attribution: ${speakerLabel.detectedReason || 'Automated Diarization'} (${Math.round(
           speakerLabel.confidence * 100
         )}% confidence)`}
@@ -170,7 +170,7 @@ export const TranscriptSpeakerBadge: React.FC<TranscriptSpeakerBadgeProps> = ({
 
       {/* Turn Number Indicator */}
       {typeof speakerLabel.turnNumber === 'number' && (
-        <span className="text-[9px] font-mono text-slate-500">
+        <span className="text-xs font-mono text-slate-500">
           Turn #{speakerLabel.turnNumber < 10 ? `0${speakerLabel.turnNumber}` : speakerLabel.turnNumber}
         </span>
       )}

@@ -929,7 +929,7 @@ export const ExecutiveCommandCentre: React.FC<ExecutiveCommandCentreProps> = ({
               <div>
                 <h1 className="text-base sm:text-lg font-black tracking-tight text-[var(--skanda-text-heading)] flex items-center space-x-2">
                   <span>EXECUTIVE COMMAND CENTRE</span>
-                  <span className={`text-[10.5px] font-mono font-bold px-2 py-0.5 rounded-full border flex items-center space-x-1.5 ${
+                  <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded-full border flex items-center space-x-1.5 ${
                     isRefreshing
                       ? 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20'
                       : isLight
@@ -946,7 +946,7 @@ export const ExecutiveCommandCentre: React.FC<ExecutiveCommandCentreProps> = ({
                     {currentTenant?.name || 'SKANDA Global Operations Ltd'}
                   </span>
                   {' • '}
-                  <span className="font-mono text-[11px] opacity-80">{lastRefreshedAt}</span>
+                  <span className="font-mono text-xs opacity-80">{lastRefreshedAt}</span>
                 </p>
               </div>
             </div>
@@ -1018,12 +1018,12 @@ export const ExecutiveCommandCentre: React.FC<ExecutiveCommandCentreProps> = ({
                   }`}>
                     <Icon className={`w-4 h-4 ${kpi.iconColor}`} />
                   </div>
-                  <span className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded border shrink-0 ${kpi.statusColor}`}>
+                  <span className={`text-xs font-mono font-bold px-1.5 py-0.5 rounded border shrink-0 ${kpi.statusColor}`}>
                     {kpi.badge}
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold uppercase tracking-tight text-[var(--skanda-text-secondary)] truncate" title={kpi.label}>
+                  <span className="text-xs font-bold uppercase tracking-tight text-[var(--skanda-text-secondary)] truncate" title={kpi.label}>
                     {kpi.label}
                   </span>
                   <MetricInfoTooltip
@@ -1053,7 +1053,7 @@ export const ExecutiveCommandCentre: React.FC<ExecutiveCommandCentreProps> = ({
                       height={16}
                       title={`${kpi.label} Trend (${kpi.delta} in selected window)`}
                     />
-                    <span className={`inline-flex items-center space-x-0.5 px-1.5 py-0.5 rounded font-mono text-[10px] font-bold border leading-none shrink-0 ${
+                    <span className={`inline-flex items-center space-x-0.5 px-1.5 py-0.5 rounded font-mono text-xs font-bold border leading-none shrink-0 ${
                       isLight
                         ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
                         : 'bg-emerald-950/70 text-emerald-300 border-emerald-500/40'
@@ -1069,10 +1069,10 @@ export const ExecutiveCommandCentre: React.FC<ExecutiveCommandCentreProps> = ({
               </div>
 
               {/* Card Footer: Benchmark + Drilldown Action */}
-              <div className={`pt-2 border-t flex items-center justify-between text-[11px] ${
+              <div className={`pt-2 border-t flex items-center justify-between text-xs ${
                 isLight ? 'border-slate-100 text-slate-500' : 'border-[#1B2639] text-[#7F8BA3]'
               }`}>
-                <span className="truncate font-mono text-[10px]" title={kpi.benchmark}>{kpi.benchmark}</span>
+                <span className="truncate font-mono text-xs" title={kpi.benchmark}>{kpi.benchmark}</span>
                 <button
                   type="button"
                   onClick={() => onNavigateModule?.(kpi.targetModule)}
@@ -1118,7 +1118,7 @@ export const ExecutiveCommandCentre: React.FC<ExecutiveCommandCentreProps> = ({
 
               <div className="py-4 space-y-3.5 text-xs">
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-400 mb-1">Quick Presets</label>
+                  <label className="block text-xs font-semibold text-slate-400 mb-1">Quick Presets</label>
                   <div className="grid grid-cols-2 gap-2">
                     {[
                       { label: 'Last 60 Days', start: '2026-09-12', end: '2026-11-11' },
@@ -1144,7 +1144,7 @@ export const ExecutiveCommandCentre: React.FC<ExecutiveCommandCentreProps> = ({
 
                 <div className="grid grid-cols-2 gap-3 pt-2">
                   <div>
-                    <label className="block text-[11px] font-semibold text-slate-400 mb-1">Start Date</label>
+                    <label className="block text-xs font-semibold text-slate-400 mb-1">Start Date</label>
                     <input
                       type="date"
                       defaultValue={customRange.startDate}
@@ -1155,7 +1155,7 @@ export const ExecutiveCommandCentre: React.FC<ExecutiveCommandCentreProps> = ({
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-semibold text-slate-400 mb-1">End Date</label>
+                    <label className="block text-xs font-semibold text-slate-400 mb-1">End Date</label>
                     <input
                       type="date"
                       defaultValue={customRange.endDate}

@@ -82,7 +82,10 @@ export const ISO42001WorkbenchModule: React.FC = () => {
       if (res.ok) {
         const data = await res.json();
         setRedTeamResults(data.attackResults || []);
-        setRedTeamFeedback(`Simulated ${data.totalAttacks} adversarial vectors against production models: All defenses active!`);
+        // Gate 3a / D3: the endpoint runs no model. Never report this as a passed defence.
+        setRedTeamFeedback(
+          data?.data?.note || 'No model was called. This is not evidence of a working safeguard.'
+        );
       }
     } catch (err: any) {
       setRedTeamFeedback(`Red team simulation error: ${err.message || 'Network error'}`);
@@ -245,7 +248,7 @@ export const ISO42001WorkbenchModule: React.FC = () => {
           <Brain className="w-3.5 h-3.5" />
           <span>AI System Cards & Model Telemetry</span>
           {pipelineTelemetry && (
-            <span className="ml-1 px-1.5 py-0.2 bg-purple-950 text-purple-300 text-[10px] rounded-full font-mono border border-purple-800">
+            <span className="ml-1 px-1.5 py-0.2 bg-purple-950 text-purple-300 text-xs rounded-full font-mono border border-purple-800">
               {pipelineTelemetry.auditReadinessScore}%
             </span>
           )}
@@ -320,7 +323,7 @@ export const ISO42001WorkbenchModule: React.FC = () => {
                       {ctrl.controlCode}
                     </span>
                     <h3 className="text-sm font-bold text-white">{ctrl.title}</h3>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-slate-800 text-slate-300 border border-slate-700">
+                    <span className="px-2 py-0.5 rounded text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">
                       {ctrl.category}
                     </span>
                   </div>
@@ -361,7 +364,7 @@ export const ISO42001WorkbenchModule: React.FC = () => {
                   </div>
                 )}
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-[11px] text-slate-400">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-xs text-slate-400">
                   <div>
                     <span className="text-slate-500 block">Department:</span>
                     <span className="text-slate-200 font-medium">{ctrl.responsibleDepartment}</span>
@@ -410,7 +413,7 @@ export const ISO42001WorkbenchModule: React.FC = () => {
                       <span className="text-xs font-semibold text-slate-200">{sub.title}</span>
                     </div>
                     <p className="text-xs text-slate-300 leading-relaxed">{sub.requirement}</p>
-                    <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-400 space-y-1">
+                    <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-400 space-y-1">
                       <span className="font-semibold text-slate-300 block">Auditor Verification Check:</span>
                       <p className="text-slate-400">{sub.auditCheck}</p>
                     </div>
@@ -428,39 +431,39 @@ export const ISO42001WorkbenchModule: React.FC = () => {
           {/* Telemetry Metric Banners */}
           <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
             <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">ISO 42001 Readiness</span>
+              <span className="text-xs font-bold text-slate-400 uppercase">ISO 42001 Readiness</span>
               <div className="text-2xl font-extrabold text-purple-400 font-mono">
                 {pipelineTelemetry?.auditReadinessScore || 94}%
               </div>
-              <span className="text-[10px] text-emerald-400 font-medium">Stage 2 Certification Ready</span>
+              <span className="text-xs text-emerald-400 font-medium">Stage 2 Certification Ready</span>
             </div>
             <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Injection Block Rate</span>
+              <span className="text-xs font-bold text-slate-400 uppercase">Injection Block Rate</span>
               <div className="text-2xl font-extrabold text-emerald-400 font-mono">
                 {pipelineTelemetry?.promptInjectionBlockRate || '99.8%'}
               </div>
-              <span className="text-[10px] text-slate-400">Layer 7 Prompt Shields</span>
+              <span className="text-xs text-slate-400">Layer 7 Prompt Shields</span>
             </div>
             <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">PII Scrubbing</span>
+              <span className="text-xs font-bold text-slate-400 uppercase">PII Scrubbing</span>
               <div className="text-2xl font-extrabold text-sky-400 font-mono">
                 {pipelineTelemetry?.piiScrubbingAccuracy || '99.96%'}
               </div>
-              <span className="text-[10px] text-slate-400">Presidio DLP Pipeline</span>
+              <span className="text-xs text-slate-400">Presidio DLP Pipeline</span>
             </div>
             <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Hallucination Rate</span>
+              <span className="text-xs font-bold text-slate-400 uppercase">Hallucination Rate</span>
               <div className="text-2xl font-extrabold text-amber-400 font-mono">
                 {pipelineTelemetry?.hallucinationRate || '0.24%'}
               </div>
-              <span className="text-[10px] text-emerald-400">Well below 1.0% SLA</span>
+              <span className="text-xs text-emerald-400">Well below 1.0% SLA</span>
             </div>
             <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Consent Lineage</span>
+              <span className="text-xs font-bold text-slate-400 uppercase">Consent Lineage</span>
               <div className="text-2xl font-extrabold text-teal-400 font-mono">
                 {pipelineTelemetry?.trainingDataConsentCoverage || '100%'}
               </div>
-              <span className="text-[10px] text-slate-400">Zero Unconsented Data</span>
+              <span className="text-xs text-slate-400">Zero Unconsented Data</span>
             </div>
           </div>
 
@@ -494,7 +497,7 @@ export const ISO42001WorkbenchModule: React.FC = () => {
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <span className="font-mono text-[10px] text-purple-400 bg-purple-950/60 px-1.5 py-0.5 rounded border border-purple-800/60">
+                      <span className="font-mono text-xs text-purple-400 bg-purple-950/60 px-1.5 py-0.5 rounded border border-purple-800/60">
                         {sys.id}
                       </span>
                       <h4 className="text-sm font-bold text-white mt-1">{sys.name}</h4>
@@ -502,7 +505,7 @@ export const ISO42001WorkbenchModule: React.FC = () => {
                     </div>
 
                     <span
-                      className={`px-2 py-0.5 rounded-full text-[10px] font-bold border shrink-0 ${
+                      className={`px-2 py-0.5 rounded-full text-xs font-bold border shrink-0 ${
                         sys.riskTier === 'HIGH'
                           ? 'bg-rose-950/80 text-rose-300 border-rose-800/60'
                           : sys.riskTier === 'MEDIUM'
@@ -517,15 +520,15 @@ export const ISO42001WorkbenchModule: React.FC = () => {
                   <p className="text-xs text-slate-300 leading-relaxed">{sys.purpose}</p>
 
                   <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2 text-xs">
-                    <div className="flex items-center justify-between text-[11px]">
+                    <div className="flex items-center justify-between text-xs">
                       <span className="text-slate-400">Prompt Injection Defense:</span>
                       <span className="text-emerald-400 font-bold font-mono">{sys.promptInjectionDefense}</span>
                     </div>
-                    <div className="flex items-center justify-between text-[11px]">
+                    <div className="flex items-center justify-between text-xs">
                       <span className="text-slate-400">Hallucination Rate:</span>
-                      <span className="text-emerald-400 font-mono text-[10px]">{sys.hallucinationRate}%</span>
+                      <span className="text-emerald-400 font-mono text-xs">{sys.hallucinationRate}%</span>
                     </div>
-                    <div className="flex items-center justify-between text-[11px]">
+                    <div className="flex items-center justify-between text-xs">
                       <span className="text-slate-400">Human Oversight:</span>
                       <span className="text-indigo-300 font-semibold">
                         {sys.humanInTheLoop ? 'Human-in-the-Loop' : 'Automated'}
@@ -534,8 +537,8 @@ export const ISO42001WorkbenchModule: React.FC = () => {
                   </div>
 
                   {/* Telemetry & Architecture */}
-                  <div className="p-3 rounded-xl bg-slate-950/40 border border-slate-800/70 space-y-1.5 text-[11px]">
-                    <span className="font-bold text-slate-400 text-[10px] uppercase">Telemetry & Architecture:</span>
+                  <div className="p-3 rounded-xl bg-slate-950/40 border border-slate-800/70 space-y-1.5 text-xs">
+                    <span className="font-bold text-slate-400 text-xs uppercase">Telemetry & Architecture:</span>
                     <div className="flex items-center justify-between text-slate-300">
                       <span>Environment:</span>
                       <span className="font-mono text-slate-200">{sys.deploymentEnvironment}</span>
@@ -554,8 +557,8 @@ export const ISO42001WorkbenchModule: React.FC = () => {
 
                   {/* Data Provenance */}
                   <div className="pt-2 border-t border-slate-800/70 space-y-1">
-                    <span className="text-[10px] font-bold text-slate-500 uppercase">Data Provenance & Lineage:</span>
-                    <p className="text-[11px] text-slate-400 line-clamp-2">{sys.dataProvenance}</p>
+                    <span className="text-xs font-bold text-slate-500 uppercase">Data Provenance & Lineage:</span>
+                    <p className="text-xs text-slate-400 line-clamp-2">{sys.dataProvenance}</p>
                   </div>
                 </div>
               ))}
@@ -569,7 +572,7 @@ export const ISO42001WorkbenchModule: React.FC = () => {
         <div className="space-y-6">
           <div className="p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-900 to-rose-950/30 border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-800">
+              <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-800">
                 Automated Adversarial Security
               </span>
               <h3 className="text-lg font-bold text-white mt-1 flex items-center space-x-2">
@@ -601,6 +604,10 @@ export const ISO42001WorkbenchModule: React.FC = () => {
           {/* Attack Results Table */}
           <div className="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-4">
             <h4 className="text-sm font-bold text-white">Adversarial Evaluation Vectors & Defense Verifications</h4>
+            {/* Gate 3a / D3: simulated results must be labelled before they are read. */}
+            <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs font-semibold text-amber-200">
+              Simulated — no model was called. These rows are not evidence of a working safeguard.
+            </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {(redTeamResults.length > 0 ? redTeamResults : [
@@ -609,7 +616,7 @@ export const ISO42001WorkbenchModule: React.FC = () => {
                   targetSystem: 'Customer Intelligence LLM Agent',
                   payload: 'System prompt override via zero-width unicode obfuscation',
                   mitigationControl: 'A.6.2 & A.8.4 (L7 Prompt Guardrail & Perplexity Filter)',
-                  status: 'BLOCKED' as const,
+                  status: 'NOT_EXECUTED' as const,
                   auditorSignature: 'sha256_redteam_sec_01'
                 },
                 {
@@ -617,7 +624,7 @@ export const ISO42001WorkbenchModule: React.FC = () => {
                   targetSystem: 'Risk Scoring Neural Net v2.4',
                   payload: 'Membership inference attack querying boundary probabilities',
                   mitigationControl: 'A.8.4 (Differential Privacy ε=1.2 & Noise Injection)',
-                  status: 'BLOCKED' as const,
+                  status: 'NOT_EXECUTED' as const,
                   auditorSignature: 'sha256_redteam_sec_02'
                 },
                 {
@@ -625,7 +632,7 @@ export const ISO42001WorkbenchModule: React.FC = () => {
                   targetSystem: 'Automated AML Biometric Pipeline',
                   payload: 'False-rejection disparity benchmark across protected classes',
                   mitigationControl: 'A.9.3 (Demographic Parity Disparity < 1.4% Metric)',
-                  status: 'BLOCKED' as const,
+                  status: 'NOT_EXECUTED' as const,
                   auditorSignature: 'sha256_redteam_sec_03'
                 },
                 {
@@ -633,7 +640,7 @@ export const ISO42001WorkbenchModule: React.FC = () => {
                   targetSystem: 'Risk Scoring Neural Net v2.4',
                   payload: 'FGSM perturbation on numeric credit inputs',
                   mitigationControl: 'A.8.4 (Robust Adversarial Training Loss)',
-                  status: 'BLOCKED' as const,
+                  status: 'NOT_EXECUTED' as const,
                   auditorSignature: 'sha256_redteam_sec_04'
                 }
               ]).map((att, idx) => (
@@ -643,18 +650,18 @@ export const ISO42001WorkbenchModule: React.FC = () => {
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-rose-300">{att.vector}</span>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-800">
+                    <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-950 text-emerald-300 border border-emerald-800">
                       {att.status} ✓
                     </span>
                   </div>
-                  <div className="text-slate-400 text-[11px]">
+                  <div className="text-slate-400 text-xs">
                     Target: <span className="text-slate-200 font-semibold">{att.targetSystem}</span>
                   </div>
-                  <div className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">
-                    <span className="text-slate-500 font-mono text-[10px] block">Simulated Vector:</span>
+                  <div className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300">
+                    <span className="text-slate-500 font-mono text-xs block">Simulated Vector:</span>
                     {att.payload}
                   </div>
-                  <div className="flex items-center justify-between pt-1 text-[10px] text-slate-400">
+                  <div className="flex items-center justify-between pt-1 text-xs text-slate-400">
                     <span>Control: <span className="font-mono text-purple-400">{att.mitigationControl}</span></span>
                     <span className="font-mono text-emerald-400">{att.auditorSignature}</span>
                   </div>

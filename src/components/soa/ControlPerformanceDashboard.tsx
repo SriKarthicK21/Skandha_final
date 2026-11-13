@@ -118,7 +118,7 @@ export const ControlPerformanceDashboard: React.FC<ControlPerformanceDashboardPr
               <span className="font-bold text-white">{data.name}</span>
             </div>
             <span
-              className="text-[10px] font-mono px-1.5 py-0.5 rounded font-bold"
+              className="text-xs font-mono px-1.5 py-0.5 rounded font-bold"
               style={{
                 backgroundColor: `${data.color}20`,
                 color: data.color
@@ -135,12 +135,12 @@ export const ControlPerformanceDashboard: React.FC<ControlPerformanceDashboardPr
                 {data.value} / {summary.totalControls}
               </span>
             </div>
-            <p className="text-[11px] text-slate-400 leading-snug pt-1">
+            <p className="text-xs text-slate-400 leading-snug pt-1">
               {config.description}
             </p>
           </div>
 
-          <div className="mt-2 pt-1.5 border-t border-slate-800/80 text-[10px] text-slate-400 flex items-center justify-between">
+          <div className="mt-2 pt-1.5 border-t border-slate-800/80 text-xs text-slate-400 flex items-center justify-between">
             <span>Click to filter table</span>
             <span className="text-indigo-400">→</span>
           </div>
@@ -166,10 +166,10 @@ export const ControlPerformanceDashboard: React.FC<ControlPerformanceDashboardPr
               <h2 className="text-base sm:text-lg font-bold text-white tracking-tight">
                 Control Performance Dashboard
               </h2>
-              <span className="px-2 py-0.5 rounded text-[10px] uppercase font-bold tracking-wider bg-indigo-950 text-indigo-300 border border-indigo-800 font-mono">
+              <span className="px-2 py-0.5 rounded text-xs uppercase font-bold tracking-wider bg-indigo-950 text-indigo-300 border border-indigo-800 font-mono">
                 ISO/IEC 27001:2022
               </span>
-              <span className="px-2 py-0.5 rounded text-[10px] uppercase font-bold tracking-wider bg-slate-800 text-slate-300 border border-slate-700 font-mono">
+              <span className="px-2 py-0.5 rounded text-xs uppercase font-bold tracking-wider bg-slate-800 text-slate-300 border border-slate-700 font-mono">
                 93 Controls
               </span>
             </div>
@@ -213,9 +213,9 @@ export const ControlPerformanceDashboard: React.FC<ControlPerformanceDashboardPr
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
         {/* Doughnut Chart Canvas (5 cols on lg) */}
         <div className="lg:col-span-5 flex flex-col items-center justify-center p-4 rounded-2xl bg-slate-950/60 border border-slate-800/80 relative">
-          <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2 self-start flex items-center justify-between w-full">
+          <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 self-start flex items-center justify-between w-full">
             <span>Implementation Progress Doughnut</span>
-            <span className="text-[10px] text-slate-500 font-mono">Interactive (Click Slice)</span>
+            <span className="text-xs text-slate-500 font-mono">Interactive (Click Slice)</span>
           </div>
 
           {/* Recharts Circular Doughnut with Entry Transition Animation */}
@@ -271,10 +271,10 @@ export const ControlPerformanceDashboard: React.FC<ControlPerformanceDashboardPr
               <span className="text-3xl font-black text-white font-mono tracking-tight">
                 {summary.implementedPercent}%
               </span>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 mt-0.5">
+              <span className="text-xs font-bold uppercase tracking-wider text-emerald-400 mt-0.5">
                 Implemented
               </span>
-              <span className="text-[10px] text-slate-400 font-mono mt-0.5">
+              <span className="text-xs text-slate-400 font-mono mt-0.5">
                 {summary.implementedCount} / {summary.totalControls} Controls
               </span>
             </motion.div>
@@ -301,12 +301,12 @@ export const ControlPerformanceDashboard: React.FC<ControlPerformanceDashboardPr
                       className="w-2 h-2 rounded-full"
                       style={{ backgroundColor: slice.color }}
                     />
-                    <span className="text-[10px] font-bold text-slate-300 truncate">
+                    <span className="text-xs font-bold text-slate-300 truncate">
                       {slice.name === 'Partially Implemented' ? 'Partial' : slice.name}
                     </span>
                   </div>
                   <div className="text-xs font-mono font-bold text-white">
-                    {slice.value} <span className="text-[10px] text-slate-400 font-normal">({slice.percent}%)</span>
+                    {slice.value} <span className="text-xs text-slate-400 font-normal">({slice.percent}%)</span>
                   </div>
                 </button>
               );
@@ -316,9 +316,9 @@ export const ControlPerformanceDashboard: React.FC<ControlPerformanceDashboardPr
 
         {/* 3 Status Cards (7 cols on lg) */}
         <div className="lg:col-span-7 space-y-3.5">
-          <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center justify-between">
+          <div className="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center justify-between">
             <span>Implementation Status Breakdown (Click Card to Filter SoA Hub)</span>
-            <span className="text-[10px] text-slate-400 font-mono">
+            <span className="text-xs text-slate-400 font-mono">
               Audit Target: ≥75% ({summary.targetMet ? 'Met' : 'Pending'})
             </span>
           </div>
@@ -341,7 +341,7 @@ export const ControlPerformanceDashboard: React.FC<ControlPerformanceDashboardPr
                 <div>
                   <div className="flex items-center space-x-2">
                     <h3 className="text-sm font-bold text-white">Implemented</h3>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase font-mono bg-emerald-950/80 text-emerald-300 border border-emerald-800">
+                    <span className="px-2 py-0.5 rounded-full text-xs font-bold uppercase font-mono bg-emerald-950/80 text-emerald-300 border border-emerald-800">
                       Audit-Ready
                     </span>
                   </div>
@@ -355,7 +355,7 @@ export const ControlPerformanceDashboard: React.FC<ControlPerformanceDashboardPr
                 <div className="text-2xl font-black font-mono text-emerald-400">
                   {summary.implementedCount}
                 </div>
-                <div className="text-[11px] text-slate-400 font-mono">
+                <div className="text-xs text-slate-400 font-mono">
                   {summary.implementedPercent}% of 93
                 </div>
               </div>
@@ -392,7 +392,7 @@ export const ControlPerformanceDashboard: React.FC<ControlPerformanceDashboardPr
                 <div>
                   <div className="flex items-center space-x-2">
                     <h3 className="text-sm font-bold text-white">Partially Implemented</h3>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase font-mono bg-amber-950/80 text-amber-300 border border-amber-800">
+                    <span className="px-2 py-0.5 rounded-full text-xs font-bold uppercase font-mono bg-amber-950/80 text-amber-300 border border-amber-800">
                       In Progress
                     </span>
                   </div>
@@ -406,7 +406,7 @@ export const ControlPerformanceDashboard: React.FC<ControlPerformanceDashboardPr
                 <div className="text-2xl font-black font-mono text-amber-400">
                   {summary.partiallyImplementedCount}
                 </div>
-                <div className="text-[11px] text-slate-400 font-mono">
+                <div className="text-xs text-slate-400 font-mono">
                   {summary.partiallyImplementedPercent}% of 93
                 </div>
               </div>
@@ -439,7 +439,7 @@ export const ControlPerformanceDashboard: React.FC<ControlPerformanceDashboardPr
                 <div>
                   <div className="flex items-center space-x-2">
                     <h3 className="text-sm font-bold text-white">Planned</h3>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase font-mono bg-indigo-950/80 text-indigo-300 border border-indigo-800">
+                    <span className="px-2 py-0.5 rounded-full text-xs font-bold uppercase font-mono bg-indigo-950/80 text-indigo-300 border border-indigo-800">
                       Roadmapped
                     </span>
                   </div>
@@ -453,7 +453,7 @@ export const ControlPerformanceDashboard: React.FC<ControlPerformanceDashboardPr
                 <div className="text-2xl font-black font-mono text-indigo-400">
                   {summary.plannedCount}
                 </div>
-                <div className="text-[11px] text-slate-400 font-mono">
+                <div className="text-xs text-slate-400 font-mono">
                   {summary.plannedPercent}% of 93
                 </div>
               </div>
@@ -477,7 +477,7 @@ export const ControlPerformanceDashboard: React.FC<ControlPerformanceDashboardPr
             <Layers className="w-4 h-4 text-indigo-400" />
             <span>Theme Implementation Status Distribution</span>
           </div>
-          <span className="text-[11px] text-slate-400">
+          <span className="text-xs text-slate-400">
             Annex A.5 Organizational • A.6 People • A.7 Physical • A.8 Technological
           </span>
         </div>
@@ -489,7 +489,7 @@ export const ControlPerformanceDashboard: React.FC<ControlPerformanceDashboardPr
               className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 hover:border-slate-700 transition"
             >
               <div className="flex items-center justify-between mb-1">
-                <span className="text-[10px] font-mono font-bold text-indigo-400 uppercase">
+                <span className="text-xs font-mono font-bold text-indigo-400 uppercase">
                   {theme.clause}
                 </span>
                 <span className="text-xs font-bold font-mono text-white">
@@ -527,7 +527,7 @@ export const ControlPerformanceDashboard: React.FC<ControlPerformanceDashboardPr
               </div>
 
               {/* Status breakdown numbers */}
-              <div className="flex items-center justify-between text-[10px] font-mono pt-1 text-slate-400">
+              <div className="flex items-center justify-between text-xs font-mono pt-1 text-slate-400">
                 <span className="text-emerald-400">{theme.implemented} Imp</span>
                 <span className="text-amber-400">{theme.partiallyImplemented} Partial</span>
                 <span className="text-indigo-400">{theme.planned} Plan</span>
@@ -545,7 +545,7 @@ export const ControlPerformanceDashboard: React.FC<ControlPerformanceDashboardPr
               <span className="text-xs font-bold text-white uppercase tracking-wider">
                 Controls Matching Status:
               </span>
-              <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-indigo-950 text-indigo-300 border border-indigo-800">
+              <span className="px-2 py-0.5 rounded text-xs font-bold bg-indigo-950 text-indigo-300 border border-indigo-800">
                 {activeStatusFilter === 'All' ? 'All Statuses' : activeStatusFilter} ({inspectorControls.length} Controls)
               </span>
             </div>
@@ -585,7 +585,7 @@ export const ControlPerformanceDashboard: React.FC<ControlPerformanceDashboardPr
                         <div className="text-xs font-semibold text-white">
                           {ctrl.title}
                         </div>
-                        <div className="text-[10px] text-slate-400 flex items-center space-x-2 mt-0.5">
+                        <div className="text-xs text-slate-400 flex items-center space-x-2 mt-0.5">
                           <span>{ctrl.category}</span>
                           <span>•</span>
                           <span className={ctrl.applicable ? 'text-emerald-400' : 'text-amber-400'}>
@@ -606,7 +606,7 @@ export const ControlPerformanceDashboard: React.FC<ControlPerformanceDashboardPr
                               e.target.value as ControlItem['implementationStatus']
                             )
                           }
-                          className="px-2 py-1 rounded-lg bg-slate-950 border border-slate-700 text-[11px] text-slate-200 focus:outline-none focus:border-indigo-500"
+                          className="px-2 py-1 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-indigo-500"
                         >
                           <option value="Implemented">Implemented</option>
                           <option value="In Progress">Partially Implemented (In Progress)</option>
@@ -616,7 +616,7 @@ export const ControlPerformanceDashboard: React.FC<ControlPerformanceDashboardPr
                         </select>
                       ) : (
                         <span
-                          className={`px-2 py-0.5 rounded-full text-[10px] font-bold border font-mono ${config.badgeClass}`}
+                          className={`px-2 py-0.5 rounded-full text-xs font-bold border font-mono ${config.badgeClass}`}
                         >
                           {perfStatus}
                         </span>
@@ -626,7 +626,7 @@ export const ControlPerformanceDashboard: React.FC<ControlPerformanceDashboardPr
                         <button
                           type="button"
                           onClick={() => onOpenRemediationDrawer(ctrl)}
-                          className="flex items-center space-x-1 px-2 py-1 rounded-lg bg-indigo-950/80 hover:bg-indigo-900 text-indigo-300 hover:text-white border border-indigo-800 text-[11px] font-semibold transition"
+                          className="flex items-center space-x-1 px-2 py-1 rounded-lg bg-indigo-950/80 hover:bg-indigo-900 text-indigo-300 hover:text-white border border-indigo-800 text-xs font-semibold transition"
                           title="Open Remediation Planning, Notes & Owner Drawer"
                         >
                           <Calendar className="w-3 h-3 text-indigo-400" />

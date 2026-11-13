@@ -107,7 +107,7 @@ export const BrandGuardZeroHourIocDesk: React.FC = () => {
                 <Radio className="w-3.5 h-3.5 animate-pulse" />
                 <span>Chief Antivirus Architect Suite</span>
               </span>
-              <span className="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                 OUTBOUND ZERO-HOUR IOC TELEMETRY
               </span>
             </div>
@@ -122,9 +122,9 @@ export const BrandGuardZeroHourIocDesk: React.FC = () => {
 
           <div className="flex items-center space-x-3 shrink-0">
             <div className="p-3.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-center">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Active Zero-Hour IoCs</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">Active Zero-Hour IoCs</span>
               <span className="text-2xl font-black text-indigo-400 font-mono">{feedBundle.totalActiveIocs}</span>
-              <span className="text-[10px] text-emerald-400 block font-semibold">Ready for EDR / Firewall Sync</span>
+              <span className="text-xs text-emerald-400 block font-semibold">Ready for EDR / Firewall Sync</span>
             </div>
           </div>
         </div>
@@ -161,19 +161,19 @@ export const BrandGuardZeroHourIocDesk: React.FC = () => {
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-slate-400">Rogue Asset #{idx + 1}</span>
-                <span className="text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded border border-amber-500/30">
+                <span className="text-xs font-bold text-slate-400">Rogue Asset #{idx + 1}</span>
+                <span className="text-xs font-mono font-bold bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded border border-amber-500/30">
                   mmh3
                 </span>
               </div>
               <div className="font-mono text-sm font-black text-amber-400">{hash}</div>
-              <div className="text-[11px] text-slate-400 font-mono truncate">
+              <div className="text-xs text-slate-400 font-mono truncate">
                 http.favicon.hash:{hash}
               </div>
               <div className="pt-1 flex items-center justify-between">
                 <button
                   onClick={() => handleCopy(`http.favicon.hash:${hash}`, `shodan_${hash}`)}
-                  className="text-[11px] font-bold text-indigo-400 hover:text-indigo-300 flex items-center space-x-1"
+                  className="text-xs font-bold text-indigo-400 hover:text-indigo-300 flex items-center space-x-1"
                 >
                   {copiedKey === `shodan_${hash}` ? (
                     <Check className="w-3 h-3 text-emerald-400" />

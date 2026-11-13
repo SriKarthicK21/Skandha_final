@@ -128,7 +128,7 @@ export const GlobalEntitySwitcher: React.FC<GlobalEntitySwitcherProps> = ({
                   Entity & Jurisdiction Scope
                 </span>
               </div>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 font-bold">
+              <span className="text-xs font-mono px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 font-bold">
                 {CORPORATE_ENTITIES.length} Entities
               </span>
             </div>
@@ -175,13 +175,13 @@ export const GlobalEntitySwitcher: React.FC<GlobalEntitySwitcherProps> = ({
                           <div className="font-bold text-xs flex items-center space-x-1.5 leading-snug">
                             <span>{entity.name}</span>
                           </div>
-                          <div className="text-[10px] text-slate-400 font-mono">
+                          <div className="text-xs text-slate-400 font-mono">
                             {entity.legalIdentifier} • {entity.countryName}
                           </div>
                         </div>
                       </div>
                       {isSelected && (
-                        <span className="px-1.5 py-0.5 rounded bg-indigo-500 text-white text-[10px] font-bold flex items-center space-x-1">
+                        <span className="px-1.5 py-0.5 rounded bg-indigo-500 text-white text-xs font-bold flex items-center space-x-1">
                           <Check className="w-3 h-3" />
                           <span>Active</span>
                         </span>
@@ -190,7 +190,7 @@ export const GlobalEntitySwitcher: React.FC<GlobalEntitySwitcherProps> = ({
 
                     {/* Regulatory Tags */}
                     <div className="flex items-center gap-1.5 flex-wrap pt-0.5">
-                      <span className={`text-[10px] px-2 py-0.5 rounded font-mono border ${
+                      <span className={`text-xs px-2 py-0.5 rounded font-mono border ${
                         theme === 'light'
                           ? 'bg-slate-100 text-slate-700 border-slate-200'
                           : 'bg-slate-800/80 text-slate-300 border-slate-700/50'
@@ -198,7 +198,7 @@ export const GlobalEntitySwitcher: React.FC<GlobalEntitySwitcherProps> = ({
                         Regulator: {entity.primaryRegulator.split('(')[0].trim()}
                       </span>
                       {entity.readinessScore ? (
-                        <span className={`text-[10px] px-2 py-0.5 rounded font-mono border font-bold ${
+                        <span className={`text-xs px-2 py-0.5 rounded font-mono border font-bold ${
                           theme === 'light'
                             ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
                             : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
@@ -206,7 +206,7 @@ export const GlobalEntitySwitcher: React.FC<GlobalEntitySwitcherProps> = ({
                           Score: {entity.readinessScore}%
                         </span>
                       ) : (
-                        <span className={`text-[10px] px-2 py-0.5 rounded font-mono border ${
+                        <span className={`text-xs px-2 py-0.5 rounded font-mono border ${
                           theme === 'light'
                             ? 'bg-amber-50 text-amber-800 border-amber-300'
                             : 'bg-amber-500/10 text-amber-400 border-amber-500/20'
@@ -216,7 +216,7 @@ export const GlobalEntitySwitcher: React.FC<GlobalEntitySwitcherProps> = ({
                       )}
                     </div>
 
-                    <div className="text-[10px] text-slate-400 flex items-center space-x-1 mt-0.5">
+                    <div className="text-xs text-slate-400 flex items-center space-x-1 mt-0.5">
                       <Scale className="w-3 h-3 text-slate-500" />
                       <span>{entity.mandatedFrameworks.slice(0, 3).join(' • ')}</span>
                     </div>
@@ -226,7 +226,7 @@ export const GlobalEntitySwitcher: React.FC<GlobalEntitySwitcherProps> = ({
             </div>
 
             {/* Footer Summary / Quick Action */}
-            <div className={`mt-2.5 pt-2 border-t flex items-center justify-between text-[11px] ${
+            <div className={`mt-2.5 pt-2 border-t flex items-center justify-between text-xs ${
               theme === 'light' ? 'border-slate-200 text-slate-600' : 'border-slate-800 text-slate-400'
             }`}>
               <span>Currency: <strong className={theme === 'light' ? 'text-slate-900 font-bold' : 'text-slate-200'}>{activeEntity.currency}</strong></span>

@@ -61,7 +61,7 @@ export const VendorFindingsCapaWorkspace: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div className="flex items-center space-x-2 mb-1.5">
-              <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded border bg-rose-500/15 text-rose-400 border-rose-500/30">
+              <span className="text-xs uppercase font-bold tracking-wider px-2 py-0.5 rounded border bg-rose-500/15 text-rose-400 border-rose-500/30">
                 Closed-Loop CAPA & Retesting Engine
               </span>
               <span className="text-xs text-slate-400 font-mono">
@@ -102,7 +102,7 @@ export const VendorFindingsCapaWorkspace: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead
-                className={`text-[11px] uppercase font-bold border-b ${
+                className={`text-xs uppercase font-bold border-b ${
                   isLight ? 'bg-slate-50 text-slate-500 border-slate-200' : 'bg-slate-800 text-slate-400 border-slate-700'
                 }`}
               >
@@ -121,12 +121,12 @@ export const VendorFindingsCapaWorkspace: React.FC = () => {
                   <tr key={f.id} className="hover:bg-slate-500/5 transition">
                     <td className="p-3">
                       <div className="font-bold text-slate-900 dark:text-white">{f.title}</div>
-                      <span className="text-[10px] text-slate-400 font-mono">{f.findingCode} • {f.category}</span>
+                      <span className="text-xs text-slate-400 font-mono">{f.findingCode} • {f.category}</span>
                     </td>
                     <td className="p-3 font-semibold">{f.vendorName}</td>
                     <td className="p-3">
                       <span
-                        className={`text-[10px] px-2 py-0.5 rounded font-bold border ${
+                        className={`text-xs px-2 py-0.5 rounded font-bold border ${
                           f.severity === 'CRITICAL' || f.severity === 'HIGH'
                             ? 'bg-rose-500/15 text-rose-400 border-rose-500/30'
                             : 'bg-amber-500/15 text-amber-400 border-amber-500/30'
@@ -137,7 +137,7 @@ export const VendorFindingsCapaWorkspace: React.FC = () => {
                     </td>
                     <td className="p-3">
                       <span
-                        className={`text-[10px] px-2 py-0.5 rounded-full font-bold border ${
+                        className={`text-xs px-2 py-0.5 rounded-full font-bold border ${
                           f.status === 'VERIFIED_CLOSED'
                             ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
                             : f.status === 'RETEST_FAILED'
@@ -148,26 +148,26 @@ export const VendorFindingsCapaWorkspace: React.FC = () => {
                         {f.status.replace(/_/g, ' ')}
                       </span>
                     </td>
-                    <td className="p-3 font-mono text-[11px]">
+                    <td className="p-3 font-mono text-xs">
                       {f.independentRetestRequired ? (
                         <span className="text-sky-400 font-bold">Mandatory Retest</span>
                       ) : (
                         <span className="text-slate-400">Desk Review Only</span>
                       )}
                     </td>
-                    <td className="p-3 font-mono text-[11px] text-slate-400">{f.targetRemediationDate}</td>
+                    <td className="p-3 font-mono text-xs text-slate-400">{f.targetRemediationDate}</td>
                     <td className="p-3 text-right">
                       {f.status !== 'VERIFIED_CLOSED' ? (
                         <div className="flex items-center justify-end space-x-1.5">
                           <button
                             onClick={() => handleRetestAction(f, 'PASS')}
-                            className="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] shadow-xs cursor-pointer"
+                            className="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-xs cursor-pointer"
                           >
                             Pass Retest & Close
                           </button>
                           <button
                             onClick={() => handleRetestAction(f, 'FAIL')}
-                            className="px-2 py-1 rounded bg-rose-600/80 hover:bg-rose-600 text-white font-bold text-[11px] cursor-pointer"
+                            className="px-2 py-1 rounded bg-rose-600/80 hover:bg-rose-600 text-white font-bold text-xs cursor-pointer"
                           >
                             Fail Retest
                           </button>

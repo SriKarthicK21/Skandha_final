@@ -117,7 +117,7 @@ export const PIMSStatusIndicatorBadge: React.FC<PIMSStatusIndicatorBadgeProps> =
             ease: [0.16, 1, 0.3, 1]
           }}
           className={`group inline-flex items-center space-x-1.5 border rounded-md font-bold transition-all duration-300 ease-out select-none ${
-            size === 'sm' ? 'px-2 py-0.5 text-[10px]' : 'px-2.5 py-1 text-[11px]'
+            size === 'sm' ? 'px-2 py-0.5 text-xs' : 'px-2.5 py-1 text-xs'
           } ${getBadgeColors(status)} ${getGlowRing()} ${
             isInteractive ? 'cursor-pointer hover:shadow-xs active:scale-95' : 'cursor-default'
           }`}
@@ -166,7 +166,7 @@ export const PIMSStatusIndicatorBadge: React.FC<PIMSStatusIndicatorBadgeProps> =
             initial={{ opacity: 0, scale: 0.7, x: -4 }}
             animate={{ opacity: 1, scale: 1, x: 0 }}
             exit={{ opacity: 0, scale: 0.8, transition: { duration: 0.25 } }}
-            className="inline-flex items-center space-x-1 text-[10px] font-mono font-bold text-emerald-600 dark:text-emerald-400 ml-1.5 shrink-0 select-none"
+            className="inline-flex items-center space-x-1 text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 ml-1.5 shrink-0 select-none"
           >
             <Sparkles className="w-2.5 h-2.5 text-emerald-500 animate-pulse" />
             <span>Updated</span>
@@ -188,7 +188,7 @@ export const PIMSStatusIndicatorBadge: React.FC<PIMSStatusIndicatorBadgeProps> =
                 : 'bg-slate-900/95 border-slate-700/80 text-white shadow-black/60'
             }`}
           >
-            <div className="px-2 py-1 text-[10px] font-mono uppercase tracking-wider font-bold text-slate-400 border-b border-slate-200 dark:border-slate-800 mb-1">
+            <div className="px-2 py-1 text-xs font-mono uppercase tracking-wider font-bold text-slate-400 border-b border-slate-200 dark:border-slate-800 mb-1">
               Update Implementation Status
             </div>
 
@@ -209,7 +209,7 @@ export const PIMSStatusIndicatorBadge: React.FC<PIMSStatusIndicatorBadgeProps> =
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                   <div className="text-left">
                     <div className="leading-tight">Implemented</div>
-                    <div className="text-[10px] font-normal text-slate-400">Compliant & active</div>
+                    <div className="text-xs font-normal text-slate-400">Compliant & active</div>
                   </div>
                 </div>
                 {status === 'Implemented' && <Check className="w-3.5 h-3.5 text-emerald-500" />}
@@ -231,7 +231,7 @@ export const PIMSStatusIndicatorBadge: React.FC<PIMSStatusIndicatorBadgeProps> =
                   <AlertTriangle className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                   <div className="text-left">
                     <div className="leading-tight">Partially Implemented</div>
-                    <div className="text-[10px] font-normal text-slate-400">Under progressive rollout</div>
+                    <div className="text-xs font-normal text-slate-400">Under progressive rollout</div>
                   </div>
                 </div>
                 {status === 'Partially Implemented' && <Check className="w-3.5 h-3.5 text-amber-500" />}
@@ -253,7 +253,7 @@ export const PIMSStatusIndicatorBadge: React.FC<PIMSStatusIndicatorBadgeProps> =
                   <X className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                   <div className="text-left">
                     <div className="leading-tight">Not Applicable</div>
-                    <div className="text-[10px] font-normal text-slate-400">Formal PIMS exclusion</div>
+                    <div className="text-xs font-normal text-slate-400">Formal PIMS exclusion</div>
                   </div>
                 </div>
                 {status === 'Not Applicable' && <Check className="w-3.5 h-3.5 text-slate-400" />}

@@ -153,7 +153,7 @@ export const ISO27001ReadinessRoadmapCard: React.FC<ISO27001ReadinessRoadmapCard
           </div>
           <div>
             <div className="flex items-center space-x-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-950 border border-indigo-700 text-indigo-300">
+              <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-950 border border-indigo-700 text-indigo-300">
                 Lead Consultant Roadmap
               </span>
               <span className="text-xs text-slate-400 font-medium">
@@ -199,8 +199,8 @@ export const ISO27001ReadinessRoadmapCard: React.FC<ISO27001ReadinessRoadmapCard
                     : 'bg-slate-950/60 border-slate-800 text-slate-400 hover:bg-slate-800/60 hover:text-slate-200'
                 }`}
               >
-                <div className="text-[11px] font-bold text-indigo-300">{item.title}</div>
-                <div className="text-[10px] text-slate-400 mt-0.5 truncate">{item.desc}</div>
+                <div className="text-xs font-bold text-indigo-300">{item.title}</div>
+                <div className="text-xs text-slate-400 mt-0.5 truncate">{item.desc}</div>
               </button>
             ))}
           </div>
@@ -238,7 +238,7 @@ export const ISO27001ReadinessRoadmapCard: React.FC<ISO27001ReadinessRoadmapCard
                       <div className="flex items-center justify-between">
                         <span className="font-mono text-xs font-bold text-indigo-400">{p.code}</span>
                         <span
-                          className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${
+                          className={`text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded ${
                             p.priority === 'Critical'
                               ? 'bg-rose-950 text-rose-300 border border-rose-800'
                               : 'bg-amber-950 text-amber-300 border border-amber-800'
@@ -248,23 +248,23 @@ export const ISO27001ReadinessRoadmapCard: React.FC<ISO27001ReadinessRoadmapCard
                         </span>
                       </div>
                       <div className="text-xs font-bold text-white line-clamp-1">{p.title}</div>
-                      <div className="text-[11px] text-slate-400 space-y-1">
+                      <div className="text-xs text-slate-400 space-y-1">
                         <div>
                           <span className="text-slate-400">Owner:</span>{' '}
                           <span className="text-slate-200 font-medium">{p.owner}</span>
                         </div>
-                        <div className="flex items-center gap-1 text-amber-400/90 font-mono text-[10px]">
+                        <div className="flex items-center gap-1 text-amber-400/90 font-mono text-xs">
                           <Clock className="w-3 h-3" />
                           <span>Deadline: {p.deadline} (Within 30d)</span>
                         </div>
                       </div>
-                      <div className="p-2 rounded bg-slate-900 border border-slate-800/80 text-[10px] text-slate-300">
+                      <div className="p-2 rounded bg-slate-900 border border-slate-800/80 text-xs text-slate-300">
                         <strong className="text-indigo-300">Milestone:</strong> {p.milestone}
                       </div>
                     </div>
 
                     <div className="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between">
-                      <span className="text-[10px] text-emerald-400 flex items-center gap-1">
+                      <span className="text-xs text-emerald-400 flex items-center gap-1">
                         <CheckCircle2 className="w-3 h-3" />
                         <span>Pre-configured</span>
                       </span>
@@ -302,17 +302,17 @@ export const ISO27001ReadinessRoadmapCard: React.FC<ISO27001ReadinessRoadmapCard
                 {mandatoryGovernanceRecords.map(rec => (
                   <div key={rec.id} className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-950 border border-indigo-800 text-indigo-300">
+                      <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-950 border border-indigo-800 text-indigo-300">
                         {rec.clause}
                       </span>
-                      <span className="text-[10px] font-bold text-emerald-400 bg-emerald-950/80 border border-emerald-800 px-2 py-0.5 rounded flex items-center gap-1">
+                      <span className="text-xs font-bold text-emerald-400 bg-emerald-950/80 border border-emerald-800 px-2 py-0.5 rounded flex items-center gap-1">
                         <CheckCircle2 className="w-3 h-3" />
                         <span>{rec.status}</span>
                       </span>
                     </div>
                     <div className="text-xs font-bold text-white">{rec.title}</div>
-                    <div className="text-[11px] text-slate-400">{rec.description}</div>
-                    <div className="p-2 rounded bg-slate-900 border border-slate-800 text-[10px] text-emerald-300 font-medium">
+                    <div className="text-xs text-slate-400">{rec.description}</div>
+                    <div className="p-2 rounded bg-slate-900 border border-slate-800 text-xs text-emerald-300 font-medium">
                       ✓ {rec.verification}
                     </div>
                   </div>
@@ -338,27 +338,27 @@ export const ISO27001ReadinessRoadmapCard: React.FC<ISO27001ReadinessRoadmapCard
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
                     <div className="text-xs font-bold text-white">Plan: IA-2026-01 (H1 ISMS Internal Audit)</div>
-                    <div className="text-[11px] text-slate-400">Lead Auditor: Marcus Brody (Certified ISO 27001 Lead Auditor)</div>
+                    <div className="text-xs text-slate-400">Lead Auditor: Marcus Brody (Certified ISO 27001 Lead Auditor)</div>
                   </div>
-                  <span className="text-[10px] font-bold text-emerald-400 bg-emerald-950 border border-emerald-800 px-2.5 py-1 rounded-lg self-start sm:self-auto">
+                  <span className="text-xs font-bold text-emerald-400 bg-emerald-950 border border-emerald-800 px-2.5 py-1 rounded-lg self-start sm:self-auto">
                     Fieldwork Completed & Signed
                   </span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-slate-800/80 text-xs">
                   <div className="p-2.5 rounded bg-slate-900">
-                    <div className="text-[10px] text-slate-400">Controls Sampled</div>
+                    <div className="text-xs text-slate-400">Controls Sampled</div>
                     <div className="font-bold text-white mt-0.5">25 Annex A Controls</div>
                   </div>
                   <div className="p-2.5 rounded bg-slate-900">
-                    <div className="text-[10px] text-slate-400">Clauses Verified</div>
+                    <div className="text-xs text-slate-400">Clauses Verified</div>
                     <div className="font-bold text-white mt-0.5">Clauses 4.1 through 10.2</div>
                   </div>
                   <div className="p-2.5 rounded bg-slate-900">
-                    <div className="text-[10px] text-slate-400">Findings & Nonconformities</div>
+                    <div className="text-xs text-slate-400">Findings & Nonconformities</div>
                     <div className="font-bold text-amber-300 mt-0.5">1 Minor NC (Closed via CAPA)</div>
                   </div>
                 </div>
-                <div className="text-[11px] text-slate-300 bg-slate-900/60 p-3 rounded border border-slate-800">
+                <div className="text-xs text-slate-300 bg-slate-900/60 p-3 rounded border border-slate-800">
                   <strong className="text-indigo-300">Executive Summary:</strong> The internal audit concluded that the ISMS implementation exhibits high maturity and robust automated controls across cloud operations. Finding FND-2026-01 was verified and closed.
                 </div>
               </div>
@@ -382,17 +382,17 @@ export const ISO27001ReadinessRoadmapCard: React.FC<ISO27001ReadinessRoadmapCard
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
                     <div className="text-xs font-bold text-white">MRM-2026-Q2: Annual ISMS Executive Review</div>
-                    <div className="text-[11px] text-slate-400">Chairperson: Marcus Vance (CEO) • Co-Signatory: SriKarthiK (CISO)</div>
+                    <div className="text-xs text-slate-400">Chairperson: Marcus Vance (CEO) • Co-Signatory: SriKarthiK (CISO)</div>
                   </div>
-                  <span className="text-[10px] font-bold text-emerald-400 bg-emerald-950 border border-emerald-800 px-2.5 py-1 rounded-lg self-start sm:self-auto flex items-center gap-1">
+                  <span className="text-xs font-bold text-emerald-400 bg-emerald-950 border border-emerald-800 px-2.5 py-1 rounded-lg self-start sm:self-auto flex items-center gap-1">
                     <CheckCircle2 className="w-3 h-3" />
                     <span>Minutes Signed Off</span>
                   </span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                   <div className="p-3 rounded bg-slate-900 space-y-1">
-                    <div className="font-bold text-indigo-300 text-[11px]">Agenda Items Covered (Cl. 9.3.2 a–f):</div>
-                    <ul className="text-[10px] text-slate-300 space-y-1 list-disc pl-3">
+                    <div className="font-bold text-indigo-300 text-xs">Agenda Items Covered (Cl. 9.3.2 a–f):</div>
+                    <ul className="text-xs text-slate-300 space-y-1 list-disc pl-3">
                       <li>Actions from previous reviews (100% completed)</li>
                       <li>Internal/External context & interested parties (Cl. 4.1/4.2)</li>
                       <li>Risk Assessment results & 5x5 treatment simulations</li>
@@ -400,8 +400,8 @@ export const ISO27001ReadinessRoadmapCard: React.FC<ISO27001ReadinessRoadmapCard
                     </ul>
                   </div>
                   <div className="p-3 rounded bg-slate-900 space-y-1">
-                    <div className="font-bold text-emerald-300 text-[11px]">Executive Decisions & Allocations:</div>
-                    <ul className="text-[10px] text-slate-300 space-y-1 list-disc pl-3">
+                    <div className="font-bold text-emerald-300 text-xs">Executive Decisions & Allocations:</div>
+                    <ul className="text-xs text-slate-300 space-y-1 list-disc pl-3">
                       <li>Approved Statement of Applicability v2.0 (93 controls)</li>
                       <li>Allocated $45,000 security engineering budget</li>
                       <li>Approved 1 Dedicated DevSecOps Engineer headcount</li>
@@ -432,21 +432,21 @@ export const ISO27001ReadinessRoadmapCard: React.FC<ISO27001ReadinessRoadmapCard
                     <ShieldCheck className="w-4 h-4 text-emerald-400" />
                     <span>Cryptographic Baseline Status:</span>
                     {isBaselineLocked ? (
-                      <span className="text-[10px] text-emerald-400 font-bold px-2 py-0.5 rounded bg-emerald-950 border border-emerald-800">
+                      <span className="text-xs text-emerald-400 font-bold px-2 py-0.5 rounded bg-emerald-950 border border-emerald-800">
                         Locked & Auditable
                       </span>
                     ) : (
-                      <span className="text-[10px] text-amber-400 font-bold px-2 py-0.5 rounded bg-amber-950 border border-amber-800">
+                      <span className="text-xs text-amber-400 font-bold px-2 py-0.5 rounded bg-amber-950 border border-amber-800">
                         Unlocked Draft
                       </span>
                     )}
                   </div>
                   {baselineHash && (
-                    <div className="font-mono text-[10px] text-slate-400">
+                    <div className="font-mono text-xs text-slate-400">
                       SHA-256: {baselineHash}
                     </div>
                   )}
-                  <div className="text-[11px] text-slate-400">
+                  <div className="text-xs text-slate-400">
                     Defensible exclusions verified: <strong className="text-slate-200">A.7.10</strong> (No physical tape media) & <strong className="text-slate-200">A.8.12</strong> (No endpoint mass storage devices).
                   </div>
                 </div>

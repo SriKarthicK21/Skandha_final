@@ -391,13 +391,13 @@ export const RiskDetailModal: React.FC<RiskDetailModalProps> = ({ risk, isOpen, 
                       <Flame className="w-4 h-4 text-rose-400" />
                       <span>Inherent Risk (Raw Threat)</span>
                     </span>
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold border ${getScoreBadge(inherentScore).bg}`}>
+                    <span className={`px-2 py-0.5 rounded text-xs font-bold border ${getScoreBadge(inherentScore).bg}`}>
                       Score: {inherentScore} ({getScoreBadge(inherentScore).text})
                     </span>
                   </div>
 
                   <div>
-                    <label className="text-[11px] text-slate-400 block mb-1">
+                    <label className="text-xs text-slate-400 block mb-1">
                       Likelihood: {formData.likelihood || 1} / 5
                     </label>
                     <input
@@ -411,7 +411,7 @@ export const RiskDetailModal: React.FC<RiskDetailModalProps> = ({ risk, isOpen, 
                   </div>
 
                   <div>
-                    <label className="text-[11px] text-slate-400 block mb-1">
+                    <label className="text-xs text-slate-400 block mb-1">
                       Impact Severity: {formData.impact || 1} / 5
                     </label>
                     <input
@@ -432,13 +432,13 @@ export const RiskDetailModal: React.FC<RiskDetailModalProps> = ({ risk, isOpen, 
                       <Shield className="w-4 h-4 text-emerald-400" />
                       <span>Residual Risk (Post-Control)</span>
                     </span>
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold border ${getScoreBadge(residualScore).bg}`}>
+                    <span className={`px-2 py-0.5 rounded text-xs font-bold border ${getScoreBadge(residualScore).bg}`}>
                       Score: {residualScore} ({getScoreBadge(residualScore).text})
                     </span>
                   </div>
 
                   <div>
-                    <label className="text-[11px] text-slate-400 block mb-1">
+                    <label className="text-xs text-slate-400 block mb-1">
                       Residual Likelihood: {formData.residualLikelihood || 1} / 5
                     </label>
                     <input
@@ -452,7 +452,7 @@ export const RiskDetailModal: React.FC<RiskDetailModalProps> = ({ risk, isOpen, 
                   </div>
 
                   <div>
-                    <label className="text-[11px] text-slate-400 block mb-1">
+                    <label className="text-xs text-slate-400 block mb-1">
                       Residual Impact: {formData.residualImpact || 1} / 5
                     </label>
                     <input
@@ -563,7 +563,7 @@ export const RiskDetailModal: React.FC<RiskDetailModalProps> = ({ risk, isOpen, 
                 <div className="flex items-center justify-between pb-3 border-b border-slate-800">
                   <div>
                     <div className="text-xs font-bold text-slate-300">Acceptance Sign-off State</div>
-                    <div className="text-[11px] text-slate-500">Clause 6.1.3 Digital Approval Registry</div>
+                    <div className="text-xs text-slate-500">Clause 6.1.3 Digital Approval Registry</div>
                   </div>
 
                   <span className={`px-3 py-1 rounded-lg text-xs font-bold border ${
@@ -576,7 +576,7 @@ export const RiskDetailModal: React.FC<RiskDetailModalProps> = ({ risk, isOpen, 
                 </div>
 
                 {formData.executiveAcceptance?.status === 'Accepted' && (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-3 rounded-lg bg-slate-900/80 border border-slate-800 font-mono text-[11px]">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-3 rounded-lg bg-slate-900/80 border border-slate-800 font-mono text-xs">
                     <div>
                       <span className="text-slate-500 block">Accepted By:</span>
                       <strong className="text-white">{formData.executiveAcceptance.acceptedBy}</strong>
@@ -715,7 +715,7 @@ export const RiskDetailModal: React.FC<RiskDetailModalProps> = ({ risk, isOpen, 
                   onChange={(e) => setFormData(prev => ({ ...prev, controlEffectiveness: parseInt(e.target.value) }))}
                   className="w-full accent-emerald-500 cursor-pointer"
                 />
-                <div className="flex justify-between text-[10px] text-slate-500 font-mono">
+                <div className="flex justify-between text-xs text-slate-500 font-mono">
                   <span>50% (Weak / Partially Implemented)</span>
                   <span>75% (Substantial)</span>
                   <span>100% (Fully Automated & Tested)</span>
@@ -742,7 +742,7 @@ export const RiskDetailModal: React.FC<RiskDetailModalProps> = ({ risk, isOpen, 
                     <div className="font-bold text-white text-xs">Attach Evidence Artifact</div>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                       <div>
-                        <label className="text-[11px] text-slate-400 block mb-1">Artifact Title</label>
+                        <label className="text-xs text-slate-400 block mb-1">Artifact Title</label>
                         <input
                           type="text"
                           value={newEvidenceName}
@@ -752,7 +752,7 @@ export const RiskDetailModal: React.FC<RiskDetailModalProps> = ({ risk, isOpen, 
                         />
                       </div>
                       <div>
-                        <label className="text-[11px] text-slate-400 block mb-1">Control Code</label>
+                        <label className="text-xs text-slate-400 block mb-1">Control Code</label>
                         <input
                           type="text"
                           value={newEvidenceControl}
@@ -761,7 +761,7 @@ export const RiskDetailModal: React.FC<RiskDetailModalProps> = ({ risk, isOpen, 
                         />
                       </div>
                       <div>
-                        <label className="text-[11px] text-slate-400 block mb-1">Artifact Type</label>
+                        <label className="text-xs text-slate-400 block mb-1">Artifact Type</label>
                         <input
                           type="text"
                           value={newEvidenceType}
@@ -772,7 +772,7 @@ export const RiskDetailModal: React.FC<RiskDetailModalProps> = ({ risk, isOpen, 
                     </div>
 
                     <div>
-                      <label className="text-[11px] text-slate-400 block mb-1">SHA-256 Checksum Hash (Optional)</label>
+                      <label className="text-xs text-slate-400 block mb-1">SHA-256 Checksum Hash (Optional)</label>
                       <input
                         type="text"
                         value={newEvidenceHash}
@@ -818,14 +818,14 @@ export const RiskDetailModal: React.FC<RiskDetailModalProps> = ({ risk, isOpen, 
                           <div>
                             <div className="flex items-center space-x-2">
                               <span className="font-bold text-white">{ev.name}</span>
-                              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-sky-400">
+                              <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-slate-800 text-sky-400">
                                 {ev.controlCode}
                               </span>
-                              <span className="text-[10px] font-bold text-emerald-400 bg-emerald-950 px-1.5 py-0.5 rounded border border-emerald-800">
+                              <span className="text-xs font-bold text-emerald-400 bg-emerald-950 px-1.5 py-0.5 rounded border border-emerald-800">
                                 {ev.status}
                               </span>
                             </div>
-                            <div className="text-[10px] font-mono text-slate-400 mt-1 truncate max-w-xl">
+                            <div className="text-xs font-mono text-slate-400 mt-1 truncate max-w-xl">
                               SHA256: {ev.sha256Hash || 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}
                             </div>
                           </div>
@@ -935,14 +935,14 @@ export const RiskDetailModal: React.FC<RiskDetailModalProps> = ({ risk, isOpen, 
                     <Building2 className="w-3.5 h-3.5" />
                     <span>MAS Technology Risk Management (TRM) &amp; Notices 644/655</span>
                   </span>
-                  <span className="text-[10px] text-slate-400 font-mono">
+                  <span className="text-xs text-slate-400 font-mono">
                     {(formData.frameworkMappings?.masTrmRequirementIds || []).length} Requirements Mapped
                   </span>
                 </div>
 
                 {/* 1. Specific MAS Requirement IDs */}
                 <div className="space-y-1.5 pt-1">
-                  <label className="text-[11px] font-bold text-slate-300 block">
+                  <label className="text-xs font-bold text-slate-300 block">
                     Mapped MAS TRM Requirement IDs (Heatmap Exposure Drivers):
                   </label>
                   <div className="flex flex-wrap gap-1.5">
@@ -959,7 +959,7 @@ export const RiskDetailModal: React.FC<RiskDetailModalProps> = ({ risk, isOpen, 
                           >
                             <span>{reqId}</span>
                             {reqDef?.criticalSystemsMandate && (
-                              <span className="text-[9px] px-1 py-0.2 rounded bg-rose-950 text-rose-300 border border-rose-800">
+                              <span className="text-xs px-1 py-0.2 rounded bg-rose-950 text-rose-300 border border-rose-800">
                                 Notice
                               </span>
                             )}
@@ -1005,7 +1005,7 @@ export const RiskDetailModal: React.FC<RiskDetailModalProps> = ({ risk, isOpen, 
                 {suggestedMasReqs.length > 0 && (
                   <div className="p-2.5 rounded-lg bg-indigo-950/40 border border-indigo-900/60 space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold text-indigo-300 uppercase tracking-wider flex items-center space-x-1">
+                      <span className="text-xs font-bold text-indigo-300 uppercase tracking-wider flex items-center space-x-1">
                         <Sparkles className="w-3 h-3 text-indigo-400" />
                         <span>Suggested MAS TRM Requirement Mappings:</span>
                       </span>
@@ -1019,11 +1019,11 @@ export const RiskDetailModal: React.FC<RiskDetailModalProps> = ({ risk, isOpen, 
                             key={sug.requirementId}
                             type="button"
                             onClick={() => handleAddMasRequirementId(sug.requirementId)}
-                            className="inline-flex items-center space-x-1 text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-900 hover:bg-indigo-900 text-indigo-200 border border-indigo-800 transition-colors cursor-pointer"
+                            className="inline-flex items-center space-x-1 text-xs font-mono px-2 py-0.5 rounded-md bg-slate-900 hover:bg-indigo-900 text-indigo-200 border border-indigo-800 transition-colors cursor-pointer"
                             title={sug.rationale}
                           >
                             <span>+ {sug.requirementId}</span>
-                            <span className="text-[9px] text-slate-400">({Math.round(sug.confidence * 100)}%)</span>
+                            <span className="text-xs text-slate-400">({Math.round(sug.confidence * 100)}%)</span>
                           </button>
                         );
                       })}
@@ -1033,7 +1033,7 @@ export const RiskDetailModal: React.FC<RiskDetailModalProps> = ({ risk, isOpen, 
 
                 {/* General MAS TRM Section Tags */}
                 <div className="pt-2 border-t border-slate-800/80 space-y-1.5">
-                  <label className="text-[10px] text-slate-400 block font-medium">General MAS Section Tags (Legacy / Crosswalk):</label>
+                  <label className="text-xs text-slate-400 block font-medium">General MAS Section Tags (Legacy / Crosswalk):</label>
                   <div className="flex flex-wrap gap-1.5">
                     {(formData.frameworkMappings?.masTrmSections || []).map(tag => (
                       <span key={tag} className="flex items-center space-x-1 text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-emerald-950 text-emerald-300 border border-emerald-800">
@@ -1084,7 +1084,7 @@ export const RiskDetailModal: React.FC<RiskDetailModalProps> = ({ risk, isOpen, 
                 <div className="p-8 text-center rounded-xl bg-slate-950 border border-slate-800 text-slate-400">
                   <Radio className="w-6 h-6 text-slate-600 mx-auto mb-1 animate-pulse" />
                   <p className="font-semibold text-xs">No active telemetry alerts for this risk.</p>
-                  <p className="text-[11px] text-slate-500 mt-1">All telemetry sensors currently reporting normal baseline.</p>
+                  <p className="text-xs text-slate-500 mt-1">All telemetry sensors currently reporting normal baseline.</p>
                 </div>
               ) : (
                 <div className="space-y-3">
@@ -1099,16 +1099,16 @@ export const RiskDetailModal: React.FC<RiskDetailModalProps> = ({ risk, isOpen, 
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex items-center space-x-2">
-                          <span className="font-mono text-[10px] font-bold text-sky-400 bg-sky-950 px-2 py-0.5 rounded border border-sky-800">
+                          <span className="font-mono text-xs font-bold text-sky-400 bg-sky-950 px-2 py-0.5 rounded border border-sky-800">
                             {sig.source}
                           </span>
-                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded border ${
+                          <span className={`text-xs font-bold px-2 py-0.5 rounded border ${
                             sig.active ? 'bg-rose-500/20 text-rose-300 border-rose-500/40' : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                           }`}>
                             {sig.active ? 'ACTIVE ALERT' : 'RESOLVED'}
                           </span>
                         </div>
-                        <span className="text-[10px] text-slate-400 font-mono">
+                        <span className="text-xs text-slate-400 font-mono">
                           {new Date(sig.detectedAt).toLocaleString()}
                         </span>
                       </div>
@@ -1118,7 +1118,7 @@ export const RiskDetailModal: React.FC<RiskDetailModalProps> = ({ risk, isOpen, 
                       </div>
 
                       {sig.rawPayloadSnippet && (
-                        <div className="mt-2 p-2 rounded bg-slate-950 font-mono text-[10px] text-slate-400 border border-slate-800">
+                        <div className="mt-2 p-2 rounded bg-slate-950 font-mono text-xs text-slate-400 border border-slate-800">
                           {sig.rawPayloadSnippet}
                         </div>
                       )}

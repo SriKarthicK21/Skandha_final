@@ -267,7 +267,7 @@ export const ComplianceHealthHero: React.FC<ComplianceHealthHeroProps> = ({
             <span className="text-slate-500">vs previous period</span>
           </div>
 
-          <p className="text-[11px] text-slate-400 mt-2.5 leading-relaxed">
+          <p className="text-xs text-slate-400 mt-2.5 leading-relaxed">
             Derived from 93 Annex A controls, evidence vault verification, and zero critical audit non-conformities.
           </p>
         </div>
@@ -280,11 +280,11 @@ export const ComplianceHealthHero: React.FC<ComplianceHealthHeroProps> = ({
               onClick={() => onNavigateModule('control_library')}
               className="p-3 rounded-xl bg-slate-950/60 hover:bg-slate-950 border border-slate-800/80 hover:border-blue-500/40 cursor-pointer transition group"
             >
-              <span className="text-[11px] text-slate-400 font-medium block truncate">Controls Effective</span>
+              <span className="text-xs text-slate-400 font-medium block truncate">Controls Effective</span>
               <div className="text-lg font-bold text-white font-mono mt-3 group-hover:text-blue-400 transition">
                 95%
               </div>
-              <span className="text-[10px] text-slate-500 font-mono">88 / 93 verified</span>
+              <span className="text-xs text-slate-500 font-mono">88 / 93 verified</span>
             </div>
 
             {/* 2. Open Findings */}
@@ -292,11 +292,11 @@ export const ComplianceHealthHero: React.FC<ComplianceHealthHeroProps> = ({
               onClick={() => onNavigateModule('findings_capa')}
               className="p-3 rounded-xl bg-slate-950/60 hover:bg-slate-950 border border-slate-800/80 hover:border-amber-500/40 cursor-pointer transition group"
             >
-              <span className="text-[11px] text-slate-400 font-medium block truncate">Open Findings</span>
+              <span className="text-xs text-slate-400 font-medium block truncate">Open Findings</span>
               <div className="text-lg font-bold text-amber-400 font-mono mt-3 group-hover:text-amber-300 transition">
                 {openFindingsCount || 1}
               </div>
-              <span className="text-[10px] text-slate-500 font-mono">Minor Observation</span>
+              <span className="text-xs text-slate-500 font-mono">Minor Observation</span>
             </div>
 
             {/* 3. Audit Readiness */}
@@ -304,11 +304,11 @@ export const ComplianceHealthHero: React.FC<ComplianceHealthHeroProps> = ({
               onClick={() => onNavigateModule('readiness_cert')}
               className="p-3 rounded-xl bg-slate-950/60 hover:bg-slate-950 border border-slate-800/80 hover:border-purple-500/40 cursor-pointer transition group"
             >
-              <span className="text-[11px] text-slate-400 font-medium block truncate">Audit Readiness</span>
+              <span className="text-xs text-slate-400 font-medium block truncate">Audit Readiness</span>
               <div className="text-lg font-bold text-purple-400 font-mono mt-3 group-hover:text-purple-300 transition">
                 98%
               </div>
-              <span className="text-[10px] text-slate-500 font-mono">Stage 2 Qualified</span>
+              <span className="text-xs text-slate-500 font-mono">Stage 2 Qualified</span>
             </div>
 
             {/* 4. Framework Alignment */}
@@ -316,11 +316,11 @@ export const ComplianceHealthHero: React.FC<ComplianceHealthHeroProps> = ({
               onClick={() => onNavigateModule('cross_framework_crosswalk')}
               className="p-3 rounded-xl bg-slate-950/60 hover:bg-slate-950 border border-slate-800/80 hover:border-sky-500/40 cursor-pointer transition group"
             >
-              <span className="text-[11px] text-slate-400 font-medium block truncate">Framework Align</span>
+              <span className="text-xs text-slate-400 font-medium block truncate">Framework Align</span>
               <div className="text-lg font-bold text-sky-400 font-mono mt-3 group-hover:text-sky-300 transition">
                 96.4%
               </div>
-              <span className="text-[10px] text-slate-500 font-mono">82% Cross-Reuse</span>
+              <span className="text-xs text-slate-500 font-mono">82% Cross-Reuse</span>
             </div>
 
             {/* 5. Evidence Coverage */}
@@ -328,11 +328,11 @@ export const ComplianceHealthHero: React.FC<ComplianceHealthHeroProps> = ({
               onClick={() => onNavigateModule('evidence_centre')}
               className="p-3 rounded-xl bg-slate-950/60 hover:bg-slate-950 border border-slate-800/80 hover:border-emerald-500/40 cursor-pointer transition group"
             >
-              <span className="text-[11px] text-slate-400 font-medium block truncate">Evidence Coverage</span>
+              <span className="text-xs text-slate-400 font-medium block truncate">Evidence Coverage</span>
               <div className="text-lg font-bold text-emerald-400 font-mono mt-3 group-hover:text-emerald-300 transition">
                 {evidencePct}%
               </div>
-              <span className="text-[10px] text-slate-500 font-mono">1,284 hashes valid</span>
+              <span className="text-xs text-slate-500 font-mono">1,284 hashes valid</span>
             </div>
 
             {/* 6. Risk Exposure */}
@@ -340,11 +340,11 @@ export const ComplianceHealthHero: React.FC<ComplianceHealthHeroProps> = ({
               onClick={() => onNavigateModule('risk_map')}
               className="p-3 rounded-xl bg-slate-950/60 hover:bg-slate-950 border border-slate-800/80 hover:border-indigo-500/40 cursor-pointer transition group"
             >
-              <span className="text-[11px] text-slate-400 font-medium block truncate">Risk Exposure</span>
+              <span className="text-xs text-slate-400 font-medium block truncate">Risk Exposure</span>
               <div className="text-lg font-bold text-indigo-300 font-mono mt-3 group-hover:text-indigo-200 transition">
                 {riskExposureLabel}
               </div>
-              <span className="text-[10px] text-slate-500 font-mono">Within Appetite</span>
+              <span className="text-xs text-slate-500 font-mono">Within Appetite</span>
             </div>
           </div>
         </div>
@@ -461,7 +461,7 @@ export const ComplianceHealthHero: React.FC<ComplianceHealthHeroProps> = ({
                   x={pt.x}
                   y={chartHeight - 6}
                   textAnchor="middle"
-                  className="text-[10px] fill-slate-400 font-mono select-none"
+                  className="text-xs fill-slate-400 font-mono select-none"
                 >
                   {pt.data.date}
                 </text>
@@ -482,7 +482,7 @@ export const ComplianceHealthHero: React.FC<ComplianceHealthHeroProps> = ({
                 {points[hoveredPointIndex].data.value}
                 {activeTab === 'risk' ? ' / 10' : '%'}
               </div>
-              <div className="text-[10px] text-slate-400">{points[hoveredPointIndex].data.label}</div>
+              <div className="text-xs text-slate-400">{points[hoveredPointIndex].data.label}</div>
             </div>
           )}
         </div>

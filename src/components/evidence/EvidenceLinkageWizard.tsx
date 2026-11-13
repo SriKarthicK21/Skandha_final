@@ -403,7 +403,7 @@ export const EvidenceLinkageWizard: React.FC<EvidenceLinkageWizardProps> = ({
                 : 'bg-slate-950 border-slate-800 text-slate-500 opacity-60'
             }`}
           >
-            <div className="text-[10px] font-mono font-bold flex items-center justify-between">
+            <div className="text-xs font-mono font-bold flex items-center justify-between">
               <span>STEP {s.step}</span>
               {s.done && <Check className="w-3 h-3 text-emerald-400" />}
             </div>
@@ -482,12 +482,12 @@ export const EvidenceLinkageWizard: React.FC<EvidenceLinkageWizardProps> = ({
                         {isSelected && <Check className="w-3 h-3" />}
                       </div>
                       <span className="font-mono text-xs font-bold text-sky-400">{ctrl.code}</span>
-                      <span className="px-1.5 py-0.2 rounded text-[10px] font-semibold bg-slate-800 text-slate-300">
+                      <span className="px-1.5 py-0.2 rounded text-xs font-semibold bg-slate-800 text-slate-300">
                         {ctrl.framework.replace('_', ' ')}
                       </span>
                     </div>
 
-                    <span className="text-[11px] font-mono text-slate-400">
+                    <span className="text-xs font-mono text-slate-400">
                       {ctrl.mappedEvidenceCount} mapped
                     </span>
                   </div>
@@ -496,7 +496,7 @@ export const EvidenceLinkageWizard: React.FC<EvidenceLinkageWizardProps> = ({
                     {ctrl.title}
                   </div>
 
-                  <div className="text-[11px] text-slate-400 line-clamp-2">
+                  <div className="text-xs text-slate-400 line-clamp-2">
                     {ctrl.guidance}
                   </div>
                 </div>
@@ -611,7 +611,7 @@ export const EvidenceLinkageWizard: React.FC<EvidenceLinkageWizardProps> = ({
                       }`}>
                         {isSelected && <Check className="w-3 h-3" />}
                       </div>
-                      <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${
+                      <span className={`px-1.5 py-0.2 rounded text-xs font-bold ${
                         item.categoryType === 'SCREENSHOT' ? 'bg-purple-950 text-purple-300 border border-purple-800' :
                         item.categoryType === 'LOG' ? 'bg-blue-950 text-blue-300 border border-blue-800' :
                         item.categoryType === 'REPORT' ? 'bg-amber-950 text-amber-300 border border-amber-800' :
@@ -624,25 +624,25 @@ export const EvidenceLinkageWizard: React.FC<EvidenceLinkageWizardProps> = ({
                       </span>
                     </div>
 
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-semibold ${
+                    <span className={`px-2 py-0.5 rounded text-xs font-semibold ${
                       item.status === 'Verified' ? 'bg-emerald-950 text-emerald-300' : 'bg-amber-950 text-amber-300'
                     }`}>
                       {item.status}
                     </span>
                   </div>
 
-                  <div className="text-[11px] text-slate-400 font-mono flex items-center justify-between">
+                  <div className="text-xs text-slate-400 font-mono flex items-center justify-between">
                     <span>{item.fileName} ({item.fileSize})</span>
                     <span>Dept: {item.department}</span>
                   </div>
 
                   {item.documentExcerpt && (
-                    <div className="text-[11px] text-slate-300 bg-slate-900/60 p-2 rounded border border-slate-800/80 line-clamp-2">
+                    <div className="text-xs text-slate-300 bg-slate-900/60 p-2 rounded border border-slate-800/80 line-clamp-2">
                       {item.documentExcerpt}
                     </div>
                   )}
 
-                  <div className="flex items-center justify-between text-[10px] text-slate-500 font-mono pt-1 border-t border-slate-900">
+                  <div className="flex items-center justify-between text-xs text-slate-500 font-mono pt-1 border-t border-slate-900">
                     <span className="truncate">Hash: {item.sha256Hash ? `${item.sha256Hash.slice(0, 16)}...` : 'Pending Checksum'}</span>
                     <span>Uploaded: {item.uploadedDate}</span>
                   </div>
@@ -706,7 +706,7 @@ export const EvidenceLinkageWizard: React.FC<EvidenceLinkageWizardProps> = ({
               </div>
               <div className="text-right">
                 <div className="text-xs font-bold text-white">{triangulationMetrics.readinessPercentage}% Readiness</div>
-                <div className="text-[10px] text-slate-400">{triangulationMetrics.categoriesCount} distinct artifact type(s)</div>
+                <div className="text-xs text-slate-400">{triangulationMetrics.categoriesCount} distinct artifact type(s)</div>
               </div>
             </div>
           </div>
@@ -739,13 +739,13 @@ export const EvidenceLinkageWizard: React.FC<EvidenceLinkageWizardProps> = ({
                     <div className="flex items-center gap-2">
                       <span className="font-mono text-xs font-bold text-sky-400">{item.id}</span>
                       <h4 className="text-xs font-bold text-white">{item.title}</h4>
-                      <span className="px-1.5 py-0.2 rounded text-[10px] bg-slate-800 text-slate-300">
+                      <span className="px-1.5 py-0.2 rounded text-xs bg-slate-800 text-slate-300">
                         {item.categoryType}
                       </span>
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <label className="text-[10px] uppercase text-slate-400 font-semibold">Evidence Role:</label>
+                      <label className="text-xs uppercase text-slate-400 font-semibold">Evidence Role:</label>
                       <select
                         value={calib.modality}
                         onChange={(e) => handleUpdateCalibration(item.id, 'modality', e.target.value)}
@@ -760,7 +760,7 @@ export const EvidenceLinkageWizard: React.FC<EvidenceLinkageWizardProps> = ({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                     <div>
-                      <label className="text-[10px] text-slate-400 uppercase font-semibold block mb-1">
+                      <label className="text-xs text-slate-400 uppercase font-semibold block mb-1">
                         Auditor Inspection Notes
                       </label>
                       <input
@@ -773,7 +773,7 @@ export const EvidenceLinkageWizard: React.FC<EvidenceLinkageWizardProps> = ({
                     </div>
 
                     <div>
-                      <label className="text-[10px] text-slate-400 uppercase font-semibold block mb-1">
+                      <label className="text-xs text-slate-400 uppercase font-semibold block mb-1">
                         Readiness Confidence
                       </label>
                       <select
@@ -838,7 +838,7 @@ export const EvidenceLinkageWizard: React.FC<EvidenceLinkageWizardProps> = ({
           <div className="p-5 bg-slate-950 border border-slate-800 rounded-xl space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
               <div>
-                <span className="text-[10px] text-sky-400 font-mono uppercase font-semibold">
+                <span className="text-xs text-sky-400 font-mono uppercase font-semibold">
                   Statutory Binding Reference
                 </span>
                 <div className="text-base font-bold text-white mt-0.5">
@@ -846,7 +846,7 @@ export const EvidenceLinkageWizard: React.FC<EvidenceLinkageWizardProps> = ({
                 </div>
               </div>
               <div className="text-right">
-                <div className="text-[10px] text-slate-400 uppercase">Triangulation Level</div>
+                <div className="text-xs text-slate-400 uppercase">Triangulation Level</div>
                 <div className="text-sm font-bold text-amber-400 flex items-center gap-1 justify-end">
                   {[...Array(triangulationMetrics.stars)].map((_, i) => (
                     <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
@@ -858,20 +858,20 @@ export const EvidenceLinkageWizard: React.FC<EvidenceLinkageWizardProps> = ({
 
             {/* Mapped Evidence Breakdown */}
             <div>
-              <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block mb-2">
+              <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-2">
                 Bound Evidence Artifacts ({selectedEvidenceRecords.length})
               </span>
               <div className="space-y-2">
                 {selectedEvidenceRecords.map(e => (
                   <div key={e.id} className="p-2.5 bg-slate-900/60 rounded-lg border border-slate-800 flex items-center justify-between text-xs">
                     <div className="flex items-center gap-2">
-                      <span className="px-1.5 py-0.2 rounded text-[10px] font-semibold bg-slate-800 text-slate-300">
+                      <span className="px-1.5 py-0.2 rounded text-xs font-semibold bg-slate-800 text-slate-300">
                         {e.categoryType}
                       </span>
                       <span className="text-white font-medium">{e.title}</span>
                       <span className="text-slate-500 font-mono">({e.fileName})</span>
                     </div>
-                    <span className="font-mono text-[11px] text-emerald-400">
+                    <span className="font-mono text-xs text-emerald-400">
                       {e.sha256Hash ? `${e.sha256Hash.slice(0, 14)}...` : 'Valid'}
                     </span>
                   </div>

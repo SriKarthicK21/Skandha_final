@@ -221,10 +221,10 @@ export const EnterpriseRealTimeHUDDrawer: React.FC<EnterpriseRealTimeHUDDrawerPr
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping absolute opacity-75" />
                     <span className="w-2 h-2 rounded-full bg-emerald-500" />
                   </div>
-                  <span className="text-[10px] font-mono uppercase tracking-widest font-black text-emerald-500">
+                  <span className="text-xs font-mono uppercase tracking-widest font-black text-emerald-500">
                     REAL-TIME ENTERPRISE
                   </span>
-                  <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded border ${
+                  <span className={`text-xs font-mono px-1.5 py-0.5 rounded border ${
                     theme === 'light' ? 'bg-slate-100 text-slate-600 border-slate-200' : 'bg-slate-900 text-slate-400 border-slate-800'
                   }`}>
                     {stats.latencyMs}ms latency
@@ -258,7 +258,7 @@ export const EnterpriseRealTimeHUDDrawer: React.FC<EnterpriseRealTimeHUDDrawerPr
               theme === 'light' ? 'bg-slate-100/70 border-slate-200' : 'bg-slate-950/60 border-slate-800'
             }`}>
               <div className="p-2 rounded-lg border bg-white/50 dark:bg-slate-900/50 border-slate-200 dark:border-slate-800">
-                <div className="text-[10px] uppercase font-bold text-slate-400">Stream Status</div>
+                <div className="text-xs uppercase font-bold text-slate-400">Stream Status</div>
                 <div className="flex items-center space-x-1.5 mt-0.5 font-bold text-emerald-500">
                   <Radio className="w-3.5 h-3.5 animate-pulse" />
                   <span>{stats.status}</span>
@@ -266,7 +266,7 @@ export const EnterpriseRealTimeHUDDrawer: React.FC<EnterpriseRealTimeHUDDrawerPr
               </div>
 
               <div className="p-2 rounded-lg border bg-white/50 dark:bg-slate-900/50 border-slate-200 dark:border-slate-800">
-                <div className="text-[10px] uppercase font-bold text-slate-400">Ledger Height</div>
+                <div className="text-xs uppercase font-bold text-slate-400">Ledger Height</div>
                 <div className="flex items-center space-x-1.5 mt-0.5 font-mono font-bold text-sky-500 dark:text-sky-400">
                   <Binary className="w-3.5 h-3.5" />
                   <span>#{stats.cryptoLedgerBlocks} blocks</span>
@@ -274,7 +274,7 @@ export const EnterpriseRealTimeHUDDrawer: React.FC<EnterpriseRealTimeHUDDrawerPr
               </div>
 
               <div className="p-2 rounded-lg border bg-white/50 dark:bg-slate-900/50 border-slate-200 dark:border-slate-800">
-                <div className="text-[10px] uppercase font-bold text-slate-400">Audit Seal</div>
+                <div className="text-xs uppercase font-bold text-slate-400">Audit Seal</div>
                 <div className="flex items-center space-x-1.5 mt-0.5 font-mono font-bold text-indigo-500 dark:text-indigo-400 truncate">
                   <Lock className="w-3 h-3 shrink-0" />
                   <span className="truncate">{stats.latestAuditSeal}</span>
@@ -304,7 +304,7 @@ export const EnterpriseRealTimeHUDDrawer: React.FC<EnterpriseRealTimeHUDDrawerPr
                 >
                   <span>{t.label}</span>
                   {t.count !== undefined && (
-                    <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono font-normal ${
+                    <span className={`text-xs px-1.5 py-0.2 rounded-full font-mono font-normal ${
                       activeTab === t.id
                         ? 'bg-indigo-500/20 text-indigo-500 dark:text-indigo-300'
                         : 'bg-slate-200 dark:bg-slate-800 text-slate-500'
@@ -326,13 +326,13 @@ export const EnterpriseRealTimeHUDDrawer: React.FC<EnterpriseRealTimeHUDDrawerPr
                     <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
                       Live Telemetry Log
                     </span>
-                    <div className="flex items-center space-x-1 text-[11px]">
+                    <div className="flex items-center space-x-1 text-xs">
                       {(['ALL', 'CRITICAL', 'HIGH', 'MEDIUM', 'INFO'] as const).map(sev => (
                         <button
                           key={sev}
                           type="button"
                           onClick={() => setSeverityFilter(sev)}
-                          className={`px-2 py-0.5 rounded text-[10px] font-bold transition cursor-pointer ${
+                          className={`px-2 py-0.5 rounded text-xs font-bold transition cursor-pointer ${
                             severityFilter === sev
                               ? 'bg-indigo-600 text-white'
                               : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-300'
@@ -357,7 +357,7 @@ export const EnterpriseRealTimeHUDDrawer: React.FC<EnterpriseRealTimeHUDDrawerPr
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div className="flex items-center space-x-2">
-                            <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase ${
+                            <span className={`px-2 py-0.5 rounded text-xs font-mono font-bold uppercase ${
                               evt.severity === 'CRITICAL'
                                 ? 'bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/30'
                                 : evt.severity === 'HIGH'
@@ -373,7 +373,7 @@ export const EnterpriseRealTimeHUDDrawer: React.FC<EnterpriseRealTimeHUDDrawerPr
                             </span>
                           </div>
 
-                          <div className="text-[10px] font-mono text-slate-400 flex items-center space-x-1">
+                          <div className="text-xs font-mono text-slate-400 flex items-center space-x-1">
                             <Clock className="w-3 h-3" />
                             <span>{new Date(evt.timestamp).toLocaleTimeString()}</span>
                           </div>
@@ -383,12 +383,12 @@ export const EnterpriseRealTimeHUDDrawer: React.FC<EnterpriseRealTimeHUDDrawerPr
                           {evt.summary}
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-2 mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px]">
-                          <span className="font-mono text-slate-400 text-[10px]">
+                        <div className="flex flex-wrap items-center gap-2 mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
+                          <span className="font-mono text-slate-400 text-xs">
                             {evt.isoMapping}
                           </span>
                           {evt.auditSeal && (
-                            <span className="ml-auto inline-flex items-center space-x-1 px-1.5 py-0.5 rounded text-[9px] font-mono bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                            <span className="ml-auto inline-flex items-center space-x-1 px-1.5 py-0.5 rounded text-xs font-mono bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
                               <Lock className="w-2.5 h-2.5" />
                               <span>{evt.auditSeal}</span>
                             </span>
@@ -411,7 +411,7 @@ export const EnterpriseRealTimeHUDDrawer: React.FC<EnterpriseRealTimeHUDDrawerPr
                         <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
                           Tamper-Evident Merkle Hash Chain
                         </div>
-                        <div className="font-mono text-[11px] text-slate-600 dark:text-slate-300 break-all mt-0.5">
+                        <div className="font-mono text-xs text-slate-600 dark:text-slate-300 break-all mt-0.5">
                           Root: {stats.latestMerkleRoot}
                         </div>
                       </div>
@@ -451,14 +451,14 @@ export const EnterpriseRealTimeHUDDrawer: React.FC<EnterpriseRealTimeHUDDrawerPr
                       >
                         <div className="flex items-center justify-between font-bold">
                           <span className="text-sky-600 dark:text-sky-400">Block #{b.blockHeight}</span>
-                          <span className="px-1.5 py-0.5 rounded text-[10px] bg-indigo-500/10 text-indigo-500 border border-indigo-500/20">
+                          <span className="px-1.5 py-0.5 rounded text-xs bg-indigo-500/10 text-indigo-500 border border-indigo-500/20">
                             {b.auditSeal}
                           </span>
                         </div>
-                        <div className="text-[10px] text-slate-500 truncate">
+                        <div className="text-xs text-slate-500 truncate">
                           Event: {b.eventType} ({b.source})
                         </div>
-                        <div className="text-[10px] text-slate-400 truncate">
+                        <div className="text-xs text-slate-400 truncate">
                           Sig: {b.signature}
                         </div>
                       </div>
@@ -503,16 +503,16 @@ export const EnterpriseRealTimeHUDDrawer: React.FC<EnterpriseRealTimeHUDDrawerPr
                           </div>
                           <div>
                             <div className="text-xs font-bold">{prov}</div>
-                            <div className="text-[11px] text-slate-500">Zero-touch automated telemetry webhook</div>
+                            <div className="text-xs text-slate-500">Zero-touch automated telemetry webhook</div>
                           </div>
                         </div>
 
                         <div className="text-right">
-                          <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+                          <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
                             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                             <span>HEALTHY</span>
                           </span>
-                          <div className="text-[10px] font-mono text-slate-400 mt-1">
+                          <div className="text-xs font-mono text-slate-400 mt-1">
                             SLA: 99.99%
                           </div>
                         </div>
@@ -552,7 +552,7 @@ export const EnterpriseRealTimeHUDDrawer: React.FC<EnterpriseRealTimeHUDDrawerPr
                       >
                         <div className="space-y-1 min-w-0 pr-3">
                           <div className="flex items-center space-x-2">
-                            <span className={`px-1.5 py-0.5 rounded text-[9px] font-mono font-bold uppercase ${
+                            <span className={`px-1.5 py-0.5 rounded text-xs font-mono font-bold uppercase ${
                               preset.severity === 'HIGH'
                                 ? 'bg-amber-500/20 text-amber-500'
                                 : preset.severity === 'MEDIUM'
@@ -565,7 +565,7 @@ export const EnterpriseRealTimeHUDDrawer: React.FC<EnterpriseRealTimeHUDDrawerPr
                               {preset.label}
                             </span>
                           </div>
-                          <div className="text-[11px] text-slate-500 truncate">
+                          <div className="text-xs text-slate-500 truncate">
                             {preset.summary}
                           </div>
                         </div>

@@ -336,7 +336,7 @@ export const ComplianceStatusBadge: React.FC<{
       return (
         <span
           className={`inline-flex items-center gap-1.5 font-semibold rounded-full ${
-            size === 'sm' ? 'px-2 py-0.5 text-[10px]' : 'px-3 py-1 text-xs'
+            size === 'sm' ? 'px-2 py-0.5 text-xs' : 'px-3 py-1 text-xs'
           } bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shadow-sm shrink-0 ${className}`}
         >
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
@@ -348,7 +348,7 @@ export const ComplianceStatusBadge: React.FC<{
       return (
         <span
           className={`inline-flex items-center gap-1.5 font-semibold rounded-full ${
-            size === 'sm' ? 'px-2 py-0.5 text-[10px]' : 'px-3 py-1 text-xs'
+            size === 'sm' ? 'px-2 py-0.5 text-xs' : 'px-3 py-1 text-xs'
           } bg-sky-500/15 text-sky-300 border border-sky-500/30 shadow-sm shrink-0 ${className}`}
         >
           <span className="w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0" />
@@ -360,7 +360,7 @@ export const ComplianceStatusBadge: React.FC<{
       return (
         <span
           className={`inline-flex items-center gap-1.5 font-semibold rounded-full ${
-            size === 'sm' ? 'px-2 py-0.5 text-[10px]' : 'px-3 py-1 text-xs'
+            size === 'sm' ? 'px-2 py-0.5 text-xs' : 'px-3 py-1 text-xs'
           } bg-amber-500/15 text-amber-300 border border-amber-500/30 shadow-sm shrink-0 ${className}`}
         >
           <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
@@ -372,7 +372,7 @@ export const ComplianceStatusBadge: React.FC<{
       return (
         <span
           className={`inline-flex items-center gap-1.5 font-bold rounded-full ${
-            size === 'sm' ? 'px-2 py-0.5 text-[10px]' : 'px-3 py-1 text-xs'
+            size === 'sm' ? 'px-2 py-0.5 text-xs' : 'px-3 py-1 text-xs'
           } bg-rose-500/20 text-rose-300 border border-rose-500/40 shadow-sm shrink-0 ${className}`}
         >
           <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse shrink-0" />
@@ -3735,7 +3735,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                 >
                   <Sparkles className="w-3.5 h-3.5 text-amber-300 animate-pulse" />
                   <span>AI Recommendations</span>
-                  <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-indigo-950/80 text-indigo-200 border border-indigo-400/40 font-bold">
+                  <span className="px-1.5 py-0.2 rounded text-xs font-mono bg-indigo-950/80 text-indigo-200 border border-indigo-400/40 font-bold">
                     {gapExecutiveSummary.recommendations.length} Gaps
                   </span>
                 </button>
@@ -3832,7 +3832,7 @@ export const ComplianceGapVisualization: React.FC = () => {
 
             {/* Recalculate Trigger & Freshness Indicator */}
             <div className="flex items-center gap-2">
-              <span className="text-[11px] text-slate-500 hidden lg:inline">
+              <span className="text-xs text-slate-500 hidden lg:inline">
                 Readiness synced at {lastCalculatedAt}
               </span>
               <button
@@ -3875,7 +3875,7 @@ export const ComplianceGapVisualization: React.FC = () => {
             >
               <Sparkles className="w-4 h-4 text-amber-300 animate-pulse" />
               <span>AI Evidence Hub</span>
-              <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-indigo-950/90 text-indigo-200 border border-indigo-400/40">
+              <span className="px-1.5 py-0.2 rounded text-xs font-mono bg-indigo-950/90 text-indigo-200 border border-indigo-400/40">
                 {gapExecutiveSummary.recommendations.length}
               </span>
             </button>
@@ -3891,7 +3891,7 @@ export const ComplianceGapVisualization: React.FC = () => {
             >
               <Zap className="w-4 h-4 text-cyan-300" />
               <span>1. Telemetry & CCM Engine</span>
-              <span className="px-1.5 py-0.2 rounded text-[9.5px] font-mono font-bold bg-cyan-950/90 text-cyan-200 border border-cyan-400/40">
+              <span className="px-1.5 py-0.2 rounded text-xs font-mono font-bold bg-cyan-950/90 text-cyan-200 border border-cyan-400/40">
                 Notice 655
               </span>
             </button>
@@ -3907,7 +3907,7 @@ export const ComplianceGapVisualization: React.FC = () => {
             >
               <Clock className="w-4 h-4 text-rose-300" />
               <span>2. Notice 644 Downtime Ledger</span>
-              <span className="px-1.5 py-0.2 rounded text-[9.5px] font-mono font-bold bg-rose-950/90 text-rose-200 border border-rose-400/40">
+              <span className="px-1.5 py-0.2 rounded text-xs font-mono font-bold bg-rose-950/90 text-rose-200 border border-rose-400/40">
                 4-Hr Cap
               </span>
             </button>
@@ -3936,7 +3936,7 @@ export const ComplianceGapVisualization: React.FC = () => {
             >
               <Target className="w-4 h-4 text-purple-300" />
               <span>4. Threat Defense & CAPA</span>
-              <span className="px-1.5 py-0.2 rounded text-[9.5px] font-mono font-bold bg-purple-950/90 text-purple-200 border border-purple-400/40">
+              <span className="px-1.5 py-0.2 rounded text-xs font-mono font-bold bg-purple-950/90 text-purple-200 border border-purple-400/40">
                 CBEST / TIBER
               </span>
             </button>
@@ -3952,7 +3952,7 @@ export const ComplianceGapVisualization: React.FC = () => {
             >
               <Fingerprint className="w-4 h-4 text-cyan-400" />
               <span>5. 3LoD Auditor & Manifest</span>
-              <span className="px-1.5 py-0.2 rounded text-[9.5px] font-mono font-bold bg-indigo-950/90 text-cyan-200 border border-cyan-400/40">
+              <span className="px-1.5 py-0.2 rounded text-xs font-mono font-bold bg-indigo-950/90 text-cyan-200 border border-cyan-400/40">
                 SHA-256
               </span>
             </button>
@@ -3968,7 +3968,7 @@ export const ComplianceGapVisualization: React.FC = () => {
             >
               <Brain className="w-4 h-4 text-purple-400" />
               <span>6. FEAT & GenAI Sentinel</span>
-              <span className="px-1.5 py-0.2 rounded text-[9.5px] font-mono font-bold bg-purple-950/90 text-purple-200 border border-purple-400/40">
+              <span className="px-1.5 py-0.2 rounded text-xs font-mono font-bold bg-purple-950/90 text-purple-200 border border-purple-400/40">
                 Shadow AI
               </span>
             </button>
@@ -3984,7 +3984,7 @@ export const ComplianceGapVisualization: React.FC = () => {
             >
               <ArrowRightLeft className="w-4 h-4 text-sky-400" />
               <span>7. Harmonization & Deduplication</span>
-              <span className="px-1.5 py-0.2 rounded text-[9.5px] font-mono font-bold bg-sky-950/90 text-sky-200 border border-sky-400/40">
+              <span className="px-1.5 py-0.2 rounded text-xs font-mono font-bold bg-sky-950/90 text-sky-200 border border-sky-400/40">
                 5x Multiplier
               </span>
             </button>
@@ -4000,7 +4000,7 @@ export const ComplianceGapVisualization: React.FC = () => {
             >
               <Lock className="w-4 h-4 text-emerald-400" />
               <span>8. PQC Cryptography Ledger</span>
-              <span className="px-1.5 py-0.2 rounded text-[9.5px] font-mono font-bold bg-emerald-950/90 text-emerald-200 border border-emerald-400/40">
+              <span className="px-1.5 py-0.2 rounded text-xs font-mono font-bold bg-emerald-950/90 text-emerald-200 border border-emerald-400/40">
                 Q-Day
               </span>
             </button>
@@ -4016,7 +4016,7 @@ export const ComplianceGapVisualization: React.FC = () => {
             >
               <Flame className="w-4 h-4 text-rose-400 animate-pulse" />
               <span>9. Cyber Crisis War Room</span>
-              <span className="px-1.5 py-0.2 rounded text-[9.5px] font-mono font-bold bg-rose-950/90 text-rose-200 border border-rose-400/40">
+              <span className="px-1.5 py-0.2 rounded text-xs font-mono font-bold bg-rose-950/90 text-rose-200 border border-rose-400/40">
                 1h SLA
               </span>
             </button>
@@ -4032,7 +4032,7 @@ export const ComplianceGapVisualization: React.FC = () => {
             >
               <Award className="w-4 h-4 text-amber-400" />
               <span>10. Board Risk Appetite (RAS)</span>
-              <span className="px-1.5 py-0.2 rounded text-[9.5px] font-mono font-bold bg-amber-950/90 text-amber-200 border border-amber-400/40">
+              <span className="px-1.5 py-0.2 rounded text-xs font-mono font-bold bg-amber-950/90 text-amber-200 border border-amber-400/40">
                 BRC Pack
               </span>
             </button>
@@ -4110,7 +4110,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                 style={{ width: `${metrics.avgReadiness}%` }}
               />
             </div>
-            <div className="flex justify-between text-[11px] text-slate-400 mt-2.5 pt-2 border-t border-slate-800/80">
+            <div className="flex justify-between text-xs text-slate-400 mt-2.5 pt-2 border-t border-slate-800/80">
               <span>Notice 655 (Cyber): <strong className="text-slate-200 font-mono">{metrics.cyberHygieneNotice655Readiness}%</strong></span>
               <span>Notice 644 (CIS): <strong className="text-slate-200 font-mono">{metrics.criticalSystemsReadiness}%</strong></span>
             </div>
@@ -4133,7 +4133,7 @@ export const ComplianceGapVisualization: React.FC = () => {
               <span className="text-3xl font-bold text-rose-400 font-mono">{metrics.highRiskCount}</span>
               <span className="text-xs text-slate-400">of {metrics.total} requirements</span>
             </div>
-            <div className="flex items-center gap-1.5 mt-3 text-[11px] text-rose-300/90 font-medium">
+            <div className="flex items-center gap-1.5 mt-3 text-xs text-rose-300/90 font-medium">
               <AlertTriangle className="w-3.5 h-3.5 text-rose-400 shrink-0" />
               <span>Direct Evidence Drill-Down Available</span>
             </div>
@@ -4156,7 +4156,7 @@ export const ComplianceGapVisualization: React.FC = () => {
               <span className="text-3xl font-bold text-amber-400 font-mono">{metrics.totalOpenFindings}</span>
               <span className="text-xs text-rose-400 font-semibold font-mono">({metrics.majorNonConformities} Major NC)</span>
             </div>
-            <div className="flex items-center gap-1.5 mt-3 text-[11px] text-slate-400">
+            <div className="flex items-center gap-1.5 mt-3 text-xs text-slate-400">
               <span>CAPA Plans Active in Remediation Desk</span>
             </div>
           </div>
@@ -4177,7 +4177,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                 style={{ width: `${metrics.evidenceCoverageRate}%` }}
               />
             </div>
-            <div className="flex justify-between text-[11px] text-slate-500 mt-2">
+            <div className="flex justify-between text-xs text-slate-500 mt-2">
               <span>Cryptographic Proof</span>
               <span>SHA-256 Sealed</span>
             </div>
@@ -4196,10 +4196,10 @@ export const ComplianceGapVisualization: React.FC = () => {
                     <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
                     Automated Evidence Recommendation Engine
                   </span>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                  <span className="px-2 py-0.5 rounded text-xs font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">
                     {gapExecutiveSummary.totalDeficientRequirements} Deficient
                   </span>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                  <span className="px-2 py-0.5 rounded text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">
                     {gapExecutiveSummary.totalPendingEvidenceRequirements} Pending Evidence
                   </span>
                   <span className="text-xs text-slate-400 font-mono">
@@ -4259,7 +4259,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                       ? "Domain Readiness Scores vs. Active Non-Conformities Overlay"
                       : "Regulatory Analytics: Deficiency Burndown & Domain Readiness"}
                   </span>
-                  <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-rose-500/20 text-rose-300">
+                  <span className="px-2 py-0.5 rounded text-xs font-semibold bg-rose-500/20 text-rose-300">
                     MAS TRM 2021 / Notice 655
                   </span>
                 </h3>
@@ -4286,7 +4286,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                 >
                   <TrendingDown className="w-3.5 h-3.5" />
                   <span>Deficiency Burndown</span>
-                  <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-rose-950/80 text-rose-200 border border-rose-500/30 font-bold">
+                  <span className="px-1.5 py-0.2 rounded text-xs font-mono bg-rose-950/80 text-rose-200 border border-rose-500/30 font-bold">
                     {metrics.deficientCount}
                   </span>
                 </button>
@@ -4343,19 +4343,19 @@ export const ComplianceGapVisualization: React.FC = () => {
           {(chartDisplayMode === 'BURNDOWN_TREND' || chartDisplayMode === 'COMBINED') && (
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
               <div className="bg-slate-950/70 border border-slate-800/80 rounded-xl p-3 space-y-1">
-                <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">
+                <span className="text-xs uppercase font-bold text-slate-400 block tracking-wider">
                   Baseline Deficiencies
                 </span>
                 <div className="flex items-baseline gap-1.5">
                   <span className="text-lg font-bold font-mono text-slate-300">
                     {trendMetrics.baseline}
                   </span>
-                  <span className="text-[11px] text-slate-500">at initial audit</span>
+                  <span className="text-xs text-slate-500">at initial audit</span>
                 </div>
               </div>
 
               <div className="bg-slate-950/70 border border-rose-500/30 rounded-xl p-3 space-y-1">
-                <span className="text-[10px] uppercase font-bold text-rose-400 block tracking-wider flex items-center gap-1">
+                <span className="text-xs uppercase font-bold text-rose-400 block tracking-wider flex items-center gap-1">
                   <AlertTriangle className="w-3 h-3 text-rose-400" />
                   Active Deficiencies
                 </span>
@@ -4363,12 +4363,12 @@ export const ComplianceGapVisualization: React.FC = () => {
                   <span className="text-lg font-bold font-mono text-rose-300">
                     {metrics.deficientCount}
                   </span>
-                  <span className="text-[11px] text-rose-400/80">current gap</span>
+                  <span className="text-xs text-rose-400/80">current gap</span>
                 </div>
               </div>
 
               <div className="bg-slate-950/70 border border-emerald-500/30 rounded-xl p-3 space-y-1">
-                <span className="text-[10px] uppercase font-bold text-emerald-400 block tracking-wider flex items-center gap-1">
+                <span className="text-xs uppercase font-bold text-emerald-400 block tracking-wider flex items-center gap-1">
                   <TrendingDown className="w-3 h-3 text-emerald-400" />
                   Net Reduction Rate
                 </span>
@@ -4376,12 +4376,12 @@ export const ComplianceGapVisualization: React.FC = () => {
                   <span className="text-lg font-bold font-mono text-emerald-300">
                     -{trendMetrics.reductionPct}%
                   </span>
-                  <span className="text-[11px] text-emerald-400/80">({trendMetrics.netClosed} closed)</span>
+                  <span className="text-xs text-emerald-400/80">({trendMetrics.netClosed} closed)</span>
                 </div>
               </div>
 
               <div className="bg-slate-950/70 border border-indigo-500/30 rounded-xl p-3 space-y-1">
-                <span className="text-[10px] uppercase font-bold text-indigo-400 block tracking-wider flex items-center gap-1">
+                <span className="text-xs uppercase font-bold text-indigo-400 block tracking-wider flex items-center gap-1">
                   <Zap className="w-3 h-3 text-amber-300" />
                   Burndown Pace
                 </span>
@@ -4389,12 +4389,12 @@ export const ComplianceGapVisualization: React.FC = () => {
                   <span className="text-lg font-bold font-mono text-indigo-200">
                     ~{trendMetrics.monthlyBurnRate}
                   </span>
-                  <span className="text-[11px] text-indigo-300/80">gaps / month</span>
+                  <span className="text-xs text-indigo-300/80">gaps / month</span>
                 </div>
               </div>
 
               <div className="bg-slate-950/70 border border-amber-500/30 rounded-xl p-3 space-y-1 col-span-2 sm:col-span-3 lg:col-span-1">
-                <span className="text-[10px] uppercase font-bold text-amber-400 block tracking-wider flex items-center gap-1">
+                <span className="text-xs uppercase font-bold text-amber-400 block tracking-wider flex items-center gap-1">
                   <Target className="w-3 h-3 text-amber-400" />
                   Target Milestone
                 </span>
@@ -4402,7 +4402,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                   <span className="text-sm font-bold font-mono text-amber-300">
                     &le; 2 Gaps
                   </span>
-                  <span className="text-[11px] text-slate-400">({trendMetrics.projectedZeroDate})</span>
+                  <span className="text-xs text-slate-400">({trendMetrics.projectedZeroDate})</span>
                 </div>
               </div>
             </div>
@@ -4412,11 +4412,11 @@ export const ComplianceGapVisualization: React.FC = () => {
           {(chartDisplayMode === 'BURNDOWN_TREND' || chartDisplayMode === 'COMBINED') && (
             <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-950/50 p-2.5 rounded-xl border border-slate-800/80 text-xs">
               <div className="flex items-center gap-2">
-                <span className="text-slate-400 font-semibold text-[11px]">Time Horizon:</span>
+                <span className="text-slate-400 font-semibold text-xs">Time Horizon:</span>
                 <div className="flex items-center gap-1 bg-slate-900 p-1 rounded-lg border border-slate-800">
                   <button
                     onClick={() => setTrendTimeHorizon('6_MONTHS')}
-                    className={`px-2.5 py-1 rounded text-[11px] font-semibold transition-colors ${
+                    className={`px-2.5 py-1 rounded text-xs font-semibold transition-colors ${
                       trendTimeHorizon === '6_MONTHS'
                         ? 'bg-rose-600 text-white'
                         : 'text-slate-400 hover:text-slate-200'
@@ -4426,7 +4426,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                   </button>
                   <button
                     onClick={() => setTrendTimeHorizon('YTD')}
-                    className={`px-2.5 py-1 rounded text-[11px] font-semibold transition-colors ${
+                    className={`px-2.5 py-1 rounded text-xs font-semibold transition-colors ${
                       trendTimeHorizon === 'YTD'
                         ? 'bg-rose-600 text-white'
                         : 'text-slate-400 hover:text-slate-200'
@@ -4436,7 +4436,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                   </button>
                   <button
                     onClick={() => setTrendTimeHorizon('12_MONTHS')}
-                    className={`px-2.5 py-1 rounded text-[11px] font-semibold transition-colors ${
+                    className={`px-2.5 py-1 rounded text-xs font-semibold transition-colors ${
                       trendTimeHorizon === '12_MONTHS'
                         ? 'bg-rose-600 text-white'
                         : 'text-slate-400 hover:text-slate-200'
@@ -4450,12 +4450,12 @@ export const ComplianceGapVisualization: React.FC = () => {
               {/* Layer toggles and Milestone filter */}
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className="flex items-center gap-1.5 text-[11px] font-medium text-rose-300">
+                  <span className="flex items-center gap-1.5 text-xs font-medium text-rose-300">
                     <span className="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block" />
                     Deficient Gaps (Burn-down)
                   </span>
 
-                  <label className="flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer select-none">
+                  <label className="flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={showPendingInTrend}
@@ -4465,7 +4465,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                     <span className="text-amber-300">Pending Evidence</span>
                   </label>
 
-                  <label className="flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer select-none">
+                  <label className="flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={showReadinessInTrend}
@@ -4476,7 +4476,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                   </label>
 
                   <label
-                    className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[11px] font-semibold cursor-pointer select-none transition-all sm:border-l sm:border-slate-800 sm:pl-3 ${
+                    className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-semibold cursor-pointer select-none transition-all sm:border-l sm:border-slate-800 sm:pl-3 ${
                       showKeyEventAnnotations
                         ? 'bg-sky-950/70 border-sky-500/60 text-sky-200 shadow-sm shadow-sky-950/40'
                         : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-slate-200'
@@ -4492,13 +4492,13 @@ export const ComplianceGapVisualization: React.FC = () => {
                     <span className="text-sky-300 flex items-center gap-1.5 font-semibold">
                       <Bookmark className="w-3.5 h-3.5 text-sky-400" />
                       <span>Key Event Annotations</span>
-                      <span className="px-1.5 py-0.2 rounded text-[9.5px] font-mono bg-sky-900/80 text-sky-200 border border-sky-500/40 font-bold hidden sm:inline-block">
+                      <span className="px-1.5 py-0.2 rounded text-xs font-mono bg-sky-900/80 text-sky-200 border border-sky-500/40 font-bold hidden sm:inline-block">
                         e.g. 'Policy Updated', 'Audit Started'
                       </span>
                     </span>
                   </label>
 
-                  <label className="flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer select-none sm:border-l sm:border-slate-800 sm:pl-3">
+                  <label className="flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer select-none sm:border-l sm:border-slate-800 sm:pl-3">
                     <input
                       type="checkbox"
                       checked={showAnomalyOverlay}
@@ -4516,7 +4516,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                               setSelectedAnomaly(activeHorizonAnomalies[0]);
                             }
                           }}
-                          className="px-1.5 py-0.2 rounded text-[9.5px] font-bold bg-rose-950 text-rose-200 border border-rose-500/50 hover:bg-rose-900 cursor-pointer transition-colors shadow-sm"
+                          className="px-1.5 py-0.2 rounded text-xs font-bold bg-rose-950 text-rose-200 border border-rose-500/50 hover:bg-rose-900 cursor-pointer transition-colors shadow-sm"
                           title="Click to drill down into active anomaly spikes"
                         >
                           {activeHorizonAnomalies.length} Spike{activeHorizonAnomalies.length > 1 ? 's' : ''}
@@ -4525,7 +4525,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                     </span>
                   </label>
 
-                  <label className="flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer select-none sm:border-l sm:border-slate-800 sm:pl-3">
+                  <label className="flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer select-none sm:border-l sm:border-slate-800 sm:pl-3">
                     <input
                       type="checkbox"
                       checked={showRegressionTrend}
@@ -4537,7 +4537,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                       Regression Projection
                       {linearRegressionModel && (
                         <span
-                          className="px-1.5 py-0.2 rounded text-[9.5px] font-bold bg-sky-950 text-sky-200 border border-sky-500/50 shadow-sm"
+                          className="px-1.5 py-0.2 rounded text-xs font-bold bg-sky-950 text-sky-200 border border-sky-500/50 shadow-sm"
                           title={`Projected 100% Compliance Clearance: ${linearRegressionModel.projectedZeroGapDateFull}`}
                         >
                           Target: {linearRegressionModel.projectedZeroGapDateLabel}
@@ -4547,7 +4547,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                   </label>
 
                   {/* AI-Driven Trend Projection Line Toggle */}
-                  <label className="flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer select-none sm:border-l sm:border-slate-800 sm:pl-3">
+                  <label className="flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer select-none sm:border-l sm:border-slate-800 sm:pl-3">
                     <input
                       type="checkbox"
                       checked={showAiTrendProjection}
@@ -4559,7 +4559,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                       <span>AI Trend Projection</span>
                       {aiTrendModel && (
                         <span
-                          className="px-1.5 py-0.2 rounded text-[9.5px] font-bold bg-purple-950 text-purple-200 border border-purple-500/50 shadow-sm"
+                          className="px-1.5 py-0.2 rounded text-xs font-bold bg-purple-950 text-purple-200 border border-purple-500/50 shadow-sm"
                           title={`Forecast based on ${aiTrendModel.historicalRemediationSpeedGapsPerMonth} gaps/mo speed and ${(aiTrendModel.openTaskCompletionRate * 100).toFixed(0)}% task completion`}
                         >
                           AI: {aiTrendModel.projectedZeroGapDateLabel} ({aiTrendModel.momentumMultiplier}x)
@@ -4571,11 +4571,11 @@ export const ComplianceGapVisualization: React.FC = () => {
                   {/* AI Scenario Selector (when AI projection is active) */}
                   {showAiTrendProjection && (
                     <div className="flex items-center gap-1 bg-purple-950/40 border border-purple-500/30 rounded-lg p-0.5 sm:border-l sm:border-purple-800/60 sm:pl-1.5">
-                      <span className="text-[10px] text-purple-300/80 font-medium px-1 hidden md:inline">Pace Scenario:</span>
+                      <span className="text-xs text-purple-300/80 font-medium px-1 hidden md:inline">Pace Scenario:</span>
                       <button
                         type="button"
                         onClick={() => setAiVelocityScenario('CONSERVATIVE')}
-                        className={`px-2 py-0.5 rounded text-[10px] font-semibold transition-colors flex items-center gap-1 cursor-pointer ${
+                        className={`px-2 py-0.5 rounded text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer ${
                           aiVelocityScenario === 'CONSERVATIVE'
                             ? 'bg-purple-700 text-white shadow-sm'
                             : 'text-purple-300 hover:text-white'
@@ -4587,7 +4587,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setAiVelocityScenario('BALANCED')}
-                        className={`px-2 py-0.5 rounded text-[10px] font-semibold transition-colors flex items-center gap-1 cursor-pointer ${
+                        className={`px-2 py-0.5 rounded text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer ${
                           aiVelocityScenario === 'BALANCED'
                             ? 'bg-purple-700 text-white shadow-sm'
                             : 'text-purple-300 hover:text-white'
@@ -4599,7 +4599,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setAiVelocityScenario('ACCELERATED')}
-                        className={`px-2 py-0.5 rounded text-[10px] font-semibold transition-colors flex items-center gap-1 cursor-pointer ${
+                        className={`px-2 py-0.5 rounded text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer ${
                           aiVelocityScenario === 'ACCELERATED'
                             ? 'bg-purple-700 text-white shadow-sm'
                             : 'text-purple-300 hover:text-white'
@@ -4612,7 +4612,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                   )}
 
                   {/* Side-by-Side Comparison Toggle: Projected Gap vs Actual Gap */}
-                  <label className="flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer select-none sm:border-l sm:border-slate-800 sm:pl-3">
+                  <label className="flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer select-none sm:border-l sm:border-slate-800 sm:pl-3">
                     <input
                       type="checkbox"
                       checked={showSideBySideComparison}
@@ -4629,7 +4629,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                       <ArrowLeftRight className="w-3.5 h-3.5 text-indigo-400" />
                       <span>Side-by-Side: Projected vs Actual Gap</span>
                       <span
-                        className={`px-1.5 py-0.2 rounded text-[9.5px] font-bold transition-colors ${
+                        className={`px-1.5 py-0.2 rounded text-xs font-bold transition-colors ${
                           showSideBySideComparison
                             ? 'bg-indigo-950 text-indigo-200 border border-indigo-500/50 shadow-sm'
                             : 'bg-slate-800 text-slate-400 border border-slate-700'
@@ -4646,7 +4646,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setComparisonChartType('CLUSTERED_BARS')}
-                        className={`px-2 py-0.5 rounded text-[10px] font-semibold transition-colors flex items-center gap-1 cursor-pointer ${
+                        className={`px-2 py-0.5 rounded text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer ${
                           comparisonChartType === 'CLUSTERED_BARS'
                             ? 'bg-indigo-600 text-white shadow-sm'
                             : 'text-indigo-300 hover:text-white'
@@ -4659,7 +4659,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setComparisonChartType('DUAL_LINES')}
-                        className={`px-2 py-0.5 rounded text-[10px] font-semibold transition-colors flex items-center gap-1 cursor-pointer ${
+                        className={`px-2 py-0.5 rounded text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer ${
                           comparisonChartType === 'DUAL_LINES'
                             ? 'bg-indigo-600 text-white shadow-sm'
                             : 'text-indigo-300 hover:text-white'
@@ -4674,7 +4674,7 @@ export const ComplianceGapVisualization: React.FC = () => {
 
                   {/* Interactive Regulatory Velocity Overlay Toggle */}
                   <label
-                    className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[11px] font-semibold cursor-pointer select-none transition-all sm:border-l sm:border-slate-800 sm:pl-3 ${
+                    className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-semibold cursor-pointer select-none transition-all sm:border-l sm:border-slate-800 sm:pl-3 ${
                       showRegulatoryVelocity
                         ? 'bg-amber-950/70 border-amber-500/60 text-amber-200 shadow-sm shadow-amber-950/40'
                         : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-slate-200'
@@ -4690,12 +4690,12 @@ export const ComplianceGapVisualization: React.FC = () => {
                     <span className="text-amber-300 flex items-center gap-1.5 font-semibold">
                       <Zap className="w-3.5 h-3.5 text-amber-400" />
                       <span>Regulatory Velocity</span>
-                      <span className="px-1.5 py-0.2 rounded text-[9.5px] font-mono bg-amber-900/80 text-amber-200 border border-amber-500/40 font-bold hidden sm:inline-block">
+                      <span className="px-1.5 py-0.2 rounded text-xs font-mono bg-amber-900/80 text-amber-200 border border-amber-500/40 font-bold hidden sm:inline-block">
                         Improvement vs Req Influx
                       </span>
                       {regulatoryVelocityStats && (
                         <span
-                          className={`px-1.5 py-0.2 rounded text-[9.5px] font-bold ${
+                          className={`px-1.5 py-0.2 rounded text-xs font-bold ${
                             regulatoryVelocityStats.overallVelocityRatio >= 1.15
                               ? 'bg-emerald-950 text-emerald-300 border border-emerald-500/50'
                               : regulatoryVelocityStats.overallVelocityRatio < 0.95
@@ -4716,7 +4716,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setRegulatoryVelocityMode('CLUSTERED_BARS')}
-                        className={`px-2 py-0.5 rounded text-[10px] font-semibold transition-colors flex items-center gap-1 cursor-pointer ${
+                        className={`px-2 py-0.5 rounded text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer ${
                           regulatoryVelocityMode === 'CLUSTERED_BARS'
                             ? 'bg-amber-600 text-white shadow-sm'
                             : 'text-amber-300 hover:text-white'
@@ -4729,7 +4729,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setRegulatoryVelocityMode('SPREAD_LINE')}
-                        className={`px-2 py-0.5 rounded text-[10px] font-semibold transition-colors flex items-center gap-1 cursor-pointer ${
+                        className={`px-2 py-0.5 rounded text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer ${
                           regulatoryVelocityMode === 'SPREAD_LINE'
                             ? 'bg-amber-600 text-white shadow-sm'
                             : 'text-amber-300 hover:text-white'
@@ -4742,7 +4742,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setRegulatoryVelocityMode('COMBINED')}
-                        className={`px-2 py-0.5 rounded text-[10px] font-semibold transition-colors flex items-center gap-1 cursor-pointer ${
+                        className={`px-2 py-0.5 rounded text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer ${
                           regulatoryVelocityMode === 'COMBINED'
                             ? 'bg-amber-600 text-white shadow-sm'
                             : 'text-amber-300 hover:text-white'
@@ -4759,10 +4759,10 @@ export const ComplianceGapVisualization: React.FC = () => {
                 {/* Key Event Category Filter (when annotations are enabled) */}
                 {showKeyEventAnnotations && (
                   <div className="flex items-center gap-1 bg-slate-900/90 border border-slate-800 rounded-lg p-0.5">
-                    <span className="text-[10px] text-slate-400 font-medium px-1.5 hidden md:inline">Event Filter:</span>
+                    <span className="text-xs text-slate-400 font-medium px-1.5 hidden md:inline">Event Filter:</span>
                     <button
                       onClick={() => setSelectedMilestoneCategory('ALL')}
-                      className={`px-2 py-0.5 rounded text-[10px] font-semibold transition-colors ${
+                      className={`px-2 py-0.5 rounded text-xs font-semibold transition-colors ${
                         selectedMilestoneCategory === 'ALL'
                           ? 'bg-slate-700 text-white shadow-sm'
                           : 'text-slate-400 hover:text-slate-200'
@@ -4772,7 +4772,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                     </button>
                     <button
                       onClick={() => setSelectedMilestoneCategory('POLICY')}
-                      className={`px-2 py-0.5 rounded text-[10px] font-semibold transition-colors flex items-center gap-1 ${
+                      className={`px-2 py-0.5 rounded text-xs font-semibold transition-colors flex items-center gap-1 ${
                         selectedMilestoneCategory === 'POLICY'
                           ? 'bg-sky-500/25 text-sky-300 border border-sky-500/40 shadow-sm'
                           : 'text-slate-400 hover:text-slate-200'
@@ -4784,7 +4784,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                     </button>
                     <button
                       onClick={() => setSelectedMilestoneCategory('AUDIT')}
-                      className={`px-2 py-0.5 rounded text-[10px] font-semibold transition-colors flex items-center gap-1 ${
+                      className={`px-2 py-0.5 rounded text-xs font-semibold transition-colors flex items-center gap-1 ${
                         selectedMilestoneCategory === 'AUDIT'
                           ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 shadow-sm'
                           : 'text-slate-400 hover:text-slate-200'
@@ -4796,7 +4796,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                     </button>
                     <button
                       onClick={() => setSelectedMilestoneCategory('TECH')}
-                      className={`px-2 py-0.5 rounded text-[10px] font-semibold transition-colors flex items-center gap-1 ${
+                      className={`px-2 py-0.5 rounded text-xs font-semibold transition-colors flex items-center gap-1 ${
                         selectedMilestoneCategory === 'TECH'
                           ? 'bg-purple-500/25 text-purple-300 border border-purple-500/40 shadow-sm'
                           : 'text-slate-400 hover:text-slate-200'
@@ -4852,21 +4852,21 @@ export const ComplianceGapVisualization: React.FC = () => {
                           <h4 className="text-sm font-bold text-white tracking-tight flex items-center gap-1.5">
                             <span>AI-Driven Compliance Forecasting &amp; Remediation Velocity Engine</span>
                           </h4>
-                          <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-purple-500/20 text-purple-300 border border-purple-500/40">
+                          <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-purple-500/20 text-purple-300 border border-purple-500/40">
                             Task-Weighted AI Forecast • {(aiTrendModel.confidenceScore * 100).toFixed(0)}% Confidence
                           </span>
-                          <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-purple-950 text-purple-300 border border-purple-800/60 uppercase">
+                          <span className="px-2 py-0.5 rounded text-xs font-semibold bg-purple-950 text-purple-300 border border-purple-800/60 uppercase">
                             {aiTrendModel.scenario} PACE
                           </span>
                         </div>
-                        <p className="text-[11px] text-slate-400">
+                        <p className="text-xs text-slate-400">
                           Forecasting compliance clearance by modulating historical remediation speed ({aiTrendModel.historicalRemediationSpeedGapsPerMonth} gaps/mo) against live open task completion rates ({(aiTrendModel.openTaskCompletionRate * 100).toFixed(0)}% throughput)
                         </p>
                       </div>
                     </div>
 
                     <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
-                      <span className="text-[11px] font-mono text-purple-300 bg-purple-950/70 px-2.5 py-1 rounded-lg border border-purple-500/30">
+                      <span className="text-xs font-mono text-purple-300 bg-purple-950/70 px-2.5 py-1 rounded-lg border border-purple-500/30">
                         Model: {aiTrendModel.formula}
                       </span>
                     </div>
@@ -4877,7 +4877,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                     {/* 1: Historical Remediation Speed */}
                     <div className="bg-slate-950/60 border border-purple-500/30 rounded-xl p-3 space-y-1 relative overflow-hidden">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] uppercase font-bold text-purple-400 tracking-wider">
+                        <span className="text-xs uppercase font-bold text-purple-400 tracking-wider">
                           Historical Speed
                         </span>
                         <Activity className="w-3.5 h-3.5 text-purple-400" />
@@ -4885,7 +4885,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                       <div className="text-lg font-bold font-mono text-purple-300 tracking-tight">
                         {aiTrendModel.historicalRemediationSpeedGapsPerMonth.toFixed(1)} Gaps / Mo
                       </div>
-                      <div className="text-[11px] text-slate-400">
+                      <div className="text-xs text-slate-400">
                         ~{aiTrendModel.historicalAverageResolutionDays} days avg per deficiency closure
                       </div>
                     </div>
@@ -4893,7 +4893,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                     {/* 2: Open Task Completion Rate */}
                     <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-3 space-y-1">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] uppercase font-bold text-emerald-400 tracking-wider">
+                        <span className="text-xs uppercase font-bold text-emerald-400 tracking-wider">
                           Task Completion Rate
                         </span>
                         <CheckSquare className="w-3.5 h-3.5 text-emerald-400" />
@@ -4901,7 +4901,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                       <div className="text-lg font-bold font-mono text-emerald-300 tracking-tight">
                         {(aiTrendModel.openTaskCompletionRate * 100).toFixed(1)}% Completed
                       </div>
-                      <div className="text-[11px] text-slate-400">
+                      <div className="text-xs text-slate-400">
                         {aiTrendModel.completedTasksCount} closed / {aiTrendModel.openTasksCount} active remediation tasks
                       </div>
                     </div>
@@ -4909,7 +4909,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                     {/* 3: Velocity Momentum Multiplier */}
                     <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-3 space-y-1">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] uppercase font-bold text-amber-400 tracking-wider">
+                        <span className="text-xs uppercase font-bold text-amber-400 tracking-wider">
                           Velocity Momentum
                         </span>
                         <Zap className="w-3.5 h-3.5 text-amber-400" />
@@ -4917,7 +4917,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                       <div className="text-lg font-bold font-mono text-amber-300 tracking-tight">
                         {aiTrendModel.momentumMultiplier.toFixed(2)}x Pace Factor
                       </div>
-                      <div className="text-[11px] text-slate-400">
+                      <div className="text-xs text-slate-400">
                         Adjusted burn: {aiTrendModel.adjustedRemediationVelocity} gaps/mo ({aiTrendModel.scenario.toLowerCase()})
                       </div>
                     </div>
@@ -4925,7 +4925,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                     {/* 4: AI Projected Zero-Gap Completion Date */}
                     <div className="bg-slate-950/60 border border-purple-500/30 rounded-xl p-3 space-y-1 relative overflow-hidden">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] uppercase font-bold text-purple-400 tracking-wider">
+                        <span className="text-xs uppercase font-bold text-purple-400 tracking-wider">
                           AI Projected Clearance
                         </span>
                         <Target className="w-3.5 h-3.5 text-purple-400" />
@@ -4933,9 +4933,9 @@ export const ComplianceGapVisualization: React.FC = () => {
                       <div className="text-base font-bold text-white tracking-tight truncate">
                         {aiTrendModel.projectedZeroGapDateFull}
                       </div>
-                      <div className="text-[11px] text-purple-300 font-medium flex items-center justify-between">
+                      <div className="text-xs text-purple-300 font-medium flex items-center justify-between">
                         <span>{aiTrendModel.daysRemainingToZero} Days Remaining</span>
-                        <span className="font-mono text-[10px] text-emerald-400">
+                        <span className="font-mono text-xs text-emerald-400">
                           {aiTrendModel.varianceVsLinearDays > 0
                             ? `+${aiTrendModel.varianceVsLinearDays}d faster vs OLS`
                             : aiTrendModel.varianceVsLinearDays < 0
@@ -4950,7 +4950,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                   <div className="pt-2 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-300">
                     <div className="flex items-start sm:items-center gap-2">
                       <Brain className="w-4 h-4 text-purple-400 shrink-0 mt-0.5 sm:mt-0" />
-                      <div className="text-[11.5px] leading-relaxed">
+                      <div className="text-xs leading-relaxed">
                         <span className="text-slate-200">
                           AI Forecast: Based on <strong className="text-white font-mono">{aiTrendModel.historicalRemediationSpeedGapsPerMonth}</strong> gaps/mo speed and <strong className="text-white font-mono">{(aiTrendModel.openTaskCompletionRate * 100).toFixed(0)}%</strong> task completion, zero gaps is forecasted for{' '}
                           <strong className="text-purple-300 underline decoration-purple-400 decoration-dotted underline-offset-2">
@@ -4970,7 +4970,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                             setSelectedSnapshotPeriod(compPt.period);
                           }
                         }}
-                        className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-purple-950 hover:bg-purple-900 text-purple-300 border border-purple-500/40 transition-colors flex items-center gap-1 cursor-pointer"
+                        className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-purple-950 hover:bg-purple-900 text-purple-300 border border-purple-500/40 transition-colors flex items-center gap-1 cursor-pointer"
                       >
                         <span>Inspect Forecast Target</span>
                         <ArrowRight className="w-3 h-3" />
@@ -4996,18 +4996,18 @@ export const ComplianceGapVisualization: React.FC = () => {
                           <h4 className="text-sm font-bold text-white tracking-tight">
                             Linear Regression Projection &amp; Compliance Completion Date
                           </h4>
-                          <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-sky-500/20 text-sky-300 border border-sky-500/40">
+                          <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-sky-500/20 text-sky-300 border border-sky-500/40">
                             OLS Model • R² = {(linearRegressionModel.rSquared * 100).toFixed(1)}%
                           </span>
                         </div>
-                        <p className="text-[11px] text-slate-400">
+                        <p className="text-xs text-slate-400">
                           Empirical reduction velocity based on historical burndown across {linearRegressionModel.historicalCount} supervisory cycles ({linearRegressionModel.startDateLabel} &rarr; {linearRegressionModel.currentDateLabel})
                         </p>
                       </div>
                     </div>
 
                     <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
-                      <span className="text-[11px] font-mono text-sky-300 bg-sky-950/70 px-2.5 py-1 rounded-lg border border-sky-500/30">
+                      <span className="text-xs font-mono text-sky-300 bg-sky-950/70 px-2.5 py-1 rounded-lg border border-sky-500/30">
                         Model: {linearRegressionModel.formula}
                       </span>
                     </div>
@@ -5018,7 +5018,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                     {/* 1: Projected Zero-Gap Completion Date */}
                     <div className="bg-slate-950/60 border border-sky-500/30 rounded-xl p-3 space-y-1 relative overflow-hidden">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] uppercase font-bold text-sky-400 tracking-wider">
+                        <span className="text-xs uppercase font-bold text-sky-400 tracking-wider">
                           Projected Completion Date
                         </span>
                         <Target className="w-3.5 h-3.5 text-sky-400" />
@@ -5026,7 +5026,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                       <div className="text-lg font-bold text-white tracking-tight">
                         {linearRegressionModel.projectedZeroGapDateFull}
                       </div>
-                      <div className="text-[11px] text-emerald-400 font-medium flex items-center gap-1">
+                      <div className="text-xs text-emerald-400 font-medium flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                         <span>{linearRegressionModel.daysRemainingToZero} Days Remaining to Zero Gaps</span>
                       </div>
@@ -5035,7 +5035,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                     {/* 2: Historical Reduction Rate (Burn Rate) */}
                     <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-3 space-y-1">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] uppercase font-bold text-rose-400 tracking-wider">
+                        <span className="text-xs uppercase font-bold text-rose-400 tracking-wider">
                           Historical Burn Rate
                         </span>
                         <Activity className="w-3.5 h-3.5 text-rose-400" />
@@ -5043,7 +5043,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                       <div className="text-lg font-bold font-mono text-rose-300 tracking-tight">
                         {linearRegressionModel.slopePerMonth.toFixed(1)} Gaps / Mo
                       </div>
-                      <div className="text-[11px] text-slate-400">
+                      <div className="text-xs text-slate-400">
                         {Math.abs(linearRegressionModel.slopePerWeek).toFixed(2)} deficiencies closed / week
                       </div>
                     </div>
@@ -5051,7 +5051,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                     {/* 3: MAS Target Benchmark Reached (<= 2 Gaps) */}
                     <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-3 space-y-1">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] uppercase font-bold text-amber-400 tracking-wider">
+                        <span className="text-xs uppercase font-bold text-amber-400 tracking-wider">
                           MAS Target (≤ 2 Gaps)
                         </span>
                         <Award className="w-3.5 h-3.5 text-amber-400" />
@@ -5061,7 +5061,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                           ? 'Benchmark Met (Live)'
                           : linearRegressionModel.projectedTargetGapDateFull}
                       </div>
-                      <div className="text-[11px] text-slate-400">
+                      <div className="text-xs text-slate-400">
                         {linearRegressionModel.currentDeficiencies <= 2
                           ? `Live deficiencies (${linearRegressionModel.currentDeficiencies}) are within MAS threshold`
                           : `${linearRegressionModel.daysRemainingToTarget} days until threshold attained`}
@@ -5071,7 +5071,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                     {/* 4: Statistical Confidence & Model Fit */}
                     <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-3 space-y-1">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] uppercase font-bold text-indigo-400 tracking-wider">
+                        <span className="text-xs uppercase font-bold text-indigo-400 tracking-wider">
                           Predictive Fit (R²)
                         </span>
                         <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
@@ -5079,7 +5079,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                       <div className="text-lg font-bold font-mono text-indigo-300 tracking-tight">
                         {(linearRegressionModel.rSquared * 100).toFixed(1)}% Correlation
                       </div>
-                      <div className="text-[11px] text-slate-400">
+                      <div className="text-xs text-slate-400">
                         {linearRegressionModel.rSquared > 0.85
                           ? 'Strong linear burndown trajectory'
                           : 'Moderate trend correlation'}
@@ -5108,7 +5108,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                           setSelectedSnapshotPeriod(compPt.period);
                         }
                       }}
-                      className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sky-950 hover:bg-sky-900 text-sky-300 border border-sky-500/40 transition-colors shrink-0 flex items-center gap-1 cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-950 hover:bg-sky-900 text-sky-300 border border-sky-500/40 transition-colors shrink-0 flex items-center gap-1 cursor-pointer"
                     >
                       <span>Inspect Zero-Gap Target State</span>
                       <ArrowRight className="w-3 h-3" />
@@ -5133,11 +5133,11 @@ export const ComplianceGapVisualization: React.FC = () => {
                           <h4 className="text-sm font-bold text-white tracking-tight flex items-center gap-1.5">
                             <span>Side-by-Side Gap Analysis: Projected vs Actual</span>
                           </h4>
-                          <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40">
+                          <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40">
                             Comparative Delta Mode • {comparisonChartType === 'CLUSTERED_BARS' ? 'Side-by-Side Bars' : 'Dual Lines'}
                           </span>
                         </div>
-                        <p className="text-[11px] text-slate-400">
+                        <p className="text-xs text-slate-400">
                           Milestone-by-milestone benchmarking of observed deficiencies (Actual Gap) against Ordinary Least Squares regression burndown (Projected Gap)
                         </p>
                       </div>
@@ -5147,7 +5147,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setShowSideBySideMatrix(!showSideBySideMatrix)}
-                        className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-950/80 hover:bg-indigo-900 text-indigo-300 border border-indigo-500/40 transition-colors flex items-center gap-1 cursor-pointer"
+                        className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-950/80 hover:bg-indigo-900 text-indigo-300 border border-indigo-500/40 transition-colors flex items-center gap-1 cursor-pointer"
                       >
                         <Scale className="w-3 h-3" />
                         <span>{showSideBySideMatrix ? 'Hide Milestone Matrix' : 'View Milestone Matrix'}</span>
@@ -5161,10 +5161,10 @@ export const ComplianceGapVisualization: React.FC = () => {
                     {/* 1: Current Live State Gap */}
                     <div className="bg-slate-950/70 border border-indigo-500/30 rounded-xl p-3 space-y-1.5 relative overflow-hidden">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] uppercase font-bold text-indigo-400 tracking-wider">
+                        <span className="text-xs uppercase font-bold text-indigo-400 tracking-wider">
                           Current Live Milestone
                         </span>
-                        <span className={`px-1.5 py-0.2 rounded text-[9.5px] font-bold ${
+                        <span className={`px-1.5 py-0.2 rounded text-xs font-bold ${
                           sideBySideStats.currentVariance < -0.2
                             ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
                             : sideBySideStats.currentVariance > 0.2
@@ -5176,17 +5176,17 @@ export const ComplianceGapVisualization: React.FC = () => {
                       </div>
                       <div className="grid grid-cols-2 gap-2 pt-0.5">
                         <div className="bg-rose-950/30 border border-rose-500/30 rounded-lg p-1.5">
-                          <span className="text-[9.5px] text-rose-300 block font-medium">Actual Gap</span>
+                          <span className="text-xs text-rose-300 block font-medium">Actual Gap</span>
                           <span className="text-base font-bold font-mono text-rose-400">{sideBySideStats.currentActual}</span>
-                          <span className="text-[9px] text-slate-500 block">observed</span>
+                          <span className="text-xs text-slate-500 block">observed</span>
                         </div>
                         <div className="bg-sky-950/30 border border-sky-500/30 rounded-lg p-1.5">
-                          <span className="text-[9.5px] text-sky-300 block font-medium">Projected Gap</span>
+                          <span className="text-xs text-sky-300 block font-medium">Projected Gap</span>
                           <span className="text-base font-bold font-mono text-sky-300">{sideBySideStats.currentProjected}</span>
-                          <span className="text-[9px] text-slate-500 block">regression</span>
+                          <span className="text-xs text-slate-500 block">regression</span>
                         </div>
                       </div>
-                      <div className="text-[10.5px] font-medium flex items-center justify-between pt-0.5">
+                      <div className="text-xs font-medium flex items-center justify-between pt-0.5">
                         <span className="text-slate-400">Current Variance (Δ):</span>
                         <span className={`font-mono font-bold ${
                           sideBySideStats.currentVariance < 0 ? 'text-emerald-400' : sideBySideStats.currentVariance > 0 ? 'text-rose-400' : 'text-slate-300'
@@ -5198,7 +5198,7 @@ export const ComplianceGapVisualization: React.FC = () => {
 
                     {/* 2: Pace Consistency & Milestone Distribution */}
                     <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-3 space-y-1.5">
-                      <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">
+                      <span className="text-xs uppercase font-bold text-slate-400 block tracking-wider">
                         Milestone Trajectory Health
                       </span>
                       <div className="flex items-center gap-1.5 text-xs font-mono font-bold">
@@ -5212,7 +5212,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                           {sideBySideStats.laggingCount} Lagging
                         </span>
                       </div>
-                      <div className="text-[11px] text-slate-400 pt-1">
+                      <div className="text-xs text-slate-400 pt-1">
                         Best milestone:{' '}
                         <strong className="text-emerald-400 font-medium">{sideBySideStats.bestMilestone.dateLabel}</strong> ({sideBySideStats.bestMilestone.variance > 0 ? `+${sideBySideStats.bestMilestone.variance}` : sideBySideStats.bestMilestone.variance} gaps vs model)
                       </div>
@@ -5220,7 +5220,7 @@ export const ComplianceGapVisualization: React.FC = () => {
 
                     {/* 3: Mean Absolute Error / Variance */}
                     <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-3 space-y-1.5">
-                      <span className="text-[10px] uppercase font-bold text-purple-400 block tracking-wider">
+                      <span className="text-xs uppercase font-bold text-purple-400 block tracking-wider">
                         Mean Absolute Deviation
                       </span>
                       <div className="flex items-baseline gap-1.5">
@@ -5229,21 +5229,21 @@ export const ComplianceGapVisualization: React.FC = () => {
                         </span>
                         <span className="text-xs text-purple-400/80">gaps average variance</span>
                       </div>
-                      <div className="text-[11px] text-slate-400 pt-0.5">
+                      <div className="text-xs text-slate-400 pt-0.5">
                         Indicates average difference between actual deficiencies and linear model estimates across supervisory cycles.
                       </div>
                     </div>
 
                     {/* 4: Projected Target Clearance Date */}
                     <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-3 space-y-1.5">
-                      <span className="text-[10px] uppercase font-bold text-emerald-400 block tracking-wider flex items-center justify-between">
+                      <span className="text-xs uppercase font-bold text-emerald-400 block tracking-wider flex items-center justify-between">
                         <span>Zero-Gap Model Projection</span>
                         <Target className="w-3.5 h-3.5 text-emerald-400" />
                       </span>
                       <div className="text-base font-bold text-white tracking-tight truncate">
                         {sideBySideStats.projectedZeroGapDateFull}
                       </div>
-                      <div className="text-[11px] text-emerald-400 font-medium flex items-center gap-1">
+                      <div className="text-xs text-emerald-400 font-medium flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                         <span>{sideBySideStats.daysRemainingToZero} Days Remaining to Zero Deficiencies</span>
                       </div>
@@ -5258,7 +5258,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                           <BarChart3 className="w-3.5 h-3.5 text-indigo-400" />
                           Detailed Milestone Breakdown: Actual Gap vs Projected Gap
                         </span>
-                        <span className="text-[10.5px] text-slate-400">
+                        <span className="text-xs text-slate-400">
                           Click any row to jump to its audit snapshot in Evidence Vault
                         </span>
                       </div>
@@ -5266,7 +5266,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                       <div className="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/60">
                         <table className="w-full text-left text-xs border-collapse">
                           <thead>
-                            <tr className="border-b border-slate-800 bg-slate-900/80 text-[10.5px] uppercase font-semibold tracking-wider text-slate-400">
+                            <tr className="border-b border-slate-800 bg-slate-900/80 text-xs uppercase font-semibold tracking-wider text-slate-400">
                               <th className="py-2.5 px-3">Milestone / Cycle</th>
                               <th className="py-2.5 px-3 text-center">Actual Gap</th>
                               <th className="py-2.5 px-3 text-center">Projected Gap</th>
@@ -5300,12 +5300,12 @@ export const ComplianceGapVisualization: React.FC = () => {
                                     <div className="flex items-center gap-1.5">
                                       <span className="font-bold text-white">{m.dateLabel}</span>
                                       {m.isCurrent && (
-                                        <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                                        <span className="px-1.5 py-0.2 rounded text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                                           Live
                                         </span>
                                       )}
                                     </div>
-                                    <div className="text-[10.5px] text-slate-400 truncate max-w-xs">{m.milestone}</div>
+                                    <div className="text-xs text-slate-400 truncate max-w-xs">{m.milestone}</div>
                                   </td>
                                   <td className="py-2.5 px-3 text-center">
                                     <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-rose-950/60 text-rose-300 border border-rose-500/40">
@@ -5319,7 +5319,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                                   </td>
                                   <td className="py-2.5 px-3 min-w-[150px]">
                                     <div className="space-y-1">
-                                      <div className="flex items-center gap-1.5 text-[9.5px]">
+                                      <div className="flex items-center gap-1.5 text-xs">
                                         <span className="w-12 text-rose-400 font-mono">Act:</span>
                                         <div className="flex-1 bg-slate-800 rounded-full h-1.5 overflow-hidden">
                                           <div
@@ -5329,7 +5329,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                                         </div>
                                         <span className="font-mono text-slate-300 w-6 text-right">{m.actual}</span>
                                       </div>
-                                      <div className="flex items-center gap-1.5 text-[9.5px]">
+                                      <div className="flex items-center gap-1.5 text-xs">
                                         <span className="w-12 text-sky-400 font-mono">Proj:</span>
                                         <div className="flex-1 bg-slate-800 rounded-full h-1.5 overflow-hidden">
                                           <div
@@ -5353,7 +5353,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                                     </span>
                                   </td>
                                   <td className="py-2.5 px-3 text-center">
-                                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                                    <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                                       m.status === 'AHEAD'
                                         ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
                                         : m.status === 'LAGGING'
@@ -5370,7 +5370,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                                         e.stopPropagation();
                                         setSelectedSnapshotPeriod(m.period);
                                       }}
-                                      className="px-2 py-1 rounded text-[10px] font-semibold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition-colors inline-flex items-center gap-1 cursor-pointer"
+                                      className="px-2 py-1 rounded text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition-colors inline-flex items-center gap-1 cursor-pointer"
                                     >
                                       <span>Inspect</span>
                                       <ArrowRight className="w-2.5 h-2.5" />
@@ -5403,10 +5403,10 @@ export const ComplianceGapVisualization: React.FC = () => {
                           <h4 className="text-sm font-bold text-white tracking-tight flex items-center gap-1.5">
                             <span>Regulatory Velocity &amp; Requirement Influx Engine</span>
                           </h4>
-                          <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                          <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
                             Pace Ratio: {regulatoryVelocityStats.overallVelocityRatio}x Absorption
                           </span>
-                          <span className={`px-2 py-0.5 rounded text-[10px] font-semibold uppercase ${
+                          <span className={`px-2 py-0.5 rounded text-xs font-semibold uppercase ${
                             regulatoryVelocityStats.velocityHealth === 'EXPANDING_LEAD'
                               ? 'bg-emerald-950 text-emerald-300 border border-emerald-800/60'
                               : regulatoryVelocityStats.velocityHealth === 'STABLE_ABSORPTION'
@@ -5416,7 +5416,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                             {regulatoryVelocityStats.velocityHealthLabel}
                           </span>
                         </div>
-                        <p className="text-[11px] text-slate-400">
+                        <p className="text-xs text-slate-400">
                           Longitudinal comparison of compliance improvement velocity (remediated controls) against volume of new regulatory requirements published across MAS TRM, Notice 655, and ISO 27001
                         </p>
                       </div>
@@ -5426,7 +5426,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setShowVelocityEngineCard(!showVelocityEngineCard)}
-                        className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-950/80 hover:bg-amber-900 text-amber-300 border border-amber-500/40 transition-colors flex items-center gap-1 cursor-pointer"
+                        className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-950/80 hover:bg-amber-900 text-amber-300 border border-amber-500/40 transition-colors flex items-center gap-1 cursor-pointer"
                       >
                         <Scale className="w-3 h-3" />
                         <span>{showVelocityEngineCard ? 'Hide Velocity Matrix' : 'View Velocity Matrix'}</span>
@@ -5440,7 +5440,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                     {/* 1: Rate of Compliance Improvement */}
                     <div className="bg-slate-950/70 border border-cyan-500/30 rounded-xl p-3 space-y-1.5 relative overflow-hidden">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] uppercase font-bold text-cyan-400 tracking-wider">
+                        <span className="text-xs uppercase font-bold text-cyan-400 tracking-wider">
                           Improvement Rate
                         </span>
                         <TrendingUp className="w-3.5 h-3.5 text-cyan-400" />
@@ -5448,7 +5448,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                       <div className="text-lg font-bold font-mono text-cyan-300 tracking-tight">
                         ~{regulatoryVelocityStats.averageImprovementRatePerMonth} / Mo
                       </div>
-                      <div className="text-[11px] text-slate-400 flex items-center justify-between">
+                      <div className="text-xs text-slate-400 flex items-center justify-between">
                         <span>Cumulative Remediated:</span>
                         <span className="font-mono font-bold text-cyan-400">{regulatoryVelocityStats.totalImprovementsRemediated} items</span>
                       </div>
@@ -5457,7 +5457,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                     {/* 2: Regulatory Requirements Released */}
                     <div className="bg-slate-950/70 border border-amber-500/30 rounded-xl p-3 space-y-1.5 relative overflow-hidden">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] uppercase font-bold text-amber-400 tracking-wider">
+                        <span className="text-xs uppercase font-bold text-amber-400 tracking-wider">
                           New Reqs Released
                         </span>
                         <FileText className="w-3.5 h-3.5 text-amber-400" />
@@ -5465,7 +5465,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                       <div className="text-lg font-bold font-mono text-amber-300 tracking-tight">
                         ~{regulatoryVelocityStats.averageNewRequirementsRatePerMonth} / Mo
                       </div>
-                      <div className="text-[11px] text-slate-400 flex items-center justify-between">
+                      <div className="text-xs text-slate-400 flex items-center justify-between">
                         <span>Total Published:</span>
                         <span className="font-mono font-bold text-amber-400">{regulatoryVelocityStats.totalRequirementsReleased} mandates</span>
                       </div>
@@ -5474,7 +5474,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                     {/* 3: Net Velocity Spread */}
                     <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-3 space-y-1.5">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] uppercase font-bold text-yellow-400 tracking-wider">
+                        <span className="text-xs uppercase font-bold text-yellow-400 tracking-wider">
                           Net Velocity Spread
                         </span>
                         <Activity className="w-3.5 h-3.5 text-yellow-400" />
@@ -5483,7 +5483,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                         <span>{regulatoryVelocityStats.netSpread > 0 ? `+${regulatoryVelocityStats.netSpread}` : regulatoryVelocityStats.netSpread}</span>
                         <span className="text-xs text-slate-400 font-sans font-normal">net margin</span>
                       </div>
-                      <div className="text-[11px] text-slate-400 flex items-center justify-between">
+                      <div className="text-xs text-slate-400 flex items-center justify-between">
                         <span>Absorption Ratio:</span>
                         <span className={`font-mono font-bold ${
                           regulatoryVelocityStats.overallVelocityRatio >= 1 ? 'text-emerald-400' : 'text-rose-400'
@@ -5496,7 +5496,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                     {/* 4: Absorption Posture & Health */}
                     <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-3 space-y-1.5">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] uppercase font-bold text-emerald-400 tracking-wider">
+                        <span className="text-xs uppercase font-bold text-emerald-400 tracking-wider">
                           Absorption Posture
                         </span>
                         <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
@@ -5505,7 +5505,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                         <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                         <span>{regulatoryVelocityStats.velocityHealth === 'EXPANDING_LEAD' ? 'Ahead of Mandates' : 'Absorbing Surge'}</span>
                       </div>
-                      <div className="text-[10.5px] text-slate-400 leading-tight">
+                      <div className="text-xs text-slate-400 leading-tight">
                         {regulatoryVelocityStats.summaryInsight}
                       </div>
                     </div>
@@ -5519,7 +5519,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                           <BarChart3 className="w-3.5 h-3.5 text-amber-400" />
                           Period Breakdown: Improvement Velocity vs New Requirements Released
                         </span>
-                        <span className="text-[10.5px] text-slate-400">
+                        <span className="text-xs text-slate-400">
                           Click any row to drill into published circulars &amp; executed remediations
                         </span>
                       </div>
@@ -5527,7 +5527,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                       <div className="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/60">
                         <table className="w-full text-left text-xs border-collapse">
                           <thead>
-                            <tr className="border-b border-slate-800 bg-slate-900/80 text-[10.5px] uppercase font-semibold tracking-wider text-slate-400">
+                            <tr className="border-b border-slate-800 bg-slate-900/80 text-xs uppercase font-semibold tracking-wider text-slate-400">
                               <th className="py-2.5 px-3">Milestone / Period</th>
                               <th className="py-2.5 px-3 text-center">Improvement Rate</th>
                               <th className="py-2.5 px-3 text-center">New Reqs Released</th>
@@ -5563,11 +5563,11 @@ export const ComplianceGapVisualization: React.FC = () => {
                                   <td className="py-2.5 px-3">
                                     <div className="flex items-center gap-1.5">
                                       <span className="font-bold text-white">{p.dateLabel}</span>
-                                      <span className="text-[10px] text-slate-400 font-normal">({p.period})</span>
+                                      <span className="text-xs text-slate-400 font-normal">({p.period})</span>
                                     </div>
-                                    <div className="text-[10.5px] text-slate-400 flex items-center gap-1 mt-0.5">
+                                    <div className="text-xs text-slate-400 flex items-center gap-1 mt-0.5">
                                       {p.releasedRequirements.slice(0, 1).map((rel, idx) => (
-                                        <span key={idx} className="truncate text-amber-300/80 font-mono text-[9.5px]">
+                                        <span key={idx} className="truncate text-amber-300/80 font-mono text-xs">
                                           {rel.authority}: {rel.circularRef}
                                         </span>
                                       ))}
@@ -5585,7 +5585,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                                   </td>
                                   <td className="py-2.5 px-3 min-w-[140px]">
                                     <div className="space-y-1">
-                                      <div className="flex items-center justify-between text-[9px] text-slate-400">
+                                      <div className="flex items-center justify-between text-xs text-slate-400">
                                         <span className="text-cyan-400">Imp: {p.improvementRate}</span>
                                         <span className="text-amber-400">Req: {p.newRequirementsVolume}</span>
                                       </div>
@@ -5615,7 +5615,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                                     </span>
                                   </td>
                                   <td className="py-2.5 px-3 text-center">
-                                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                                    <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                                       p.velocityStatus === 'OUTPACING'
                                         ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
                                         : p.velocityStatus === 'LAGGING'
@@ -5633,7 +5633,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                                         setSelectedVelocityPeriod(p.period);
                                         setShowVelocityDetailsModal(true);
                                       }}
-                                      className="px-2 py-1 rounded text-[10px] font-semibold bg-amber-950/80 hover:bg-amber-900 text-amber-300 border border-amber-500/40 transition-colors inline-flex items-center gap-1 cursor-pointer"
+                                      className="px-2 py-1 rounded text-xs font-semibold bg-amber-950/80 hover:bg-amber-900 text-amber-300 border border-amber-500/40 transition-colors inline-flex items-center gap-1 cursor-pointer"
                                     >
                                       <span>Inspect Releases</span>
                                       <ArrowRight className="w-2.5 h-2.5" />
@@ -5724,17 +5724,17 @@ export const ComplianceGapVisualization: React.FC = () => {
                                   {data.period}
                                 </span>
                                 {data.isCurrent && (
-                                  <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                                  <span className="px-1.5 py-0.2 rounded text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                                     Live State
                                   </span>
                                 )}
                                 {data.isProjected && !data.isLinearCompletionPoint && (
-                                  <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                                  <span className="px-1.5 py-0.2 rounded text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
                                     Projected
                                   </span>
                                 )}
                                 {data.isLinearCompletionPoint && (
-                                  <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/40">
+                                  <span className="px-1.5 py-0.2 rounded text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-500/40">
                                     Zero-Gap Target
                                   </span>
                                 )}
@@ -5812,12 +5812,12 @@ export const ComplianceGapVisualization: React.FC = () => {
                                 {/* Side-by-Side Comparison Callout in Tooltip */}
                                 {showSideBySideComparison && data.actualGap !== undefined && data.projectedGap !== undefined && (
                                   <div className="pt-2 border-t border-indigo-900/60 bg-indigo-950/40 -mx-3.5 px-3.5 py-2 space-y-1.5 border-y border-indigo-500/30">
-                                    <div className="flex items-center justify-between text-[11px] font-bold text-indigo-300">
+                                    <div className="flex items-center justify-between text-xs font-bold text-indigo-300">
                                       <span className="flex items-center gap-1">
                                         <ArrowLeftRight className="w-3.5 h-3.5 text-indigo-400" />
                                         Side-by-Side Gap Analysis
                                       </span>
-                                      <span className={`px-1.5 py-0.2 rounded text-[9px] font-bold ${
+                                      <span className={`px-1.5 py-0.2 rounded text-xs font-bold ${
                                         data.gapVariance < -0.2
                                           ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
                                           : data.gapVariance > 0.2
@@ -5829,15 +5829,15 @@ export const ComplianceGapVisualization: React.FC = () => {
                                     </div>
                                     <div className="grid grid-cols-2 gap-1.5 text-center font-mono">
                                       <div className="bg-rose-950/40 border border-rose-500/30 rounded p-1">
-                                        <span className="text-[9px] text-rose-300 block font-sans">Actual Gap</span>
+                                        <span className="text-xs text-rose-300 block font-sans">Actual Gap</span>
                                         <span className="text-xs font-bold text-rose-400">{data.actualGap != null ? data.actualGap : '0'}</span>
                                       </div>
                                       <div className="bg-sky-950/40 border border-sky-500/30 rounded p-1">
-                                        <span className="text-[9px] text-sky-300 block font-sans">Projected Gap</span>
+                                        <span className="text-xs text-sky-300 block font-sans">Projected Gap</span>
                                         <span className="text-xs font-bold text-sky-300">{data.projectedGap != null ? data.projectedGap : '0'}</span>
                                       </div>
                                     </div>
-                                    <div className="flex items-center justify-between text-[10px] text-slate-300 pt-0.5">
+                                    <div className="flex items-center justify-between text-xs text-slate-300 pt-0.5">
                                       <span className="text-slate-400">Variance Delta (Δ):</span>
                                       <span className={`font-mono font-bold ${
                                         data.gapVariance < 0 ? 'text-emerald-400' : data.gapVariance > 0 ? 'text-rose-400' : 'text-slate-300'
@@ -5851,12 +5851,12 @@ export const ComplianceGapVisualization: React.FC = () => {
                                 {/* Regulatory Velocity Callout in Tooltip */}
                                 {showRegulatoryVelocity && (data.improvementRate !== undefined || data.newRequirementsVolume !== undefined) && (
                                   <div className="pt-2 border-t border-amber-900/60 bg-amber-950/40 -mx-3.5 px-3.5 py-2 space-y-1.5 border-y border-amber-500/30">
-                                    <div className="flex items-center justify-between text-[11px] font-bold text-amber-300">
+                                    <div className="flex items-center justify-between text-xs font-bold text-amber-300">
                                       <span className="flex items-center gap-1">
                                         <Zap className="w-3.5 h-3.5 text-amber-400" />
                                         Regulatory Velocity
                                       </span>
-                                      <span className={`px-1.5 py-0.2 rounded text-[9px] font-bold ${
+                                      <span className={`px-1.5 py-0.2 rounded text-xs font-bold ${
                                         data.velocityStatus === 'OUTPACING'
                                           ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
                                           : data.velocityStatus === 'LAGGING'
@@ -5868,15 +5868,15 @@ export const ComplianceGapVisualization: React.FC = () => {
                                     </div>
                                     <div className="grid grid-cols-2 gap-1.5 text-center font-mono">
                                       <div className="bg-cyan-950/40 border border-cyan-500/30 rounded p-1">
-                                        <span className="text-[9px] text-cyan-300 block font-sans">Improvement Rate</span>
+                                        <span className="text-xs text-cyan-300 block font-sans">Improvement Rate</span>
                                         <span className="text-xs font-bold text-cyan-300">+{data.improvementRate || 0} / mo</span>
                                       </div>
                                       <div className="bg-amber-950/40 border border-amber-500/30 rounded p-1">
-                                        <span className="text-[9px] text-amber-300 block font-sans">New Reqs Released</span>
+                                        <span className="text-xs text-amber-300 block font-sans">New Reqs Released</span>
                                         <span className="text-xs font-bold text-amber-300">+{data.newRequirementsVolume || 0} reqs</span>
                                       </div>
                                     </div>
-                                    <div className="flex items-center justify-between text-[10px] text-slate-300 pt-0.5">
+                                    <div className="flex items-center justify-between text-xs text-slate-300 pt-0.5">
                                       <span className="text-slate-400">Net Velocity Spread:</span>
                                       <span className={`font-mono font-bold ${
                                         (data.netVelocitySpread || 0) > 0 ? 'text-emerald-400' : (data.netVelocitySpread || 0) < 0 ? 'text-rose-400' : 'text-slate-300'
@@ -5885,12 +5885,12 @@ export const ComplianceGapVisualization: React.FC = () => {
                                       </span>
                                     </div>
                                     {data.releasedRequirementsDetails && data.releasedRequirementsDetails.length > 0 && (
-                                      <div className="pt-1 text-[9.5px] text-amber-200/90 leading-tight">
+                                      <div className="pt-1 text-xs text-amber-200/90 leading-tight">
                                         <span className="text-amber-400 font-semibold">{data.releasedRequirementsDetails.length} New Mandate(s):</span>{' '}
                                         {data.releasedRequirementsDetails.map((r: any) => `${r.authority} ${r.circularRef}`).join(', ')}
                                       </div>
                                     )}
-                                    <div className="pt-1 text-[9px] text-amber-300/80 font-medium flex items-center gap-1 cursor-pointer">
+                                    <div className="pt-1 text-xs text-amber-300/80 font-medium flex items-center gap-1 cursor-pointer">
                                       <Zap className="w-2.5 h-2.5 text-amber-400" />
                                       <span>Click bar or marker to inspect regulatory requirements</span>
                                     </div>
@@ -5902,15 +5902,15 @@ export const ComplianceGapVisualization: React.FC = () => {
                               {data.isLinearCompletionPoint && linearRegressionModel && (
                                 <div className="pt-2 border-t border-sky-900/60 bg-sky-950/40 -mx-3.5 -mb-1 px-3.5 py-2 rounded-b-xl border border-sky-500/30 space-y-1">
                                   <div className="flex items-center justify-between gap-1">
-                                    <span className="flex items-center gap-1 font-bold text-sky-300 text-[11px]">
+                                    <span className="flex items-center gap-1 font-bold text-sky-300 text-xs">
                                       <Target className="w-3.5 h-3.5 text-sky-400" />
                                       Zero-Gap Compliance Target
                                     </span>
-                                    <span className="px-1.5 py-0.2 rounded text-[9.5px] font-bold bg-sky-500 text-white shadow-sm">
+                                    <span className="px-1.5 py-0.2 rounded text-xs font-bold bg-sky-500 text-white shadow-sm">
                                       0 Gaps
                                     </span>
                                   </div>
-                                  <p className="text-[10px] text-sky-200/90 leading-tight">
+                                  <p className="text-xs text-sky-200/90 leading-tight">
                                     Empirical projected completion date: {linearRegressionModel.projectedZeroGapDateFull} ({linearRegressionModel.daysRemainingToZero} days remaining).
                                   </p>
                                 </div>
@@ -5921,7 +5921,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                                 <div className="pt-2 border-t border-slate-800 space-y-1">
                                   <div className="flex items-center justify-between gap-1.5">
                                     <span
-                                      className="px-1.5 py-0.5 rounded text-[9.5px] font-bold uppercase tracking-wider"
+                                      className="px-1.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider"
                                       style={{
                                         backgroundColor: `${data.eventAnnotation.badgeColor}25`,
                                         color: data.eventAnnotation.badgeColor,
@@ -5930,17 +5930,17 @@ export const ComplianceGapVisualization: React.FC = () => {
                                     >
                                       {data.eventAnnotation.eventTitle}
                                     </span>
-                                    <span className="text-[10px] font-semibold text-emerald-400">
+                                    <span className="text-xs font-semibold text-emerald-400">
                                       {data.eventAnnotation.impactText}
                                     </span>
                                   </div>
                                   {data.eventAnnotation.eventSubtext && (
-                                    <div className="text-[11px] font-medium text-slate-200">
+                                    <div className="text-xs font-medium text-slate-200">
                                       {data.eventAnnotation.eventSubtext}
                                     </div>
                                   )}
                                   {data.eventAnnotation.detailedNotes && (
-                                    <div className="text-[10px] text-slate-400 leading-relaxed">
+                                    <div className="text-xs text-slate-400 leading-relaxed">
                                       {data.eventAnnotation.detailedNotes}
                                     </div>
                                   )}
@@ -5951,18 +5951,18 @@ export const ComplianceGapVisualization: React.FC = () => {
                               {data.spikeAnomaly && (
                                 <div className="pt-2 border-t border-rose-900/60 bg-rose-950/40 -mx-3.5 -mb-1 px-3.5 py-2 rounded-b-xl border border-rose-500/30 space-y-1.5">
                                   <div className="flex items-center justify-between gap-1">
-                                    <span className="flex items-center gap-1 font-bold text-rose-300 text-[11px]">
+                                    <span className="flex items-center gap-1 font-bold text-rose-300 text-xs">
                                       <ShieldAlert className="w-3.5 h-3.5 text-rose-400" />
                                       Anomaly Spike Detected
                                     </span>
-                                    <span className="px-1.5 py-0.2 rounded text-[9.5px] font-bold bg-rose-500 text-white shadow-sm">
+                                    <span className="px-1.5 py-0.2 rounded text-xs font-bold bg-rose-500 text-white shadow-sm">
                                       +{data.spikeAnomaly.gapIncrease} Gaps (+{data.spikeAnomaly.percentageSpike}%)
                                     </span>
                                   </div>
-                                  <p className="text-[10px] text-rose-200/90 leading-tight">
+                                  <p className="text-xs text-rose-200/90 leading-tight">
                                     {data.spikeAnomaly.triggerEventTitle}
                                   </p>
-                                  <div className="text-[9.5px] text-rose-300/80 font-medium flex items-center gap-1 pt-0.5">
+                                  <div className="text-xs text-rose-300/80 font-medium flex items-center gap-1 pt-0.5">
                                     <AlertTriangle className="w-3 h-3 text-amber-400 shrink-0" />
                                     Click marker to drill down into {data.spikeAnomaly.incurredRequirements.length} audit findings
                                   </div>
@@ -5970,13 +5970,13 @@ export const ComplianceGapVisualization: React.FC = () => {
                               )}
 
                               {data.milestone && !data.eventAnnotation && !data.spikeAnomaly && (
-                                <div className="pt-1.5 border-t border-slate-800 text-[11px] text-amber-300/90 flex items-center gap-1">
+                                <div className="pt-1.5 border-t border-slate-800 text-xs text-amber-300/90 flex items-center gap-1">
                                   <Sparkles className="w-3 h-3 text-amber-400 shrink-0" />
                                   <span>{data.milestone}</span>
                                 </div>
                               )}
 
-                              <div className="pt-1 border-t border-slate-800/80 text-[10px] text-sky-400 flex items-center gap-1">
+                              <div className="pt-1 border-t border-slate-800/80 text-xs text-sky-400 flex items-center gap-1">
                                 <History className="w-3 h-3 shrink-0" />
                                 <span>Click to inspect EvidenceVault at this time</span>
                               </div>
@@ -6760,7 +6760,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                         <div className="space-y-1">
                           <div className="flex items-center gap-1.5 flex-wrap">
                             <span
-                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider"
+                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold uppercase tracking-wider"
                               style={{
                                 backgroundColor: `${ann.badgeColor}25`,
                                 color: ann.badgeColor,
@@ -6771,12 +6771,12 @@ export const ComplianceGapVisualization: React.FC = () => {
                               {ann.category}: {ann.eventTitle}
                             </span>
                             {pt.isCurrent && (
-                              <span className="px-1.5 py-0.2 rounded text-[9.5px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                              <span className="px-1.5 py-0.2 rounded text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                                 Live State
                               </span>
                             )}
                             {pt.isProjected && (
-                              <span className="px-1.5 py-0.2 rounded text-[9.5px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                              <span className="px-1.5 py-0.2 rounded text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
                                 Target Projection
                               </span>
                             )}
@@ -6786,11 +6786,11 @@ export const ComplianceGapVisualization: React.FC = () => {
                           </h4>
                         </div>
                         <div className="text-right shrink-0">
-                          <div className="text-[11px] font-mono font-bold text-sky-300 flex items-center justify-end gap-1">
+                          <div className="text-xs font-mono font-bold text-sky-300 flex items-center justify-end gap-1">
                             <Clock className="w-3 h-3 text-sky-400" />
                             {pt.period}
                           </div>
-                          <div className="text-[10px] text-slate-400 font-mono flex items-center justify-end gap-1 mt-0.5">
+                          <div className="text-xs text-slate-400 font-mono flex items-center justify-end gap-1 mt-0.5">
                             <Calendar className="w-2.5 h-2.5 text-slate-500" />
                             {pt.timestamp}
                           </div>
@@ -6800,11 +6800,11 @@ export const ComplianceGapVisualization: React.FC = () => {
                       {/* Impact & Requirement Reduction Callout */}
                       <div className="bg-slate-900/90 rounded-lg p-2.5 border border-slate-800/90 space-y-1.5">
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold flex items-center gap-1">
+                          <span className="text-xs uppercase tracking-wider text-slate-400 font-semibold flex items-center gap-1">
                             <TrendingDown className="w-3.5 h-3.5 text-rose-400" />
                             Requirement Reduction:
                           </span>
-                          <span className="text-[11px] font-bold text-emerald-400 font-mono">
+                          <span className="text-xs font-bold text-emerald-400 font-mono">
                             {ann.impactText}
                           </span>
                         </div>
@@ -6812,19 +6812,19 @@ export const ComplianceGapVisualization: React.FC = () => {
                         {/* Snapshot Metrics at this Specific Milestone Date */}
                         <div className="grid grid-cols-4 gap-1.5 pt-1 border-t border-slate-800/70 text-center">
                           <div className="bg-rose-950/40 border border-rose-500/30 rounded px-1.5 py-1">
-                            <span className="text-[9px] text-rose-300 block font-medium">Deficiencies</span>
+                            <span className="text-xs text-rose-300 block font-medium">Deficiencies</span>
                             <span className="text-xs font-bold text-rose-400 font-mono">{pt.deficient}</span>
                           </div>
                           <div className="bg-amber-950/40 border border-amber-500/30 rounded px-1.5 py-1">
-                            <span className="text-[9px] text-amber-300 block font-medium">Pending</span>
+                            <span className="text-xs text-amber-300 block font-medium">Pending</span>
                             <span className="text-xs font-bold text-amber-400 font-mono">{pt.pendingEvidence}</span>
                           </div>
                           <div className="bg-emerald-950/40 border border-emerald-500/30 rounded px-1.5 py-1">
-                            <span className="text-[9px] text-emerald-300 block font-medium">Compliant</span>
+                            <span className="text-xs text-emerald-300 block font-medium">Compliant</span>
                             <span className="text-xs font-bold text-emerald-400 font-mono">{pt.compliant}</span>
                           </div>
                           <div className="bg-sky-950/40 border border-sky-500/30 rounded px-1.5 py-1">
-                            <span className="text-[9px] text-sky-300 block font-medium">Readiness</span>
+                            <span className="text-xs text-sky-300 block font-medium">Readiness</span>
                             <span className="text-xs font-bold text-sky-400 font-mono">{pt.overallReadiness}%</span>
                           </div>
                         </div>
@@ -6832,35 +6832,35 @@ export const ComplianceGapVisualization: React.FC = () => {
 
                       {/* Full Event Description & Detailed Context */}
                       <div className="space-y-1">
-                        <div className="text-[10px] uppercase tracking-wider text-slate-400 font-bold flex items-center gap-1">
+                        <div className="text-xs uppercase tracking-wider text-slate-400 font-bold flex items-center gap-1">
                           <Sparkles className="w-3 h-3 text-amber-400" />
                           Full Milestone Description:
                         </div>
-                        <p className="text-[11px] text-slate-300 leading-relaxed font-normal bg-slate-900/60 p-2.5 rounded-lg border border-slate-800/70">
+                        <p className="text-xs text-slate-300 leading-relaxed font-normal bg-slate-900/60 p-2.5 rounded-lg border border-slate-800/70">
                           {ann.detailedNotes || pt.snapshotDescription}
                         </p>
                       </div>
 
                       {/* Audit Stage & Historical Scope */}
                       {pt.auditStage && (
-                        <div className="flex items-center justify-between text-[10px] text-slate-400 pt-0.5">
+                        <div className="flex items-center justify-between text-xs text-slate-400 pt-0.5">
                           <span className="flex items-center gap-1 text-slate-400">
                             <Tag className="w-3 h-3 text-slate-500" />
                             Audit Stage: <strong className="text-slate-300 font-medium">{pt.auditStage}</strong>
                           </span>
-                          <span className="text-amber-400/90 font-mono text-[9.5px]">
+                          <span className="text-amber-400/90 font-mono text-xs">
                             MAS Target: ≤ {pt.target} Gaps
                           </span>
                         </div>
                       )}
 
                       {/* Interactive Time-Travel Call to Action */}
-                      <div className="pt-2 border-t border-slate-800 text-[10px] text-sky-400 flex items-center justify-between font-medium">
+                      <div className="pt-2 border-t border-slate-800 text-xs text-sky-400 flex items-center justify-between font-medium">
                         <span className="flex items-center gap-1">
                           <History className="w-3.5 h-3.5 text-sky-400" />
                           Click marker to filter EvidenceVault to this time
                         </span>
-                        <span className="text-[9px] px-1.5 py-0.2 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30 font-semibold">
+                        <span className="text-xs px-1.5 py-0.2 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30 font-semibold">
                           Click to Inspect
                         </span>
                       </div>
@@ -6876,11 +6876,11 @@ export const ComplianceGapVisualization: React.FC = () => {
                     <div className="flex items-center gap-1.5 text-xs text-slate-300">
                       <Bookmark className="w-4 h-4 text-sky-400" />
                       <span className="font-semibold text-white">Key Event Annotations & Fluctuation Drivers:</span>
-                      <span className="text-slate-400 hidden sm:inline text-[11px]">
+                      <span className="text-slate-400 hidden sm:inline text-xs">
                         Visual context explaining compliance drops, spikes, and milestones on the trend chart
                       </span>
                     </div>
-                    <div className="flex items-center gap-2 text-[10.5px]">
+                    <div className="flex items-center gap-2 text-xs">
                       <span className="flex items-center gap-1 text-sky-300">
                         <span className="w-2 h-2 rounded-full bg-sky-400 inline-block" />
                         Policy Updated
@@ -6922,7 +6922,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                           >
                             <div className="flex items-center justify-between gap-1 mb-1">
                               <span
-                                className="px-1.5 py-0.5 rounded text-[9.5px] font-bold uppercase tracking-wider"
+                                className="px-1.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider"
                                 style={{
                                   backgroundColor: `${ann.badgeColor}22`,
                                   color: ann.badgeColor,
@@ -6931,10 +6931,10 @@ export const ComplianceGapVisualization: React.FC = () => {
                               >
                                 {ann.eventTitle}
                               </span>
-                              <span className="text-[10px] font-mono font-medium text-slate-400">{p.dateLabel}</span>
+                              <span className="text-xs font-mono font-medium text-slate-400">{p.dateLabel}</span>
                             </div>
                             <div
-                              className={`text-[10.5px] font-bold font-mono ${
+                              className={`text-xs font-bold font-mono ${
                                 isSpike
                                   ? 'text-rose-400'
                                   : isReduction
@@ -6944,7 +6944,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                             >
                               {ann.impactText}
                             </div>
-                            <div className="text-[10px] text-slate-400 truncate mt-0.5" title={ann.eventSubtext || ann.detailedNotes}>
+                            <div className="text-xs text-slate-400 truncate mt-0.5" title={ann.eventSubtext || ann.detailedNotes}>
                               {ann.eventSubtext || ann.detailedNotes}
                             </div>
                           </button>
@@ -6960,7 +6960,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                   <div className="flex items-center gap-1.5 text-xs text-slate-300">
                     <History className="w-4 h-4 text-sky-400" />
                     <span className="font-semibold text-white">Retrospective Timeline Scrubber:</span>
-                    <span className="text-slate-400 hidden sm:inline text-[11px]">
+                    <span className="text-slate-400 hidden sm:inline text-xs">
                       Click any point or milestone to inspect the exact EvidenceVault requirements at that date
                     </span>
                   </div>
@@ -6988,11 +6988,11 @@ export const ComplianceGapVisualization: React.FC = () => {
                         }`}
                       >
                         <div className="flex items-center justify-between">
-                          <span className={`text-[11px] font-bold ${isSelected ? 'text-sky-300' : 'text-slate-300'}`}>
+                          <span className={`text-xs font-bold ${isSelected ? 'text-sky-300' : 'text-slate-300'}`}>
                             {pt.dateLabel}
                           </span>
                           <span
-                            className={`px-1.5 py-0.2 rounded text-[9px] font-mono font-bold ${
+                            className={`px-1.5 py-0.2 rounded text-xs font-mono font-bold ${
                               pt.isLinearCompletionPoint
                                 ? 'bg-sky-500/20 text-sky-300 border border-sky-500/30'
                                 : pt.deficient > 6
@@ -7005,13 +7005,13 @@ export const ComplianceGapVisualization: React.FC = () => {
                             {pt.isLinearCompletionPoint ? '0 gaps (Proj)' : `${pt.deficient} gaps`}
                           </span>
                         </div>
-                        <div className="text-[10px] text-slate-400 truncate mt-1" title={pt.milestone || pt.period}>
+                        <div className="text-xs text-slate-400 truncate mt-1" title={pt.milestone || pt.period}>
                           {pt.milestone || pt.period}
                         </div>
                         {pt.eventAnnotation && (
                           <div className="mt-1 flex items-center gap-1">
                             <span
-                              className="px-1.5 py-0.2 rounded text-[8.5px] font-bold truncate max-w-full"
+                              className="px-1.5 py-0.2 rounded text-xs font-bold truncate max-w-full"
                               style={{
                                 backgroundColor: `${pt.eventAnnotation.badgeColor}20`,
                                 color: pt.eventAnnotation.badgeColor,
@@ -7030,7 +7030,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                                 e.stopPropagation();
                                 setSelectedAnomaly(pt.spikeAnomaly);
                               }}
-                              className="px-1.5 py-0.2 rounded text-[8.5px] font-bold bg-rose-950 text-rose-200 border border-rose-500/60 inline-flex items-center gap-1 hover:bg-rose-900 cursor-pointer transition-colors shadow-sm"
+                              className="px-1.5 py-0.2 rounded text-xs font-bold bg-rose-950 text-rose-200 border border-rose-500/60 inline-flex items-center gap-1 hover:bg-rose-900 cursor-pointer transition-colors shadow-sm"
                               title={`Audit Anomaly Spike: +${pt.spikeAnomaly.gapIncrease} Gaps`}
                             >
                               <span className="w-1.5 h-1.5 rounded-full bg-rose-400 animate-pulse" />
@@ -7039,7 +7039,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                           </div>
                         )}
                         {showSideBySideComparison && pt.actualGap !== undefined && pt.projectedGap !== undefined && (
-                          <div className="mt-1 pt-1 border-t border-indigo-900/40 flex items-center justify-between text-[8.5px] font-mono bg-indigo-950/30 -mx-1 px-1 rounded">
+                          <div className="mt-1 pt-1 border-t border-indigo-900/40 flex items-center justify-between text-xs font-mono bg-indigo-950/30 -mx-1 px-1 rounded">
                             <span className="text-rose-400" title="Actual Gap">A:{pt.actualGap}</span>
                             <span className="text-sky-400" title="Projected Gap">P:{pt.projectedGap}</span>
                             <span
@@ -7056,7 +7056,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                             </span>
                           </div>
                         )}
-                        <div className="flex items-center justify-between mt-1 pt-1 border-t border-slate-800/60 text-[9px]">
+                        <div className="flex items-center justify-between mt-1 pt-1 border-t border-slate-800/60 text-xs">
                           <span className="text-slate-400">{pt.overallReadiness}% ready</span>
                           {pt.isCurrent ? (
                             <span className="text-emerald-400 font-bold">Live</span>
@@ -7108,7 +7108,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                           {selectedSnapshot.snapshotDescription ||
                             `Reconstructing the state of compliance and EvidenceVault artifacts as of ${selectedSnapshot.period} (${selectedSnapshot.timestamp}).`}
                         </p>
-                        <div className="flex items-center gap-3 text-[11px] text-slate-400 mt-1.5 flex-wrap">
+                        <div className="flex items-center gap-3 text-xs text-slate-400 mt-1.5 flex-wrap">
                           <span className="flex items-center gap-1 font-mono text-slate-300">
                             <Calendar className="w-3.5 h-3.5 text-slate-400" />
                             Cut-off Date: {selectedSnapshot.timestamp}
@@ -7188,7 +7188,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                   {/* Summary Metric Ribbon for this Snapshot */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     <div className="bg-slate-950/60 border border-rose-500/30 rounded-xl p-3">
-                      <span className="text-[11px] uppercase tracking-wider font-bold text-rose-400 block">
+                      <span className="text-xs uppercase tracking-wider font-bold text-rose-400 block">
                         Missing Required Proof
                       </span>
                       <div className="flex items-baseline gap-1.5 mt-1">
@@ -7197,13 +7197,13 @@ export const ComplianceGapVisualization: React.FC = () => {
                         </span>
                         <span className="text-xs text-rose-400/80">artifacts missing</span>
                       </div>
-                      <span className="text-[10px] text-slate-400 mt-0.5 block">
+                      <span className="text-xs text-slate-400 mt-0.5 block">
                         Direct cause of Deficient rating at this snapshot
                       </span>
                     </div>
 
                     <div className="bg-slate-950/60 border border-emerald-500/30 rounded-xl p-3">
-                      <span className="text-[11px] uppercase tracking-wider font-bold text-emerald-400 block">
+                      <span className="text-xs uppercase tracking-wider font-bold text-emerald-400 block">
                         Satisfied in Vault
                       </span>
                       <div className="flex items-baseline gap-1.5 mt-1">
@@ -7212,13 +7212,13 @@ export const ComplianceGapVisualization: React.FC = () => {
                         </span>
                         <span className="text-xs text-emerald-400/80">verified before cut-off</span>
                       </div>
-                      <span className="text-[10px] text-slate-400 mt-0.5 block">
+                      <span className="text-xs text-slate-400 mt-0.5 block">
                         Certified with cryptographic SHA-256 hash
                       </span>
                     </div>
 
                     <div className="bg-slate-950/60 border border-amber-500/30 rounded-xl p-3">
-                      <span className="text-[11px] uppercase tracking-wider font-bold text-amber-400 block">
+                      <span className="text-xs uppercase tracking-wider font-bold text-amber-400 block">
                         Subsequent Remediations
                       </span>
                       <div className="flex items-baseline gap-1.5 mt-1">
@@ -7227,13 +7227,13 @@ export const ComplianceGapVisualization: React.FC = () => {
                         </span>
                         <span className="text-xs text-amber-400/80">resolved in later sprints</span>
                       </div>
-                      <span className="text-[10px] text-slate-400 mt-0.5 block">
+                      <span className="text-xs text-slate-400 mt-0.5 block">
                         Collected after {selectedSnapshot.dateLabel} to bridge gaps
                       </span>
                     </div>
 
                     <div className="bg-slate-950/60 border border-sky-500/30 rounded-xl p-3">
-                      <span className="text-[11px] uppercase tracking-wider font-bold text-sky-400 block">
+                      <span className="text-xs uppercase tracking-wider font-bold text-sky-400 block">
                         Total Framework Mandate
                       </span>
                       <div className="flex items-baseline gap-1.5 mt-1">
@@ -7242,7 +7242,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                         </span>
                         <span className="text-xs text-sky-400/80">MAS TRM requirements</span>
                       </div>
-                      <span className="text-[10px] text-slate-400 mt-0.5 block">
+                      <span className="text-xs text-slate-400 mt-0.5 block">
                         Active regulatory scope for MAS TRM
                       </span>
                     </div>
@@ -7263,7 +7263,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                         >
                           <AlertTriangle className="w-3.5 h-3.5" />
                           <span>Missing Required Proof (Gaps)</span>
-                          <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-black/30">
+                          <span className="px-1.5 py-0.2 rounded-full text-xs font-mono bg-black/30">
                             {retrospectiveAnalysis.summary.missingCount}
                           </span>
                         </button>
@@ -7278,7 +7278,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                         >
                           <FileText className="w-3.5 h-3.5" />
                           <span>All Mandated Artifacts</span>
-                          <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-black/30">
+                          <span className="px-1.5 py-0.2 rounded-full text-xs font-mono bg-black/30">
                             {retrospectiveAnalysis.summary.totalRequiredCount}
                           </span>
                         </button>
@@ -7293,7 +7293,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                         >
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           <span>Satisfied by {selectedSnapshot.dateLabel}</span>
-                          <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-black/30">
+                          <span className="px-1.5 py-0.2 rounded-full text-xs font-mono bg-black/30">
                             {retrospectiveAnalysis.summary.satisfiedCount}
                           </span>
                         </button>
@@ -7308,7 +7308,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                         >
                           <History className="w-3.5 h-3.5" />
                           <span>Subsequent Remediations</span>
-                          <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-black/30">
+                          <span className="px-1.5 py-0.2 rounded-full text-xs font-mono bg-black/30">
                             {retrospectiveAnalysis.summary.remediatedLaterCount}
                           </span>
                         </button>
@@ -7388,13 +7388,13 @@ export const ComplianceGapVisualization: React.FC = () => {
                               <div className="flex flex-col md:flex-row md:items-start justify-between gap-3">
                                 <div className="space-y-1.5 min-w-0 flex-1">
                                   <div className="flex items-center gap-2 flex-wrap">
-                                    <span className="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-slate-800 text-sky-300 border border-slate-700">
+                                    <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-slate-800 text-sky-300 border border-slate-700">
                                       {item.requirementCode}
                                     </span>
                                     <span className="text-xs font-semibold text-slate-300 truncate">
                                       {item.requirementTitle}
                                     </span>
-                                    <span className="text-[11px] text-slate-400">
+                                    <span className="text-xs text-slate-400">
                                       (Domain {item.domainNumber}: {item.domainName})
                                     </span>
                                   </div>
@@ -7402,7 +7402,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                                   <div className="flex items-center gap-2 text-xs font-medium text-white">
                                     <FileText className="w-3.5 h-3.5 text-sky-400 shrink-0" />
                                     <span className="font-semibold">{item.evidenceTitle}</span>
-                                    <span className="text-slate-400 font-mono text-[11px]">
+                                    <span className="text-slate-400 font-mono text-xs">
                                       [{item.suggestedFileName}]
                                     </span>
                                   </div>
@@ -7414,7 +7414,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                                     </p>
                                   )}
 
-                                  <div className="flex items-center gap-2 flex-wrap pt-1 text-[10px]">
+                                  <div className="flex items-center gap-2 flex-wrap pt-1 text-xs">
                                     <span className="text-slate-400">Department: <strong className="text-slate-200">{item.department}</strong></span>
                                     <span className="text-slate-600">•</span>
                                     <span className="text-slate-400">Risk Tier: </span>
@@ -7453,11 +7453,11 @@ export const ComplianceGapVisualization: React.FC = () => {
                                   {/* Mandatory Keywords / Safeguards */}
                                   {item.mandatorySafeguards && item.mandatorySafeguards.length > 0 && (
                                     <div className="flex items-center gap-1.5 flex-wrap pt-1">
-                                      <span className="text-[10px] text-slate-400 font-medium">Mandated Criteria:</span>
+                                      <span className="text-xs text-slate-400 font-medium">Mandated Criteria:</span>
                                       {item.mandatorySafeguards.map((kw, i) => (
                                         <span
                                           key={i}
-                                          className="px-1.5 py-0.2 rounded text-[10px] bg-slate-800/80 text-slate-300 border border-slate-700/80"
+                                          className="px-1.5 py-0.2 rounded text-xs bg-slate-800/80 text-slate-300 border border-slate-700/80"
                                         >
                                           {kw}
                                         </span>
@@ -7494,7 +7494,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                                           setSelectedRequirement(req);
                                           setDrillDownTab('REQUIREMENT_DETAILS');
                                         }}
-                                        className="px-2.5 py-1 rounded text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors"
+                                        className="px-2.5 py-1 rounded text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors"
                                       >
                                         Inspect MAS Req
                                       </button>
@@ -7508,7 +7508,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                                             handleQuickLinkEvidence(item.requirementCode, rec.topMatch);
                                           }
                                         }}
-                                        className="px-2.5 py-1 rounded text-[11px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition-all shadow-sm"
+                                        className="px-2.5 py-1 rounded text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition-all shadow-sm"
                                       >
                                         <Zap className="w-3 h-3 text-amber-300" />
                                         <span>Bridge Now</span>
@@ -7521,7 +7521,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                                           handleDrillDownToEvidenceVault(req);
                                         }
                                       }}
-                                      className="px-2.5 py-1 rounded text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-sky-400 border border-slate-700 transition-colors flex items-center gap-1"
+                                      className="px-2.5 py-1 rounded text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-sky-400 border border-slate-700 transition-colors flex items-center gap-1"
                                     >
                                       <span>Evidence Vault</span>
                                       <ArrowUpRight className="w-3 h-3" />
@@ -7547,13 +7547,13 @@ export const ComplianceGapVisualization: React.FC = () => {
                       <h4 className="text-xs font-bold text-white">
                         Interactive Retrospective Time Travel Available
                       </h4>
-                      <p className="text-[11px] text-slate-400 mt-0.5">
+                      <p className="text-xs text-slate-400 mt-0.5">
                         Click on any point or milestone along the Deficient Requirements Burndown chart above to filter the EvidenceVault to exactly what was required at that specific time.
                       </p>
                     </div>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
-                    <span className="text-[11px] text-slate-400 font-medium">Quick Jump:</span>
+                    <span className="text-xs text-slate-400 font-medium">Quick Jump:</span>
                     <button
                       onClick={() => setSelectedSnapshotPeriod('Oct 2025')}
                       className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-750 text-slate-300 border border-slate-700 transition-colors"
@@ -7668,7 +7668,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                               <span>High Risk Requirements:</span>
                               <span className="font-mono font-semibold text-amber-300">{data.highRiskReqs}</span>
                             </div>
-                            <p className="text-[10px] text-sky-400 pt-1 border-t border-slate-800">
+                            <p className="text-xs text-sky-400 pt-1 border-t border-slate-800">
                               Click bar to filter requirements list below &rarr;
                             </p>
                           </div>
@@ -7927,7 +7927,7 @@ export const ComplianceGapVisualization: React.FC = () => {
             <div className="space-y-0.5">
               <h3 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
                 <span>MAS Requirements & Findings Overlay Matrix</span>
-                <span className="text-[11px] text-slate-400 font-mono px-2 py-0.5 rounded bg-slate-800 border border-slate-700">
+                <span className="text-xs text-slate-400 font-mono px-2 py-0.5 rounded bg-slate-800 border border-slate-700">
                   {filteredRequirements.length} requirements
                 </span>
               </h3>
@@ -8043,7 +8043,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                           {req.requirementCode}
                         </span>
                         {req.criticalSystemsMandate && (
-                          <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/30 flex items-center gap-1">
+                          <span className="px-1.5 py-0.5 rounded text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/30 flex items-center gap-1">
                             <Server className="w-2.5 h-2.5" />
                             CIS
                           </span>
@@ -8053,16 +8053,16 @@ export const ComplianceGapVisualization: React.FC = () => {
 
                       {/* Risk Tier Badge */}
                       {isHighRisk ? (
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40 flex items-center gap-1 shrink-0">
+                        <span className="px-2 py-0.5 rounded text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40 flex items-center gap-1 shrink-0">
                           <Flame className="w-3 h-3 text-rose-400" />
                           HIGH RISK
                         </span>
                       ) : isMediumRisk ? (
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">
+                        <span className="px-2 py-0.5 rounded text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">
                           MEDIUM RISK
                         </span>
                       ) : (
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center gap-1 shrink-0">
+                        <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center gap-1 shrink-0">
                           <CheckCircle2 className="w-3 h-3 text-emerald-400" />
                           LOW RISK
                         </span>
@@ -8076,13 +8076,13 @@ export const ComplianceGapVisualization: React.FC = () => {
                     >
                       {req.title}
                     </h4>
-                    <p className="text-[11px] text-slate-400 line-clamp-2 mb-3">
+                    <p className="text-xs text-slate-400 line-clamp-2 mb-3">
                       {req.domainName}
                     </p>
 
                     {/* Readiness Score Progress Bar */}
                     <div className="space-y-1 mb-3">
-                      <div className="flex justify-between text-[11px]">
+                      <div className="flex justify-between text-xs">
                         <span className="text-slate-400">Readiness Score</span>
                         <span className={`font-mono font-bold ${
                           req.readinessScore >= 80 ? 'text-emerald-400' : req.readinessScore >= 60 ? 'text-amber-400' : 'text-rose-400'
@@ -8104,16 +8104,16 @@ export const ComplianceGapVisualization: React.FC = () => {
                     {reqRecommendation && (
                       <div className="mb-3 p-2.5 rounded-lg bg-indigo-950/50 border border-indigo-500/30 text-xs space-y-1.5 shadow-sm">
                         <div className="flex items-center justify-between">
-                          <span className="flex items-center gap-1 font-semibold text-indigo-300 text-[11px]">
+                          <span className="flex items-center gap-1 font-semibold text-indigo-300 text-xs">
                             <Sparkles className="w-3 h-3 text-amber-300" />
                             <span>Vault Bridge Recommendation</span>
                           </span>
                           {reqRecommendation.topMatch ? (
-                            <span className="text-[10px] font-mono font-bold text-emerald-400 bg-emerald-950/60 px-1.5 py-0.2 rounded border border-emerald-500/30">
+                            <span className="text-xs font-mono font-bold text-emerald-400 bg-emerald-950/60 px-1.5 py-0.2 rounded border border-emerald-500/30">
                               {reqRecommendation.topMatch.confidenceScore}% Match &bull; +{reqRecommendation.topMatch.projectedReadinessUplift}%
                             </span>
                           ) : (
-                            <span className="text-[10px] font-mono text-purple-300 bg-purple-950/60 px-1.5 py-0.2 rounded border border-purple-500/30">
+                            <span className="text-xs font-mono text-purple-300 bg-purple-950/60 px-1.5 py-0.2 rounded border border-purple-500/30">
                               Template Ready
                             </span>
                           )}
@@ -8121,7 +8121,7 @@ export const ComplianceGapVisualization: React.FC = () => {
 
                         {reqRecommendation.topMatch ? (
                           <div className="flex items-center justify-between gap-2 pt-0.5">
-                            <span className="text-slate-200 text-[11px] truncate font-medium" title={reqRecommendation.topMatch.evidence.title}>
+                            <span className="text-slate-200 text-xs truncate font-medium" title={reqRecommendation.topMatch.evidence.title}>
                               {reqRecommendation.topMatch.evidence.title}
                             </span>
                             {reqRecommendation.topMatch.recommendedAction === 'LINK_EXISTING_EVIDENCE' ? (
@@ -8131,13 +8131,13 @@ export const ComplianceGapVisualization: React.FC = () => {
                                   handleQuickLinkEvidence(req.requirementCode, reqRecommendation.topMatch!);
                                 }}
                                 disabled={linkingEvidenceId === reqRecommendation.topMatch.evidence.id}
-                                className="px-2 py-0.5 rounded text-[10px] font-bold bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white flex items-center gap-1 shrink-0 transition-all shadow-sm cursor-pointer disabled:opacity-50"
+                                className="px-2 py-0.5 rounded text-xs font-bold bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white flex items-center gap-1 shrink-0 transition-all shadow-sm cursor-pointer disabled:opacity-50"
                               >
                                 <Zap className={`w-2.5 h-2.5 ${linkingEvidenceId === reqRecommendation.topMatch.evidence.id ? 'animate-spin' : 'text-amber-300'}`} />
                                 <span>{linkingEvidenceId === reqRecommendation.topMatch.evidence.id ? 'Linking...' : 'Bridge Gap'}</span>
                               </button>
                             ) : reqRecommendation.topMatch.recommendedAction === 'ALREADY_LINKED' ? (
-                              <span className="text-[10px] text-emerald-400 font-medium shrink-0 flex items-center gap-0.5">
+                              <span className="text-xs text-emerald-400 font-medium shrink-0 flex items-center gap-0.5">
                                 <CheckCircle2 className="w-2.5 h-2.5" /> Linked
                               </span>
                             ) : (
@@ -8146,7 +8146,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                                   e.stopPropagation();
                                   handleDrillDownToEvidenceVault(req);
                                 }}
-                                className="text-[10px] text-amber-400 hover:text-amber-300 font-medium shrink-0"
+                                className="text-xs text-amber-400 hover:text-amber-300 font-medium shrink-0"
                               >
                                 Verify in Vault
                               </button>
@@ -8154,10 +8154,10 @@ export const ComplianceGapVisualization: React.FC = () => {
                           </div>
                         ) : (
                           <div className="flex items-center justify-between gap-2 pt-0.5">
-                            <span className="text-slate-300 text-[11px] truncate" title={reqRecommendation.prescribedTemplate.title}>
+                            <span className="text-slate-300 text-xs truncate" title={reqRecommendation.prescribedTemplate.title}>
                               {reqRecommendation.prescribedTemplate.title}
                             </span>
-                            <span className="text-[10px] text-purple-300 font-mono font-semibold shrink-0">
+                            <span className="text-xs text-purple-300 font-mono font-semibold shrink-0">
                               +{reqRecommendation.prescribedTemplate.potentialReadinessUplift}%
                             </span>
                           </div>
@@ -8166,7 +8166,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                     )}
 
                     {/* Open Findings Overlay Pill */}
-                    <div className="pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-[11px]">
+                    <div className="pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-xs">
                       {req.openFindings.length > 0 ? (
                         <div className="flex items-center gap-1.5 text-rose-400 font-semibold">
                           <AlertTriangle className="w-3.5 h-3.5 text-rose-400 shrink-0" />
@@ -8254,7 +8254,7 @@ export const ComplianceGapVisualization: React.FC = () => {
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="bg-slate-800/80 border-b border-slate-700/80 text-slate-400 uppercase tracking-wider text-[10px]">
+                    <tr className="bg-slate-800/80 border-b border-slate-700/80 text-slate-400 uppercase tracking-wider text-xs">
                       <th className="py-3 px-3 w-10 text-center">Expand</th>
                       <th className="py-3 px-3">Req Code</th>
                       <th className="py-3 px-4">Title & Domain</th>
@@ -8307,7 +8307,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                                   {req.requirementCode}
                                 </span>
                                 {req.criticalSystemsMandate && (
-                                  <span className="px-1.5 py-0.2 rounded text-[9px] font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/30">
+                                  <span className="px-1.5 py-0.2 rounded text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/30">
                                     CIS
                                   </span>
                                 )}
@@ -8322,7 +8322,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                               >
                                 {req.title}
                               </div>
-                              <div className="text-[11px] text-slate-400 line-clamp-1">
+                              <div className="text-xs text-slate-400 line-clamp-1">
                                 Domain {req.domainNumber}: {req.domainName}
                               </div>
                             </td>
@@ -8354,16 +8354,16 @@ export const ComplianceGapVisualization: React.FC = () => {
                             {/* Risk Tier */}
                             <td className="py-3 px-3 whitespace-nowrap">
                               {isHighRisk ? (
-                                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40 flex items-center gap-1 w-fit">
+                                <span className="px-2 py-0.5 rounded text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40 flex items-center gap-1 w-fit">
                                   <Flame className="w-3 h-3 text-rose-400" />
                                   HIGH
                                 </span>
                               ) : isMediumRisk ? (
-                                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 w-fit">
+                                <span className="px-2 py-0.5 rounded text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 w-fit">
                                   MEDIUM
                                 </span>
                               ) : (
-                                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center gap-1 w-fit">
+                                <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center gap-1 w-fit">
                                   <CheckCircle2 className="w-3 h-3 text-emerald-400" />
                                   LOW
                                 </span>
@@ -8402,7 +8402,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                                 const rec = recommendationsMap.get(req.requirementCode);
                                 if (!rec) {
                                   return (
-                                    <span className="text-[11px] text-slate-500 font-mono">
+                                    <span className="text-xs text-slate-500 font-mono">
                                       Compliant
                                     </span>
                                   );
@@ -8410,7 +8410,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                                 if (rec.topMatch) {
                                   return (
                                     <div className="flex items-center gap-1.5">
-                                      <span className="px-1.5 py-0.5 rounded text-[10px] font-bold font-mono bg-indigo-950/80 text-indigo-300 border border-indigo-500/30">
+                                      <span className="px-1.5 py-0.5 rounded text-xs font-bold font-mono bg-indigo-950/80 text-indigo-300 border border-indigo-500/30">
                                         {rec.topMatch.confidenceScore}% Match
                                       </span>
                                       {rec.topMatch.recommendedAction === 'LINK_EXISTING_EVIDENCE' ? (
@@ -8420,17 +8420,17 @@ export const ComplianceGapVisualization: React.FC = () => {
                                             handleQuickLinkEvidence(req.requirementCode, rec.topMatch!);
                                           }}
                                           disabled={linkingEvidenceId === rec.topMatch.evidence.id}
-                                          className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-600/30 hover:bg-emerald-600 text-emerald-300 hover:text-white border border-emerald-500/40 transition-colors flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                                          className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-600/30 hover:bg-emerald-600 text-emerald-300 hover:text-white border border-emerald-500/40 transition-colors flex items-center gap-1 cursor-pointer disabled:opacity-50"
                                         >
                                           <Zap className="w-2.5 h-2.5 text-amber-300" />
                                           <span>Bridge</span>
                                         </button>
                                       ) : rec.topMatch.recommendedAction === 'ALREADY_LINKED' ? (
-                                        <span className="text-[10px] text-emerald-400 font-semibold flex items-center gap-0.5">
+                                        <span className="text-xs text-emerald-400 font-semibold flex items-center gap-0.5">
                                           <CheckCircle2 className="w-2.5 h-2.5" /> Linked
                                         </span>
                                       ) : (
-                                        <span className="text-[10px] text-amber-400 font-semibold">
+                                        <span className="text-xs text-amber-400 font-semibold">
                                           In Vault
                                         </span>
                                       )}
@@ -8438,7 +8438,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                                   );
                                 }
                                 return (
-                                  <span className="px-1.5 py-0.5 rounded text-[10px] font-mono text-purple-300 bg-purple-950/60 border border-purple-500/30">
+                                  <span className="px-1.5 py-0.5 rounded text-xs font-mono text-purple-300 bg-purple-950/60 border border-purple-500/30">
                                     Template +{rec.prescribedTemplate.potentialReadinessUplift}%
                                   </span>
                                 );
@@ -8556,7 +8556,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                 <Sparkles className="w-3.5 h-3.5 text-amber-300" />
                 <span>AI Vault Recommendations</span>
                 {selectedRequirementRec && selectedRequirementRec.matchedVaultItems.length > 0 && (
-                  <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-indigo-900 text-indigo-200 border border-indigo-400/30 font-bold">
+                  <span className="px-1.5 py-0.2 rounded text-xs font-mono bg-indigo-900 text-indigo-200 border border-indigo-400/30 font-bold">
                     {selectedRequirementRec.matchedVaultItems.length}
                   </span>
                 )}
@@ -8608,7 +8608,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                     <div className="bg-gradient-to-r from-indigo-950/60 via-slate-900 to-purple-950/60 border border-indigo-500/30 rounded-xl p-4 space-y-3">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                          <span className="px-2 py-0.5 rounded text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                             Remediation Engine
                           </span>
                           <span className="text-xs text-slate-300 font-medium">
@@ -8631,14 +8631,14 @@ export const ComplianceGapVisualization: React.FC = () => {
                     <div className="space-y-3">
                       <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center justify-between">
                         <span>Matched Evidence Vault Items ({selectedRequirementRec.matchedVaultItems.length})</span>
-                        <span className="text-[11px] text-slate-500 normal-case">Ranked by Algorithmic Confidence</span>
+                        <span className="text-xs text-slate-500 normal-case">Ranked by Algorithmic Confidence</span>
                       </h4>
 
                       {selectedRequirementRec.matchedVaultItems.length === 0 ? (
                         <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-4 text-center space-y-2">
                           <FolderCheck className="w-6 h-6 text-slate-500 mx-auto" />
                           <p className="text-xs text-slate-300 font-medium">No direct artifact matches currently found in EvidenceVault</p>
-                          <p className="text-[11px] text-slate-500">
+                          <p className="text-xs text-slate-500">
                             Use the prescribed evidence collection template below to request and upload auditor-grade proof.
                           </p>
                         </div>
@@ -8652,17 +8652,17 @@ export const ComplianceGapVisualization: React.FC = () => {
                               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                                 <div className="space-y-1 flex-1">
                                   <div className="flex flex-wrap items-center gap-2">
-                                    <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-slate-900 text-slate-200 border border-slate-700">
+                                    <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-900 text-slate-200 border border-slate-700">
                                       {match.evidence.controlCode}
                                     </span>
-                                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-950/80 text-indigo-300 border border-indigo-500/40">
+                                    <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-indigo-950/80 text-indigo-300 border border-indigo-500/40">
                                       {match.confidenceScore}% Match Confidence
                                     </span>
-                                    <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-emerald-950/60 text-emerald-300 border border-emerald-500/30">
+                                    <span className="px-2 py-0.5 rounded text-xs font-medium bg-emerald-950/60 text-emerald-300 border border-emerald-500/30">
                                       +{match.projectedReadinessUplift}% Uplift
                                     </span>
                                     {match.evidence.status === 'Verified' && (
-                                      <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/20 text-emerald-300">
+                                      <span className="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-500/20 text-emerald-300">
                                         Verified Auditor-Grade
                                       </span>
                                     )}
@@ -8705,7 +8705,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                               )}
 
                               {/* Matching Factors */}
-                              <div className="flex flex-wrap items-center gap-1.5 pt-1 text-[10px]">
+                              <div className="flex flex-wrap items-center gap-1.5 pt-1 text-xs">
                                 <span className="text-slate-500">Matching Factors:</span>
                                 {match.matchingFactors.controlCodeMatch && (
                                   <span className="px-1.5 py-0.2 rounded bg-slate-900 text-sky-300 border border-slate-700">Control Match</span>
@@ -8730,7 +8730,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                     <div className="bg-slate-900/90 border border-slate-700/80 rounded-xl p-4 space-y-3">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-purple-400 block mb-1">
+                          <span className="text-xs font-bold uppercase tracking-wider text-purple-400 block mb-1">
                             Prescribed Evidence Collection Template
                           </span>
                           <h5 className="text-sm font-bold text-white">
@@ -8827,7 +8827,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                         >
                           <div className="flex items-start justify-between gap-3">
                             <div className="space-y-1">
-                              <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold ${
+                              <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold ${
                                 isVerified
                                   ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
                                   : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
@@ -8869,7 +8869,7 @@ export const ComplianceGapVisualization: React.FC = () => {
 
                           {/* Cryptographic Hash Seal */}
                           <div className="space-y-1 pt-1">
-                            <div className="flex items-center justify-between text-[10px] text-slate-400">
+                            <div className="flex items-center justify-between text-xs text-slate-400">
                               <span className="flex items-center gap-1 font-mono">
                                 <Hash className="w-3 h-3 text-emerald-400" /> SHA-256 Digest Seal
                               </span>
@@ -8888,12 +8888,12 @@ export const ComplianceGapVisualization: React.FC = () => {
                                 )}
                               </button>
                             </div>
-                            <div className="font-mono text-[10px] text-slate-400 bg-slate-900 px-2 py-1 rounded truncate border border-slate-800">
+                            <div className="font-mono text-xs text-slate-400 bg-slate-900 px-2 py-1 rounded truncate border border-slate-800">
                               {art.sha256Hash || art.auditHash || 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}
                             </div>
                           </div>
 
-                          <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1 border-t border-slate-700/60">
+                          <div className="flex items-center justify-between text-xs text-slate-400 pt-1 border-t border-slate-700/60">
                             <span>Uploaded: {art.uploadedBy}</span>
                             <span>Exp: {art.expiryDate || '2027-08-15'}</span>
                           </div>
@@ -8928,7 +8928,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                             <span className="font-mono text-xs font-bold text-rose-300 bg-rose-950/60 px-2 py-0.5 rounded border border-rose-800/60">
                               {finding.findingCode}
                             </span>
-                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                            <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                               finding.severity === 'Major Non-Conformity'
                                 ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
                                 : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
@@ -8972,7 +8972,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                               <span className="text-emerald-400 font-medium">Preventive: </span>
                               {finding.capaPlan.preventiveAction}
                             </div>
-                            <div className="flex justify-between text-[11px] text-slate-400 pt-1 border-t border-slate-800">
+                            <div className="flex justify-between text-xs text-slate-400 pt-1 border-t border-slate-800">
                               <span>Owner: {finding.capaPlan.owner}</span>
                               <span>Target Completion: {finding.capaPlan.targetDate}</span>
                             </div>
@@ -8995,7 +8995,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                   <p className="text-slate-200 leading-relaxed">
                     {selectedRequirement.intentAndGuidance}
                   </p>
-                  <p className="text-[11px] text-rose-400 font-mono pt-1">
+                  <p className="text-xs text-rose-400 font-mono pt-1">
                     Regulatory Reference: {selectedRequirement.regulatorySourceRef}
                   </p>
                 </div>
@@ -9151,7 +9151,7 @@ export const ComplianceGapVisualization: React.FC = () => {
               {/* Audit Metadata Strip */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-950/60 p-3.5 rounded-xl border border-slate-800/80 text-xs">
                 <div className="space-y-0.5">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">Supervisory Entity</span>
+                  <span className="text-xs uppercase font-bold text-slate-400 block tracking-wider">Supervisory Entity</span>
                   <div className="font-semibold text-white flex items-center gap-1.5">
                     <Building2 className="w-3.5 h-3.5 text-rose-400 shrink-0" />
                     <span className="truncate">{selectedAnomaly.auditEntity}</span>
@@ -9159,7 +9159,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                 </div>
 
                 <div className="space-y-0.5">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">Audit Inspection Date</span>
+                  <span className="text-xs uppercase font-bold text-slate-400 block tracking-wider">Audit Inspection Date</span>
                   <div className="font-semibold text-slate-200 flex items-center gap-1.5 font-mono">
                     <Calendar className="w-3.5 h-3.5 text-sky-400 shrink-0" />
                     <span>{selectedAnomaly.auditDate}</span>
@@ -9167,7 +9167,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                 </div>
 
                 <div className="space-y-0.5">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">Supervisory Report Ref</span>
+                  <span className="text-xs uppercase font-bold text-slate-400 block tracking-wider">Supervisory Report Ref</span>
                   <div className="font-semibold text-amber-300 flex items-center gap-1.5 font-mono">
                     <FileText className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                     <span className="truncate">{selectedAnomaly.auditReportRef}</span>
@@ -9175,7 +9175,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                 </div>
 
                 <div className="space-y-0.5">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">Remediation Status</span>
+                  <span className="text-xs uppercase font-bold text-slate-400 block tracking-wider">Remediation Status</span>
                   <div className="font-semibold text-emerald-400 flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                     <span className="truncate">Remediated & Verified</span>
@@ -9192,9 +9192,9 @@ export const ComplianceGapVisualization: React.FC = () => {
                 <p className="text-xs text-slate-200 leading-relaxed">
                   {selectedAnomaly.rootCauseDescription}
                 </p>
-                <div className="pt-2 border-t border-rose-950/60 flex items-center justify-between text-[11px] text-slate-300 flex-wrap gap-2">
+                <div className="pt-2 border-t border-rose-950/60 flex items-center justify-between text-xs text-slate-300 flex-wrap gap-2">
                   <span><strong>Immediate Action Taken:</strong> {selectedAnomaly.immediateActionTaken}</span>
-                  <span className="text-emerald-400 font-mono text-[10px] font-semibold bg-emerald-950/40 px-2 py-0.5 rounded border border-emerald-500/30">
+                  <span className="text-emerald-400 font-mono text-xs font-semibold bg-emerald-950/40 px-2 py-0.5 rounded border border-emerald-500/30">
                     Remediation Track: {selectedAnomaly.remediationMilestoneRef}
                   </span>
                 </div>
@@ -9228,7 +9228,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                               {req.domainName}
                             </span>
                             <span
-                              className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                              className={`px-2 py-0.5 rounded text-xs font-bold ${
                                 req.riskTier === 'HIGH_RISK'
                                   ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
                                   : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
@@ -9236,7 +9236,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                             >
                               {req.riskTier === 'HIGH_RISK' ? 'High Risk' : 'Medium Risk'}
                             </span>
-                            <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                            <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                               Status: {req.remediationStatus}
                             </span>
                           </div>
@@ -9265,28 +9265,28 @@ export const ComplianceGapVisualization: React.FC = () => {
                       {/* Detail Grid */}
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-2 border-t border-slate-800/80 text-xs">
                         <div className="bg-slate-900/90 p-2.5 rounded-lg border border-slate-800 space-y-1">
-                          <span className="text-[10px] uppercase font-bold text-rose-400 block tracking-wider">
+                          <span className="text-xs uppercase font-bold text-rose-400 block tracking-wider">
                             Auditor Non-Conformity Finding
                           </span>
-                          <p className="text-slate-300 text-[11px] leading-relaxed">
+                          <p className="text-slate-300 text-xs leading-relaxed">
                             {req.findingSummary}
                           </p>
                         </div>
 
                         <div className="bg-slate-900/90 p-2.5 rounded-lg border border-slate-800 space-y-1">
-                          <span className="text-[10px] uppercase font-bold text-amber-400 block tracking-wider">
+                          <span className="text-xs uppercase font-bold text-amber-400 block tracking-wider">
                             Missing Evidence Deficit
                           </span>
-                          <p className="text-slate-300 text-[11px] leading-relaxed">
+                          <p className="text-slate-300 text-xs leading-relaxed">
                             {req.evidenceDeficit}
                           </p>
                         </div>
 
                         <div className="bg-slate-900/90 p-2.5 rounded-lg border border-slate-800 space-y-1">
-                          <span className="text-[10px] uppercase font-bold text-emerald-400 block tracking-wider">
+                          <span className="text-xs uppercase font-bold text-emerald-400 block tracking-wider">
                             Remediation Action Executed
                           </span>
-                          <p className="text-slate-300 text-[11px] leading-relaxed">
+                          <p className="text-slate-300 text-xs leading-relaxed">
                             {req.remediationAction}
                           </p>
                         </div>
@@ -9375,49 +9375,49 @@ export const ComplianceGapVisualization: React.FC = () => {
               {/* 4 Metric KPI Strip */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-950/60 p-3.5 rounded-xl border border-slate-800/80 text-xs">
                 <div className="space-y-0.5">
-                  <span className="text-[10px] uppercase font-bold text-cyan-400 block tracking-wider">Improvement Rate</span>
+                  <span className="text-xs uppercase font-bold text-cyan-400 block tracking-wider">Improvement Rate</span>
                   <div className="font-semibold text-white flex items-center gap-1.5 font-mono text-sm">
                     <TrendingUp className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
                     <span>+{activeVelocityPeriodData.improvementRate} / mo</span>
                   </div>
-                  <span className="text-[10px] text-slate-400">
+                  <span className="text-xs text-slate-400">
                     +{activeVelocityPeriodData.readinessDeltaPct}% Readiness uplift
                   </span>
                 </div>
 
                 <div className="space-y-0.5">
-                  <span className="text-[10px] uppercase font-bold text-amber-400 block tracking-wider">New Reqs Released</span>
+                  <span className="text-xs uppercase font-bold text-amber-400 block tracking-wider">New Reqs Released</span>
                   <div className="font-semibold text-slate-200 flex items-center gap-1.5 font-mono text-sm">
                     <FileText className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                     <span>+{activeVelocityPeriodData.newRequirementsVolume} Mandates</span>
                   </div>
-                  <span className="text-[10px] text-slate-400">
+                  <span className="text-xs text-slate-400">
                     {activeVelocityPeriodData.releasedRequirements.length} Circular releases
                   </span>
                 </div>
 
                 <div className="space-y-0.5">
-                  <span className="text-[10px] uppercase font-bold text-yellow-400 block tracking-wider">Net Velocity Spread</span>
+                  <span className="text-xs uppercase font-bold text-yellow-400 block tracking-wider">Net Velocity Spread</span>
                   <div className={`font-semibold flex items-center gap-1.5 font-mono text-sm ${
                     activeVelocityPeriodData.netVelocity > 0 ? 'text-emerald-400' : activeVelocityPeriodData.netVelocity < 0 ? 'text-rose-400' : 'text-amber-400'
                   }`}>
                     <span>{activeVelocityPeriodData.netVelocity > 0 ? `+${activeVelocityPeriodData.netVelocity}` : activeVelocityPeriodData.netVelocity}</span>
-                    <span className="text-[10px] text-slate-400 font-sans font-normal">margin</span>
+                    <span className="text-xs text-slate-400 font-sans font-normal">margin</span>
                   </div>
-                  <span className="text-[10px] text-slate-400">
+                  <span className="text-xs text-slate-400">
                     {activeVelocityPeriodData.velocityRatio}x Absorption ratio
                   </span>
                 </div>
 
                 <div className="space-y-0.5">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">Velocity Posture</span>
+                  <span className="text-xs uppercase font-bold text-slate-400 block tracking-wider">Velocity Posture</span>
                   <div className="font-semibold text-white flex items-center gap-1.5">
                     <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                     <span className="truncate">
                       {activeVelocityPeriodData.velocityStatus === 'OUTPACING' ? 'Ahead of Mandates' : activeVelocityPeriodData.velocityStatus === 'LAGGING' ? 'Lagging Volume' : 'Parity'}
                     </span>
                   </div>
-                  <span className="text-[10px] text-slate-400 font-mono">
+                  <span className="text-xs text-slate-400 font-mono">
                     {activeVelocityPeriodData.verifiedControlsCount} Verified controls
                   </span>
                 </div>
@@ -9467,7 +9467,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                                 Domain {rel.domainNumber}: {rel.domainName}
                               </span>
                               <span
-                                className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                                className={`px-2 py-0.5 rounded text-xs font-bold ${
                                   rel.severity === 'HIGH'
                                     ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
                                     : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
@@ -9482,7 +9482,7 @@ export const ComplianceGapVisualization: React.FC = () => {
                           </div>
 
                           <div className="flex items-center gap-2 shrink-0">
-                            <span className="text-[11px] font-mono text-slate-400 bg-slate-900 px-2 py-1 rounded border border-slate-800">
+                            <span className="text-xs font-mono text-slate-400 bg-slate-900 px-2 py-1 rounded border border-slate-800">
                               Effective: {rel.effectiveDate}
                             </span>
                           </div>
@@ -9491,19 +9491,19 @@ export const ComplianceGapVisualization: React.FC = () => {
                         {/* Summary & Remediation Grid */}
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-2 border-t border-slate-800/80 text-xs">
                           <div className="bg-slate-900/90 p-2.5 rounded-lg border border-slate-800 space-y-1">
-                            <span className="text-[10px] uppercase font-bold text-amber-400 block tracking-wider">
+                            <span className="text-xs uppercase font-bold text-amber-400 block tracking-wider">
                               Regulatory Mandate Summary
                             </span>
-                            <p className="text-slate-300 text-[11px] leading-relaxed">
+                            <p className="text-slate-300 text-xs leading-relaxed">
                               {rel.summary}
                             </p>
                           </div>
 
                           <div className="bg-slate-900/90 p-2.5 rounded-lg border border-slate-800 space-y-1">
-                            <span className="text-[10px] uppercase font-bold text-emerald-400 block tracking-wider">
+                            <span className="text-xs uppercase font-bold text-emerald-400 block tracking-wider">
                               Remediation Action & Controls
                             </span>
-                            <p className="text-slate-300 text-[11px] leading-relaxed">
+                            <p className="text-slate-300 text-xs leading-relaxed">
                               {rel.remediationActionSummary}
                             </p>
                           </div>

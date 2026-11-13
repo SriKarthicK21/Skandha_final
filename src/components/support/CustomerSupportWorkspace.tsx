@@ -281,7 +281,7 @@ export const CustomerSupportWorkspace: React.FC<CustomerSupportWorkspaceProps> =
                 <h1 className="text-2xl font-black tracking-tight text-white">
                   Enterprise Service Management & SLA Operations
                 </h1>
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
                   SLA 99.99%
                 </span>
               </div>
@@ -309,7 +309,7 @@ export const CustomerSupportWorkspace: React.FC<CustomerSupportWorkspaceProps> =
           <div>
             <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Active Open Cases</div>
             <div className="text-2xl font-black text-white mt-1">{activeCount}</div>
-            <div className="text-[11px] font-mono text-blue-400 mt-0.5">Tenant: {currentTenant?.name || 'Acme FinTech'}</div>
+            <div className="text-xs font-mono text-blue-400 mt-0.5">Tenant: {currentTenant?.name || 'Acme FinTech'}</div>
           </div>
           <div className="p-3 bg-blue-500/10 text-blue-400 rounded-xl">
             <Layers className="w-5 h-5" />
@@ -322,7 +322,7 @@ export const CustomerSupportWorkspace: React.FC<CustomerSupportWorkspaceProps> =
             <div className={`text-2xl font-black mt-1 ${p1Count > 0 ? 'text-rose-400 animate-pulse' : 'text-emerald-400'}`}>
               {p1Count}
             </div>
-            <div className="text-[11px] font-mono text-slate-400 mt-0.5">15m Mission-Critical SLA</div>
+            <div className="text-xs font-mono text-slate-400 mt-0.5">15m Mission-Critical SLA</div>
           </div>
           <div className={`p-3 rounded-xl ${p1Count > 0 ? 'bg-rose-500/10 text-rose-400' : 'bg-emerald-500/10 text-emerald-400'}`}>
             <AlertTriangle className="w-5 h-5" />
@@ -333,7 +333,7 @@ export const CustomerSupportWorkspace: React.FC<CustomerSupportWorkspaceProps> =
           <div>
             <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider">SLA Compliance</div>
             <div className="text-2xl font-black text-emerald-400 mt-1">98.8%</div>
-            <div className="text-[11px] font-mono text-emerald-500 mt-0.5">First Response Met</div>
+            <div className="text-xs font-mono text-emerald-500 mt-0.5">First Response Met</div>
           </div>
           <div className="p-3 bg-emerald-500/10 text-emerald-400 rounded-xl">
             <Clock className="w-5 h-5" />
@@ -344,7 +344,7 @@ export const CustomerSupportWorkspace: React.FC<CustomerSupportWorkspaceProps> =
           <div>
             <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Service Health</div>
             <div className="text-2xl font-black text-amber-400 mt-1">DEGRADED</div>
-            <div className="text-[11px] font-mono text-amber-400 mt-0.5">1 Connector sync issue</div>
+            <div className="text-xs font-mono text-amber-400 mt-0.5">1 Connector sync issue</div>
           </div>
           <div className="p-3 bg-amber-500/10 text-amber-400 rounded-xl">
             <Activity className="w-5 h-5" />
@@ -454,7 +454,7 @@ export const CustomerSupportWorkspace: React.FC<CustomerSupportWorkspaceProps> =
                       <tr key={c.id} className="hover:bg-slate-750/50 transition">
                         <td className="p-3.5 font-mono font-bold text-blue-400">{c.caseNumber}</td>
                         <td className="p-3.5">
-                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${
+                          <span className={`px-2 py-0.5 rounded-full text-xs font-mono font-bold ${
                             isP1
                               ? 'bg-rose-500/20 text-rose-400 border border-rose-500/40 animate-pulse'
                               : c.priority === 'P2'
@@ -473,7 +473,7 @@ export const CustomerSupportWorkspace: React.FC<CustomerSupportWorkspaceProps> =
                           </span>
                         </td>
                         <td className="p-3.5">
-                          <span className="px-2 py-0.5 rounded-md text-[10px] font-mono bg-slate-900 text-slate-300 border border-slate-700">
+                          <span className="px-2 py-0.5 rounded-md text-xs font-mono bg-slate-900 text-slate-300 border border-slate-700">
                             {c.lifecycle}
                           </span>
                         </td>
@@ -568,7 +568,7 @@ export const CustomerSupportWorkspace: React.FC<CustomerSupportWorkspaceProps> =
                       <span className="text-blue-400 font-bold">{ctrl}</span>
                       <button
                         onClick={() => handleTriggerRetest(ctrl)}
-                        className="px-2 py-0.5 bg-blue-600/30 hover:bg-blue-600 text-blue-300 hover:text-white rounded text-[10px] transition cursor-pointer"
+                        className="px-2 py-0.5 bg-blue-600/30 hover:bg-blue-600 text-blue-300 hover:text-white rounded text-xs transition cursor-pointer"
                       >
                         Retest Control ↻
                       </button>
@@ -644,7 +644,7 @@ export const CustomerSupportWorkspace: React.FC<CustomerSupportWorkspaceProps> =
                   </div>
                   <p className="text-slate-300">{aiSummary}</p>
                   {aiDraftReply && (
-                    <div className="p-2.5 bg-slate-900 rounded-lg border border-slate-700 font-mono text-[11px] text-slate-300">
+                    <div className="p-2.5 bg-slate-900 rounded-lg border border-slate-700 font-mono text-xs text-slate-300">
                       <strong>Suggested Customer Reply:</strong>
                       <p className="mt-1 whitespace-pre-wrap">{aiDraftReply}</p>
                     </div>
@@ -666,14 +666,14 @@ export const CustomerSupportWorkspace: React.FC<CustomerSupportWorkspaceProps> =
                     <div className="flex items-center justify-between">
                       <div className="flex items-center space-x-2">
                         <span className="font-bold text-white">{cmt.actorName}</span>
-                        <span className="font-mono text-[10px] text-slate-400">({cmt.actorRole})</span>
+                        <span className="font-mono text-xs text-slate-400">({cmt.actorRole})</span>
                         {cmt.isInternalOnly && (
-                          <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-amber-500/20 text-amber-400 border border-amber-500/40">
+                          <span className="px-1.5 py-0.5 rounded text-xs font-mono font-bold bg-amber-500/20 text-amber-400 border border-amber-500/40">
                             INTERNAL NOTE
                           </span>
                         )}
                       </div>
-                      <span className="font-mono text-[10px] text-slate-400">
+                      <span className="font-mono text-xs text-slate-400">
                         {new Date(cmt.createdAt).toLocaleTimeString()}
                       </span>
                     </div>
@@ -704,7 +704,7 @@ export const CustomerSupportWorkspace: React.FC<CustomerSupportWorkspaceProps> =
                       <span>Mark as Internal Note (Hidden from Customer)</span>
                     </label>
                   ) : (
-                    <span className="text-[11px] text-slate-500 font-mono">Public Customer Communication</span>
+                    <span className="text-xs text-slate-500 font-mono">Public Customer Communication</span>
                   )}
 
                   <button
@@ -741,7 +741,7 @@ export const CustomerSupportWorkspace: React.FC<CustomerSupportWorkspaceProps> =
               {cases.filter(c => c.priority === 'P1').map(inc => (
                 <div key={inc.id} className="p-5 bg-slate-900 rounded-2xl border border-rose-500/40 space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-rose-500/20 text-rose-400 border border-rose-500/40">
+                    <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-rose-500/20 text-rose-400 border border-rose-500/40">
                       CRITICAL P1 INCIDENT
                     </span>
                     <span className="font-mono text-xs text-slate-400">{inc.caseNumber}</span>
@@ -821,14 +821,14 @@ export const CustomerSupportWorkspace: React.FC<CustomerSupportWorkspaceProps> =
               {knowledgeList.map(kb => (
                 <div key={kb.id} className="p-5 bg-slate-900 rounded-2xl border border-slate-700/80 space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-blue-500/20 text-blue-400 border border-blue-500/40">
+                    <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-blue-500/20 text-blue-400 border border-blue-500/40">
                       {kb.type}
                     </span>
                     <span className="font-mono text-xs text-slate-400">{kb.articleNumber}</span>
                   </div>
                   <h4 className="font-bold text-sm text-white">{kb.title}</h4>
                   <p className="text-xs text-slate-300 leading-relaxed">{kb.summary}</p>
-                  <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 text-[11px] font-mono text-slate-400 space-y-1">
+                  <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 text-xs font-mono text-slate-400 space-y-1">
                     <div>Author: {kb.authorEmail}</div>
                     <div>Controls: {kb.relatedControlIds.join(', ')}</div>
                     <div>Status: <span className="text-emerald-400 font-bold">{kb.status}</span></div>
@@ -856,7 +856,7 @@ export const CustomerSupportWorkspace: React.FC<CustomerSupportWorkspaceProps> =
                   <div key={srv.id} className="p-5 bg-slate-900 rounded-2xl border border-slate-700 space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="font-mono font-bold text-xs text-blue-400">{srv.serviceCode}</span>
-                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${
+                      <span className={`px-2 py-0.5 rounded-full text-xs font-mono font-bold ${
                         isDegraded ? 'bg-amber-500/20 text-amber-400 border border-amber-500/40' : 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
                       }`}>
                         {srv.healthStatus}
@@ -864,7 +864,7 @@ export const CustomerSupportWorkspace: React.FC<CustomerSupportWorkspaceProps> =
                     </div>
                     <h4 className="font-bold text-sm text-white">{srv.name}</h4>
                     <p className="text-xs text-slate-300">{srv.description}</p>
-                    <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 text-[11px] font-mono text-slate-400 space-y-1">
+                    <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 text-xs font-mono text-slate-400 space-y-1">
                       <div>Criticality: <span className="text-white font-bold">{srv.criticality}</span></div>
                       <div>Default SLA: {srv.defaultSlaHours}h</div>
                       <div>Dependencies: {srv.dependencies.join(', ')}</div>
@@ -891,7 +891,7 @@ export const CustomerSupportWorkspace: React.FC<CustomerSupportWorkspaceProps> =
                 <div key={prb.id} className="p-5 bg-slate-900 rounded-2xl border border-slate-700 space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-mono font-bold text-amber-400">{prb.problemNumber}</span>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                    <span className="px-2 py-0.5 rounded text-xs font-mono bg-blue-500/20 text-blue-300 border border-blue-500/30">
                       {prb.status}
                     </span>
                   </div>

@@ -206,7 +206,7 @@ export const ComplianceScoreDrillDownModal: React.FC<ComplianceScoreDrillDownMod
                 <h3 className="text-base sm:text-lg font-bold tracking-tight">
                   Truthful Compliance Health Breakdown & Lineage Chain
                 </h3>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold uppercase">
+                <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold uppercase">
                   Statutory Relational Calculation
                 </span>
               </div>
@@ -239,7 +239,7 @@ export const ComplianceScoreDrillDownModal: React.FC<ComplianceScoreDrillDownMod
                   <span className="text-xs font-mono font-bold uppercase tracking-wider text-sky-400">
                     Statutory Posture Statement
                   </span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-500/10 text-slate-300 border border-slate-600">
+                  <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-500/10 text-slate-300 border border-slate-600">
                     SQLite Live Query
                   </span>
                 </div>
@@ -332,7 +332,7 @@ export const ComplianceScoreDrillDownModal: React.FC<ComplianceScoreDrillDownMod
                         <div className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
                           <span>{dom.domainTitle}</span>
                         </div>
-                        <div className="text-[11px] font-mono text-slate-400 mt-0.5">
+                        <div className="text-xs font-mono text-slate-400 mt-0.5">
                           {dom.verifiedCount} Pass • {dom.remediatingCount} Remediating • {dom.failedCount} Failed
                         </div>
                       </div>
@@ -374,7 +374,7 @@ export const ComplianceScoreDrillDownModal: React.FC<ComplianceScoreDrillDownMod
                             </div>
 
                             <span
-                              className={`text-[10px] font-mono px-2 py-0.5 rounded-full font-bold uppercase shrink-0 ${
+                              className={`text-xs font-mono px-2 py-0.5 rounded-full font-bold uppercase shrink-0 ${
                                 ctrl.status === 'Verified'
                                   ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
                                   : ctrl.status === 'Remediating'
@@ -420,7 +420,7 @@ export const ComplianceScoreDrillDownModal: React.FC<ComplianceScoreDrillDownMod
                       Control {activeControlDetail.code}
                     </span>
                     <span
-                      className={`text-[10px] font-mono px-2 py-0.5 rounded-full font-bold uppercase ${
+                      className={`text-xs font-mono px-2 py-0.5 rounded-full font-bold uppercase ${
                         activeControlDetail.status === 'Verified'
                           ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
                           : activeControlDetail.status === 'Remediating'
@@ -441,7 +441,7 @@ export const ComplianceScoreDrillDownModal: React.FC<ComplianceScoreDrillDownMod
                   <div className="flex items-center space-x-3">
                     <FolderCheck className="w-5 h-5 text-sky-400" />
                     <div>
-                      <span className="text-[10px] font-mono uppercase text-slate-400 font-bold">
+                      <span className="text-xs font-mono uppercase text-slate-400 font-bold">
                         Associated Evidence Artifacts
                       </span>
                       <p className="text-xs font-semibold text-slate-200 mt-0.5">
@@ -467,7 +467,7 @@ export const ComplianceScoreDrillDownModal: React.FC<ComplianceScoreDrillDownMod
                     <div className="flex items-center space-x-3">
                       <AlertOctagon className="w-5 h-5 text-rose-400" />
                       <div>
-                        <span className="text-[10px] font-mono uppercase text-rose-400 font-bold">
+                        <span className="text-xs font-mono uppercase text-rose-400 font-bold">
                           Active Audit Finding
                         </span>
                         <p className="text-xs font-semibold text-rose-200 mt-0.5">
@@ -493,7 +493,7 @@ export const ComplianceScoreDrillDownModal: React.FC<ComplianceScoreDrillDownMod
                     <div className="flex items-center space-x-3">
                       <Flame className="w-5 h-5 text-amber-400" />
                       <div>
-                        <span className="text-[10px] font-mono uppercase text-amber-400 font-bold">
+                        <span className="text-xs font-mono uppercase text-amber-400 font-bold">
                           Associated Enterprise Risk
                         </span>
                         <p className="text-xs font-semibold text-amber-200 mt-0.5">
@@ -516,7 +516,7 @@ export const ComplianceScoreDrillDownModal: React.FC<ComplianceScoreDrillDownMod
                 {/* Owner & Remediation Action */}
                 <div className="grid grid-cols-2 gap-3 pt-2">
                   <div className="p-3 rounded-xl bg-slate-900/40 border border-slate-700/60">
-                    <span className="text-[10px] font-mono uppercase text-slate-400 font-bold flex items-center gap-1">
+                    <span className="text-xs font-mono uppercase text-slate-400 font-bold flex items-center gap-1">
                       <User className="w-3 h-3 text-cyan-400" />
                       Assigned Owner
                     </span>
@@ -526,7 +526,7 @@ export const ComplianceScoreDrillDownModal: React.FC<ComplianceScoreDrillDownMod
                   </div>
 
                   <div className="p-3 rounded-xl bg-slate-900/40 border border-slate-700/60">
-                    <span className="text-[10px] font-mono uppercase text-slate-400 font-bold flex items-center gap-1">
+                    <span className="text-xs font-mono uppercase text-slate-400 font-bold flex items-center gap-1">
                       <Wrench className="w-3 h-3 text-emerald-400" />
                       Remediation Plan
                     </span>

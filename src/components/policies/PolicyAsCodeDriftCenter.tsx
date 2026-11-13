@@ -118,7 +118,7 @@ export const PolicyAsCodeDriftCenter: React.FC<PolicyAsCodeDriftCenterProps> = (
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-sky-700 px-2 py-0.5 rounded bg-sky-50 border border-sky-200">
+                <span className="text-xs font-bold uppercase tracking-wider text-sky-700 px-2 py-0.5 rounded bg-sky-50 border border-sky-200">
                   Pillar 2: Policy-as-Code
                 </span>
                 <span className="text-xs text-slate-500">Bi-Directional Traceability &amp; Drift Detection</span>
@@ -150,31 +150,31 @@ export const PolicyAsCodeDriftCenter: React.FC<PolicyAsCodeDriftCenterProps> = (
         {/* Quick Metric Bar */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
           <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-            <div className="text-[11px] text-slate-500 font-medium">Mapped Active Probes</div>
+            <div className="text-xs text-slate-500 font-medium">Mapped Active Probes</div>
             <div className="text-lg font-bold text-slate-900 mt-0.5">{mappings.length} Probes</div>
-            <div className="text-[10px] text-emerald-600 font-semibold mt-0.5">100% Clause Coverage</div>
+            <div className="text-xs text-emerald-600 font-semibold mt-0.5">100% Clause Coverage</div>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-            <div className="text-[11px] text-slate-500 font-medium">Policy Drift Incidents</div>
+            <div className="text-xs text-slate-500 font-medium">Policy Drift Incidents</div>
             <div className={`text-lg font-bold mt-0.5 ${openDriftsCount > 0 ? 'text-rose-600' : 'text-emerald-600'}`}>
               {openDriftsCount} Open Alert{openDriftsCount === 1 ? '' : 's'}
             </div>
-            <div className="text-[10px] text-slate-500 mt-0.5">Real-time CSPM &amp; IdP</div>
+            <div className="text-xs text-slate-500 mt-0.5">Real-time CSPM &amp; IdP</div>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-            <div className="text-[11px] text-slate-500 font-medium">Automated Auto-Remediations</div>
+            <div className="text-xs text-slate-500 font-medium">Automated Auto-Remediations</div>
             <div className="text-lg font-bold text-emerald-600 mt-0.5">
               {drifts.filter(d => d.status === 'AUTO_REMEDIATED').length} Resolved
             </div>
-            <div className="text-[10px] text-emerald-700 font-semibold mt-0.5">Zero human downtime</div>
+            <div className="text-xs text-emerald-700 font-semibold mt-0.5">Zero human downtime</div>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-            <div className="text-[11px] text-slate-500 font-medium">Audit Drift Status</div>
+            <div className="text-xs text-slate-500 font-medium">Audit Drift Status</div>
             <div className="text-lg font-bold text-indigo-600 mt-0.5">Continuous Pass</div>
-            <div className="text-[10px] text-indigo-700 font-semibold mt-0.5">ISO 27001 Cl. 8.1</div>
+            <div className="text-xs text-indigo-700 font-semibold mt-0.5">ISO 27001 Cl. 8.1</div>
           </div>
         </div>
       </div>
@@ -224,7 +224,7 @@ export const PolicyAsCodeDriftCenter: React.FC<PolicyAsCodeDriftCenterProps> = (
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase font-mono ${
+                      <span className={`text-xs font-bold px-2 py-0.5 rounded uppercase font-mono ${
                         drift.severity === 'CRITICAL'
                           ? 'bg-rose-600 text-white'
                           : drift.severity === 'HIGH'
@@ -239,7 +239,7 @@ export const PolicyAsCodeDriftCenter: React.FC<PolicyAsCodeDriftCenterProps> = (
                       <span className="text-xs font-semibold text-slate-700">
                         {drift.policyCode} • {drift.annexA}
                       </span>
-                      <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold border ${
+                      <span className={`text-xs px-2 py-0.5 rounded-full font-bold border ${
                         isOpen
                           ? 'bg-rose-100 text-rose-800 border-rose-300'
                           : 'bg-emerald-100 text-emerald-800 border-emerald-300'
@@ -256,7 +256,7 @@ export const PolicyAsCodeDriftCenter: React.FC<PolicyAsCodeDriftCenterProps> = (
                       {drift.driftDescription}
                     </p>
 
-                    <div className="pt-1 flex flex-wrap gap-4 text-[11px] text-slate-500 font-mono">
+                    <div className="pt-1 flex flex-wrap gap-4 text-xs text-slate-500 font-mono">
                       <span>Resource: <strong className="text-slate-800">{drift.resourceId}</strong></span>
                       <span>Type: <strong className="text-slate-800">{drift.resourceType}</strong></span>
                     </div>
@@ -304,16 +304,16 @@ export const PolicyAsCodeDriftCenter: React.FC<PolicyAsCodeDriftCenterProps> = (
                 {/* State comparison drawer */}
                 <div className="mt-3 pt-3 border-t border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
                   <div className="p-2.5 rounded-lg bg-white border border-slate-200">
-                    <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block mb-0.5">
+                    <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-0.5">
                       Expected Policy Baseline
                     </span>
-                    <span className="font-mono text-[11px] text-slate-800">{drift.policyRuleExpected}</span>
+                    <span className="font-mono text-xs text-slate-800">{drift.policyRuleExpected}</span>
                   </div>
                   <div className={`p-2.5 rounded-lg border ${isOpen ? 'bg-rose-50/50 border-rose-200' : 'bg-emerald-50/50 border-emerald-200'}`}>
-                    <span className="text-[10px] font-bold uppercase tracking-wider block mb-0.5 text-slate-500">
+                    <span className="text-xs font-bold uppercase tracking-wider block mb-0.5 text-slate-500">
                       Actual Observed State
                     </span>
-                    <span className="font-mono text-[11px] font-semibold text-slate-900">{drift.actualObservedState}</span>
+                    <span className="font-mono text-xs font-semibold text-slate-900">{drift.actualObservedState}</span>
                   </div>
                 </div>
               </div>
@@ -354,23 +354,23 @@ export const PolicyAsCodeDriftCenter: React.FC<PolicyAsCodeDriftCenterProps> = (
                 <tr key={m.id} className="hover:bg-slate-50/60 transition">
                   <td className="py-2.5 px-3">
                     <div className="font-bold text-slate-900">{m.clauseOrSection}</div>
-                    <div className="text-[11px] text-slate-500">{m.policyCode} • {m.policyTitle}</div>
+                    <div className="text-xs text-slate-500">{m.policyCode} • {m.policyTitle}</div>
                   </td>
                   <td className="py-2.5 px-3">
                     <span className="font-mono font-bold text-indigo-700 px-1.5 py-0.5 rounded bg-indigo-50 border border-indigo-200">
                       {m.isoAnnexA}
                     </span>
-                    <div className="text-[11px] text-slate-600 mt-0.5">{m.controlTitle}</div>
+                    <div className="text-xs text-slate-600 mt-0.5">{m.controlTitle}</div>
                   </td>
                   <td className="py-2.5 px-3">
                     <div className="font-semibold text-slate-800">{m.automatedProbe}</div>
-                    <div className="text-[11px] text-slate-500">{m.enforcementMechanism}</div>
+                    <div className="text-xs text-slate-500">{m.enforcementMechanism}</div>
                   </td>
-                  <td className="py-2.5 px-3 font-mono text-[11px] text-slate-600">
+                  <td className="py-2.5 px-3 font-mono text-xs text-slate-600">
                     {m.probeCadence}
                   </td>
                   <td className="py-2.5 px-3">
-                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                    <span className={`text-xs font-bold px-2 py-0.5 rounded-full border ${
                       m.status === 'Pass'
                         ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                         : m.status === 'Drift Detected'
@@ -380,7 +380,7 @@ export const PolicyAsCodeDriftCenter: React.FC<PolicyAsCodeDriftCenterProps> = (
                       {m.status}
                     </span>
                   </td>
-                  <td className="py-2.5 px-3 text-[11px] text-slate-500 font-mono">
+                  <td className="py-2.5 px-3 text-xs text-slate-500 font-mono">
                     {new Date(m.lastProbeRun).toLocaleTimeString()}
                   </td>
                 </tr>

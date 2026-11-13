@@ -153,7 +153,7 @@ export const RiskIntelligenceSection: React.FC<RiskIntelligenceSectionProps> = (
                 <h2 className="text-sm sm:text-base font-bold tracking-tight text-[var(--skanda-text-heading)]">
                   ENTERPRISE RISK INTELLIGENCE & HEATMAP
                 </h2>
-                <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border ${
+                <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded-full border ${
                   summary.withinAppetite
                     ? isLight ? 'bg-emerald-50 text-emerald-800 border-emerald-300' : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
                     : 'bg-rose-500/10 text-rose-400 border-rose-500/20'
@@ -210,17 +210,17 @@ export const RiskIntelligenceSection: React.FC<RiskIntelligenceSectionProps> = (
           <div className={`p-3 rounded-xl border text-center ${
             isLight ? 'bg-slate-50 border-slate-200' : 'bg-[#0E1627] border-[#1B2639]'
           }`}>
-            <span className="text-[10px] uppercase font-bold text-slate-500 block tracking-wider">In-Scope Risks</span>
+            <span className="text-xs uppercase font-bold text-slate-500 block tracking-wider">In-Scope Risks</span>
             <span className="text-xl font-black font-mono text-[var(--skanda-text-heading)] mt-0.5 block">{summary.totalRisks}</span>
-            <span className="text-[10px] text-[var(--skanda-text-muted)]">Active Register</span>
+            <span className="text-xs text-[var(--skanda-text-muted)]">Active Register</span>
           </div>
 
           <div className={`p-3 rounded-xl border text-center ${
             isLight ? 'bg-rose-50/70 border-rose-200' : 'bg-[#0E1627] border-rose-500/30'
           }`}>
-            <span className="text-[10px] uppercase font-bold text-rose-500 block tracking-wider">Critical (17-25)</span>
+            <span className="text-xs uppercase font-bold text-rose-500 block tracking-wider">Critical (17-25)</span>
             <span className="text-xl font-black font-mono text-rose-600 dark:text-rose-400 mt-0.5 block">{summary.criticalCount}</span>
-            <span className="text-[10px] font-medium text-emerald-500">
+            <span className="text-xs font-medium text-emerald-500">
               {summary.criticalCount === 0 ? '0 Exceeds Appetite' : `${summary.criticalCount} Exceeds Appetite`}
             </span>
           </div>
@@ -228,33 +228,33 @@ export const RiskIntelligenceSection: React.FC<RiskIntelligenceSectionProps> = (
           <div className={`p-3 rounded-xl border text-center ${
             isLight ? 'bg-amber-50/70 border-amber-200' : 'bg-[#0E1627] border-amber-500/30'
           }`}>
-            <span className="text-[10px] uppercase font-bold text-amber-500 block tracking-wider">High (10-16)</span>
+            <span className="text-xs uppercase font-bold text-amber-500 block tracking-wider">High (10-16)</span>
             <span className="text-xl font-black font-mono text-amber-600 dark:text-amber-400 mt-0.5 block">{summary.highCount}</span>
-            <span className="text-[10px] text-amber-500/90 font-medium">Under Remediation</span>
+            <span className="text-xs text-amber-500/90 font-medium">Under Remediation</span>
           </div>
 
           <div className={`p-3 rounded-xl border text-center ${
             isLight ? 'bg-yellow-50/70 border-yellow-200' : 'bg-[#0E1627] border-yellow-500/30'
           }`}>
-            <span className="text-[10px] uppercase font-bold text-yellow-500 block tracking-wider">Medium (5-9)</span>
+            <span className="text-xs uppercase font-bold text-yellow-500 block tracking-wider">Medium (5-9)</span>
             <span className="text-xl font-black font-mono text-yellow-600 dark:text-yellow-400 mt-0.5 block">{summary.mediumCount}</span>
-            <span className="text-[10px] text-[var(--skanda-text-muted)]">Controls Operating</span>
+            <span className="text-xs text-[var(--skanda-text-muted)]">Controls Operating</span>
           </div>
 
           <div className={`p-3 rounded-xl border text-center ${
             isLight ? 'bg-emerald-50/70 border-emerald-200' : 'bg-[#0E1627] border-emerald-500/30'
           }`}>
-            <span className="text-[10px] uppercase font-bold text-emerald-500 block tracking-wider">Low (1-4)</span>
+            <span className="text-xs uppercase font-bold text-emerald-500 block tracking-wider">Low (1-4)</span>
             <span className="text-xl font-black font-mono text-emerald-600 dark:text-emerald-400 mt-0.5 block">{summary.lowCount}</span>
-            <span className="text-[10px] text-emerald-500/90 font-medium">Routine Monitoring</span>
+            <span className="text-xs text-emerald-500/90 font-medium">Routine Monitoring</span>
           </div>
 
           <div className={`p-3 rounded-xl border text-center ${
             isLight ? 'bg-sky-50/70 border-sky-200' : 'bg-[#0E1627] border-sky-500/30'
           }`}>
-            <span className="text-[10px] uppercase font-bold text-sky-500 block tracking-wider">Risk Reduction</span>
+            <span className="text-xs uppercase font-bold text-sky-500 block tracking-wider">Risk Reduction</span>
             <span className="text-xl font-black font-mono text-sky-600 dark:text-sky-400 mt-0.5 block">-{summary.riskReductionPercentage}%</span>
-            <span className="text-[10px] text-sky-500 font-medium">Control ROI</span>
+            <span className="text-xs text-sky-500 font-medium">Control ROI</span>
           </div>
         </div>
 
@@ -272,7 +272,7 @@ export const RiskIntelligenceSection: React.FC<RiskIntelligenceSectionProps> = (
                 <button
                   type="button"
                   onClick={() => setSelectedCell(null)}
-                  className="text-[11px] font-semibold text-indigo-500 hover:underline cursor-pointer"
+                  className="text-xs font-semibold text-indigo-500 hover:underline cursor-pointer"
                 >
                   Clear Selection (L:{selectedCell.l}, I:{selectedCell.i})
                 </button>
@@ -282,7 +282,7 @@ export const RiskIntelligenceSection: React.FC<RiskIntelligenceSectionProps> = (
             <div className="flex">
               {/* Y-Axis Label */}
               <div className="flex flex-col justify-around pr-2 text-right">
-                <span className="text-[10px] font-bold uppercase tracking-wider -rotate-90 origin-center my-auto text-[var(--skanda-text-muted)]">
+                <span className="text-xs font-bold uppercase tracking-wider -rotate-90 origin-center my-auto text-[var(--skanda-text-muted)]">
                   Likelihood
                 </span>
               </div>
@@ -291,7 +291,7 @@ export const RiskIntelligenceSection: React.FC<RiskIntelligenceSectionProps> = (
               <div className="flex-1 space-y-1.5">
                 {[5, 4, 3, 2, 1].map(l => (
                   <div key={l} className="flex items-center space-x-1.5">
-                    <span className="w-14 text-[10px] font-mono text-right shrink-0 text-[var(--skanda-text-muted)]">
+                    <span className="w-14 text-xs font-mono text-right shrink-0 text-[var(--skanda-text-muted)]">
                       {l === 5 ? '5-Almost' : l === 4 ? '4-Likely' : l === 3 ? '3-Mod' : l === 2 ? '2-Unlikely' : '1-Rare'}
                     </span>
                     <div className="grid grid-cols-5 gap-1.5 flex-1">
@@ -313,7 +313,7 @@ export const RiskIntelligenceSection: React.FC<RiskIntelligenceSectionProps> = (
                             <span className="text-sm sm:text-base font-black font-mono leading-none">
                               {count > 0 ? count : '·'}
                             </span>
-                            <span className="text-[8px] sm:text-[9px] font-mono opacity-80 mt-0.5">
+                            <span className="text-xs sm:text-xs font-mono opacity-80 mt-0.5">
                               {l}×{i}={score}
                             </span>
                           </button>
@@ -326,7 +326,7 @@ export const RiskIntelligenceSection: React.FC<RiskIntelligenceSectionProps> = (
                 {/* X-Axis Labels */}
                 <div className="flex items-center space-x-1.5 pt-1.5">
                   <span className="w-14 shrink-0" />
-                  <div className="grid grid-cols-5 gap-1.5 flex-1 text-center text-[9px] sm:text-[10px] font-mono text-[var(--skanda-text-muted)]">
+                  <div className="grid grid-cols-5 gap-1.5 flex-1 text-center text-xs sm:text-xs font-mono text-[var(--skanda-text-muted)]">
                     <span>1-Insignif</span>
                     <span>2-Minor</span>
                     <span>3-Moderate</span>
@@ -334,7 +334,7 @@ export const RiskIntelligenceSection: React.FC<RiskIntelligenceSectionProps> = (
                     <span>5-Catastr</span>
                   </div>
                 </div>
-                <div className="text-center pt-1 text-[10px] font-bold uppercase tracking-wider text-[var(--skanda-text-muted)]">
+                <div className="text-center pt-1 text-xs font-bold uppercase tracking-wider text-[var(--skanda-text-muted)]">
                   Impact Severity
                 </div>
               </div>
@@ -353,7 +353,7 @@ export const RiskIntelligenceSection: React.FC<RiskIntelligenceSectionProps> = (
                     ? `Cell [L:${selectedCell.l}, I:${selectedCell.i}] Threats (${selectedCellRisks.length})`
                     : 'Threat Inspector'}
                 </span>
-                <span className="text-[10px] font-mono text-[var(--skanda-text-muted)]">
+                <span className="text-xs font-mono text-[var(--skanda-text-muted)]">
                   {perspective === 'residual' ? 'Residual Profile' : 'Inherent Profile'}
                 </span>
               </div>
@@ -371,12 +371,12 @@ export const RiskIntelligenceSection: React.FC<RiskIntelligenceSectionProps> = (
                       >
                         <div className="flex items-center justify-between">
                           <span className="font-mono font-bold text-indigo-600 dark:text-indigo-400">{r.riskCode}</span>
-                          <span className="text-[10px] px-1.5 py-0.2 rounded font-semibold border border-emerald-500/30 text-emerald-500">
+                          <span className="text-xs px-1.5 py-0.2 rounded font-semibold border border-emerald-500/30 text-emerald-500">
                             {r.treatmentOption || 'Mitigate'}
                           </span>
                         </div>
                         <p className="font-semibold text-[var(--skanda-text-heading)] truncate">{r.title}</p>
-                        <p className="text-[11px] text-[var(--skanda-text-muted)]">{r.department} • {r.category}</p>
+                        <p className="text-xs text-[var(--skanda-text-muted)]">{r.department} • {r.category}</p>
                       </div>
                     ))
                   ) : (
@@ -394,12 +394,12 @@ export const RiskIntelligenceSection: React.FC<RiskIntelligenceSectionProps> = (
                       <ShieldCheck className="w-4 h-4 shrink-0" />
                       <span>Board Risk Appetite Statement</span>
                     </h4>
-                    <p className="text-[11px] leading-relaxed">
+                    <p className="text-xs leading-relaxed">
                       The Board Audit & Risk Committee mandates <strong>Zero Critical Residual Risks</strong> across financial, operational, and customer data environments. Current status: <strong>100% Within Appetite</strong>.
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 text-[11px]">
+                  <div className="grid grid-cols-2 gap-2 text-xs">
                     <div className="flex items-center space-x-1.5">
                       <span className="w-2.5 h-2.5 rounded bg-rose-500 shrink-0" />
                       <span className="text-[var(--skanda-text-muted)]">Critical (17–25)</span>
@@ -446,7 +446,7 @@ export const RiskIntelligenceSection: React.FC<RiskIntelligenceSectionProps> = (
                 <span>Material Enterprise Risks Watchlist ({filteredRisks.length})</span>
               </h3>
               {selectedCell && (
-                <span className={`text-[11px] font-mono px-2 py-0.5 rounded border ${
+                <span className={`text-xs font-mono px-2 py-0.5 rounded border ${
                   isLight
                     ? 'text-indigo-800 bg-indigo-50 border-indigo-200 font-semibold'
                     : 'text-indigo-300 bg-indigo-500/10 border-indigo-500/30'
@@ -488,7 +488,7 @@ export const RiskIntelligenceSection: React.FC<RiskIntelligenceSectionProps> = (
 
           <div className={`overflow-x-auto rounded-xl border ${isLight ? 'border-slate-200 shadow-xs' : 'border-[#1B2639]'}`}>
             <table className={`w-full text-left text-xs ${isLight ? 'text-slate-700' : 'text-slate-300'}`}>
-              <thead className={`font-bold uppercase text-[10px] tracking-wider border-b ${
+              <thead className={`font-bold uppercase text-xs tracking-wider border-b ${
                 isLight ? 'bg-slate-100 text-slate-700 border-slate-200' : 'bg-[#0E1626] text-slate-400 border-[#1B2639]'
               }`}>
                 <tr>
@@ -520,7 +520,7 @@ export const RiskIntelligenceSection: React.FC<RiskIntelligenceSectionProps> = (
                       {r.department}
                     </td>
                     <td className="py-2.5 px-3">
-                      <span className="text-[10px] px-2 py-0.5 rounded border border-slate-700 bg-black/20">
+                      <span className="text-xs px-2 py-0.5 rounded border border-slate-700 bg-black/20">
                         {r.category}
                       </span>
                     </td>
@@ -531,12 +531,12 @@ export const RiskIntelligenceSection: React.FC<RiskIntelligenceSectionProps> = (
                       {r.residualScore || 3}
                     </td>
                     <td className="py-2.5 px-3">
-                      <span className="text-[10px] px-2 py-0.5 rounded font-bold border border-emerald-500/30 text-emerald-400">
+                      <span className="text-xs px-2 py-0.5 rounded font-bold border border-emerald-500/30 text-emerald-400">
                         {r.treatmentOption || 'Mitigate'}
                       </span>
                     </td>
                     <td className="py-2.5 px-3">
-                      <span className="text-[10px] font-medium text-emerald-400">
+                      <span className="text-xs font-medium text-emerald-400">
                         {r.status}
                       </span>
                     </td>
@@ -547,7 +547,7 @@ export const RiskIntelligenceSection: React.FC<RiskIntelligenceSectionProps> = (
                           e.stopPropagation();
                           handleOpenWorkspace(r.id);
                         }}
-                        className="text-[11px] font-bold text-indigo-500 hover:text-indigo-400 underline cursor-pointer"
+                        className="text-xs font-bold text-indigo-500 hover:text-indigo-400 underline cursor-pointer"
                       >
                         Inspect
                       </button>

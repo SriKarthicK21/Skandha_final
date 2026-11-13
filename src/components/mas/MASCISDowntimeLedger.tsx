@@ -300,19 +300,19 @@ export const MASCISDowntimeLedger: React.FC<{ onClose?: () => void }> = ({ onClo
         {/* Global Summary Metric Bar */}
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-slate-800 text-xs">
           <div className="p-3 rounded-lg bg-slate-950/80 border border-slate-800">
-            <span className="text-[10px] uppercase tracking-wider text-slate-400 block font-semibold">Designated CIS Systems</span>
+            <span className="text-xs uppercase tracking-wider text-slate-400 block font-semibold">Designated CIS Systems</span>
             <span className="text-xl font-bold text-white mt-1 block">{masProfile.criticalSystemsList.length} Systems</span>
           </div>
           <div className="p-3 rounded-lg bg-slate-950/80 border border-slate-800">
-            <span className="text-[10px] uppercase tracking-wider text-slate-400 block font-semibold">Statutory Annual Cap</span>
+            <span className="text-xs uppercase tracking-wider text-slate-400 block font-semibold">Statutory Annual Cap</span>
             <span className="text-xl font-bold text-amber-300 mt-1 block">&le; 4.0 Hours / Year</span>
           </div>
           <div className="p-3 rounded-lg bg-slate-950/80 border border-slate-800">
-            <span className="text-[10px] uppercase tracking-wider text-slate-400 block font-semibold">Max RTO Mandate</span>
+            <span className="text-xs uppercase tracking-wider text-slate-400 block font-semibold">Max RTO Mandate</span>
             <span className="text-xl font-bold text-emerald-400 mt-1 block">&le; 4.0 Hours</span>
           </div>
           <div className="p-3 rounded-lg bg-slate-950/80 border border-slate-800">
-            <span className="text-[10px] uppercase tracking-wider text-slate-400 block font-semibold">Max RPO Mandate</span>
+            <span className="text-xs uppercase tracking-wider text-slate-400 block font-semibold">Max RPO Mandate</span>
             <span className="text-xl font-bold text-emerald-400 mt-1 block">&le; 1.0 Hour</span>
           </div>
         </div>
@@ -377,13 +377,13 @@ export const MASCISDowntimeLedger: React.FC<{ onClose?: () => void }> = ({ onClo
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-amber-300 font-bold">
+                    <span className="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-amber-300 font-bold">
                       {sys.id}
                     </span>
                     <h3 className="text-sm font-bold text-white mt-1">{sys.systemName}</h3>
-                    <span className="text-[10px] text-slate-400 block">{sys.purpose}</span>
+                    <span className="text-xs text-slate-400 block">{sys.purpose}</span>
                   </div>
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase ${
+                  <span className={`text-xs font-bold px-2 py-0.5 rounded uppercase ${
                     sys.isBreached
                       ? 'bg-red-500/20 text-red-300 border border-red-500/40'
                       : sys.isWarning
@@ -416,7 +416,7 @@ export const MASCISDowntimeLedger: React.FC<{ onClose?: () => void }> = ({ onClo
                     />
                   </div>
 
-                  <div className="flex justify-between text-[10px] text-slate-400">
+                  <div className="flex justify-between text-xs text-slate-400">
                     <span>{sys.remainingHours.toFixed(1)}h Remaining Buffer</span>
                     <span>{percentageUsed.toFixed(0)}% Budget Consumed</span>
                   </div>
@@ -425,23 +425,23 @@ export const MASCISDowntimeLedger: React.FC<{ onClose?: () => void }> = ({ onClo
                 {/* RTO / RPO Target vs Drill */}
                 <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-850 text-xs">
                   <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-850">
-                    <span className="text-[10px] text-slate-400 block">RTO Target</span>
+                    <span className="text-xs text-slate-400 block">RTO Target</span>
                     <span className="font-bold text-white">&le; {sys.rtoTargetHours}h</span>
-                    <span className="text-[10px] text-emerald-400 block mt-0.5">
+                    <span className="text-xs text-emerald-400 block mt-0.5">
                       Drill: {sys.latestDrill ? `${sys.latestDrill.achievedRTOHours}h` : 'Pending'}
                     </span>
                   </div>
                   <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-850">
-                    <span className="text-[10px] text-slate-400 block">RPO Target</span>
+                    <span className="text-xs text-slate-400 block">RPO Target</span>
                     <span className="font-bold text-white">&le; {sys.rpoTargetHours}h</span>
-                    <span className="text-[10px] text-emerald-400 block mt-0.5">
+                    <span className="text-xs text-emerald-400 block mt-0.5">
                       Drill: {sys.latestDrill ? `${sys.latestDrill.achievedRPOHours}h` : 'Pending'}
                     </span>
                   </div>
                 </div>
 
                 {/* Latest DR Drill Stamp */}
-                <div className="p-2 rounded bg-slate-950/60 border border-slate-850 text-[10px] flex items-center justify-between text-slate-400">
+                <div className="p-2 rounded bg-slate-950/60 border border-slate-850 text-xs flex items-center justify-between text-slate-400">
                   <span>Last Drill: {sys.latestDrill ? sys.latestDrill.drillDate : 'No record'}</span>
                   <span className="text-emerald-400 font-semibold">
                     {sys.latestDrill?.auditorSignOff?.verified ? '✓ Auditor Verified' : 'Auditor Sign-off Required'}
@@ -468,7 +468,7 @@ export const MASCISDowntimeLedger: React.FC<{ onClose?: () => void }> = ({ onClo
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-amber-300 font-bold">{event.id}</span>
                     <span className="font-bold text-white">{event.systemName}</span>
-                    <span className={`text-[10px] px-2 py-0.5 rounded font-bold ${
+                    <span className={`text-xs px-2 py-0.5 rounded font-bold ${
                       event.type === 'UNSCHEDULED_OUTAGE'
                         ? 'bg-rose-500/20 text-rose-300'
                         : 'bg-slate-800 text-slate-300'
@@ -476,7 +476,7 @@ export const MASCISDowntimeLedger: React.FC<{ onClose?: () => void }> = ({ onClo
                       {event.type}
                     </span>
                     {event.countsAgainstCap && (
-                      <span className="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                      <span className="text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
                         Counts vs 4h Cap
                       </span>
                     )}
@@ -486,7 +486,7 @@ export const MASCISDowntimeLedger: React.FC<{ onClose?: () => void }> = ({ onClo
 
                 <div className="text-right sm:shrink-0 space-y-0.5">
                   <span className="text-sm font-bold text-rose-400 font-mono block">+{event.durationHours} Hours</span>
-                  <span className="text-[10px] text-slate-400 block">{new Date(event.startTime).toLocaleDateString()}</span>
+                  <span className="text-xs text-slate-400 block">{new Date(event.startTime).toLocaleDateString()}</span>
                 </div>
               </div>
             ))}
@@ -521,7 +521,7 @@ export const MASCISDowntimeLedger: React.FC<{ onClose?: () => void }> = ({ onClo
 
                 <p className="text-xs text-slate-400">{drill.scenario}</p>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] pt-2 border-t border-slate-850">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs pt-2 border-t border-slate-850">
                   <div>
                     <span className="text-slate-500 block">Achieved RTO:</span>
                     <span className="font-mono font-bold text-emerald-400">{drill.achievedRTOHours}h (&le; {drill.targetRTOHours}h)</span>
@@ -540,7 +540,7 @@ export const MASCISDowntimeLedger: React.FC<{ onClose?: () => void }> = ({ onClo
                   </div>
                 </div>
 
-                <div className="p-2 rounded bg-slate-900 border border-slate-800 text-[10px] font-mono text-slate-400 flex items-center justify-between">
+                <div className="p-2 rounded bg-slate-900 border border-slate-800 text-xs font-mono text-slate-400 flex items-center justify-between">
                   <span>Certificate Token: {drill.auditorSignOff.certificateHash}</span>
                   <span className="text-emerald-400 font-sans font-semibold">Audit Attested: {drill.auditorSignOff.auditDate}</span>
                 </div>
@@ -691,7 +691,7 @@ export const MASCISDowntimeLedger: React.FC<{ onClose?: () => void }> = ({ onClo
                 </div>
               </div>
 
-              <div className="p-3 rounded bg-slate-950 border border-slate-800 text-[11px] text-slate-400 space-y-1">
+              <div className="p-3 rounded bg-slate-950 border border-slate-800 text-xs text-slate-400 space-y-1">
                 <span>✓ Validates air-gapped immutable backup restoration</span>
                 <span className="block">✓ Generates SHA-256 cryptographic audit attestation certificate</span>
               </div>

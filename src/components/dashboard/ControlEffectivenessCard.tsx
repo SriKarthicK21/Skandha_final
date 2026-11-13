@@ -52,7 +52,7 @@ export const ControlEffectivenessCard: React.FC<ControlEffectivenessCardProps> =
                 <ShieldCheck className="w-4 h-4 text-emerald-500" />
                 <span>Control Effectiveness</span>
               </h3>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+              <span className="text-xs font-mono px-2 py-0.5 rounded-full font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                 Operating 95.2%
               </span>
               <MetricInfoTooltip
@@ -87,16 +87,16 @@ export const ControlEffectivenessCard: React.FC<ControlEffectivenessCardProps> =
             </div>
             <div className="text-xs">
               <span className="font-bold text-slate-800 dark:text-slate-200 block">Overall Pass Rate</span>
-              <span className="text-[11px] text-slate-500 font-mono">89 / 93 controls operating effectively</span>
+              <span className="text-xs text-slate-500 font-mono">89 / 93 controls operating effectively</span>
             </div>
           </div>
 
           <div className="text-right">
-            <span className="text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400 flex items-center justify-end space-x-1">
+            <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 flex items-center justify-end space-x-1">
               <TrendingUp className="w-3 h-3" />
               <span>+3.1% this quarter</span>
             </span>
-            <span className="text-[10px] text-slate-400 font-mono">4 undergoing CAPA</span>
+            <span className="text-xs text-slate-400 font-mono">4 undergoing CAPA</span>
           </div>
         </div>
 
@@ -117,7 +117,7 @@ export const ControlEffectivenessCard: React.FC<ControlEffectivenessCardProps> =
                   style={{ width: `${domain.rate}%` }}
                 />
               </div>
-              <div className="flex items-center justify-between text-[10px] text-slate-500 font-mono mt-1">
+              <div className="flex items-center justify-between text-xs text-slate-500 font-mono mt-1">
                 <span>{domain.passed} of {domain.tested} verified</span>
                 <span className="text-emerald-600 dark:text-emerald-400 font-semibold">{domain.status}</span>
               </div>
@@ -128,7 +128,7 @@ export const ControlEffectivenessCard: React.FC<ControlEffectivenessCardProps> =
 
       {/* Footer */}
       <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
-        <span className="text-slate-500 dark:text-slate-400 font-mono text-[11px]">
+        <span className="text-slate-500 dark:text-slate-400 font-mono text-xs">
           Last automated control test: <strong>14m ago</strong>
         </span>
         <button

@@ -457,7 +457,7 @@ export const RemediationDeskModule: React.FC = () => {
         >
           <Award className="w-3.5 h-3.5 text-sky-400" />
           <span>Regulatory Gaps</span>
-          <span className="text-[10px] px-1.5 py-0.2 bg-slate-800 rounded-full text-slate-300">
+          <span className="text-xs px-1.5 py-0.2 bg-slate-800 rounded-full text-slate-300">
             {tenantRemediations.filter(r => r.sourceDomain === 'Regulatory Gap').length}
           </span>
         </button>
@@ -471,7 +471,7 @@ export const RemediationDeskModule: React.FC = () => {
         >
           <Globe className="w-3.5 h-3.5 text-rose-400" />
           <span>Brand & Perimeter</span>
-          <span className="text-[10px] px-1.5 py-0.2 bg-slate-800 rounded-full text-slate-300">
+          <span className="text-xs px-1.5 py-0.2 bg-slate-800 rounded-full text-slate-300">
             {tenantRemediations.filter(r => r.sourceDomain === 'Brand & Perimeter Infringement').length}
           </span>
         </button>
@@ -485,7 +485,7 @@ export const RemediationDeskModule: React.FC = () => {
         >
           <Zap className="w-3.5 h-3.5 text-amber-400" />
           <span>Vulnerability</span>
-          <span className="text-[10px] px-1.5 py-0.2 bg-slate-800 rounded-full text-slate-300">
+          <span className="text-xs px-1.5 py-0.2 bg-slate-800 rounded-full text-slate-300">
             {tenantRemediations.filter(r => r.sourceDomain === 'Vulnerability Management').length}
           </span>
         </button>
@@ -499,7 +499,7 @@ export const RemediationDeskModule: React.FC = () => {
         >
           <Building className="w-3.5 h-3.5 text-purple-400" />
           <span>Third-Party / Vendor</span>
-          <span className="text-[10px] px-1.5 py-0.2 bg-slate-800 rounded-full text-slate-300">
+          <span className="text-xs px-1.5 py-0.2 bg-slate-800 rounded-full text-slate-300">
             {tenantRemediations.filter(r => r.sourceDomain === 'Third-Party / Vendor Finding').length}
           </span>
         </button>
@@ -513,7 +513,7 @@ export const RemediationDeskModule: React.FC = () => {
         >
           <Layers className="w-3.5 h-3.5 text-emerald-400" />
           <span>Control Drift</span>
-          <span className="text-[10px] px-1.5 py-0.2 bg-slate-800 rounded-full text-slate-300">
+          <span className="text-xs px-1.5 py-0.2 bg-slate-800 rounded-full text-slate-300">
             {tenantRemediations.filter(r => r.sourceDomain === 'Continuous Compliance Drift').length}
           </span>
         </button>
@@ -596,7 +596,7 @@ export const RemediationDeskModule: React.FC = () => {
                 setStatusFilter('ALL');
                 setSlaFilter('ALL');
               }}
-              className="text-[11px] text-amber-400 hover:underline px-2"
+              className="text-xs text-amber-400 hover:underline px-2"
             >
               Reset Filters
             </button>
@@ -608,7 +608,7 @@ export const RemediationDeskModule: React.FC = () => {
       <div id="remediation-table-card" className="bg-slate-900/70 border border-slate-800 rounded-xl overflow-hidden shadow-lg">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs text-slate-300">
-            <thead className="bg-slate-800/80 border-b border-slate-700/80 uppercase font-mono text-[10px] text-slate-400 tracking-wider">
+            <thead className="bg-slate-800/80 border-b border-slate-700/80 uppercase font-mono text-xs text-slate-400 tracking-wider">
               <tr>
                 <th className="py-3 px-3.5">Item Code & Domain</th>
                 <th className="py-3 px-3">Title & Action Plan</th>
@@ -653,10 +653,10 @@ export const RemediationDeskModule: React.FC = () => {
                       {/* Code & Domain */}
                       <td className="py-3 px-3.5 align-top">
                         <div className="flex flex-col">
-                          <span className="font-mono font-bold text-amber-300 text-[11px] group-hover:text-amber-200">
+                          <span className="font-mono font-bold text-amber-300 text-xs group-hover:text-amber-200">
                             {item.remediationCode}
                           </span>
-                          <span className="text-[10px] text-slate-400 mt-0.5 flex items-center gap-1">
+                          <span className="text-xs text-slate-400 mt-0.5 flex items-center gap-1">
                             {item.sourceDomain === 'Regulatory Gap' && <Award className="w-3 h-3 text-sky-400" />}
                             {item.sourceDomain === 'Brand & Perimeter Infringement' && <Globe className="w-3 h-3 text-rose-400" />}
                             {item.sourceDomain === 'Vulnerability Management' && <Zap className="w-3 h-3 text-amber-400" />}
@@ -665,7 +665,7 @@ export const RemediationDeskModule: React.FC = () => {
                             <span className="truncate max-w-[130px]">{item.sourceDomain}</span>
                           </span>
                           {item.sourceFindingId && (
-                            <span className="text-[9.5px] font-mono text-slate-500">
+                            <span className="text-xs font-mono text-slate-500">
                               Ref: {item.sourceFindingId}
                             </span>
                           )}
@@ -677,22 +677,22 @@ export const RemediationDeskModule: React.FC = () => {
                         <div className="font-semibold text-slate-200 group-hover:text-white line-clamp-1">
                           {item.title}
                         </div>
-                        <div className="text-[11px] text-slate-400 line-clamp-1 mt-0.5">
+                        <div className="text-xs text-slate-400 line-clamp-1 mt-0.5">
                           {item.proposedActionPlan}
                         </div>
                         <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
                           {item.linkedControls.slice(0, 2).map((ctrl, idx) => (
-                            <span key={idx} className="text-[9.5px] font-mono px-1.5 py-0.2 bg-slate-800 rounded border border-slate-700 text-slate-300">
+                            <span key={idx} className="text-xs font-mono px-1.5 py-0.2 bg-slate-800 rounded border border-slate-700 text-slate-300">
                               {ctrl}
                             </span>
                           ))}
                           {hasWaiver && (
-                            <span className="text-[9.5px] px-1.5 py-0.2 bg-purple-500/10 border border-purple-500/30 text-purple-300 rounded">
+                            <span className="text-xs px-1.5 py-0.2 bg-purple-500/10 border border-purple-500/30 text-purple-300 rounded">
                               Waiver ({item.waiverRequest?.approvalStatus.split(' ')[0]})
                             </span>
                           )}
                           {hasCompControl && (
-                            <span className="text-[9.5px] px-1.5 py-0.2 bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 rounded">
+                            <span className="text-xs px-1.5 py-0.2 bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 rounded">
                               Compensating Active
                             </span>
                           )}
@@ -701,7 +701,7 @@ export const RemediationDeskModule: React.FC = () => {
 
                       {/* Severity */}
                       <td className="py-3 px-3 align-top text-center">
-                        <span className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider font-mono ${
+                        <span className={`inline-block px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider font-mono ${
                           item.severity === 'Critical'
                             ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
                             : item.severity === 'High'
@@ -717,13 +717,13 @@ export const RemediationDeskModule: React.FC = () => {
                       {/* Owner & Dept */}
                       <td className="py-3 px-3 align-top">
                         <div className="text-slate-200 font-medium">{item.ownerName}</div>
-                        <div className="text-[10px] text-slate-400">{item.department}</div>
+                        <div className="text-xs text-slate-400">{item.department}</div>
                       </td>
 
                       {/* SLA & Deadline */}
                       <td className="py-3 px-3 align-top">
                         <div className="flex items-center gap-1.5">
-                          <span className={`px-2 py-0.5 rounded text-[10px] font-semibold ${
+                          <span className={`px-2 py-0.5 rounded text-xs font-semibold ${
                             isBreached
                               ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
                               : isAtRisk
@@ -735,7 +735,7 @@ export const RemediationDeskModule: React.FC = () => {
                             {item.slaStatus}
                           </span>
                         </div>
-                        <div className="text-[10px] text-slate-400 mt-1 flex items-center gap-1 font-mono">
+                        <div className="text-xs text-slate-400 mt-1 flex items-center gap-1 font-mono">
                           <Calendar className="w-3 h-3 text-slate-500" />
                           <span>{item.targetResolutionDate}</span>
                           <span className={item.daysRemainingOrOverdue < 0 ? 'text-rose-400 font-bold' : 'text-slate-400'}>
@@ -746,7 +746,7 @@ export const RemediationDeskModule: React.FC = () => {
 
                       {/* Progress */}
                       <td className="py-3 px-3 align-top min-w-[120px]">
-                        <div className="flex items-center justify-between text-[10px] text-slate-400 mb-1">
+                        <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
                           <span>Progress</span>
                           <span className="font-mono text-slate-200">{item.remediationProgressPct}%</span>
                         </div>
@@ -766,7 +766,7 @@ export const RemediationDeskModule: React.FC = () => {
 
                       {/* Status */}
                       <td className="py-3 px-3 align-top text-center">
-                        <span className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-medium border ${
+                        <span className={`inline-block px-2 py-0.5 rounded-full text-xs font-medium border ${
                           isClosed
                             ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
                             : item.status === 'Pending Auditor Verification'
@@ -864,7 +864,7 @@ export const RemediationDeskModule: React.FC = () => {
                     <span className="text-sm font-mono font-bold text-amber-300">
                       {selectedItem.remediationCode}
                     </span>
-                    <span className="text-[10px] px-2 py-0.5 rounded font-bold uppercase tracking-wider bg-slate-700 text-slate-300">
+                    <span className="text-xs px-2 py-0.5 rounded font-bold uppercase tracking-wider bg-slate-700 text-slate-300">
                       {selectedItem.severity}
                     </span>
                   </div>
@@ -952,11 +952,11 @@ export const RemediationDeskModule: React.FC = () => {
                   {/* Status, SLA & Progress Summary */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-3.5 bg-slate-800/60 rounded-xl border border-slate-700/60">
                     <div>
-                      <div className="text-[10px] text-slate-400 uppercase font-mono">Status</div>
+                      <div className="text-xs text-slate-400 uppercase font-mono">Status</div>
                       <div className="font-semibold text-slate-200 mt-0.5">{selectedItem.status}</div>
                     </div>
                     <div>
-                      <div className="text-[10px] text-slate-400 uppercase font-mono">SLA Standing</div>
+                      <div className="text-xs text-slate-400 uppercase font-mono">SLA Standing</div>
                       <div className={`font-semibold mt-0.5 ${
                         selectedItem.slaStatus === 'SLA Breached' ? 'text-rose-400' : 'text-emerald-400'
                       }`}>
@@ -964,11 +964,11 @@ export const RemediationDeskModule: React.FC = () => {
                       </div>
                     </div>
                     <div>
-                      <div className="text-[10px] text-slate-400 uppercase font-mono">Resolution Due</div>
+                      <div className="text-xs text-slate-400 uppercase font-mono">Resolution Due</div>
                       <div className="font-mono text-slate-200 mt-0.5">{selectedItem.targetResolutionDate}</div>
                     </div>
                     <div>
-                      <div className="text-[10px] text-slate-400 uppercase font-mono">Owner</div>
+                      <div className="text-xs text-slate-400 uppercase font-mono">Owner</div>
                       <div className="text-slate-200 font-medium mt-0.5">{selectedItem.ownerName}</div>
                     </div>
                   </div>
@@ -1006,7 +1006,7 @@ export const RemediationDeskModule: React.FC = () => {
                   {/* Affected Assets & Framework Mapping */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="p-3 bg-slate-800/40 rounded-lg border border-slate-800">
-                      <div className="text-[10px] font-mono text-slate-400 uppercase mb-1">Affected Scope & Assets</div>
+                      <div className="text-xs font-mono text-slate-400 uppercase mb-1">Affected Scope & Assets</div>
                       <ul className="list-disc pl-4 space-y-0.5 text-slate-300">
                         {selectedItem.affectedAssets.map((asset, i) => (
                           <li key={i}>{asset}</li>
@@ -1015,10 +1015,10 @@ export const RemediationDeskModule: React.FC = () => {
                     </div>
 
                     <div className="p-3 bg-slate-800/40 rounded-lg border border-slate-800">
-                      <div className="text-[10px] font-mono text-slate-400 uppercase mb-1">Linked Controls & Standards</div>
+                      <div className="text-xs font-mono text-slate-400 uppercase mb-1">Linked Controls & Standards</div>
                       <div className="flex flex-wrap gap-1.5">
                         {selectedItem.linkedControls.map((ctrl, i) => (
-                          <span key={i} className="px-2 py-0.5 bg-slate-700 text-slate-200 rounded text-[10px] font-mono">
+                          <span key={i} className="px-2 py-0.5 bg-slate-700 text-slate-200 rounded text-xs font-mono">
                             {ctrl}
                           </span>
                         ))}
@@ -1050,7 +1050,7 @@ export const RemediationDeskModule: React.FC = () => {
                       }}
                       className="w-full accent-amber-500 cursor-pointer"
                     />
-                    <div className="flex justify-between text-[10px] text-slate-500">
+                    <div className="flex justify-between text-xs text-slate-500">
                       <span>0% Started</span>
                       <span>50% Testing</span>
                       <span>100% Ready for Sign-Off</span>
@@ -1061,7 +1061,7 @@ export const RemediationDeskModule: React.FC = () => {
                   <div className="space-y-2">
                     <h4 className="text-xs font-semibold text-slate-200 uppercase tracking-wider text-slate-400 flex items-center justify-between">
                       <span>Implementation Milestones</span>
-                      <span className="text-[10px] text-slate-500">
+                      <span className="text-xs text-slate-500">
                         {selectedItem.milestones.filter(m => m.completed).length} / {selectedItem.milestones.length} Completed
                       </span>
                     </h4>
@@ -1089,7 +1089,7 @@ export const RemediationDeskModule: React.FC = () => {
                             <div className={`font-medium ${m.completed ? 'line-through text-slate-500' : 'text-slate-200'}`}>
                               {m.title}
                             </div>
-                            <div className="text-[10px] text-slate-400 flex items-center gap-2 mt-0.5">
+                            <div className="text-xs text-slate-400 flex items-center gap-2 mt-0.5">
                               <span>Target: {m.targetDate}</span>
                               <span>•</span>
                               <span>Owner: {m.owner}</span>
@@ -1114,13 +1114,13 @@ export const RemediationDeskModule: React.FC = () => {
                     </h4>
                     <div className="space-y-1.5 max-h-48 overflow-y-auto">
                       {selectedItem.history.map((h) => (
-                        <div key={h.id} className="p-2 bg-slate-800/30 rounded border border-slate-800 text-[11px]">
+                        <div key={h.id} className="p-2 bg-slate-800/30 rounded border border-slate-800 text-xs">
                           <div className="flex items-center justify-between text-slate-400">
                             <span className="font-semibold text-slate-300">{h.action}</span>
-                            <span className="font-mono text-[10px]">{h.timestamp.split('T')[0]}</span>
+                            <span className="font-mono text-xs">{h.timestamp.split('T')[0]}</span>
                           </div>
                           <p className="text-slate-400 mt-0.5">{h.notes}</p>
-                          <div className="text-[9.5px] text-slate-500 mt-1">Actor: {h.actor}</div>
+                          <div className="text-xs text-slate-500 mt-1">Actor: {h.actor}</div>
                         </div>
                       ))}
                     </div>
@@ -1136,7 +1136,7 @@ export const RemediationDeskModule: React.FC = () => {
                       <Scale className="w-4 h-4 text-purple-400" />
                       <span>Formal Risk Exception & Waiver Protocol</span>
                     </div>
-                    <p className="text-[11px] text-purple-300 mt-1">
+                    <p className="text-xs text-purple-300 mt-1">
                       Enables business units to request a temporary waiver for non-conformities when technical remediation is constrained. Requires formal CISO approval and residual risk acceptance.
                     </p>
                   </div>
@@ -1147,7 +1147,7 @@ export const RemediationDeskModule: React.FC = () => {
                         <span className="font-mono text-purple-300 font-bold">
                           {selectedItem.waiverRequest.waiverCode}
                         </span>
-                        <span className={`px-2 py-0.5 rounded text-[10px] font-semibold ${
+                        <span className={`px-2 py-0.5 rounded text-xs font-semibold ${
                           selectedItem.waiverRequest.approvalStatus === 'Approved by CISO'
                             ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
                             : selectedItem.waiverRequest.approvalStatus === 'Rejected'
@@ -1159,13 +1159,13 @@ export const RemediationDeskModule: React.FC = () => {
                       </div>
 
                       <div className="space-y-1 text-slate-300">
-                        <div className="text-[10px] text-slate-400 uppercase">Business Justification</div>
+                        <div className="text-xs text-slate-400 uppercase">Business Justification</div>
                         <p className="p-2.5 bg-slate-900 rounded border border-slate-800">
                           {selectedItem.waiverRequest.businessJustification}
                         </p>
                       </div>
 
-                      <div className="grid grid-cols-2 gap-3 text-[11px]">
+                      <div className="grid grid-cols-2 gap-3 text-xs">
                         <div>
                           <span className="text-slate-400">Duration: </span>
                           <span className="text-white font-medium">{selectedItem.waiverRequest.waiverDurationDays} days</span>
@@ -1186,8 +1186,8 @@ export const RemediationDeskModule: React.FC = () => {
 
                       {selectedItem.waiverRequest.approvedBy && (
                         <div className="p-2.5 bg-emerald-950/40 border border-emerald-500/30 rounded text-emerald-200">
-                          <div className="font-semibold text-[11px]">Executive Approval Granted</div>
-                          <div className="text-[10px] text-emerald-300">
+                          <div className="font-semibold text-xs">Executive Approval Granted</div>
+                          <div className="text-xs text-emerald-300">
                             Approved by {selectedItem.waiverRequest.approvedBy} on {selectedItem.waiverRequest.approvalDate?.split('T')[0]}
                           </div>
                         </div>
@@ -1214,7 +1214,7 @@ export const RemediationDeskModule: React.FC = () => {
                   ) : (
                     <form onSubmit={handleSubmitWaiver} className="space-y-3 bg-slate-800/40 p-4 rounded-xl border border-slate-800">
                       <div>
-                        <label className="block text-[11px] font-semibold text-slate-300 mb-1">
+                        <label className="block text-xs font-semibold text-slate-300 mb-1">
                           Business & Operational Justification *
                         </label>
                         <textarea
@@ -1229,7 +1229,7 @@ export const RemediationDeskModule: React.FC = () => {
 
                       <div className="grid grid-cols-2 gap-3">
                         <div>
-                          <label className="block text-[11px] font-semibold text-slate-300 mb-1">
+                          <label className="block text-xs font-semibold text-slate-300 mb-1">
                             Waiver Duration (Days)
                           </label>
                           <input
@@ -1242,7 +1242,7 @@ export const RemediationDeskModule: React.FC = () => {
                           />
                         </div>
                         <div>
-                          <label className="block text-[11px] font-semibold text-slate-300 mb-1">
+                          <label className="block text-xs font-semibold text-slate-300 mb-1">
                             Residual Risk Rating
                           </label>
                           <select
@@ -1258,7 +1258,7 @@ export const RemediationDeskModule: React.FC = () => {
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-semibold text-slate-300 mb-1">
+                        <label className="block text-xs font-semibold text-slate-300 mb-1">
                           Mandated Conditions / Monitoring Commitments
                         </label>
                         <input
@@ -1289,7 +1289,7 @@ export const RemediationDeskModule: React.FC = () => {
                       <ShieldCheck className="w-4 h-4 text-indigo-400" />
                       <span>Compensating Controls Verification Engine</span>
                     </div>
-                    <p className="text-[11px] text-indigo-300 mt-1">
+                    <p className="text-xs text-indigo-300 mt-1">
                       Register and verify secondary defensive controls that neutralize exposure when primary controls cannot be directly deployed (ISO 27001 / MAS TRM alignment).
                     </p>
                   </div>
@@ -1304,12 +1304,12 @@ export const RemediationDeskModule: React.FC = () => {
                         <div key={cmp.id} className="p-3 bg-slate-800/60 rounded-lg border border-slate-700 space-y-1.5">
                           <div className="flex items-center justify-between">
                             <span className="font-semibold text-slate-200">{cmp.controlName}</span>
-                            <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-500/20 text-indigo-300">
+                            <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-indigo-500/20 text-indigo-300">
                               {cmp.effectivenessScore}% Effectiveness
                             </span>
                           </div>
-                          <p className="text-slate-400 text-[11px]">{cmp.description}</p>
-                          <div className="flex items-center justify-between text-[10px] text-slate-500 pt-1 border-t border-slate-700/60">
+                          <p className="text-slate-400 text-xs">{cmp.description}</p>
+                          <div className="flex items-center justify-between text-xs text-slate-500 pt-1 border-t border-slate-700/60">
                             <span>Verified by {cmp.verifiedBy}</span>
                             <span className="font-mono">{cmp.verificationDate}</span>
                           </div>
@@ -1322,7 +1322,7 @@ export const RemediationDeskModule: React.FC = () => {
                   <form onSubmit={handleAddCompensatingControl} className="space-y-3 bg-slate-800/40 p-4 rounded-xl border border-slate-800">
                     <h4 className="font-semibold text-slate-200">Add Verified Compensating Control</h4>
                     <div>
-                      <label className="block text-[11px] font-semibold text-slate-300 mb-1">
+                      <label className="block text-xs font-semibold text-slate-300 mb-1">
                         Control Identifier & Name *
                       </label>
                       <input
@@ -1336,7 +1336,7 @@ export const RemediationDeskModule: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-semibold text-slate-300 mb-1">
+                      <label className="block text-xs font-semibold text-slate-300 mb-1">
                         Mitigation Description & Technical Operation
                       </label>
                       <textarea
@@ -1350,7 +1350,7 @@ export const RemediationDeskModule: React.FC = () => {
 
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-[11px] font-semibold text-slate-300 mb-1">
+                        <label className="block text-xs font-semibold text-slate-300 mb-1">
                           Effectiveness Score (%)
                         </label>
                         <input
@@ -1363,7 +1363,7 @@ export const RemediationDeskModule: React.FC = () => {
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-semibold text-slate-300 mb-1">
+                        <label className="block text-xs font-semibold text-slate-300 mb-1">
                           Evidence Artifact Hash / ID
                         </label>
                         <input
@@ -1394,7 +1394,7 @@ export const RemediationDeskModule: React.FC = () => {
                       <Award className="w-4 h-4 text-emerald-400" />
                       <span>Formal Independent Audit Sign-Off Desk</span>
                     </div>
-                    <p className="text-[11px] text-emerald-300 mt-1">
+                    <p className="text-xs text-emerald-300 mt-1">
                       Final verification step adhering to ISO 19011 and MAS TRM inspection guidelines. Only accredited internal/external lead auditors may execute closure signatures.
                     </p>
                   </div>
@@ -1406,18 +1406,18 @@ export const RemediationDeskModule: React.FC = () => {
                           <CheckCircle2 className="w-4 h-4" />
                           <span>Audit Sign-Off Executed</span>
                         </div>
-                        <span className="font-mono text-[10px] text-slate-400">
+                        <span className="font-mono text-xs text-slate-400">
                           {selectedItem.auditSignOff.signatureTimestamp.split('T')[0]}
                         </span>
                       </div>
 
                       <div className="p-3 bg-slate-900 rounded border border-slate-800 space-y-1">
-                        <div className="text-[10px] text-slate-400 uppercase">Conclusion</div>
+                        <div className="text-xs text-slate-400 uppercase">Conclusion</div>
                         <div className="text-slate-200 font-medium">{selectedItem.auditSignOff.conclusion}</div>
-                        <div className="text-slate-400 text-[11px] mt-1">{selectedItem.auditSignOff.notes}</div>
+                        <div className="text-slate-400 text-xs mt-1">{selectedItem.auditSignOff.notes}</div>
                       </div>
 
-                      <div className="grid grid-cols-2 gap-2 text-[10px] text-slate-400 font-mono">
+                      <div className="grid grid-cols-2 gap-2 text-xs text-slate-400 font-mono">
                         <div>Auditor: <span className="text-slate-200">{selectedItem.auditSignOff.auditorName}</span></div>
                         <div>Body: <span className="text-slate-200">{selectedItem.auditSignOff.auditOrganization}</span></div>
                       </div>
@@ -1425,7 +1425,7 @@ export const RemediationDeskModule: React.FC = () => {
                   ) : (
                     <form onSubmit={handleAuditSignOffSubmit} className="space-y-3 bg-slate-800/40 p-4 rounded-xl border border-slate-800">
                       <div>
-                        <label className="block text-[11px] font-semibold text-slate-300 mb-1">
+                        <label className="block text-xs font-semibold text-slate-300 mb-1">
                           Auditor Assessment Conclusion *
                         </label>
                         <select
@@ -1446,7 +1446,7 @@ export const RemediationDeskModule: React.FC = () => {
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-semibold text-slate-300 mb-1">
+                        <label className="block text-xs font-semibold text-slate-300 mb-1">
                           Assurance Authority / Audit Organization
                         </label>
                         <input
@@ -1458,7 +1458,7 @@ export const RemediationDeskModule: React.FC = () => {
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-semibold text-slate-300 mb-1">
+                        <label className="block text-xs font-semibold text-slate-300 mb-1">
                           Auditor Fieldwork Notes & Objective Verification
                         </label>
                         <textarea

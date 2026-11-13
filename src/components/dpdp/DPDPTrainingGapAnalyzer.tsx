@@ -251,7 +251,7 @@ export const DPDPTrainingGapAnalyzer: React.FC = () => {
                 DPDPA 2023 Statutory Cross-Reference Engine
               </span>
               <span className="text-xs text-slate-400 font-medium">MeitY & DPBI Statutory Alignment</span>
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-900/60 text-indigo-300 border border-indigo-700/50">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-900/60 text-indigo-300 border border-indigo-700/50">
                 Global Standards Integration
               </span>
             </div>
@@ -297,18 +297,18 @@ export const DPDPTrainingGapAnalyzer: React.FC = () => {
         {/* Executive KPI Metric Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-6 mt-6 border-t border-slate-800/80">
           <div className="p-3.5 rounded-2xl bg-slate-950/60 border border-slate-800/80">
-            <div className="text-[11px] font-semibold text-slate-400 flex items-center gap-1.5">
+            <div className="text-xs font-semibold text-slate-400 flex items-center gap-1.5">
               <Users className="w-3.5 h-3.5 text-indigo-400" />
               Covered Roles
             </div>
             <div className="mt-1 flex items-baseline gap-1.5">
               <span className="text-xl font-bold font-mono text-white">{metrics.totalRolesAssessed}</span>
-              <span className="text-[10px] text-slate-500">({metrics.totalHeadcount} staff)</span>
+              <span className="text-xs text-slate-500">({metrics.totalHeadcount} staff)</span>
             </div>
           </div>
 
           <div className="p-3.5 rounded-2xl bg-slate-950/60 border border-slate-800/80">
-            <div className="text-[11px] font-semibold text-slate-400 flex items-center gap-1.5">
+            <div className="text-xs font-semibold text-slate-400 flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
               Awareness Index
             </div>
@@ -316,51 +316,51 @@ export const DPDPTrainingGapAnalyzer: React.FC = () => {
               <span className={`text-xl font-bold font-mono ${metrics.overallReadinessScore >= 75 ? 'text-emerald-400' : 'text-amber-400'}`}>
                 {metrics.overallReadinessScore}%
               </span>
-              <span className="text-[10px] text-slate-500">Target: ≥90%</span>
+              <span className="text-xs text-slate-500">Target: ≥90%</span>
             </div>
           </div>
 
           <div className="p-3.5 rounded-2xl bg-slate-950/60 border border-slate-800/80">
-            <div className="text-[11px] font-semibold text-slate-400 flex items-center gap-1.5">
+            <div className="text-xs font-semibold text-slate-400 flex items-center gap-1.5">
               <AlertOctagon className="w-3.5 h-3.5 text-rose-400" />
               Critical Gaps
             </div>
             <div className="mt-1 flex items-baseline gap-1.5">
               <span className="text-xl font-bold font-mono text-rose-400">{metrics.criticalGapsCount}</span>
-              <span className="text-[10px] text-rose-400/80 font-bold animate-pulse">Action Required</span>
+              <span className="text-xs text-rose-400/80 font-bold animate-pulse">Action Required</span>
             </div>
           </div>
 
           <div className="p-3.5 rounded-2xl bg-slate-950/60 border border-slate-800/80">
-            <div className="text-[11px] font-semibold text-slate-400 flex items-center gap-1.5">
+            <div className="text-xs font-semibold text-slate-400 flex items-center gap-1.5">
               <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />
               High-Risk Gaps
             </div>
             <div className="mt-1 flex items-baseline gap-1.5">
               <span className="text-xl font-bold font-mono text-amber-400">{metrics.highGapsCount}</span>
-              <span className="text-[10px] text-slate-500">In Triage</span>
+              <span className="text-xs text-slate-500">In Triage</span>
             </div>
           </div>
 
           <div className="p-3.5 rounded-2xl bg-slate-950/60 border border-slate-800/80">
-            <div className="text-[11px] font-semibold text-slate-400 flex items-center gap-1.5">
+            <div className="text-xs font-semibold text-slate-400 flex items-center gap-1.5">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
               Remediated Gaps
             </div>
             <div className="mt-1 flex items-baseline gap-1.5">
               <span className="text-xl font-bold font-mono text-emerald-400">{metrics.remediatedGapsCount}</span>
-              <span className="text-[10px] text-slate-500">Certified</span>
+              <span className="text-xs text-slate-500">Certified</span>
             </div>
           </div>
 
           <div className="p-3.5 rounded-2xl bg-slate-950/60 border border-slate-800/80">
-            <div className="text-[11px] font-semibold text-slate-400 flex items-center gap-1.5">
+            <div className="text-xs font-semibold text-slate-400 flex items-center gap-1.5">
               <Scale className="w-3.5 h-3.5 text-amber-400" />
               Sec 33 Max Fine Risk
             </div>
             <div className="mt-1 flex items-baseline gap-1.5">
               <span className="text-lg font-bold font-mono text-rose-300">₹250 Cr</span>
-              <span className="text-[10px] text-slate-500">Statutory Ceiling</span>
+              <span className="text-xs text-slate-500">Statutory Ceiling</span>
             </div>
           </div>
         </div>
@@ -399,7 +399,7 @@ export const DPDPTrainingGapAnalyzer: React.FC = () => {
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
                       {role.departmentCategory}
                     </span>
                     <h4 className="text-xs font-bold text-white group-hover:text-amber-300 transition-colors line-clamp-1">
@@ -407,11 +407,11 @@ export const DPDPTrainingGapAnalyzer: React.FC = () => {
                     </h4>
                   </div>
                   {hasCritical ? (
-                    <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-rose-950 text-rose-300 border border-rose-800 shrink-0">
+                    <span className="px-1.5 py-0.5 rounded text-xs font-bold bg-rose-950 text-rose-300 border border-rose-800 shrink-0">
                       CRITICAL
                     </span>
                   ) : (
-                    <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-slate-800 text-slate-300 border border-slate-700 shrink-0">
+                    <span className="px-1.5 py-0.5 rounded text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700 shrink-0">
                       {role.riskExposureLevel}
                     </span>
                   )}
@@ -419,7 +419,7 @@ export const DPDPTrainingGapAnalyzer: React.FC = () => {
 
                 {/* Progress bar */}
                 <div className="mt-3 space-y-1">
-                  <div className="flex items-center justify-between text-[10px]">
+                  <div className="flex items-center justify-between text-xs">
                     <span className="text-slate-400">Statutory Proficiency</span>
                     <span className={`font-mono font-bold ${avgProficiency >= 75 ? 'text-emerald-400' : avgProficiency >= 50 ? 'text-amber-400' : 'text-rose-400'}`}>
                       {avgProficiency}%
@@ -435,7 +435,7 @@ export const DPDPTrainingGapAnalyzer: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="mt-2.5 flex items-center justify-between text-[10px] text-slate-400">
+                <div className="mt-2.5 flex items-center justify-between text-xs text-slate-400">
                   <span>{role.headcount} Personnel</span>
                   <span className="text-amber-400/90 font-medium">
                     {role.recommendedStandardsModules.length} Standards Modules
@@ -492,7 +492,7 @@ export const DPDPTrainingGapAnalyzer: React.FC = () => {
                 setSelectedSeverity('All');
                 setSearchQuery('');
               }}
-              className="px-2.5 py-1 text-[11px] rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center gap-1 cursor-pointer"
+              className="px-2.5 py-1 text-xs rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center gap-1 cursor-pointer"
             >
               <RefreshCw className="w-3 h-3" />
               <span>Reset</span>
@@ -555,21 +555,21 @@ export const DPDPTrainingGapAnalyzer: React.FC = () => {
                 >
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-slate-800 text-slate-300 border border-slate-700">
+                      <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-slate-800 text-slate-300 border border-slate-700">
                         {profile.department}
                       </span>
                       {profile.riskExposureLevel === 'CRITICAL' ? (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-950 text-rose-300 border border-rose-800 flex items-center gap-1">
+                        <span className="px-2 py-0.5 rounded-full text-xs font-extrabold bg-rose-950 text-rose-300 border border-rose-800 flex items-center gap-1">
                           <AlertOctagon className="w-3 h-3 text-rose-400" />
                           CRITICAL RISK
                         </span>
                       ) : profile.riskExposureLevel === 'HIGH' ? (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-950 text-amber-300 border border-amber-800 flex items-center gap-1">
+                        <span className="px-2 py-0.5 rounded-full text-xs font-extrabold bg-amber-950 text-amber-300 border border-amber-800 flex items-center gap-1">
                           <AlertTriangle className="w-3 h-3 text-amber-400" />
                           HIGH RISK
                         </span>
                       ) : (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-950 text-indigo-300 border border-indigo-800">
+                        <span className="px-2 py-0.5 rounded-full text-xs font-extrabold bg-indigo-950 text-indigo-300 border border-indigo-800">
                           MEDIUM RISK
                         </span>
                       )}
@@ -584,11 +584,11 @@ export const DPDPTrainingGapAnalyzer: React.FC = () => {
 
                     {/* Handled Data badges */}
                     <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                      <span className="text-[10px] text-slate-400 font-medium mr-1">Data Handled:</span>
+                      <span className="text-xs text-slate-400 font-medium mr-1">Data Handled:</span>
                       {profile.dataTypesHandled.map((d, i) => (
                         <span
                           key={i}
-                          className="px-2 py-0.5 rounded-md text-[10px] bg-slate-950 text-slate-300 border border-slate-800"
+                          className="px-2 py-0.5 rounded-md text-xs bg-slate-950 text-slate-300 border border-slate-800"
                         >
                           {d}
                         </span>
@@ -599,7 +599,7 @@ export const DPDPTrainingGapAnalyzer: React.FC = () => {
                   <div className="flex items-center gap-4 shrink-0">
                     {/* Proficiency Metric Box */}
                     <div className="text-right">
-                      <div className="text-[10px] text-slate-400">Statutory Proficiency</div>
+                      <div className="text-xs text-slate-400">Statutory Proficiency</div>
                       <div className="flex items-center justify-end gap-2">
                         <div className="w-20 sm:w-28 h-2 rounded-full bg-slate-800 overflow-hidden">
                           <div
@@ -641,20 +641,20 @@ export const DPDPTrainingGapAnalyzer: React.FC = () => {
                           >
                             <div className="space-y-1">
                               <div className="flex items-center justify-between">
-                                <span className="px-2 py-0.5 rounded text-[10px] font-extrabold bg-indigo-950 text-indigo-300 border border-indigo-800">
+                                <span className="px-2 py-0.5 rounded text-xs font-extrabold bg-indigo-950 text-indigo-300 border border-indigo-800">
                                   {req.clause}
                                 </span>
-                                <span className="text-[10px] font-bold text-rose-400">
+                                <span className="text-xs font-bold text-rose-400">
                                   {req.penaltyExposure}
                                 </span>
                               </div>
                               <div className="text-xs font-bold text-slate-100">{req.ruleName}</div>
-                              <p className="text-[11px] text-slate-300 leading-relaxed">
+                              <p className="text-xs text-slate-300 leading-relaxed">
                                 {req.statutoryObligation}
                               </p>
                             </div>
 
-                            <div className="pt-2 mt-2 border-t border-slate-800/80 text-[10px] text-slate-400">
+                            <div className="pt-2 mt-2 border-t border-slate-800/80 text-xs text-slate-400">
                               <strong className="text-slate-300">Consequence:</strong> {req.consequenceOfFailure}
                             </div>
                           </div>
@@ -671,7 +671,7 @@ export const DPDPTrainingGapAnalyzer: React.FC = () => {
                             Identified Departmental Awareness & Operational Gaps
                           </h4>
                         </div>
-                        <span className="text-[10px] text-slate-400">
+                        <span className="text-xs text-slate-400">
                           Click checkbox to toggle remediation status
                         </span>
                       </div>
@@ -707,7 +707,7 @@ export const DPDPTrainingGapAnalyzer: React.FC = () => {
                               <div className="space-y-1">
                                 <div className="flex flex-wrap items-center gap-2">
                                   <span
-                                    className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${
+                                    className={`px-1.5 py-0.5 rounded text-xs font-bold ${
                                       gap.severity === 'CRITICAL'
                                         ? 'bg-rose-950 text-rose-300 border border-rose-800'
                                         : gap.severity === 'HIGH'
@@ -721,23 +721,23 @@ export const DPDPTrainingGapAnalyzer: React.FC = () => {
                                   <h5 className="text-xs font-bold text-white">{gap.gapTitle}</h5>
 
                                   {gap.status === 'REMEDIATED' && (
-                                    <span className="px-2 py-0.5 rounded text-[9px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-700 flex items-center gap-1">
+                                    <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-950 text-emerald-300 border border-emerald-700 flex items-center gap-1">
                                       <CheckCircle2 className="w-3 h-3 text-emerald-400" />
                                       Remediated & Certified
                                     </span>
                                   )}
                                 </div>
-                                <p className="text-[11px] text-slate-300">{gap.description}</p>
+                                <p className="text-xs text-slate-300">{gap.description}</p>
                               </div>
                             </div>
 
                             {/* Proficiency & Quick Action */}
                             <div className="flex items-center gap-4 shrink-0 sm:self-center pl-7 sm:pl-0">
                               <div className="text-right">
-                                <div className="text-[10px] text-slate-400">Readiness</div>
+                                <div className="text-xs text-slate-400">Readiness</div>
                                 <div className="text-xs font-bold font-mono text-amber-300">
                                   {gap.currentProficiency}%{' '}
-                                  <span className="text-[10px] text-slate-500 font-normal">
+                                  <span className="text-xs text-slate-500 font-normal">
                                     / {gap.targetProficiency}%
                                   </span>
                                 </div>
@@ -785,10 +785,10 @@ export const DPDPTrainingGapAnalyzer: React.FC = () => {
                           >
                             <div className="space-y-2">
                               <div className="flex items-center justify-between gap-2">
-                                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                                <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/30">
                                   {mod.standardCode}
                                 </span>
-                                <span className="text-[10px] font-semibold text-slate-400 flex items-center gap-1">
+                                <span className="text-xs font-semibold text-slate-400 flex items-center gap-1">
                                   <Clock className="w-3 h-3 text-slate-500" />
                                   {mod.durationMinutes} mins • {mod.level}
                                 </span>
@@ -798,17 +798,17 @@ export const DPDPTrainingGapAnalyzer: React.FC = () => {
                                 {mod.courseTitle}
                               </h5>
 
-                              <p className="text-[11px] text-slate-300 leading-relaxed">
+                              <p className="text-xs text-slate-300 leading-relaxed">
                                 {mod.curriculumSummary}
                               </p>
 
                               <div className="space-y-1 pt-1">
-                                <div className="text-[10px] text-indigo-300 font-semibold flex items-center gap-1">
+                                <div className="text-xs text-indigo-300 font-semibold flex items-center gap-1">
                                   <FileText className="w-3 h-3" />
                                   Matched Policy Template: {mod.standardsTemplateMatch || mod.standardsTemplateMatch}
                                 </div>
 
-                                <div className="text-[10px] text-amber-300/90 italic bg-slate-950/60 p-2 rounded-lg border border-slate-800/80">
+                                <div className="text-xs text-amber-300/90 italic bg-slate-950/60 p-2 rounded-lg border border-slate-800/80">
                                   <span className="font-bold text-amber-400 not-italic">Auditor Defense Inquest: </span>
                                   "{mod.auditorDefenseFocus}"
                                 </div>
@@ -848,7 +848,7 @@ export const DPDPTrainingGapAnalyzer: React.FC = () => {
                             </h4>
                           </div>
                           {isQuizSubmitted && (
-                            <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-950 text-indigo-300 border border-indigo-800">
+                            <span className="px-2 py-0.5 rounded text-xs font-bold bg-indigo-950 text-indigo-300 border border-indigo-800">
                               Diagnostic Completed
                             </span>
                           )}
@@ -868,7 +868,7 @@ export const DPDPTrainingGapAnalyzer: React.FC = () => {
                                   <span className="text-xs font-bold text-white">
                                     Q{q.id}: {q.question}
                                   </span>
-                                  <span className="px-2 py-0.5 rounded text-[9px] font-mono font-bold bg-slate-800 text-amber-300 border border-slate-700 shrink-0">
+                                  <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-slate-800 text-amber-300 border border-slate-700 shrink-0">
                                     {q.statutoryBasis}
                                   </span>
                                 </div>
@@ -896,7 +896,7 @@ export const DPDPTrainingGapAnalyzer: React.FC = () => {
                                         className={`p-2.5 rounded-lg border text-left text-xs transition-all cursor-pointer ${btnStyle}`}
                                       >
                                         <div className="flex items-center gap-2">
-                                          <div className={`w-4 h-4 rounded-full border text-[9px] flex items-center justify-center font-bold shrink-0 ${
+                                          <div className={`w-4 h-4 rounded-full border text-xs flex items-center justify-center font-bold shrink-0 ${
                                             isThisSelected ? 'border-amber-400 bg-amber-400 text-slate-950' : 'border-slate-600 text-slate-400'
                                           }`}>
                                             {String.fromCharCode(65 + optIdx)}
@@ -944,7 +944,7 @@ export const DPDPTrainingGapAnalyzer: React.FC = () => {
                             Sample Staff Roster & Enrolled Training Tracks
                           </h4>
                         </div>
-                        <span className="text-[10px] text-slate-400">
+                        <span className="text-xs text-slate-400">
                           Showing sample staff under {profile.roleTitle}
                         </span>
                       </div>
@@ -962,11 +962,11 @@ export const DPDPTrainingGapAnalyzer: React.FC = () => {
                                 </div>
                                 <div>
                                   <div className="text-xs font-bold text-white">{emp.name}</div>
-                                  <div className="text-[10px] text-slate-500">{emp.email}</div>
+                                  <div className="text-xs text-slate-500">{emp.email}</div>
                                 </div>
                               </div>
                               <span
-                                className={`px-2 py-0.5 rounded text-[9px] font-bold ${
+                                className={`px-2 py-0.5 rounded text-xs font-bold ${
                                   emp.status === 'CERTIFIED'
                                     ? 'bg-emerald-950 text-emerald-300 border border-emerald-800'
                                     : emp.status === 'ENROLLED'
@@ -978,11 +978,11 @@ export const DPDPTrainingGapAnalyzer: React.FC = () => {
                               </span>
                             </div>
 
-                            <div className="text-[10px] text-slate-400 truncate">
+                            <div className="text-xs text-slate-400 truncate">
                               <strong>Course:</strong> {emp.assignedCourse}
                             </div>
 
-                            <div className="flex items-center justify-between text-[10px] pt-1 border-t border-slate-800/80">
+                            <div className="flex items-center justify-between text-xs pt-1 border-t border-slate-800/80">
                               <span className="text-slate-500">Last Assessed: {emp.lastAssessed}</span>
                               <span className="font-mono font-bold text-amber-400">{emp.score}%</span>
                             </div>
@@ -1005,7 +1005,7 @@ export const DPDPTrainingGapAnalyzer: React.FC = () => {
             <div className="flex items-start justify-between gap-3">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/30">
                     {activeCourseModal.standardCode}
                   </span>
                   <span className="text-xs text-slate-400 font-medium">
@@ -1026,7 +1026,7 @@ export const DPDPTrainingGapAnalyzer: React.FC = () => {
 
             <div className="space-y-4 text-xs text-slate-300">
               <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
-                <div className="text-[11px] font-bold text-indigo-300 uppercase tracking-wider">
+                <div className="text-xs font-bold text-indigo-300 uppercase tracking-wider">
                   Curriculum Overview & Learning Objectives
                 </div>
                 <p className="leading-relaxed text-slate-300">
@@ -1036,26 +1036,26 @@ export const DPDPTrainingGapAnalyzer: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-                  <div className="text-[11px] font-bold text-amber-400">Duration & Difficulty</div>
+                  <div className="text-xs font-bold text-amber-400">Duration & Difficulty</div>
                   <div className="text-white font-medium">
                     {activeCourseModal.durationMinutes} Minutes • {activeCourseModal.level}
                   </div>
-                  <div className="text-slate-400 text-[11px]">
+                  <div className="text-slate-400 text-xs">
                     Clause Alignment: {activeCourseModal.clauseRef}
                   </div>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-                  <div className="text-[11px] font-bold text-emerald-400">Matched Policy Template</div>
+                  <div className="text-xs font-bold text-emerald-400">Matched Policy Template</div>
                   <div className="text-white font-medium truncate">
                     {activeCourseModal.standardsTemplateMatch || activeCourseModal.standardsTemplateMatch}
                   </div>
-                  <div className="text-slate-400 text-[11px]">Includes customizable doc template</div>
+                  <div className="text-slate-400 text-xs">Includes customizable doc template</div>
                 </div>
               </div>
 
               <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-                <div className="text-[11px] font-bold text-indigo-300 uppercase tracking-wider">
+                <div className="text-xs font-bold text-indigo-300 uppercase tracking-wider">
                   Deliverables & Proof of Competence
                 </div>
                 <ul className="list-disc list-inside space-y-1 text-slate-300">
@@ -1066,7 +1066,7 @@ export const DPDPTrainingGapAnalyzer: React.FC = () => {
               </div>
 
               <div className="p-3.5 rounded-xl bg-amber-950/30 border border-amber-800/60 text-amber-200 space-y-1">
-                <div className="text-[11px] font-bold text-amber-400 uppercase tracking-wider">
+                <div className="text-xs font-bold text-amber-400 uppercase tracking-wider">
                   Lead Auditor Defense Question
                 </div>
                 <p className="italic leading-relaxed">

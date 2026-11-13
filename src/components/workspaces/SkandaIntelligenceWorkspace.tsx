@@ -93,7 +93,7 @@ export const SkandaIntelligenceWorkspace: React.FC<SkandaIntelligenceWorkspacePr
                   Converse with specialized regulatory personas: Chief GRC Executive, ISO Lead Auditor, MAS Specialist, and Cyber Architect.
                 </p>
               </div>
-              <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded border bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800">
+              <span className="text-xs font-mono font-bold px-2 py-0.5 rounded border bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800">
                 Grounding Active
               </span>
             </div>

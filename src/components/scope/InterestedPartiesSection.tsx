@@ -54,7 +54,7 @@ export const InterestedPartiesSection: React.FC<InterestedPartiesSectionProps> =
           >
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-500/20">
+                <span className="text-xs font-bold uppercase tracking-wider text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-500/20">
                   Stakeholder
                 </span>
               </div>
@@ -62,8 +62,8 @@ export const InterestedPartiesSection: React.FC<InterestedPartiesSectionProps> =
               <p className="text-[12px] text-slate-300 leading-relaxed">{p.requirements}</p>
             </div>
 
-            <div className="pt-2 border-t border-skanda/80 text-[11px] text-slate-400">
-              <span className="text-slate-400 block font-medium uppercase tracking-wider text-[10px]">
+            <div className="pt-2 border-t border-skanda/80 text-xs text-slate-400">
+              <span className="text-slate-400 block font-medium uppercase tracking-wider text-xs">
                 Statutory / Contractual Basis
               </span>
               <span className="text-slate-300 font-mono">{p.legalObligation}</span>

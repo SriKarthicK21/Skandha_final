@@ -237,7 +237,7 @@ export const IntegrationsWorkspace: React.FC = () => {
                     )}
                     <div>
                       <div className="font-semibold">{testRes.message}</div>
-                      {testRes.latencyMs > 0 && <div className="text-[11px] opacity-80">Latency: {testRes.latencyMs}ms</div>}
+                      {testRes.latencyMs > 0 && <div className="text-xs opacity-80">Latency: {testRes.latencyMs}ms</div>}
                     </div>
                   </div>
                 )}
@@ -318,7 +318,7 @@ export const IntegrationsWorkspace: React.FC = () => {
                       <div className="text-slate-600 dark:text-slate-300 mb-1">
                         <strong>Purpose:</strong> {perm.purpose}
                       </div>
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-2">
+                      <div className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-2">
                         <span>Scope: <code className="bg-slate-200 dark:bg-slate-700 px-1 py-0.5 rounded">{perm.scope}</code></span>
                         <span>•</span>
                         <span className="text-emerald-600 dark:text-emerald-400 font-semibold">Strictly Read-Only</span>

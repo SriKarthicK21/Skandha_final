@@ -231,10 +231,10 @@ export const ThreatInformedDefenseCAPADesk: React.FC = () => {
                 <Target className="w-3.5 h-3.5 text-purple-400" />
                 MAS TRM §12 &amp; TIBER-SG / CBEST FRAMEWORK
               </span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+              <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
                 MITRE ATT&CK Matrix Mapped
               </span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono text-slate-400">
+              <span className="px-2 py-0.5 rounded text-xs font-mono text-slate-400">
                 3-Lines of Defence (3LoD) Cryptographic CAPA
               </span>
             </div>
@@ -275,7 +275,7 @@ export const ThreatInformedDefenseCAPADesk: React.FC = () => {
               key={tactic.tacticId}
               className="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 space-y-2 relative"
             >
-              <div className="flex items-center justify-between text-[10px]">
+              <div className="flex items-center justify-between text-xs">
                 <span className="font-mono text-purple-300 font-bold">{tactic.tacticId}</span>
                 <span className={`px-1.5 py-0.2 rounded font-bold ${
                   tactic.coverageStatus === 'ROBUST'
@@ -290,7 +290,7 @@ export const ThreatInformedDefenseCAPADesk: React.FC = () => {
 
               <div>
                 <h5 className="text-xs font-bold text-white">{tactic.tacticName}</h5>
-                <span className="text-[10px] text-slate-400 block mt-0.5">{tactic.masDomainRef}</span>
+                <span className="text-xs text-slate-400 block mt-0.5">{tactic.masDomainRef}</span>
               </div>
 
               <div className="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
@@ -302,7 +302,7 @@ export const ThreatInformedDefenseCAPADesk: React.FC = () => {
                 />
               </div>
 
-              <div className="text-[9.5px] text-slate-500 pt-1 border-t border-slate-800/80 truncate">
+              <div className="text-xs text-slate-500 pt-1 border-t border-slate-800/80 truncate">
                 Key: {tactic.keyTechnique}
               </div>
             </div>
@@ -332,7 +332,7 @@ export const ThreatInformedDefenseCAPADesk: React.FC = () => {
                       <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-800 text-purple-300 border border-slate-700">
                         {f.id}
                       </span>
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                      <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                         f.severity === 'CRITICAL'
                           ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
                           : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
@@ -347,7 +347,7 @@ export const ThreatInformedDefenseCAPADesk: React.FC = () => {
                     <p className="text-xs text-slate-300 line-clamp-2">{f.findingSummary}</p>
                   </div>
 
-                  <span className={`px-2.5 py-1 rounded text-[10px] font-bold uppercase shrink-0 ${
+                  <span className={`px-2.5 py-1 rounded text-xs font-bold uppercase shrink-0 ${
                     f.status === 'CLOSED_VERIFIED'
                       ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
                       : f.status === 'AWAITING_3RD_LINE'
@@ -362,7 +362,7 @@ export const ThreatInformedDefenseCAPADesk: React.FC = () => {
                 <div className="grid grid-cols-3 gap-2 pt-3 border-t border-slate-800/80 mt-3 text-xs">
                   <div className="flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                    <span className="text-slate-300 text-[11px]">1st Line (Engineered)</span>
+                    <span className="text-slate-300 text-xs">1st Line (Engineered)</span>
                   </div>
                   <div className="flex items-center gap-1.5">
                     {f.secondLineSignoff ? (
@@ -370,7 +370,7 @@ export const ThreatInformedDefenseCAPADesk: React.FC = () => {
                     ) : (
                       <Clock className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                     )}
-                    <span className="text-slate-300 text-[11px]">2nd Line (Risk Attested)</span>
+                    <span className="text-slate-300 text-xs">2nd Line (Risk Attested)</span>
                   </div>
                   <div className="flex items-center gap-1.5">
                     {f.thirdLineSignoff ? (
@@ -378,7 +378,7 @@ export const ThreatInformedDefenseCAPADesk: React.FC = () => {
                     ) : (
                       <Clock className="w-3.5 h-3.5 text-slate-500 shrink-0" />
                     )}
-                    <span className="text-slate-300 text-[11px]">3rd Line (Audit Sealed)</span>
+                    <span className="text-slate-300 text-xs">3rd Line (Audit Sealed)</span>
                   </div>
                 </div>
               </div>
@@ -398,23 +398,23 @@ export const ThreatInformedDefenseCAPADesk: React.FC = () => {
 
           <div className="space-y-3 text-xs">
             <div className="bg-slate-950/70 p-3 rounded-xl border border-slate-800 space-y-1">
-              <span className="text-[10px] text-slate-400 uppercase font-bold block">Remediation Action Executed:</span>
-              <p className="text-slate-200 leading-relaxed text-[11px]">{selectedFinding.remediationPlan}</p>
+              <span className="text-xs text-slate-400 uppercase font-bold block">Remediation Action Executed:</span>
+              <p className="text-slate-200 leading-relaxed text-xs">{selectedFinding.remediationPlan}</p>
             </div>
 
             {/* 3LoD Signatures Ledger */}
             <div className="space-y-2">
-              <span className="text-[10.5px] uppercase font-bold text-slate-400 block tracking-wider">
+              <span className="text-xs uppercase font-bold text-slate-400 block tracking-wider">
                 Cryptographic 3LoD Sign-Offs
               </span>
 
               {/* 1st Line */}
               <div className="p-2.5 rounded-lg bg-slate-950/80 border border-slate-800 space-y-0.5">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-white text-[11px]">1st Line: {selectedFinding.firstLineSignoff?.name}</span>
+                  <span className="font-bold text-white text-xs">1st Line: {selectedFinding.firstLineSignoff?.name}</span>
                   <CheckCircle2 className="w-3 h-3 text-emerald-400" />
                 </div>
-                <div className="text-[9.5px] font-mono text-cyan-300 truncate">
+                <div className="text-xs font-mono text-cyan-300 truncate">
                   {selectedFinding.firstLineSignoff?.hashSignature}
                 </div>
               </div>
@@ -422,7 +422,7 @@ export const ThreatInformedDefenseCAPADesk: React.FC = () => {
               {/* 2nd Line */}
               <div className="p-2.5 rounded-lg bg-slate-950/80 border border-slate-800 space-y-0.5">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-white text-[11px]">
+                  <span className="font-bold text-white text-xs">
                     2nd Line: {selectedFinding.secondLineSignoff?.name || 'Pending Sign-Off'}
                   </span>
                   {selectedFinding.secondLineSignoff ? (
@@ -432,7 +432,7 @@ export const ThreatInformedDefenseCAPADesk: React.FC = () => {
                   )}
                 </div>
                 {selectedFinding.secondLineSignoff && (
-                  <div className="text-[9.5px] font-mono text-cyan-300 truncate">
+                  <div className="text-xs font-mono text-cyan-300 truncate">
                     {selectedFinding.secondLineSignoff.hashSignature}
                   </div>
                 )}
@@ -441,7 +441,7 @@ export const ThreatInformedDefenseCAPADesk: React.FC = () => {
               {/* 3rd Line */}
               <div className="p-2.5 rounded-lg bg-slate-950/80 border border-slate-800 space-y-0.5">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-white text-[11px]">
+                  <span className="font-bold text-white text-xs">
                     3rd Line: {selectedFinding.thirdLineSignoff?.name || 'Pending Audit Verification'}
                   </span>
                   {selectedFinding.thirdLineSignoff ? (
@@ -451,7 +451,7 @@ export const ThreatInformedDefenseCAPADesk: React.FC = () => {
                   )}
                 </div>
                 {selectedFinding.thirdLineSignoff && (
-                  <div className="text-[9.5px] font-mono text-cyan-300 truncate">
+                  <div className="text-xs font-mono text-cyan-300 truncate">
                     {selectedFinding.thirdLineSignoff.hashSignature}
                   </div>
                 )}

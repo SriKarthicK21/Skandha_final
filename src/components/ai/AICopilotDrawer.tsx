@@ -260,11 +260,11 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
           <div>
             <h3 className="text-sm font-bold text-white tracking-tight flex items-center space-x-1.5">
               <span>GRC AI Copilot</span>
-              <span className="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              <span className="text-xs font-mono font-bold px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                 Enterprise GRC
               </span>
             </h3>
-            <p className="text-[10px] text-slate-400">Context: {organizationService.getOrganizationName(currentTenant)}</p>
+            <p className="text-xs text-slate-400">Context: {organizationService.getOrganizationName(currentTenant)}</p>
           </div>
         </div>
 
@@ -284,7 +284,7 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
             key={msg.id}
             className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
           >
-            <div className="flex items-center space-x-1.5 text-[10px] text-slate-500 mb-1 px-1">
+            <div className="flex items-center space-x-1.5 text-xs text-slate-500 mb-1 px-1">
               <span>{msg.sender === 'user' ? 'You' : 'AI Chief Consultant'}</span>
               <span>•</span>
               <span>{msg.timestamp}</span>
@@ -302,11 +302,11 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
               {/* Citations */}
               {msg.citations && msg.citations.length > 0 && (
                 <div className="mt-3 pt-2.5 border-t border-slate-800/80 flex flex-wrap gap-1.5">
-                  <span className="text-[10px] text-slate-500 w-full font-semibold uppercase tracking-wider">Citations:</span>
+                  <span className="text-xs text-slate-500 w-full font-semibold uppercase tracking-wider">Citations:</span>
                   {msg.citations.map((c, i) => (
                     <span
                       key={i}
-                      className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-indigo-300"
+                      className="text-xs font-mono px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-indigo-300"
                     >
                       {c.label} ({c.ref})
                     </span>
@@ -325,7 +325,7 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
                         else setActiveModule(act.moduleId as any);
                         showToast({ title: `Navigating to ${act.label}`, type: 'info' });
                       }}
-                      className="w-full text-left px-2.5 py-1.5 rounded-lg bg-indigo-600/20 hover:bg-indigo-600 text-indigo-200 hover:text-white border border-indigo-500/30 text-[11px] font-semibold transition flex items-center justify-between"
+                      className="w-full text-left px-2.5 py-1.5 rounded-lg bg-indigo-600/20 hover:bg-indigo-600 text-indigo-200 hover:text-white border border-indigo-500/30 text-xs font-semibold transition flex items-center justify-between"
                     >
                       <span>{act.label}</span>
                       <ArrowRight className="w-3 h-3" />
@@ -339,7 +339,7 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
             {msg.sender === 'ai' && (
               <button
                 onClick={() => handleCopy(msg.id, msg.text)}
-                className="mt-1 ml-1 text-[10px] text-slate-500 hover:text-slate-300 flex items-center space-x-1"
+                className="mt-1 ml-1 text-xs text-slate-500 hover:text-slate-300 flex items-center space-x-1"
               >
                 {copiedId === msg.id ? (
                   <>
@@ -369,7 +369,7 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
 
       {/* Suggested Quick Prompts */}
       <div className="px-4 py-2 bg-[#0B0F19] border-t border-slate-800/80">
-        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1.5">
+        <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-1.5">
           Suggested Prompts:
         </span>
         <div className="flex items-center space-x-1.5 overflow-x-auto pb-1 scrollbar-none">
@@ -377,7 +377,7 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
             <button
               key={i}
               onClick={() => handleSend(prompt)}
-              className="shrink-0 px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-[11px] text-slate-300 hover:text-white transition whitespace-nowrap"
+              className="shrink-0 px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs text-slate-300 hover:text-white transition whitespace-nowrap"
             >
               {prompt}
             </button>

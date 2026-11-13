@@ -69,10 +69,10 @@ export const PlatformOperationsCommandCentre: React.FC = () => {
       <div className="p-6 bg-gradient-to-r from-slate-900 via-indigo-950/40 to-slate-900 border border-indigo-500/30 rounded-2xl shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 uppercase tracking-wider flex items-center gap-1">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 uppercase tracking-wider flex items-center gap-1">
               <Lock className="w-3 h-3" /> Platform Governance Plane
             </span>
-            <span className="px-2 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+            <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
               Revenue & Customer Success
             </span>
           </div>
@@ -170,7 +170,7 @@ export const PlatformOperationsCommandCentre: React.FC = () => {
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs text-slate-300">
-              <thead className="bg-slate-800/40 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
+              <thead className="bg-slate-800/40 text-slate-400 uppercase text-xs tracking-wider border-b border-slate-800">
                 <tr>
                   <th className="px-4 py-3">Account & Tenant</th>
                   <th className="px-4 py-3">Subscription Tier</th>
@@ -185,7 +185,7 @@ export const PlatformOperationsCommandCentre: React.FC = () => {
                   <tr key={t.tenantId} className="hover:bg-slate-800/30">
                     <td className="px-4 py-3.5">
                       <div className="font-bold text-white text-sm">{t.displayName}</div>
-                      <div className="text-[11px] text-slate-500 font-mono">{t.tenantId} • {t.country}</div>
+                      <div className="text-xs text-slate-500 font-mono">{t.tenantId} • {t.country}</div>
                     </td>
                     <td className="px-4 py-3.5">
                       <span className="px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20 font-mono font-bold">
@@ -196,13 +196,13 @@ export const PlatformOperationsCommandCentre: React.FC = () => {
                       ${t.renewal?.annualRecurringRevenueUsd.toLocaleString()}
                     </td>
                     <td className="px-4 py-3.5">
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                      <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                         t.healthStatus === 'HEALTHY' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-400'
                       }`}>
                         {t.healthStatus} ({t.healthScore.overallScore}%)
                       </span>
                     </td>
-                    <td className="px-4 py-3.5 text-slate-300 font-mono text-[11px]">
+                    <td className="px-4 py-3.5 text-slate-300 font-mono text-xs">
                       {t.renewal?.renewalDate} ({t.healthScore.breakdown.daysToRenewal}d)
                     </td>
                     <td className="px-4 py-3.5 font-bold text-blue-400">
@@ -242,7 +242,7 @@ export const PlatformOperationsCommandCentre: React.FC = () => {
                     <div><span className="text-slate-500 block">SLA Commitment:</span> {contract.slaHoursCommitment <= 0.25 ? '15-Min Mission Critical' : `${contract.slaHoursCommitment}h`}</div>
                   </div>
 
-                  <p className="text-[11px] text-slate-400 pt-2 border-t border-slate-700/40">
+                  <p className="text-xs text-slate-400 pt-2 border-t border-slate-700/40">
                     <span className="font-bold text-slate-300">Security Terms:</span> {contract.securityCommitmentsSummary}
                   </p>
                 </div>
@@ -291,7 +291,7 @@ export const PlatformOperationsCommandCentre: React.FC = () => {
 
                   {ren.expansionRecommendation && (
                     <div className="p-3 bg-blue-950/40 border border-blue-500/30 rounded-lg text-xs text-blue-300">
-                      <span className="font-bold block text-[10px] uppercase text-blue-400">Expansion Recommendation:</span>
+                      <span className="font-bold block text-xs uppercase text-blue-400">Expansion Recommendation:</span>
                       {ren.expansionRecommendation}
                     </div>
                   )}
@@ -325,11 +325,11 @@ export const PlatformOperationsCommandCentre: React.FC = () => {
                     <div key={inv.id} className="p-3 bg-slate-900 border border-slate-800 rounded-lg flex items-center justify-between text-xs">
                       <div>
                         <span className="font-mono font-bold text-blue-400">{inv.invoiceNumber}</span>
-                        <div className="text-slate-400 text-[11px]">Due: {inv.dueDate} • {inv.paymentMethod}</div>
+                        <div className="text-slate-400 text-xs">Due: {inv.dueDate} • {inv.paymentMethod}</div>
                       </div>
                       <div className="flex items-center gap-3">
                         <span className="font-bold text-emerald-400 text-sm">${inv.totalAmountUsd.toLocaleString()}</span>
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                           {inv.status}
                         </span>
                       </div>
@@ -350,7 +350,7 @@ export const PlatformOperationsCommandCentre: React.FC = () => {
               <div key={t.tenantId} className="p-5 bg-slate-800/40 border border-slate-700/60 rounded-xl space-y-3">
                 <div className="flex items-center justify-between">
                   <h4 className="font-bold text-white text-sm">{t.displayName}</h4>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-500/20 text-blue-400 border border-blue-500/30">
+                  <span className="px-2 py-0.5 rounded text-xs font-bold bg-blue-500/20 text-blue-400 border border-blue-500/30">
                     SLA: {t.saasProfile.entitlements.supportSlaHours <= 0.25 ? '15m Mission Critical' : `${t.saasProfile.entitlements.supportSlaHours}h`}
                   </span>
                 </div>

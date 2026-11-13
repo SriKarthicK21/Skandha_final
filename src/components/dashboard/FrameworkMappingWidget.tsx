@@ -328,7 +328,7 @@ export const FrameworkMappingWidget: React.FC<FrameworkMappingWidgetProps> = ({
                   <ArrowRightLeft className="w-3 h-3 text-indigo-600 dark:text-indigo-400" />
                   Dual-Standard Crosswalk
                 </span>
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                   <CheckCircle2 className="w-3 h-3 text-emerald-500" />
                   Harmonized Synergy Engine
                 </span>
@@ -390,11 +390,11 @@ export const FrameworkMappingWidget: React.FC<FrameworkMappingWidgetProps> = ({
             {/* Framework A */}
             <div className="md:col-span-5 p-3 rounded-lg border border-sky-200 dark:border-sky-900/60 bg-sky-50/40 dark:bg-sky-950/20">
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 flex items-center gap-1.5">
+                <span className="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-sky-500" />
                   Framework A (Baseline)
                 </span>
-                <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                <span className="text-xs text-slate-500 dark:text-slate-400">
                   {metaA.totalControls} Controls
                 </span>
               </div>
@@ -414,7 +414,7 @@ export const FrameworkMappingWidget: React.FC<FrameworkMappingWidgetProps> = ({
                   <ChevronDown className="w-4 h-4" />
                 </div>
               </div>
-              <div className="mt-2 flex items-center gap-2 text-[11px] text-slate-600 dark:text-slate-400">
+              <div className="mt-2 flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400">
                 <span className="truncate">{metaA.authority}</span>
                 <span>•</span>
                 <span className="truncate font-mono">{metaA.version}</span>
@@ -435,11 +435,11 @@ export const FrameworkMappingWidget: React.FC<FrameworkMappingWidgetProps> = ({
             {/* Framework B */}
             <div className="md:col-span-5 p-3 rounded-lg border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/40 dark:bg-indigo-950/20">
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 flex items-center gap-1.5">
+                <span className="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-indigo-500" />
                   Framework B (Comparison)
                 </span>
-                <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                <span className="text-xs text-slate-500 dark:text-slate-400">
                   {metaB.totalControls} Controls
                 </span>
               </div>
@@ -459,7 +459,7 @@ export const FrameworkMappingWidget: React.FC<FrameworkMappingWidgetProps> = ({
                   <ChevronDown className="w-4 h-4" />
                 </div>
               </div>
-              <div className="mt-2 flex items-center gap-2 text-[11px] text-slate-600 dark:text-slate-400">
+              <div className="mt-2 flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400">
                 <span className="truncate">{metaB.authority}</span>
                 <span>•</span>
                 <span className="truncate font-mono">{metaB.version}</span>
@@ -469,7 +469,7 @@ export const FrameworkMappingWidget: React.FC<FrameworkMappingWidgetProps> = ({
 
           {/* Quick Preset Selector Chips */}
           <div className="mt-3.5 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center gap-1.5 flex-wrap text-xs">
-            <span className="text-slate-400 dark:text-slate-500 font-medium text-[11px] mr-1">
+            <span className="text-slate-400 dark:text-slate-500 font-medium text-xs mr-1">
               Popular Crosswalks:
             </span>
             {RECOMMENDED_PAIRINGS.map(p => {
@@ -480,7 +480,7 @@ export const FrameworkMappingWidget: React.FC<FrameworkMappingWidgetProps> = ({
                 <button
                   key={p.pairId}
                   onClick={() => handleSelectPreset(p.frameworkA, p.frameworkB)}
-                  className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-all ${
+                  className={`px-2.5 py-1 rounded-md text-xs font-medium transition-all ${
                     isActive
                       ? 'bg-indigo-600 text-white shadow-xs font-semibold'
                       : 'bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
@@ -498,14 +498,14 @@ export const FrameworkMappingWidget: React.FC<FrameworkMappingWidgetProps> = ({
           {/* Synergy Score */}
           <div className="p-3.5 rounded-xl bg-white dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 shadow-xs">
             <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-1">
-              <span className="font-semibold uppercase tracking-wider text-[10px]">Crosswalk Synergy</span>
+              <span className="font-semibold uppercase tracking-wider text-xs">Crosswalk Synergy</span>
               <Sparkles className="w-3.5 h-3.5 text-indigo-500" />
             </div>
             <div className="flex items-baseline gap-1.5">
               <span className="text-xl font-bold text-slate-900 dark:text-white">
                 {crosswalkAnalysis.overallSynergyScore}%
               </span>
-              <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">
+              <span className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">
                 High Overlap
               </span>
             </div>
@@ -520,16 +520,16 @@ export const FrameworkMappingWidget: React.FC<FrameworkMappingWidgetProps> = ({
           {/* Audit Hours Saved */}
           <div className="p-3.5 rounded-xl bg-white dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 shadow-xs">
             <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-1">
-              <span className="font-semibold uppercase tracking-wider text-[10px]">Audit Time Saved</span>
+              <span className="font-semibold uppercase tracking-wider text-xs">Audit Time Saved</span>
               <Clock className="w-3.5 h-3.5 text-emerald-500" />
             </div>
             <div className="flex items-baseline gap-1.5">
               <span className="text-xl font-bold text-emerald-600 dark:text-emerald-400">
                 {crosswalkAnalysis.estimatedAuditHoursSaved}+ hrs
               </span>
-              <span className="text-[11px] text-slate-500">estimated</span>
+              <span className="text-xs text-slate-500">estimated</span>
             </div>
-            <p className="text-[10px] text-slate-400 dark:text-slate-500 mt-1 truncate">
+            <p className="text-xs text-slate-400 dark:text-slate-500 mt-1 truncate">
               Via direct evidence artifact reuse
             </p>
           </div>
@@ -544,16 +544,16 @@ export const FrameworkMappingWidget: React.FC<FrameworkMappingWidgetProps> = ({
             }`}
           >
             <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-1">
-              <span className="font-semibold uppercase tracking-wider text-[10px]">Overlapping (Shared)</span>
+              <span className="font-semibold uppercase tracking-wider text-xs">Overlapping (Shared)</span>
               <span className="w-2 h-2 rounded-full bg-emerald-500" />
             </div>
             <div className="flex items-baseline gap-1.5">
               <span className="text-xl font-bold text-slate-900 dark:text-white">
                 {crosswalkAnalysis.overlapping.length}
               </span>
-              <span className="text-[11px] text-slate-500">common controls</span>
+              <span className="text-xs text-slate-500">common controls</span>
             </div>
-            <p className="text-[10px] text-emerald-600 dark:text-emerald-400 mt-1 font-semibold">
+            <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-1 font-semibold">
               {crosswalkAnalysis.directEvidenceReuseRate}% Direct Reusability
             </p>
           </div>
@@ -568,16 +568,16 @@ export const FrameworkMappingWidget: React.FC<FrameworkMappingWidgetProps> = ({
             }`}
           >
             <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-1">
-              <span className="font-semibold uppercase tracking-wider text-[10px]">Unique Controls</span>
+              <span className="font-semibold uppercase tracking-wider text-xs">Unique Controls</span>
               <ArrowRightLeft className="w-3.5 h-3.5 text-indigo-500" />
             </div>
             <div className="flex items-baseline gap-1.5">
               <span className="text-xl font-bold text-slate-900 dark:text-white">
                 {crosswalkAnalysis.uniqueToA.length + crosswalkAnalysis.uniqueToB.length}
               </span>
-              <span className="text-[11px] text-slate-500">distinct gaps</span>
+              <span className="text-xs text-slate-500">distinct gaps</span>
             </div>
-            <p className="text-[10px] text-indigo-600 dark:text-indigo-400 mt-1 font-semibold truncate">
+            <p className="text-xs text-indigo-600 dark:text-indigo-400 mt-1 font-semibold truncate">
               {crosswalkAnalysis.uniqueToA.length} in A • {crosswalkAnalysis.uniqueToB.length} in B
             </p>
           </div>
@@ -586,10 +586,10 @@ export const FrameworkMappingWidget: React.FC<FrameworkMappingWidgetProps> = ({
         {/* Visual Venn / Intersection Interactive Distribution */}
         <div className="mt-4 p-4 rounded-xl bg-slate-100/70 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/80">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+            <span className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
               Control Requirement Distribution & Overlap Visualizer
             </span>
-            <span className="text-[11px] text-slate-400">Click any section to filter controls</span>
+            <span className="text-xs text-slate-400">Click any section to filter controls</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
@@ -606,11 +606,11 @@ export const FrameworkMappingWidget: React.FC<FrameworkMappingWidgetProps> = ({
                 <span className="font-semibold text-sky-700 dark:text-sky-300 truncate">
                   Unique to {metaA.shortTitle}
                 </span>
-                <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-100 dark:bg-sky-900/60 text-sky-700 dark:text-sky-300">
+                <span className="px-1.5 py-0.5 rounded text-xs font-bold bg-sky-100 dark:bg-sky-900/60 text-sky-700 dark:text-sky-300">
                   {crosswalkAnalysis.uniqueToA.length}
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
+              <p className="text-xs text-slate-500 dark:text-slate-400 leading-snug">
                 Controls exclusively required by {metaA.shortTitle} not evaluated under {metaB.shortTitle}.
               </p>
             </div>
@@ -629,11 +629,11 @@ export const FrameworkMappingWidget: React.FC<FrameworkMappingWidgetProps> = ({
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   Overlapping (Shared)
                 </span>
-                <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300">
+                <span className="px-1.5 py-0.5 rounded text-xs font-bold bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300">
                   {crosswalkAnalysis.overlapping.length}
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
+              <p className="text-xs text-slate-500 dark:text-slate-400 leading-snug">
                 Dual-satisfying controls where evidence can be directly reused for both assessments.
               </p>
             </div>
@@ -651,11 +651,11 @@ export const FrameworkMappingWidget: React.FC<FrameworkMappingWidgetProps> = ({
                 <span className="font-semibold text-indigo-700 dark:text-indigo-300 truncate">
                   Unique to {metaB.shortTitle}
                 </span>
-                <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300">
+                <span className="px-1.5 py-0.5 rounded text-xs font-bold bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300">
                   {crosswalkAnalysis.uniqueToB.length}
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
+              <p className="text-xs text-slate-500 dark:text-slate-400 leading-snug">
                 Controls exclusively demanded by {metaB.shortTitle} requiring separate evidence packages.
               </p>
             </div>
@@ -679,7 +679,7 @@ export const FrameworkMappingWidget: React.FC<FrameworkMappingWidgetProps> = ({
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
               >
                 Clear
               </button>
@@ -730,7 +730,7 @@ export const FrameworkMappingWidget: React.FC<FrameworkMappingWidgetProps> = ({
               <CheckCircle2 className="w-3.5 h-3.5" />
               <span>Overlapping Controls</span>
               <span
-                className={`ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
+                className={`ml-1 px-1.5 py-0.2 rounded-full text-xs font-bold ${
                   activeTab === 'OVERLAPPING'
                     ? 'bg-emerald-700 text-white'
                     : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300'
@@ -750,7 +750,7 @@ export const FrameworkMappingWidget: React.FC<FrameworkMappingWidgetProps> = ({
             >
               <span>Unique to {metaA.shortTitle}</span>
               <span
-                className={`ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
+                className={`ml-1 px-1.5 py-0.2 rounded-full text-xs font-bold ${
                   activeTab === 'UNIQUE_A'
                     ? 'bg-sky-700 text-white'
                     : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300'
@@ -770,7 +770,7 @@ export const FrameworkMappingWidget: React.FC<FrameworkMappingWidgetProps> = ({
             >
               <span>Unique to {metaB.shortTitle}</span>
               <span
-                className={`ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
+                className={`ml-1 px-1.5 py-0.2 rounded-full text-xs font-bold ${
                   activeTab === 'UNIQUE_B'
                     ? 'bg-indigo-700 text-white'
                     : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300'
@@ -792,7 +792,7 @@ export const FrameworkMappingWidget: React.FC<FrameworkMappingWidgetProps> = ({
             </button>
           </div>
 
-          <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+          <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">
             Showing <strong className="text-slate-800 dark:text-slate-200">{totalVisibleCount}</strong> control requirements
           </div>
         </div>
@@ -840,16 +840,16 @@ export const FrameworkMappingWidget: React.FC<FrameworkMappingWidgetProps> = ({
                           {mapping.mappingType.replace('_', ' ')} ({mapping.confidenceScore}%)
                         </span>
 
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                           {mapping.domain}
                         </span>
 
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200/50 dark:border-blue-900/40">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200/50 dark:border-blue-900/40">
                           <Zap className="w-3 h-3 text-blue-500" />
                           {mapping.evidenceReusability.replace(/_/g, ' ')}
                         </span>
 
-                        <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">
+                        <span className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">
                           +{mapping.auditHourSavingsEstimate}h Saved
                         </span>
                       </div>
@@ -896,10 +896,10 @@ export const FrameworkMappingWidget: React.FC<FrameworkMappingWidgetProps> = ({
                         <div className="p-3.5 rounded-lg border border-sky-100 dark:border-sky-950/80 bg-sky-50/30 dark:bg-sky-950/10 flex flex-col justify-between">
                           <div>
                             <div className="flex items-center justify-between gap-1.5 mb-1.5">
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-sky-100 dark:bg-sky-900/60 text-sky-800 dark:text-sky-300 font-mono">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold bg-sky-100 dark:bg-sky-900/60 text-sky-800 dark:text-sky-300 font-mono">
                                 {metaA.shortTitle} • {mapping.controlA.code}
                               </span>
-                              <span className="text-[10px] text-slate-400 font-medium">
+                              <span className="text-xs text-slate-400 font-medium">
                                 {mapping.controlA.domain}
                               </span>
                             </div>
@@ -910,7 +910,7 @@ export const FrameworkMappingWidget: React.FC<FrameworkMappingWidgetProps> = ({
                               {mapping.controlA.requirementStatement}
                             </p>
                           </div>
-                          <div className="pt-2 border-t border-sky-200/50 dark:border-sky-900/40 text-[11px] text-slate-500 dark:text-slate-400">
+                          <div className="pt-2 border-t border-sky-200/50 dark:border-sky-900/40 text-xs text-slate-500 dark:text-slate-400">
                             <strong className="text-sky-800 dark:text-sky-300">Auditor Expectation:</strong>{' '}
                             {mapping.controlA.auditExpectation}
                           </div>
@@ -920,10 +920,10 @@ export const FrameworkMappingWidget: React.FC<FrameworkMappingWidgetProps> = ({
                         <div className="p-3.5 rounded-lg border border-indigo-100 dark:border-indigo-950/80 bg-indigo-50/30 dark:bg-indigo-950/10 flex flex-col justify-between">
                           <div>
                             <div className="flex items-center justify-between gap-1.5 mb-1.5">
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-100 dark:bg-indigo-900/60 text-indigo-800 dark:text-indigo-300 font-mono">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold bg-indigo-100 dark:bg-indigo-900/60 text-indigo-800 dark:text-indigo-300 font-mono">
                                 {metaB.shortTitle} • {mapping.controlB.code}
                               </span>
-                              <span className="text-[10px] text-slate-400 font-medium">
+                              <span className="text-xs text-slate-400 font-medium">
                                 {mapping.controlB.domain}
                               </span>
                             </div>
@@ -934,7 +934,7 @@ export const FrameworkMappingWidget: React.FC<FrameworkMappingWidgetProps> = ({
                               {mapping.controlB.requirementStatement}
                             </p>
                           </div>
-                          <div className="pt-2 border-t border-indigo-200/50 dark:border-indigo-900/40 text-[11px] text-slate-500 dark:text-slate-400">
+                          <div className="pt-2 border-t border-indigo-200/50 dark:border-indigo-900/40 text-xs text-slate-500 dark:text-slate-400">
                             <strong className="text-indigo-800 dark:text-indigo-300">Auditor Expectation:</strong>{' '}
                             {mapping.controlB.auditExpectation}
                           </div>
@@ -960,7 +960,7 @@ export const FrameworkMappingWidget: React.FC<FrameworkMappingWidgetProps> = ({
                               <FileCheck className="w-3.5 h-3.5 text-indigo-500" />
                               Single Artifact Reuse: Upload Once, Satisfy Both Frameworks
                             </span>
-                            <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
+                            <span className="text-xs text-emerald-600 dark:text-emerald-400 font-medium">
                               100% Shared Evidence Validity
                             </span>
                           </div>
@@ -980,7 +980,7 @@ export const FrameworkMappingWidget: React.FC<FrameworkMappingWidgetProps> = ({
 
                       {/* Bottom Expand Toggle */}
                       <div className="mt-3 pt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs">
-                        <div className="text-[11px] text-slate-400">
+                        <div className="text-xs text-slate-400">
                           Shared Evidence Artifacts: {mapping.sharedEvidenceArtifacts.length} verified files
                         </div>
                         <button
@@ -1009,16 +1009,16 @@ export const FrameworkMappingWidget: React.FC<FrameworkMappingWidgetProps> = ({
                         <ShieldCheck className="w-3.5 h-3.5 text-sky-500" />
                         Exclusive to {metaA.shortTitle}
                       </span>
-                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
                         {item.control.code}
                       </span>
-                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
                         {item.domain}
                       </span>
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <span className="text-[11px] text-slate-500">
+                      <span className="text-xs text-slate-500">
                         Bridging Effort:{' '}
                         <strong
                           className={
@@ -1057,7 +1057,7 @@ export const FrameworkMappingWidget: React.FC<FrameworkMappingWidgetProps> = ({
                         How to Bridge Gap for Dual Compliance:
                       </div>
                       <p className="text-slate-700 dark:text-slate-300 mb-1.5">{item.complianceGuidance}</p>
-                      <div className="text-[11px] text-sky-800 dark:text-sky-300 font-medium">
+                      <div className="text-xs text-sky-800 dark:text-sky-300 font-medium">
                         Target Deliverable: <strong>{item.targetDeliverable}</strong>
                       </div>
                     </div>
@@ -1078,16 +1078,16 @@ export const FrameworkMappingWidget: React.FC<FrameworkMappingWidgetProps> = ({
                         <Award className="w-3.5 h-3.5 text-indigo-500" />
                         Exclusive to {metaB.shortTitle}
                       </span>
-                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
                         {item.control.code}
                       </span>
-                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
                         {item.domain}
                       </span>
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <span className="text-[11px] text-slate-500">
+                      <span className="text-xs text-slate-500">
                         Bridging Effort:{' '}
                         <strong
                           className={
@@ -1126,7 +1126,7 @@ export const FrameworkMappingWidget: React.FC<FrameworkMappingWidgetProps> = ({
                         How to Bridge Gap for Dual Compliance:
                       </div>
                       <p className="text-slate-700 dark:text-slate-300 mb-1.5">{item.complianceGuidance}</p>
-                      <div className="text-[11px] text-indigo-800 dark:text-indigo-300 font-medium">
+                      <div className="text-xs text-indigo-800 dark:text-indigo-300 font-medium">
                         Target Deliverable: <strong>{item.targetDeliverable}</strong>
                       </div>
                     </div>

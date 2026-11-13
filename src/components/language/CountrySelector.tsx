@@ -61,7 +61,7 @@ export const CountrySelector: React.FC<CountrySelectorProps> = ({
         <div className="flex items-center space-x-2">
           <CountryFlag countryCode={currentConfig.countryCode} className="w-4.5 h-3 shrink-0" />
           <span className="font-bold">{currentConfig.countryName}</span>
-          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">
+          <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">
             {currentConfig.defaultCurrency} ({currentConfig.currencySymbol})
           </span>
         </div>
@@ -82,7 +82,7 @@ export const CountrySelector: React.FC<CountrySelectorProps> = ({
             }`}
           >
             <div className="px-3 py-1.5 border-b border-slate-100 dark:border-slate-800 mb-1">
-              <span className="text-[10px] font-mono uppercase font-bold tracking-wider text-slate-400">
+              <span className="text-xs font-mono uppercase font-bold tracking-wider text-slate-400">
                 Operating Jurisdiction
               </span>
             </div>
@@ -111,7 +111,7 @@ export const CountrySelector: React.FC<CountrySelectorProps> = ({
                       <CountryFlag countryCode={c.countryCode} className="w-5 h-3.5 shrink-0" />
                       <div>
                         <div className="font-bold text-xs">{c.countryName}</div>
-                        <div className="text-[10px] text-slate-400">
+                        <div className="text-xs text-slate-400">
                           {c.defaultCurrency} ({c.currencySymbol}) • {c.defaultTimezone}
                         </div>
                       </div>

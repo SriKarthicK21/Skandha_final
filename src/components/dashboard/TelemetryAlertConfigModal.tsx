@@ -178,7 +178,7 @@ export const TelemetryAlertConfigModal: React.FC<TelemetryAlertConfigModalProps>
                 <h3 className="text-base font-bold tracking-tight">
                   Telemetry & Throughput Alert Thresholds
                 </h3>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-semibold border border-indigo-500/20">
+                <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-semibold border border-indigo-500/20">
                   Custom SLA Rules
                 </span>
               </div>
@@ -274,7 +274,7 @@ export const TelemetryAlertConfigModal: React.FC<TelemetryAlertConfigModalProps>
             </div>
 
             {/* Micro Live Metrics Strip */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3 pt-3 border-t border-current/15 text-[11px] font-mono">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3 pt-3 border-t border-current/15 text-xs font-mono">
               <div>
                 <span className="opacity-70">Live Latency:</span>{' '}
                 <span className="font-bold">
@@ -323,11 +323,11 @@ export const TelemetryAlertConfigModal: React.FC<TelemetryAlertConfigModalProps>
                     <span className="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
                       {preset.name}
                     </span>
-                    <span className="text-[10px] font-mono text-slate-400">
+                    <span className="text-xs font-mono text-slate-400">
                       {preset.config.latencyWarningMs}ms / {preset.config.throughputMinPacketsPerMin}p
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">
                     {preset.description}
                   </p>
                 </button>
@@ -380,12 +380,12 @@ export const TelemetryAlertConfigModal: React.FC<TelemetryAlertConfigModalProps>
                   className="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-amber-500"
                 />
 
-                <div className="flex justify-between text-[10px] font-mono text-slate-400 mt-1">
+                <div className="flex justify-between text-xs font-mono text-slate-400 mt-1">
                   <span>5ms (Strict)</span>
                   <span>Current: {currentStats.latencyMs || 12}ms</span>
                   <span>80ms</span>
                 </div>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">
                   Triggers amber warning indicators on sparkline and telemetry panel when round-trip latency exceeds this bound.
                 </p>
               </div>
@@ -427,12 +427,12 @@ export const TelemetryAlertConfigModal: React.FC<TelemetryAlertConfigModalProps>
                   className="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-rose-500"
                 />
 
-                <div className="flex justify-between text-[10px] font-mono text-slate-400 mt-1">
+                <div className="flex justify-between text-xs font-mono text-slate-400 mt-1">
                   <span>15ms</span>
                   <span>High alert</span>
                   <span>150ms</span>
                 </div>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">
                   Triggers red critical SLA breach warning and logs high-priority compliance audit incident.
                 </p>
               </div>
@@ -476,7 +476,7 @@ export const TelemetryAlertConfigModal: React.FC<TelemetryAlertConfigModalProps>
                 className="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-indigo-500"
               />
 
-              <div className="flex justify-between text-[10px] font-mono text-slate-400 mt-1">
+              <div className="flex justify-between text-xs font-mono text-slate-400 mt-1">
                 <span>±1.0ms (Ultra-stable)</span>
                 <span>Current: ±{currentStats.jitterMs || 1.4}ms</span>
                 <span>±10.0ms</span>
@@ -530,12 +530,12 @@ export const TelemetryAlertConfigModal: React.FC<TelemetryAlertConfigModalProps>
                   className="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-500"
                 />
 
-                <div className="flex justify-between text-[10px] font-mono text-slate-400 mt-1">
+                <div className="flex justify-between text-xs font-mono text-slate-400 mt-1">
                   <span>30 pkts/m</span>
                   <span>Current: {currentStats.packetsPerMin || 320}</span>
                   <span>450 pkts/m</span>
                 </div>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">
                   Flags an ingress starvation alert if live sensors fail to produce minimum compliance packets.
                 </p>
               </div>
@@ -578,12 +578,12 @@ export const TelemetryAlertConfigModal: React.FC<TelemetryAlertConfigModalProps>
                   className="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-500"
                 />
 
-                <div className="flex justify-between text-[10px] font-mono text-slate-400 mt-1">
+                <div className="flex justify-between text-xs font-mono text-slate-400 mt-1">
                   <span>0.5/s</span>
                   <span>Current: {currentStats.packetsPerSec || 5.2}/s</span>
                   <span>10.0/s</span>
                 </div>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">
                   Ensures sub-second telemetry heartbeat velocity across enterprise compliance adapters.
                 </p>
               </div>
@@ -607,7 +607,7 @@ export const TelemetryAlertConfigModal: React.FC<TelemetryAlertConfigModalProps>
                   <div className="text-xs font-bold text-slate-800 dark:text-slate-200">
                     Visual Pulsing Alerts on Breached Elements
                   </div>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                     Flashes ambient amber/rose border rings on the Data Throughput panel and D3 sparkline during limit breaches.
                   </p>
                 </div>
@@ -628,7 +628,7 @@ export const TelemetryAlertConfigModal: React.FC<TelemetryAlertConfigModalProps>
                   <div className="text-xs font-bold text-slate-800 dark:text-slate-200">
                     High-Visibility Breach Banner & Badges
                   </div>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                     Displays high-contrast SLA breach status pills and explicit delta indicators next to throughput counters.
                   </p>
                 </div>
@@ -649,7 +649,7 @@ export const TelemetryAlertConfigModal: React.FC<TelemetryAlertConfigModalProps>
             isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-900 border-slate-800'
           }`}
         >
-          <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+          <div className="text-xs font-mono text-slate-500 dark:text-slate-400">
             {previewEvaluation.hasBreach ? (
               <span className="text-rose-500 font-bold flex items-center space-x-1">
                 <AlertTriangle className="w-3.5 h-3.5" />

@@ -121,7 +121,7 @@ export const TrendIndicator: React.FC<TrendIndicatorProps> = ({
       : '';
 
   const iconSize = size === 'xs' ? 'w-3 h-3' : size === 'sm' ? 'w-3.5 h-3.5' : 'w-4 h-4';
-  const textSize = size === 'xs' ? 'text-[10px]' : size === 'sm' ? 'text-xs' : 'text-sm';
+  const textSize = size === 'xs' ? 'text-xs' : size === 'sm' ? 'text-xs' : 'text-sm';
 
   const formattedDelta = isPositive ? `+${delta}%` : `${delta}%`;
   const titleText = `${isPositive ? 'Improvement' : isNegative ? 'Decline' : 'Stable'} (${formattedDelta}) compared to prior 30-day baseline`;
@@ -147,7 +147,7 @@ export const TrendIndicator: React.FC<TrendIndicatorProps> = ({
       )}
       {isNeutral && <Minus className={`${iconSize} stroke-[2.5] shrink-0`} />}
       <span>{formattedDelta}</span>
-      {label && <span className="opacity-70 text-[9px] font-sans font-normal ml-0.5">{label}</span>}
+      {label && <span className="opacity-70 text-xs font-sans font-normal ml-0.5">{label}</span>}
     </span>
   );
 };
@@ -269,12 +269,12 @@ export const KpiMiniSparkline: React.FC<KpiMiniSparklineProps> = ({
               if (active && payload && payload.length) {
                 const item = payload[0].payload as SparklinePoint;
                 return (
-                  <div className="bg-slate-900/95 border border-slate-700 rounded-lg px-2 py-1 shadow-2xl text-[10px] text-white backdrop-blur-xs pointer-events-none z-50 whitespace-nowrap">
-                    <div className="text-[9px] text-slate-400 font-medium">{item.date} ({item.dayLabel})</div>
+                  <div className="bg-slate-900/95 border border-slate-700 rounded-lg px-2 py-1 shadow-2xl text-xs text-white backdrop-blur-xs pointer-events-none z-50 whitespace-nowrap">
+                    <div className="text-xs text-slate-400 font-medium">{item.date} ({item.dayLabel})</div>
                     <div className="font-mono font-bold flex items-center gap-1 mt-0.5">
                       <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: activeColor.stroke }} />
                       <span style={{ color: activeColor.dot }}>{item.value}{unit}</span>
-                      <span className="text-[9px] text-slate-400 font-normal">
+                      <span className="text-xs text-slate-400 font-normal">
                         ({Number((item.value - firstPoint.value).toFixed(1)) >= 0 ? '+' : ''}
                         {Number((item.value - firstPoint.value).toFixed(1))}{unit})
                       </span>
@@ -350,30 +350,30 @@ export const KpiPreviousAssessmentPopover: React.FC<KpiPreviousAssessmentPopover
     <div className="space-y-2.5">
       {/* Assessment Trajectory */}
       <div className="p-2.5 rounded-lg bg-slate-800/80 dark:bg-[#162033] border border-slate-700/80 dark:border-[#273449]">
-        <div className="text-[10px] uppercase font-bold tracking-wider text-slate-400 mb-1.5 flex items-center justify-between">
+        <div className="text-xs uppercase font-bold tracking-wider text-slate-400 mb-1.5 flex items-center justify-between">
           <span>Assessment Trajectory</span>
-          <span className="text-[9.5px] font-normal text-slate-400 font-mono">
+          <span className="text-xs font-normal text-slate-400 font-mono">
             {breakdown.metricLabel || 'Readiness'}
           </span>
         </div>
         <div className="flex items-center justify-between text-xs">
           <div>
-            <div className="text-[10px] text-slate-400">Prior Assessment</div>
+            <div className="text-xs text-slate-400">Prior Assessment</div>
             <div className="font-mono font-bold text-slate-200">
               {breakdown.previousValue}
             </div>
           </div>
           <ArrowRight className="w-3.5 h-3.5 text-slate-400 shrink-0 mx-1" />
           <div>
-            <div className="text-[10px] text-slate-400">Current Score</div>
+            <div className="text-xs text-slate-400">Current Score</div>
             <div className="font-mono font-bold text-white">
               {breakdown.currentValue}
             </div>
           </div>
           <div className="text-right">
-            <div className="text-[10px] text-slate-400">Net Variance</div>
+            <div className="text-xs text-slate-400">Net Variance</div>
             <span
-              className={`inline-flex items-center gap-0.5 font-mono font-bold text-[11px] px-1.5 py-0.5 rounded ${
+              className={`inline-flex items-center gap-0.5 font-mono font-bold text-xs px-1.5 py-0.5 rounded ${
                 isPositive
                   ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
                   : isNegative
@@ -390,14 +390,14 @@ export const KpiPreviousAssessmentPopover: React.FC<KpiPreviousAssessmentPopover
       {/* Key Shift Drivers */}
       {breakdown.drivers && breakdown.drivers.length > 0 && (
         <div className="space-y-1">
-          <div className="text-[10px] uppercase font-bold tracking-wider text-slate-400">
+          <div className="text-xs uppercase font-bold tracking-wider text-slate-400">
             Key Shift Drivers
           </div>
           <div className="space-y-1">
             {breakdown.drivers.map((driver, idx) => (
               <div
                 key={idx}
-                className="flex items-center justify-between text-[11px] py-0.5 border-b border-dashed border-slate-700/60 dark:border-[#273449]/60 last:border-0"
+                className="flex items-center justify-between text-xs py-0.5 border-b border-dashed border-slate-700/60 dark:border-[#273449]/60 last:border-0"
               >
                 <span className="text-slate-300 truncate mr-2">
                   {driver.label}
@@ -413,7 +413,7 @@ export const KpiPreviousAssessmentPopover: React.FC<KpiPreviousAssessmentPopover
 
       {/* Context / Auditor Note */}
       {breakdown.summaryNote && (
-        <p className="text-[10.5px] leading-relaxed text-slate-300 bg-slate-800/60 dark:bg-[#1E293B]/70 p-2 rounded-lg border border-slate-700/60 dark:border-[#273449]">
+        <p className="text-xs leading-relaxed text-slate-300 bg-slate-800/60 dark:bg-[#1E293B]/70 p-2 rounded-lg border border-slate-700/60 dark:border-[#273449]">
           {breakdown.summaryNote}
         </p>
       )}
@@ -421,7 +421,7 @@ export const KpiPreviousAssessmentPopover: React.FC<KpiPreviousAssessmentPopover
   );
 
   const popoverFooter = (
-    <div className="flex items-center justify-between text-[9.5px] text-slate-400 font-mono">
+    <div className="flex items-center justify-between text-xs text-slate-400 font-mono">
       <span>{breakdown.baselinePeriod || 'Rolling 30-Day Audit Baseline'}</span>
       <span className="flex items-center gap-1 text-sky-400">
         <CheckCircle2 className="w-2.5 h-2.5" />
@@ -453,7 +453,7 @@ export const KpiPreviousAssessmentPopover: React.FC<KpiPreviousAssessmentPopover
         aria-label={`Detailed vs Previous Assessment breakdown for ${breakdown.title}`}
       >
         {showTextLabel && (
-          <span className="text-[10px] font-medium text-[#64748B] dark:text-[#94A3B8] group-hover/btn:text-[#2563EB] dark:group-hover/btn:text-[#60A5FA]">
+          <span className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8] group-hover/btn:text-[#2563EB] dark:group-hover/btn:text-[#60A5FA]">
             vs Prev
           </span>
         )}
@@ -1054,7 +1054,7 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
               <div>
                 <h2 className="text-base sm:text-lg font-bold text-[var(--skanda-text-primary)] tracking-tight flex items-center gap-2">
                   Compliance Maturity Scorecard
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/30 uppercase">
+                  <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/30 uppercase">
                     Dual-Harmonization Radar
                   </span>
                 </h2>
@@ -1324,12 +1324,12 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
               >
                 <div className="absolute top-0 left-0 right-0 h-[3px] rounded-t-xl bg-[#10B981]" />
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 uppercase tracking-wider">
+                  <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 uppercase tracking-wider">
                     <ShieldCheck className="w-3.5 h-3.5" />
                     ISO 27001:2022
                   </span>
                   <div className="flex items-center gap-1">
-                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded font-bold bg-[#ECFDF5] dark:bg-[#052E2B] text-[#047857] dark:text-[#6EE7B7] border border-[#A7F3D0] dark:border-[#065F46]">
+                    <span className="text-xs font-mono px-1.5 py-0.5 rounded font-bold bg-[#ECFDF5] dark:bg-[#052E2B] text-[#047857] dark:text-[#6EE7B7] border border-[#A7F3D0] dark:border-[#065F46]">
                       ISMS
                     </span>
                     <KpiPreviousAssessmentPopover
@@ -1356,10 +1356,10 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
                   />
                 </div>
 
-                <div className="mt-1 text-[10px] font-medium text-emerald-600 dark:text-emerald-400/90 truncate">
+                <div className="mt-1 text-xs font-medium text-emerald-600 dark:text-emerald-400/90 truncate">
                   {getCMMILevel(overallIso27001).label}
                 </div>
-                <div className="mt-2.5 pt-2 border-t border-[#F1F5F9] dark:border-[#1E293B] flex items-center justify-between text-[10px]">
+                <div className="mt-2.5 pt-2 border-t border-[#F1F5F9] dark:border-[#1E293B] flex items-center justify-between text-xs">
                   <div className="flex items-center gap-1 text-[#64748B] dark:text-[#94A3B8]">
                     <span>vs Previous Assessment</span>
                     <KpiPreviousAssessmentPopover
@@ -1379,12 +1379,12 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
               >
                 <div className="absolute top-0 left-0 right-0 h-[3px] rounded-t-xl bg-[#8B5CF6]" />
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-purple-600 dark:text-purple-400 flex items-center gap-1.5 uppercase tracking-wider">
+                  <span className="text-xs font-semibold text-purple-600 dark:text-purple-400 flex items-center gap-1.5 uppercase tracking-wider">
                     <Brain className="w-3.5 h-3.5" />
                     ISO 42001:2023
                   </span>
                   <div className="flex items-center gap-1">
-                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded font-bold bg-[#F5F3FF] dark:bg-[#2E1065] text-[#7C3AED] dark:text-[#C4B5FD] border border-[#DDD6FE] dark:border-[#5B21B6]">
+                    <span className="text-xs font-mono px-1.5 py-0.5 rounded font-bold bg-[#F5F3FF] dark:bg-[#2E1065] text-[#7C3AED] dark:text-[#C4B5FD] border border-[#DDD6FE] dark:border-[#5B21B6]">
                       AIMS
                     </span>
                     <KpiPreviousAssessmentPopover
@@ -1411,10 +1411,10 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
                   />
                 </div>
 
-                <div className="mt-1 text-[10px] font-medium text-purple-600 dark:text-purple-400/90 truncate">
+                <div className="mt-1 text-xs font-medium text-purple-600 dark:text-purple-400/90 truncate">
                   {getCMMILevel(overallIso42001).label}
                 </div>
-                <div className="mt-2.5 pt-2 border-t border-[#F1F5F9] dark:border-[#1E293B] flex items-center justify-between text-[10px]">
+                <div className="mt-2.5 pt-2 border-t border-[#F1F5F9] dark:border-[#1E293B] flex items-center justify-between text-xs">
                   <div className="flex items-center gap-1 text-[#64748B] dark:text-[#94A3B8]">
                     <span>vs Previous Assessment</span>
                     <KpiPreviousAssessmentPopover
@@ -1434,12 +1434,12 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
               >
                 <div className="absolute top-0 left-0 right-0 h-[3px] rounded-t-xl bg-[#2563EB]" />
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-[#2563EB] dark:text-[#60A5FA] flex items-center gap-1.5 uppercase tracking-wider">
+                  <span className="text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA] flex items-center gap-1.5 uppercase tracking-wider">
                     <Layers className="w-3.5 h-3.5" />
                     Harmonization Synergy
                   </span>
                   <div className="flex items-center gap-1">
-                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded font-bold bg-[#EFF6FF] dark:bg-[#172554] text-[#1D4ED8] dark:text-[#BFDBFE] border border-[#BFDBFE] dark:border-[#1E40AF]">
+                    <span className="text-xs font-mono px-1.5 py-0.5 rounded font-bold bg-[#EFF6FF] dark:bg-[#172554] text-[#1D4ED8] dark:text-[#BFDBFE] border border-[#BFDBFE] dark:border-[#1E40AF]">
                       Overlap
                     </span>
                     <KpiPreviousAssessmentPopover
@@ -1466,10 +1466,10 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
                   />
                 </div>
 
-                <div className="mt-1 text-[10px] text-[#2563EB] dark:text-sky-400/90 truncate">
+                <div className="mt-1 text-xs text-[#2563EB] dark:text-sky-400/90 truncate">
                   Shared Policy & Governance Overlap
                 </div>
-                <div className="mt-2.5 pt-2 border-t border-[#F1F5F9] dark:border-[#1E293B] flex items-center justify-between text-[10px]">
+                <div className="mt-2.5 pt-2 border-t border-[#F1F5F9] dark:border-[#1E293B] flex items-center justify-between text-xs">
                   <div className="flex items-center gap-1 text-[#64748B] dark:text-[#94A3B8]">
                     <span>vs Previous Assessment</span>
                     <KpiPreviousAssessmentPopover
@@ -1489,12 +1489,12 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
               >
                 <div className="absolute top-0 left-0 right-0 h-[3px] rounded-t-xl bg-[#F59E0B]" />
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-amber-600 dark:text-amber-400 flex items-center gap-1.5 uppercase tracking-wider">
+                  <span className="text-xs font-semibold text-amber-600 dark:text-amber-400 flex items-center gap-1.5 uppercase tracking-wider">
                     <Award className="w-3.5 h-3.5" />
                     Registrar Gate
                   </span>
                   <div className="flex items-center gap-1">
-                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded font-bold bg-[#FFFBEB] dark:bg-[#451A03] text-[#B45309] dark:text-[#FCD34D] border border-[#FDE68A] dark:border-[#78350F]">
+                    <span className="text-xs font-mono px-1.5 py-0.5 rounded font-bold bg-[#FFFBEB] dark:bg-[#451A03] text-[#B45309] dark:text-[#FCD34D] border border-[#FDE68A] dark:border-[#78350F]">
                       Stage 1 / 2
                     </span>
                     <KpiPreviousAssessmentPopover
@@ -1523,10 +1523,10 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
                   />
                 </div>
 
-                <div className="mt-1 text-[10px] text-amber-600 dark:text-amber-300 truncate">
+                <div className="mt-1 text-xs text-amber-600 dark:text-amber-300 truncate">
                   {overallIso27001 >= 80 ? 'Ready for External Stage 1 Audit' : 'Address Gaps before Registrar Walkthrough'}
                 </div>
-                <div className="mt-2.5 pt-2 border-t border-[#F1F5F9] dark:border-[#1E293B] flex items-center justify-between text-[10px]">
+                <div className="mt-2.5 pt-2 border-t border-[#F1F5F9] dark:border-[#1E293B] flex items-center justify-between text-xs">
                   <div className="flex items-center gap-1 text-[#64748B] dark:text-[#94A3B8]">
                     <span>vs Previous Assessment</span>
                     <KpiPreviousAssessmentPopover
@@ -1557,7 +1557,7 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
                   <div>
                     <h3 className="text-sm font-bold text-white tracking-tight flex items-center gap-2">
                       Dual-Framework Maturity Spider
-                      <span className="text-[10px] font-normal text-[var(--skanda-text-muted)]">
+                      <span className="text-xs font-normal text-[var(--skanda-text-muted)]">
                         (Click any axis point to inspect)
                       </span>
                     </h3>
@@ -1669,7 +1669,7 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
                                 </div>
                               )}
                             </div>
-                            <div className="mt-2 text-[10px] text-slate-400 italic">
+                            <div className="mt-2 text-xs text-slate-400 italic">
                               Click to inspect deep-dive controls
                             </div>
                           </div>
@@ -1694,10 +1694,10 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
           {/* Bottom Domain Quick-Switch Bar */}
           <div className="pt-3 border-t border-[var(--skanda-border)]">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[11px] font-semibold text-[var(--skanda-text-muted)] uppercase tracking-wider">
+              <span className="text-xs font-semibold text-[var(--skanda-text-muted)] uppercase tracking-wider">
                 Select Domain Dimension:
               </span>
-              <span className="text-[10px] text-sky-400 font-mono">
+              <span className="text-xs text-sky-400 font-mono">
                 {activeDataset.length} dimensions
               </span>
             </div>
@@ -1719,7 +1719,7 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
                     }`}
                   >
                     <span>{item.shortLabel}</span>
-                    <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded flex items-center gap-1 ${
+                    <span className={`text-xs font-mono px-1.5 py-0.5 rounded flex items-center gap-1 ${
                       isSelected ? 'bg-sky-500/40 text-white' : 'bg-slate-800 text-slate-400'
                     }`}>
                       <span>{item.iso27001Score}% / {item.iso42001Score}%</span>
@@ -1746,7 +1746,7 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
             {/* Header with Title and Tier Badges */}
             <div className="border-b border-[var(--skanda-border)] pb-3.5">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-sky-400">
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-sky-400">
                   Detailed Dimension Audit
                 </span>
                 <span className="text-xs px-2 py-0.5 rounded-full bg-[var(--skanda-bg-primary)] border border-[var(--skanda-border)] text-slate-300 font-mono">
@@ -1822,7 +1822,7 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
                         />
                       </div>
                     </div>
-                    <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+                    <div className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                       {selectedItem.iso27001ImplementedCount} of {selectedItem.iso27001ControlsCount} controls active
                     </div>
                     <div className="w-full bg-slate-200 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden mt-1.5">
@@ -1831,7 +1831,7 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
                         style={{ width: `${selectedItem.iso27001Score}%` }}
                       />
                     </div>
-                    <div className="flex items-center justify-between text-[9px] font-mono pt-0.5">
+                    <div className="flex items-center justify-between text-xs font-mono pt-0.5">
                       <span className="text-emerald-600 dark:text-emerald-400 truncate">
                         {selectedItem.maturityTier27k}
                       </span>
@@ -1868,7 +1868,7 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
                         />
                       </div>
                     </div>
-                    <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+                    <div className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                       {selectedItem.iso42001ImplementedCount} of {selectedItem.iso42001ControlsCount} controls active
                     </div>
                     <div className="w-full bg-slate-200 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden mt-1.5">
@@ -1877,7 +1877,7 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
                         style={{ width: `${selectedItem.iso42001Score}%` }}
                       />
                     </div>
-                    <div className="flex items-center justify-between text-[9px] font-mono pt-0.5">
+                    <div className="flex items-center justify-between text-xs font-mono pt-0.5">
                       <span className="text-purple-600 dark:text-purple-400 truncate">
                         {selectedItem.maturityTier42k}
                       </span>
@@ -1899,9 +1899,9 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
 
             {/* Contributing Key Controls */}
             <div className="space-y-2">
-              <div className="text-[11px] font-semibold text-slate-300 uppercase tracking-wider flex items-center justify-between">
+              <div className="text-xs font-semibold text-slate-300 uppercase tracking-wider flex items-center justify-between">
                 <span>Key Controls & Requirements:</span>
-                <span className="text-[10px] text-emerald-400 font-mono flex items-center gap-1">
+                <span className="text-xs text-emerald-400 font-mono flex items-center gap-1">
                   Evidence: {selectedItem.evidenceCoveragePct}%
                   <TrendIndicator delta={selectedItem.evidenceCoverageDelta} size="xs" variant="subtle" />
                 </span>
@@ -1942,7 +1942,7 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
                 <Info className="w-3.5 h-3.5" />
                 <span>Lead Auditor Assessment Guidance:</span>
               </div>
-              <p className="text-[11px] text-slate-300 leading-relaxed">
+              <p className="text-xs text-slate-300 leading-relaxed">
                 {selectedItem.auditorGuidance}
               </p>
             </div>
@@ -1991,7 +1991,7 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
           <div>
             <h3 className="text-sm font-bold text-white tracking-tight flex items-center gap-2">
               Cross-Framework Adherence Comparison Matrix
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">
+              <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">
                 {activeDataset.length} Tracked Dimensions
               </span>
             </h3>
@@ -2013,7 +2013,7 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
               <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
               Critical Gap (&lt;60%)
             </span>
-            <span className="border-l border-slate-700 pl-3 flex items-center gap-2 text-slate-400 font-mono text-[11px]">
+            <span className="border-l border-slate-700 pl-3 flex items-center gap-2 text-slate-400 font-mono text-xs">
               <span className="inline-flex items-center text-emerald-400 gap-0.5">
                 <ArrowUpRight className="w-3 h-3 stroke-[2.5]" />
                 <span>Gain</span>
@@ -2062,7 +2062,7 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
                       }`} />
                       <div>
                         <div className="font-semibold text-white">{item.domainName}</div>
-                        <div className="text-[10px] text-[var(--skanda-text-muted)]">{item.shortLabel}</div>
+                        <div className="text-xs text-[var(--skanda-text-muted)]">{item.shortLabel}</div>
                       </div>
                     </td>
 
@@ -2105,7 +2105,7 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
 
                     {/* Synergy Delta */}
                     <td className="p-3 text-center font-mono">
-                      <span className={`text-[11px] px-2 py-0.5 rounded ${
+                      <span className={`text-xs px-2 py-0.5 rounded ${
                         delta <= 10 ? 'bg-sky-500/15 text-sky-300' : 'bg-slate-800 text-slate-400'
                       }`}>
                         &plusmn;{delta}%
@@ -2121,7 +2121,7 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
                             style={{ width: `${item.evidenceCoveragePct}%` }}
                           />
                         </div>
-                        <span className="font-mono text-[10px] text-slate-300">
+                        <span className="font-mono text-xs text-slate-300">
                           {item.evidenceCoveragePct}%
                         </span>
                         <TrendIndicator delta={item.evidenceCoverageDelta} size="xs" variant="subtle" />
@@ -2130,7 +2130,7 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
 
                     {/* Stage Gate Status */}
                     <td className="p-3 text-center">
-                      <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${
+                      <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold ${
                         isPassing
                           ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30'
                           : 'bg-amber-500/10 text-amber-400 border border-amber-500/30'

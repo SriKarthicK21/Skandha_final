@@ -165,7 +165,7 @@ export const SessionSecurityManager: React.FC<SessionSecurityManagerProps> = ({
             </div>
 
             <div className="space-y-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400 px-2.5 py-0.5 rounded-full bg-amber-950/60 border border-amber-800">
+              <span className="text-xs font-bold uppercase tracking-wider text-amber-400 px-2.5 py-0.5 rounded-full bg-amber-950/60 border border-amber-800">
                 ISO 27001:2022 A.8.5 & MAS TRM 10.1
               </span>
               <h2 className="text-lg font-bold text-white pt-1">Session Inactivity Timeout</h2>
@@ -179,7 +179,7 @@ export const SessionSecurityManager: React.FC<SessionSecurityManagerProps> = ({
               <div className="text-3xl font-black font-mono text-amber-400">
                 {secondsRemaining}s
               </div>
-              <div className="text-left text-[11px] text-slate-400 leading-tight">
+              <div className="text-left text-xs text-slate-400 leading-tight">
                 Remaining before automatic<br />
                 <span className="text-slate-200 font-semibold">cryptographic session seal</span>
               </div>
@@ -205,7 +205,7 @@ export const SessionSecurityManager: React.FC<SessionSecurityManagerProps> = ({
               </button>
             </div>
 
-            <div className="text-[10px] text-slate-500 flex items-center justify-center space-x-1">
+            <div className="text-xs text-slate-500 flex items-center justify-center space-x-1">
               <ShieldCheck className="w-3 h-3 text-emerald-400" />
               <span>Session protected by zero-trust continuous verification</span>
             </div>

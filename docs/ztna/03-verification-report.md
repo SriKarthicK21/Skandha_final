@@ -1,5 +1,8 @@
 # SKANDA ZTNA — Post-Implementation Verification & Security Audit Report
 
+> **SUPERSEDED (2026-11-12).** The verdicts in this report were found to be incorrect on re-verification: adapters made no provider API calls yet reported `ENFORCEMENT_CONFIRMED`, the PDP allowed by default, and webhooks accepted unsigned events. See `04-defect-register.md` and `production-readiness.md` (002). This file is kept unchanged below for audit history.
+
+
 **Document ID:** ZTNA-SEC-AUDIT-2026-001  
 **Auditor:** Principal Security Reviewer & Independent QA Lead  
 **Audit Date:** 2026-11-12  

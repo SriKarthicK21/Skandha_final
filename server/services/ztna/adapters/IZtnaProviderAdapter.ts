@@ -60,4 +60,14 @@ export interface IZtnaProviderAdapter {
     externalPolicyId?: string;
     appliedAt: string;
   }>;
+
+  /**
+   * Follow-up read that confirms whether a previously requested revocation has
+   * taken effect at the provider. Adapters that cannot observe this MUST return
+   * 'UNSUPPORTED' (never 'CONFIRMED'). Optional: absence == UNSUPPORTED.
+   */
+  confirmSessionRevocation?(
+    config: ProviderConnectionConfig,
+    providerSessionId: string
+  ): Promise<{ result: 'CONFIRMED' | 'NOT_YET_CONFIRMED' | 'UNSUPPORTED'; observedAt: string; details?: Record<string, any> }>;
 }

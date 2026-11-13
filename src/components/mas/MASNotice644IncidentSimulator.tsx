@@ -907,7 +907,7 @@ Generated at: ${new Date().toISOString()} via MAS-TRM Chief Implementer Engine
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center space-x-2">
-              <span className="px-2.5 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 font-mono">
+              <span className="px-2.5 py-0.5 rounded text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 font-mono">
                 MAS NOTICE 644 • PARAGRAPH 4
               </span>
               <span className="text-xs text-slate-400 font-mono">STATUTORY REGULATORY TIMELINE TRACKER</span>
@@ -946,13 +946,13 @@ Generated at: ${new Date().toISOString()} via MAS-TRM Chief Implementer Engine
           <div className="p-3.5 rounded-xl bg-rose-950/60 border border-rose-800/50 flex flex-col justify-between">
             <div className="flex items-center justify-between">
               <div>
-                <span className="text-[10px] uppercase font-bold tracking-wider text-rose-300 block">
+                <span className="text-xs uppercase font-bold tracking-wider text-rose-300 block">
                   1-Hour Notification Milestone
                 </span>
                 <div className="text-2xl font-black font-mono text-rose-400 mt-0.5">
                   {drillRemainingSeconds > 0 ? formatSeconds(drillRemainingSeconds) : 'EXPIRED / ESCALATE'}
                 </div>
-                <span className="text-[10px] text-slate-400">
+                <span className="text-xs text-slate-400">
                   {selectedIncident.notificationStatus === '1h Notification Dispatched' ? 'Statutory SLA Satisfied' : 'Time remaining to notify MAS'}
                 </span>
               </div>
@@ -961,19 +961,19 @@ Generated at: ${new Date().toISOString()} via MAS-TRM Chief Implementer Engine
 
             {/* Quick Proactive Milestone Deadline Testing Pills */}
             {selectedIncident.notificationStatus === 'Drafting' && (
-              <div className="mt-2.5 pt-2 border-t border-rose-900/40 flex items-center justify-between text-[10px]">
-                <span className="text-[9px] text-slate-400 font-mono">Test Alerts:</span>
+              <div className="mt-2.5 pt-2 border-t border-rose-900/40 flex items-center justify-between text-xs">
+                <span className="text-xs text-slate-400 font-mono">Test Alerts:</span>
                 <div className="flex items-center space-x-1">
                   <button
                     onClick={() => handleSimulateUrgentThreshold(15)}
-                    className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-950/80 hover:bg-amber-900 text-amber-300 border border-amber-700/60 transition"
+                    className="px-1.5 py-0.5 rounded text-xs font-bold bg-amber-950/80 hover:bg-amber-900 text-amber-300 border border-amber-700/60 transition"
                     title="Simulate 15m remaining deadline warning"
                   >
                     15m Alert
                   </button>
                   <button
                     onClick={() => handleSimulateUrgentThreshold(5)}
-                    className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-700/60 transition"
+                    className="px-1.5 py-0.5 rounded text-xs font-bold bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-700/60 transition"
                     title="Simulate 5m critical breach alert"
                   >
                     5m Alert
@@ -985,13 +985,13 @@ Generated at: ${new Date().toISOString()} via MAS-TRM Chief Implementer Engine
 
           <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between">
             <div>
-              <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block">
+              <span className="text-xs uppercase font-bold tracking-wider text-slate-400 block">
                 14-Day RCA Milestone
               </span>
               <div className="text-base font-bold text-white font-mono mt-1">
                 {new Date(selectedIncident.fourteenDayDeadline).toLocaleDateString()}
               </div>
-              <span className="text-[10px] text-indigo-400 mt-0.5 block">
+              <span className="text-xs text-indigo-400 mt-0.5 block">
                 Board-Approved Investigation
               </span>
             </div>
@@ -1000,13 +1000,13 @@ Generated at: ${new Date().toISOString()} via MAS-TRM Chief Implementer Engine
 
           <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between">
             <div>
-              <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block">
+              <span className="text-xs uppercase font-bold tracking-wider text-slate-400 block">
                 Timeline Progress
               </span>
               <div className="text-base font-bold text-emerald-400 font-mono mt-1">
                 {milestones.filter(m => m.status === 'COMPLETED').length} / {milestones.length} Milestones
               </div>
-              <span className="text-[10px] text-slate-400 mt-0.5 block">
+              <span className="text-xs text-slate-400 mt-0.5 block">
                 Statutory Steps Tracked
               </span>
             </div>
@@ -1015,13 +1015,13 @@ Generated at: ${new Date().toISOString()} via MAS-TRM Chief Implementer Engine
 
           <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between">
             <div>
-              <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block">
+              <span className="text-xs uppercase font-bold tracking-wider text-slate-400 block">
                 Regulatory Oversight
               </span>
               <div className="text-xs font-bold text-white mt-1 line-clamp-1">
                 {selectedIncident.masOfficerAssigned || 'MAS Technology Risk'}
               </div>
-              <span className="text-[10px] text-slate-400 mt-0.5 block">
+              <span className="text-xs text-slate-400 mt-0.5 block">
                 Cyber Surveillance Lead
               </span>
             </div>
@@ -1040,14 +1040,14 @@ Generated at: ${new Date().toISOString()} via MAS-TRM Chief Implementer Engine
             title="Inspect Cryptographic Incident Audit Trail (MAS TRM Section 12)"
           >
             <div>
-              <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 group-hover:text-indigo-300 block">
+              <span className="text-xs uppercase font-bold tracking-wider text-slate-400 group-hover:text-indigo-300 block">
                 Immutable Audit Trail
               </span>
               <div className="text-base font-bold text-white font-mono mt-1 flex items-center gap-1.5">
                 <span>{auditBlockCount} Blocks</span>
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
               </div>
-              <span className="text-[10px] text-emerald-400 mt-0.5 block flex items-center gap-1 font-mono">
+              <span className="text-xs text-emerald-400 mt-0.5 block flex items-center gap-1 font-mono">
                 <ShieldCheck className="w-3 h-3 inline" />
                 <span>SHA-256 Chained</span>
               </span>
@@ -1079,7 +1079,7 @@ Generated at: ${new Date().toISOString()} via MAS-TRM Chief Implementer Engine
                 <AlertTriangle className="w-4 h-4 text-amber-400" />
                 <span>Notice 644 Records</span>
               </h3>
-              <span className="text-[10px] font-mono text-slate-400">{incidents.length} Total</span>
+              <span className="text-xs font-mono text-slate-400">{incidents.length} Total</span>
             </div>
 
             {/* Filter Pills */}
@@ -1088,7 +1088,7 @@ Generated at: ${new Date().toISOString()} via MAS-TRM Chief Implementer Engine
                 <button
                   key={tab}
                   onClick={() => setFilterStatus(tab)}
-                  className={`px-2 py-1 rounded text-[10px] font-bold transition ${
+                  className={`px-2 py-1 rounded text-xs font-bold transition ${
                     filterStatus === tab
                       ? 'bg-rose-600 text-white'
                       : 'bg-slate-800 text-slate-400 hover:text-white'
@@ -1117,11 +1117,11 @@ Generated at: ${new Date().toISOString()} via MAS-TRM Chief Implementer Engine
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-[10px] font-bold text-rose-300">
+                      <span className="font-mono text-xs font-bold text-rose-300">
                         {inc.incidentRef}
                       </span>
                       <span
-                        className={`px-2 py-0.5 rounded text-[9px] font-bold ${
+                        className={`px-2 py-0.5 rounded text-xs font-bold ${
                           inc.notificationStatus === '1h Notification Dispatched'
                             ? 'bg-emerald-950 text-emerald-300 border border-emerald-800'
                             : inc.notificationStatus === '14d RCA Submitted'
@@ -1137,13 +1137,13 @@ Generated at: ${new Date().toISOString()} via MAS-TRM Chief Implementer Engine
                       {inc.systemAffected}
                     </div>
 
-                    <div className="flex items-center justify-between text-[10px] text-slate-400 mt-2">
+                    <div className="flex items-center justify-between text-xs text-slate-400 mt-2">
                       <span>{inc.incidentCategory}</span>
                       <span className="font-mono text-rose-300">{inc.durationMinutes}m duration</span>
                     </div>
 
                     {/* Quick Milestone flags */}
-                    <div className="mt-2 pt-2 border-t border-slate-800/80 flex items-center justify-between text-[9px] font-mono">
+                    <div className="mt-2 pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono">
                       <span className={inc.notificationStatus !== 'Drafting' ? 'text-emerald-400' : 'text-amber-400'}>
                         ● 1h SLA: {inc.notificationStatus !== 'Drafting' ? 'Dispatched' : 'Pending'}
                       </span>
@@ -1268,7 +1268,7 @@ Generated at: ${new Date().toISOString()} via MAS-TRM Chief Implementer Engine
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
                 <div>
                   <div className="flex items-center space-x-2">
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-950 text-rose-300 border border-rose-800 font-mono">
+                    <span className="px-2 py-0.5 rounded text-xs font-bold bg-rose-950 text-rose-300 border border-rose-800 font-mono">
                       {selectedIncident.incidentRef}
                     </span>
                     <span className="text-xs text-slate-400 font-mono">Notice 644 Par. 4 Form</span>
@@ -1311,23 +1311,23 @@ Generated at: ${new Date().toISOString()} via MAS-TRM Chief Implementer Engine
               {/* 4 Metrics Strip */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
-                  <span className="text-[10px] text-slate-400 block">Incident Severity</span>
+                  <span className="text-xs text-slate-400 block">Incident Severity</span>
                   <div className="text-xs font-bold text-rose-400 mt-1">{selectedIncident.severityLevel}</div>
                 </div>
                 <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
-                  <span className="text-[10px] text-slate-400 block">Customers Impacted</span>
+                  <span className="text-xs text-slate-400 block">Customers Impacted</span>
                   <div className="text-xs font-bold text-white font-mono mt-1">
                     {selectedIncident.estimatedCustomersImpacted.toLocaleString()}
                   </div>
                 </div>
                 <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
-                  <span className="text-[10px] text-slate-400 block">Financial Exposure</span>
+                  <span className="text-xs text-slate-400 block">Financial Exposure</span>
                   <div className="text-xs font-bold text-amber-400 font-mono mt-1">
                     SGD ${(selectedIncident.financialImpactSGD / 1000).toFixed(0)}k
                   </div>
                 </div>
                 <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
-                  <span className="text-[10px] text-slate-400 block">Designated CIS System</span>
+                  <span className="text-xs text-slate-400 block">Designated CIS System</span>
                   <div className="text-xs font-bold text-emerald-400 mt-1">
                     {selectedIncident.isCriticalSystem ? 'Yes (Notice 644 Strict)' : 'No'}
                   </div>
@@ -1361,7 +1361,7 @@ Generated at: ${new Date().toISOString()} via MAS-TRM Chief Implementer Engine
                   >
                     <Lock className="w-4 h-4 text-indigo-400" />
                     <span>Immutable Forensic Audit Trail</span>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-950 text-indigo-300 border border-indigo-700">
+                    <span className="px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-indigo-950 text-indigo-300 border border-indigo-700">
                       {auditBlockCount} BLOCKS
                     </span>
                   </button>
@@ -1381,7 +1381,7 @@ Generated at: ${new Date().toISOString()} via MAS-TRM Chief Implementer Engine
                 </div>
 
                 <div className="flex items-center space-x-2">
-                  <span className="text-[10px] font-mono text-emerald-400 flex items-center gap-1">
+                  <span className="text-xs font-mono text-emerald-400 flex items-center gap-1">
                     <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
                     <span>SHA-256 Chained (MAS TRM Sec 12)</span>
                   </span>
@@ -1412,7 +1412,7 @@ Generated at: ${new Date().toISOString()} via MAS-TRM Chief Implementer Engine
                         Automated Regulatory Timeline & Milestone Tracker (Notice 644)
                       </h3>
                     </div>
-                    <p className="text-[11px] text-slate-400 mt-0.5">
+                    <p className="text-xs text-slate-400 mt-0.5">
                       Statutory milestone engine tracking the 1-hour initial dispatch, 4-hour recovery cap, and 14-day formal root-cause analysis.
                     </p>
                   </div>
@@ -1424,7 +1424,7 @@ Generated at: ${new Date().toISOString()} via MAS-TRM Chief Implementer Engine
                         <button
                           key={f}
                           onClick={() => setTimelineFilter(f)}
-                          className={`px-2 py-0.5 rounded text-[10px] font-bold transition ${
+                          className={`px-2 py-0.5 rounded text-xs font-bold transition ${
                             timelineFilter === f
                               ? 'bg-rose-600 text-white'
                               : 'bg-slate-800 text-slate-400 hover:text-white'
@@ -1437,7 +1437,7 @@ Generated at: ${new Date().toISOString()} via MAS-TRM Chief Implementer Engine
 
                     <button
                       onClick={handleExportTimelineCSV}
-                      className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold transition flex items-center space-x-1 border border-slate-700"
+                      className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition flex items-center space-x-1 border border-slate-700"
                       title="Download Milestone Workpaper CSV"
                     >
                       <Download className="w-3 h-3 text-rose-400" />
@@ -1472,7 +1472,7 @@ Generated at: ${new Date().toISOString()} via MAS-TRM Chief Implementer Engine
                           ) : isOverdue ? (
                             <AlertTriangle className="w-3 h-3" />
                           ) : (
-                            <span className="text-[9px] font-mono font-bold">{index + 1}</span>
+                            <span className="text-xs font-mono font-bold">{index + 1}</span>
                           )}
                         </div>
 
@@ -1494,18 +1494,18 @@ Generated at: ${new Date().toISOString()} via MAS-TRM Chief Implementer Engine
                                 <span className="text-xs font-bold text-white">
                                   {m.stageName}
                                 </span>
-                                <span className="px-2 py-0.5 rounded text-[9px] font-mono bg-slate-800 text-slate-300">
+                                <span className="px-2 py-0.5 rounded text-xs font-mono bg-slate-800 text-slate-300">
                                   {m.statutoryReference}
                                 </span>
                               </div>
-                              <span className="text-[11px] text-slate-300 font-semibold block mt-0.5">
+                              <span className="text-xs text-slate-300 font-semibold block mt-0.5">
                                 {m.label}
                               </span>
                             </div>
 
                             <div className="flex items-center space-x-2">
                               <span
-                                className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                                className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
                                   isCompleted
                                     ? 'bg-emerald-950 text-emerald-300 border border-emerald-800'
                                     : isOverdue
@@ -1525,30 +1525,30 @@ Generated at: ${new Date().toISOString()} via MAS-TRM Chief Implementer Engine
                           </p>
 
                           {/* Deliverables & Metadata Strip */}
-                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-3 pt-3 border-t border-slate-800/80 text-[11px]">
+                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-3 pt-3 border-t border-slate-800/80 text-xs">
                             <div>
-                              <span className="text-slate-500 block text-[10px]">Statutory Deadline:</span>
+                              <span className="text-slate-500 block text-xs">Statutory Deadline:</span>
                               <span className="font-mono font-bold text-white">
                                 {new Date(m.deadlineTimestamp).toLocaleString()}
                               </span>
                             </div>
                             <div>
-                              <span className="text-slate-500 block text-[10px]">Deliverable Type:</span>
+                              <span className="text-slate-500 block text-xs">Deliverable Type:</span>
                               <span className="text-indigo-300 font-semibold">{m.deliverableType}</span>
                             </div>
                             <div>
-                              <span className="text-slate-500 block text-[10px]">Action Owner (SPOC):</span>
+                              <span className="text-slate-500 block text-xs">Action Owner (SPOC):</span>
                               <span className="text-slate-200">{m.actionOwner}</span>
                             </div>
                           </div>
 
                           {/* Mandatory Artifacts */}
                           <div className="mt-2.5 flex items-center flex-wrap gap-1.5">
-                            <span className="text-[10px] text-slate-500">Required Proof:</span>
+                            <span className="text-xs text-slate-500">Required Proof:</span>
                             {m.mandatoryArtifacts.map((art, aIdx) => (
                               <span
                                 key={aIdx}
-                                className="px-2 py-0.5 rounded text-[9px] font-mono bg-slate-900 border border-slate-800 text-slate-300"
+                                className="px-2 py-0.5 rounded text-xs font-mono bg-slate-900 border border-slate-800 text-slate-300"
                               >
                                 {art}
                               </span>
@@ -1557,7 +1557,7 @@ Generated at: ${new Date().toISOString()} via MAS-TRM Chief Implementer Engine
 
                           {/* Completed or Notes line */}
                           {m.notes && (
-                            <div className="mt-2 text-[10px] text-slate-400 italic">
+                            <div className="mt-2 text-xs text-slate-400 italic">
                               Note: {m.notes}
                             </div>
                           )}
@@ -1623,7 +1623,7 @@ Generated at: ${new Date().toISOString()} via MAS-TRM Chief Implementer Engine
                       MAS Notice 644 Statutory Dossier (Template IT-01)
                     </h3>
                   </div>
-                  <p className="text-[11px] text-slate-400 mt-0.5">
+                  <p className="text-xs text-slate-400 mt-0.5">
                     Statutory format for Paragraph 4 Incident Notification submitted to Monetary Authority of Singapore.
                   </p>
                 </div>
@@ -1653,7 +1653,7 @@ Generated at: ${new Date().toISOString()} via MAS-TRM Chief Implementer Engine
               {/* Formatted Statutory Fields */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-3">
-                  <span className="text-[10px] font-bold text-indigo-400 uppercase tracking-wider block">
+                  <span className="text-xs font-bold text-indigo-400 uppercase tracking-wider block">
                     Section 1: Financial Institution Particulars
                   </span>
                   <div className="space-y-1.5 text-xs text-slate-300">
@@ -1665,7 +1665,7 @@ Generated at: ${new Date().toISOString()} via MAS-TRM Chief Implementer Engine
                 </div>
 
                 <div className="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-3">
-                  <span className="text-[10px] font-bold text-rose-400 uppercase tracking-wider block">
+                  <span className="text-xs font-bold text-rose-400 uppercase tracking-wider block">
                     Section 2: Outage & Criticality Details
                   </span>
                   <div className="space-y-1.5 text-xs text-slate-300">
@@ -1678,7 +1678,7 @@ Generated at: ${new Date().toISOString()} via MAS-TRM Chief Implementer Engine
               </div>
 
               <div className="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2">
-                <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider block">
+                <span className="text-xs font-bold text-amber-400 uppercase tracking-wider block">
                   Section 3: Impact & Preliminary Root Cause
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-slate-300 py-1">
@@ -1701,7 +1701,7 @@ Generated at: ${new Date().toISOString()} via MAS-TRM Chief Implementer Engine
                 </div>
                 <button
                   onClick={() => setActiveRightTab('audit_trail')}
-                  className="text-[11px] underline hover:text-emerald-200 font-bold"
+                  className="text-xs underline hover:text-emerald-200 font-bold"
                 >
                   Verify Chain
                 </button>
@@ -1726,7 +1726,7 @@ Generated at: ${new Date().toISOString()} via MAS-TRM Chief Implementer Engine
                 <div>
                   <h3 className="text-sm font-bold text-white flex items-center gap-2">
                     <span>Modify Incident Parameters</span>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-rose-950 text-rose-300 border border-rose-800">
+                    <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-rose-950 text-rose-300 border border-rose-800">
                       {selectedIncident.incidentRef}
                     </span>
                   </h3>
@@ -1747,7 +1747,7 @@ Generated at: ${new Date().toISOString()} via MAS-TRM Chief Implementer Engine
             <div className="p-5 overflow-y-auto space-y-4 text-xs">
               <div className="p-3 rounded-xl bg-indigo-950/40 border border-indigo-800/40 text-indigo-300 flex items-start gap-2.5">
                 <ShieldCheck className="w-4 h-4 text-indigo-400 shrink-0 mt-0.5" />
-                <div className="space-y-0.5 text-[11px]">
+                <div className="space-y-0.5 text-xs">
                   <strong className="block text-indigo-200">MAS TRM Guidelines Section 12.1.2 Accountability Mandate:</strong>
                   <span>Every modified parameter creates an immutable SHA-256 block containing exact field-level before and after state diffs, user ID, timestamp, and Merkle root link.</span>
                 </div>
@@ -1818,7 +1818,7 @@ Generated at: ${new Date().toISOString()} via MAS-TRM Chief Implementer Engine
                 <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
                   <div>
                     <span className="font-bold text-slate-200 block">Designated Critical Information System (CIS)</span>
-                    <span className="text-[11px] text-slate-400">Triggers mandatory 4-hour RTO and statutory Notice 644 notification obligations</span>
+                    <span className="text-xs text-slate-400">Triggers mandatory 4-hour RTO and statutory Notice 644 notification obligations</span>
                   </div>
                   <button
                     type="button"
@@ -1859,7 +1859,7 @@ Generated at: ${new Date().toISOString()} via MAS-TRM Chief Implementer Engine
 
             {/* Modal Footer */}
             <div className="p-4 border-t border-slate-800 bg-slate-950/50 flex items-center justify-between">
-              <span className="text-[11px] text-slate-400 font-mono">
+              <span className="text-xs text-slate-400 font-mono">
                 Changes will increment audit block #{auditBlockCount + 1}
               </span>
               <div className="flex items-center space-x-2">

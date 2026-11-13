@@ -135,7 +135,7 @@ export const BrandGuardCTLogStream: React.FC<BrandGuardCTLogStreamProps> = ({
                   <h3 className={`text-base font-bold ${theme === 'light' ? 'text-slate-900' : 'text-slate-100'}`}>
                     Certificate Transparency (CT) Stream Telemetry
                   </h3>
-                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold flex items-center space-x-1.5 ${
+                  <span className={`px-2 py-0.5 rounded-full text-xs font-mono font-bold flex items-center space-x-1.5 ${
                     isLiveStreaming
                       ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
                       : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
@@ -195,35 +195,35 @@ export const BrandGuardCTLogStream: React.FC<BrandGuardCTLogStreamProps> = ({
           <div className={`p-3 rounded-xl border ${
             theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/60 border-slate-800'
           }`}>
-            <span className="text-slate-400 block text-[11px]">Streamed Events (Window)</span>
+            <span className="text-slate-400 block text-xs">Streamed Events (Window)</span>
             <span className={`text-base font-bold mt-0.5 block ${theme === 'light' ? 'text-slate-900' : 'text-slate-200'}`}>
               {logs.length} Certificates
             </span>
-            <span className="text-[10px] text-emerald-400">Zero packet drop</span>
+            <span className="text-xs text-emerald-400">Zero packet drop</span>
           </div>
 
           <div className={`p-3 rounded-xl border ${
             theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/60 border-slate-800'
           }`}>
-            <span className="text-slate-400 block text-[11px]">Critical Impersonation Risk</span>
+            <span className="text-slate-400 block text-xs">Critical Impersonation Risk</span>
             <span className="text-base font-bold text-rose-500 mt-0.5 block">{criticalCount} Flagged</span>
-            <span className="text-[10px] text-slate-500">Requires immediate attention</span>
+            <span className="text-xs text-slate-500">Requires immediate attention</span>
           </div>
 
           <div className={`p-3 rounded-xl border ${
             theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/60 border-slate-800'
           }`}>
-            <span className="text-slate-400 block text-[11px]">Pre-Certificates Intercepted</span>
+            <span className="text-slate-400 block text-xs">Pre-Certificates Intercepted</span>
             <span className="text-base font-bold text-indigo-400 mt-0.5 block">{preCertCount} Pre-Certs</span>
-            <span className="text-[10px] text-indigo-300">Before DNS deployment</span>
+            <span className="text-xs text-indigo-300">Before DNS deployment</span>
           </div>
 
           <div className={`p-3 rounded-xl border ${
             theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/60 border-slate-800'
           }`}>
-            <span className="text-slate-400 block text-[11px]">Avg Pre-Launch Lead Time</span>
+            <span className="text-slate-400 block text-xs">Avg Pre-Launch Lead Time</span>
             <span className="text-base font-bold text-emerald-400 mt-0.5 block">14.8 Hours</span>
-            <span className="text-[10px] text-slate-400">Proactive mitigation advantage</span>
+            <span className="text-xs text-slate-400">Proactive mitigation advantage</span>
           </div>
         </div>
 
@@ -237,29 +237,29 @@ export const BrandGuardCTLogStream: React.FC<BrandGuardCTLogStreamProps> = ({
                   Worker-Side Wire-Speed Ingestion Pipeline (Bloom Filter & Levenshtein Pruning)
                 </h4>
               </div>
-              <span className="text-[11px] font-mono text-purple-400 bg-purple-500/10 px-2.5 py-0.5 rounded border border-purple-500/30">
+              <span className="text-xs font-mono text-purple-400 bg-purple-500/10 px-2.5 py-0.5 rounded border border-purple-500/30">
                 SSE BUFFER: {sseWorkerEvents.length} RAW PRE-CERTS
               </span>
             </div>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-xs text-slate-400">
               Thousands of global CT log records are processed per second by server-side workers. Only candidates passing the Bloom filter with Levenshtein distance &le; 2 are admitted to avoid UI congestion.
             </p>
 
-            <div className="max-h-48 overflow-y-auto space-y-1.5 font-mono text-[11px]">
+            <div className="max-h-48 overflow-y-auto space-y-1.5 font-mono text-xs">
               {sseWorkerEvents.slice(0, 12).map((ev) => (
                 <div
                   key={ev.eventId}
                   className="p-2 rounded bg-slate-900 border border-slate-800 flex items-center justify-between text-xs"
                 >
                   <div className="flex items-center space-x-2 truncate">
-                    <span className="text-slate-500 text-[10px]">{new Date(ev.timestamp).toLocaleTimeString()}</span>
+                    <span className="text-slate-500 text-xs">{new Date(ev.timestamp).toLocaleTimeString()}</span>
                     <span className="font-bold text-slate-200 truncate">{ev.rawCandidate}</span>
-                    <span className="text-slate-500 text-[10px]">({ev.sourceStream.replace(/_/g, ' ')})</span>
+                    <span className="text-slate-500 text-xs">({ev.sourceStream.replace(/_/g, ' ')})</span>
                   </div>
                   <div className="flex items-center space-x-2 shrink-0">
-                    <span className="text-[10px] text-slate-400">Lev: {ev.levenshteinDistance}</span>
-                    <span className="text-[10px] text-slate-400">Latency: {ev.processingLatencyMs}ms</span>
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                    <span className="text-xs text-slate-400">Lev: {ev.levenshteinDistance}</span>
+                    <span className="text-xs text-slate-400">Latency: {ev.processingLatencyMs}ms</span>
+                    <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                       ev.verdict === 'ESCALATED_HIGH_PROBABILITY_CLONE'
                         ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
                         : 'bg-slate-800 text-slate-400'
@@ -320,7 +320,7 @@ export const BrandGuardCTLogStream: React.FC<BrandGuardCTLogStreamProps> = ({
           <span className="font-bold">
             Monitored CT Certificate Records ({filteredLogs.length})
           </span>
-          <span className="text-[11px] text-slate-400 font-mono">
+          <span className="text-xs text-slate-400 font-mono">
             Keyword Monitor: "{brandProfile.shortName.toLowerCase()}", "apexfintech"
           </span>
         </div>
@@ -349,11 +349,11 @@ export const BrandGuardCTLogStream: React.FC<BrandGuardCTLogStreamProps> = ({
                           {entry.subjectCN}
                         </span>
                         {entry.isPreCertificate && (
-                          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                          <span className="px-2 py-0.5 rounded text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
                             PRE-CERTIFICATE
                           </span>
                         )}
-                        <span className={`px-2 py-0.5 rounded text-[10px] font-bold border ${
+                        <span className={`px-2 py-0.5 rounded text-xs font-bold border ${
                           entry.riskLevel === 'CRITICAL'
                             ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
                             : entry.riskLevel === 'HIGH'
@@ -363,14 +363,14 @@ export const BrandGuardCTLogStream: React.FC<BrandGuardCTLogStreamProps> = ({
                           {entry.riskLevel}
                         </span>
                         {entry.ingestedAsFindingId && (
-                          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center space-x-1">
+                          <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center space-x-1">
                             <CheckCircle2 className="w-3 h-3" />
                             <span>INGESTED ({entry.ingestedAsFindingId})</span>
                           </span>
                         )}
                       </div>
 
-                      <div className="mt-1 flex items-center space-x-3 text-[11px] text-slate-400 flex-wrap gap-y-1">
+                      <div className="mt-1 flex items-center space-x-3 text-xs text-slate-400 flex-wrap gap-y-1">
                         <span>Issuer: <strong className={theme === 'light' ? 'text-slate-700' : 'text-slate-300'}>{entry.issuerCA}</strong></span>
                         <span>•</span>
                         <span>Log: <span className="font-mono text-slate-400">{entry.logOperator}</span></span>
@@ -383,7 +383,7 @@ export const BrandGuardCTLogStream: React.FC<BrandGuardCTLogStreamProps> = ({
                         {entry.threatTags.map((tag, i) => (
                           <span
                             key={i}
-                            className={`px-2 py-0.5 rounded text-[10px] font-medium border ${
+                            className={`px-2 py-0.5 rounded text-xs font-medium border ${
                               theme === 'light'
                                 ? 'bg-slate-100 text-slate-700 border-slate-200'
                                 : 'bg-slate-950 text-slate-400 border-slate-800'
@@ -422,30 +422,30 @@ export const BrandGuardCTLogStream: React.FC<BrandGuardCTLogStreamProps> = ({
                   }`}>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                       <div>
-                        <span className="text-slate-500 block text-[11px]">X.509 Serial Number:</span>
-                        <span className={`font-mono text-[11px] break-all ${theme === 'light' ? 'text-slate-700' : 'text-slate-300'}`}>
+                        <span className="text-slate-500 block text-xs">X.509 Serial Number:</span>
+                        <span className={`font-mono text-xs break-all ${theme === 'light' ? 'text-slate-700' : 'text-slate-300'}`}>
                           {entry.serialNumber}
                         </span>
                       </div>
                       <div>
-                        <span className="text-slate-500 block text-[11px]">Signature Algorithm:</span>
-                        <span className={`font-mono text-[11px] ${theme === 'light' ? 'text-slate-700' : 'text-slate-300'}`}>
+                        <span className="text-slate-500 block text-xs">Signature Algorithm:</span>
+                        <span className={`font-mono text-xs ${theme === 'light' ? 'text-slate-700' : 'text-slate-300'}`}>
                           {entry.signatureAlgorithm}
                         </span>
                       </div>
                       <div>
-                        <span className="text-slate-500 block text-[11px]">Resolved IP (Initial):</span>
-                        <span className="font-mono text-emerald-500 text-[11px] font-bold">{entry.resolvedIP || 'Pending DNS Resolution'}</span>
+                        <span className="text-slate-500 block text-xs">Resolved IP (Initial):</span>
+                        <span className="font-mono text-emerald-500 text-xs font-bold">{entry.resolvedIP || 'Pending DNS Resolution'}</span>
                       </div>
                     </div>
 
                     <div>
-                      <span className="text-slate-500 block text-[11px] mb-1">Subject Alternative Names (SANs):</span>
+                      <span className="text-slate-500 block text-xs mb-1">Subject Alternative Names (SANs):</span>
                       <div className="flex flex-wrap gap-1.5">
                         {entry.subjectSANs.map((san, i) => (
                           <span
                             key={i}
-                            className={`px-2 py-0.5 rounded border font-mono text-[10px] ${
+                            className={`px-2 py-0.5 rounded border font-mono text-xs ${
                               theme === 'light'
                                 ? 'bg-white text-indigo-700 border-slate-200'
                                 : 'bg-slate-900 text-indigo-300 border-slate-800'
@@ -457,7 +457,7 @@ export const BrandGuardCTLogStream: React.FC<BrandGuardCTLogStreamProps> = ({
                       </div>
                     </div>
 
-                    <div className={`flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t ${
+                    <div className={`flex items-center justify-between text-xs text-slate-400 pt-2 border-t ${
                       theme === 'light' ? 'border-slate-200' : 'border-slate-800'
                     }`}>
                       <span>Log Index: #{entry.logIndex}</span>

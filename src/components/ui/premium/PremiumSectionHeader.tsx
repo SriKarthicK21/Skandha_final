@@ -41,7 +41,7 @@ export const PremiumSectionHeader: React.FC<PremiumSectionHeaderProps> = ({
             {title}
           </h2>
           {badge && (
-            <span className={`text-[10px] font-semibold font-mono px-2 py-0.5 rounded-full border ${badgeStyles[badgeVariant]}`}>
+            <span className={`text-xs font-semibold font-mono px-2 py-0.5 rounded-full border ${badgeStyles[badgeVariant]}`}>
               {badge}
             </span>
           )}

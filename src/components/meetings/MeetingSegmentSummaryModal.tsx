@@ -150,10 +150,10 @@ ${summary.auditReadinessVerdict}
                 <h3 className="text-base font-bold text-slate-100">
                   Meeting Segment AI Summary
                 </h3>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-violet-950/90 text-violet-300 border border-violet-700/60">
+                <span className="px-2 py-0.5 rounded-full text-xs font-mono font-semibold bg-violet-950/90 text-violet-300 border border-violet-700/60">
                   {summary.source || 'gemini-3.8-flash'}
                 </span>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono text-slate-400 bg-slate-800 border border-slate-700">
+                <span className="px-2 py-0.5 rounded-full text-xs font-mono text-slate-400 bg-slate-800 border border-slate-700">
                   {segmentCount} dialogue turns
                 </span>
               </div>
@@ -247,7 +247,7 @@ ${summary.auditReadinessVerdict}
                 <ShieldCheck className="w-4 h-4" />
                 <span>Control Evaluations & Compliance Findings</span>
               </div>
-              <span className="text-[11px] font-mono text-slate-500">
+              <span className="text-xs font-mono text-slate-500">
                 {summary.complianceFindings.length} findings
               </span>
             </div>
@@ -267,7 +267,7 @@ ${summary.auditReadinessVerdict}
                           {finding.topic}
                         </span>
                         <span
-                          className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border uppercase shrink-0 ${
+                          className={`text-xs font-mono font-bold px-2 py-0.5 rounded border uppercase shrink-0 ${
                             isCompliant
                               ? 'bg-emerald-950/80 text-emerald-300 border-emerald-700/60'
                               : isGap
@@ -278,11 +278,11 @@ ${summary.auditReadinessVerdict}
                           {finding.findingType}
                         </span>
                       </div>
-                      <p className="text-[11px] text-slate-400 leading-relaxed">
+                      <p className="text-xs text-slate-400 leading-relaxed">
                         {finding.detail}
                       </p>
                     </div>
-                    <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[10px] font-mono text-slate-500">
+                    <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-500">
                       <span>Control Reference:</span>
                       <span className="text-sky-400 font-semibold">{finding.controlRef}</span>
                     </div>
@@ -299,7 +299,7 @@ ${summary.auditReadinessVerdict}
                 <CheckCircle2 className="w-4 h-4" />
                 <span>Remediation & Evidence Tasks</span>
               </div>
-              <span className="text-[11px] font-mono text-slate-500">
+              <span className="text-xs font-mono text-slate-500">
                 {summary.actionItems.length} action items
               </span>
             </div>
@@ -312,7 +312,7 @@ ${summary.auditReadinessVerdict}
                 >
                   <div className="flex items-start gap-2.5 flex-1 min-w-0">
                     <span
-                      className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border mt-0.5 shrink-0 ${
+                      className={`text-xs font-mono font-bold px-2 py-0.5 rounded border mt-0.5 shrink-0 ${
                         action.priority === 'CRITICAL'
                           ? 'bg-rose-950 text-rose-300 border-rose-700'
                           : action.priority === 'HIGH'
@@ -327,7 +327,7 @@ ${summary.auditReadinessVerdict}
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-3 shrink-0 text-[11px] font-mono text-slate-400 pt-1 sm:pt-0 border-t sm:border-t-0 border-slate-800">
+                  <div className="flex items-center gap-3 shrink-0 text-xs font-mono text-slate-400 pt-1 sm:pt-0 border-t sm:border-t-0 border-slate-800">
                     <div className="flex items-center gap-1">
                       <User className="w-3 h-3 text-slate-500" />
                       <span className="text-slate-300">{action.owner}</span>

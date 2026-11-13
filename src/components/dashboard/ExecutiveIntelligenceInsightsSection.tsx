@@ -224,7 +224,7 @@ export const ExecutiveIntelligenceInsightsSection: React.FC<ExecutiveIntelligenc
                 <h2 className="text-base sm:text-lg font-black tracking-tight text-[var(--skanda-text-heading)]">
                   EXECUTIVE INTELLIGENCE & MANAGEMENT INSIGHTS
                 </h2>
-                <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border ${
+                <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded-full border ${
                   isLight ? 'bg-emerald-50 text-emerald-800 border-emerald-300' : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
                 }`}>
                   AI REVALIDATED
@@ -289,7 +289,7 @@ export const ExecutiveIntelligenceInsightsSection: React.FC<ExecutiveIntelligenc
               >
                 <Icon className="w-3.5 h-3.5" />
                 <span>{tab.label}</span>
-                <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
+                <span className={`text-xs px-1.5 py-0.2 rounded-full font-mono ${
                   isActive ? 'bg-white/20 text-white' : 'bg-slate-800 text-slate-400'
                 }`}>
                   {tab.count}
@@ -318,7 +318,7 @@ export const ExecutiveIntelligenceInsightsSection: React.FC<ExecutiveIntelligenc
 
               <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
                 <table className="w-full text-xs text-left">
-                  <thead className={`text-[10px] uppercase font-mono tracking-wider border-b ${
+                  <thead className={`text-xs uppercase font-mono tracking-wider border-b ${
                     isLight ? 'bg-slate-50 text-slate-500 border-slate-200' : 'bg-[#0E1627] text-slate-400 border-slate-800'
                   }`}>
                     <tr>
@@ -338,11 +338,11 @@ export const ExecutiveIntelligenceInsightsSection: React.FC<ExecutiveIntelligenc
                         <td className="py-2.5 px-3 font-mono font-bold text-indigo-500">{r.id}</td>
                         <td className="py-2.5 px-3 max-w-xs">
                           <p className="font-bold text-[var(--skanda-text-heading)] truncate">{r.title}</p>
-                          <p className="text-[11px] text-[var(--skanda-text-muted)] truncate">{r.threatVector}</p>
+                          <p className="text-xs text-[var(--skanda-text-muted)] truncate">{r.threatVector}</p>
                         </td>
                         <td className="py-2.5 px-3">
                           <p className="font-semibold text-[var(--skanda-text-body)]">{r.department}</p>
-                          <p className="text-[11px] text-[var(--skanda-text-muted)]">{r.owner}</p>
+                          <p className="text-xs text-[var(--skanda-text-muted)]">{r.owner}</p>
                         </td>
                         <td className="py-2.5 px-3 text-center font-mono">
                           <span className="px-1.5 py-0.5 rounded bg-rose-500/10 text-rose-500 font-bold border border-rose-500/20">
@@ -355,18 +355,18 @@ export const ExecutiveIntelligenceInsightsSection: React.FC<ExecutiveIntelligenc
                           </span>
                         </td>
                         <td className="py-2.5 px-3">
-                          <span className="px-2 py-0.5 rounded text-[10px] font-semibold border border-indigo-500/20 text-indigo-400 bg-indigo-500/5">
+                          <span className="px-2 py-0.5 rounded text-xs font-semibold border border-indigo-500/20 text-indigo-400 bg-indigo-500/5">
                             {r.treatment}
                           </span>
                         </td>
-                        <td className="py-2.5 px-3 font-mono text-[11px] text-emerald-400">
+                        <td className="py-2.5 px-3 font-mono text-xs text-emerald-400">
                           {r.sla}
                         </td>
                         <td className="py-2.5 px-3 text-right">
                           <button
                             type="button"
                             onClick={() => handleAction(`Remediation audit trail opened for ${r.id}`)}
-                            className="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#152035] hover:bg-[#1B2639] text-indigo-400 hover:text-white border border-[#22324B] transition cursor-pointer"
+                            className="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#152035] hover:bg-[#1B2639] text-indigo-400 hover:text-white border border-[#22324B] transition cursor-pointer"
                           >
                             Remediate
                           </button>
@@ -391,10 +391,10 @@ export const ExecutiveIntelligenceInsightsSection: React.FC<ExecutiveIntelligenc
                 >
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                      <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">
                         {item.urgency} ATTENTION
                       </span>
-                      <span className="text-[11px] font-mono text-slate-400">{item.deadline}</span>
+                      <span className="text-xs font-mono text-slate-400">{item.deadline}</span>
                     </div>
                     <h3 className="text-sm font-bold text-[var(--skanda-text-heading)] leading-snug">
                       {item.title}
@@ -433,16 +433,16 @@ export const ExecutiveIntelligenceInsightsSection: React.FC<ExecutiveIntelligenc
                   >
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                        <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
                           {gap.framework} • {gap.clause}
                         </span>
-                        <span className="text-[10px] font-semibold text-amber-400">{gap.status}</span>
+                        <span className="text-xs font-semibold text-amber-400">{gap.status}</span>
                       </div>
                       <h4 className="text-xs font-bold text-[var(--skanda-text-heading)]">{gap.title}</h4>
-                      <p className="text-[11.5px] text-rose-400/90 leading-relaxed font-medium">
+                      <p className="text-xs text-rose-400/90 leading-relaxed font-medium">
                         <strong>Gap:</strong> {gap.gap}
                       </p>
-                      <p className="text-[11.5px] text-[var(--skanda-text-muted)] leading-relaxed">
+                      <p className="text-xs text-[var(--skanda-text-muted)] leading-relaxed">
                         <strong>Remediation:</strong> {gap.remediation}
                       </p>
                     </div>
@@ -472,7 +472,7 @@ export const ExecutiveIntelligenceInsightsSection: React.FC<ExecutiveIntelligenc
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30">
+                      <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30">
                         {m.status}
                       </span>
                       <span className="text-xs font-mono font-black text-purple-400">{m.daysLeft} Days Remaining</span>

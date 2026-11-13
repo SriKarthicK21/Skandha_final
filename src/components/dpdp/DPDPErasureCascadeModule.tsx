@@ -128,7 +128,7 @@ export const DPDPErasureCascadeModule: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-950 text-amber-300 border border-amber-800 flex items-center gap-1">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-950 text-amber-300 border border-amber-800 flex items-center gap-1">
                 <Trash2 className="w-3 h-3 text-amber-400" />
                 Section 8(7) & Section 12(3) DPDP Act
               </span>
@@ -146,27 +146,27 @@ export const DPDPErasureCascadeModule: React.FC = () => {
         {/* Operational Metrics */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
           <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
-            <span className="text-[10px] font-bold uppercase text-slate-400 tracking-wider">Total Erasure Requests</span>
+            <span className="text-xs font-bold uppercase text-slate-400 tracking-wider">Total Erasure Requests</span>
             <div className="text-2xl font-bold text-white mt-1">{erasureRequests.length}</div>
-            <span className="text-[10px] text-slate-500">All Triggers</span>
+            <span className="text-xs text-slate-500">All Triggers</span>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
-            <span className="text-[10px] font-bold uppercase text-emerald-400 tracking-wider">Certified Erased</span>
+            <span className="text-xs font-bold uppercase text-emerald-400 tracking-wider">Certified Erased</span>
             <div className="text-2xl font-bold text-emerald-400 mt-1">{certifiedCount}</div>
-            <span className="text-[10px] text-emerald-500/80">SHA-256 Proof Minted</span>
+            <span className="text-xs text-emerald-500/80">SHA-256 Proof Minted</span>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
-            <span className="text-[10px] font-bold uppercase text-amber-400 tracking-wider">Statutory Legal Holds</span>
+            <span className="text-xs font-bold uppercase text-amber-400 tracking-wider">Statutory Legal Holds</span>
             <div className="text-2xl font-bold text-amber-400 mt-1">{legalHoldCount}</div>
-            <span className="text-[10px] text-amber-500/80">PMLA / Tax Retention</span>
+            <span className="text-xs text-amber-500/80">PMLA / Tax Retention</span>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
-            <span className="text-[10px] font-bold uppercase text-indigo-400 tracking-wider">Cascade in Progress</span>
+            <span className="text-xs font-bold uppercase text-indigo-400 tracking-wider">Cascade in Progress</span>
             <div className="text-2xl font-bold text-indigo-400 mt-1">{inProgressCount}</div>
-            <span className="text-[10px] text-indigo-400/80">Processors Queued</span>
+            <span className="text-xs text-indigo-400/80">Processors Queued</span>
           </div>
         </div>
       </div>
@@ -231,26 +231,26 @@ export const DPDPErasureCascadeModule: React.FC = () => {
                 </span>
                 <span className="font-bold text-white text-sm">{req.principalName}</span>
                 <span className="text-slate-400 font-mono text-xs">({req.dataPrincipalId})</span>
-                <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-800 text-slate-300">
+                <span className="px-2 py-0.5 rounded text-xs font-semibold bg-slate-800 text-slate-300">
                   Trigger: {req.triggerType.replace('_', ' ')}
                 </span>
               </div>
 
               <div className="flex items-center space-x-2">
                 {req.status === 'FULLY_ERASED_CERTIFIED' && (
-                  <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-800 flex items-center gap-1.5">
+                  <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-950 text-emerald-300 border border-emerald-800 flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                     Certified Purged
                   </span>
                 )}
                 {req.status === 'LEGAL_HOLD_APPLIED' && (
-                  <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-950 text-amber-300 border border-amber-800 flex items-center gap-1.5">
+                  <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-950 text-amber-300 border border-amber-800 flex items-center gap-1.5">
                     <Lock className="w-3.5 h-3.5 text-amber-400" />
                     Statutory Legal Hold
                   </span>
                 )}
                 {req.status === 'CASCADE_DISPATCHED' && (
-                  <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-950 text-indigo-300 border border-indigo-800 flex items-center gap-1.5">
+                  <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-950 text-indigo-300 border border-indigo-800 flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5 text-indigo-400" />
                     Processor Cascade Active
                   </span>
@@ -266,12 +266,12 @@ export const DPDPErasureCascadeModule: React.FC = () => {
                     <ShieldAlert className="w-4 h-4 text-amber-400" />
                     <span>Statutory Retention Override: {req.legalHoldAssessment.applicableLaw}</span>
                   </div>
-                  <span className="font-mono text-[10px] text-amber-400">Preserve Until: {req.legalHoldAssessment.holdExpiryDate}</span>
+                  <span className="font-mono text-xs text-amber-400">Preserve Until: {req.legalHoldAssessment.holdExpiryDate}</span>
                 </div>
-                <p className="text-amber-200/90 leading-relaxed text-[11px]">
+                <p className="text-amber-200/90 leading-relaxed text-xs">
                   {req.legalHoldAssessment.holdJustification}
                 </p>
-                <div className="text-[10px] text-slate-400 pt-1">
+                <div className="text-xs text-slate-400 pt-1">
                   Signed off by: <strong className="text-slate-300">{req.legalHoldAssessment.dpoApprovalOfficer}</strong>
                 </div>
               </div>
@@ -279,7 +279,7 @@ export const DPDPErasureCascadeModule: React.FC = () => {
 
             {/* Downstream Processor Cascade Grid */}
             <div className="space-y-2">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+              <div className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
                 <Server className="w-3.5 h-3.5 text-indigo-400" />
                 <span>Downstream Processor Deletion Dispatch Ledger (Section 8(7))</span>
               </div>
@@ -294,23 +294,23 @@ export const DPDPErasureCascadeModule: React.FC = () => {
                       <div className="font-bold text-white flex items-center justify-between">
                         <span>{proc.processorName}</span>
                         {proc.dispatchStatus === 'CONFIRMED_DELETED' && (
-                          <span className="text-emerald-400 text-[10px] font-bold flex items-center gap-1">
+                          <span className="text-emerald-400 text-xs font-bold flex items-center gap-1">
                             <CheckCircle2 className="w-3 h-3" />
                             Purged
                           </span>
                         )}
                         {proc.dispatchStatus === 'QUEUED' && (
-                          <span className="text-amber-400 text-[10px] font-bold">Queued</span>
+                          <span className="text-amber-400 text-xs font-bold">Queued</span>
                         )}
                         {proc.dispatchStatus === 'NOT_SENT' && (
-                          <span className="text-slate-500 text-[10px]">Held</span>
+                          <span className="text-slate-500 text-xs">Held</span>
                         )}
                       </div>
-                      <div className="text-[10px] text-slate-400 mt-0.5">{proc.serviceType}</div>
+                      <div className="text-xs text-slate-400 mt-0.5">{proc.serviceType}</div>
                     </div>
 
                     {proc.processorAckToken && (
-                      <div className="pt-2 border-t border-slate-800/80 font-mono text-[10px] text-slate-500 flex items-center justify-between">
+                      <div className="pt-2 border-t border-slate-800/80 font-mono text-xs text-slate-500 flex items-center justify-between">
                         <span>Ack: {proc.processorAckToken}</span>
                       </div>
                     )}
@@ -324,12 +324,12 @@ export const DPDPErasureCascadeModule: React.FC = () => {
               {req.deletionCertificate ? (
                 <div className="flex items-center space-x-2 text-emerald-400">
                   <FileCheck2 className="w-4 h-4 shrink-0" />
-                  <span className="text-[11px]">
+                  <span className="text-xs">
                     Certificate <strong>{req.deletionCertificate.certificateId}</strong> issued with cryptographic proof.
                   </span>
                 </div>
               ) : (
-                <div className="text-[11px] text-slate-500">
+                <div className="text-xs text-slate-500">
                   Deletion certificate pending full processor cascade confirmation.
                 </div>
               )}
@@ -378,7 +378,7 @@ export const DPDPErasureCascadeModule: React.FC = () => {
                 <ShieldCheck className="w-6 h-6 text-emerald-400" />
                 <div>
                   <h3 className="text-base font-bold text-white">DPBI Statutory Deletion Certificate</h3>
-                  <div className="text-[11px] text-slate-400">Digital Personal Data Protection Act, 2023 • Section 8(7)</div>
+                  <div className="text-xs text-slate-400">Digital Personal Data Protection Act, 2023 • Section 8(7)</div>
                 </div>
               </div>
               <button onClick={() => setSelectedCertificate(null)} className="text-slate-400 hover:text-white">✕</button>
@@ -387,36 +387,36 @@ export const DPDPErasureCascadeModule: React.FC = () => {
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3 font-mono text-xs">
               <div className="grid grid-cols-2 gap-3 text-slate-300">
                 <div>
-                  <span className="text-slate-500 block text-[10px] uppercase">Certificate Number</span>
+                  <span className="text-slate-500 block text-xs uppercase">Certificate Number</span>
                   <span className="font-bold text-white">{selectedCertificate.deletionCertificate.certificateId}</span>
                 </div>
                 <div>
-                  <span className="text-slate-500 block text-[10px] uppercase">Certification Date</span>
+                  <span className="text-slate-500 block text-xs uppercase">Certification Date</span>
                   <span className="text-white">{selectedCertificate.deletionCertificate.certifiedAt}</span>
                 </div>
                 <div>
-                  <span className="text-slate-500 block text-[10px] uppercase">Data Principal</span>
+                  <span className="text-slate-500 block text-xs uppercase">Data Principal</span>
                   <span className="text-white">{selectedCertificate.principalName} ({selectedCertificate.dataPrincipalId})</span>
                 </div>
                 <div>
-                  <span className="text-slate-500 block text-[10px] uppercase">Records Purged</span>
+                  <span className="text-slate-500 block text-xs uppercase">Records Purged</span>
                   <span className="text-emerald-400 font-bold">{selectedCertificate.deletionCertificate.recordsPurgedCount} Databases & Buckets</span>
                 </div>
               </div>
 
               <div className="pt-2 border-t border-slate-800">
-                <span className="text-slate-500 block text-[10px] uppercase">SHA-256 Cryptographic Digest Proof</span>
-                <span className="text-amber-400 font-mono text-[11px] break-all">
+                <span className="text-slate-500 block text-xs uppercase">SHA-256 Cryptographic Digest Proof</span>
+                <span className="text-amber-400 font-mono text-xs break-all">
                   {selectedCertificate.deletionCertificate.sha256ProofHash}
                 </span>
               </div>
 
-              <div className="pt-2 border-t border-slate-800 text-[11px] text-slate-400">
+              <div className="pt-2 border-t border-slate-800 text-xs text-slate-400">
                 Witnessed and signed by: <strong className="text-white">{selectedCertificate.deletionCertificate.witnessedByDpo}</strong>
               </div>
             </div>
 
-            <div className="text-[11px] text-slate-400 leading-relaxed">
+            <div className="text-xs text-slate-400 leading-relaxed">
               This statutory certificate serves as conclusive evidence under Section 8(7) of the DPDP Act 2023 that all personal data categories held by the Data Fiduciary and downstream processors have been permanently destroyed.
             </div>
 

@@ -113,7 +113,7 @@ export const KPIAlertThresholdModal: React.FC<KPIAlertThresholdModalProps> = ({
                   Executive KPI Alert Thresholds
                 </h3>
                 <span
-                  className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border ${
+                  className={`text-xs font-mono font-bold px-2 py-0.5 rounded border ${
                     criticalCount > 0
                       ? isLight
                         ? 'bg-rose-100 text-rose-800 border-rose-300'
@@ -188,7 +188,7 @@ export const KPIAlertThresholdModal: React.FC<KPIAlertThresholdModalProps> = ({
                 className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-rose-500"
               />
 
-              <div className="flex justify-between text-[10px] font-mono text-[var(--skanda-text-secondary)] px-1">
+              <div className="flex justify-between text-xs font-mono text-[var(--skanda-text-secondary)] px-1">
                 <span>60% (Lenient)</span>
                 <span>75%</span>
                 <span className="font-bold text-rose-500">85% (Default)</span>
@@ -199,7 +199,7 @@ export const KPIAlertThresholdModal: React.FC<KPIAlertThresholdModalProps> = ({
 
             {/* Fast Presets Grid */}
             <div className="mt-4 pt-3 border-t border-[var(--skanda-border)]">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--skanda-text-secondary)] block mb-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-[var(--skanda-text-secondary)] block mb-2">
                 Executive Presets
               </span>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -224,7 +224,7 @@ export const KPIAlertThresholdModal: React.FC<KPIAlertThresholdModalProps> = ({
                         <CheckCircle2 className="w-3.5 h-3.5 text-rose-500" />
                       )}
                     </div>
-                    <span className="text-[10px] text-[var(--skanda-text-secondary)] truncate">
+                    <span className="text-xs text-[var(--skanda-text-secondary)] truncate">
                       {preset.label.split(' ')[1] || preset.label}
                     </span>
                   </button>
@@ -283,7 +283,7 @@ export const KPIAlertThresholdModal: React.FC<KPIAlertThresholdModalProps> = ({
               <span className="text-xs font-bold uppercase tracking-wider text-[var(--skanda-text-secondary)]">
                 Live Metric Simulation Preview ({liveKPISamples.length} Monitored KPIs)
               </span>
-              <span className="text-[11px] font-mono text-[var(--skanda-text-secondary)]">
+              <span className="text-xs font-mono text-[var(--skanda-text-secondary)]">
                 Threshold: &lt;{criticalThreshold}%
               </span>
             </div>
@@ -316,7 +316,7 @@ export const KPIAlertThresholdModal: React.FC<KPIAlertThresholdModalProps> = ({
                     <div className="shrink-0 flex items-center space-x-1.5">
                       {isCritical ? (
                         <span
-                          className={`inline-flex items-center space-x-1 px-2 py-0.5 rounded text-[10px] font-mono font-bold border ${
+                          className={`inline-flex items-center space-x-1 px-2 py-0.5 rounded text-xs font-mono font-bold border ${
                             isLight
                               ? 'bg-rose-100 text-rose-900 border-rose-300'
                               : 'bg-rose-950/90 text-rose-300 border-rose-500/60'
@@ -327,7 +327,7 @@ export const KPIAlertThresholdModal: React.FC<KPIAlertThresholdModalProps> = ({
                         </span>
                       ) : (
                         <span
-                          className={`inline-flex items-center space-x-1 px-2 py-0.5 rounded text-[10px] font-mono font-bold border ${
+                          className={`inline-flex items-center space-x-1 px-2 py-0.5 rounded text-xs font-mono font-bold border ${
                             isLight
                               ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
                               : 'bg-emerald-950/80 text-emerald-300 border-emerald-500/40'

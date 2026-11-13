@@ -57,7 +57,7 @@ export const MeetingSentimentOverlayBar: React.FC<MeetingSentimentOverlayBarProp
                 Auditor Sentiment & Tone Overlay
               </span>
               <span
-                className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border uppercase ${
+                className={`text-xs font-mono font-bold px-2 py-0.5 rounded border uppercase ${
                   metrics.overallPosture === 'STRONG_COMPLIANCE'
                     ? 'bg-emerald-950/90 text-emerald-300 border-emerald-700/70'
                     : metrics.overallPosture === 'ELEVATED_RISK'
@@ -70,12 +70,12 @@ export const MeetingSentimentOverlayBar: React.FC<MeetingSentimentOverlayBarProp
                 {metrics.postureBadgeText}
               </span>
               {aiSource && (
-                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-violet-950/80 text-violet-300 border border-violet-800/60 hidden sm:inline">
+                <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-violet-950/80 text-violet-300 border border-violet-800/60 hidden sm:inline">
                   {aiSource}
                 </span>
               )}
             </div>
-            <p className="text-[11px] text-slate-400 mt-0.5 line-clamp-1">
+            <p className="text-xs text-slate-400 mt-0.5 line-clamp-1">
               {metrics.postureDescription}
             </p>
           </div>
@@ -86,7 +86,7 @@ export const MeetingSentimentOverlayBar: React.FC<MeetingSentimentOverlayBarProp
           <button
             onClick={onRunAiSentimentScan}
             disabled={isScanningAi || totalSegmentsCount === 0}
-            className="text-[11px] px-2.5 py-1 rounded bg-violet-950/80 hover:bg-violet-900 text-violet-300 border border-violet-700/60 flex items-center gap-1.5 transition-colors disabled:opacity-50 cursor-pointer shadow-sm"
+            className="text-xs px-2.5 py-1 rounded bg-violet-950/80 hover:bg-violet-900 text-violet-300 border border-violet-700/60 flex items-center gap-1.5 transition-colors disabled:opacity-50 cursor-pointer shadow-sm"
             title="Perform deep Gemini AI sentiment classification across all utterances"
           >
             <Sparkles className={`w-3 h-3 text-violet-400 ${isScanningAi ? 'animate-spin' : ''}`} />
@@ -95,7 +95,7 @@ export const MeetingSentimentOverlayBar: React.FC<MeetingSentimentOverlayBarProp
 
           <button
             onClick={onToggleOverlay}
-            className="text-[11px] px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-slate-200 border border-slate-700 flex items-center gap-1 transition-colors cursor-pointer"
+            className="text-xs px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-slate-200 border border-slate-700 flex items-center gap-1 transition-colors cursor-pointer"
             title="Hide Sentiment Analysis Overlay"
           >
             <X className="w-3.5 h-3.5" />
@@ -138,7 +138,7 @@ export const MeetingSentimentOverlayBar: React.FC<MeetingSentimentOverlayBarProp
 
       {/* Interactive Filter Pills */}
       <div className="flex flex-wrap items-center gap-1.5 text-xs">
-        <span className="text-[11px] text-slate-400 font-medium mr-1 flex items-center gap-1">
+        <span className="text-xs text-slate-400 font-medium mr-1 flex items-center gap-1">
           <Filter className="w-3 h-3 text-slate-500" />
           Filter:
         </span>
@@ -171,7 +171,7 @@ export const MeetingSentimentOverlayBar: React.FC<MeetingSentimentOverlayBarProp
         >
           <span className="w-2 h-2 rounded-full bg-emerald-400" />
           <span>Positive Compliance</span>
-          <span className="font-mono text-[10px] opacity-90">({metrics.positiveCount})</span>
+          <span className="font-mono text-xs opacity-90">({metrics.positiveCount})</span>
         </button>
 
         {/* Red: Identified Risk Filter */}
@@ -190,7 +190,7 @@ export const MeetingSentimentOverlayBar: React.FC<MeetingSentimentOverlayBarProp
         >
           <span className="w-2 h-2 rounded-full bg-rose-400 animate-pulse" />
           <span>Identified Risks</span>
-          <span className="font-mono text-[10px] opacity-90">({metrics.riskCount})</span>
+          <span className="font-mono text-xs opacity-90">({metrics.riskCount})</span>
         </button>
 
         {/* Amber: Caution / Gap Filter */}
@@ -209,7 +209,7 @@ export const MeetingSentimentOverlayBar: React.FC<MeetingSentimentOverlayBarProp
         >
           <span className="w-2 h-2 rounded-full bg-amber-400" />
           <span>Caution / Gaps</span>
-          <span className="font-mono text-[10px] opacity-90">({metrics.cautionCount})</span>
+          <span className="font-mono text-xs opacity-90">({metrics.cautionCount})</span>
         </button>
 
         {/* Slate: Procedural Neutral Filter */}
@@ -228,13 +228,13 @@ export const MeetingSentimentOverlayBar: React.FC<MeetingSentimentOverlayBarProp
         >
           <span className="w-2 h-2 rounded-full bg-slate-500" />
           <span>Procedural</span>
-          <span className="font-mono text-[10px] opacity-90">({metrics.neutralCount})</span>
+          <span className="font-mono text-xs opacity-90">({metrics.neutralCount})</span>
         </button>
 
         {selectedPostureFilter !== 'ALL' && (
           <button
             onClick={() => onSelectPostureFilter('ALL')}
-            className="text-[11px] text-sky-400 hover:underline ml-1 cursor-pointer"
+            className="text-xs text-sky-400 hover:underline ml-1 cursor-pointer"
           >
             Clear Filter
           </button>

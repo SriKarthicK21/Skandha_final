@@ -99,10 +99,10 @@ export const EvidenceHealthTrendChart: React.FC<EvidenceHealthTrendChartProps> =
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <div className="flex items-center space-x-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-950/70 text-amber-300 border border-amber-800">
+            <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-950/70 text-amber-300 border border-amber-800">
               Pattern Recognition
             </span>
-            <span className="text-[10px] font-mono text-slate-400 bg-slate-950 px-2 py-0.5 rounded border border-slate-800">
+            <span className="text-xs font-mono text-slate-400 bg-slate-950 px-2 py-0.5 rounded border border-slate-800">
               30-Day Telemetry Evidence Health History
             </span>
           </div>
@@ -165,38 +165,38 @@ export const EvidenceHealthTrendChart: React.FC<EvidenceHealthTrendChartProps> =
       {/* Metric Mini-Scorecard */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 space-y-1">
-          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">30-Day Mean Health</span>
+          <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">30-Day Mean Health</span>
           <div className="flex items-baseline space-x-2">
             <span className="text-xl font-black text-indigo-300">{mean30dScore}%</span>
-            <span className="text-[10px] font-mono text-emerald-400">Target &gt; 80%</span>
+            <span className="text-xs font-mono text-emerald-400">Target &gt; 80%</span>
           </div>
-          <span className="text-[10px] text-slate-500 block">Baseline compliance index</span>
+          <span className="text-xs text-slate-500 block">Baseline compliance index</span>
         </div>
 
         <div className="p-3.5 rounded-xl bg-slate-950/60 border border-amber-900/40 space-y-1">
-          <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider block">Staleness Hotspots</span>
+          <span className="text-xs font-bold text-amber-400 uppercase tracking-wider block">Staleness Hotspots</span>
           <div className="flex items-baseline space-x-2">
             <span className="text-xl font-black text-amber-300">4 Controls</span>
-            <span className="text-[10px] font-mono text-amber-400">Recurring</span>
+            <span className="text-xs font-mono text-amber-400">Recurring</span>
           </div>
-          <span className="text-[10px] text-slate-500 block">A.5.15, A.8.8, A.5.21, A.8.14</span>
+          <span className="text-xs text-slate-500 block">A.5.15, A.8.8, A.5.21, A.8.14</span>
         </div>
 
         <div className="p-3.5 rounded-xl bg-slate-950/60 border border-rose-900/40 space-y-1">
-          <span className="text-[10px] font-bold text-rose-400 uppercase tracking-wider block">Top Offender (Max Staleness)</span>
+          <span className="text-xs font-bold text-rose-400 uppercase tracking-wider block">Top Offender (Max Staleness)</span>
           <div className="flex items-baseline space-x-2">
             <span className="text-xl font-black text-rose-300">A.5.15 (19d)</span>
           </div>
-          <span className="text-[10px] text-rose-400/80 font-mono block">Quarterly IAM access review</span>
+          <span className="text-xs text-rose-400/80 font-mono block">Quarterly IAM access review</span>
         </div>
 
         <div className="p-3.5 rounded-xl bg-slate-950/60 border border-emerald-900/40 space-y-1">
-          <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider block">Mean Recovery Time</span>
+          <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider block">Mean Recovery Time</span>
           <div className="flex items-baseline space-x-2">
             <span className="text-xl font-black text-emerald-300">3.8 Days</span>
-            <span className="text-[10px] font-mono text-emerald-400">MTTR</span>
+            <span className="text-xs font-mono text-emerald-400">MTTR</span>
           </div>
-          <span className="text-[10px] text-slate-500 block">Average time to re-harvest</span>
+          <span className="text-xs text-slate-500 block">Average time to re-harvest</span>
         </div>
       </div>
 
@@ -285,12 +285,12 @@ export const EvidenceHealthTrendChart: React.FC<EvidenceHealthTrendChartProps> =
                           </div>
                         </div>
                         {data.stalenessAnomaly && (
-                          <div className="p-1.5 rounded bg-rose-950/60 border border-rose-800/80 text-[11px] text-rose-200">
+                          <div className="p-1.5 rounded bg-rose-950/60 border border-rose-800/80 text-xs text-rose-200">
                             <strong>Anomaly:</strong> {data.stalenessAnomaly}
                           </div>
                         )}
                         {data.recurringPatternTag && (
-                          <div className="text-[10px] text-indigo-300 bg-indigo-950/60 px-1.5 py-0.5 rounded border border-indigo-800">
+                          <div className="text-xs text-indigo-300 bg-indigo-950/60 px-1.5 py-0.5 rounded border border-indigo-800">
                             Pattern: {data.recurringPatternTag}
                           </div>
                         )}
@@ -453,7 +453,7 @@ export const EvidenceHealthTrendChart: React.FC<EvidenceHealthTrendChartProps> =
               Identified Recurring Staleness Patterns (Last 30 Days)
             </h4>
           </div>
-          <span className="text-[11px] font-mono text-slate-400">
+          <span className="text-xs font-mono text-slate-400">
             Showing {filteredPatterns.length} flagged pattern{filteredPatterns.length !== 1 ? 's' : ''}
           </span>
         </div>
@@ -481,7 +481,7 @@ export const EvidenceHealthTrendChart: React.FC<EvidenceHealthTrendChartProps> =
                       <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-slate-800 text-indigo-300 border border-slate-700">
                         {pattern.controlCode}
                       </span>
-                      <span className={`text-[10px] font-bold font-mono px-2 py-0.5 rounded border ${
+                      <span className={`text-xs font-bold font-mono px-2 py-0.5 rounded border ${
                         isCritical
                           ? 'bg-rose-950 text-rose-300 border-rose-800'
                           : isHigh
@@ -495,7 +495,7 @@ export const EvidenceHealthTrendChart: React.FC<EvidenceHealthTrendChartProps> =
                   </div>
 
                   <div className="text-right">
-                    <span className="text-[11px] font-mono text-slate-400 block">Staleness in 30d</span>
+                    <span className="text-xs font-mono text-slate-400 block">Staleness in 30d</span>
                     <strong className={`text-xs font-mono ${isCritical ? 'text-rose-400' : 'text-amber-400'}`}>
                       {pattern.stalenessDays30d} of 30 Days
                     </strong>
@@ -503,7 +503,7 @@ export const EvidenceHealthTrendChart: React.FC<EvidenceHealthTrendChartProps> =
                 </div>
 
                 {/* Recurrence Cycle Pill */}
-                <div className="flex items-center space-x-2 text-[11px] font-mono text-slate-400">
+                <div className="flex items-center space-x-2 text-xs font-mono text-slate-400">
                   <Clock className="w-3.5 h-3.5 text-indigo-400" />
                   <span>Cycle: <strong className="text-slate-200">{pattern.recurrenceCycle}</strong></span>
                   <span>•</span>
@@ -521,20 +521,20 @@ export const EvidenceHealthTrendChart: React.FC<EvidenceHealthTrendChartProps> =
                 </div>
 
                 {/* Root Cause Diagnosis */}
-                <div className="p-2.5 rounded-lg bg-slate-950/70 border border-slate-800/80 text-[11px] font-mono space-y-1">
+                <div className="p-2.5 rounded-lg bg-slate-950/70 border border-slate-800/80 text-xs font-mono space-y-1">
                   <div>
-                    <span className="text-slate-500 block uppercase font-bold text-[9px]">Root Cause Pattern:</span>
+                    <span className="text-slate-500 block uppercase font-bold text-xs">Root Cause Pattern:</span>
                     <p className="text-slate-300 leading-relaxed">{pattern.rootCausePattern}</p>
                   </div>
                   <div className="pt-1 border-t border-slate-800/60">
-                    <span className="text-indigo-400 block uppercase font-bold text-[9px]">Recommended Preventive Action:</span>
+                    <span className="text-indigo-400 block uppercase font-bold text-xs">Recommended Preventive Action:</span>
                     <p className="text-indigo-200 leading-relaxed">{pattern.recommendedPreventiveAction}</p>
                   </div>
                 </div>
 
                 {/* Action Buttons */}
                 <div className="flex items-center justify-between gap-2 pt-1">
-                  <span className="text-[10px] text-slate-500 font-mono">
+                  <span className="text-xs text-slate-500 font-mono">
                     Trend: <strong className={pattern.trendDirection === 'DEGRADING' ? 'text-rose-400' : 'text-amber-400'}>{pattern.trendDirection}</strong>
                   </span>
 
@@ -542,7 +542,7 @@ export const EvidenceHealthTrendChart: React.FC<EvidenceHealthTrendChartProps> =
                     {onRaiseCapa && (
                       <button
                         onClick={() => onRaiseCapa(pattern.controlCode)}
-                        className="px-2.5 py-1 rounded-lg bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-800 text-[11px] font-bold flex items-center space-x-1 transition"
+                        className="px-2.5 py-1 rounded-lg bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-800 text-xs font-bold flex items-center space-x-1 transition"
                       >
                         <ShieldAlert className="w-3 h-3" />
                         <span>Raise CAPA</span>
@@ -552,7 +552,7 @@ export const EvidenceHealthTrendChart: React.FC<EvidenceHealthTrendChartProps> =
                     {onHarvestEvidence && (
                       <button
                         onClick={() => onHarvestEvidence(pattern.evidenceId)}
-                        className="px-2.5 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-800 text-[11px] font-bold flex items-center space-x-1 transition"
+                        className="px-2.5 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-800 text-xs font-bold flex items-center space-x-1 transition"
                       >
                         <Zap className="w-3 h-3" />
                         <span>Auto-Harvest</span>

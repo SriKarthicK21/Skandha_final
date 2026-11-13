@@ -124,7 +124,7 @@ export const BrandGuardHomoglyphScatterPlot: React.FC<BrandGuardHomoglyphScatter
         </div>
 
         {/* Technique Filter Buttons */}
-        <div className="flex items-center space-x-1.5 overflow-x-auto text-[11px] font-semibold">
+        <div className="flex items-center space-x-1.5 overflow-x-auto text-xs font-semibold">
           {[
             { id: 'ALL', label: 'All Variants' },
             { id: 'HOMOGLYPH', label: 'Homoglyph' },
@@ -191,7 +191,7 @@ export const BrandGuardHomoglyphScatterPlot: React.FC<BrandGuardHomoglyphScatter
             />
 
             {/* Y-Axis Tier Labels */}
-            <g className="text-[10px] font-sans font-bold fill-slate-400">
+            <g className="text-xs font-sans font-bold fill-slate-400">
               <text x={padding.left - 12} y={padding.top + plotHeight * 0.15} textAnchor="end" fill="#fda4af">
                 ACTIVE THREAT (SQUATTED)
               </text>
@@ -251,7 +251,7 @@ export const BrandGuardHomoglyphScatterPlot: React.FC<BrandGuardHomoglyphScatter
                     x={xPos}
                     y={padding.top + plotHeight + 18}
                     textAnchor="middle"
-                    className="text-[10px] font-mono fill-slate-400"
+                    className="text-xs font-mono fill-slate-400"
                   >
                     {val}%
                   </text>
@@ -263,7 +263,7 @@ export const BrandGuardHomoglyphScatterPlot: React.FC<BrandGuardHomoglyphScatter
               x={padding.left + plotWidth / 2}
               y={padding.top + plotHeight + 35}
               textAnchor="middle"
-              className="text-[11px] font-sans font-bold fill-slate-300"
+              className="text-xs font-sans font-bold fill-slate-300"
             >
               Visual & Phonetic Similarity Score (%) →
             </text>
@@ -324,7 +324,7 @@ export const BrandGuardHomoglyphScatterPlot: React.FC<BrandGuardHomoglyphScatter
                         y={cy - 14}
                         textAnchor="middle"
                         fill="#ffffff"
-                        className="text-[10px] font-mono font-bold"
+                        className="text-xs font-mono font-bold"
                       >
                         {variant.domain.slice(0, 16)}
                       </text>
@@ -336,7 +336,7 @@ export const BrandGuardHomoglyphScatterPlot: React.FC<BrandGuardHomoglyphScatter
           </svg>
 
           {/* Quick Legend Bar */}
-          <div className="mt-2 pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between text-[11px] text-slate-400 gap-2">
+          <div className="mt-2 pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between text-xs text-slate-400 gap-2">
             <div className="flex items-center space-x-3 flex-wrap">
               <div className="flex items-center space-x-1">
                 <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
@@ -355,7 +355,7 @@ export const BrandGuardHomoglyphScatterPlot: React.FC<BrandGuardHomoglyphScatter
                 <span>Available to Acquire</span>
               </div>
             </div>
-            <span className="font-mono text-[10px] text-slate-500">
+            <span className="font-mono text-xs text-slate-500">
               Showing {filtered.length} plot nodes
             </span>
           </div>
@@ -372,11 +372,11 @@ export const BrandGuardHomoglyphScatterPlot: React.FC<BrandGuardHomoglyphScatter
               {/* Header */}
               <div className="border-b border-slate-800 pb-3">
                 <div className="flex items-center justify-between">
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-indigo-500/20 text-indigo-300">
+                  <span className="px-2 py-0.5 rounded text-xs font-bold font-mono bg-indigo-500/20 text-indigo-300">
                     {activeNode.technique}
                   </span>
                   <span
-                    className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                    className={`px-2 py-0.5 rounded text-xs font-bold ${
                       activeNode.priorityTier === 'CRITICAL_DEFENSE'
                         ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
                         : 'bg-slate-800 text-slate-400'
@@ -388,15 +388,15 @@ export const BrandGuardHomoglyphScatterPlot: React.FC<BrandGuardHomoglyphScatter
                 <h5 className="text-base font-bold font-mono text-indigo-400 mt-2 break-all">
                   {activeNode.domain}
                 </h5>
-                <div className="flex items-center space-x-2 text-[11px] text-slate-400 font-mono mt-0.5">
+                <div className="flex items-center space-x-2 text-xs text-slate-400 font-mono mt-0.5">
                   <span>Punycode:</span>
                   <span className="text-slate-300 truncate">{activeNode.punycode}</span>
                 </div>
               </div>
 
               {/* Unicode Breakdown */}
-              <div className="p-3 rounded-lg bg-slate-900 border border-slate-800 space-y-1 text-[11px]">
-                <span className="font-bold text-slate-300 block uppercase tracking-wider text-[10px]">
+              <div className="p-3 rounded-lg bg-slate-900 border border-slate-800 space-y-1 text-xs">
+                <span className="font-bold text-slate-300 block uppercase tracking-wider text-xs">
                   Unicode Character Mapping
                 </span>
                 {activeNode.homoglyphSubstitutions.length > 0 ? (
@@ -412,7 +412,7 @@ export const BrandGuardHomoglyphScatterPlot: React.FC<BrandGuardHomoglyphScatter
                     ))}
                   </div>
                 ) : (
-                  <p className="text-slate-400 text-[10px]">
+                  <p className="text-slate-400 text-xs">
                     Standard ASCII manipulation ({activeNode.technique.toLowerCase()}). No cross-script substitution.
                   </p>
                 )}
@@ -420,13 +420,13 @@ export const BrandGuardHomoglyphScatterPlot: React.FC<BrandGuardHomoglyphScatter
 
               {/* Threat Rationale & Risk Metrics */}
               <div className="space-y-2">
-                <div className="flex items-center justify-between text-[11px]">
+                <div className="flex items-center justify-between text-xs">
                   <span className="text-slate-400">Visual Similarity:</span>
                   <span className="font-bold font-mono text-indigo-400 text-sm">
                     {activeNode.similarityScore}%
                   </span>
                 </div>
-                <div className="flex items-center justify-between text-[11px]">
+                <div className="flex items-center justify-between text-xs">
                   <span className="text-slate-400">Status:</span>
                   <span
                     className={`font-bold ${
@@ -440,14 +440,14 @@ export const BrandGuardHomoglyphScatterPlot: React.FC<BrandGuardHomoglyphScatter
                     {activeNode.registrationStatus.replace(/_/g, ' ')}
                   </span>
                 </div>
-                <div className="flex items-center justify-between text-[11px]">
+                <div className="flex items-center justify-between text-xs">
                   <span className="text-slate-400">Annual Est. Fee:</span>
                   <span className="font-bold font-mono text-slate-200">
                     ${activeNode.estimatedAnnualFeeUSD.toFixed(2)} USD
                   </span>
                 </div>
 
-                <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">
+                <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300">
                   <span className="font-bold text-indigo-300 block mb-0.5">Threat Rationale:</span>
                   <p className="leading-relaxed text-slate-400">{activeNode.threatRationale}</p>
                 </div>
@@ -504,7 +504,7 @@ export const BrandGuardHomoglyphScatterPlot: React.FC<BrandGuardHomoglyphScatter
             <div className="h-full flex flex-col items-center justify-center text-center p-6 text-slate-500 space-y-2">
               <Eye className="w-8 h-8 text-slate-600" />
               <p className="text-xs font-semibold text-slate-400">Select a Scatter Plot Node</p>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-xs text-slate-500">
                 Click on any node in the matrix to view its Unicode character decomposition, threat rating, and 1-click procurement chip.
               </p>
             </div>

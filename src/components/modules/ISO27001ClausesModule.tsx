@@ -735,11 +735,11 @@ export const ISO27001ClausesModule: React.FC = () => {
               showPercentage={true}
             />
             <div className="space-y-1">
-              <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Overall ISMS Clauses</div>
+              <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Overall ISMS Clauses</div>
               <div className="text-base font-bold text-white flex items-center space-x-2">
                 <span>{overallClausesScore}% Complete</span>
               </div>
-              <div className="text-[10px] text-emerald-400 flex items-center space-x-1">
+              <div className="text-xs text-emerald-400 flex items-center space-x-1">
                 <CheckCircle2 className="w-3 h-3" />
                 <span>7 Clause Groups Active</span>
               </div>
@@ -749,7 +749,7 @@ export const ISO27001ClausesModule: React.FC = () => {
 
             {/* Evidence Coverage KPI */}
             <div className="space-y-1">
-              <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider flex items-center space-x-1">
+              <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider flex items-center space-x-1">
                 <FileCheck2 className="w-3 h-3 text-sky-400" />
                 <span>Evidence Coverage</span>
               </div>
@@ -821,7 +821,7 @@ export const ISO27001ClausesModule: React.FC = () => {
           >
             <BarChart3 className="w-4 h-4" />
             <span>Evidence Progress Matrix ({requirementsEvidenceSummary.total} Requirements)</span>
-            <span className="px-2 py-0.5 rounded-full bg-slate-950 text-[11px] font-mono border border-slate-800">
+            <span className="px-2 py-0.5 rounded-full bg-slate-950 text-xs font-mono border border-slate-800">
               {requirementsEvidenceSummary.averageScore}%
             </span>
           </button>
@@ -854,7 +854,7 @@ export const ISO27001ClausesModule: React.FC = () => {
               <span>Clause Group Completion Radar (Controls & Evidence Linked)</span>
             </span>
           </div>
-          <span className="text-[11px] text-slate-400 hidden sm:inline">
+          <span className="text-xs text-slate-400 hidden sm:inline">
             Click any card to filter requirements or inspect linked artifacts
           </span>
         </div>
@@ -883,7 +883,7 @@ export const ISO27001ClausesModule: React.FC = () => {
               >
                 {/* Header row: Clause pill and icon */}
                 <div className="flex items-center justify-between w-full mb-2">
-                  <span className="px-2 py-0.5 rounded-md bg-slate-800 text-sky-400 font-mono font-bold text-[11px] border border-slate-700">
+                  <span className="px-2 py-0.5 rounded-md bg-slate-800 text-sky-400 font-mono font-bold text-xs border border-slate-700">
                     Clause {cm.clause.number}
                   </span>
                   <div className="p-1.5 rounded-lg bg-slate-800/80 text-slate-400">
@@ -903,13 +903,13 @@ export const ISO27001ClausesModule: React.FC = () => {
                   <h3 className="mt-2 text-xs font-bold text-white text-center leading-tight line-clamp-1">
                     {cm.clause.shortTitle}
                   </h3>
-                  <div className="text-[10px] text-slate-400 text-center line-clamp-1">
+                  <div className="text-xs text-slate-400 text-center line-clamp-1">
                     {cm.clause.title}
                   </div>
                 </div>
 
                 {/* Footer metrics: Controls & Evidence breakdown */}
-                <div className="mt-3 pt-2.5 border-t border-slate-800/80 w-full space-y-1.5 text-[10px]">
+                <div className="mt-3 pt-2.5 border-t border-slate-800/80 w-full space-y-1.5 text-xs">
                   <div className="flex items-center justify-between text-slate-300">
                     <span className="flex items-center space-x-1 text-slate-400">
                       <Shield className="w-3 h-3 text-sky-400" />
@@ -931,7 +931,7 @@ export const ISO27001ClausesModule: React.FC = () => {
                   </div>
 
                   {/* Readiness status pill */}
-                  <div className={`mt-1 text-center py-0.5 px-1.5 rounded text-[9px] font-semibold border ${cm.readinessPill.bg} ${cm.readinessPill.text} ${cm.readinessPill.border}`}>
+                  <div className={`mt-1 text-center py-0.5 px-1.5 rounded text-xs font-semibold border ${cm.readinessPill.bg} ${cm.readinessPill.text} ${cm.readinessPill.border}`}>
                     {cm.readinessPill.label}
                   </div>
                 </div>
@@ -1049,7 +1049,7 @@ export const ISO27001ClausesModule: React.FC = () => {
                 </span>
                 <span className="text-xs text-slate-400">/ {requirementsEvidenceSummary.total} Requirements</span>
               </div>
-              <p className="text-[11px] text-slate-400">Fully documented and verified audit evidence on file.</p>
+              <p className="text-xs text-slate-400">Fully documented and verified audit evidence on file.</p>
             </div>
 
             <div className="p-4 rounded-xl bg-slate-900/90 border border-amber-500/30 space-y-2">
@@ -1063,7 +1063,7 @@ export const ISO27001ClausesModule: React.FC = () => {
                 </span>
                 <span className="text-xs text-slate-400">/ {requirementsEvidenceSummary.total} Requirements</span>
               </div>
-              <p className="text-[11px] text-slate-400">Artifacts pending formal review or secondary proofs needed.</p>
+              <p className="text-xs text-slate-400">Artifacts pending formal review or secondary proofs needed.</p>
             </div>
 
             <div className="p-4 rounded-xl bg-slate-900/90 border border-rose-500/30 space-y-2">
@@ -1077,7 +1077,7 @@ export const ISO27001ClausesModule: React.FC = () => {
                 </span>
                 <span className="text-xs text-slate-400">/ {requirementsEvidenceSummary.total} Requirements</span>
               </div>
-              <p className="text-[11px] text-slate-400">Immediate external auditor finding risk; evidence collection needed.</p>
+              <p className="text-xs text-slate-400">Immediate external auditor finding risk; evidence collection needed.</p>
             </div>
           </div>
 
@@ -1171,7 +1171,7 @@ export const ISO27001ClausesModule: React.FC = () => {
                     <span className="text-xs font-mono font-bold text-sky-400 bg-sky-950/80 px-2 py-0.5 rounded border border-sky-800/60">
                       Clause {item.requirement.code}
                     </span>
-                    <span className="text-[10px] text-slate-400 truncate max-w-[160px]" title={item.clauseTitle}>
+                    <span className="text-xs text-slate-400 truncate max-w-[160px]" title={item.clauseTitle}>
                       {item.clauseTitle}
                     </span>
                   </div>
@@ -1180,7 +1180,7 @@ export const ISO27001ClausesModule: React.FC = () => {
                     {item.requirement.name}
                   </h4>
 
-                  <p className="text-[11px] text-slate-400 line-clamp-2">
+                  <p className="text-xs text-slate-400 line-clamp-2">
                     {item.requirement.text}
                   </p>
                 </div>
@@ -1253,7 +1253,7 @@ export const ISO27001ClausesModule: React.FC = () => {
                       <span className="px-2.5 py-0.5 rounded-md bg-sky-500/20 text-sky-300 font-mono font-bold text-xs border border-sky-500/30">
                         Clause {clause.number}
                       </span>
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-semibold border ${cm.readinessPill.bg} ${cm.readinessPill.text} ${cm.readinessPill.border}`}>
+                      <span className={`px-2 py-0.5 rounded text-xs font-semibold border ${cm.readinessPill.bg} ${cm.readinessPill.text} ${cm.readinessPill.border}`}>
                         {cm.readinessPill.label}
                       </span>
                     </div>
@@ -1269,7 +1269,7 @@ export const ISO27001ClausesModule: React.FC = () => {
                 {/* Quick Link & Inspector Action */}
                 <div className="flex flex-wrap items-center gap-2 self-start md:self-center">
                   <div className="text-right hidden xl:block mr-2">
-                    <div className="text-[10px] text-slate-400">Controls Implementation</div>
+                    <div className="text-xs text-slate-400">Controls Implementation</div>
                     <div className="text-xs font-mono font-bold text-slate-200">
                       {cm.implementedCtrls.length} of {cm.applicableCtrls.length} Implemented ({cm.controlScore}%)
                     </div>
@@ -1314,7 +1314,7 @@ export const ISO27001ClausesModule: React.FC = () => {
                           id={`toggle-status-${req.code.replace('.', '-')}`}
                           onClick={() => handleToggleRequirementStatus(clause.number, req.code)}
                           title="Click to toggle status (Compliant -> In Progress -> Action Required)"
-                          className={`px-2.5 py-1 rounded text-[10px] font-semibold flex items-center space-x-1 transition-all border ${
+                          className={`px-2.5 py-1 rounded text-xs font-semibold flex items-center space-x-1 transition-all border ${
                             req.status === 'Compliant'
                               ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/30'
                               : req.status === 'In Progress'
@@ -1336,14 +1336,14 @@ export const ISO27001ClausesModule: React.FC = () => {
 
                       {/* Linked Controls Pills */}
                       <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                        <span className="text-[10px] text-slate-400 font-medium">Mapped Controls:</span>
+                        <span className="text-xs text-slate-400 font-medium">Mapped Controls:</span>
                         {req.linkedControls.map(ctrlCode => {
                           const ctrl = tenantControls.find(c => c.controlCode === ctrlCode);
                           const isImpl = ctrl?.implementationStatus === 'Implemented' || ctrl?.implementationStatus === 'Audited';
                           return (
                             <span
                               key={ctrlCode}
-                              className={`px-1.5 py-0.5 rounded text-[10px] font-mono border ${
+                              className={`px-1.5 py-0.5 rounded text-xs font-mono border ${
                                 isImpl
                                   ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
                                   : 'bg-slate-800 text-slate-300 border-slate-700'
@@ -1371,8 +1371,8 @@ export const ISO27001ClausesModule: React.FC = () => {
                     </div>
 
                     {/* Auditor Verification Protocol Box */}
-                    <div className="p-3 rounded-lg bg-slate-900 border border-slate-800/90 text-[11px] text-slate-400 space-y-1 mt-2">
-                      <div className="flex items-center space-x-1.5 text-sky-400 font-semibold text-[10px] uppercase tracking-wider">
+                    <div className="p-3 rounded-lg bg-slate-900 border border-slate-800/90 text-xs text-slate-400 space-y-1 mt-2">
+                      <div className="flex items-center space-x-1.5 text-sky-400 font-semibold text-xs uppercase tracking-wider">
                         <ShieldCheck className="w-3.5 h-3.5" />
                         <span>External Auditor Verification Check:</span>
                       </div>
@@ -1425,7 +1425,7 @@ export const ISO27001ClausesModule: React.FC = () => {
                 />
                 <div>
                   <div className="flex items-center space-x-2">
-                    <span className="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[10px] font-mono font-bold">
+                    <span className="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 text-xs font-mono font-bold">
                       Clause {inspectingClause.number}
                     </span>
                     <h3 className="text-base font-bold text-white">{inspectingClause.title}</h3>
@@ -1510,15 +1510,15 @@ export const ISO27001ClausesModule: React.FC = () => {
                               <h4 className="text-xs font-bold text-white">
                                 {ctrl?.title || `Control ${code}`}
                               </h4>
-                              <span className="text-[10px] text-slate-400 bg-slate-900 px-2 py-0.5 rounded border border-slate-800">
+                              <span className="text-xs text-slate-400 bg-slate-900 px-2 py-0.5 rounded border border-slate-800">
                                 {ctrl?.category || 'Organizational'}
                               </span>
                             </div>
-                            <p className="text-[11px] text-slate-400 max-w-xl">
+                            <p className="text-xs text-slate-400 max-w-xl">
                               {ctrl?.description || 'Mandatory Annex A security safeguard.'}
                             </p>
                             {ctrl?.responsibleDepartment && (
-                              <div className="text-[10px] text-slate-400">
+                              <div className="text-xs text-slate-400">
                                 Responsible: <span className="text-slate-300 font-medium">{ctrl.responsibleDepartment}</span>
                               </div>
                             )}
@@ -1578,16 +1578,16 @@ export const ISO27001ClausesModule: React.FC = () => {
                               <div className="flex items-center space-x-2">
                                 <FileText className="w-4 h-4 text-sky-400" />
                                 <h4 className="text-xs font-bold text-white">{artifact.title}</h4>
-                                <span className="text-[10px] font-mono text-slate-400 bg-slate-900 px-2 py-0.5 rounded border border-slate-800">
+                                <span className="text-xs font-mono text-slate-400 bg-slate-900 px-2 py-0.5 rounded border border-slate-800">
                                   Ref: {artifact.controlCode}
                                 </span>
                               </div>
-                              <p className="text-[11px] text-slate-400">
+                              <p className="text-xs text-slate-400">
                                 {artifact.description}
                               </p>
                             </div>
 
-                            <span className={`px-2.5 py-0.5 rounded text-[10px] font-semibold flex items-center space-x-1 border ${
+                            <span className={`px-2.5 py-0.5 rounded text-xs font-semibold flex items-center space-x-1 border ${
                               isVerified
                                 ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
                                 : matchingEvidence.length > 0
@@ -1602,19 +1602,19 @@ export const ISO27001ClausesModule: React.FC = () => {
                           {/* Matching tenant evidence items if any */}
                           {matchingEvidence.length > 0 && (
                             <div className="pt-2 border-t border-slate-800/80 space-y-1">
-                              <div className="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">
+                              <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">
                                 Uploaded Tenant Artifacts:
                               </div>
                               {matchingEvidence.map(ev => (
-                                <div key={ev.id} className="flex items-center justify-between text-[11px] bg-slate-900/90 p-2 rounded border border-slate-800">
+                                <div key={ev.id} className="flex items-center justify-between text-xs bg-slate-900/90 p-2 rounded border border-slate-800">
                                   <div className="flex items-center space-x-2">
                                     <FileCheck2 className="w-3.5 h-3.5 text-emerald-400" />
                                     <span className="text-white font-medium">{ev.fileName || ev.title}</span>
-                                    <span className="text-[10px] text-slate-400">({ev.fileSize || 'PDF'})</span>
+                                    <span className="text-xs text-slate-400">({ev.fileSize || 'PDF'})</span>
                                   </div>
-                                  <div className="flex items-center space-x-2 text-[10px]">
+                                  <div className="flex items-center space-x-2 text-xs">
                                     <span className="text-slate-400">{ev.uploadedDate}</span>
-                                    <span className="font-mono text-slate-400 text-[9px] bg-slate-950 px-1.5 py-0.5 rounded">
+                                    <span className="font-mono text-slate-400 text-xs bg-slate-950 px-1.5 py-0.5 rounded">
                                       SHA256: 3a9f...
                                     </span>
                                   </div>
@@ -1661,7 +1661,7 @@ export const ISO27001ClausesModule: React.FC = () => {
                         <p className="text-xs text-white italic pl-6">
                           "{item.question}"
                         </p>
-                        <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-400 space-y-0.5 mt-2">
+                        <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-400 space-y-0.5 mt-2">
                           <span className="font-semibold text-slate-300 block">Required Proof Points & Demonstration:</span>
                           <p className="text-slate-400">{item.evidenceToInspect}</p>
                         </div>

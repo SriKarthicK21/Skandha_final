@@ -111,7 +111,7 @@ export const DPDPActComplianceModule: React.FC<DPDPActComplianceModuleProps> = (
                 Republic of India • DPDP Act 2023 & Rules 2025
               </span>
               <span className="text-xs text-slate-400">Notified 13-Nov-2025 • MeitY & DPBI</span>
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-950 text-indigo-300 border border-indigo-800">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-950 text-indigo-300 border border-indigo-800">
                 Canonical Assurance Engine
               </span>
             </div>

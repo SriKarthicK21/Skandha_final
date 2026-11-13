@@ -75,7 +75,7 @@ export const PolicyRevisionModal: React.FC<PolicyRevisionModalProps> = ({
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-blue-700 px-2 py-0.5 rounded bg-blue-100 border border-blue-200">
+                <span className="text-xs font-bold uppercase tracking-wider text-blue-700 px-2 py-0.5 rounded bg-blue-100 border border-blue-200">
                   ISO 27001 Cl. 7.5.3 Version Control
                 </span>
                 <span className="text-xs font-mono font-bold text-slate-500">{document.docCode}</span>
@@ -100,7 +100,7 @@ export const PolicyRevisionModal: React.FC<PolicyRevisionModalProps> = ({
             <FileText className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
             <div className="text-xs text-slate-600">
               <span className="font-semibold text-slate-900">{document.title}</span>
-              <div className="text-[11px] text-slate-500 mt-0.5">
+              <div className="text-xs text-slate-500 mt-0.5">
                 Current Active Version: <span className="font-mono font-bold text-blue-700">v{document.version}</span> • Classification: {document.classification || 'Private (Internal)'}
               </div>
             </div>
@@ -122,7 +122,7 @@ export const PolicyRevisionModal: React.FC<PolicyRevisionModalProps> = ({
                 }`}
               >
                 <div className="text-xs font-bold text-slate-900">Minor Revision</div>
-                <div className="text-[11px] text-slate-500 mt-0.5">v{suggestedMinor} (Refinements & clarifications)</div>
+                <div className="text-xs text-slate-500 mt-0.5">v{suggestedMinor} (Refinements & clarifications)</div>
               </button>
 
               <button
@@ -135,7 +135,7 @@ export const PolicyRevisionModal: React.FC<PolicyRevisionModalProps> = ({
                 }`}
               >
                 <div className="text-xs font-bold text-slate-900">Major Revision</div>
-                <div className="text-[11px] text-slate-500 mt-0.5">v{suggestedMajor} (Substantial framework update)</div>
+                <div className="text-xs text-slate-500 mt-0.5">v{suggestedMajor} (Substantial framework update)</div>
               </button>
 
               <button
@@ -148,7 +148,7 @@ export const PolicyRevisionModal: React.FC<PolicyRevisionModalProps> = ({
                 }`}
               >
                 <div className="text-xs font-bold text-slate-900">Custom Issue No</div>
-                <div className="text-[11px] text-slate-500 mt-0.5">Specify custom tag or hotfix code</div>
+                <div className="text-xs text-slate-500 mt-0.5">Specify custom tag or hotfix code</div>
               </button>
             </div>
 
@@ -235,7 +235,7 @@ export const PolicyRevisionModal: React.FC<PolicyRevisionModalProps> = ({
           </div>
 
           {/* Workflow Reset Notice */}
-          <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 flex items-start space-x-2 text-amber-900 text-[11px]">
+          <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 flex items-start space-x-2 text-amber-900 text-xs">
             <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
             <div>
               <span className="font-bold">Compliance Workflow Enforced:</span> Saving a new revision automatically resets the approval stage to <span className="font-bold">Draft</span> to require re-validation by Technical, Legal, and CISO reviewers before publishing.

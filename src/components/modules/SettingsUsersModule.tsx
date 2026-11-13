@@ -159,14 +159,14 @@ export const SettingsUsersModule: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center space-x-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800">
+              <span className="text-xs font-bold uppercase tracking-wider text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800">
                 Governance Administration & RBAC
               </span>
               <span className="text-xs text-slate-400">
                 Current Role: <span className="text-white font-bold">{currentRole}</span>
               </span>
               {isPreviewRoleActive && (
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center space-x-1 animate-pulse">
+                <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center space-x-1 animate-pulse">
                   <Eye className="w-3 h-3" />
                   <span>Simulation Active</span>
                 </span>
@@ -214,7 +214,7 @@ export const SettingsUsersModule: React.FC = () => {
               </div>
               <h2 className="text-base font-bold text-white flex items-center space-x-2">
                 <span>Preview as Role (RBAC Simulation)</span>
-                <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border ${
+                <span className={`text-xs font-mono px-2 py-0.5 rounded-full border ${
                   isPreviewRoleActive
                     ? 'bg-amber-500/20 text-amber-300 border-amber-500/40 font-bold'
                     : 'bg-slate-800 text-slate-400 border-slate-700'
@@ -277,7 +277,7 @@ export const SettingsUsersModule: React.FC = () => {
               </div>
             </div>
             <div className="flex items-center space-x-2 shrink-0">
-              <span className="text-[11px] text-amber-300/80 font-mono">
+              <span className="text-xs text-amber-300/80 font-mono">
                 Admin Session: <span className="text-white font-bold">{realAdminRole}</span>
               </span>
             </div>
@@ -291,7 +291,7 @@ export const SettingsUsersModule: React.FC = () => {
               <Sliders className="w-3.5 h-3.5 text-sky-400" />
               <span>Select Non-Admin Persona to Simulate</span>
             </span>
-            <span className="text-[11px] text-slate-400">
+            <span className="text-xs text-slate-400">
               Click a role card to inspect permissions or switch simulation
             </span>
           </div>
@@ -316,22 +316,22 @@ export const SettingsUsersModule: React.FC = () => {
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${def.accentColor.badge}`}>
+                      <span className={`text-xs font-bold px-2 py-0.5 rounded-full border ${def.accentColor.badge}`}>
                         {def.tier}
                       </span>
                       {isCurrentlyPreviewing ? (
-                        <span className="flex items-center space-x-1 text-[10px] font-bold text-amber-300 bg-amber-500/20 px-1.5 py-0.5 rounded border border-amber-500/40">
+                        <span className="flex items-center space-x-1 text-xs font-bold text-amber-300 bg-amber-500/20 px-1.5 py-0.5 rounded border border-amber-500/40">
                           <Eye className="w-3 h-3" />
                           <span>Simulating</span>
                         </span>
                       ) : isSelected ? (
-                        <span className="text-[10px] font-semibold text-sky-400">Selected</span>
+                        <span className="text-xs font-semibold text-sky-400">Selected</span>
                       ) : null}
                     </div>
 
                     <div>
                       <h4 className="font-bold text-xs text-white">{def.title}</h4>
-                      <p className="text-[11px] text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                      <p className="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
                         {def.shortDescription}
                       </p>
                     </div>
@@ -339,7 +339,7 @@ export const SettingsUsersModule: React.FC = () => {
 
                   {/* Module Count Pill & Action Button */}
                   <div className="pt-3 mt-3 border-t border-slate-700/60 flex items-center justify-between">
-                    <span className="text-[10px] font-mono text-slate-400">
+                    <span className="text-xs font-mono text-slate-400">
                       <span className="text-emerald-400 font-bold">{def.allowedModuleIds.length}</span> Permitted Modules
                     </span>
 
@@ -353,7 +353,7 @@ export const SettingsUsersModule: React.FC = () => {
                           type: 'info'
                         });
                       }}
-                      className={`text-[11px] font-bold px-2 py-1 rounded-lg transition ${
+                      className={`text-xs font-bold px-2 py-1 rounded-lg transition ${
                         isCurrentlyPreviewing
                           ? 'bg-amber-500 text-slate-950 shadow-sm'
                           : 'bg-slate-700 hover:bg-slate-600 text-slate-200 hover:text-white'
@@ -379,8 +379,8 @@ export const SettingsUsersModule: React.FC = () => {
                 </h3>
               </div>
               <div className="flex items-center space-x-2">
-                <span className="text-[11px] text-slate-400">Governance Level:</span>
-                <span className={`text-[10px] font-bold px-2 py-0.5 rounded border ${activePersonaDef.accentColor.badge}`}>
+                <span className="text-xs text-slate-400">Governance Level:</span>
+                <span className={`text-xs font-bold px-2 py-0.5 rounded border ${activePersonaDef.accentColor.badge}`}>
                   {activePersonaDef.tier}
                 </span>
               </div>
@@ -398,7 +398,7 @@ export const SettingsUsersModule: React.FC = () => {
               ].map((cap, idx) => (
                 <div
                   key={idx}
-                  className={`p-2 rounded-lg border text-[11px] flex items-center space-x-1.5 ${
+                  className={`p-2 rounded-lg border text-xs flex items-center space-x-1.5 ${
                     cap.allowed
                       ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
                       : 'bg-slate-900 border-slate-800 text-slate-400'
@@ -423,7 +423,7 @@ export const SettingsUsersModule: React.FC = () => {
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>Permitted Modules ({activePersonaDef.allowedModuleIds.length})</span>
                   </span>
-                  <span className="text-[10px] font-mono text-slate-500">Accessible in Portal</span>
+                  <span className="text-xs font-mono text-slate-500">Accessible in Portal</span>
                 </div>
                 <div className="flex flex-wrap gap-1 max-h-32 overflow-y-auto pr-1">
                   {activePersonaDef.allowedModuleIds.map(m => (
@@ -435,7 +435,7 @@ export const SettingsUsersModule: React.FC = () => {
                         }
                         setActiveModule(m);
                       }}
-                      className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 hover:text-emerald-200 border border-emerald-500/30 transition flex items-center space-x-1 group"
+                      className="text-xs px-2 py-0.5 rounded bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 hover:text-emerald-200 border border-emerald-500/30 transition flex items-center space-x-1 group"
                       title={`Navigate to ${m} as ${activePersonaDef.title}`}
                     >
                       <span>{m.replace(/_/g, ' ')}</span>
@@ -452,7 +452,7 @@ export const SettingsUsersModule: React.FC = () => {
                     <Lock className="w-3.5 h-3.5" />
                     <span>Restricted Modules ({activePersonaDef.restrictedModuleIds.length})</span>
                   </span>
-                  <span className="text-[10px] font-mono text-slate-500">HTTP 403 Enforced</span>
+                  <span className="text-xs font-mono text-slate-500">HTTP 403 Enforced</span>
                 </div>
                 <div className="flex flex-wrap gap-1 max-h-32 overflow-y-auto pr-1">
                   {activePersonaDef.restrictedModuleIds.map(m => (
@@ -464,7 +464,7 @@ export const SettingsUsersModule: React.FC = () => {
                         }
                         setActiveModule(m);
                       }}
-                      className="text-[10px] px-2 py-0.5 rounded bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 hover:text-rose-200 border border-rose-500/30 transition flex items-center space-x-1 group"
+                      className="text-xs px-2 py-0.5 rounded bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 hover:text-rose-200 border border-rose-500/30 transition flex items-center space-x-1 group"
                       title={`Click to test 403 access restriction for ${m}`}
                     >
                       <Lock className="w-2.5 h-2.5 text-rose-400" />
@@ -477,7 +477,7 @@ export const SettingsUsersModule: React.FC = () => {
 
             {/* Test Simulation Action Row */}
             <div className="pt-2 flex flex-wrap items-center justify-between gap-3 text-xs">
-              <div className="text-slate-400 text-[11px] flex items-center space-x-1.5">
+              <div className="text-slate-400 text-xs flex items-center space-x-1.5">
                 <Info className="w-3.5 h-3.5 text-sky-400 shrink-0" />
                 <span>
                   Tip: Clicking any module button above will immediately simulate navigating to that view as {activePersonaDef.title}.
@@ -522,7 +522,7 @@ export const SettingsUsersModule: React.FC = () => {
               <Users className="w-5 h-5 text-sky-400" />
               <h3 className="text-sm font-bold text-white">Full RBAC Persona Directory</h3>
             </div>
-            <span className="text-[11px] text-slate-400 font-mono">
+            <span className="text-xs text-slate-400 font-mono">
               Total Personas: {Object.keys(ROLE_DEFINITIONS).length}
             </span>
           </div>
@@ -551,7 +551,7 @@ export const SettingsUsersModule: React.FC = () => {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-2">
                       <span className="font-bold text-xs text-white">{def.title}</span>
-                      <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold border ${def.accentColor.badge}`}>
+                      <span className={`text-xs px-2 py-0.5 rounded-full font-bold border ${def.accentColor.badge}`}>
                         {def.tier}
                       </span>
                     </div>
@@ -572,7 +572,7 @@ export const SettingsUsersModule: React.FC = () => {
                       )}
                     </div>
                   </div>
-                  <p className="text-[11px] text-slate-400 mt-1.5 leading-relaxed">{def.shortDescription}</p>
+                  <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">{def.shortDescription}</p>
                 </div>
               );
             })}
@@ -588,7 +588,7 @@ export const SettingsUsersModule: React.FC = () => {
                 <h3 className="text-sm font-bold text-white">Tenant Parameters</h3>
               </div>
               {!canModifySettings && (
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-500/10 text-rose-300 border border-rose-500/30 font-bold flex items-center space-x-1">
+                <span className="text-xs font-mono px-2 py-0.5 rounded bg-rose-500/10 text-rose-300 border border-rose-500/30 font-bold flex items-center space-x-1">
                   <Lock className="w-3 h-3" />
                   <span>Read-Only</span>
                 </span>
@@ -599,7 +599,7 @@ export const SettingsUsersModule: React.FC = () => {
             {!canModifySettings && (
               <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs flex items-start space-x-2">
                 <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                <p className="leading-relaxed text-[11px]">
+                <p className="leading-relaxed text-xs">
                   <strong>RBAC Enforced:</strong> Non-admin users cannot alter organization legal parameters or email bindings (ISO 27001 Clause 5.3 & Control A.5.15).
                 </p>
               </div>

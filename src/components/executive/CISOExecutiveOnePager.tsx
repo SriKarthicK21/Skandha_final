@@ -59,7 +59,7 @@ export const CISOExecutiveOnePager: React.FC = () => {
         <div className="border-b border-slate-800 pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="space-y-1">
             <div className="flex items-center space-x-2">
-              <span className="px-2.5 py-0.5 rounded text-[10px] font-bold bg-indigo-950 text-indigo-300 border border-indigo-800 font-mono">
+              <span className="px-2.5 py-0.5 rounded text-xs font-bold bg-indigo-950 text-indigo-300 border border-indigo-800 font-mono">
                 CONFIDENTIAL • BOARD RESTRICTED
               </span>
               <span className="text-xs text-slate-400 font-mono">ISO/IEC 27001:2022 ISMS</span>
@@ -81,27 +81,27 @@ export const CISOExecutiveOnePager: React.FC = () => {
         {/* 4 Core Executive Metric Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
-            <span className="text-[11px] text-slate-400 block">Overall ISMS Readiness</span>
+            <span className="text-xs text-slate-400 block">Overall ISMS Readiness</span>
             <div className="text-3xl font-bold text-emerald-400 font-mono mt-1">94%</div>
-            <span className="text-[10px] text-slate-400 mt-0.5 block">Stage 1 Pass Benchmark: &gt;85%</span>
+            <span className="text-xs text-slate-400 mt-0.5 block">Stage 1 Pass Benchmark: &gt;85%</span>
           </div>
 
           <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
-            <span className="text-[11px] text-slate-400 block">Projected Stage 1 Audit</span>
+            <span className="text-xs text-slate-400 block">Projected Stage 1 Audit</span>
             <div className="text-lg font-bold text-white font-mono mt-2">Oct 12, 2026</div>
-            <span className="text-[10px] text-emerald-400 mt-0.5 block">On Schedule (28 Days)</span>
+            <span className="text-xs text-emerald-400 mt-0.5 block">On Schedule (28 Days)</span>
           </div>
 
           <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
-            <span className="text-[11px] text-slate-400 block">Stage 2 Fieldwork Target</span>
+            <span className="text-xs text-slate-400 block">Stage 2 Fieldwork Target</span>
             <div className="text-lg font-bold text-white font-mono mt-2">Nov 24, 2026</div>
-            <span className="text-[10px] text-indigo-400 mt-0.5 block">Q4 Certification Window</span>
+            <span className="text-xs text-indigo-400 mt-0.5 block">Q4 Certification Window</span>
           </div>
 
           <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
-            <span className="text-[11px] text-slate-400 block">CB Auditor Confidence</span>
+            <span className="text-xs text-slate-400 block">CB Auditor Confidence</span>
             <div className="text-3xl font-bold text-sky-400 font-mono mt-1">HIGH</div>
-            <span className="text-[10px] text-slate-400 mt-0.5 block">0 Major NC Blockers</span>
+            <span className="text-xs text-slate-400 mt-0.5 block">0 Major NC Blockers</span>
           </div>
         </div>
 
@@ -122,31 +122,31 @@ export const CISOExecutiveOnePager: React.FC = () => {
                 <Target className="w-4 h-4 text-emerald-400" />
                 <span>Residual Risk vs. Risk Appetite</span>
               </h3>
-              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-800">
+              <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-950 text-emerald-300 border border-emerald-800">
                 Within Appetite
               </span>
             </div>
 
             <div className="space-y-2 text-xs">
-              <div className="flex justify-between text-[11px]">
+              <div className="flex justify-between text-xs">
                 <span className="text-slate-400">Total Cataloged Enterprise Risks:</span>
                 <span className="font-mono font-bold text-white">{risks.length}</span>
               </div>
-              <div className="flex justify-between text-[11px]">
+              <div className="flex justify-between text-xs">
                 <span className="text-slate-400">High Residual Risks (Post-Treatment):</span>
                 <span className="font-mono font-bold text-amber-400">{highRisks.length}</span>
               </div>
-              <div className="flex justify-between text-[11px]">
+              <div className="flex justify-between text-xs">
                 <span className="text-slate-400">Unacceptable Risks (Exceeding Appetite):</span>
                 <span className="font-mono font-bold text-emerald-400">0</span>
               </div>
-              <div className="flex justify-between text-[11px]">
+              <div className="flex justify-between text-xs">
                 <span className="text-slate-400">Risk Treatment Plan (RTP) Execution:</span>
                 <span className="font-mono font-bold text-indigo-300">92% Implemented</span>
               </div>
             </div>
 
-            <div className="p-2.5 rounded bg-slate-950 border border-slate-800 text-[11px] text-slate-400 leading-relaxed">
+            <div className="p-2.5 rounded bg-slate-950 border border-slate-800 text-xs text-slate-400 leading-relaxed">
               <strong>Risk Governance Note:</strong> Residual risk reduction across infrastructure and vendor management meets the Board-approved Risk Appetite threshold of &lt;15 on the 5x5 matrix.
             </div>
           </div>
@@ -162,23 +162,23 @@ export const CISOExecutiveOnePager: React.FC = () => {
               <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-800 space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-white">DR Tabletop & Failover Simulation</span>
-                  <span className="text-[10px] font-mono text-amber-400">ETA: Sep 22</span>
+                  <span className="text-xs font-mono text-amber-400">ETA: Sep 22</span>
                 </div>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-xs text-slate-400">
                   Verify secondary AWS multi-region failover RTO/RPO metrics for A.5.29 / A.5.30.
                 </p>
-                <div className="text-[10px] text-slate-500">Owner: Infrastructure & DevOps Lead</div>
+                <div className="text-xs text-slate-500">Owner: Infrastructure & DevOps Lead</div>
               </div>
 
               <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-800 space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-white">Tier-1 Vendor SOC 2 Re-Collection</span>
-                  <span className="text-[10px] font-mono text-amber-400">ETA: Sep 28</span>
+                  <span className="text-xs font-mono text-amber-400">ETA: Sep 28</span>
                 </div>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-xs text-slate-400">
                   Obtain refreshed SOC 2 Type II reports from 3 cloud hosting vendors for A.5.19.
                 </p>
-                <div className="text-[10px] text-slate-500">Owner: Procurement & Third-Party Risk</div>
+                <div className="text-xs text-slate-500">Owner: Procurement & Third-Party Risk</div>
               </div>
             </div>
           </div>

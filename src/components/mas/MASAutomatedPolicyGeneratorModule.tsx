@@ -573,12 +573,12 @@ export const MASAutomatedPolicyGeneratorModule: React.FC = () => {
           <div className="flex flex-col gap-2.5 shrink-0">
             {/* Global Teams Multi-Lingual Switcher */}
             <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-2 space-y-1.5 shadow-sm">
-              <div className="text-[11px] font-semibold text-slate-300 flex items-center justify-between">
+              <div className="text-xs font-semibold text-slate-300 flex items-center justify-between">
                 <span className="flex items-center gap-1 text-slate-300">
                   <Globe className="w-3.5 h-3.5 text-blue-400" />
                   <span>Global Team Language</span>
                 </span>
-                <span className="text-[9px] px-1 py-0.2 rounded bg-blue-900/40 text-blue-300 font-mono">
+                <span className="text-xs px-1 py-0.2 rounded bg-blue-900/40 text-blue-300 font-mono">
                   ISO 7.5.3
                 </span>
               </div>
@@ -623,7 +623,7 @@ export const MASAutomatedPolicyGeneratorModule: React.FC = () => {
                 <Layers className="w-4 h-4 text-rose-400" />
                 1. Select Draft Source
               </h2>
-              <span className="text-[11px] text-slate-400 font-medium">Input Configuration</span>
+              <span className="text-xs text-slate-400 font-medium">Input Configuration</span>
             </div>
 
             {/* Quick Sample Presets Dropdown */}
@@ -642,12 +642,12 @@ export const MASAutomatedPolicyGeneratorModule: React.FC = () => {
                         : 'bg-slate-950/60 border-slate-800 hover:border-slate-700 text-slate-300'
                     }`}
                   >
-                    <span className="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] font-mono font-bold text-rose-400 shrink-0 mt-0.5">
+                    <span className="px-1.5 py-0.5 rounded bg-slate-800 text-xs font-mono font-bold text-rose-400 shrink-0 mt-0.5">
                       D{preset.domainNumber}
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="font-semibold text-white truncate">{preset.title}</div>
-                      <div className="text-[11px] text-slate-400 line-clamp-1">{preset.summary}</div>
+                      <div className="text-xs text-slate-400 line-clamp-1">{preset.summary}</div>
                     </div>
                   </button>
                 ))}
@@ -659,7 +659,7 @@ export const MASAutomatedPolicyGeneratorModule: React.FC = () => {
               <div className="pt-2 border-t border-slate-800/80">
                 <label className="block text-xs font-semibold text-slate-300 mb-1.5 flex items-center justify-between">
                   <span>Or Select Existing Enterprise Policy:</span>
-                  <span className="text-[10px] text-slate-400 font-normal">({generatedDocs.length} in tenant)</span>
+                  <span className="text-xs text-slate-400 font-normal">({generatedDocs.length} in tenant)</span>
                 </label>
                 <select
                   value={selectedDocId}
@@ -700,7 +700,7 @@ export const MASAutomatedPolicyGeneratorModule: React.FC = () => {
                   </option>
                 ))}
               </select>
-              <p className="mt-1 text-[11px] text-slate-400 flex items-center gap-1">
+              <p className="mt-1 text-xs text-slate-400 flex items-center gap-1">
                 <span>Domain Category:</span>
                 <span className="font-semibold text-rose-300">{currentDomainObj.category}</span>
               </p>
@@ -744,7 +744,7 @@ export const MASAutomatedPolicyGeneratorModule: React.FC = () => {
                 <label className="text-xs font-semibold text-slate-300">
                   Internal Policy Draft Text
                 </label>
-                <span className="text-[11px] text-slate-400 font-mono">
+                <span className="text-xs text-slate-400 font-mono">
                   {draftContent.length} chars | {draftContent.split('\n').filter(Boolean).length} lines
                 </span>
               </div>
@@ -822,7 +822,7 @@ export const MASAutomatedPolicyGeneratorModule: React.FC = () => {
                       style={{ width: `${analysisResult.complianceScore}%` }}
                     />
                   </div>
-                  <div className="text-[11px] text-slate-400 flex items-center gap-1">
+                  <div className="text-xs text-slate-400 flex items-center gap-1">
                     <AlertTriangle className="w-3 h-3 text-rose-400 shrink-0" />
                     <span>{analysisResult.detectedGaps.length} regulatory non-conformities found</span>
                   </div>
@@ -840,7 +840,7 @@ export const MASAutomatedPolicyGeneratorModule: React.FC = () => {
                       style={{ width: `${analysisResult.projectedScore}%` }}
                     />
                   </div>
-                  <div className="text-[11px] text-emerald-300/80 flex items-center gap-1">
+                  <div className="text-xs text-emerald-300/80 flex items-center gap-1">
                     <CheckCircle2 className="w-3 h-3 text-emerald-400 shrink-0" />
                     <span>Statutory compliance achieved across all mandatory clauses</span>
                   </div>
@@ -864,16 +864,16 @@ export const MASAutomatedPolicyGeneratorModule: React.FC = () => {
                 <div>
                   <div className="text-xs font-bold text-white flex items-center gap-2">
                     <span>Multi-Lingual ISO & MAS Clause Translation</span>
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-blue-900/40 text-blue-300 font-mono border border-blue-700/40">
+                    <span className="text-xs px-2 py-0.5 rounded bg-blue-900/40 text-blue-300 font-mono border border-blue-700/40">
                       ISO 27001 Cl. 7.5.3
                     </span>
                     {selectedLanguage !== 'en' && (
-                      <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-900/40 text-emerald-300 font-mono border border-emerald-700/40">
+                      <span className="text-xs px-2 py-0.5 rounded bg-emerald-900/40 text-emerald-300 font-mono border border-emerald-700/40">
                         {SUPPORTED_LANGUAGES.find(l => l.code === selectedLanguage)?.nativeName} Active
                       </span>
                     )}
                   </div>
-                  <div className="text-[11px] text-slate-400">
+                  <div className="text-xs text-slate-400">
                     Auto-translate generated ISO & MAS clauses for distributed cross-border teams, regional branches, and multi-jurisdictional audits.
                   </div>
                 </div>
@@ -906,7 +906,7 @@ export const MASAutomatedPolicyGeneratorModule: React.FC = () => {
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Compliant Clause Suggestions</span>
-                  <span className="px-1.5 py-0.2 bg-white/20 rounded-full text-[10px]">
+                  <span className="px-1.5 py-0.2 bg-white/20 rounded-full text-xs">
                     {analysisResult.clauseSuggestions.length}
                   </span>
                 </button>
@@ -921,7 +921,7 @@ export const MASAutomatedPolicyGeneratorModule: React.FC = () => {
                 >
                   <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />
                   <span>Statutory Gaps & Findings</span>
-                  <span className="px-1.5 py-0.2 bg-white/20 rounded-full text-[10px]">
+                  <span className="px-1.5 py-0.2 bg-white/20 rounded-full text-xs">
                     {analysisResult.detectedGaps.length}
                   </span>
                 </button>
@@ -937,7 +937,7 @@ export const MASAutomatedPolicyGeneratorModule: React.FC = () => {
                   <FileText className="w-3.5 h-3.5" />
                   <span>Harmonized Document Preview</span>
                   {selectedLanguage !== 'en' && (
-                    <span className="px-1.5 py-0.2 bg-blue-500/20 text-blue-300 border border-blue-500/30 rounded-full text-[10px] uppercase font-mono">
+                    <span className="px-1.5 py-0.2 bg-blue-500/20 text-blue-300 border border-blue-500/30 rounded-full text-xs uppercase font-mono">
                       {selectedLanguage}
                     </span>
                   )}
@@ -972,14 +972,14 @@ export const MASAutomatedPolicyGeneratorModule: React.FC = () => {
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="px-2 py-0.5 bg-rose-500/20 text-rose-300 font-mono text-[10px] font-bold rounded">
+                          <span className="px-2 py-0.5 bg-rose-500/20 text-rose-300 font-mono text-xs font-bold rounded">
                             {suggestion.masRequirementCode}
                           </span>
                           <span className="text-xs font-bold text-white">
                             Clause {idx + 1}: {suggestion.sectionTitle}
                           </span>
                         </div>
-                        <p className="text-[11px] text-slate-400 mt-1 flex items-center gap-1.5">
+                        <p className="text-xs text-slate-400 mt-1 flex items-center gap-1.5">
                           <span className="text-rose-400 font-medium">Statutory Ref:</span>
                           <span>{suggestion.statutoryJustification}</span>
                         </p>
@@ -987,7 +987,7 @@ export const MASAutomatedPolicyGeneratorModule: React.FC = () => {
 
                       {/* Acceptance Badge */}
                       {isAccepted ? (
-                        <span className="px-2.5 py-1 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 rounded-full text-[11px] font-semibold flex items-center gap-1">
+                        <span className="px-2.5 py-1 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 rounded-full text-xs font-semibold flex items-center gap-1">
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           Merged
                         </span>
@@ -1006,11 +1006,11 @@ export const MASAutomatedPolicyGeneratorModule: React.FC = () => {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                       {/* Original Weak Draft */}
                       <div className="p-3 bg-rose-950/15 border border-rose-500/20 rounded-xl space-y-1.5">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-rose-400 flex items-center gap-1">
+                        <span className="text-xs font-bold uppercase tracking-wider text-rose-400 flex items-center gap-1">
                           <AlertTriangle className="w-3 h-3" />
                           Original Draft Clause (Deficient)
                         </span>
-                        <p className="text-slate-300 leading-relaxed font-mono text-[11px] italic">
+                        <p className="text-slate-300 leading-relaxed font-mono text-xs italic">
                           "{suggestion.originalClauseText}"
                         </p>
                       </div>
@@ -1018,18 +1018,18 @@ export const MASAutomatedPolicyGeneratorModule: React.FC = () => {
                       {/* MAS-Compliant Suggested Replacement */}
                       <div className="p-3 bg-emerald-950/20 border border-emerald-500/30 rounded-xl space-y-2">
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+                          <span className="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
                             <CheckCircle2 className="w-3 h-3" />
                             <span>MAS-Compliant Replacement</span>
                             {selectedLanguage !== 'en' && (
-                              <span className="px-1.5 py-0.2 bg-blue-500/20 text-blue-300 rounded text-[9px] uppercase font-mono">
+                              <span className="px-1.5 py-0.2 bg-blue-500/20 text-blue-300 rounded text-xs uppercase font-mono">
                                 {selectedLanguage}
                               </span>
                             )}
                           </span>
                           <button
                             onClick={() => handleCopy(suggestion.id, suggestion.suggestedCompliantText)}
-                            className="text-[10px] text-slate-400 hover:text-emerald-300 flex items-center gap-1 transition-colors cursor-pointer"
+                            className="text-xs text-slate-400 hover:text-emerald-300 flex items-center gap-1 transition-colors cursor-pointer"
                           >
                             {copiedStates[suggestion.id] ? (
                               <>
@@ -1048,7 +1048,7 @@ export const MASAutomatedPolicyGeneratorModule: React.FC = () => {
                         {/* Localized text */}
                         <div className="space-y-1">
                           {isBilingual && selectedLanguage !== 'en' && (
-                            <div className="text-[10px] font-semibold text-blue-400 uppercase tracking-wider">
+                            <div className="text-xs font-semibold text-blue-400 uppercase tracking-wider">
                               Localized ({SUPPORTED_LANGUAGES.find(l => l.code === selectedLanguage)?.name}):
                             </div>
                           )}
@@ -1060,7 +1060,7 @@ export const MASAutomatedPolicyGeneratorModule: React.FC = () => {
                         {/* If bilingual active, show authoritative English Master Clause */}
                         {isBilingual && selectedLanguage !== 'en' && (
                           <div className="mt-2 pt-2 border-t border-emerald-500/20 space-y-1">
-                            <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider flex items-center gap-1">
+                            <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider flex items-center gap-1">
                               <span>Authoritative Master Clause (English):</span>
                             </div>
                             <p className="text-slate-300 leading-relaxed font-sans text-xs italic bg-slate-950/60 p-2 rounded-lg border border-slate-800">
@@ -1072,12 +1072,12 @@ export const MASAutomatedPolicyGeneratorModule: React.FC = () => {
                     </div>
 
                     {/* Key Additions & Mandates */}
-                    <div className="pt-2 border-t border-slate-800/80 flex flex-wrap items-center gap-2 text-[11px]">
+                    <div className="pt-2 border-t border-slate-800/80 flex flex-wrap items-center gap-2 text-xs">
                       <span className="text-slate-400 font-semibold">Mandatory Phrasing Injected:</span>
                       {suggestion.mandatoryPhrasingAdded?.map((phrase, pIdx) => (
                         <span
                           key={pIdx}
-                          className="px-2 py-0.5 bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 rounded text-[10px] font-mono"
+                          className="px-2 py-0.5 bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 rounded text-xs font-mono"
                         >
                           +{phrase}
                         </span>
@@ -1101,7 +1101,7 @@ export const MASAutomatedPolicyGeneratorModule: React.FC = () => {
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
                         <span
-                          className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${
+                          className={`px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider ${
                             gap.severity === 'CRITICAL'
                               ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
                               : gap.severity === 'HIGH'
@@ -1117,7 +1117,7 @@ export const MASAutomatedPolicyGeneratorModule: React.FC = () => {
                       </div>
                       <h4 className="text-sm font-bold text-white">{gap.findingTitle}</h4>
                     </div>
-                    <span className="text-[10px] font-mono text-slate-400 bg-slate-950 px-2 py-1 rounded border border-slate-800">
+                    <span className="text-xs font-mono text-slate-400 bg-slate-950 px-2 py-1 rounded border border-slate-800">
                       {gap.statutoryReference}
                     </span>
                   </div>
@@ -1125,14 +1125,14 @@ export const MASAutomatedPolicyGeneratorModule: React.FC = () => {
                   {/* Inspector Verdict */}
                   <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-2 text-xs">
                     <div>
-                      <span className="text-[10px] font-semibold text-rose-400 uppercase tracking-wider block">
+                      <span className="text-xs font-semibold text-rose-400 uppercase tracking-wider block">
                         MAS Supervisory Inspector Verdict:
                       </span>
                       <p className="text-slate-300 mt-0.5 leading-relaxed">{gap.inspectorVerdict}</p>
                     </div>
 
                     <div className="pt-2 border-t border-slate-800/80">
-                      <span className="text-[10px] font-semibold text-emerald-400 uppercase tracking-wider block">
+                      <span className="text-xs font-semibold text-emerald-400 uppercase tracking-wider block">
                         Concrete Operational Remedy:
                       </span>
                       <p className="text-emerald-200 mt-0.5 leading-relaxed">{gap.suggestedRemedy}</p>
@@ -1152,7 +1152,7 @@ export const MASAutomatedPolicyGeneratorModule: React.FC = () => {
                   <h3 className="text-base font-bold text-white">
                     {analysisResult.metadata.title}
                   </h3>
-                  <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-400 mt-1">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400 mt-1">
                     <span className="font-mono text-rose-400 font-bold">{analysisResult.metadata.docCode}</span>
                     <span>•</span>
                     <span>Version: {analysisResult.metadata.version}</span>
@@ -1226,7 +1226,7 @@ export const MASAutomatedPolicyGeneratorModule: React.FC = () => {
                     <div className="text-xs font-bold text-white">
                       Ready for Formal Board Risk Committee Adoption
                     </div>
-                    <div className="text-[11px] text-slate-400">
+                    <div className="text-xs text-slate-400">
                       Adopting registers this document under Policies & Procedures and links it as evidence for MAS TRM Domain {selectedDomainNumber}.
                     </div>
                   </div>

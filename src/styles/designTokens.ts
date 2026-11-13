@@ -5,6 +5,37 @@
  */
 
 export const DESIGN_TOKENS = {
+  // ── Foundation (single source) ─────────────────────────────────────────────
+  // These values are emitted as Tailwind theme tokens in src/index.css
+  // ("SKANDA FOUNDATION TOKENS"). tests/ui/tokens.test.ts fails if the two drift.
+  // Brand primary = #3157D5 (interactive blue). The navy #0F2747 in the older
+  // `--skanda-brand-primary` CSS variable is now treated as a surface colour only.
+  primaryScale: {
+    50: '#F1F4FD',
+    100: '#E1E8FB',
+    200: '#C3D0F7',
+    300: '#98AEF0',
+    400: '#6F8DE8',
+    500: '#4A6FE0',
+    600: '#3157D5',
+    700: '#2446B5',
+    800: '#1E3A94',
+    900: '#1B3277',
+    950: '#121F4A',
+  },
+  // Type scale in px. Minimum readable size is 12px (`xs`).
+  typeScale: {
+    xs: { size: '12px', lineHeight: '16px' },
+    sm: { size: '13px', lineHeight: '20px' },
+    base: { size: '14px', lineHeight: '22px' },
+    lg: { size: '16px', lineHeight: '24px' },
+    xl: { size: '18px', lineHeight: '26px' },
+    '2xl': { size: '22px', lineHeight: '30px' },
+    '3xl': { size: '28px', lineHeight: '36px' },
+    '4xl': { size: '34px', lineHeight: '42px' },
+  },
+  minimumFontSizePx: 12,
+
   // Brand & Master Color Palette (Calm, Precision-Engineered Enterprise)
   colors: {
     brand: {

@@ -81,7 +81,7 @@ export const FrameworkSelector: React.FC<FrameworkSelectorProps> = ({
         }`}
       >
         <span>All</span>
-        <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-mono font-bold ${
+        <span className={`text-xs px-1.5 py-0.5 rounded-full font-mono font-bold ${
           selectedFrameworkId === 'all'
             ? 'bg-[#7C3AED] text-white'
             : theme === 'light'
@@ -125,7 +125,7 @@ export const FrameworkSelector: React.FC<FrameworkSelectorProps> = ({
             }`} />
             <span className="whitespace-nowrap">{fw.shortName}</span>
             <span
-              className={`font-mono text-[10px] font-bold px-1.5 py-0.5 rounded ${
+              className={`font-mono text-xs font-bold px-1.5 py-0.5 rounded ${
                 isSelected
                   ? theme === 'light'
                     ? 'bg-indigo-100 text-indigo-800 border border-indigo-200'
@@ -211,7 +211,7 @@ export const FrameworkSelector: React.FC<FrameworkSelectorProps> = ({
                   <div>
                     <div className="flex items-center space-x-2">
                       <span className={`font-bold text-xs ${theme === 'light' ? 'text-slate-900' : 'text-[#FFFFFF]'}`}>{fw.name}</span>
-                      <span className={`text-[9px] font-semibold px-1.5 py-0.5 rounded border ${
+                      <span className={`text-xs font-semibold px-1.5 py-0.5 rounded border ${
                         theme === 'light'
                           ? 'bg-indigo-50 text-indigo-800 border-indigo-200'
                           : 'bg-[#8B5CF6]/15 text-[#A78BFA] border-[#8B5CF6]/30'
@@ -219,7 +219,7 @@ export const FrameworkSelector: React.FC<FrameworkSelectorProps> = ({
                         {fw.badge}
                       </span>
                     </div>
-                    <p className={`text-[11px] mt-0.5 ${theme === 'light' ? 'text-slate-500' : 'text-[#7F8BA3]'}`}>{fw.desc}</p>
+                    <p className={`text-xs mt-0.5 ${theme === 'light' ? 'text-slate-500' : 'text-[#7F8BA3]'}`}>{fw.desc}</p>
                   </div>
                   <div className={`p-1.5 rounded-lg border transition ${
                     theme === 'light'

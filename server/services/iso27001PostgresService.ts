@@ -252,7 +252,7 @@ const REMEDIATING_CONTROL_CONFIGS: Record<string, {
     auditNote: 'Frontend data masking verified; database export tokenization in progress.'
   },
   'A.8.12': {
-    reason: 'New in 2022: Endpoint DLP agents deployed on 92% of corporate laptops; USB write blocking fine-tuning.',
+    reason: 'Sample data — not verified. Endpoint DLP coverage figures shown here are illustrative, not measured.',
     implementationStatus: 'In Progress',
     effectiveness: 'Operating — Minor Gap',
     capaTicket: {
@@ -262,7 +262,7 @@ const REMEDIATING_CONTROL_CONFIGS: Record<string, {
       assignedOwner: 'Endpoint Security Lead (David Tan)',
       targetDate: '2026-10-11'
     },
-    auditNote: 'DLP agents operational; exception workflow for authorized engineering drives underway.'
+    auditNote: 'Sample data — not verified. No DLP agent telemetry is collected in this environment.'
   },
   'A.8.23': {
     reason: 'New in 2022: DNS-based web filtering active; HTTPS inspection pilot running on security proxy.',

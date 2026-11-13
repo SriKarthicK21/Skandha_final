@@ -337,23 +337,23 @@ export const NetworkStabilitySparklineGraph: React.FC<NetworkStabilitySparklineG
             <span className="text-xs font-bold text-white tracking-wide">
               Real-Time Jitter &amp; Latency Sparkline
             </span>
-            <span className="text-[10px] px-1.5 py-0.5 rounded bg-cyan-950/60 text-cyan-300 border border-cyan-800/60 font-mono font-semibold">
+            <span className="text-xs px-1.5 py-0.5 rounded bg-cyan-950/60 text-cyan-300 border border-cyan-800/60 font-mono font-semibold">
               60m Rolling Window
             </span>
             {isLiveStreaming && (
-              <span className="flex items-center space-x-1 text-[10px] text-emerald-400 bg-emerald-950/40 px-1.5 py-0.5 rounded border border-emerald-800/50">
+              <span className="flex items-center space-x-1 text-xs text-emerald-400 bg-emerald-950/40 px-1.5 py-0.5 rounded border border-emerald-800/50">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
                 <span>Live Feed</span>
               </span>
             )}
           </div>
-          <p className="text-[11px] text-slate-400">
+          <p className="text-xs text-slate-400">
             Microsecond jitter packet dispersion and RTT telemetry for <strong className="text-slate-200">{node.name}</strong> ({node.code})
           </p>
         </div>
 
         {/* View Mode Selector Tabs */}
-        <div className="flex items-center space-x-1 bg-slate-900/90 p-0.5 rounded-lg border border-slate-800 text-[10px] shrink-0">
+        <div className="flex items-center space-x-1 bg-slate-900/90 p-0.5 rounded-lg border border-slate-800 text-xs shrink-0">
           <button
             type="button"
             onClick={() => setViewMode('combined')}
@@ -399,43 +399,43 @@ export const NetworkStabilitySparklineGraph: React.FC<NetworkStabilitySparklineG
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
         {/* Current RTT Latency */}
         <div className="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80 space-y-0.5">
-          <span className="text-[10px] text-slate-400 uppercase block">Current Latency</span>
+          <span className="text-xs text-slate-400 uppercase block">Current Latency</span>
           <div className="flex items-baseline space-x-1.5">
             <span className="text-base font-bold text-cyan-400">{latestPoint.latencyMs}</span>
-            <span className="text-[10px] text-slate-400">ms</span>
-            <span className="text-[9px] text-slate-500">
+            <span className="text-xs text-slate-400">ms</span>
+            <span className="text-xs text-slate-500">
               ({latestPoint.latencyMs >= stats.meanLatency ? '+' : ''}
               {(latestPoint.latencyMs - stats.meanLatency).toFixed(1)}ms)
             </span>
           </div>
-          <span className="text-[9px] text-slate-500 block">Baseline: {stats.meanLatency}ms</span>
+          <span className="text-xs text-slate-500 block">Baseline: {stats.meanLatency}ms</span>
         </div>
 
         {/* Current Jitter */}
         <div className="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80 space-y-0.5">
-          <span className="text-[10px] text-slate-400 uppercase block">Packet Jitter</span>
+          <span className="text-xs text-slate-400 uppercase block">Packet Jitter</span>
           <div className="flex items-baseline space-x-1.5">
             <span className="text-base font-bold text-amber-400">±{latestPoint.jitterMs}</span>
-            <span className="text-[10px] text-slate-400">ms</span>
+            <span className="text-xs text-slate-400">ms</span>
           </div>
-          <span className="text-[9px] text-slate-500 block">
+          <span className="text-xs text-slate-500 block">
             {latestPoint.jitterMs <= 2.5 ? 'Nominal Variation' : 'Elevated Jitter'}
           </span>
         </div>
 
         {/* 60m P95 Latency */}
         <div className="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80 space-y-0.5">
-          <span className="text-[10px] text-slate-400 uppercase block">60m P95 Latency</span>
+          <span className="text-xs text-slate-400 uppercase block">60m P95 Latency</span>
           <div className="flex items-baseline space-x-1.5">
             <span className="text-base font-bold text-indigo-300">{stats.p95Latency}</span>
-            <span className="text-[10px] text-slate-400">ms</span>
+            <span className="text-xs text-slate-400">ms</span>
           </div>
-          <span className="text-[9px] text-slate-500 block">Peak: {stats.maxLatency}ms</span>
+          <span className="text-xs text-slate-500 block">Peak: {stats.maxLatency}ms</span>
         </div>
 
         {/* 60m Peak Jitter Spike */}
         <div className="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80 space-y-0.5">
-          <span className="text-[10px] text-slate-400 uppercase block">60m Peak Jitter</span>
+          <span className="text-xs text-slate-400 uppercase block">60m Peak Jitter</span>
           <div className="flex items-baseline space-x-1.5">
             <span
               className={`text-base font-bold ${
@@ -444,14 +444,14 @@ export const NetworkStabilitySparklineGraph: React.FC<NetworkStabilitySparklineG
             >
               ±{stats.maxJitter}
             </span>
-            <span className="text-[10px] text-slate-400">ms</span>
+            <span className="text-xs text-slate-400">ms</span>
           </div>
-          <span className="text-[9px] text-slate-500 block">Mean: ±{stats.meanJitter}ms</span>
+          <span className="text-xs text-slate-500 block">Mean: ±{stats.meanJitter}ms</span>
         </div>
 
         {/* Network Stability Index Score */}
         <div className="col-span-2 sm:col-span-1 p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80 space-y-0.5">
-          <span className="text-[10px] text-slate-400 uppercase block">Stability Index</span>
+          <span className="text-xs text-slate-400 uppercase block">Stability Index</span>
           <div className="flex items-baseline space-x-1.5">
             <span
               className={`text-base font-bold ${
@@ -464,11 +464,11 @@ export const NetworkStabilitySparklineGraph: React.FC<NetworkStabilitySparklineG
             >
               {stats.stabilityScore}%
             </span>
-            <span className="text-[9px] px-1 py-0.2 rounded bg-emerald-950/60 text-emerald-300 font-bold border border-emerald-800/40">
+            <span className="text-xs px-1 py-0.2 rounded bg-emerald-950/60 text-emerald-300 font-bold border border-emerald-800/40">
               {stats.stabilityGrade}
             </span>
           </div>
-          <span className="text-[9px] text-slate-500 block">SLA Threshold &gt; 90%</span>
+          <span className="text-xs text-slate-500 block">SLA Threshold &gt; 90%</span>
         </div>
       </div>
 
@@ -754,7 +754,7 @@ export const NetworkStabilitySparklineGraph: React.FC<NetworkStabilitySparklineG
         {/* Hover Crosshair Tooltip */}
         {hoveredPoint && hoverPosition && (
           <div
-            className="absolute z-20 pointer-events-none p-2 rounded-lg bg-slate-900/95 border border-slate-700 shadow-xl text-[10px] font-mono text-white space-y-1 transform -translate-x-1/2 -translate-y-full"
+            className="absolute z-20 pointer-events-none p-2 rounded-lg bg-slate-900/95 border border-slate-700 shadow-xl text-xs font-mono text-white space-y-1 transform -translate-x-1/2 -translate-y-full"
             style={{
               left: `${(hoverPosition.x / graphWidth) * 100}%`,
               top: `${Math.max(16, hoverPosition.y - 12)}px`
@@ -765,7 +765,7 @@ export const NetworkStabilitySparklineGraph: React.FC<NetworkStabilitySparklineG
                 {hoveredPoint.minuteOffset === 0 ? 'Current Time (Now)' : `${hoveredPoint.minuteOffset} min ago`}
               </span>
               <span
-                className={`px-1 py-0.2 rounded text-[8px] font-bold ${
+                className={`px-1 py-0.2 rounded text-xs font-bold ${
                   hoveredPoint.status === 'SPIKE'
                     ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
                     : hoveredPoint.status === 'ELEVATED_JITTER'
@@ -777,7 +777,7 @@ export const NetworkStabilitySparklineGraph: React.FC<NetworkStabilitySparklineG
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-x-3 gap-y-0.5 text-[9.5px]">
+            <div className="grid grid-cols-2 gap-x-3 gap-y-0.5 text-xs">
               <div className="flex items-center space-x-1 text-cyan-300">
                 <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
                 <span>Latency: {hoveredPoint.latencyMs} ms</span>
@@ -788,7 +788,7 @@ export const NetworkStabilitySparklineGraph: React.FC<NetworkStabilitySparklineG
                 <span>Jitter: ±{hoveredPoint.jitterMs} ms</span>
               </div>
 
-              <div className="text-slate-400 col-span-2 text-[8.5px] pt-0.5">
+              <div className="text-slate-400 col-span-2 text-xs pt-0.5">
                 Variance: {hoveredPoint.packetVariation}% packet delay delta
               </div>
             </div>
@@ -797,7 +797,7 @@ export const NetworkStabilitySparklineGraph: React.FC<NetworkStabilitySparklineG
       </div>
 
       {/* Legend and Network Stability Assessment */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[10px] text-slate-400 pt-1">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-400 pt-1">
         {/* Legend */}
         <div className="flex items-center space-x-3 flex-wrap gap-y-1">
           <div className="flex items-center space-x-1.5">

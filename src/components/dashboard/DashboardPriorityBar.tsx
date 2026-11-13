@@ -65,7 +65,7 @@ export const DashboardPriorityBar: React.FC<DashboardPriorityBarProps> = ({
                 }`}>
                   Daily Priority Arrangement
                 </span>
-                <span className={`text-[10px] font-mono px-2 py-0.5 rounded border ${
+                <span className={`text-xs font-mono px-2 py-0.5 rounded border ${
                   theme === 'light'
                     ? 'bg-slate-100 text-slate-700 border-slate-300 font-semibold'
                     : 'bg-[#111A2C] text-[#A7B0C0] border-[#1B2639]'
@@ -73,7 +73,7 @@ export const DashboardPriorityBar: React.FC<DashboardPriorityBarProps> = ({
                   {modules.filter(m => m.visible).length} Modules Active
                 </span>
               </div>
-              <p className={`text-[11px] hidden sm:block ${
+              <p className={`text-xs hidden sm:block ${
                 theme === 'light' ? 'text-slate-500' : 'text-[#7F8BA3]'
               }`}>
                 Drag any module card header to rearrange your daily compliance focus.
@@ -88,7 +88,7 @@ export const DashboardPriorityBar: React.FC<DashboardPriorityBarProps> = ({
                 ? 'bg-amber-50 border-amber-300 text-amber-900'
                 : 'bg-amber-500/10 border-amber-500/30 text-[#FFFFFF]'
             }`}>
-              <span className={`text-[10px] font-bold uppercase ${
+              <span className={`text-xs font-bold uppercase ${
                 theme === 'light' ? 'text-amber-800' : 'text-amber-400'
               }`}>
                 Today's #1 Focus:
@@ -125,7 +125,7 @@ export const DashboardPriorityBar: React.FC<DashboardPriorityBarProps> = ({
               <div className={`absolute right-0 mt-1.5 w-64 rounded-xl border shadow-2xl py-1 z-40 ${
                 theme === 'light' ? 'bg-white border-slate-200 text-slate-900' : 'bg-[#0D1424] border-[#1B2639] text-[#F8FAFC]'
               }`}>
-                <div className={`px-3 py-1.5 border-b text-[10px] font-bold uppercase ${
+                <div className={`px-3 py-1.5 border-b text-xs font-bold uppercase ${
                   theme === 'light' ? 'border-slate-200 text-slate-500' : 'border-[#1B2639] text-[#7F8BA3]'
                 }`}>
                   Select Daily Priority Workflow
@@ -150,7 +150,7 @@ export const DashboardPriorityBar: React.FC<DashboardPriorityBarProps> = ({
                   >
                     <div className="flex items-center justify-between">
                       <span>{preset.label}</span>
-                      <span className={`text-[9px] font-mono px-1.5 py-0.5 rounded border ${
+                      <span className={`text-xs font-mono px-1.5 py-0.5 rounded border ${
                         theme === 'light'
                           ? 'bg-slate-100 text-slate-600 border-slate-300'
                           : 'bg-[#111A2C] text-[#7F8BA3] border-[#1B2639]'
@@ -158,7 +158,7 @@ export const DashboardPriorityBar: React.FC<DashboardPriorityBarProps> = ({
                         {preset.badge}
                       </span>
                     </div>
-                    <span className={`text-[10px] line-clamp-1 ${
+                    <span className={`text-xs line-clamp-1 ${
                       theme === 'light' ? 'text-slate-500' : 'text-[#7F8BA3]'
                     }`}>{preset.description}</span>
                   </button>
@@ -242,7 +242,7 @@ export const DashboardPriorityBar: React.FC<DashboardPriorityBarProps> = ({
           <button
             type="button"
             onClick={onToggleReorderMode}
-            className="text-[11px] font-bold text-white bg-[#8B5CF6] hover:bg-[#7C3AED] px-2.5 py-1 rounded-md ml-2 shrink-0 transition cursor-pointer"
+            className="text-xs font-bold text-white bg-[#8B5CF6] hover:bg-[#7C3AED] px-2.5 py-1 rounded-md ml-2 shrink-0 transition cursor-pointer"
           >
             Finish Reordering
           </button>

@@ -322,33 +322,33 @@ export const ThirdPartyAISupplierDueDiligence: React.FC = () => {
       {/* Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-slate-900 border border-slate-800 rounded-xl p-4">
-          <div className="text-[11px] text-slate-400 uppercase tracking-wider font-semibold">Active AI Providers</div>
+          <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold">Active AI Providers</div>
           <div className="text-2xl font-bold text-white mt-1">{suppliers.length}</div>
-          <div className="text-[11px] text-purple-300 mt-0.5">Foundational & Cloud AI Vendors</div>
+          <div className="text-xs text-purple-300 mt-0.5">Foundational & Cloud AI Vendors</div>
         </div>
 
         <div className="bg-slate-900 border border-slate-800 rounded-xl p-4">
-          <div className="text-[11px] text-slate-400 uppercase tracking-wider font-semibold">ZDR Guarantee Rate</div>
+          <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold">ZDR Guarantee Rate</div>
           <div className="text-2xl font-bold text-emerald-400 mt-1">
             {Math.round((suppliers.filter(s => s.zeroDataRetention).length / suppliers.length) * 100)}%
           </div>
-          <div className="text-[11px] text-slate-400 mt-0.5">Contractual Zero-Retention Executed</div>
+          <div className="text-xs text-slate-400 mt-0.5">Contractual Zero-Retention Executed</div>
         </div>
 
         <div className="bg-slate-900 border border-slate-800 rounded-xl p-4">
-          <div className="text-[11px] text-slate-400 uppercase tracking-wider font-semibold">Approved for Production</div>
+          <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold">Approved for Production</div>
           <div className="text-2xl font-bold text-sky-400 mt-1">
             {suppliers.filter(s => s.riskRating === 'APPROVED_FOR_PRODUCTION').length}
           </div>
-          <div className="text-[11px] text-slate-400 mt-0.5">Cleared for Customer Data</div>
+          <div className="text-xs text-slate-400 mt-0.5">Cleared for Customer Data</div>
         </div>
 
         <div className="bg-slate-900 border border-slate-800 rounded-xl p-4">
-          <div className="text-[11px] text-slate-400 uppercase tracking-wider font-semibold">Average Diligence Score</div>
+          <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold">Average Diligence Score</div>
           <div className="text-2xl font-bold text-purple-400 mt-1">
             {Math.round(suppliers.reduce((acc, s) => acc + s.overallScore, 0) / suppliers.length)}%
           </div>
-          <div className="text-[11px] text-slate-400 mt-0.5">Annex A.10 Readiness Index</div>
+          <div className="text-xs text-slate-400 mt-0.5">Annex A.10 Readiness Index</div>
         </div>
       </div>
 
@@ -369,7 +369,7 @@ export const ThirdPartyAISupplierDueDiligence: React.FC = () => {
               />
             </div>
 
-            <div className="flex items-center space-x-1 overflow-x-auto text-[11px]">
+            <div className="flex items-center space-x-1 overflow-x-auto text-xs">
               {['ALL', 'APPROVED_FOR_PRODUCTION', 'RESTRICTED_PILOT_ONLY'].map((rating) => (
                 <button
                   key={rating}
@@ -402,19 +402,19 @@ export const ThirdPartyAISupplierDueDiligence: React.FC = () => {
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <div className="text-[10px] text-purple-300 font-mono font-semibold">{supplier.id}</div>
+                      <div className="text-xs text-purple-300 font-mono font-semibold">{supplier.id}</div>
                       <h4 className="text-sm font-bold text-white mt-0.5">{supplier.supplierName}</h4>
                       <p className="text-xs text-slate-400 line-clamp-1">{supplier.serviceName}</p>
                     </div>
                     <div className="text-right">
                       <div className="text-base font-bold text-emerald-400">{supplier.overallScore}%</div>
-                      <div className="text-[10px] text-slate-400">Diligence Score</div>
+                      <div className="text-xs text-slate-400">Diligence Score</div>
                     </div>
                   </div>
 
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {supplier.modelFamiliesUsed.map((model) => (
-                      <span key={model} className="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-slate-300 border border-slate-700">
+                      <span key={model} className="px-2 py-0.5 rounded text-xs bg-slate-800 text-slate-300 border border-slate-700">
                         {model}
                       </span>
                     ))}
@@ -422,7 +422,7 @@ export const ThirdPartyAISupplierDueDiligence: React.FC = () => {
 
                   <div className="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between">
                     <div>{getRatingBadge(supplier.riskRating)}</div>
-                    <div className="flex items-center space-x-2 text-[10px] text-slate-400">
+                    <div className="flex items-center space-x-2 text-xs text-slate-400">
                       {supplier.zeroDataRetention && (
                         <span className="flex items-center text-emerald-400 space-x-0.5">
                           <Lock className="w-2.5 h-2.5" />
@@ -465,7 +465,7 @@ export const ThirdPartyAISupplierDueDiligence: React.FC = () => {
               {/* Core Verification Pillars (ZDR, Weights, Indemnity, Residency, SLA) */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div className="p-3 rounded-xl bg-slate-800/60 border border-slate-700/60">
-                  <div className="text-[10px] text-slate-400 uppercase font-semibold">Zero Data Retention</div>
+                  <div className="text-xs text-slate-400 uppercase font-semibold">Zero Data Retention</div>
                   <div className="mt-1 flex items-center space-x-1.5 font-bold text-xs text-emerald-400">
                     <Lock className="w-3.5 h-3.5" />
                     <span>{selectedSupplier.zeroDataRetention ? 'VERIFIED ZDR' : 'NO ZDR'}</span>
@@ -473,7 +473,7 @@ export const ThirdPartyAISupplierDueDiligence: React.FC = () => {
                 </div>
 
                 <div className="p-3 rounded-xl bg-slate-800/60 border border-slate-700/60">
-                  <div className="text-[10px] text-slate-400 uppercase font-semibold">Weights & Output IP</div>
+                  <div className="text-xs text-slate-400 uppercase font-semibold">Weights & Output IP</div>
                   <div className="mt-1 flex items-center space-x-1.5 font-bold text-xs text-emerald-400">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>{selectedSupplier.outputOwnershipConfirmed ? '100% OWNED' : 'CONDITIONAL'}</span>
@@ -481,7 +481,7 @@ export const ThirdPartyAISupplierDueDiligence: React.FC = () => {
                 </div>
 
                 <div className="p-3 rounded-xl bg-slate-800/60 border border-slate-700/60">
-                  <div className="text-[10px] text-slate-400 uppercase font-semibold">Data Residency</div>
+                  <div className="text-xs text-slate-400 uppercase font-semibold">Data Residency</div>
                   <div className="mt-1 flex items-center space-x-1.5 font-bold text-xs text-purple-300 truncate">
                     <Globe className="w-3.5 h-3.5 shrink-0" />
                     <span className="truncate">{selectedSupplier.dataResidencyOption}</span>
@@ -489,7 +489,7 @@ export const ThirdPartyAISupplierDueDiligence: React.FC = () => {
                 </div>
 
                 <div className="p-3 rounded-xl bg-slate-800/60 border border-slate-700/60">
-                  <div className="text-[10px] text-slate-400 uppercase font-semibold">Uptime / Latency SLA</div>
+                  <div className="text-xs text-slate-400 uppercase font-semibold">Uptime / Latency SLA</div>
                   <div className="mt-1 flex items-center space-x-1.5 font-bold text-xs text-sky-400">
                     <Zap className="w-3.5 h-3.5" />
                     <span>{selectedSupplier.availabilitySla} ({selectedSupplier.p95LatencyGuarantee})</span>
@@ -506,14 +506,14 @@ export const ThirdPartyAISupplierDueDiligence: React.FC = () => {
                   </div>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <span className="px-2 py-0.5 rounded text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                  <span className="px-2 py-0.5 rounded text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
                     SOC 2 Type II
                   </span>
-                  <span className="px-2 py-0.5 rounded text-[10px] bg-purple-500/20 text-purple-300 border border-purple-500/40">
+                  <span className="px-2 py-0.5 rounded text-xs bg-purple-500/20 text-purple-300 border border-purple-500/40">
                     ISO 27001
                   </span>
                   {selectedSupplier.iso42001Compliant && (
-                    <span className="px-2 py-0.5 rounded text-[10px] bg-blue-500/20 text-blue-300 border border-blue-500/40">
+                    <span className="px-2 py-0.5 rounded text-xs bg-blue-500/20 text-blue-300 border border-blue-500/40">
                       ISO 42001
                     </span>
                   )}
@@ -526,7 +526,7 @@ export const ThirdPartyAISupplierDueDiligence: React.FC = () => {
                   <h4 className="text-xs font-bold text-white uppercase tracking-wider">
                     Due Diligence Checklist Verification Points ({selectedSupplier.checkItems.length})
                   </h4>
-                  <span className="text-[11px] text-slate-400">Click status badge to toggle (PASS / FLAGGED / FAIL)</span>
+                  <span className="text-xs text-slate-400">Click status badge to toggle (PASS / FLAGGED / FAIL)</span>
                 </div>
 
                 <div className="space-y-2.5">
@@ -538,7 +538,7 @@ export const ThirdPartyAISupplierDueDiligence: React.FC = () => {
                       <div className="flex items-start justify-between gap-3">
                         <div>
                           <div className="text-xs font-semibold text-white">{check.name}</div>
-                          <div className="text-[11px] text-slate-400 mt-0.5">{check.description}</div>
+                          <div className="text-xs text-slate-400 mt-0.5">{check.description}</div>
                         </div>
 
                         <button
@@ -558,18 +558,18 @@ export const ThirdPartyAISupplierDueDiligence: React.FC = () => {
                         </button>
                       </div>
 
-                      <div className="pt-2 border-t border-slate-700/50 flex flex-col sm:flex-row sm:items-center sm:justify-between text-[11px] text-slate-400 gap-1">
+                      <div className="pt-2 border-t border-slate-700/50 flex flex-col sm:flex-row sm:items-center sm:justify-between text-xs text-slate-400 gap-1">
                         <div className="truncate">
                           <span className="text-slate-500">Evidence Citation:</span>{' '}
                           <span className="text-slate-300 font-mono">{check.evidenceCitation}</span>
                         </div>
-                        <div className="text-slate-400 text-[10px] shrink-0">
+                        <div className="text-slate-400 text-xs shrink-0">
                           Audited: {check.verifiedAt}
                         </div>
                       </div>
 
                       {check.notes && (
-                        <div className="text-[11px] text-purple-300/90 bg-purple-950/30 p-2 rounded-lg border border-purple-900/40">
+                        <div className="text-xs text-purple-300/90 bg-purple-950/30 p-2 rounded-lg border border-purple-900/40">
                           <span className="font-semibold text-purple-400">Assessor Note:</span> {check.notes}
                         </div>
                       )}

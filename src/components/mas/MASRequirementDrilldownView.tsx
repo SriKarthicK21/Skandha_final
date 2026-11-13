@@ -291,7 +291,7 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
                 {requirement.requirementCode}
               </span>
               <span
-                className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                className={`px-2 py-0.5 rounded text-xs font-bold ${
                   requirement.riskTier === 'HIGH_RISK'
                     ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
                     : requirement.riskTier === 'MEDIUM_RISK'
@@ -302,12 +302,12 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
                 {requirement.riskTier.replace(/_/g, ' ')}
               </span>
               {requirement.criticalSystemsMandate && (
-                <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/30 flex items-center gap-1">
+                <span className="px-2 py-0.5 rounded text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/30 flex items-center gap-1">
                   <Server className="w-3 h-3 text-sky-400" />
                   Notice 644 Critical Systems
                 </span>
               )}
-              <span className="text-[11px] text-slate-400 font-mono">
+              <span className="text-xs text-slate-400 font-mono">
                 {requirement.statutoryMandateType.replace(/_/g, ' ')}
               </span>
             </div>
@@ -341,7 +341,7 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
         {/* Readiness and Risk Score Bar */}
         <div className="mt-3 pt-2.5 border-t border-slate-800/80 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
           <div className="bg-slate-800/60 p-2 rounded-lg border border-slate-700/50">
-            <div className="text-[10px] text-slate-400">Readiness Score</div>
+            <div className="text-xs text-slate-400">Readiness Score</div>
             <div className={`text-base font-bold font-mono ${
               requirement.readinessScore >= 80 ? 'text-emerald-400' : requirement.readinessScore >= 60 ? 'text-amber-400' : 'text-rose-400'
             }`}>
@@ -349,23 +349,23 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
             </div>
           </div>
           <div className="bg-slate-800/60 p-2 rounded-lg border border-slate-700/50">
-            <div className="text-[10px] text-slate-400">Vault Evidence Items</div>
+            <div className="text-xs text-slate-400">Vault Evidence Items</div>
             <div className="text-base font-bold text-emerald-400 font-mono">
-              {associatedEvidence.length} <span className="text-[11px] text-slate-400 font-normal">({verifiedEvidence.length} Verified)</span>
+              {associatedEvidence.length} <span className="text-xs text-slate-400 font-normal">({verifiedEvidence.length} Verified)</span>
             </div>
           </div>
           <div className="bg-slate-800/60 p-2 rounded-lg border border-slate-700/50">
-            <div className="text-[10px] text-slate-400">Audit Non-Conformities</div>
+            <div className="text-xs text-slate-400">Audit Non-Conformities</div>
             <div className={`text-base font-bold font-mono ${
               associatedFindings.length > 0 ? 'text-rose-400' : 'text-emerald-400'
             }`}>
-              {associatedFindings.length} <span className="text-[11px] text-slate-400 font-normal">Open</span>
+              {associatedFindings.length} <span className="text-xs text-slate-400 font-normal">Open</span>
             </div>
           </div>
           <div className="bg-slate-800/60 p-2 rounded-lg border border-slate-700/50">
-            <div className="text-[10px] text-slate-400">CAPA Corrective Plans</div>
+            <div className="text-xs text-slate-400">CAPA Corrective Plans</div>
             <div className="text-base font-bold text-purple-300 font-mono">
-              {capaRecords.length} <span className="text-[11px] text-slate-400 font-normal">Active</span>
+              {capaRecords.length} <span className="text-xs text-slate-400 font-normal">Active</span>
             </div>
           </div>
         </div>
@@ -387,7 +387,7 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
             <Sparkles className={`w-3.5 h-3.5 ${isGap ? 'text-amber-300 animate-pulse' : 'text-indigo-400'}`} />
             <span>AI Recommendations</span>
             {gapRecommendation && gapRecommendation.matchedVaultItems.length > 0 && (
-              <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-indigo-900/80 text-indigo-200 border border-indigo-400/40 font-bold">
+              <span className="px-1.5 py-0.2 rounded text-xs font-mono bg-indigo-900/80 text-indigo-200 border border-indigo-400/40 font-bold">
                 {gapRecommendation.matchedVaultItems.length} Match{gapRecommendation.matchedVaultItems.length > 1 ? 'es' : ''}
               </span>
             )}
@@ -403,7 +403,7 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
           >
             <FolderCheck className="w-3.5 h-3.5 text-emerald-300" />
             <span>Evidence Vault</span>
-            <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-emerald-950/60 text-emerald-200 border border-emerald-500/30">
+            <span className="px-1.5 py-0.2 rounded text-xs font-mono bg-emerald-950/60 text-emerald-200 border border-emerald-500/30">
               {associatedEvidence.length}
             </span>
           </button>
@@ -418,7 +418,7 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
           >
             <AlertTriangle className="w-3.5 h-3.5 text-rose-300" />
             <span>Findings</span>
-            <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-rose-950/60 text-rose-200 border border-rose-500/30">
+            <span className="px-1.5 py-0.2 rounded text-xs font-mono bg-rose-950/60 text-rose-200 border border-rose-500/30">
               {associatedFindings.length}
             </span>
           </button>
@@ -433,7 +433,7 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
           >
             <CheckSquare className="w-3.5 h-3.5 text-purple-300" />
             <span>CAPA Records</span>
-            <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-purple-950/60 text-purple-200 border border-purple-500/30">
+            <span className="px-1.5 py-0.2 rounded text-xs font-mono bg-purple-950/60 text-purple-200 border border-purple-500/30">
               {capaRecords.length}
             </span>
           </button>
@@ -451,7 +451,7 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
           </button>
         </div>
 
-        <div className="text-[11px] text-slate-400 font-mono">
+        <div className="text-xs text-slate-400 font-mono">
           ISO 27001 Crosswalk: <strong className="text-sky-300">{requirement.crossFrameworkMappings?.iso27001?.join(', ') || 'Annex A.5.15'}</strong>
         </div>
       </div>
@@ -472,12 +472,12 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 relative z-10">
                     <div className="space-y-1.5">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40">
                           <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
                           Automated Gap Remediation Engine
                         </span>
 
-                        <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                        <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                           gapRecommendation.overallGapBridgeability === 'IMMEDIATE_VAULT_WIN'
                             ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
                             : gapRecommendation.overallGapBridgeability === 'REFRESH_REQUIRED'
@@ -491,7 +491,7 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
                             : '📋 New Collection Required'}
                         </span>
 
-                        <span className="text-[11px] text-slate-400 font-mono">
+                        <span className="text-xs text-slate-400 font-mono">
                           {gapRecommendation.statutoryMandateNote}
                         </span>
                       </div>
@@ -505,13 +505,13 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
                     </div>
 
                     <div className="bg-slate-950/80 border border-indigo-900/60 rounded-lg p-3 text-right shrink-0">
-                      <div className="text-[10px] uppercase font-semibold text-indigo-400 tracking-wider">
+                      <div className="text-xs uppercase font-semibold text-indigo-400 tracking-wider">
                         Projected Readiness Uplift
                       </div>
                       <div className="text-xl font-bold font-mono text-emerald-400 mt-0.5">
                         +{gapRecommendation.topMatch?.projectedReadinessUplift || gapRecommendation.prescribedTemplate.potentialReadinessUplift}%
                       </div>
-                      <div className="text-[10px] text-slate-400">
+                      <div className="text-xs text-slate-400">
                         {requirement.readinessScore}% &rarr;{' '}
                         <span className="text-emerald-300 font-semibold font-mono">
                           {Math.min(
@@ -532,7 +532,7 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
                     <h5 className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
                       <FolderCheck className="w-4 h-4 text-emerald-400" />
                       <span>Matching Artifacts Discovered in EvidenceVault</span>
-                      <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-slate-800 text-slate-300 border border-slate-700">
+                      <span className="px-1.5 py-0.2 rounded text-xs font-mono bg-slate-800 text-slate-300 border border-slate-700">
                         {gapRecommendation.matchedVaultItems.length} candidate{gapRecommendation.matchedVaultItems.length !== 1 ? 's' : ''}
                       </span>
                     </h5>
@@ -551,7 +551,7 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
                       <div className="text-xs font-semibold text-slate-300">
                         No pre-existing EvidenceVault artifacts reached the &ge; 40% correlation threshold
                       </div>
-                      <p className="text-[11px] text-slate-400 max-w-md mx-auto">
+                      <p className="text-xs text-slate-400 max-w-md mx-auto">
                         Scaffold a structured evidence collection request below to notify the responsible department to upload the prescribed audit packet.
                       </p>
                     </div>
@@ -572,7 +572,7 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
                               <div className="space-y-1">
                                 <div className="flex flex-wrap items-center gap-2">
                                   <span
-                                    className={`px-2 py-0.5 rounded text-[10px] font-bold font-mono ${
+                                    className={`px-2 py-0.5 rounded text-xs font-bold font-mono ${
                                       match.confidenceScore >= 80
                                         ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
                                         : match.confidenceScore >= 60
@@ -584,7 +584,7 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
                                   </span>
 
                                   <span
-                                    className={`px-2 py-0.5 rounded text-[10px] font-semibold ${
+                                    className={`px-2 py-0.5 rounded text-xs font-semibold ${
                                       isVerified
                                         ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30'
                                         : 'bg-amber-500/10 text-amber-400 border border-amber-500/30'
@@ -593,7 +593,7 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
                                     {isVerified ? 'Verified Auditor-Grade' : 'Pending Verification'}
                                   </span>
 
-                                  <span className="text-[10px] text-slate-400 font-mono">
+                                  <span className="text-xs text-slate-400 font-mono">
                                     {match.evidence.fileName} &bull; {match.evidence.department}
                                   </span>
                                 </div>
@@ -640,33 +640,33 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
 
                             {/* Correlation Factor Tags */}
                             <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                              <span className="text-[10px] uppercase font-semibold text-slate-500 mr-1">
+                              <span className="text-xs uppercase font-semibold text-slate-500 mr-1">
                                 Correlation Factors:
                               </span>
                               {match.matchingFactors.controlCodeMatch && (
-                                <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                                <span className="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                                   ✓ Control Code Match (+30%)
                                 </span>
                               )}
                               {match.matchingFactors.isoControlMatched && (
-                                <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/20">
+                                <span className="px-2 py-0.5 rounded text-xs font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/20">
                                   ✓ ISO 27001 Crosswalk ({match.matchingFactors.isoControlMatched}) (+25%)
                                 </span>
                               )}
                               {match.matchingFactors.departmentAlignment && (
-                                <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                                <span className="px-2 py-0.5 rounded text-xs font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
                                   ✓ Dept Synergy: {match.evidence.department} (+10%)
                                 </span>
                               )}
                               {match.matchingFactors.verificationStatusBonus > 0 && (
-                                <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+                                <span className="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
                                   ✓ Cryptographically Verified (+{match.matchingFactors.verificationStatusBonus}%)
                                 </span>
                               )}
                               {match.matchingFactors.keywordMatches.map((kw) => (
                                 <span
                                   key={kw}
-                                  className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300 border border-slate-700"
+                                  className="px-1.5 py-0.5 rounded text-xs font-mono bg-slate-800 text-slate-300 border border-slate-700"
                                 >
                                   #{kw}
                                 </span>
@@ -674,7 +674,7 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
                             </div>
 
                             {/* Cryptographic SHA-256 seal info */}
-                            <div className="flex items-center justify-between text-[10px] text-slate-400 pt-2 border-t border-slate-800 font-mono">
+                            <div className="flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-slate-800 font-mono">
                               <span className="truncate max-w-sm">
                                 SHA-256: {match.evidence.sha256Hash || match.evidence.auditHash || 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}
                               </span>
@@ -706,7 +706,7 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/40">
+                        <span className="px-2 py-0.5 rounded text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/40">
                           Prescribed Collection Template
                         </span>
                         <span className="text-xs text-slate-400 font-mono">
@@ -737,10 +737,10 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
                   </p>
 
                   <div className="bg-slate-950/70 p-3 rounded-lg border border-slate-800 space-y-1.5 text-xs">
-                    <div className="text-[11px] font-semibold text-slate-300">
+                    <div className="text-xs font-semibold text-slate-300">
                       Mandatory Safeguards to Validate in Document Excerpt:
                     </div>
-                    <ul className="grid grid-cols-1 md:grid-cols-2 gap-1.5 text-slate-400 text-[11px]">
+                    <ul className="grid grid-cols-1 md:grid-cols-2 gap-1.5 text-slate-400 text-xs">
                       {gapRecommendation.prescribedTemplate.mandatorySafeguards.map((safeguard, idx) => (
                         <li key={idx} className="flex items-start gap-1.5">
                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
@@ -750,7 +750,7 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
                     </ul>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between text-[11px] text-slate-400 pt-1 border-t border-slate-800/80">
+                  <div className="flex flex-wrap items-center justify-between text-xs text-slate-400 pt-1 border-t border-slate-800/80">
                     <span className="font-mono">
                       Suggested File: <strong className="text-slate-200">{gapRecommendation.prescribedTemplate.suggestedFileName}</strong>
                     </span>
@@ -794,7 +794,7 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
                 <strong className="text-white">Evidence Vault Integrity:</strong> Displaying all artifacts linked specifically to{' '}
                 <code className="text-rose-400 font-mono">{requirement.requirementCode}</code>.
               </span>
-              <span className="text-slate-400 font-mono text-[11px]">
+              <span className="text-slate-400 font-mono text-xs">
                 {verifiedEvidence.length} Verified &bull; {pendingEvidence.length} Pending Review
               </span>
             </div>
@@ -839,7 +839,7 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
                         <div className="space-y-1">
                           <div className="flex items-center gap-1.5">
                             <span
-                              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold ${
+                              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold ${
                                 isVerified
                                   ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
                                   : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
@@ -857,10 +857,10 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
                                 </>
                               )}
                             </span>
-                            <span className="text-[10px] text-slate-400 font-mono">v{art.version || '1.0'}</span>
+                            <span className="text-xs text-slate-400 font-mono">v{art.version || '1.0'}</span>
                           </div>
                           <h5 className="text-xs font-bold text-white line-clamp-1">{art.title}</h5>
-                          <p className="text-[11px] text-slate-400 font-mono">
+                          <p className="text-xs text-slate-400 font-mono">
                             {art.fileName} &bull; {art.fileSize || '2.4 MB'} &bull; {art.department || 'Security & Compliance'}
                           </p>
                         </div>
@@ -875,14 +875,14 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
                       </div>
 
                       {art.documentExcerpt && (
-                        <div className="text-[11px] text-slate-300 bg-slate-950/80 p-2 rounded border border-slate-800 italic">
+                        <div className="text-xs text-slate-300 bg-slate-950/80 p-2 rounded border border-slate-800 italic">
                           "{art.documentExcerpt}"
                         </div>
                       )}
 
                       {/* Cryptographic SHA-256 Hash */}
                       <div className="space-y-1">
-                        <div className="flex items-center justify-between text-[10px] text-slate-400">
+                        <div className="flex items-center justify-between text-xs text-slate-400">
                           <span className="flex items-center gap-1 font-mono">
                             <Hash className="w-3 h-3 text-emerald-400" /> SHA-256 Digest Seal
                           </span>
@@ -901,12 +901,12 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
                             )}
                           </button>
                         </div>
-                        <div className="font-mono text-[10px] text-slate-400 bg-slate-950 px-2 py-1 rounded truncate border border-slate-800/80">
+                        <div className="font-mono text-xs text-slate-400 bg-slate-950 px-2 py-1 rounded truncate border border-slate-800/80">
                           {currentHash}
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between text-[10px] text-slate-400 pt-1 border-t border-slate-800/80">
+                      <div className="flex items-center justify-between text-xs text-slate-400 pt-1 border-t border-slate-800/80">
                         <span>Uploaded: {art.uploadedBy || 'System Admin'}</span>
                         <span>Exp: {art.expiryDate || '2027-08-30'}</span>
                       </div>
@@ -927,7 +927,7 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
               <span className="text-slate-300">
                 <strong className="text-white">Audit Non-Conformities:</strong> Traceable gaps identified by internal or external auditors.
               </span>
-              <span className="text-slate-400 font-mono text-[11px]">
+              <span className="text-slate-400 font-mono text-xs">
                 {associatedFindings.length} Total Finding{associatedFindings.length !== 1 ? 's' : ''}
               </span>
             </div>
@@ -954,7 +954,7 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
                           {finding.findingCode}
                         </span>
                         <span
-                          className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                          className={`px-2 py-0.5 rounded text-xs font-bold ${
                             finding.severity === 'Major Non-Conformity'
                               ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
                               : finding.severity === 'Minor Non-Conformity'
@@ -983,7 +983,7 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
                       <p className="text-xs text-slate-300 leading-relaxed">{finding.description}</p>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] pt-1 border-t border-slate-800/80">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs pt-1 border-t border-slate-800/80">
                       <div className="text-slate-400">
                         <span>Source: </span>
                         <strong className="text-slate-200">{finding.source?.replace(/_/g, ' ') || 'Internal Audit'}</strong>
@@ -996,13 +996,13 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
 
                     {finding.rootCauseAnalysis && (
                       <div className="bg-slate-950/80 p-2.5 rounded-lg border border-slate-800 space-y-1 text-xs">
-                        <div className="flex items-center justify-between text-[10px] text-slate-400">
+                        <div className="flex items-center justify-between text-xs text-slate-400">
                           <span className="font-semibold text-slate-300 flex items-center gap-1">
                             <Wrench className="w-3 h-3 text-amber-400" />
                             Root Cause Analysis ({finding.rootCauseAnalysis.methodology || '5-Whys'})
                           </span>
                         </div>
-                        <p className="text-slate-300 text-[11px]">
+                        <p className="text-slate-300 text-xs">
                           {finding.rootCauseAnalysis.rootCauseStatement}
                         </p>
                       </div>
@@ -1023,7 +1023,7 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
               <span className="text-slate-300">
                 <strong className="text-white">CAPA Action Register:</strong> Structured Corrective & Preventive Action plans linked to this requirement ID.
               </span>
-              <span className="text-slate-400 font-mono text-[11px]">
+              <span className="text-slate-400 font-mono text-xs">
                 {capaRecords.length} Active Plan{capaRecords.length !== 1 ? 's' : ''}
               </span>
             </div>
@@ -1053,7 +1053,7 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
                         <span className="text-xs font-semibold text-white">{capa.findingTitle}</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                        <span className="px-2 py-0.5 rounded text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
                           {capa.implementationStatus}
                         </span>
                         <button
@@ -1074,7 +1074,7 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
                           <AlertOctagon className="w-3.5 h-3.5 text-rose-400" />
                           <span>Corrective Action (Containment & Direct Fix):</span>
                         </div>
-                        <p className="text-slate-200 text-[11px] leading-relaxed">
+                        <p className="text-slate-200 text-xs leading-relaxed">
                           {capa.correctiveAction}
                         </p>
                       </div>
@@ -1085,7 +1085,7 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
                           <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
                           <span>Preventive Action (Systemic Governance):</span>
                         </div>
-                        <p className="text-slate-200 text-[11px] leading-relaxed">
+                        <p className="text-slate-200 text-xs leading-relaxed">
                           {capa.preventiveAction}
                         </p>
                       </div>
@@ -1102,14 +1102,14 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
                           <Calendar className="w-3.5 h-3.5 text-slate-400" />
                           <span>Target: <strong className="text-white">{capa.targetDate}</strong></span>
                         </div>
-                        <div className="flex items-center gap-1.5 font-mono text-[11px]">
+                        <div className="flex items-center gap-1.5 font-mono text-xs">
                           <Clock className="w-3.5 h-3.5 text-purple-400" />
                           <span>SLA: <strong className="text-purple-300">Within Regulatory Mandate</strong></span>
                         </div>
                       </div>
 
                       {capa.evidenceRequired && (
-                        <div className="text-[11px] text-slate-400 pt-1 border-t border-slate-800">
+                        <div className="text-xs text-slate-400 pt-1 border-t border-slate-800">
                           <span className="text-slate-300 font-medium">Auditor Closure Requirement: </span>
                           <span>{capa.evidenceRequired}</span>
                         </div>
@@ -1118,14 +1118,14 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
                       {/* If Unified Remediation has Milestones */}
                       {capa.unifiedRemediation?.milestones && capa.unifiedRemediation.milestones.length > 0 && (
                         <div className="pt-2 border-t border-slate-800/60 space-y-1.5">
-                          <span className="text-[10px] uppercase tracking-wider text-slate-400 font-bold block">
+                          <span className="text-xs uppercase tracking-wider text-slate-400 font-bold block">
                             Remediation Milestones:
                           </span>
                           <div className="space-y-1">
                             {capa.unifiedRemediation.milestones.map((m) => (
                               <div
                                 key={m.id}
-                                className="flex items-center justify-between text-[11px] bg-slate-900 px-2.5 py-1 rounded border border-slate-800"
+                                className="flex items-center justify-between text-xs bg-slate-900 px-2.5 py-1 rounded border border-slate-800"
                               >
                                 <span className="flex items-center gap-1.5 text-slate-300">
                                   {m.isCompleted ? (
@@ -1135,7 +1135,7 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
                                   )}
                                   <span>{m.title}</span>
                                 </span>
-                                <span className="text-[10px] text-slate-500 font-mono">{m.targetDate}</span>
+                                <span className="text-xs text-slate-500 font-mono">{m.targetDate}</span>
                               </div>
                             ))}
                           </div>
@@ -1146,7 +1146,7 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
                     {/* Independent Auditor Validation (if logged) */}
                     {capa.independentAuditValidation && (
                       <div className="bg-slate-950/90 border border-slate-800 rounded-lg p-2.5 text-xs space-y-1">
-                        <div className="flex items-center justify-between text-[10px]">
+                        <div className="flex items-center justify-between text-xs">
                           <span className="text-emerald-400 font-bold flex items-center gap-1">
                             <CheckCircle2 className="w-3 h-3" /> Independent Auditor Validation Signed
                           </span>
@@ -1154,7 +1154,7 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
                             {capa.independentAuditValidation.validationDate}
                           </span>
                         </div>
-                        <p className="text-[11px] text-slate-300 italic">
+                        <p className="text-xs text-slate-300 italic">
                           "{capa.independentAuditValidation.auditorObservations || capa.independentAuditValidation.effectivenessConclusion}"
                         </p>
                       </div>
@@ -1172,7 +1172,7 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
         {activeTab === 'GUIDANCE' && (
           <div className="space-y-3 text-xs">
             <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-2">
-              <span className="text-[10px] uppercase font-bold tracking-wider text-rose-400 block">
+              <span className="text-xs uppercase font-bold tracking-wider text-rose-400 block">
                 Official MAS Statutory Statement
               </span>
               <p className="text-slate-200 leading-relaxed font-medium">
@@ -1181,24 +1181,24 @@ export const MASRequirementDrilldownView: React.FC<MASRequirementDrilldownViewPr
             </div>
 
             <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-2">
-              <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block">
+              <span className="text-xs uppercase font-bold tracking-wider text-slate-400 block">
                 MAS Supervisory Intent & Guidance
               </span>
               <p className="text-slate-300 leading-relaxed">
                 {requirement.intentAndGuidance}
               </p>
-              <div className="text-[11px] text-rose-400 font-mono pt-1">
+              <div className="text-xs text-rose-400 font-mono pt-1">
                 Statutory Reference: {requirement.regulatorySourceRef}
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="bg-slate-900 border border-slate-800 rounded-xl p-3.5 space-y-1">
-                <span className="text-[10px] uppercase font-bold text-slate-400 block">Responsible Enterprise Roles:</span>
+                <span className="text-xs uppercase font-bold text-slate-400 block">Responsible Enterprise Roles:</span>
                 <p className="text-slate-200">{requirement.responsibleRoles?.join(', ') || 'Board of Directors, CISO, Head of Technology Risk'}</p>
               </div>
               <div className="bg-slate-900 border border-slate-800 rounded-xl p-3.5 space-y-1">
-                <span className="text-[10px] uppercase font-bold text-slate-400 block">ISO/IEC 27001 Crosswalk:</span>
+                <span className="text-xs uppercase font-bold text-slate-400 block">ISO/IEC 27001 Crosswalk:</span>
                 <p className="text-sky-300 font-mono">{requirement.crossFrameworkMappings?.iso27001?.join(', ') || 'Annex A.5.15 Access Control'}</p>
               </div>
             </div>

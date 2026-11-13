@@ -32,18 +32,18 @@ export const GlobalFooter: React.FC<GlobalFooterProps> = ({
             <span className={isLight ? 'text-slate-900' : 'text-white'}>SKANDA</span>
           </div>
           <span className="text-slate-300 dark:text-slate-700 hidden sm:inline">|</span>
-          <span className="text-[11px] text-slate-500 dark:text-slate-400">
+          <span className="text-xs text-slate-500 dark:text-slate-400">
             Enterprise Continuous GRC & Risk Intelligence
           </span>
           <span className="text-slate-300 dark:text-slate-700 hidden md:inline">·</span>
-          <div className="hidden md:flex items-center space-x-1.5 text-[11px]">
+          <div className="hidden md:flex items-center space-x-1.5 text-xs">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
             <span className="text-emerald-700 dark:text-emerald-400 font-medium">All Engines Operational</span>
           </div>
         </div>
 
         {/* Center / Right: Meaningful Links */}
-        <div className="flex items-center space-x-3 sm:space-x-4 text-[11px] font-medium flex-wrap justify-center">
+        <div className="flex items-center space-x-3 sm:space-x-4 text-xs font-medium flex-wrap justify-center">
           <button
             type="button"
             onClick={() => onOpenHelp?.()}
@@ -91,7 +91,7 @@ export const GlobalFooter: React.FC<GlobalFooterProps> = ({
           <span className="text-slate-300 dark:text-slate-700 hidden lg:inline">|</span>
 
           {/* Version Identifier */}
-          <span className="font-mono text-[10px] px-2 py-0.5 rounded-md border font-semibold tracking-wider shrink-0 bg-slate-100 dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
+          <span className="font-mono text-xs px-2 py-0.5 rounded-md border font-semibold tracking-wider shrink-0 bg-slate-100 dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
             v2026.4.0-enterprise
           </span>
         </div>

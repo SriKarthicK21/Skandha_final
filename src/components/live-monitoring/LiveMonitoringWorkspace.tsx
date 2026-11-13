@@ -109,9 +109,9 @@ function Metric({ label, value, tone = 'neutral', hint }: { label: string; value
           : 'text-[#0F172A] dark:text-[#F8FAFC]';
   return (
     <div className="rounded-xl border border-[#E2E8F0] dark:border-[#273449] bg-white dark:bg-[#111827] px-3 py-2">
-      <p className="text-[11px] font-semibold uppercase tracking-wide text-[#64748B] dark:text-[#94A3B8]">{label}</p>
+      <p className="text-xs font-semibold uppercase tracking-wide text-[#64748B] dark:text-[#94A3B8]">{label}</p>
       <p className={`text-lg font-bold ${toneClass}`}>{value}</p>
-      {hint && <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">{hint}</p>}
+      {hint && <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">{hint}</p>}
     </div>
   );
 }
@@ -308,7 +308,7 @@ export const LiveMonitoringWorkspace: React.FC = () => {
         <div className="flex items-start gap-2 rounded-xl border border-[#FECACA] dark:border-[#991B1B] bg-[#FEF2F2] dark:bg-[#450A0A] px-4 py-3 text-xs text-[#B91C1C] dark:text-[#FCA5A5]">
           <XCircle className="w-4 h-4 mt-0.5 shrink-0" />
           <p className="break-words">{error}</p>
-          <button className="ml-auto text-[11px] underline shrink-0" onClick={() => setError(null)}>
+          <button className="ml-auto text-xs underline shrink-0" onClick={() => setError(null)}>
             dismiss
           </button>
         </div>
@@ -317,7 +317,7 @@ export const LiveMonitoringWorkspace: React.FC = () => {
         <div className="flex items-start gap-2 rounded-xl border border-[#A7F3D0] dark:border-[#065F46] bg-[#ECFDF5] dark:bg-[#052E2B] px-4 py-3 text-xs text-[#047857] dark:text-[#6EE7B7]">
           <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" />
           <p className="break-words">{notice}</p>
-          <button className="ml-auto text-[11px] underline shrink-0" onClick={() => setNotice(null)}>
+          <button className="ml-auto text-xs underline shrink-0" onClick={() => setNotice(null)}>
             dismiss
           </button>
         </div>
@@ -382,14 +382,14 @@ export const LiveMonitoringWorkspace: React.FC = () => {
             <Metric label="Verified recoveries" value={overview.findings.closedVerified} tone="good" />
           </div>
 
-          <div className="flex items-start gap-2 rounded-xl border border-[#E2E8F0] dark:border-[#273449] bg-[#F8FAFC] dark:bg-[#0B1220] px-4 py-3 text-[11px] text-[#475569] dark:text-[#94A3B8]">
+          <div className="flex items-start gap-2 rounded-xl border border-[#E2E8F0] dark:border-[#273449] bg-[#F8FAFC] dark:bg-[#0B1220] px-4 py-3 text-xs text-[#475569] dark:text-[#94A3B8]">
             <History className="w-3.5 h-3.5 mt-0.5 shrink-0" />
             <p>{overview.latencyDisclaimer}</p>
           </div>
 
           <Card>
             <CardHeader icon={Activity} title="Monitoring state semantics" subtitle="How each status is decided — no status is inferred from absent data" />
-            <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px] text-[#475569] dark:text-[#CBD5E1]">
+            <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-[#475569] dark:text-[#CBD5E1]">
               <p><strong>COMPLIANT</strong> — the versioned rule evaluated true against current observed facts.</p>
               <p><strong>NON_COMPLIANT</strong> — the rule evaluated false against current observed facts.</p>
               <p><strong>PARTIALLY_COMPLIANT</strong> — only part of the required condition set is present.</p>
@@ -428,13 +428,13 @@ export const LiveMonitoringWorkspace: React.FC = () => {
                   <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">→</span>
                   <Badge status={statusBadgeType(transition.newStatus)} size="sm">{transition.newStatus}</Badge>
                   <span className="text-xs font-semibold text-[#0F172A] dark:text-[#E2E8F0]">{transition.controlCode}</span>
-                  <span className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">{transition.resourceRef}</span>
-                  <span className="ml-auto text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+                  <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">{transition.resourceRef}</span>
+                  <span className="ml-auto text-xs text-[#64748B] dark:text-[#94A3B8]">
                     {transition.triggerKind.replace(/_/g, ' ')} · {formatWhen(transition.evaluatedAt)}
                   </span>
                 </div>
-                <p className="text-[11px] text-[#475569] dark:text-[#CBD5E1] break-words">{transition.reason}</p>
-                <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+                <p className="text-xs text-[#475569] dark:text-[#CBD5E1] break-words">{transition.reason}</p>
+                <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                   Rule {transition.ruleId}@{transition.ruleVersion}
                   {transition.evidenceId ? ` · evidence ${transition.evidenceId}` : ' · no evidence reference'}
                   {transition.notificationId ? ` · notification ${transition.notificationId}` : ''}
@@ -465,12 +465,12 @@ export const LiveMonitoringWorkspace: React.FC = () => {
                     <span className="text-xs font-semibold text-[#0F172A] dark:text-[#E2E8F0]">{entry.displayName}</span>
                     <Badge status={statusBadgeType(entry.maturityState)} size="sm">{entry.maturityState}</Badge>
                     <Badge status={statusBadgeType(entry.healthState)} size="sm">{entry.healthState}</Badge>
-                    <span className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">{entry.monitoringMode.replace(/_/g, ' ')}</span>
-                    <span className="ml-auto text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+                    <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">{entry.monitoringMode.replace(/_/g, ' ')}</span>
+                    <span className="ml-auto text-xs text-[#64748B] dark:text-[#94A3B8]">
                       last success {formatWhen(entry.lastSuccessfulSyncAt)} · failures {entry.consecutiveFailureCount}
                     </span>
                   </div>
-                  <div className="flex flex-wrap gap-4 text-[11px] text-[#475569] dark:text-[#CBD5E1]">
+                  <div className="flex flex-wrap gap-4 text-xs text-[#475569] dark:text-[#CBD5E1]">
                     <span>received {entry.eventThroughput.received}</span>
                     <span>processed {entry.eventThroughput.processed}</span>
                     <span>duplicates {entry.eventThroughput.duplicatesSuppressed}</span>
@@ -479,10 +479,10 @@ export const LiveMonitoringWorkspace: React.FC = () => {
                     <span>error rate {entry.errorRatePercent}%</span>
                   </div>
                   {entry.lastError && (
-                    <p className="text-[11px] text-[#B91C1C] dark:text-[#FCA5A5] break-words">Last error: {entry.lastError}</p>
+                    <p className="text-xs text-[#B91C1C] dark:text-[#FCA5A5] break-words">Last error: {entry.lastError}</p>
                   )}
                   {entry.staleDataWarnings.length > 0 && (
-                    <div className="text-[11px] text-[#B45309] dark:text-[#FCD34D]">
+                    <div className="text-xs text-[#B45309] dark:text-[#FCD34D]">
                       {entry.staleDataWarnings.map((warning, index) => (
                         <p key={index}>{warning}</p>
                       ))}
@@ -501,7 +501,7 @@ export const LiveMonitoringWorkspace: React.FC = () => {
             />
             <CardContent className="space-y-3">
               <div className="flex flex-wrap items-end gap-2">
-                <label className="text-[11px] text-[#475569] dark:text-[#CBD5E1]">
+                <label className="text-xs text-[#475569] dark:text-[#CBD5E1]">
                   Owner / organisation
                   <input
                     value={githubOwner}
@@ -510,7 +510,7 @@ export const LiveMonitoringWorkspace: React.FC = () => {
                     className="mt-1 block h-9 w-56 rounded-lg border border-[#E2E8F0] dark:border-[#273449] bg-white dark:bg-[#0B1220] px-2 text-xs"
                   />
                 </label>
-                <label className="text-[11px] text-[#475569] dark:text-[#CBD5E1]">
+                <label className="text-xs text-[#475569] dark:text-[#CBD5E1]">
                   Repositories (comma separated)
                   <input
                     value={githubRepos}
@@ -543,13 +543,13 @@ export const LiveMonitoringWorkspace: React.FC = () => {
                 >
                   Run collection
                 </Button>
-                <span className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+                <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                   Credential comes from the server environment (SKANDA_GITHUB_MONITORING_TOKEN); it is never entered here.
                 </span>
               </div>
 
               {lastCollection && (
-                <div className="rounded-xl border border-[#E2E8F0] dark:border-[#273449] px-3 py-2 text-[11px] text-[#475569] dark:text-[#CBD5E1] space-y-1">
+                <div className="rounded-xl border border-[#E2E8F0] dark:border-[#273449] px-3 py-2 text-xs text-[#475569] dark:text-[#CBD5E1] space-y-1">
                   <p>
                     authenticated: {String(lastCollection.authenticated)} · requests {lastCollection.requests.succeeded}/
                     {lastCollection.requests.total} succeeded · latency {lastCollection.latencyMs}ms
@@ -592,18 +592,18 @@ export const LiveMonitoringWorkspace: React.FC = () => {
                   {entry.state.monitoringFailure && (
                     <Badge status={statusBadgeType('DEGRADED')} size="sm">MONITORING FAILURE</Badge>
                   )}
-                  <span className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">{entry.state.resourceRef}</span>
-                  <span className="ml-auto text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+                  <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">{entry.state.resourceRef}</span>
+                  <span className="ml-auto text-xs text-[#64748B] dark:text-[#94A3B8]">
                     last collected {formatWhen(entry.freshness.lastSuccessfulCollectionAt)}
                   </span>
                 </div>
-                <p className="text-[11px] text-[#475569] dark:text-[#CBD5E1]">
+                <p className="text-xs text-[#475569] dark:text-[#CBD5E1]">
                   expected interval {entry.freshness.expectedCollectionIntervalSeconds}s · threshold {entry.freshness.freshnessThresholdSeconds}s ·
                   age {entry.freshness.ageSeconds !== undefined ? `${entry.freshness.ageSeconds}s` : 'no data'} ·
                   last known verdict {entry.state.lastKnownStatus}
                 </p>
                 {entry.state.monitoringFailureReason && (
-                  <p className="text-[11px] text-[#B45309] dark:text-[#FCD34D] break-words">
+                  <p className="text-xs text-[#B45309] dark:text-[#FCD34D] break-words">
                     Monitoring failure ({entry.state.failureKind}): {entry.state.monitoringFailureReason}
                   </p>
                 )}
@@ -638,17 +638,17 @@ export const LiveMonitoringWorkspace: React.FC = () => {
                     <span className="text-xs font-semibold text-[#0F172A] dark:text-[#E2E8F0]">{link.controlCode}</span>
                     <Badge status={statusBadgeType(link.domainFindingStatus)} size="sm">{link.domainFindingStatus.replace(/_/g, ' ')}</Badge>
                     <Badge status={statusBadgeType(link.severity)} size="sm">{link.severity}</Badge>
-                    <span className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">{link.resourceRef}</span>
-                    <span className="ml-auto text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+                    <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">{link.resourceRef}</span>
+                    <span className="ml-auto text-xs text-[#64748B] dark:text-[#94A3B8]">
                       first {formatWhen(link.firstDetectedAt)} · {link.occurrenceCount} observation(s) · reopened {link.reopenedCount}×
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#475569] dark:text-[#CBD5E1]">
+                  <p className="text-xs text-[#475569] dark:text-[#CBD5E1]">
                     Rule {link.ruleId}@{link.ruleVersion} · canonical finding {link.canonicalFindingId} · evidence {link.evidenceIds.length} record(s)
                     {link.verifiedRecoveredAt ? ` · verified recovered ${formatWhen(link.verifiedRecoveredAt)}` : ''}
                   </p>
                   {rule && (
-                    <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+                    <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                       Expected: {rule.expectedCondition}
                       {rule.remediationGuidance ? ` · Remediation: ${rule.remediationGuidance}` : ''}
                     </p>
@@ -688,7 +688,7 @@ export const LiveMonitoringWorkspace: React.FC = () => {
                         value={justificationDraft[link.id] || ''}
                         onChange={event => setJustificationDraft(prev => ({ ...prev, [link.id]: event.target.value }))}
                         placeholder="Audited justification to close without verified recovery"
-                        className="h-8 flex-1 min-w-[240px] rounded-lg border border-[#E2E8F0] dark:border-[#273449] bg-white dark:bg-[#0B1220] px-2 text-[11px]"
+                        className="h-8 flex-1 min-w-[240px] rounded-lg border border-[#E2E8F0] dark:border-[#273449] bg-white dark:bg-[#0B1220] px-2 text-xs"
                       />
                       <Button
                         variant="secondary"
@@ -729,11 +729,11 @@ export const LiveMonitoringWorkspace: React.FC = () => {
                   <Badge status={statusBadgeType(signal.processingStatus === 'PROCESSED' ? 'COMPLIANT' : 'PENDING')} size="sm">
                     {signal.processingStatus}
                   </Badge>
-                  <span className="text-[11px] font-semibold text-[#0F172A] dark:text-[#E2E8F0]">{signal.signalType}</span>
-                  <span className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">{signal.provider} · {signal.resourceRef}</span>
-                  <span className="ml-auto text-[11px] text-[#64748B] dark:text-[#94A3B8]">observed {formatWhen(signal.sourceObservedAt)}</span>
+                  <span className="text-xs font-semibold text-[#0F172A] dark:text-[#E2E8F0]">{signal.signalType}</span>
+                  <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">{signal.provider} · {signal.resourceRef}</span>
+                  <span className="ml-auto text-xs text-[#64748B] dark:text-[#94A3B8]">observed {formatWhen(signal.sourceObservedAt)}</span>
                   {signal.rejectionReason && (
-                    <p className="w-full text-[11px] text-[#B45309] dark:text-[#FCD34D]">Rejected: {signal.rejectionReason}</p>
+                    <p className="w-full text-xs text-[#B45309] dark:text-[#FCD34D]">Rejected: {signal.rejectionReason}</p>
                   )}
                 </div>
               ))}
@@ -752,12 +752,12 @@ export const LiveMonitoringWorkspace: React.FC = () => {
                 <div key={record.id} className="rounded-xl border border-[#E2E8F0] dark:border-[#273449] px-3 py-2 space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge status={statusBadgeType(record.status === 'DEAD_LETTER' ? 'FAILING' : 'COMPLIANT')} size="sm">{record.status}</Badge>
-                    <span className="text-[11px] font-semibold text-[#0F172A] dark:text-[#E2E8F0]">{record.jobType}</span>
-                    <span className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+                    <span className="text-xs font-semibold text-[#0F172A] dark:text-[#E2E8F0]">{record.jobType}</span>
+                    <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                       attempts {record.attemptCount} · dead-lettered {formatWhen(record.deadLetteredAt)}
                     </span>
                     {record.replayAttemptIds.length > 0 && (
-                      <span className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">replayed as {record.replayAttemptIds.join(', ')}</span>
+                      <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">replayed as {record.replayAttemptIds.join(', ')}</span>
                     )}
                     <Button
                       variant="secondary"
@@ -774,7 +774,7 @@ export const LiveMonitoringWorkspace: React.FC = () => {
                       Replay
                     </Button>
                   </div>
-                  <p className="text-[11px] text-[#B91C1C] dark:text-[#FCA5A5] break-words">{record.failureReason}</p>
+                  <p className="text-xs text-[#B91C1C] dark:text-[#FCA5A5] break-words">{record.failureReason}</p>
                 </div>
               ))}
             </CardContent>
@@ -788,7 +788,7 @@ export const LiveMonitoringWorkspace: React.FC = () => {
             />
             <CardContent className="space-y-1.5">
               {rules.map(rule => (
-                <div key={rule.id} className="rounded-lg border border-[#E2E8F0] dark:border-[#273449] px-3 py-1.5 text-[11px]">
+                <div key={rule.id} className="rounded-lg border border-[#E2E8F0] dark:border-[#273449] px-3 py-1.5 text-xs">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-semibold text-[#0F172A] dark:text-[#E2E8F0]">{rule.controlCode}</span>
                     <span className="text-[#475569] dark:text-[#CBD5E1]">{rule.name}</span>
@@ -816,10 +816,10 @@ export const LiveMonitoringWorkspace: React.FC = () => {
           <CardContent className="space-y-1.5">
             {controls.map(state => (
               <div key={state.id} className="flex flex-wrap items-center gap-2 rounded-lg border border-[#E2E8F0] dark:border-[#273449] px-3 py-1.5">
-                <span className="text-[11px] font-semibold text-[#0F172A] dark:text-[#E2E8F0]">{state.controlCode}</span>
+                <span className="text-xs font-semibold text-[#0F172A] dark:text-[#E2E8F0]">{state.controlCode}</span>
                 <Badge status={statusBadgeType(state.status)} size="sm">{state.status}</Badge>
-                <span className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">{state.resourceRef}</span>
-                <span className="ml-auto text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+                <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">{state.resourceRef}</span>
+                <span className="ml-auto text-xs text-[#64748B] dark:text-[#94A3B8]">
                   {state.failureKind.replace(/_/g, ' ')} · last evaluated {formatWhen(state.lastEvaluatedAt)}
                 </span>
               </div>

@@ -52,9 +52,11 @@ export default defineConfig({
     chunkSizeWarningLimit: 2000,
     rollupOptions: {
       output: {
+        // Only icons are grouped by hand. Document exporters (jsPDF, docx, pptx,
+        // html2canvas, jszip) and charts (recharts, d3) are left to automatic
+        // splitting so they load with the screens that use them instead of on
+        // the first page (design audit D-31).
         manualChunks: {
-          'vendor-docs': ['jspdf', 'pptxgenjs', 'html2canvas', 'docx', 'jszip'],
-          'vendor-charts': ['recharts', 'd3'],
           'vendor-icons': ['lucide-react'],
         },
       },

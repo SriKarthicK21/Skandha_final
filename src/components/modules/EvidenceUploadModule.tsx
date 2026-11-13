@@ -341,7 +341,7 @@ export const EvidenceUploadModule: React.FC = () => {
       <div className="p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-900 to-sky-950/40 border border-slate-800 shadow-md">
         <div className="flex items-start justify-between">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800">
+            <span className="text-xs font-bold uppercase tracking-wider text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800">
               Operational Compliance Ingestion
             </span>
             <h1 className="text-xl font-bold text-white mt-1">{t('evidence:uploadEvidence', 'Departmental Evidence Upload & Cryptographic Vault')}</h1>
@@ -405,20 +405,20 @@ export const EvidenceUploadModule: React.FC = () => {
                 'Click or drag real file from your computer to compute SHA-256'
               )}
             </h3>
-            <p className="text-[11px] text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-400 mt-0.5">
               Supports real PDF, PNG, JPG, CSV, JSON, DOCX up to 50MB
             </p>
           </div>
 
           {computedHash && (
-            <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 font-mono text-[11px] text-sky-300 max-w-lg mx-auto truncate">
+            <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 font-mono text-xs text-sky-300 max-w-lg mx-auto truncate">
               <span className="text-slate-500">Live SHA-256: </span>
               {computedHash}
             </div>
           )}
 
           <div className="pt-2" onClick={e => e.stopPropagation()}>
-            <span className="text-[10px] text-slate-500 uppercase tracking-wider block mb-2 font-bold">
+            <span className="text-xs text-slate-500 uppercase tracking-wider block mb-2 font-bold">
               Or Choose Fast Preset Artefact:
             </span>
             <div className="flex flex-wrap justify-center gap-2">
@@ -455,19 +455,19 @@ export const EvidenceUploadModule: React.FC = () => {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-emerald-900/40 pb-3">
                 <div className="space-y-1">
                   <div className="flex items-center space-x-2 flex-wrap gap-y-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-900/60 text-emerald-300 border border-emerald-700/60 flex items-center space-x-1">
+                    <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-900/60 text-emerald-300 border border-emerald-700/60 flex items-center space-x-1">
                       <ShieldCheck className="w-3 h-3 text-emerald-400" />
                       <span>ISO/IEC 27001:2022 Requirement Auto-Tagging</span>
                     </span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">
+                    <span className="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">
                       Evidence Centre Classifier
                     </span>
                     {isoScanResult && (
                       <>
-                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded border ${getIsoCategoryBadgeClasses(isoScanResult.primaryCategory).bg} ${getIsoCategoryBadgeClasses(isoScanResult.primaryCategory).text} ${getIsoCategoryBadgeClasses(isoScanResult.primaryCategory).border}`}>
+                        <span className={`text-xs font-bold px-2 py-0.5 rounded border ${getIsoCategoryBadgeClasses(isoScanResult.primaryCategory).bg} ${getIsoCategoryBadgeClasses(isoScanResult.primaryCategory).text} ${getIsoCategoryBadgeClasses(isoScanResult.primaryCategory).border}`}>
                           {isoScanResult.primaryCategory}
                         </span>
-                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded border ${
+                        <span className={`text-xs font-bold px-2 py-0.5 rounded border ${
                           isoScanResult.overallConfidence === 'HIGH'
                             ? 'bg-emerald-950/60 text-emerald-300 border-emerald-700/60'
                             : 'bg-amber-950/60 text-amber-300 border-amber-700/60'
@@ -480,7 +480,7 @@ export const EvidenceUploadModule: React.FC = () => {
                   <h3 className="text-xs font-bold text-white">
                     Automated ISO Requirement Mapping & Category Classification
                   </h3>
-                  <p className="text-[11px] text-slate-300">
+                  <p className="text-xs text-slate-300">
                     Scans uploaded artifacts against ISO/IEC 27001:2022 ISMS requirements (Clauses 4-10 & Annex A Controls A.5, A.6, A.7, A.8) defined in the Evidence Centre.
                   </p>
                 </div>
@@ -505,7 +505,7 @@ export const EvidenceUploadModule: React.FC = () => {
                   <p className="text-xs font-medium text-slate-200">
                     Scanning artefact against ISO 27001:2022 clauses, Annex A controls, and audit objectives...
                   </p>
-                  <p className="text-[10px] text-slate-400">
+                  <p className="text-xs text-slate-400">
                     Synthesizing category taxonomy (Organizational, People, Physical, Technological) and audit test criteria.
                   </p>
                 </div>
@@ -518,15 +518,15 @@ export const EvidenceUploadModule: React.FC = () => {
                   <div className="p-3.5 rounded-xl bg-slate-950/70 border border-emerald-900/50 text-xs space-y-2">
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2">
                       <div className="flex items-center space-x-2">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                        <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
                           Recommended Primary Category:
                         </span>
-                        <span className={`text-[11px] font-bold px-2 py-0.5 rounded border ${getIsoCategoryBadgeClasses(isoScanResult.primaryCategory).bg} ${getIsoCategoryBadgeClasses(isoScanResult.primaryCategory).text} ${getIsoCategoryBadgeClasses(isoScanResult.primaryCategory).border}`}>
+                        <span className={`text-xs font-bold px-2 py-0.5 rounded border ${getIsoCategoryBadgeClasses(isoScanResult.primaryCategory).bg} ${getIsoCategoryBadgeClasses(isoScanResult.primaryCategory).text} ${getIsoCategoryBadgeClasses(isoScanResult.primaryCategory).border}`}>
                           {isoScanResult.primaryCategory}
                         </span>
                       </div>
                       {isoScanResult.recommendedControlCode && (
-                        <div className="flex items-center space-x-1.5 text-[11px]">
+                        <div className="flex items-center space-x-1.5 text-xs">
                           <span className="text-slate-400">Recommended Control:</span>
                           <span className="font-mono font-bold text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-800/60">
                             {isoScanResult.recommendedControlCode}
@@ -535,7 +535,7 @@ export const EvidenceUploadModule: React.FC = () => {
                       )}
                     </div>
                     {isoScanResult.summary && (
-                      <p className="leading-relaxed text-[11px] text-slate-200">
+                      <p className="leading-relaxed text-xs text-slate-200">
                         {isoScanResult.summary}
                       </p>
                     )}
@@ -548,7 +548,7 @@ export const EvidenceUploadModule: React.FC = () => {
                         <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
                         <span>Mapped ISO 27001 Requirements ({isoScanResult.mappedRequirements?.length || 0})</span>
                       </span>
-                      <span className="text-[10px] text-slate-400">
+                      <span className="text-xs text-slate-400">
                         Select requirements to record in the Evidence Centre ledger
                       </span>
                     </div>
@@ -580,13 +580,13 @@ export const EvidenceUploadModule: React.FC = () => {
                                 />
                                 <div>
                                   <div className="flex items-center space-x-2 flex-wrap gap-y-1">
-                                    <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border bg-sky-950/70 border-sky-700/60 ${standardColor}`}>
+                                    <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded border bg-sky-950/70 border-sky-700/60 ${standardColor}`}>
                                       {req.isoCode}
                                     </span>
                                     <span className="text-xs font-bold text-white">
                                       {req.title || req.requirementTitle || req.isoCode}
                                     </span>
-                                    <span className={`text-[9px] px-1.5 py-0.2 rounded border font-semibold ${catBadges.bg} ${catBadges.text} ${catBadges.border}`}>
+                                    <span className={`text-xs px-1.5 py-0.2 rounded border font-semibold ${catBadges.bg} ${catBadges.text} ${catBadges.border}`}>
                                       {req.category}
                                     </span>
                                   </div>
@@ -601,7 +601,7 @@ export const EvidenceUploadModule: React.FC = () => {
                             </div>
 
                             {/* Testing Procedure & Audit Objective */}
-                            <div className="pl-6 space-y-1 text-[11px]">
+                            <div className="pl-6 space-y-1 text-xs">
                               {req.auditObjective && (
                                 <p className="text-slate-300">
                                   <strong className="text-slate-400">Audit Objective:</strong> {req.auditObjective}
@@ -628,14 +628,14 @@ export const EvidenceUploadModule: React.FC = () => {
                   {isoScanResult.suggestedTags && isoScanResult.suggestedTags.length > 0 && (
                     <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800 space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-bold text-slate-300 flex items-center space-x-1.5">
+                        <span className="text-xs font-bold text-slate-300 flex items-center space-x-1.5">
                           <Tag className="w-3.5 h-3.5 text-emerald-400" />
                           <span>AI-Suggested ISO Requirement Tags:</span>
                         </span>
                         <button
                           type="button"
                           onClick={handleAcceptAllIsoTags}
-                          className="text-[10px] font-bold text-emerald-400 hover:text-emerald-300 underline"
+                          className="text-xs font-bold text-emerald-400 hover:text-emerald-300 underline"
                         >
                           Accept All Suggested ISO Tags
                         </button>
@@ -656,7 +656,7 @@ export const EvidenceUploadModule: React.FC = () => {
                                   setTagsInput(prev => (prev ? `${prev}, ${tagItem}` : tagItem));
                                 }
                               }}
-                              className={`text-[10px] px-2 py-0.5 rounded-lg border flex items-center space-x-1 transition ${
+                              className={`text-xs px-2 py-0.5 rounded-lg border flex items-center space-x-1 transition ${
                                 isAlreadyAdded
                                   ? 'bg-emerald-950/70 text-emerald-300 border-emerald-700/60 font-semibold'
                                   : 'bg-slate-900 text-slate-400 border-slate-700 hover:border-emerald-500 hover:text-emerald-300'
@@ -679,15 +679,15 @@ export const EvidenceUploadModule: React.FC = () => {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-indigo-900/40 pb-3">
                 <div className="space-y-1">
                   <div className="flex items-center space-x-2 flex-wrap gap-y-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-900/60 text-indigo-300 border border-indigo-700/60 flex items-center space-x-1">
+                    <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-900/60 text-indigo-300 border border-indigo-700/60 flex items-center space-x-1">
                       <Scale className="w-3 h-3 text-indigo-400" />
                       <span>DPDP Act 2023 Statutory Auto-Tagging</span>
                     </span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">
+                    <span className="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">
                       Gemini 3.8 Flash Engine
                     </span>
                     {dpdpScanResult && (
-                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded border ${
+                      <span className={`text-xs font-bold px-2 py-0.5 rounded border ${
                         dpdpScanResult.overallConfidence === 'HIGH'
                           ? 'bg-emerald-950/60 text-emerald-300 border-emerald-700/60'
                           : 'bg-amber-950/60 text-amber-300 border-amber-700/60'
@@ -699,7 +699,7 @@ export const EvidenceUploadModule: React.FC = () => {
                   <h3 className="text-xs font-bold text-white">
                     Automated Statutory Clause Mapping & Tag Taxonomy
                   </h3>
-                  <p className="text-[11px] text-slate-300">
+                  <p className="text-xs text-slate-300">
                     Scans uploaded artifacts against the statutory clauses of India's Digital Personal Data Protection Act, 2023 (Sec 4 to 18).
                   </p>
                 </div>
@@ -724,7 +724,7 @@ export const EvidenceUploadModule: React.FC = () => {
                   <p className="text-xs font-medium text-slate-200">
                     Analyzing document against DPDP Act 2023 statutory obligations (Sections 4-18)...
                   </p>
-                  <p className="text-[10px] text-slate-400">
+                  <p className="text-xs text-slate-400">
                     Extracting technical safeguards, parental consent verification, and breach reporting provisions.
                   </p>
                 </div>
@@ -736,10 +736,10 @@ export const EvidenceUploadModule: React.FC = () => {
                   {/* Executive Summary */}
                   {dpdpScanResult.summary && (
                     <div className="p-3 rounded-xl bg-slate-950/70 border border-indigo-950 text-xs text-slate-300 space-y-1">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-400 block">
+                      <span className="text-xs font-bold uppercase tracking-wider text-indigo-400 block">
                         Statutory Compliance Summary:
                       </span>
-                      <p className="leading-relaxed text-[11px] text-slate-200">
+                      <p className="leading-relaxed text-xs text-slate-200">
                         {dpdpScanResult.summary}
                       </p>
                     </div>
@@ -754,11 +754,11 @@ export const EvidenceUploadModule: React.FC = () => {
                           <span className="font-bold text-rose-200">
                             Statutory Exposure Risk: {dpdpScanResult.statutoryPenaltyRisk.riskLevel || 'CRITICAL'}
                           </span>
-                          <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-rose-900/60 text-rose-200 border border-rose-700/60 font-bold">
+                          <span className="text-xs font-mono px-1.5 py-0.2 rounded bg-rose-900/60 text-rose-200 border border-rose-700/60 font-bold">
                             Max Penalty: ₹{dpdpScanResult.statutoryPenaltyRisk.maxExposureCrores || 250} Crores
                           </span>
                         </div>
-                        <p className="text-[11px] text-rose-300/90 leading-relaxed">
+                        <p className="text-xs text-rose-300/90 leading-relaxed">
                           {dpdpScanResult.statutoryPenaltyRisk.description}
                         </p>
                       </div>
@@ -772,7 +772,7 @@ export const EvidenceUploadModule: React.FC = () => {
                         <Scale className="w-3.5 h-3.5 text-sky-400" />
                         <span>Mapped DPDP Statutory Clauses ({dpdpScanResult.mappedClauses?.length || 0})</span>
                       </span>
-                      <span className="text-[10px] text-slate-400">
+                      <span className="text-xs text-slate-400">
                         Select which clauses to record in the evidence ledger
                       </span>
                     </div>
@@ -804,24 +804,24 @@ export const EvidenceUploadModule: React.FC = () => {
                                 />
                                 <div>
                                   <div className="flex items-center space-x-2 flex-wrap gap-y-1">
-                                    <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border ${badgeClasses.bg} ${badgeClasses.text} ${badgeClasses.border}`}>
+                                    <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded border ${badgeClasses.bg} ${badgeClasses.text} ${badgeClasses.border}`}>
                                       {clause.sectionCode}: Section {clause.sectionNumber || clause.sectionCode.replace(/[^\d]/g, '')}
                                     </span>
                                     <span className="text-xs font-bold text-white">
                                       {clause.title || meta?.title}
                                     </span>
                                     {clause.penaltyMaxCrores && clause.penaltyMaxCrores > 0 && (
-                                      <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-rose-950 text-rose-300 border border-rose-800/60 font-semibold">
+                                      <span className="text-xs font-mono px-1.5 py-0.2 rounded bg-rose-950 text-rose-300 border border-rose-800/60 font-semibold">
                                         Max ₹{clause.penaltyMaxCrores} Cr Fine
                                       </span>
                                     )}
                                     {clause.mandatoryForSdf && (
-                                      <span className="text-[9px] px-1.5 py-0.2 rounded bg-purple-950 text-purple-300 border border-purple-800/60 font-semibold">
+                                      <span className="text-xs px-1.5 py-0.2 rounded bg-purple-950 text-purple-300 border border-purple-800/60 font-semibold">
                                         Mandatory SDF
                                       </span>
                                     )}
                                   </div>
-                                  <span className="text-[10px] text-slate-400 block mt-0.5">
+                                  <span className="text-xs text-slate-400 block mt-0.5">
                                     {clause.chapter || meta?.chapter || 'Chapter II: Obligations of Data Fiduciary'}
                                   </span>
                                 </div>
@@ -835,7 +835,7 @@ export const EvidenceUploadModule: React.FC = () => {
                             </div>
 
                             {/* Statutory Legal Rationale */}
-                            <p className="text-[11px] text-slate-300 pl-6 leading-relaxed">
+                            <p className="text-xs text-slate-300 pl-6 leading-relaxed">
                               {clause.rationale}
                             </p>
                           </div>
@@ -848,14 +848,14 @@ export const EvidenceUploadModule: React.FC = () => {
                   {dpdpScanResult.suggestedTags && dpdpScanResult.suggestedTags.length > 0 && (
                     <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800 space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-bold text-slate-300 flex items-center space-x-1.5">
+                        <span className="text-xs font-bold text-slate-300 flex items-center space-x-1.5">
                           <Tag className="w-3.5 h-3.5 text-indigo-400" />
                           <span>AI-Suggested DPDP Compliance Tags:</span>
                         </span>
                         <button
                           type="button"
                           onClick={handleAcceptAllTags}
-                          className="text-[10px] font-bold text-indigo-400 hover:text-indigo-300 underline"
+                          className="text-xs font-bold text-indigo-400 hover:text-indigo-300 underline"
                         >
                           Accept All Suggested Tags
                         </button>
@@ -871,7 +871,7 @@ export const EvidenceUploadModule: React.FC = () => {
                               key={idx}
                               type="button"
                               onClick={() => handleAddSuggestedTag(tagItem)}
-                              className={`text-[10px] px-2 py-0.5 rounded-lg border flex items-center space-x-1 transition ${
+                              className={`text-xs px-2 py-0.5 rounded-lg border flex items-center space-x-1 transition ${
                                 isAlreadyAdded
                                   ? 'bg-indigo-950/70 text-indigo-300 border-indigo-700/60 font-semibold'
                                   : 'bg-slate-800/80 text-slate-300 border-slate-700 hover:bg-slate-700'
@@ -896,7 +896,7 @@ export const EvidenceUploadModule: React.FC = () => {
                   <Sparkles className="w-4 h-4 text-purple-400" />
                   <span className="text-xs font-bold text-white">ISO 27001 Auditor Pre-Ingestion Check</span>
                 </div>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-xs text-slate-400">
                   Verify if this artefact satisfies ISO 27001 auditor requirements before submitting.
                 </p>
               </div>
@@ -921,7 +921,7 @@ export const EvidenceUploadModule: React.FC = () => {
                 <p className="text-slate-300">{aiAuditResult.recommendedAction}</p>
                 <div className="space-y-1">
                   {aiAuditResult.observations?.map((obs: string, idx: number) => (
-                    <div key={idx} className="text-[11px] text-purple-200 flex items-start space-x-1.5">
+                    <div key={idx} className="text-xs text-purple-200 flex items-start space-x-1.5">
                       <span>•</span>
                       <span>{obs}</span>
                     </div>
@@ -1045,9 +1045,9 @@ export const EvidenceUploadModule: React.FC = () => {
               <div>
                 <div className="text-xs font-semibold text-white flex items-center space-x-1.5">
                   <span>Save as Draft</span>
-                  <span className="text-[10px] px-1.5 py-0.2 rounded bg-slate-800 text-slate-400 border border-slate-700">Step 0/2</span>
+                  <span className="text-xs px-1.5 py-0.2 rounded bg-slate-800 text-slate-400 border border-slate-700">Step 0/2</span>
                 </div>
-                <p className="text-[11px] text-slate-400 mt-0.5">
+                <p className="text-xs text-slate-400 mt-0.5">
                   Keep in custodian drafting stage. You can review and submit for formal review later.
                 </p>
               </div>
@@ -1068,9 +1068,9 @@ export const EvidenceUploadModule: React.FC = () => {
               <div>
                 <div className="text-xs font-semibold text-white flex items-center space-x-1.5">
                   <span>Submit for Review</span>
-                  <span className="text-[10px] px-1.5 py-0.2 rounded bg-amber-950 text-amber-300 border border-amber-800/60">Step 1/2</span>
+                  <span className="text-xs px-1.5 py-0.2 rounded bg-amber-950 text-amber-300 border border-amber-800/60">Step 1/2</span>
                 </div>
-                <p className="text-[11px] text-slate-400 mt-0.5">
+                <p className="text-xs text-slate-400 mt-0.5">
                   Directly ingest into the Auditor worklist for formal verification sign-off.
                 </p>
               </div>
@@ -1079,7 +1079,7 @@ export const EvidenceUploadModule: React.FC = () => {
         </div>
 
         <div className="pt-4 border-t border-slate-800 flex items-center justify-between">
-          <div className="text-[11px] text-slate-400 flex items-center space-x-1.5 font-mono">
+          <div className="text-xs text-slate-400 flex items-center space-x-1.5 font-mono">
             <Hash className="w-3.5 h-3.5 text-sky-400" />
             <span>Automatic SHA-256 calculation on ingest</span>
           </div>

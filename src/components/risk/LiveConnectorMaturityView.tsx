@@ -27,7 +27,7 @@ export const LiveConnectorMaturityView: React.FC<LiveConnectorMaturityViewProps>
           <div className="flex items-center gap-2">
             <Activity className="w-5 h-5 text-emerald-400" />
             <h2 className="text-base font-bold text-white">Live Integration Assurance & Connector Maturity Ledger</h2>
-            <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 font-mono">
+            <span className="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 font-mono">
               12-TIER MATURITY LADDER
             </span>
           </div>
@@ -67,13 +67,13 @@ export const LiveConnectorMaturityView: React.FC<LiveConnectorMaturityViewProps>
                   <span className="font-mono text-xs font-bold text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-500/20">
                     {conn.connectorId}
                   </span>
-                  <span className={`px-2 py-0.5 rounded text-[10px] font-bold font-mono border ${maturityBadge}`}>
+                  <span className={`px-2 py-0.5 rounded text-xs font-bold font-mono border ${maturityBadge}`}>
                     {conn.maturityLevel}
                   </span>
                 </div>
 
                 <h3 className="text-sm font-bold text-white mt-1">{conn.name}</h3>
-                <div className="text-[11px] text-slate-400">
+                <div className="text-xs text-slate-400">
                   Provider: <strong className="text-slate-200">{conn.provider}</strong> ({conn.environment})
                 </div>
               </div>
@@ -82,19 +82,19 @@ export const LiveConnectorMaturityView: React.FC<LiveConnectorMaturityViewProps>
               {isLive ? (
                 <div className="grid grid-cols-2 gap-2 text-xs bg-slate-800/40 p-3 rounded-lg border border-slate-700/40">
                   <div>
-                    <span className="text-slate-500 text-[10px] block">Collection Latency</span>
+                    <span className="text-slate-500 text-xs block">Collection Latency</span>
                     <span className="font-mono font-bold text-white text-xs">{conn.collectionLatencyMs} ms</span>
                   </div>
                   <div>
-                    <span className="text-slate-500 text-[10px] block">Data Completeness</span>
+                    <span className="text-slate-500 text-xs block">Data Completeness</span>
                     <span className="font-mono font-bold text-emerald-400 text-xs">{conn.dataCompletenessPercent}%</span>
                   </div>
                   <div>
-                    <span className="text-slate-500 text-[10px] block">Monitored Entities</span>
+                    <span className="text-slate-500 text-xs block">Monitored Entities</span>
                     <span className="font-mono font-bold text-white text-xs">{conn.affectedEntitiesCount} assets</span>
                   </div>
                   <div>
-                    <span className="text-slate-500 text-[10px] block">Risks Updated</span>
+                    <span className="text-slate-500 text-xs block">Risks Updated</span>
                     <span className="font-mono font-bold text-indigo-400 text-xs">{conn.risksUpdatedCount} live</span>
                   </div>
                 </div>
@@ -104,22 +104,22 @@ export const LiveConnectorMaturityView: React.FC<LiveConnectorMaturityViewProps>
                     <AlertTriangle className="w-3.5 h-3.5" />
                     <span>NOT_LIVE_VALIDATED</span>
                   </div>
-                  <p className="text-[10px] text-slate-400">
+                  <p className="text-xs text-slate-400">
                     Connector is in catalog state. Live credentials and telemetry polling are pending configuration.
                   </p>
                 </div>
               )}
 
               {/* LIMITATIONS & LAST SYNC */}
-              <div className="pt-2 border-t border-slate-800 space-y-1 text-[11px] text-slate-400">
+              <div className="pt-2 border-t border-slate-800 space-y-1 text-xs text-slate-400">
                 <div className="flex items-center justify-between">
                   <span>Last Retrieval:</span>
-                  <span className="font-mono text-slate-300 text-[10px]">
+                  <span className="font-mono text-slate-300 text-xs">
                     {conn.lastSuccessfulRetrieval ? new Date(conn.lastSuccessfulRetrieval).toLocaleTimeString() : 'N/A (Unconfigured)'}
                   </span>
                 </div>
                 {conn.knownLimitations && conn.knownLimitations.length > 0 && (
-                  <div className="text-[10px] text-slate-500 italic">
+                  <div className="text-xs text-slate-500 italic">
                     Note: {conn.knownLimitations[0]}
                   </div>
                 )}

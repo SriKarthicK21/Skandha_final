@@ -65,12 +65,12 @@ export const PolicyLanguageSwitcher: React.FC<PolicyLanguageSwitcherProps> = ({
           currentLanguage !== 'en'
             ? 'bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-300 text-blue-900 shadow-2xs hover:border-blue-400'
             : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300'
-        } ${compact ? 'px-2.5 py-1.5 text-[11px]' : 'px-3 py-2'}`}
+        } ${compact ? 'px-2.5 py-1.5 text-xs' : 'px-3 py-2'}`}
         title="Select policy language for distributed global teams"
       >
         <CountryFlag localeCode={activeLang.code} className="w-4.5 h-3 shrink-0" />
         <span className="font-bold">{activeLang.nativeName}</span>
-        <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-mono uppercase">
+        <span className="text-xs px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-mono uppercase">
           {activeLang.code}
         </span>
         {isLoading ? (
@@ -106,7 +106,7 @@ export const PolicyLanguageSwitcher: React.FC<PolicyLanguageSwitcherProps> = ({
               <Globe className="w-4 h-4 text-indigo-600" />
               <span className="text-xs font-bold text-slate-800">Global Team Localization</span>
             </div>
-            <span className="text-[10px] px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 font-semibold">
+            <span className="text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 font-semibold">
               ISO 7.5.3
             </span>
           </div>
@@ -131,12 +131,12 @@ export const PolicyLanguageSwitcher: React.FC<PolicyLanguageSwitcherProps> = ({
                       <div className="text-xs font-semibold flex items-center space-x-1.5">
                         <span>{lang.nativeName}</span>
                         {lang.code === 'en' && (
-                          <span className="text-[10px] px-1.5 py-0.2 rounded bg-slate-200/70 text-slate-700 font-mono">
+                          <span className="text-xs px-1.5 py-0.2 rounded bg-slate-200/70 text-slate-700 font-mono">
                             Master
                           </span>
                         )}
                       </div>
-                      <div className="text-[10px] text-slate-400">
+                      <div className="text-xs text-slate-400">
                         {lang.name} • {lang.region}
                       </div>
                     </div>
@@ -149,7 +149,7 @@ export const PolicyLanguageSwitcher: React.FC<PolicyLanguageSwitcherProps> = ({
             })}
           </div>
 
-          <div className="p-2.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-500">
+          <div className="p-2.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
             <div className="flex items-center space-x-1">
               <Info className="w-3 h-3 text-slate-400" />
               <span>Auto-translates clauses & templates</span>

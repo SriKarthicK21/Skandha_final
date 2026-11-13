@@ -217,11 +217,11 @@ ${scanResult.complianceChecks.filter(c => c.status !== 'PASS').map(c => `- ${c.n
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center space-x-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400 px-2 py-0.5 rounded bg-emerald-950/80 border border-emerald-800 flex items-center space-x-1">
+              <span className="text-xs font-bold uppercase tracking-wider text-emerald-400 px-2 py-0.5 rounded bg-emerald-950/80 border border-emerald-800 flex items-center space-x-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                 <span>Live Continuous Control Monitor (CCM)</span>
               </span>
-              <span className="text-[11px] font-mono text-slate-400">Port 443 TLS & DNS Engine</span>
+              <span className="text-xs font-mono text-slate-400">Port 443 TLS & DNS Engine</span>
             </div>
             <h1 className="text-xl font-bold text-white mt-1.5">Real-Time Security & Cryptography Scanner</h1>
             <p className="text-xs text-slate-300 mt-1 max-w-2xl">
@@ -271,7 +271,7 @@ ${scanResult.complianceChecks.filter(c => c.status !== 'PASS').map(c => `- ${c.n
 
         {/* Presets */}
         <div className="flex flex-wrap items-center gap-2 pt-1">
-          <span className="text-[11px] text-slate-400">Quick Test Targets:</span>
+          <span className="text-xs text-slate-400">Quick Test Targets:</span>
           {quickPresets.map(preset => (
             <button
               key={preset}
@@ -279,7 +279,7 @@ ${scanResult.complianceChecks.filter(c => c.status !== 'PASS').map(c => `- ${c.n
                 setTargetInput(preset);
                 executeLiveScan(preset);
               }}
-              className="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition"
+              className="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition"
             >
               {preset}
             </button>
@@ -319,13 +319,13 @@ ${scanResult.complianceChecks.filter(c => c.status !== 'PASS').map(c => `- ${c.n
                 }`}
               >
                 <span>{scanResult.grade}</span>
-                <span className="text-[10px] font-bold text-slate-400 tracking-wider">GRADE</span>
+                <span className="text-xs font-bold text-slate-400 tracking-wider">GRADE</span>
               </div>
 
               <div>
                 <div className="flex items-center space-x-2">
                   <h2 className="text-lg font-bold text-white font-mono">{scanResult.target}</h2>
-                  <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">
+                  <span className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">
                     {scanResult.latencyMs}ms latency
                   </span>
                 </div>
@@ -382,7 +382,7 @@ ${scanResult.complianceChecks.filter(c => c.status !== 'PASS').map(c => `- ${c.n
                   <Sparkles className="w-4 h-4 text-purple-400" />
                   <h3 className="text-xs font-bold text-white uppercase tracking-wider">Gemini Lead Auditor Assessment</h3>
                 </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-purple-900/80 text-purple-200 border border-purple-700">
+                <span className="text-xs font-bold px-2 py-0.5 rounded bg-purple-900/80 text-purple-200 border border-purple-700">
                   {aiReview.complianceRating}
                 </span>
               </div>
@@ -440,7 +440,7 @@ ${scanResult.complianceChecks.filter(c => c.status !== 'PASS').map(c => `- ${c.n
                   <div className="space-y-1">
                     <div className="flex items-center space-x-2">
                       <span
-                        className={`text-[10px] font-bold px-2 py-0.5 rounded ${
+                        className={`text-xs font-bold px-2 py-0.5 rounded ${
                           chk.status === 'PASS'
                             ? 'bg-emerald-950 text-emerald-400 border border-emerald-800'
                             : chk.status === 'WARN'
@@ -454,7 +454,7 @@ ${scanResult.complianceChecks.filter(c => c.status !== 'PASS').map(c => `- ${c.n
                     </div>
                     <p className="text-xs text-slate-400">{chk.detail}</p>
                     {chk.remediation && (
-                      <div className="text-[11px] text-amber-300 font-mono bg-slate-950/60 p-2 rounded-lg border border-slate-800 mt-1">
+                      <div className="text-xs text-amber-300 font-mono bg-slate-950/60 p-2 rounded-lg border border-slate-800 mt-1">
                         Remediation Directive: {chk.remediation}
                       </div>
                     )}
@@ -462,7 +462,7 @@ ${scanResult.complianceChecks.filter(c => c.status !== 'PASS').map(c => `- ${c.n
 
                   <div className="flex flex-col md:items-end text-xs text-slate-400 space-y-0.5 shrink-0 font-mono">
                     <span className="text-indigo-300 font-bold">{chk.isoControl}</span>
-                    <span className="text-slate-500 text-[10px]">{chk.masClause}</span>
+                    <span className="text-slate-500 text-xs">{chk.masClause}</span>
                   </div>
                 </div>
               ))}
@@ -480,31 +480,31 @@ ${scanResult.complianceChecks.filter(c => c.status !== 'PASS').map(c => `- ${c.n
               {scanResult.tls.valid ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                   <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-                    <span className="text-slate-400 text-[10px] uppercase font-bold">Issuer Authority</span>
+                    <span className="text-slate-400 text-xs uppercase font-bold">Issuer Authority</span>
                     <div className="text-white font-mono font-bold text-sm">
                       {scanResult.tls.issuer?.O || scanResult.tls.issuer?.CN || 'Trusted Root CA'}
                     </div>
-                    <p className="text-slate-400 text-[11px]">Common Name: {scanResult.tls.issuer?.CN || 'N/A'}</p>
+                    <p className="text-slate-400 text-xs">Common Name: {scanResult.tls.issuer?.CN || 'N/A'}</p>
                   </div>
 
                   <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-                    <span className="text-slate-400 text-[10px] uppercase font-bold">Expiration Health</span>
+                    <span className="text-slate-400 text-xs uppercase font-bold">Expiration Health</span>
                     <div className="text-emerald-400 font-mono font-bold text-sm">
                       {scanResult.tls.daysRemaining} Days Remaining
                     </div>
-                    <p className="text-slate-400 text-[11px]">Valid Until: {new Date(scanResult.tls.validTo || '').toLocaleString()}</p>
+                    <p className="text-slate-400 text-xs">Valid Until: {new Date(scanResult.tls.validTo || '').toLocaleString()}</p>
                   </div>
 
                   <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-                    <span className="text-slate-400 text-[10px] uppercase font-bold">Negotiated Protocol</span>
+                    <span className="text-slate-400 text-xs uppercase font-bold">Negotiated Protocol</span>
                     <div className="text-sky-300 font-mono font-bold text-sm">{scanResult.tls.protocol}</div>
-                    <p className="text-slate-400 text-[11px]">Authorized: {scanResult.tls.authorized ? 'YES (Valid Chain)' : 'NO'}</p>
+                    <p className="text-slate-400 text-xs">Authorized: {scanResult.tls.authorized ? 'YES (Valid Chain)' : 'NO'}</p>
                   </div>
 
                   <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-                    <span className="text-slate-400 text-[10px] uppercase font-bold">Cipher Suite</span>
+                    <span className="text-slate-400 text-xs uppercase font-bold">Cipher Suite</span>
                     <div className="text-purple-300 font-mono font-bold text-sm">{scanResult.tls.cipher}</div>
-                    <p className="text-slate-400 text-[11px]">Forward Secrecy Enforced</p>
+                    <p className="text-slate-400 text-xs">Forward Secrecy Enforced</p>
                   </div>
                 </div>
               ) : (
@@ -527,41 +527,41 @@ ${scanResult.complianceChecks.filter(c => c.status !== 'PASS').map(c => `- ${c.n
                 <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-slate-300 font-bold">Strict-Transport-Security (HSTS)</span>
-                    <span className={`text-[10px] px-2 py-0.5 rounded font-bold ${scanResult.headers.hsts?.present ? 'bg-emerald-950 text-emerald-400' : 'bg-rose-950 text-rose-400'}`}>
+                    <span className={`text-xs px-2 py-0.5 rounded font-bold ${scanResult.headers.hsts?.present ? 'bg-emerald-950 text-emerald-400' : 'bg-rose-950 text-rose-400'}`}>
                       {scanResult.headers.hsts?.present ? 'ENFORCED' : 'MISSING'}
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-500 font-mono truncate">{scanResult.headers.hsts?.value || 'None'}</p>
+                  <p className="text-xs text-slate-500 font-mono truncate">{scanResult.headers.hsts?.value || 'None'}</p>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-slate-300 font-bold">Content-Security-Policy (CSP)</span>
-                    <span className={`text-[10px] px-2 py-0.5 rounded font-bold ${scanResult.headers.csp?.present ? 'bg-emerald-950 text-emerald-400' : 'bg-amber-950 text-amber-400'}`}>
+                    <span className={`text-xs px-2 py-0.5 rounded font-bold ${scanResult.headers.csp?.present ? 'bg-emerald-950 text-emerald-400' : 'bg-amber-950 text-amber-400'}`}>
                       {scanResult.headers.csp?.present ? 'ACTIVE' : 'MISSING'}
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-500 font-mono truncate">{scanResult.headers.csp?.value || 'None'}</p>
+                  <p className="text-xs text-slate-500 font-mono truncate">{scanResult.headers.csp?.value || 'None'}</p>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-slate-300 font-bold">X-Frame-Options (Clickjacking Guard)</span>
-                    <span className={`text-[10px] px-2 py-0.5 rounded font-bold ${scanResult.headers.xfo?.present ? 'bg-emerald-950 text-emerald-400' : 'bg-slate-800 text-slate-400'}`}>
+                    <span className={`text-xs px-2 py-0.5 rounded font-bold ${scanResult.headers.xfo?.present ? 'bg-emerald-950 text-emerald-400' : 'bg-slate-800 text-slate-400'}`}>
                       {scanResult.headers.xfo?.present ? 'PROTECTED' : 'NOT SET'}
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-500 font-mono">{scanResult.headers.xfo?.value || 'None'}</p>
+                  <p className="text-xs text-slate-500 font-mono">{scanResult.headers.xfo?.value || 'None'}</p>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-slate-300 font-bold">X-Content-Type-Options (MIME Sniff)</span>
-                    <span className={`text-[10px] px-2 py-0.5 rounded font-bold ${scanResult.headers.xcto?.present ? 'bg-emerald-950 text-emerald-400' : 'bg-slate-800 text-slate-400'}`}>
+                    <span className={`text-xs px-2 py-0.5 rounded font-bold ${scanResult.headers.xcto?.present ? 'bg-emerald-950 text-emerald-400' : 'bg-slate-800 text-slate-400'}`}>
                       {scanResult.headers.xcto?.present ? 'nosniff' : 'NOT SET'}
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-500 font-mono">{scanResult.headers.xcto?.value || 'None'}</p>
+                  <p className="text-xs text-slate-500 font-mono">{scanResult.headers.xcto?.value || 'None'}</p>
                 </div>
               </div>
             </div>
@@ -577,19 +577,19 @@ ${scanResult.complianceChecks.filter(c => c.status !== 'PASS').map(c => `- ${c.n
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                 <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-                  <span className="text-slate-400 text-[10px] uppercase font-bold">DMARC (RFC 7489)</span>
+                  <span className="text-slate-400 text-xs uppercase font-bold">DMARC (RFC 7489)</span>
                   <div className="text-white font-mono font-bold text-sm">
                     {scanResult.dns.hasDmarc ? 'Configured (v=DMARC1)' : 'Missing Record'}
                   </div>
-                  <p className="text-slate-400 text-[11px] font-mono break-all">{scanResult.dns.dmarcRecord || 'No _dmarc TXT record found.'}</p>
+                  <p className="text-slate-400 text-xs font-mono break-all">{scanResult.dns.dmarcRecord || 'No _dmarc TXT record found.'}</p>
                 </div>
 
                 <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-                  <span className="text-slate-400 text-[10px] uppercase font-bold">SPF Record</span>
+                  <span className="text-slate-400 text-xs uppercase font-bold">SPF Record</span>
                   <div className="text-white font-mono font-bold text-sm">
                     {scanResult.dns.hasSpf ? 'Configured (v=spf1)' : 'No SPF Found'}
                   </div>
-                  <p className="text-slate-400 text-[11px] font-mono break-all">{scanResult.dns.spfRecord || 'No SPF TXT record found.'}</p>
+                  <p className="text-slate-400 text-xs font-mono break-all">{scanResult.dns.spfRecord || 'No SPF TXT record found.'}</p>
                 </div>
               </div>
             </div>

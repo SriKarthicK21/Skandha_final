@@ -104,7 +104,7 @@ export const Phase4MoUExecution: React.FC<Props> = ({ onComplete, onBack }) => {
       <div className="p-6 rounded-2xl bg-white dark:bg-gradient-to-r dark:from-slate-800 dark:to-slate-900 border border-slate-200 dark:border-slate-700 shadow-xs">
         <div className="flex items-start justify-between">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400 px-2 py-0.5 rounded bg-sky-50 dark:bg-sky-950/80 border border-sky-200 dark:border-sky-800">
+            <span className="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400 px-2 py-0.5 rounded bg-sky-50 dark:bg-sky-950/80 border border-sky-200 dark:border-sky-800">
               Phase 4 of 4 — Final Milestone
             </span>
             <h2 className="text-xl font-bold text-slate-900 dark:text-white mt-2">
@@ -138,17 +138,17 @@ export const Phase4MoUExecution: React.FC<Props> = ({ onComplete, onBack }) => {
 
           <div className="p-4 rounded-xl bg-slate-900/90 border border-emerald-800/40 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
             <div>
-              <div className="text-slate-400 text-[10px] uppercase">Authorized Signatory</div>
+              <div className="text-slate-400 text-xs uppercase">Authorized Signatory</div>
               <div className="font-bold text-white mt-0.5">{currentTenant?.mou.signatoryName}</div>
-              <div className="text-slate-400 text-[11px]">{currentTenant?.mou.signatoryRole}</div>
-              <div className="text-sky-400 text-[11px]">{currentTenant?.mou.signatoryEmail}</div>
+              <div className="text-slate-400 text-xs">{currentTenant?.mou.signatoryRole}</div>
+              <div className="text-sky-400 text-xs">{currentTenant?.mou.signatoryEmail}</div>
             </div>
 
             <div>
-              <div className="text-slate-400 text-[10px] uppercase">Execution Timestamp & IP</div>
+              <div className="text-slate-400 text-xs uppercase">Execution Timestamp & IP</div>
               <div className="text-slate-200 mt-0.5">{formatDateTime(currentTenant?.mou.timestamp)}</div>
-              <div className="text-slate-400 text-[11px]">IP Gateway: {currentTenant?.mou.ipAddress}</div>
-              <div className="text-emerald-400 text-[10px] truncate mt-1">
+              <div className="text-slate-400 text-xs">IP Gateway: {currentTenant?.mou.ipAddress}</div>
+              <div className="text-emerald-400 text-xs truncate mt-1">
                 SHA-256: {currentTenant?.mou.documentHash}
               </div>
             </div>
@@ -191,7 +191,7 @@ export const Phase4MoUExecution: React.FC<Props> = ({ onComplete, onBack }) => {
               MEMORANDUM OF UNDERSTANDING FOR COMPLIANCE AUDIT & MANAGEMENT SYSTEM GOVERNANCE
             </h3>
           </div>
-          <span className="text-[11px] px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800">
+          <span className="text-xs px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800">
             Version 2026.1
           </span>
         </div>
@@ -236,7 +236,7 @@ export const Phase4MoUExecution: React.FC<Props> = ({ onComplete, onBack }) => {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <label className="block text-[11px] font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-300 mb-1">
                   Signatory Full Name <span className="text-rose-400">*</span>
                 </label>
                 <input
@@ -250,7 +250,7 @@ export const Phase4MoUExecution: React.FC<Props> = ({ onComplete, onBack }) => {
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-300 mb-1">
                   Corporate Role / Board Title <span className="text-rose-400">*</span>
                 </label>
                 <input
@@ -264,7 +264,7 @@ export const Phase4MoUExecution: React.FC<Props> = ({ onComplete, onBack }) => {
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-300 mb-1">
                   Corporate Email <span className="text-rose-400">*</span>
                 </label>
                 <input

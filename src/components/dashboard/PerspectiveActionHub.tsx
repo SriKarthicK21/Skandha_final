@@ -188,7 +188,7 @@ export const PerspectiveActionHub: React.FC<PerspectiveActionHubProps> = ({
                     <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                       CISO Security Posture & Executive Command
                     </h3>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300">
+                    <span className="px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300">
                       Security Executive
                     </span>
                   </div>
@@ -233,13 +233,13 @@ export const PerspectiveActionHub: React.FC<PerspectiveActionHubProps> = ({
                 className="p-3 rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/50 dark:bg-rose-950/20 text-left hover:border-rose-400 transition cursor-pointer group"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-rose-700 dark:text-rose-300">Critical Risks</span>
+                  <span className="text-xs font-semibold text-rose-700 dark:text-rose-300">Critical Risks</span>
                   <Flame className="w-3.5 h-3.5 text-rose-600 group-hover:scale-110 transition-transform" />
                 </div>
                 <div className="text-xl font-bold font-mono text-rose-900 dark:text-rose-100 mt-1">
                   {criticalRisksCount}
                 </div>
-                <div className="text-[10px] text-rose-600/80 dark:text-rose-400/80 mt-0.5 flex items-center space-x-0.5">
+                <div className="text-xs text-rose-600/80 dark:text-rose-400/80 mt-0.5 flex items-center space-x-0.5">
                   <span>Open Triage</span>
                   <ChevronRight className="w-2.5 h-2.5" />
                 </div>
@@ -251,13 +251,13 @@ export const PerspectiveActionHub: React.FC<PerspectiveActionHubProps> = ({
                 className="p-3 rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/50 dark:bg-amber-950/20 text-left hover:border-amber-400 transition cursor-pointer group"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-amber-700 dark:text-amber-300">High Risks</span>
+                  <span className="text-xs font-semibold text-amber-700 dark:text-amber-300">High Risks</span>
                   <AlertTriangle className="w-3.5 h-3.5 text-amber-600 group-hover:scale-110 transition-transform" />
                 </div>
                 <div className="text-xl font-bold font-mono text-amber-900 dark:text-amber-100 mt-1">
                   {highRisksCount}
                 </div>
-                <div className="text-[10px] text-amber-600/80 dark:text-amber-400/80 mt-0.5 flex items-center space-x-0.5">
+                <div className="text-xs text-amber-600/80 dark:text-amber-400/80 mt-0.5 flex items-center space-x-0.5">
                   <span>Under Mitigation</span>
                   <ChevronRight className="w-2.5 h-2.5" />
                 </div>
@@ -269,14 +269,14 @@ export const PerspectiveActionHub: React.FC<PerspectiveActionHubProps> = ({
                 className="p-3 rounded-xl border border-sky-200 dark:border-sky-900/60 bg-sky-50/50 dark:bg-sky-950/20 text-left hover:border-sky-400 transition cursor-pointer group"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-sky-700 dark:text-sky-300">Control Health</span>
+                  <span className="text-xs font-semibold text-sky-700 dark:text-sky-300">Control Health</span>
                   <ShieldCheck className="w-3.5 h-3.5 text-sky-600 group-hover:scale-110 transition-transform" />
                 </div>
-                <div className="text-xl font-bold font-mono text-sky-900 dark:text-sky-100 mt-1">
-                  95.2%
+                <div className="text-xl font-bold text-sky-900 dark:text-sky-100 mt-1">
+                  Not measured
                 </div>
-                <div className="text-[10px] text-sky-600/80 dark:text-sky-400/80 mt-0.5 flex items-center space-x-0.5">
-                  <span>Tested Effective</span>
+                <div className="text-xs text-sky-700 dark:text-sky-300 mt-0.5 flex items-center space-x-0.5">
+                  <span>No control test results yet</span>
                   <ChevronRight className="w-2.5 h-2.5" />
                 </div>
               </button>
@@ -287,13 +287,13 @@ export const PerspectiveActionHub: React.FC<PerspectiveActionHubProps> = ({
                 className="p-3 rounded-xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/50 dark:bg-emerald-950/20 text-left hover:border-emerald-400 transition cursor-pointer group"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">Evidence Fresh</span>
+                  <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-300">Evidence Fresh</span>
                   <FolderCheck className="w-3.5 h-3.5 text-emerald-600 group-hover:scale-110 transition-transform" />
                 </div>
                 <div className="text-xl font-bold font-mono text-emerald-900 dark:text-emerald-100 mt-1">
                   {evidenceCoveragePct}%
                 </div>
-                <div className="text-[10px] text-emerald-600/80 dark:text-emerald-400/80 mt-0.5 flex items-center space-x-0.5">
+                <div className="text-xs text-emerald-600/80 dark:text-emerald-400/80 mt-0.5 flex items-center space-x-0.5">
                   <span>{verifiedEvidenceCount} Verified Files</span>
                   <ChevronRight className="w-2.5 h-2.5" />
                 </div>
@@ -305,13 +305,13 @@ export const PerspectiveActionHub: React.FC<PerspectiveActionHubProps> = ({
                 className="p-3 rounded-xl border border-purple-200 dark:border-purple-900/60 bg-purple-50/50 dark:bg-purple-950/20 text-left hover:border-purple-400 transition cursor-pointer group"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-purple-700 dark:text-purple-300">Overdue CAPAs</span>
+                  <span className="text-xs font-semibold text-purple-700 dark:text-purple-300">Overdue CAPAs</span>
                   <Wrench className="w-3.5 h-3.5 text-purple-600 group-hover:scale-110 transition-transform" />
                 </div>
                 <div className="text-xl font-bold font-mono text-purple-900 dark:text-purple-100 mt-1">
                   {overdueCapasCount}
                 </div>
-                <div className="text-[10px] text-purple-600/80 dark:text-purple-400/80 mt-0.5 flex items-center space-x-0.5">
+                <div className="text-xs text-purple-600/80 dark:text-purple-400/80 mt-0.5 flex items-center space-x-0.5">
                   <span>Remediation Desk</span>
                   <ChevronRight className="w-2.5 h-2.5" />
                 </div>
@@ -323,14 +323,14 @@ export const PerspectiveActionHub: React.FC<PerspectiveActionHubProps> = ({
                 className="p-3 rounded-xl border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/50 dark:bg-indigo-950/20 text-left hover:border-indigo-400 transition cursor-pointer group"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-indigo-700 dark:text-indigo-300">Audit Readiness</span>
+                  <span className="text-xs font-semibold text-indigo-700 dark:text-indigo-300">Audit Readiness</span>
                   <Award className="w-3.5 h-3.5 text-indigo-600 group-hover:scale-110 transition-transform" />
                 </div>
                 <div className="text-xl font-bold font-mono text-indigo-900 dark:text-indigo-100 mt-1">
-                  {currentTenant?.readinessScore ? `${currentTenant.readinessScore.toFixed(0)}%` : '96%'}
+                  {currentTenant?.readinessScore ? `${currentTenant.readinessScore.toFixed(0)}%` : 'Not assessed'}
                 </div>
-                <div className="text-[10px] text-indigo-600/80 dark:text-indigo-400/80 mt-0.5 flex items-center space-x-0.5">
-                  <span>Stage 1 & 2 Ready</span>
+                <div className="text-xs text-indigo-600/80 dark:text-indigo-400/80 mt-0.5 flex items-center space-x-0.5">
+                  <span>Open the readiness checklist</span>
                   <ChevronRight className="w-2.5 h-2.5" />
                 </div>
               </button>
@@ -343,7 +343,7 @@ export const PerspectiveActionHub: React.FC<PerspectiveActionHubProps> = ({
                   <Sparkles className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                   <span>CISO Priority Decision Queue (Next Best Actions)</span>
                 </span>
-                <span className="text-[11px] text-slate-400 font-mono">Autonomous GRC Sentry</span>
+                <span className="text-xs text-slate-400 font-mono">Autonomous GRC Sentry</span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -351,15 +351,15 @@ export const PerspectiveActionHub: React.FC<PerspectiveActionHubProps> = ({
                 <div className="p-3 rounded-xl border border-rose-200 dark:border-rose-900/50 bg-white/90 dark:bg-slate-900/90 flex flex-col justify-between shadow-2xs">
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 dark:bg-rose-900/60 dark:text-rose-300">
+                      <span className="text-xs font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 dark:bg-rose-900/60 dark:text-rose-300">
                         CRITICAL • RSK-014
                       </span>
-                      <span className="text-[10px] font-mono text-rose-600 font-bold">SLA: 18h</span>
+                      <span className="text-xs font-mono text-rose-600 font-bold">SLA: 18h</span>
                     </div>
                     <h4 className="text-xs font-bold text-slate-900 dark:text-white mt-2 line-clamp-2">
                       Review & Mitigate IAM Privileged Access Residual Risk
                     </h4>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
                       Quarterly administrative credential review exceeded 90-day validity limit on AWS Prod VPC.
                     </p>
                   </div>
@@ -379,15 +379,15 @@ export const PerspectiveActionHub: React.FC<PerspectiveActionHubProps> = ({
                 <div className="p-3 rounded-xl border border-indigo-200 dark:border-indigo-900/50 bg-white/90 dark:bg-slate-900/90 flex flex-col justify-between shadow-2xs">
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300">
+                      <span className="text-xs font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300">
                         SCOPE • SCP-001
                       </span>
-                      <span className="text-[10px] font-mono text-indigo-600 font-bold">Human CISO Sign-Off</span>
+                      <span className="text-xs font-mono text-indigo-600 font-bold">Human CISO Sign-Off</span>
                     </div>
                     <h4 className="text-xs font-bold text-slate-900 dark:text-white mt-2 line-clamp-2">
                       Approve ISO 27001 ISMS Scope & Boundary Declaration
                     </h4>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
                       AI draft synthesized across 5 business units and 14 cloud applications ready for digital sign-off.
                     </p>
                   </div>
@@ -407,15 +407,15 @@ export const PerspectiveActionHub: React.FC<PerspectiveActionHubProps> = ({
                 <div className="p-3 rounded-xl border border-amber-200 dark:border-amber-900/50 bg-white/90 dark:bg-slate-900/90 flex flex-col justify-between shadow-2xs">
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 dark:bg-amber-900/60 dark:text-amber-300">
+                      <span className="text-xs font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 dark:bg-amber-900/60 dark:text-amber-300">
                         TESTING • CTRL-088
                       </span>
-                      <span className="text-[10px] font-mono text-amber-600 font-bold">Failed</span>
+                      <span className="text-xs font-mono text-amber-600 font-bold">Failed</span>
                     </div>
                     <h4 className="text-xs font-bold text-slate-900 dark:text-white mt-2 line-clamp-2">
                       Review Failed Control: A.8.24 Database Cryptography
                     </h4>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
                       PostgreSQL RDS read-replica unencrypted key attachment breached MAS Cyber Hygiene baseline.
                     </p>
                   </div>
@@ -435,15 +435,15 @@ export const PerspectiveActionHub: React.FC<PerspectiveActionHubProps> = ({
                 <div className="p-3 rounded-xl border border-emerald-200 dark:border-emerald-900/50 bg-white/90 dark:bg-slate-900/90 flex flex-col justify-between shadow-2xs">
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300">
+                      <span className="text-xs font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300">
                         AUDIT • GATE-02
                       </span>
-                      <span className="text-[10px] font-mono text-emerald-600 font-bold">Stage 2 Ready</span>
+                      <span className="text-xs font-mono text-emerald-600 font-bold">Stage 2 Ready</span>
                     </div>
                     <h4 className="text-xs font-bold text-slate-900 dark:text-white mt-2 line-clamp-2">
                       Verify Stage-2 External Audit Dossier & Workpaper Binder
                     </h4>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
                       93/93 Annex A controls and 100% cryptographic SHA-256 evidence manifest locked for registrar.
                     </p>
                   </div>
@@ -485,7 +485,7 @@ export const PerspectiveActionHub: React.FC<PerspectiveActionHubProps> = ({
                     <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                       Operational GRC Execution & Control Testing Hub
                     </h3>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300">
+                    <span className="px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300">
                       Operational Execution
                     </span>
                   </div>
@@ -528,9 +528,9 @@ export const PerspectiveActionHub: React.FC<PerspectiveActionHubProps> = ({
                 onClick={() => handleAction('governance', { tab: 'org_scope', filters: { unassigned: true } })}
                 className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 text-left hover:border-indigo-400 transition cursor-pointer"
               >
-                <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Unassigned Req</span>
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Unassigned Req</span>
                 <div className="text-lg font-bold font-mono text-slate-900 dark:text-white mt-0.5">3</div>
-                <span className="text-[9px] text-amber-600 font-medium">Needs Owner</span>
+                <span className="text-xs text-amber-600 font-medium">Needs Owner</span>
               </button>
 
               <button
@@ -538,9 +538,9 @@ export const PerspectiveActionHub: React.FC<PerspectiveActionHubProps> = ({
                 onClick={() => handleAction('controls_evidence', { tab: 'controls' })}
                 className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 text-left hover:border-indigo-400 transition cursor-pointer"
               >
-                <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Total Controls</span>
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Controls</span>
                 <div className="text-lg font-bold font-mono text-slate-900 dark:text-white mt-0.5">{tenantControls.length || 93}</div>
-                <span className="text-[9px] text-emerald-600 font-medium">Annex A + AIMS</span>
+                <span className="text-xs text-emerald-600 font-medium">Annex A + AIMS</span>
               </button>
 
               <button
@@ -548,9 +548,9 @@ export const PerspectiveActionHub: React.FC<PerspectiveActionHubProps> = ({
                 onClick={() => handleAction('control_testing', { filters: { status: 'failed' } })}
                 className="p-2.5 rounded-xl border border-rose-200 dark:border-rose-900/50 bg-rose-50/40 dark:bg-rose-950/20 text-left hover:border-rose-400 transition cursor-pointer"
               >
-                <span className="text-[10px] font-semibold text-rose-700 dark:text-rose-300">Failed Controls</span>
+                <span className="text-xs font-semibold text-rose-700 dark:text-rose-300">Failed Controls</span>
                 <div className="text-lg font-bold font-mono text-rose-900 dark:text-rose-100 mt-0.5">{failedControlsCount || 4}</div>
-                <span className="text-[9px] text-rose-600 font-medium">Action Required</span>
+                <span className="text-xs text-rose-600 font-medium">Action Required</span>
               </button>
 
               <button
@@ -558,9 +558,9 @@ export const PerspectiveActionHub: React.FC<PerspectiveActionHubProps> = ({
                 onClick={() => handleAction('controls_evidence', { tab: 'evidence', filters: { status: 'missing' } })}
                 className="p-2.5 rounded-xl border border-amber-200 dark:border-amber-900/50 bg-amber-50/40 dark:bg-amber-950/20 text-left hover:border-amber-400 transition cursor-pointer"
               >
-                <span className="text-[10px] font-semibold text-amber-700 dark:text-amber-300">Missing Evidence</span>
+                <span className="text-xs font-semibold text-amber-700 dark:text-amber-300">Missing Evidence</span>
                 <div className="text-lg font-bold font-mono text-amber-900 dark:text-amber-100 mt-0.5">{missingEvidenceCount || 6}</div>
-                <span className="text-[9px] text-amber-600 font-medium">Intake Queue</span>
+                <span className="text-xs text-amber-600 font-medium">Intake Queue</span>
               </button>
 
               <button
@@ -568,9 +568,9 @@ export const PerspectiveActionHub: React.FC<PerspectiveActionHubProps> = ({
                 onClick={() => handleAction('compliance', { tab: 'gap_assessment' })}
                 className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 text-left hover:border-indigo-400 transition cursor-pointer"
               >
-                <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Assessments</span>
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Assessments</span>
                 <div className="text-lg font-bold font-mono text-slate-900 dark:text-white mt-0.5">8 In-Flight</div>
-                <span className="text-[9px] text-sky-600 font-medium">Active Cycle</span>
+                <span className="text-xs text-sky-600 font-medium">Active Cycle</span>
               </button>
 
               <button
@@ -578,9 +578,9 @@ export const PerspectiveActionHub: React.FC<PerspectiveActionHubProps> = ({
                 onClick={() => handleAction('audit_assurance', { tab: 'remediation', filters: { status: 'overdue' } })}
                 className="p-2.5 rounded-xl border border-purple-200 dark:border-purple-900/50 bg-purple-50/40 dark:bg-purple-950/20 text-left hover:border-purple-400 transition cursor-pointer"
               >
-                <span className="text-[10px] font-semibold text-purple-700 dark:text-purple-300">Active CAPAs</span>
+                <span className="text-xs font-semibold text-purple-700 dark:text-purple-300">Active CAPAs</span>
                 <div className="text-lg font-bold font-mono text-purple-900 dark:text-purple-100 mt-0.5">{overdueCapasCount || 2}</div>
-                <span className="text-[9px] text-purple-600 font-medium">Target SLA</span>
+                <span className="text-xs text-purple-600 font-medium">Target SLA</span>
               </button>
 
               <button
@@ -588,9 +588,9 @@ export const PerspectiveActionHub: React.FC<PerspectiveActionHubProps> = ({
                 onClick={() => handleAction('exceptions')}
                 className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 text-left hover:border-indigo-400 transition cursor-pointer"
               >
-                <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Exceptions</span>
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Exceptions</span>
                 <div className="text-lg font-bold font-mono text-slate-900 dark:text-white mt-0.5">3 Waivers</div>
-                <span className="text-[9px] text-slate-500 font-medium">Valid 90d</span>
+                <span className="text-xs text-slate-500 font-medium">Valid 90d</span>
               </button>
 
               <button
@@ -598,9 +598,9 @@ export const PerspectiveActionHub: React.FC<PerspectiveActionHubProps> = ({
                 onClick={() => handleAction('my_work', { tab: 'tasks' })}
                 className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 text-left hover:border-indigo-400 transition cursor-pointer"
               >
-                <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Workflows</span>
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Workflows</span>
                 <div className="text-lg font-bold font-mono text-slate-900 dark:text-white mt-0.5">{activeWorkflowsCount || 12}</div>
-                <span className="text-[9px] text-emerald-600 font-medium">Assigned</span>
+                <span className="text-xs text-emerald-600 font-medium">Assigned</span>
               </button>
             </div>
 
@@ -609,7 +609,7 @@ export const PerspectiveActionHub: React.FC<PerspectiveActionHubProps> = ({
               <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 flex items-center justify-between">
                 <div>
                   <div className="text-xs font-bold text-slate-900 dark:text-white">{missingEvidenceCount || 6} Evidence Items Missing</div>
-                  <div className="text-[11px] text-slate-500">Intake SLA breached</div>
+                  <div className="text-xs text-slate-500">Intake SLA breached</div>
                 </div>
                 <button
                   type="button"
@@ -623,7 +623,7 @@ export const PerspectiveActionHub: React.FC<PerspectiveActionHubProps> = ({
               <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 flex items-center justify-between">
                 <div>
                   <div className="text-xs font-bold text-slate-900 dark:text-white">{failedControlsCount || 4} Controls Failed Testing</div>
-                  <div className="text-[11px] text-slate-500">Requires remediation</div>
+                  <div className="text-xs text-slate-500">Requires remediation</div>
                 </div>
                 <button
                   type="button"
@@ -637,7 +637,7 @@ export const PerspectiveActionHub: React.FC<PerspectiveActionHubProps> = ({
               <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 flex items-center justify-between">
                 <div>
                   <div className="text-xs font-bold text-slate-900 dark:text-white">{overdueCapasCount || 2} CAPAs Overdue</div>
-                  <div className="text-[11px] text-slate-500">Root-cause verification</div>
+                  <div className="text-xs text-slate-500">Root-cause verification</div>
                 </div>
                 <button
                   type="button"
@@ -651,7 +651,7 @@ export const PerspectiveActionHub: React.FC<PerspectiveActionHubProps> = ({
               <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 flex items-center justify-between">
                 <div>
                   <div className="text-xs font-bold text-slate-900 dark:text-white">3 Requirements Unassigned</div>
-                  <div className="text-[11px] text-slate-500">Governance boundary</div>
+                  <div className="text-xs text-slate-500">Governance boundary</div>
                 </div>
                 <button
                   type="button"
@@ -687,7 +687,7 @@ export const PerspectiveActionHub: React.FC<PerspectiveActionHubProps> = ({
                     <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                       Lead Auditor Clean Room & Assurance Manifest
                     </h3>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300">
+                    <span className="px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300">
                       Audit & Assurance
                     </span>
                   </div>
@@ -727,39 +727,39 @@ export const PerspectiveActionHub: React.FC<PerspectiveActionHubProps> = ({
             {/* Auditor Metric Cards */}
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
               <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90">
-                <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Engagement</span>
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Engagement</span>
                 <div className="text-sm font-bold font-mono text-slate-900 dark:text-white mt-1">AUD-2026-Q1</div>
-                <div className="text-[10px] text-indigo-600 font-semibold mt-0.5">ISO 27001 Stage 2</div>
+                <div className="text-xs text-indigo-600 font-semibold mt-0.5">ISO 27001 Stage 2</div>
               </div>
 
               <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90">
-                <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Evidence Integrity</span>
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Evidence Integrity</span>
                 <div className="text-xl font-bold font-mono text-emerald-600 dark:text-emerald-400 mt-1">{evidenceCoveragePct}%</div>
-                <div className="text-[10px] text-slate-500 mt-0.5">SHA-256 Attested</div>
+                <div className="text-xs text-slate-500 mt-0.5">SHA-256 Attested</div>
               </div>
 
               <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90">
-                <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Controls Tested</span>
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Controls Tested</span>
                 <div className="text-xl font-bold font-mono text-slate-900 dark:text-white mt-1">72 / 93</div>
-                <div className="text-[10px] text-sky-600 font-semibold mt-0.5">77% Sampled</div>
+                <div className="text-xs text-sky-600 font-semibold mt-0.5">77% Sampled</div>
               </div>
 
               <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90">
-                <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Failed Tests</span>
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Failed Tests</span>
                 <div className="text-xl font-bold font-mono text-amber-600 dark:text-amber-400 mt-1">4 Deficiencies</div>
-                <div className="text-[10px] text-amber-600 font-semibold mt-0.5">Inquiry Open</div>
+                <div className="text-xs text-amber-600 font-semibold mt-0.5">Inquiry Open</div>
               </div>
 
               <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90">
-                <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Open Findings</span>
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Open Findings</span>
                 <div className="text-xl font-bold font-mono text-rose-600 dark:text-rose-400 mt-1">{openFindingsCount} NCs</div>
-                <div className="text-[10px] text-rose-600 font-semibold mt-0.5">0 Major • {openFindingsCount} Minor</div>
+                <div className="text-xs text-rose-600 font-semibold mt-0.5">0 Major • {openFindingsCount} Minor</div>
               </div>
 
               <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90">
-                <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Overdue CAPAs</span>
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Overdue CAPAs</span>
                 <div className="text-xl font-bold font-mono text-purple-600 dark:text-purple-400 mt-1">{overdueCapasCount}</div>
-                <div className="text-[10px] text-purple-600 font-semibold mt-0.5">Verification Pending</div>
+                <div className="text-xs text-purple-600 font-semibold mt-0.5">Verification Pending</div>
               </div>
             </div>
 
@@ -827,7 +827,7 @@ export const PerspectiveActionHub: React.FC<PerspectiveActionHubProps> = ({
                     <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                       Board of Directors & Audit Committee Governance
                     </h3>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300">
+                    <span className="px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300">
                       Governance & Board
                     </span>
                   </div>
@@ -866,39 +866,39 @@ export const PerspectiveActionHub: React.FC<PerspectiveActionHubProps> = ({
             {/* Board High-Level Outcome Metrics */}
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
               <div className="p-3 rounded-xl border border-rose-200 dark:border-rose-900/50 bg-rose-50/40 dark:bg-rose-950/20">
-                <span className="text-[11px] font-semibold text-rose-700 dark:text-rose-300">Enterprise Critical Risk</span>
+                <span className="text-xs font-semibold text-rose-700 dark:text-rose-300">Enterprise Critical Risk</span>
                 <div className="text-xl font-bold font-mono text-rose-900 dark:text-rose-100 mt-1">{criticalRisksCount}</div>
-                <div className="text-[10px] text-rose-600 font-medium mt-0.5">Within RAS Ceiling</div>
+                <div className="text-xs text-rose-600 font-medium mt-0.5">Within RAS Ceiling</div>
               </div>
 
               <div className="p-3 rounded-xl border border-amber-200 dark:border-amber-900/50 bg-amber-50/40 dark:bg-amber-950/20">
-                <span className="text-[11px] font-semibold text-amber-700 dark:text-amber-300">High Residual Risks</span>
+                <span className="text-xs font-semibold text-amber-700 dark:text-amber-300">High Residual Risks</span>
                 <div className="text-xl font-bold font-mono text-amber-900 dark:text-amber-100 mt-1">{highRisksCount}</div>
-                <div className="text-[10px] text-amber-600 font-medium mt-0.5">Treatment Active</div>
+                <div className="text-xs text-amber-600 font-medium mt-0.5">Treatment Active</div>
               </div>
 
               <div className="p-3 rounded-xl border border-emerald-200 dark:border-emerald-900/50 bg-emerald-50/40 dark:bg-emerald-950/20">
-                <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">Risk Appetite (RAS)</span>
+                <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-300">Risk Appetite (RAS)</span>
                 <div className="text-xl font-bold font-mono text-emerald-900 dark:text-emerald-100 mt-1">0 Breaches</div>
-                <div className="text-[10px] text-emerald-600 font-medium mt-0.5">100% Tolerance Adherence</div>
+                <div className="text-xs text-emerald-600 font-medium mt-0.5">100% Tolerance Adherence</div>
               </div>
 
               <div className="p-3 rounded-xl border border-sky-200 dark:border-sky-900/50 bg-sky-50/40 dark:bg-sky-950/20">
-                <span className="text-[11px] font-semibold text-sky-700 dark:text-sky-300">Regulatory Readiness</span>
+                <span className="text-xs font-semibold text-sky-700 dark:text-sky-300">Regulatory Readiness</span>
                 <div className="text-xl font-bold font-mono text-sky-900 dark:text-sky-100 mt-1">94.8%</div>
-                <div className="text-[10px] text-sky-600 font-medium mt-0.5">Strong Assurance Index</div>
+                <div className="text-xs text-sky-600 font-medium mt-0.5">Strong Assurance Index</div>
               </div>
 
               <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90">
-                <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Open Audit Findings</span>
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Open Audit Findings</span>
                 <div className="text-xl font-bold font-mono text-slate-900 dark:text-white mt-1">{openFindingsCount}</div>
-                <div className="text-[10px] text-slate-500 font-medium mt-0.5">0 Material Deficiencies</div>
+                <div className="text-xs text-slate-500 font-medium mt-0.5">0 Material Deficiencies</div>
               </div>
 
               <div className="p-3 rounded-xl border border-purple-200 dark:border-purple-900/50 bg-purple-50/40 dark:bg-purple-950/20">
-                <span className="text-[11px] font-semibold text-purple-700 dark:text-purple-300">CAPA Overdue</span>
+                <span className="text-xs font-semibold text-purple-700 dark:text-purple-300">CAPA Overdue</span>
                 <div className="text-xl font-bold font-mono text-purple-900 dark:text-purple-100 mt-1">{overdueCapasCount}</div>
-                <div className="text-[10px] text-purple-600 font-medium mt-0.5">Target SLA 14d</div>
+                <div className="text-xs text-purple-600 font-medium mt-0.5">Target SLA 14d</div>
               </div>
             </div>
 
@@ -951,7 +951,7 @@ export const PerspectiveActionHub: React.FC<PerspectiveActionHubProps> = ({
                     <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                       Data Protection Officer (DPO) & Privacy Governance
                     </h3>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300">
+                    <span className="px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300">
                       Privacy & DPDPA
                     </span>
                   </div>
@@ -994,9 +994,9 @@ export const PerspectiveActionHub: React.FC<PerspectiveActionHubProps> = ({
                 onClick={() => handleAction('third_party_assets', { tab: 'data_info' })}
                 className="p-3 rounded-xl border border-amber-200 dark:border-amber-900/50 bg-amber-50/40 dark:bg-amber-950/20 text-left hover:border-amber-400 transition cursor-pointer"
               >
-                <span className="text-[11px] font-semibold text-amber-700 dark:text-amber-300">PII Assets</span>
+                <span className="text-xs font-semibold text-amber-700 dark:text-amber-300">PII Assets</span>
                 <div className="text-xl font-bold font-mono text-amber-900 dark:text-amber-100 mt-1">128</div>
-                <div className="text-[10px] text-amber-600 font-medium mt-0.5">Catalogued & Mapped</div>
+                <div className="text-xs text-amber-600 font-medium mt-0.5">Catalogued & Mapped</div>
               </button>
 
               <button
@@ -1004,9 +1004,9 @@ export const PerspectiveActionHub: React.FC<PerspectiveActionHubProps> = ({
                 onClick={() => handleAction('risk', { tab: 'register', filters: { category: 'PRIVACY' } })}
                 className="p-3 rounded-xl border border-rose-200 dark:border-rose-900/50 bg-rose-50/40 dark:bg-rose-950/20 text-left hover:border-rose-400 transition cursor-pointer"
               >
-                <span className="text-[11px] font-semibold text-rose-700 dark:text-rose-300">High Privacy Risks</span>
+                <span className="text-xs font-semibold text-rose-700 dark:text-rose-300">High Privacy Risks</span>
                 <div className="text-xl font-bold font-mono text-rose-900 dark:text-rose-100 mt-1">4</div>
-                <div className="text-[10px] text-rose-600 font-medium mt-0.5">DPIA Assessment Needed</div>
+                <div className="text-xs text-rose-600 font-medium mt-0.5">DPIA Assessment Needed</div>
               </button>
 
               <button
@@ -1014,9 +1014,9 @@ export const PerspectiveActionHub: React.FC<PerspectiveActionHubProps> = ({
                 onClick={() => handleAction('dpdp_compliance', { tab: 'data_flow' })}
                 className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 text-left hover:border-indigo-400 transition cursor-pointer"
               >
-                <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Processing Activities</span>
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Processing Activities</span>
                 <div className="text-xl font-bold font-mono text-slate-900 dark:text-white mt-1">37</div>
-                <div className="text-[10px] text-emerald-600 font-medium mt-0.5">RoPA Formally Documented</div>
+                <div className="text-xs text-emerald-600 font-medium mt-0.5">RoPA Formally Documented</div>
               </button>
 
               <button
@@ -1024,9 +1024,9 @@ export const PerspectiveActionHub: React.FC<PerspectiveActionHubProps> = ({
                 onClick={() => handleAction('third_party_assets', { tab: 'vendors', filters: { pii: true } })}
                 className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 text-left hover:border-indigo-400 transition cursor-pointer"
               >
-                <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">3rd Parties with PII</span>
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">3rd Parties with PII</span>
                 <div className="text-xl font-bold font-mono text-slate-900 dark:text-white mt-1">16</div>
-                <div className="text-[10px] text-sky-600 font-medium mt-0.5">DPA Bound & Audited</div>
+                <div className="text-xs text-sky-600 font-medium mt-0.5">DPA Bound & Audited</div>
               </button>
 
               <button
@@ -1034,9 +1034,9 @@ export const PerspectiveActionHub: React.FC<PerspectiveActionHubProps> = ({
                 onClick={() => handleAction('dpdp_compliance', { tab: 'retention' })}
                 className="p-3 rounded-xl border border-purple-200 dark:border-purple-900/50 bg-purple-50/40 dark:bg-purple-950/20 text-left hover:border-purple-400 transition cursor-pointer"
               >
-                <span className="text-[11px] font-semibold text-purple-700 dark:text-purple-300">Retention Exceptions</span>
+                <span className="text-xs font-semibold text-purple-700 dark:text-purple-300">Retention Exceptions</span>
                 <div className="text-xl font-bold font-mono text-purple-900 dark:text-purple-100 mt-1">5</div>
-                <div className="text-[10px] text-purple-600 font-medium mt-0.5">Purge Schedule Pending</div>
+                <div className="text-xs text-purple-600 font-medium mt-0.5">Purge Schedule Pending</div>
               </button>
             </div>
 

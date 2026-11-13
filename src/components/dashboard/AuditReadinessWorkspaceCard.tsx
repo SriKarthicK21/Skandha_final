@@ -59,7 +59,7 @@ export const AuditReadinessWorkspaceCard: React.FC<AuditReadinessWorkspaceCardPr
                 <FileCheck2 className="w-4 h-4 text-sky-500" />
                 <span>Audit Readiness & Evidence Vault</span>
               </h3>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+              <span className="text-xs font-mono px-2 py-0.5 rounded-full font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
                 SHA-256 Sealed
               </span>
               <MetricInfoTooltip
@@ -89,15 +89,15 @@ export const AuditReadinessWorkspaceCard: React.FC<AuditReadinessWorkspaceCardPr
         {/* Cryptographic Vault Status Bar */}
         <div className="grid grid-cols-3 gap-2 mt-4 text-center">
           <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-            <span className="text-[10px] uppercase font-bold text-slate-400 block font-mono">Workpapers</span>
+            <span className="text-xs uppercase font-bold text-slate-400 block font-mono">Workpapers</span>
             <span className="text-xl font-black font-mono text-slate-900 dark:text-white">{verifiedCount} files</span>
           </div>
           <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-            <span className="text-[10px] uppercase font-bold text-slate-400 block font-mono">Hash Check</span>
+            <span className="text-xs uppercase font-bold text-slate-400 block font-mono">Hash Check</span>
             <span className="text-xl font-black font-mono text-emerald-600 dark:text-emerald-400">{hashCheckRate}% valid</span>
           </div>
           <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-            <span className="text-[10px] uppercase font-bold text-slate-400 block font-mono">Freshness</span>
+            <span className="text-xs uppercase font-bold text-slate-400 block font-mono">Freshness</span>
             <span className="text-xl font-black font-mono text-sky-600 dark:text-sky-400">&lt; 90 days</span>
           </div>
         </div>
@@ -113,9 +113,9 @@ export const AuditReadinessWorkspaceCard: React.FC<AuditReadinessWorkspaceCardPr
                 <FolderOpen className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
                 <span className="font-semibold text-slate-800 dark:text-slate-200">{pkg.name}</span>
               </div>
-              <div className="flex items-center space-x-2 font-mono text-[11px]">
+              <div className="flex items-center space-x-2 font-mono text-xs">
                 <span className="text-slate-400">{pkg.verified}/{pkg.count}</span>
-                <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                <span className="px-1.5 py-0.5 rounded text-xs font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                   {pkg.status}
                 </span>
               </div>
@@ -126,7 +126,7 @@ export const AuditReadinessWorkspaceCard: React.FC<AuditReadinessWorkspaceCardPr
 
       {/* Footer */}
       <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
-        <span className="text-slate-500 dark:text-slate-400 font-mono text-[11px] flex items-center space-x-1">
+        <span className="text-slate-500 dark:text-slate-400 font-mono text-xs flex items-center space-x-1">
           <Lock className="w-3 h-3 text-emerald-500" />
           <span>Ledger: <strong>SHA-256 Merkle Certified</strong></span>
         </span>

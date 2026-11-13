@@ -665,7 +665,7 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
 
           <div>
             <div className="flex items-center space-x-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 px-2 py-0.5 rounded bg-emerald-950/80 border border-emerald-800 flex items-center space-x-1">
+              <span className="text-xs font-bold uppercase tracking-wider text-emerald-400 px-2 py-0.5 rounded bg-emerald-950/80 border border-emerald-800 flex items-center space-x-1">
                 <SlidersHorizontal className="w-3 h-3 mr-1 inline" />
                 Interactive Report Customizer & Preview
               </span>
@@ -745,30 +745,30 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
                 <Sparkles className="w-3.5 h-3.5 text-amber-400" />
                 <span>Executive Report Presets</span>
               </span>
-              <span className="text-[10px] text-slate-500">1-Click Tailoring</span>
+              <span className="text-xs text-slate-500">1-Click Tailoring</span>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
               <button
                 onClick={() => applyPreset('executive')}
-                className="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-950/60 hover:border-sky-700/60 text-slate-300 hover:text-sky-300 border border-slate-700/80 text-[11px] font-semibold transition cursor-pointer text-center"
+                className="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-950/60 hover:border-sky-700/60 text-slate-300 hover:text-sky-300 border border-slate-700/80 text-xs font-semibold transition cursor-pointer text-center"
               >
                 Executive
               </button>
               <button
                 onClick={() => applyPreset('technical')}
-                className="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-950/60 hover:border-emerald-700/60 text-slate-300 hover:text-emerald-300 border border-slate-700/80 text-[11px] font-semibold transition cursor-pointer text-center"
+                className="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-950/60 hover:border-emerald-700/60 text-slate-300 hover:text-emerald-300 border border-slate-700/80 text-xs font-semibold transition cursor-pointer text-center"
               >
                 CAPA Only
               </button>
               <button
                 onClick={() => applyPreset('governance')}
-                className="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-950/60 hover:border-indigo-700/60 text-slate-300 hover:text-indigo-300 border border-slate-700/80 text-[11px] font-semibold transition cursor-pointer text-center"
+                className="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-950/60 hover:border-indigo-700/60 text-slate-300 hover:text-indigo-300 border border-slate-700/80 text-xs font-semibold transition cursor-pointer text-center"
               >
                 Governance
               </button>
               <button
                 onClick={() => applyPreset('full')}
-                className="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-purple-950/60 hover:border-purple-700/60 text-slate-300 hover:text-purple-300 border border-slate-700/80 text-[11px] font-semibold transition cursor-pointer text-center"
+                className="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-purple-950/60 hover:border-purple-700/60 text-slate-300 hover:text-purple-300 border border-slate-700/80 text-xs font-semibold transition cursor-pointer text-center"
               >
                 Full Dossier
               </button>
@@ -825,7 +825,7 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
               <div className="flex items-center justify-between border-b border-slate-800 pb-2">
                 <div>
                   <h3 className="text-xs font-bold text-white uppercase tracking-wider">Report Section Toggles</h3>
-                  <p className="text-[11px] text-slate-400">Toggle visibility of specific findings & summary sections</p>
+                  <p className="text-xs text-slate-400">Toggle visibility of specific findings & summary sections</p>
                 </div>
                 <button
                   onClick={() =>
@@ -840,7 +840,7 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
                       includeAuditSeal: true
                     })
                   }
-                  className="text-[10px] text-sky-400 hover:text-sky-300 font-semibold cursor-pointer"
+                  className="text-xs text-sky-400 hover:text-sky-300 font-semibold cursor-pointer"
                 >
                   Enable All
                 </button>
@@ -860,7 +860,7 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
                     <ShieldCheck className={`w-4 h-4 ${sections.includeExecutiveSummary ? 'text-sky-400' : 'text-slate-500'}`} />
                     <div>
                       <div className="text-xs font-semibold">Executive Opinion & Attestation</div>
-                      <div className="text-[10.5px] text-slate-400">Formal audit conclusion & executive scope</div>
+                      <div className="text-xs text-slate-400">Formal audit conclusion & executive scope</div>
                     </div>
                   </div>
                   {sections.includeExecutiveSummary ? (
@@ -883,7 +883,7 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
                     <Award className={`w-4 h-4 ${sections.includeKpiMetrics ? 'text-sky-400' : 'text-slate-500'}`} />
                     <div>
                       <div className="text-xs font-semibold">Key Assurance KPI Metrics</div>
-                      <div className="text-[10.5px] text-slate-400">Total findings, major NCs, and resolution health rate</div>
+                      <div className="text-xs text-slate-400">Total findings, major NCs, and resolution health rate</div>
                     </div>
                   </div>
                   {sections.includeKpiMetrics ? (
@@ -906,7 +906,7 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
                     <Building className={`w-4 h-4 ${sections.includeDepartmentBreakdown ? 'text-sky-400' : 'text-slate-500'}`} />
                     <div>
                       <div className="text-xs font-semibold">Departmental Risk Concentration</div>
-                      <div className="text-[10.5px] text-slate-400">Non-conformity breakdown by business unit</div>
+                      <div className="text-xs text-slate-400">Non-conformity breakdown by business unit</div>
                     </div>
                   </div>
                   {sections.includeDepartmentBreakdown ? (
@@ -929,7 +929,7 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
                     <Layers className={`w-4 h-4 ${sections.includeRootCauseTaxonomy ? 'text-sky-400' : 'text-slate-500'}`} />
                     <div>
                       <div className="text-xs font-semibold">5-Whys Root Cause Taxonomy</div>
-                      <div className="text-[10.5px] text-slate-400">Technical, procedural, training, and vendor failure synthesis</div>
+                      <div className="text-xs text-slate-400">Technical, procedural, training, and vendor failure synthesis</div>
                     </div>
                   </div>
                   {sections.includeRootCauseTaxonomy ? (
@@ -952,7 +952,7 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
                     <FileText className={`w-4 h-4 ${sections.includeDetailedFindings ? 'text-sky-400' : 'text-slate-500'}`} />
                     <div>
                       <div className="text-xs font-semibold">Detailed Findings Register & CAPA</div>
-                      <div className="text-[10.5px] text-slate-400">Full traceable non-conformity cards (Pages 2+)</div>
+                      <div className="text-xs text-slate-400">Full traceable non-conformity cards (Pages 2+)</div>
                     </div>
                   </div>
                   {sections.includeDetailedFindings ? (
@@ -975,7 +975,7 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
                     <Users className={`w-4 h-4 ${sections.includeSignatories ? 'text-sky-400' : 'text-slate-500'}`} />
                     <div>
                       <div className="text-xs font-semibold">Executive Governance Sign-Offs</div>
-                      <div className="text-[10.5px] text-slate-400">Lead Auditor, CISO, CRO, and Board signatures</div>
+                      <div className="text-xs text-slate-400">Lead Auditor, CISO, CRO, and Board signatures</div>
                     </div>
                   </div>
                   {sections.includeSignatories ? (
@@ -998,7 +998,7 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
                     <Lock className={`w-4 h-4 ${sections.includeAuditSeal ? 'text-sky-400' : 'text-slate-500'}`} />
                     <div>
                       <div className="text-xs font-semibold">Cryptographic SHA-256 Audit Seal</div>
-                      <div className="text-[10.5px] text-slate-400">Verifiable tamper-evident digest strip</div>
+                      <div className="text-xs text-slate-400">Verifiable tamper-evident digest strip</div>
                     </div>
                   </div>
                   {sections.includeAuditSeal ? (
@@ -1016,12 +1016,12 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
             <div className="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-sm space-y-4">
               <div className="border-b border-slate-800 pb-2">
                 <h3 className="text-xs font-bold text-white uppercase tracking-wider">Audit Criteria Filters</h3>
-                <p className="text-[11px] text-slate-400">Filter candidate findings by framework, severity, and lifecycle</p>
+                <p className="text-xs text-slate-400">Filter candidate findings by framework, severity, and lifecycle</p>
               </div>
 
               {/* Audit Frameworks */}
               <div className="space-y-2">
-                <label className="text-[11px] font-bold text-slate-300 uppercase tracking-wider">
+                <label className="text-xs font-bold text-slate-300 uppercase tracking-wider">
                   Audit Criteria Frameworks
                 </label>
                 <div className="flex flex-wrap gap-1.5">
@@ -1052,7 +1052,7 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
 
               {/* Severity Criteria */}
               <div className="space-y-2">
-                <label className="text-[11px] font-bold text-slate-300 uppercase tracking-wider">
+                <label className="text-xs font-bold text-slate-300 uppercase tracking-wider">
                   Finding Severity Filter
                 </label>
                 <div className="grid grid-cols-2 gap-1.5">
@@ -1087,7 +1087,7 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
 
               {/* Status Filter */}
               <div className="space-y-2">
-                <label className="text-[11px] font-bold text-slate-300 uppercase tracking-wider">
+                <label className="text-xs font-bold text-slate-300 uppercase tracking-wider">
                   Lifecycle Status Filter
                 </label>
                 <div className="grid grid-cols-3 gap-1 bg-slate-950/80 p-1 rounded-xl border border-slate-800">
@@ -1131,20 +1131,20 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
               <div className="flex items-center justify-between border-b border-slate-800 pb-2">
                 <div>
                   <h3 className="text-xs font-bold text-white uppercase tracking-wider">Granular Findings Inclusion</h3>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-xs text-slate-400">
                     {finalIncludedFindings.length} of {findings.length} findings selected for report
                   </p>
                 </div>
                 <div className="flex items-center space-x-1">
                   <button
                     onClick={selectAllFindings}
-                    className="text-[10.5px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold cursor-pointer"
+                    className="text-xs px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold cursor-pointer"
                   >
                     Select All
                   </button>
                   <button
                     onClick={deselectAllFindings}
-                    className="text-[10.5px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold cursor-pointer"
+                    className="text-xs px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold cursor-pointer"
                   >
                     Clear
                   </button>
@@ -1164,7 +1164,7 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
               </div>
 
               {/* Quick Filter Buttons */}
-              <div className="flex items-center space-x-1 overflow-x-auto pb-1 text-[10.5px]">
+              <div className="flex items-center space-x-1 overflow-x-auto pb-1 text-xs">
                 <button
                   onClick={selectOnlyMajorNCs}
                   className="px-2 py-0.5 rounded bg-rose-950/40 text-rose-300 border border-rose-900/60 hover:bg-rose-900/40 transition cursor-pointer whitespace-nowrap"
@@ -1207,9 +1207,9 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
 
                         <div className="flex-1 min-w-0 space-y-0.5">
                           <div className="flex items-center justify-between gap-1">
-                            <span className="font-mono text-[11px] font-bold text-sky-400">{f.findingCode}</span>
+                            <span className="font-mono text-xs font-bold text-sky-400">{f.findingCode}</span>
                             <span
-                              className={`text-[9.5px] font-semibold px-1.5 py-0.2 rounded border ${
+                              className={`text-xs font-semibold px-1.5 py-0.2 rounded border ${
                                 f.severity === 'Major Non-Conformity'
                                   ? 'bg-rose-950/80 text-rose-300 border-rose-800'
                                   : f.severity === 'Minor Non-Conformity'
@@ -1223,7 +1223,7 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
 
                           <div className="text-xs font-semibold text-slate-200 truncate">{f.title}</div>
 
-                          <div className="flex items-center space-x-2 text-[10px] text-slate-400">
+                          <div className="flex items-center space-x-2 text-xs text-slate-400">
                             <span>{f.clauseOrControl}</span>
                             <span>•</span>
                             <span className="truncate">{f.department}</span>
@@ -1242,11 +1242,11 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
             <div className="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-sm space-y-3">
               <div className="border-b border-slate-800 pb-2">
                 <h3 className="text-xs font-bold text-white uppercase tracking-wider">Report Metadata & Lens</h3>
-                <p className="text-[11px] text-slate-400">Fine-tune title, cycle, classification and audience</p>
+                <p className="text-xs text-slate-400">Fine-tune title, cycle, classification and audience</p>
               </div>
 
               <div className="space-y-2">
-                <label className="text-[11px] font-bold text-slate-300">Target Stakeholder Lens</label>
+                <label className="text-xs font-bold text-slate-300">Target Stakeholder Lens</label>
                 <div className="grid grid-cols-2 gap-1.5 text-xs">
                   <button
                     onClick={() => setStakeholderView('board')}
@@ -1292,7 +1292,7 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
               </div>
 
               <div className="space-y-1">
-                <label className="text-[11px] font-bold text-slate-300">Custom Report Title</label>
+                <label className="text-xs font-bold text-slate-300">Custom Report Title</label>
                 <input
                   type="text"
                   value={reportTitle}
@@ -1302,7 +1302,7 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
               </div>
 
               <div className="space-y-1">
-                <label className="text-[11px] font-bold text-slate-300">Audit Program Cycle</label>
+                <label className="text-xs font-bold text-slate-300">Audit Program Cycle</label>
                 <input
                   type="text"
                   value={auditCycle}
@@ -1312,7 +1312,7 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
               </div>
 
               <div className="space-y-1">
-                <label className="text-[11px] font-bold text-slate-300">Lead Auditor Endorsement</label>
+                <label className="text-xs font-bold text-slate-300">Lead Auditor Endorsement</label>
                 <input
                   type="text"
                   value={leadAuditor}
@@ -1322,7 +1322,7 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
               </div>
 
               <div className="space-y-1">
-                <label className="text-[11px] font-bold text-slate-300">Classification Tag</label>
+                <label className="text-xs font-bold text-slate-300">Classification Tag</label>
                 <select
                   value={classification}
                   onChange={e => setClassification(e.target.value)}
@@ -1349,14 +1349,14 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
                 <Eye className="w-3.5 h-3.5 text-sky-400" />
                 <span>Live Document Preview</span>
               </span>
-              <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[10px]">
+              <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-xs">
                 {sections.includeDetailedFindings ? `${estimatedTotalPages} Pages` : '1 Page (Executive Only)'}
               </span>
             </div>
 
             {/* View Mode & Zoom controls */}
             <div className="flex items-center space-x-2">
-              <div className="flex items-center space-x-1 bg-slate-950 p-0.5 rounded-lg border border-slate-800 text-[11px]">
+              <div className="flex items-center space-x-1 bg-slate-950 p-0.5 rounded-lg border border-slate-800 text-xs">
                 <button
                   onClick={() => setPreviewViewMode('continuous')}
                   className={`px-2 py-0.5 rounded font-medium transition cursor-pointer ${
@@ -1394,7 +1394,7 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
               )}
 
               {/* Zoom toggle */}
-              <div className="flex items-center space-x-1 bg-slate-950 p-0.5 rounded-lg border border-slate-800 text-[11px]">
+              <div className="flex items-center space-x-1 bg-slate-950 p-0.5 rounded-lg border border-slate-800 text-xs">
                 <button
                   onClick={() => setZoomScale(75)}
                   className={`px-1.5 py-0.5 rounded ${zoomScale === 75 ? 'bg-slate-800 text-sky-400 font-bold' : 'text-slate-500'}`}
@@ -1429,15 +1429,15 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
                     <span className="text-slate-400">•</span>
                     <span className="text-slate-600 font-medium">AUDIT FINDINGS & CAPA REPORT</span>
                     <span className="text-slate-400">•</span>
-                    <span className="text-slate-500 font-mono text-[10px]">{auditCycle}</span>
+                    <span className="text-slate-500 font-mono text-xs">{auditCycle}</span>
                   </div>
-                  <span className="font-bold text-[10px] text-rose-600 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">
+                  <span className="font-bold text-xs text-rose-600 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">
                     {classification}
                   </span>
                 </div>
 
                 {/* Section Title */}
-                <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
                   SECTION 1: EXECUTIVE AUDIT SUMMARY & ASSURANCE
                 </div>
 
@@ -1446,7 +1446,7 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
                   <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-2 relative group">
                     <div className="flex items-center justify-between">
                       <h1 className="text-lg font-bold text-slate-900 tracking-tight">{reportTitle}</h1>
-                      <span className="text-[10.5px] font-mono font-semibold text-slate-500">{documentRef}</span>
+                      <span className="text-xs font-mono font-semibold text-slate-500">{documentRef}</span>
                     </div>
 
                     <div className="text-xs text-slate-600 flex flex-wrap gap-x-4 gap-y-1">
@@ -1461,7 +1461,7 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
                       </span>
                     </div>
 
-                    <div className="text-[11px] text-slate-500 flex items-center space-x-2">
+                    <div className="text-xs text-slate-500 flex items-center space-x-2">
                       <span>Frameworks: {selectedFrameworks.join(', ')}</span>
                       <span>•</span>
                       <span>Published: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</span>
@@ -1469,7 +1469,7 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
 
                     {/* Cryptographic Seal Strip inside title */}
                     {sections.includeAuditSeal && (
-                      <div className="mt-2 pt-2 border-t border-slate-200 flex items-center space-x-2 font-mono text-[9px] text-cyan-800 bg-cyan-50/60 px-2 py-1 rounded border border-cyan-200">
+                      <div className="mt-2 pt-2 border-t border-slate-200 flex items-center space-x-2 font-mono text-xs text-cyan-800 bg-cyan-50/60 px-2 py-1 rounded border border-cyan-200">
                         <Lock className="w-3 h-3 text-cyan-700 shrink-0" />
                         <span className="truncate">VERIFIED CRYPTOGRAPHIC SEAL: {cryptographicSeal}</span>
                       </div>
@@ -1481,10 +1481,10 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
                 {sections.includeExecutiveSummary && (
                   <div className="p-4 rounded-lg bg-teal-50/80 border-l-4 border-teal-600 shadow-sm space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold text-teal-800 uppercase tracking-wider">
+                      <span className="text-xs font-bold text-teal-800 uppercase tracking-wider">
                         FORMAL AUDITOR OPINION & ATTESTATION
                       </span>
-                      <span className="text-[10px] font-bold text-teal-700 bg-teal-100/80 px-2 py-0.5 rounded">
+                      <span className="text-xs font-bold text-teal-700 bg-teal-100/80 px-2 py-0.5 rounded">
                         INDEPENDENT ASSURANCE
                       </span>
                     </div>
@@ -1497,29 +1497,29 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
                 {sections.includeKpiMetrics && (
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                     <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
-                      <div className="text-[10px] font-bold text-slate-500 uppercase">Total Findings</div>
+                      <div className="text-xs font-bold text-slate-500 uppercase">Total Findings</div>
                       <div className="text-xl font-bold text-slate-900 mt-0.5">{dynamicStats.totalFindings}</div>
-                      <div className="text-[10px] text-slate-500">In-scope items</div>
+                      <div className="text-xs text-slate-500">In-scope items</div>
                     </div>
 
                     <div className="p-3 rounded-lg bg-rose-50/50 border border-rose-200">
-                      <div className="text-[10px] font-bold text-rose-600 uppercase">Major NCs</div>
+                      <div className="text-xs font-bold text-rose-600 uppercase">Major NCs</div>
                       <div className="text-xl font-bold text-rose-700 mt-0.5">{dynamicStats.majorNCs}</div>
-                      <div className="text-[10px] text-rose-600">Immediate CAPA</div>
+                      <div className="text-xs text-rose-600">Immediate CAPA</div>
                     </div>
 
                     <div className="p-3 rounded-lg bg-amber-50/50 border border-amber-200">
-                      <div className="text-[10px] font-bold text-amber-600 uppercase">Minor NCs & Obs</div>
+                      <div className="text-xs font-bold text-amber-600 uppercase">Minor NCs & Obs</div>
                       <div className="text-xl font-bold text-amber-700 mt-0.5">
                         {dynamicStats.minorNCs + dynamicStats.observations}
                       </div>
-                      <div className="text-[10px] text-amber-600">Planned closure</div>
+                      <div className="text-xs text-amber-600">Planned closure</div>
                     </div>
 
                     <div className="p-3 rounded-lg bg-teal-50/50 border border-teal-200">
-                      <div className="text-[10px] font-bold text-teal-700 uppercase">Remediation Health</div>
+                      <div className="text-xs font-bold text-teal-700 uppercase">Remediation Health</div>
                       <div className="text-xl font-bold text-teal-800 mt-0.5">{dynamicStats.remediationRate}%</div>
-                      <div className="text-[10px] text-teal-700">
+                      <div className="text-xs text-teal-700">
                         {dynamicStats.closedCount} closed / {dynamicStats.openCount} open
                       </div>
                     </div>
@@ -1534,7 +1534,7 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
                     </div>
                     <div className="border border-slate-200 rounded-lg overflow-hidden text-xs">
                       <table className="w-full text-left">
-                        <thead className="bg-slate-100 text-[10px] font-bold text-slate-600 uppercase">
+                        <thead className="bg-slate-100 text-xs font-bold text-slate-600 uppercase">
                           <tr>
                             <th className="py-1.5 px-3">Business Unit / Department</th>
                             <th className="py-1.5 px-3 text-center">Total Findings</th>
@@ -1543,7 +1543,7 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
                             <th className="py-1.5 px-3 text-center">Active Open</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100 text-[11px]">
+                        <tbody className="divide-y divide-slate-100 text-xs">
                           {dynamicDepartmentBreakdown.slice(0, 4).map(d => (
                             <tr key={d.name} className="hover:bg-slate-50">
                               <td className="py-1.5 px-3 font-semibold text-slate-800">{d.name}</td>
@@ -1566,7 +1566,7 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                       {dynamicRootCauseBreakdown.map(rc => (
                         <div key={rc.category} className="p-2 rounded bg-slate-50 border border-slate-200 text-xs">
-                          <div className="text-[10px] text-slate-600 font-semibold truncate">{rc.category}</div>
+                          <div className="text-xs text-slate-600 font-semibold truncate">{rc.category}</div>
                           <div className="text-sm font-bold text-cyan-800 mt-0.5">
                             {rc.count} ({rc.percentage}%)
                           </div>
@@ -1583,9 +1583,9 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                       {activeSignatories.map(s => (
                         <div key={s.title} className="p-2 rounded bg-slate-50 border border-slate-200 space-y-0.5">
-                          <div className="text-[10px] font-bold text-slate-700 truncate">{s.name}</div>
-                          <div className="text-[9px] text-slate-500 truncate">{s.title}</div>
-                          <div className="text-[9px] text-teal-700 font-semibold">
+                          <div className="text-xs font-bold text-slate-700 truncate">{s.name}</div>
+                          <div className="text-xs text-slate-500 truncate">{s.title}</div>
+                          <div className="text-xs text-teal-700 font-semibold">
                             ✓ {s.status} ({s.date})
                           </div>
                         </div>
@@ -1595,7 +1595,7 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
                 )}
 
                 {/* Page 1 Footer */}
-                <div className="pt-3 border-t border-slate-200 flex items-center justify-between text-[10px] text-slate-400 font-mono">
+                <div className="pt-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-400 font-mono">
                   <span>
                     Doc Ref: {documentRef} | Tenant: {tenantName}
                   </span>
@@ -1646,16 +1646,16 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
                           <span className="text-slate-400">•</span>
                           <span className="text-slate-600 font-medium">AUDIT FINDINGS & CAPA REPORT</span>
                           <span className="text-slate-400">•</span>
-                          <span className="text-slate-500 font-mono text-[10px]">
+                          <span className="text-slate-500 font-mono text-xs">
                             Section 2: Detailed Findings Register
                           </span>
                         </div>
-                        <span className="font-bold text-[10px] text-rose-600 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">
+                        <span className="font-bold text-xs text-rose-600 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">
                           {classification}
                         </span>
                       </div>
 
-                      <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                      <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-400">
                         <span>DETAILED NON-CONFORMITY FINDINGS & CORRECTIVE ACTION (PART {chunkIndex + 1})</span>
                         <span>
                           Findings {chunkIndex * findingsPerPage + 1} to{' '}
@@ -1682,7 +1682,7 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
 
                                 <div className="flex items-center space-x-2">
                                   <span
-                                    className={`text-[10px] font-bold px-2 py-0.5 rounded ${
+                                    className={`text-xs font-bold px-2 py-0.5 rounded ${
                                       f.severity === 'Major Non-Conformity'
                                         ? 'bg-rose-100 text-rose-700 border border-rose-300'
                                         : f.severity === 'Minor Non-Conformity'
@@ -1696,7 +1696,7 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
                                   {/* Inline Exclude / Include button */}
                                   <button
                                     onClick={() => toggleFindingInclusion(f.id)}
-                                    className="text-[10px] px-2 py-0.5 rounded bg-white hover:bg-slate-100 text-slate-600 border border-slate-300 font-semibold cursor-pointer"
+                                    className="text-xs px-2 py-0.5 rounded bg-white hover:bg-slate-100 text-slate-600 border border-slate-300 font-semibold cursor-pointer"
                                     title="Click to toggle inclusion of this finding in the finalized report"
                                   >
                                     Exclude ✕
@@ -1708,22 +1708,22 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
                               <div className="p-3.5 space-y-2.5 text-xs">
                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-slate-600 bg-slate-50/60 p-2 rounded border border-slate-100">
                                   <div>
-                                    <span className="text-slate-400 block text-[10px] font-bold">CLAUSE / CONTROL</span>
+                                    <span className="text-slate-400 block text-xs font-bold">CLAUSE / CONTROL</span>
                                     <span className="font-semibold text-slate-800">{f.clauseOrControl}</span>
                                   </div>
                                   <div>
-                                    <span className="text-slate-400 block text-[10px] font-bold">DEPARTMENT</span>
+                                    <span className="text-slate-400 block text-xs font-bold">DEPARTMENT</span>
                                     <span className="font-semibold text-slate-800">{f.department}</span>
                                   </div>
                                   <div>
-                                    <span className="text-slate-400 block text-[10px] font-bold">REMEDIATION OWNER</span>
+                                    <span className="text-slate-400 block text-xs font-bold">REMEDIATION OWNER</span>
                                     <span className="font-semibold text-slate-800">{f.capaPlan?.owner || 'Remediation Lead'}</span>
                                   </div>
                                 </div>
 
                                 {/* 5-Whys Root Cause Statement */}
-                                <div className="p-2 rounded bg-rose-50/70 border border-rose-100 text-slate-800 text-[11px] space-y-0.5">
-                                  <div className="text-[10px] font-bold text-rose-700 uppercase">
+                                <div className="p-2 rounded bg-rose-50/70 border border-rose-100 text-slate-800 text-xs space-y-0.5">
+                                  <div className="text-xs font-bold text-rose-700 uppercase">
                                     5-WHYS ROOT CAUSE ANALYSIS:
                                   </div>
                                   <p className="leading-snug">
@@ -1733,9 +1733,9 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
                                 </div>
 
                                 {/* CAPA Plan */}
-                                <div className="p-2.5 rounded bg-sky-50/70 border border-sky-100 space-y-1.5 text-[11px] text-slate-800">
+                                <div className="p-2.5 rounded bg-sky-50/70 border border-sky-100 space-y-1.5 text-xs text-slate-800">
                                   <div>
-                                    <span className="text-[10px] font-bold text-sky-800 block">
+                                    <span className="text-xs font-bold text-sky-800 block">
                                       CORRECTIVE ACTION (Containment & Repair):
                                     </span>
                                     <span>
@@ -1743,7 +1743,7 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
                                     </span>
                                   </div>
                                   <div>
-                                    <span className="text-[10px] font-bold text-sky-800 block">
+                                    <span className="text-xs font-bold text-sky-800 block">
                                       PREVENTIVE ACTION (Systemic Eradication):
                                     </span>
                                     <span>
@@ -1753,7 +1753,7 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
                                 </div>
 
                                 {/* SLA & Verification */}
-                                <div className="flex items-center justify-between text-[10px] pt-1 text-slate-500">
+                                <div className="flex items-center justify-between text-xs pt-1 text-slate-500">
                                   <span>
                                     Target SLA Closure:{' '}
                                     <strong className="text-slate-700">{f.capaPlan?.targetDate || '2026-09-30'}</strong>
@@ -1773,7 +1773,7 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
                       </div>
 
                       {/* Page Footer */}
-                      <div className="pt-4 border-t border-slate-200 flex items-center justify-between text-[10px] text-slate-400 font-mono">
+                      <div className="pt-4 border-t border-slate-200 flex items-center justify-between text-xs text-slate-400 font-mono">
                         <span>
                           Doc Ref: {documentRef} | Tenant: {tenantName}
                         </span>
@@ -1792,7 +1792,7 @@ export const AuditReportInteractivePreviewPane: React.FC<AuditReportInteractiveP
                 <div className="text-xs font-bold text-slate-200">
                   Detailed Findings Register Section Omitted
                 </div>
-                <p className="text-[11px] text-slate-400 max-w-sm mx-auto">
+                <p className="text-xs text-slate-400 max-w-sm mx-auto">
                   The Detailed Findings section has been toggled off. The generated PDF will consist exclusively of Section 1 (Executive Summary & Governance).
                 </p>
                 <button

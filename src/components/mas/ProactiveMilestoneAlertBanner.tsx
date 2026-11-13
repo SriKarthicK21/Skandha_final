@@ -91,7 +91,7 @@ export const ProactiveMilestoneAlertBanner: React.FC<ProactiveMilestoneAlertBann
                 <span className="inline-block w-2 h-2 rounded-full bg-rose-500 animate-ping" />
               </span>
               <span
-                className={`px-2 py-0.5 rounded text-[9px] font-mono font-bold uppercase ${
+                className={`px-2 py-0.5 rounded text-xs font-mono font-bold uppercase ${
                   primaryAlert?.severity === 'critical'
                     ? 'bg-rose-950 text-rose-300 border border-rose-700 animate-pulse'
                     : 'bg-amber-950 text-amber-300 border border-amber-700'
@@ -100,7 +100,7 @@ export const ProactiveMilestoneAlertBanner: React.FC<ProactiveMilestoneAlertBann
                 {primaryAlert?.severity === 'critical' ? 'CRITICAL SLA NEARING DEADLINE' : 'STATUTORY NOTIFICATION WINDOW'}
               </span>
             </div>
-            <p className="text-[11px] text-slate-300 mt-0.5">
+            <p className="text-xs text-slate-300 mt-0.5">
               Automated surveillance monitoring statutory SLA thresholds under MAS Notice 644 and MAS TRM Guidelines.
             </p>
           </div>
@@ -111,17 +111,17 @@ export const ProactiveMilestoneAlertBanner: React.FC<ProactiveMilestoneAlertBann
           {/* Quick Simulation threshold testing triggers */}
           {onSimulateUrgentThreshold && (
             <div className="hidden md:flex items-center space-x-1.5 bg-slate-950/70 p-1 rounded-lg border border-slate-800">
-              <span className="text-[9px] text-slate-400 px-1 font-mono">Simulate Proactive Alert:</span>
+              <span className="text-xs text-slate-400 px-1 font-mono">Simulate Proactive Alert:</span>
               <button
                 onClick={() => onSimulateUrgentThreshold(15)}
-                className="px-2 py-0.5 rounded text-[9px] font-bold bg-amber-950/80 hover:bg-amber-900 text-amber-300 border border-amber-700/60 transition"
+                className="px-2 py-0.5 rounded text-xs font-bold bg-amber-950/80 hover:bg-amber-900 text-amber-300 border border-amber-700/60 transition"
                 title="Simulate 15 Minutes Remaining Notification"
               >
                 T-15m
               </button>
               <button
                 onClick={() => onSimulateUrgentThreshold(5)}
-                className="px-2 py-0.5 rounded text-[9px] font-bold bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-700/60 transition"
+                className="px-2 py-0.5 rounded text-xs font-bold bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-700/60 transition"
                 title="Simulate 5 Minutes Urgent Breach Warning"
               >
                 T-5m
@@ -140,7 +140,7 @@ export const ProactiveMilestoneAlertBanner: React.FC<ProactiveMilestoneAlertBann
             title={audioEnabled ? 'Audible Chimes Enabled' : 'Audible Chimes Muted'}
           >
             {audioEnabled ? <Volume2 className="w-3.5 h-3.5 text-indigo-400" /> : <VolumeX className="w-3.5 h-3.5 text-slate-500" />}
-            <span className="text-[10px] hidden sm:inline">{audioEnabled ? 'Chime ON' : 'Muted'}</span>
+            <span className="text-xs hidden sm:inline">{audioEnabled ? 'Chime ON' : 'Muted'}</span>
           </button>
 
           {/* Collapse/Expand Toggle */}
@@ -182,11 +182,11 @@ export const ProactiveMilestoneAlertBanner: React.FC<ProactiveMilestoneAlertBann
                         <span className="font-bold text-xs text-white">
                           {alert.milestoneTitle}
                         </span>
-                        <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                        <span className="text-xs font-mono px-1.5 py-0.2 rounded bg-slate-800 text-slate-300 border border-slate-700">
                           {alert.statutoryClause}
                         </span>
                         <span
-                          className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded ${
+                          className={`text-xs font-mono font-bold px-2 py-0.5 rounded ${
                             isUrgent
                               ? 'bg-rose-900/80 text-rose-200 border border-rose-700'
                               : 'bg-amber-900/80 text-amber-200 border border-amber-700'
@@ -200,7 +200,7 @@ export const ProactiveMilestoneAlertBanner: React.FC<ProactiveMilestoneAlertBann
                       <p className="text-xs text-slate-200 mt-1 leading-snug">
                         {alert.message}
                       </p>
-                      <div className="flex items-center space-x-3 text-[10px] text-slate-400 mt-1.5 font-mono">
+                      <div className="flex items-center space-x-3 text-xs text-slate-400 mt-1.5 font-mono">
                         <span>Incident: <strong className="text-slate-300">{alert.incidentRef}</strong></span>
                         <span>•</span>
                         <span>Deadline: <strong className="text-rose-300">{new Date(alert.deadlineTimestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</strong></span>
@@ -237,7 +237,7 @@ export const ProactiveMilestoneAlertBanner: React.FC<ProactiveMilestoneAlertBann
                 <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                 <span>All current statutory deadlines are within safe operating buffers. Continuous telemetry monitoring is active.</span>
               </div>
-              <span className="font-mono text-[10px] text-emerald-400">SLA GREEN</span>
+              <span className="font-mono text-xs text-emerald-400">SLA GREEN</span>
             </div>
           )}
         </div>

@@ -455,10 +455,10 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <span className="text-[10px] uppercase font-bold tracking-wider text-sky-400 bg-sky-950/80 border border-sky-800/60 px-2 py-0.5 rounded">
+                <span className="text-xs uppercase font-bold tracking-wider text-sky-400 bg-sky-950/80 border border-sky-800/60 px-2 py-0.5 rounded">
                   Meeting Scheduler
                 </span>
-                <span className="text-[10px] text-slate-400 font-medium">ISO 27001 / ISO 42001 Stakeholder Discovery</span>
+                <span className="text-xs text-slate-400 font-medium">ISO 27001 / ISO 42001 Stakeholder Discovery</span>
               </div>
               <h2 className="text-base font-bold text-white mt-0.5">
                 {currentStep === 'details'
@@ -480,7 +480,7 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
-                <span className="w-4 h-4 rounded-full bg-black/30 text-[10px] flex items-center justify-center">1</span>
+                <span className="w-4 h-4 rounded-full bg-black/30 text-xs flex items-center justify-center">1</span>
                 <span>Session Scope</span>
               </button>
               <button
@@ -498,12 +498,12 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                     : 'text-amber-400 hover:text-amber-300'
                 }`}
               >
-                <span className="w-4 h-4 rounded-full bg-black/30 text-[10px] flex items-center justify-center">2</span>
+                <span className="w-4 h-4 rounded-full bg-black/30 text-xs flex items-center justify-center">2</span>
                 <span>Consent Check</span>
                 {isConsentCheckPassed ? (
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                 ) : (
-                  <span className="text-[9px] px-1 py-0.2 rounded bg-amber-500/20 text-amber-300 font-mono">
+                  <span className="text-xs px-1 py-0.2 rounded bg-amber-500/20 text-amber-300 font-mono">
                     Mandatory
                   </span>
                 )}
@@ -529,14 +529,14 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                 <Award className="w-4 h-4 text-sky-400" />
                 <span>1. ISO Implementation Project Selection *</span>
               </label>
-              <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-sky-950 text-sky-400 border border-sky-800">
+              <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-sky-950 text-sky-400 border border-sky-800">
                 {selectedProject.currentPhase}
               </span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <div className="space-y-1">
-                <span className="text-[11px] text-slate-400">Target Implementation Project</span>
+                <span className="text-xs text-slate-400">Target Implementation Project</span>
                 <select
                   value={selectedProjectId}
                   onChange={e => setSelectedProjectId(e.target.value)}
@@ -551,15 +551,15 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
               </div>
 
               <div className="p-3 rounded-xl bg-slate-900/90 border border-slate-800/80 text-xs space-y-1">
-                <div className="flex items-center justify-between text-[11px]">
+                <div className="flex items-center justify-between text-xs">
                   <span className="text-slate-400">Target External Audit:</span>
                   <span className="font-bold text-white font-mono">{selectedProject.targetAuditDate}</span>
                 </div>
-                <div className="flex items-center justify-between text-[11px]">
+                <div className="flex items-center justify-between text-xs">
                   <span className="text-slate-400">Certification Body:</span>
                   <span className="font-bold text-indigo-300">{selectedProject.targetCertificationBody}</span>
                 </div>
-                <div className="text-[10px] text-slate-400 truncate pt-0.5 border-t border-slate-800">
+                <div className="text-xs text-slate-400 truncate pt-0.5 border-t border-slate-800">
                   Lead: {selectedProject.leadImplementer}
                 </div>
               </div>
@@ -576,7 +576,7 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Department */}
               <div className="space-y-1">
-                <label className="text-[11px] font-semibold text-slate-300">Audited Department</label>
+                <label className="text-xs font-semibold text-slate-300">Audited Department</label>
                 <select
                   value={department}
                   onChange={e => setDepartment(e.target.value)}
@@ -588,7 +588,7 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                     </option>
                   ))}
                 </select>
-                <span className="text-[10px] text-slate-500 block">
+                <span className="text-xs text-slate-500 block">
                   Questions and Annex A controls auto-adapt based on selected department.
                 </span>
               </div>
@@ -596,13 +596,13 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
               {/* Stakeholder Role */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <label className="text-[11px] font-semibold text-slate-300">
+                  <label className="text-xs font-semibold text-slate-300">
                     Stakeholder Role in ISO Governance
                   </label>
                   <button
                     type="button"
                     onClick={() => setIsRolePrepModalOpen(true)}
-                    className="text-[11px] font-bold text-indigo-400 hover:text-indigo-300 flex items-center space-x-1 transition cursor-pointer"
+                    className="text-xs font-bold text-indigo-400 hover:text-indigo-300 flex items-center space-x-1 transition cursor-pointer"
                     title="View Role Preparation Summary, required documentation, and pre-interview checklists"
                   >
                     <FileText className="w-3.5 h-3.5 text-indigo-400" />
@@ -621,7 +621,7 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                   ))}
                 </select>
 
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pt-0.5 text-[10px]">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pt-0.5 text-xs">
                   <span className="text-indigo-400 block line-clamp-1">
                     {STAKEHOLDER_ROLE_LABELS[stakeholderRole]?.description}
                   </span>
@@ -639,7 +639,7 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
             {/* Stakeholder Contact Credentials */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-800">
               <div className="space-y-1">
-                <label className="text-[11px] font-semibold text-slate-300">Stakeholder Full Name *</label>
+                <label className="text-xs font-semibold text-slate-300">Stakeholder Full Name *</label>
                 <input
                   type="text"
                   placeholder="e.g. Michael Chen"
@@ -650,12 +650,12 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                   }`}
                 />
                 {errors.stakeholderName && (
-                  <span className="text-[10px] text-rose-400">{errors.stakeholderName}</span>
+                  <span className="text-xs text-rose-400">{errors.stakeholderName}</span>
                 )}
               </div>
 
               <div className="space-y-1">
-                <label className="text-[11px] font-semibold text-slate-300">Corporate Email Address *</label>
+                <label className="text-xs font-semibold text-slate-300">Corporate Email Address *</label>
                 <input
                   type="email"
                   placeholder="e.g. michael.chen@company.com"
@@ -666,12 +666,12 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                   }`}
                 />
                 {errors.stakeholderEmail && (
-                  <span className="text-[10px] text-rose-400">{errors.stakeholderEmail}</span>
+                  <span className="text-xs text-rose-400">{errors.stakeholderEmail}</span>
                 )}
               </div>
 
               <div className="space-y-1">
-                <label className="text-[11px] font-semibold text-slate-300">Designation / Title *</label>
+                <label className="text-xs font-semibold text-slate-300">Designation / Title *</label>
                 <input
                   type="text"
                   placeholder="e.g. VP of Infrastructure"
@@ -682,7 +682,7 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                   }`}
                 />
                 {errors.stakeholderTitle && (
-                  <span className="text-[10px] text-rose-400">{errors.stakeholderTitle}</span>
+                  <span className="text-xs text-rose-400">{errors.stakeholderTitle}</span>
                 )}
               </div>
             </div>
@@ -698,7 +698,7 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Interview Objective */}
               <div className="space-y-1">
-                <label className="text-[11px] font-semibold text-slate-300">Interview Objective</label>
+                <label className="text-xs font-semibold text-slate-300">Interview Objective</label>
                 <select
                   value={interviewObjective}
                   onChange={e => setInterviewObjective(e.target.value as InterviewObjective)}
@@ -710,7 +710,7 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                     </option>
                   ))}
                 </select>
-                <span className="text-[10px] text-slate-400 block">
+                <span className="text-xs text-slate-400 block">
                   Clause: <strong className="text-sky-400">{currentObjectiveDef.isoClause}</strong> | Deliverable: {currentObjectiveDef.deliverable}
                 </span>
               </div>
@@ -718,7 +718,7 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
               {/* Schedule Timing */}
               <div className="grid grid-cols-3 gap-2">
                 <div className="space-y-1">
-                  <label className="text-[11px] font-semibold text-slate-300">Date *</label>
+                  <label className="text-xs font-semibold text-slate-300">Date *</label>
                   <input
                     type="date"
                     value={scheduledDate}
@@ -727,7 +727,7 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[11px] font-semibold text-slate-300">Time *</label>
+                  <label className="text-xs font-semibold text-slate-300">Time *</label>
                   <input
                     type="time"
                     value={scheduledTime}
@@ -736,7 +736,7 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[11px] font-semibold text-slate-300">Duration</label>
+                  <label className="text-xs font-semibold text-slate-300">Duration</label>
                   <select
                     value={durationMinutes}
                     onChange={e => setDurationMinutes(Number(e.target.value))}
@@ -753,7 +753,7 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
 
             {/* Scope / Custom Objective Description */}
             <div className="space-y-1">
-              <label className="text-[11px] font-semibold text-slate-300">Session Scope & Specific Context Notes (Optional)</label>
+              <label className="text-xs font-semibold text-slate-300">Session Scope & Specific Context Notes (Optional)</label>
               <textarea
                 rows={2}
                 placeholder={currentObjectiveDef.description}
@@ -767,20 +767,20 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
             <div className="space-y-2 pt-2 border-t border-slate-800">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div className="flex items-center space-x-2">
-                  <label className="text-[11px] font-semibold text-slate-300">
+                  <label className="text-xs font-semibold text-slate-300">
                     Target Regulatory Standards / Frameworks Selection *
                   </label>
                   <button
                     type="button"
                     onClick={() => setPreviewFrameworkId(selectedFrameworks[0] || 'ISO/IEC 27001:2022')}
-                    className="px-2 py-0.5 rounded-md bg-indigo-950/80 hover:bg-indigo-900 border border-indigo-700/60 text-indigo-300 text-[10px] font-semibold transition flex items-center space-x-1 cursor-pointer"
+                    className="px-2 py-0.5 rounded-md bg-indigo-950/80 hover:bg-indigo-900 border border-indigo-700/60 text-indigo-300 text-xs font-semibold transition flex items-center space-x-1 cursor-pointer"
                     title="View Framework Scope & Interview Focus Areas"
                   >
                     <Sparkles className="w-3 h-3 text-indigo-400" />
                     <span>Framework Scope Preview</span>
                   </button>
                 </div>
-                <span className="text-[10px] text-slate-400">
+                <span className="text-xs text-slate-400">
                   {selectedFrameworks.length} Selected (Multi-standard crosswalk enabled)
                 </span>
               </div>
@@ -807,7 +807,7 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                         ) : (
                           <div className="w-3.5 h-3.5 rounded-full border border-slate-700 shrink-0" />
                         )}
-                        <span className="font-medium text-[11px] truncate">{fw.id}</span>
+                        <span className="font-medium text-xs truncate">{fw.id}</span>
                       </button>
 
                       <button
@@ -826,7 +826,7 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                 })}
               </div>
               {errors.frameworks && (
-                <span className="text-[10px] text-rose-400">{errors.frameworks}</span>
+                <span className="text-xs text-rose-400">{errors.frameworks}</span>
               )}
             </div>
           </div>
@@ -864,38 +864,38 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                     <Layers className="w-4 h-4 text-indigo-400" />
                     <span>4. Mapping to ISO Implementation Project</span>
                   </label>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800">
+                  <span className="text-xs font-bold px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800">
                     Active Project Sync
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                   <div className="p-3 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1">
-                    <span className="text-[10px] uppercase font-bold text-slate-500 block">Target ISO Phase</span>
+                    <span className="text-xs uppercase font-bold text-slate-500 block">Target ISO Phase</span>
                     <span className="font-bold text-indigo-300">{selectedProject.currentPhase}</span>
                   </div>
 
                   <div className="p-3 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1">
-                    <span className="text-[10px] uppercase font-bold text-slate-500 block">Mapped ISO Clauses</span>
+                    <span className="text-xs uppercase font-bold text-slate-500 block">Mapped ISO Clauses</span>
                     <span className="font-mono font-bold text-sky-300">{currentObjectiveDef.isoClause}</span>
                   </div>
 
                   <div className="p-3 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1">
-                    <span className="text-[10px] uppercase font-bold text-slate-500 block">Target Deliverable</span>
+                    <span className="text-xs uppercase font-bold text-slate-500 block">Target Deliverable</span>
                     <span className="font-medium text-emerald-300 truncate block">{currentObjectiveDef.deliverable}</span>
                   </div>
                 </div>
 
                 {/* Annex A Controls */}
                 <div className="space-y-1 text-xs">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">
+                  <span className="text-xs uppercase font-bold text-slate-400 block">
                     Annex A Security Controls Covered
                   </span>
                   <div className="flex flex-wrap gap-1.5">
                     {currentObjectiveDef.defaultControls.map(ctrl => (
                       <span
                         key={ctrl}
-                        className="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-sky-300"
+                        className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-sky-300"
                       >
                         {ctrl}
                       </span>
@@ -915,7 +915,7 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                     <span className="font-bold text-white">
                       Automatically create linked Task in "Tasks & Projects" module
                     </span>
-                    <span className="text-slate-400 block text-[11px]">
+                    <span className="text-slate-400 block text-xs">
                       Generates an implementation task assigned to the stakeholder with target evidence requirements.
                     </span>
                   </div>
@@ -924,10 +924,10 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                 {/* Questions list preview & customization */}
                 <div className="space-y-2 pt-2 border-t border-slate-800/80">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-bold text-slate-300">
+                    <span className="text-xs font-bold text-slate-300">
                       Pre-Populated ISO Audit Questions ({interviewQuestions.length})
                     </span>
-                    <span className="text-[10px] text-slate-500">Customizable prior to session</span>
+                    <span className="text-xs text-slate-500">Customizable prior to session</span>
                   </div>
 
                   <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
@@ -937,10 +937,10 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                         className="p-2 rounded-lg bg-slate-900 border border-slate-800 flex items-start justify-between gap-2 text-xs"
                       >
                         <div className="flex items-start space-x-2">
-                          <span className="text-[10px] font-mono font-bold text-sky-400 shrink-0 mt-0.5">
+                          <span className="text-xs font-mono font-bold text-sky-400 shrink-0 mt-0.5">
                             {idx + 1}.
                           </span>
-                          <span className="text-slate-300 text-[11px]">{q.question}</span>
+                          <span className="text-slate-300 text-xs">{q.question}</span>
                         </div>
                         <button
                           type="button"
@@ -986,7 +986,7 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                 <div className="text-xs text-slate-400">
                   Step 1 of 2 Complete • Scoped to{' '}
                   <strong className="text-white">{selectedProject.name}</strong>.
-                  <span className="text-amber-400 font-medium block text-[11px] mt-0.5">
+                  <span className="text-amber-400 font-medium block text-xs mt-0.5">
                     Mandatory Consent Check required before session initialization.
                   </span>
                 </div>
@@ -1020,7 +1020,7 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                     <ShieldCheck className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-[10px] text-slate-400 block uppercase tracking-wider font-bold">
+                    <span className="text-xs text-slate-400 block uppercase tracking-wider font-bold">
                       Session To Initialize
                     </span>
                     <span className="text-white font-bold">
@@ -1029,17 +1029,17 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                   </div>
                 </div>
 
-                <div className="flex items-center space-x-4 font-mono text-[11px] text-slate-300">
+                <div className="flex items-center space-x-4 font-mono text-xs text-slate-300">
                   <div>
-                    <span className="text-slate-500 block text-[10px]">Project:</span>
+                    <span className="text-slate-500 block text-xs">Project:</span>
                     <span className="text-sky-300 font-bold">{selectedProject.code}</span>
                   </div>
                   <div>
-                    <span className="text-slate-500 block text-[10px]">Stakeholder:</span>
+                    <span className="text-slate-500 block text-xs">Stakeholder:</span>
                     <span className="text-white">{stakeholderName}</span>
                   </div>
                   <div>
-                    <span className="text-slate-500 block text-[10px]">Schedule:</span>
+                    <span className="text-slate-500 block text-xs">Schedule:</span>
                     <span className="text-amber-300">{scheduledDate} @ {scheduledTime}</span>
                   </div>
                 </div>
@@ -1052,7 +1052,7 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                   <span className="font-bold text-amber-200 block text-xs">
                     Mandatory Pre-Session Authorization & Wiretap Statutory Requirement
                   </span>
-                  <p className="text-[11px] text-amber-300/80 leading-relaxed">
+                  <p className="text-xs text-amber-300/80 leading-relaxed">
                     Under ISO/IEC 27001 Clause 7.5 (Documented Information Control) and international privacy frameworks, 
                     <strong> recording and transcript authorizations must be explicitly granted and timestamped</strong> before 
                     the interview session record can be initialized into the active ISMS workspace. 
@@ -1071,7 +1071,7 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                   <button
                     type="button"
                     onClick={handleAuthorizeAllConsents}
-                    className="text-[11px] font-bold text-sky-400 hover:text-sky-300 flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-sky-950 border border-sky-800/80 hover:bg-sky-900 transition cursor-pointer"
+                    className="text-xs font-bold text-sky-400 hover:text-sky-300 flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-sky-950 border border-sky-800/80 hover:bg-sky-900 transition cursor-pointer"
                   >
                     <Zap className="w-3.5 h-3.5" />
                     <span>Quick-Authorize All & Timestamp</span>
@@ -1098,11 +1098,11 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                           <span className="font-bold text-white text-xs">
                             1. Audio / Video Session Recording Authorization
                           </span>
-                          <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-300 border border-rose-800/60">
+                          <span className="text-xs font-bold px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-300 border border-rose-800/60">
                             Mandatory Gate
                           </span>
                         </div>
-                        <p className="text-[11px] text-slate-400 max-w-xl leading-relaxed">
+                        <p className="text-xs text-slate-400 max-w-xl leading-relaxed">
                           Authorizes recording of the interview dialogue for accurate ISO 27001 implementation evidence, 
                           GAP discovery, and auditor sampling verification.
                         </p>
@@ -1111,7 +1111,7 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
 
                     <div className="shrink-0 flex items-center space-x-2 sm:self-start">
                       {audioVideoRecordingConsent && recordingConsentTimestamp ? (
-                        <div className="px-2.5 py-1 rounded-lg bg-emerald-950/80 border border-emerald-700/60 text-emerald-400 font-mono text-[10px] flex items-center space-x-1.5">
+                        <div className="px-2.5 py-1 rounded-lg bg-emerald-950/80 border border-emerald-700/60 text-emerald-400 font-mono text-xs flex items-center space-x-1.5">
                           <CheckCircle2 className="w-3 h-3 text-emerald-400" />
                           <span>Logged: {new Date(recordingConsentTimestamp).toLocaleTimeString()}</span>
                         </div>
@@ -1119,7 +1119,7 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                         <button
                           type="button"
                           onClick={() => handleToggleRecordingConsent(true)}
-                          className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-[11px] font-medium transition cursor-pointer flex items-center space-x-1"
+                          className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-medium transition cursor-pointer flex items-center space-x-1"
                         >
                           <span>Authorize Now</span>
                         </button>
@@ -1129,13 +1129,13 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
 
                   {/* Audit Timestamp pill if recorded */}
                   {recordingConsentTimestamp && (
-                    <div className="mt-2.5 pt-2 border-t border-slate-900 flex items-center space-x-2 text-[10px] font-mono text-emerald-300/80">
+                    <div className="mt-2.5 pt-2 border-t border-slate-900 flex items-center space-x-2 text-xs font-mono text-emerald-300/80">
                       <History className="w-3 h-3 text-emerald-400" />
                       <span>Audit Trail Timestamp: {recordingConsentTimestamp}</span>
                     </div>
                   )}
                   {errors.recordingConsent && (
-                    <span className="text-[10px] text-rose-400 font-semibold block mt-1.5">
+                    <span className="text-xs text-rose-400 font-semibold block mt-1.5">
                       {errors.recordingConsent}
                     </span>
                   )}
@@ -1161,11 +1161,11 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                           <span className="font-bold text-white text-xs">
                             2. Automated AI Transcription & Key Finding Extraction
                           </span>
-                          <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-300 border border-rose-800/60">
+                          <span className="text-xs font-bold px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-300 border border-rose-800/60">
                             Mandatory Gate
                           </span>
                         </div>
-                        <p className="text-[11px] text-slate-400 max-w-xl leading-relaxed">
+                        <p className="text-xs text-slate-400 max-w-xl leading-relaxed">
                           Authorizes automated speech-to-text NLP transcription, speaker diarization, and ISO control finding synthesis 
                           within the encrypted enterprise workspace.
                         </p>
@@ -1174,7 +1174,7 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
 
                     <div className="shrink-0 flex items-center space-x-2 sm:self-start">
                       {aiTranscriptionConsent && transcriptConsentTimestamp ? (
-                        <div className="px-2.5 py-1 rounded-lg bg-emerald-950/80 border border-emerald-700/60 text-emerald-400 font-mono text-[10px] flex items-center space-x-1.5">
+                        <div className="px-2.5 py-1 rounded-lg bg-emerald-950/80 border border-emerald-700/60 text-emerald-400 font-mono text-xs flex items-center space-x-1.5">
                           <CheckCircle2 className="w-3 h-3 text-emerald-400" />
                           <span>Logged: {new Date(transcriptConsentTimestamp).toLocaleTimeString()}</span>
                         </div>
@@ -1182,7 +1182,7 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                         <button
                           type="button"
                           onClick={() => handleToggleTranscriptConsent(true)}
-                          className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-[11px] font-medium transition cursor-pointer flex items-center space-x-1"
+                          className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-medium transition cursor-pointer flex items-center space-x-1"
                         >
                           <span>Authorize Now</span>
                         </button>
@@ -1191,13 +1191,13 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                   </div>
 
                   {transcriptConsentTimestamp && (
-                    <div className="mt-2.5 pt-2 border-t border-slate-900 flex items-center space-x-2 text-[10px] font-mono text-emerald-300/80">
+                    <div className="mt-2.5 pt-2 border-t border-slate-900 flex items-center space-x-2 text-xs font-mono text-emerald-300/80">
                       <History className="w-3 h-3 text-emerald-400" />
                       <span>Audit Trail Timestamp: {transcriptConsentTimestamp}</span>
                     </div>
                   )}
                   {errors.transcriptConsent && (
-                    <span className="text-[10px] text-rose-400 font-semibold block mt-1.5">
+                    <span className="text-xs text-rose-400 font-semibold block mt-1.5">
                       {errors.transcriptConsent}
                     </span>
                   )}
@@ -1223,11 +1223,11 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                           <span className="font-bold text-white text-xs">
                             3. ISO Clause 7.5 Documented Information Confidentiality & NDA
                           </span>
-                          <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-800/60">
+                          <span className="text-xs font-bold px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-800/60">
                             Clause 7.5
                           </span>
                         </div>
-                        <p className="text-[11px] text-slate-400 max-w-xl leading-relaxed">
+                        <p className="text-xs text-slate-400 max-w-xl leading-relaxed">
                           Formal agreement that all architecture disclosures, vulnerabilities, credential custodianship, and 
                           compliance gaps discussed are classified strictly as CONFIDENTIAL information.
                         </p>
@@ -1236,7 +1236,7 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
 
                     <div className="shrink-0 flex items-center space-x-2 sm:self-start">
                       {confidentialityAgreementConsent && confidentialityConsentTimestamp ? (
-                        <div className="px-2.5 py-1 rounded-lg bg-emerald-950/80 border border-emerald-700/60 text-emerald-400 font-mono text-[10px] flex items-center space-x-1.5">
+                        <div className="px-2.5 py-1 rounded-lg bg-emerald-950/80 border border-emerald-700/60 text-emerald-400 font-mono text-xs flex items-center space-x-1.5">
                           <CheckCircle2 className="w-3 h-3 text-emerald-400" />
                           <span>Logged: {new Date(confidentialityConsentTimestamp).toLocaleTimeString()}</span>
                         </div>
@@ -1244,7 +1244,7 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                         <button
                           type="button"
                           onClick={() => handleToggleConfidentialityConsent(true)}
-                          className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-[11px] font-medium transition cursor-pointer flex items-center space-x-1"
+                          className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-medium transition cursor-pointer flex items-center space-x-1"
                         >
                           <span>Ratify Now</span>
                         </button>
@@ -1253,13 +1253,13 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                   </div>
 
                   {confidentialityConsentTimestamp && (
-                    <div className="mt-2.5 pt-2 border-t border-slate-900 flex items-center space-x-2 text-[10px] font-mono text-emerald-300/80">
+                    <div className="mt-2.5 pt-2 border-t border-slate-900 flex items-center space-x-2 text-xs font-mono text-emerald-300/80">
                       <History className="w-3 h-3 text-emerald-400" />
                       <span>Audit Trail Timestamp: {confidentialityConsentTimestamp}</span>
                     </div>
                   )}
                   {errors.confidentialityConsent && (
-                    <span className="text-[10px] text-rose-400 font-semibold block mt-1.5">
+                    <span className="text-xs text-rose-400 font-semibold block mt-1.5">
                       {errors.confidentialityConsent}
                     </span>
                   )}
@@ -1285,11 +1285,11 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                           <span className="font-bold text-white text-xs">
                             4. Certification Body Auditor Sampling Access Authorization
                           </span>
-                          <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-800/60">
+                          <span className="text-xs font-bold px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-800/60">
                             Accreditation Scope
                           </span>
                         </div>
-                        <p className="text-[11px] text-slate-400 max-w-xl leading-relaxed">
+                        <p className="text-xs text-slate-400 max-w-xl leading-relaxed">
                           Permits independent Stage 1 and Stage 2 accredited certification auditors ({selectedProject.targetCertificationBody}) 
                           to inspect sanitized transcript excerpts during surveillance audits.
                         </p>
@@ -1298,7 +1298,7 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
 
                     <div className="shrink-0 flex items-center space-x-2 sm:self-start">
                       {auditorAccessSamplingConsent && auditorAccessConsentTimestamp ? (
-                        <div className="px-2.5 py-1 rounded-lg bg-emerald-950/80 border border-emerald-700/60 text-emerald-400 font-mono text-[10px] flex items-center space-x-1.5">
+                        <div className="px-2.5 py-1 rounded-lg bg-emerald-950/80 border border-emerald-700/60 text-emerald-400 font-mono text-xs flex items-center space-x-1.5">
                           <CheckCircle2 className="w-3 h-3 text-emerald-400" />
                           <span>Logged: {new Date(auditorAccessConsentTimestamp).toLocaleTimeString()}</span>
                         </div>
@@ -1306,7 +1306,7 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                         <button
                           type="button"
                           onClick={() => handleToggleAuditorAccessConsent(true)}
-                          className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-[11px] font-medium transition cursor-pointer flex items-center space-x-1"
+                          className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-medium transition cursor-pointer flex items-center space-x-1"
                         >
                           <span>Permit Access</span>
                         </button>
@@ -1315,7 +1315,7 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                   </div>
 
                   {auditorAccessConsentTimestamp && (
-                    <div className="mt-2.5 pt-2 border-t border-slate-900 flex items-center space-x-2 text-[10px] font-mono text-emerald-300/80">
+                    <div className="mt-2.5 pt-2 border-t border-slate-900 flex items-center space-x-2 text-xs font-mono text-emerald-300/80">
                       <History className="w-3 h-3 text-emerald-400" />
                       <span>Audit Trail Timestamp: {auditorAccessConsentTimestamp}</span>
                     </div>
@@ -1330,12 +1330,12 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                     <Fingerprint className="w-4 h-4 text-emerald-400" />
                     <span>Cryptographic Audit Attestation & Retention Policy</span>
                   </span>
-                  <span className="text-[10px] font-mono text-sky-400">SHA-256 Validated</span>
+                  <span className="text-xs font-mono text-sky-400">SHA-256 Validated</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                   <div className="p-3 rounded-lg bg-slate-900 border border-slate-800 space-y-1">
-                    <span className="text-[10px] text-slate-400 block font-medium">Retention Window</span>
+                    <span className="text-xs text-slate-400 block font-medium">Retention Window</span>
                     <select
                       value={dataRetentionMonths}
                       onChange={e => setDataRetentionMonths(Number(e.target.value))}
@@ -1348,15 +1348,15 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                   </div>
 
                   <div className="p-3 rounded-lg bg-slate-900 border border-slate-800 space-y-1">
-                    <span className="text-[10px] text-slate-400 block font-medium">Attester / Signer</span>
+                    <span className="text-xs text-slate-400 block font-medium">Attester / Signer</span>
                     <span className="font-bold text-white block truncate">{stakeholderName || 'Designated Stakeholder'}</span>
-                    <span className="text-[10px] text-slate-400 truncate block">{stakeholderEmail}</span>
+                    <span className="text-xs text-slate-400 truncate block">{stakeholderEmail}</span>
                   </div>
 
                   <div className="p-3 rounded-lg bg-slate-900 border border-slate-800 space-y-1 font-mono">
-                    <span className="text-[10px] text-slate-400 block font-medium">Terminal Ingress IP</span>
-                    <span className="text-[11px] text-indigo-300 font-bold block truncate">{attesterTerminalIp}</span>
-                    <span className="text-[10px] text-emerald-400">TLS 1.3 Enterprise mTLS</span>
+                    <span className="text-xs text-slate-400 block font-medium">Terminal Ingress IP</span>
+                    <span className="text-xs text-indigo-300 font-bold block truncate">{attesterTerminalIp}</span>
+                    <span className="text-xs text-emerald-400">TLS 1.3 Enterprise mTLS</span>
                   </div>
                 </div>
               </div>
@@ -1378,7 +1378,7 @@ export const MeetingBookingForm: React.FC<MeetingBookingFormProps> = ({
                       ? 'Mandatory Consent Check Passed • Meeting Record Ready to Initialize'
                       : 'Meeting Initialization Blocked • Missing Mandatory Authorizations'}
                   </span>
-                  <p className="text-[11px] opacity-90 leading-relaxed">
+                  <p className="text-xs opacity-90 leading-relaxed">
                     {isConsentCheckPassed
                       ? 'Both Audio/Video Recording and AI Transcription authorizations have been verified and permanently timestamped. The interview session can now be formally initialized and synchronized to the ISMS project backlog.'
                       : 'You must authorize and log timestamps for both (1) Audio/Video Session Recording and (2) AI Transcription before this meeting record is authorized to be initialized.'}

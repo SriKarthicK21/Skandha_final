@@ -97,7 +97,7 @@ export const ContinuousComplianceLifecycleBar: React.FC<ContinuousComplianceLife
                 Continuous Compliance Lifecycle Pipeline
               </h3>
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-              <span className="text-[10px] font-mono px-2 py-0.2 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold border border-emerald-500/20">
+              <span className="text-xs font-mono px-2 py-0.2 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold border border-emerald-500/20">
                 ACTIVE PIPELINE
               </span>
               <MetricInfoTooltip
@@ -108,13 +108,13 @@ export const ContinuousComplianceLifecycleBar: React.FC<ContinuousComplianceLife
                 position="bottom"
               />
             </div>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               Live feedback loop ensuring continuous compliance assurance without periodic auditor lag.
             </p>
           </div>
         </div>
 
-        <div className="flex items-center space-x-2 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+        <div className="flex items-center space-x-2 font-mono text-xs text-slate-500 dark:text-slate-400">
           <span>Processed Pulse: <strong className="text-slate-900 dark:text-white">#{pulseCount}</strong></span>
           <span className="text-emerald-500 font-bold flex items-center space-x-1">
             <CheckCircle2 className="w-3 h-3" />
@@ -139,7 +139,7 @@ export const ContinuousComplianceLifecycleBar: React.FC<ContinuousComplianceLife
               }`}
             >
               <div className="flex items-center justify-between mb-1">
-                <span className={`font-bold font-mono text-[11px] ${
+                <span className={`font-bold font-mono text-xs ${
                   isCurrent ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-700 dark:text-slate-300'
                 }`}>
                   {step.title}
@@ -148,10 +148,10 @@ export const ContinuousComplianceLifecycleBar: React.FC<ContinuousComplianceLife
                   <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-ping" />
                 )}
               </div>
-              <div className="text-[10px] text-slate-400 truncate mb-1">
+              <div className="text-xs text-slate-400 truncate mb-1">
                 {step.subtitle}
               </div>
-              <div className="flex items-center justify-between pt-1 border-t border-slate-200/80 dark:border-slate-800 font-mono text-[10px]">
+              <div className="flex items-center justify-between pt-1 border-t border-slate-200/80 dark:border-slate-800 font-mono text-xs">
                 <span className="font-bold text-slate-900 dark:text-white">{step.metric}</span>
                 <span className="text-emerald-500">{step.status}</span>
               </div>

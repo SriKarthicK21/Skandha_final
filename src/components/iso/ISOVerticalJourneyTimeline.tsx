@@ -214,7 +214,7 @@ export const ISOVerticalJourneyTimeline: React.FC<ISOVerticalJourneyTimelineProp
                   <FileDown className="w-3.5 h-3.5 text-indigo-200" />
                 )}
                 <span>{isExporting ? 'Generating PDF...' : 'Export Progress Summary'}</span>
-                <span className="text-[10px] font-mono px-1 py-0.2 rounded bg-indigo-950 text-indigo-300 border border-indigo-700">
+                <span className="text-xs font-mono px-1 py-0.2 rounded bg-indigo-950 text-indigo-300 border border-indigo-700">
                   PDF
                 </span>
               </button>
@@ -269,7 +269,7 @@ export const ISOVerticalJourneyTimeline: React.FC<ISOVerticalJourneyTimelineProp
                   title={phase.description}
                 >
                   <span>{phase.shortName}</span>
-                  <span className={`text-[10px] font-mono px-1 rounded ${
+                  <span className={`text-xs font-mono px-1 rounded ${
                     isPhaseActive ? 'bg-sky-700 text-sky-100' : 'bg-slate-900 text-slate-400'
                   }`}>
                     {phase.stageRange}
@@ -381,7 +381,7 @@ export const ISOVerticalJourneyTimeline: React.FC<ISOVerticalJourneyTimelineProp
 
                     {/* Stage number mini-badge */}
                     <div className="absolute -bottom-1 -right-1">
-                      <span className="w-4 h-4 rounded-full bg-slate-950 border border-slate-700 text-[9px] font-mono text-slate-400 flex items-center justify-center">
+                      <span className="w-4 h-4 rounded-full bg-slate-950 border border-slate-700 text-xs font-mono text-slate-400 flex items-center justify-center">
                         {stage.stageNumber}
                       </span>
                     </div>
@@ -403,7 +403,7 @@ export const ISOVerticalJourneyTimeline: React.FC<ISOVerticalJourneyTimelineProp
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                       <div className="space-y-0.5">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="text-[11px] font-mono font-bold text-slate-400">
+                          <span className="text-xs font-mono font-bold text-slate-400">
                             STAGE {stage.stageNumber}
                           </span>
                           <span className="text-slate-600">•</span>
@@ -411,7 +411,7 @@ export const ISOVerticalJourneyTimeline: React.FC<ISOVerticalJourneyTimelineProp
                             {stage.category}
                           </span>
                           {isCurrentActive && (
-                            <span className="px-2 py-0.2 rounded text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/40 animate-pulse flex items-center gap-1">
+                            <span className="px-2 py-0.2 rounded text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-500/40 animate-pulse flex items-center gap-1">
                               <Sparkles className="w-2.5 h-2.5 text-sky-400" />
                               IN EXECUTION
                             </span>
@@ -474,7 +474,7 @@ export const ISOVerticalJourneyTimeline: React.FC<ISOVerticalJourneyTimelineProp
                           {stage.isoClauses && stage.isoClauses.length > 0 && (
                             <div className="flex items-center gap-1.5">
                               <span className="text-slate-500">ISO Clauses:</span>
-                              <span className="text-indigo-300 font-mono text-[11px] bg-indigo-950/60 px-1.5 py-0.5 rounded border border-indigo-800/40">
+                              <span className="text-indigo-300 font-mono text-xs bg-indigo-950/60 px-1.5 py-0.5 rounded border border-indigo-800/40">
                                 {stage.isoClauses.join(', ')}
                               </span>
                             </div>
@@ -493,7 +493,7 @@ export const ISOVerticalJourneyTimeline: React.FC<ISOVerticalJourneyTimelineProp
 
                         {/* Recommended action / Target link */}
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
-                          <span className="text-[11px] text-slate-400 line-clamp-1">
+                          <span className="text-xs text-slate-400 line-clamp-1">
                             {stage.nextRecommendedAction || stage.description || 'Continuous state gating validation'}
                           </span>
 

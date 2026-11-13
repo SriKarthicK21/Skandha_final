@@ -141,7 +141,7 @@ export const RiskMapModule: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div className="flex items-center space-x-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-rose-400 px-2.5 py-0.5 rounded-lg bg-rose-950 border border-rose-800 flex items-center space-x-1">
+              <span className="text-xs font-bold uppercase tracking-wider text-rose-400 px-2.5 py-0.5 rounded-lg bg-rose-950 border border-rose-800 flex items-center space-x-1">
                 <Flame className="w-3.5 h-3.5" />
                 <span>Dynamic D3 Risk Matrix</span>
               </span>
@@ -405,10 +405,10 @@ export const RiskMapModule: React.FC = () => {
           </div>
           <div>
             <div className="flex items-center space-x-2">
-              <span className="font-bold text-white uppercase tracking-wider text-[11px]">
+              <span className="font-bold text-white uppercase tracking-wider text-xs">
                 MAS TRM Technology Risk Exposure Engine
               </span>
-              <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+              <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${
                 masEnterpriseRiskProfile.exposureTier === 'CRITICAL_EXPOSURE' ? 'bg-rose-950 text-rose-300 border border-rose-800' :
                 masEnterpriseRiskProfile.exposureTier === 'HIGH_EXPOSURE' ? 'bg-orange-950 text-orange-300 border border-orange-800' :
                 'bg-emerald-950 text-emerald-300 border border-emerald-800'
@@ -416,7 +416,7 @@ export const RiskMapModule: React.FC = () => {
                 {masEnterpriseRiskProfile.exposureTier.replace(/_/g, ' ')}
               </span>
             </div>
-            <p className="text-slate-400 text-[11px] mt-0.5">
+            <p className="text-slate-400 text-xs mt-0.5">
               {masEnterpriseRiskProfile.mappedToMasCount} of {tenantRisks.length} enterprise technology risks mapped to statutory requirement IDs.
             </p>
           </div>
@@ -424,11 +424,11 @@ export const RiskMapModule: React.FC = () => {
 
         <div className="flex items-center space-x-3 flex-wrap gap-2">
           <div className="text-right font-mono">
-            <span className="text-[10px] text-slate-400 block">Enterprise Exposure</span>
+            <span className="text-xs text-slate-400 block">Enterprise Exposure</span>
             <span className="text-sm font-bold text-orange-400">{masEnterpriseRiskProfile.overallExposureScore} / 100</span>
           </div>
           <div className="text-right font-mono">
-            <span className="text-[10px] text-slate-400 block">Top Exposed Domain</span>
+            <span className="text-xs text-slate-400 block">Top Exposed Domain</span>
             <span className="text-sm font-bold text-rose-400">Domain {masEnterpriseRiskProfile.topExposedDomain || '8.0'}</span>
           </div>
           <button
@@ -487,11 +487,11 @@ export const RiskMapModule: React.FC = () => {
               </div>
               <div className="flex items-center space-x-2">
                 {showMasOverlay && (
-                  <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-indigo-950 text-indigo-300 border border-indigo-800 font-mono">
+                  <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-950 text-indigo-300 border border-indigo-800 font-mono">
                     MAS Exposure Active
                   </span>
                 )}
-                <span className="text-[11px] text-slate-400">
+                <span className="text-xs text-slate-400">
                   {filteredRisks.length} risks displayed
                 </span>
               </div>
@@ -575,7 +575,7 @@ export const RiskMapModule: React.FC = () => {
                   Residual Risk Mitigation Velocity Vectors
                 </h3>
               </div>
-              <span className="text-[11px] text-slate-400">
+              <span className="text-xs text-slate-400">
                 Inherent (Red) → Residual (Green) Displacement
               </span>
             </div>
@@ -684,10 +684,10 @@ export const RiskMapModule: React.FC = () => {
                         </td>
                         <td className="py-3 px-3 max-w-xs">
                           <div className="font-semibold text-white">{r.title}</div>
-                          <div className="text-[11px] text-slate-400 truncate">{r.threatDescription}</div>
+                          <div className="text-xs text-slate-400 truncate">{r.threatDescription}</div>
                         </td>
                         <td className="py-3 px-3 whitespace-nowrap">
-                          <span className="px-2 py-0.5 rounded bg-slate-800 text-[11px] text-slate-300 border border-slate-700">
+                          <span className="px-2 py-0.5 rounded bg-slate-800 text-xs text-slate-300 border border-slate-700">
                             {r.category}
                           </span>
                         </td>
@@ -703,12 +703,12 @@ export const RiskMapModule: React.FC = () => {
                         </td>
                         <td className="py-3 px-3 whitespace-nowrap">
                           {isAccepted ? (
-                            <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center space-x-1 w-fit">
+                            <span className="px-2 py-0.5 rounded text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center space-x-1 w-fit">
                               <Award className="w-3 h-3" />
                               <span>Accepted</span>
                             </span>
                           ) : (
-                            <span className="text-[11px] text-slate-500">
+                            <span className="text-xs text-slate-500">
                               {r.treatmentOption}
                             </span>
                           )}
@@ -716,23 +716,23 @@ export const RiskMapModule: React.FC = () => {
                         <td className="py-3 px-3 whitespace-nowrap">
                           <div className="flex items-center space-x-1.5 flex-wrap gap-1">
                             {isoControls.length > 0 && (
-                              <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800" title="ISO 27001 Control">
+                              <span className="text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800" title="ISO 27001 Control">
                                 {isoControls[0]}
                               </span>
                             )}
                             {(r.frameworkMappings?.masTrmRequirementIds || []).slice(0, 2).map(reqId => (
-                              <span key={reqId} className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800" title={`Mapped MAS TRM Requirement: ${reqId}`}>
+                              <span key={reqId} className="text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800" title={`Mapped MAS TRM Requirement: ${reqId}`}>
                                 {reqId}
                               </span>
                             ))}
                             {hasActiveTelemetry && (
-                              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-800 animate-pulse">
+                              <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-800 animate-pulse">
                                 Live Alert
                               </span>
                             )}
                           </div>
                         </td>
-                        <td className="py-3 px-3 whitespace-nowrap text-[11px] text-slate-400">
+                        <td className="py-3 px-3 whitespace-nowrap text-xs text-slate-400">
                           {r.treatmentOwner}
                         </td>
                         <td className="py-3 px-3 text-right whitespace-nowrap">

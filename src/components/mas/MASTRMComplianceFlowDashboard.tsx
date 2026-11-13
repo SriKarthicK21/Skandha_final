@@ -396,7 +396,7 @@ export const MASTRMComplianceFlowDashboard: React.FC = () => {
               </p>
             </div>
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1.5">
+              <span className="px-2.5 py-0.5 rounded text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 <span>Continuous Regulatory Alignment Active</span>
               </span>
@@ -432,8 +432,8 @@ export const MASTRMComplianceFlowDashboard: React.FC = () => {
                       : 'bg-slate-800/50 border-slate-700/50 text-slate-400 hover:border-slate-500 hover:text-white'
                   }`}
                 >
-                  <div className="text-[10px] font-bold opacity-80">{step.num}</div>
-                  <div className="text-[11px] font-semibold truncate mt-0.5">{step.title}</div>
+                  <div className="text-xs font-bold opacity-80">{step.num}</div>
+                  <div className="text-xs font-semibold truncate mt-0.5">{step.title}</div>
                 </button>
               );
             })}
@@ -544,7 +544,7 @@ export const MASTRMComplianceFlowDashboard: React.FC = () => {
                     className="p-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-rose-500/60 hover:bg-slate-800/60 transition-all cursor-pointer group shadow-md"
                   >
                     <div className="flex items-center justify-between gap-1 mb-2">
-                      <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                      <span className="text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
                         {mod.number}
                       </span>
                       <div className="p-1 rounded-md bg-slate-800/80 group-hover:bg-rose-500/20 transition-colors">
@@ -555,11 +555,11 @@ export const MASTRMComplianceFlowDashboard: React.FC = () => {
                     <h4 className="text-xs font-semibold text-white group-hover:text-rose-300 transition-colors line-clamp-1">
                       {mod.shortTitle}
                     </h4>
-                    <span className="text-[10px] text-slate-400 block mt-0.5 truncate">
+                    <span className="text-xs text-slate-400 block mt-0.5 truncate">
                       {mod.trmSection}
                     </span>
 
-                    <div className="flex items-center justify-between mt-2 pt-2 border-t border-slate-800/80 text-[10px]">
+                    <div className="flex items-center justify-between mt-2 pt-2 border-t border-slate-800/80 text-xs">
                       <span className="text-slate-400">{mod.totalRequirements} Reqs</span>
                       <span
                         className={`font-semibold ${
@@ -587,7 +587,7 @@ export const MASTRMComplianceFlowDashboard: React.FC = () => {
                     <h3 className="text-sm font-bold text-white uppercase tracking-wider">
                       MAS TRM Readiness
                     </h3>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                    <span className="px-2 py-0.5 rounded text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
                       CALIBRATED
                     </span>
                   </div>
@@ -626,7 +626,7 @@ export const MASTRMComplianceFlowDashboard: React.FC = () => {
                       </svg>
                       <div className="absolute flex flex-col items-center justify-center text-center">
                         <span className="text-3xl font-extrabold text-white tracking-tight">82%</span>
-                        <span className="text-[10px] text-slate-400 font-medium uppercase tracking-wider">
+                        <span className="text-xs text-slate-400 font-medium uppercase tracking-wider">
                           Ready for Audit
                         </span>
                       </div>
@@ -644,23 +644,23 @@ export const MASTRMComplianceFlowDashboard: React.FC = () => {
                   <div className="grid grid-cols-4 gap-2 text-center text-xs">
                     <div className="bg-slate-800/60 p-2 rounded-lg">
                       <div className="font-bold text-emerald-400 text-sm">52</div>
-                      <span className="text-[10px] text-slate-400">Implemented</span>
+                      <span className="text-xs text-slate-400">Implemented</span>
                     </div>
                     <div className="bg-slate-800/60 p-2 rounded-lg">
                       <div className="font-bold text-amber-400 text-sm">8</div>
-                      <span className="text-[10px] text-slate-400">In Progress</span>
+                      <span className="text-xs text-slate-400">In Progress</span>
                     </div>
                     <div className="bg-slate-800/60 p-2 rounded-lg">
                       <div className="font-bold text-rose-400 text-sm">7</div>
-                      <span className="text-[10px] text-slate-400">Open Gaps</span>
+                      <span className="text-xs text-slate-400">Open Gaps</span>
                     </div>
                     <div className="bg-slate-800/60 p-2 rounded-lg">
                       <div className="font-bold text-rose-500 text-sm">3</div>
-                      <span className="text-[10px] text-slate-400">Overdue</span>
+                      <span className="text-xs text-slate-400">Overdue</span>
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between text-[11px] text-slate-400 px-1 pt-1">
+                  <div className="flex flex-wrap items-center justify-between text-xs text-slate-400 px-1 pt-1">
                     <span>73 Applicable Req</span>
                     <span>&bull;</span>
                     <span>5 Not Applicable</span>
@@ -705,19 +705,19 @@ export const MASTRMComplianceFlowDashboard: React.FC = () => {
 
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-3.5 rounded-lg bg-slate-800/60 border border-slate-700/60 mb-5 text-xs">
                     <div>
-                      <span className="text-[11px] text-slate-400 block">Framework</span>
+                      <span className="text-xs text-slate-400 block">Framework</span>
                       <strong className="text-rose-300">MAS TRM & ISO 27001</strong>
                     </div>
                     <div>
-                      <span className="text-[11px] text-slate-400 block">Action Owner</span>
+                      <span className="text-xs text-slate-400 block">Action Owner</span>
                       <strong className="text-white">Infrastructure Manager</strong>
                     </div>
                     <div>
-                      <span className="text-[11px] text-slate-400 block">Statutory Due Date</span>
+                      <span className="text-xs text-slate-400 block">Statutory Due Date</span>
                       <strong className="text-amber-400">28 Sep 2026</strong>
                     </div>
                     <div>
-                      <span className="text-[11px] text-slate-400 block">Related System</span>
+                      <span className="text-xs text-slate-400 block">Related System</span>
                       <strong className="text-white">Core Banking Platform</strong>
                     </div>
                   </div>
@@ -780,7 +780,7 @@ export const MASTRMComplianceFlowDashboard: React.FC = () => {
                           }`} />
                           <div>
                             <strong className="text-white block">{sys.systemName}</strong>
-                            <span className="text-slate-400 text-[11px]">{sys.businessService}</span>
+                            <span className="text-slate-400 text-xs">{sys.businessService}</span>
                           </div>
                         </div>
 
@@ -788,7 +788,7 @@ export const MASTRMComplianceFlowDashboard: React.FC = () => {
                           <span className="text-slate-400">
                             RTO: <strong className="text-slate-200">&le; {sys.rtoTargetHours}h</strong>
                           </span>
-                          <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                          <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                             sys.testStatus === 'Compliant'
                               ? 'bg-emerald-500/20 text-emerald-300'
                               : sys.testStatus === 'Due Soon'
@@ -816,7 +816,7 @@ export const MASTRMComplianceFlowDashboard: React.FC = () => {
                     <h3 className="text-base font-bold text-white tracking-wide">
                       Audit-Ready Compliance Gap & High-Risk Requirements
                     </h3>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40 uppercase">
+                    <span className="px-2 py-0.5 rounded text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40 uppercase">
                       Audit Exposure
                     </span>
                   </div>
@@ -855,10 +855,10 @@ export const MASTRMComplianceFlowDashboard: React.FC = () => {
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-2">
-                        <span className="px-2 py-0.5 rounded font-mono text-[11px] font-bold bg-slate-900 text-rose-400 border border-slate-700">
+                        <span className="px-2 py-0.5 rounded font-mono text-xs font-bold bg-slate-900 text-rose-400 border border-slate-700">
                           {item.req.requirementCode}
                         </span>
-                        <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                        <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                           item.score < 50
                             ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
                             : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
@@ -870,7 +870,7 @@ export const MASTRMComplianceFlowDashboard: React.FC = () => {
                       <h4 className="text-xs font-bold text-white group-hover:text-rose-300 transition-colors line-clamp-1">
                         {item.req.title}
                       </h4>
-                      <span className="text-[11px] text-slate-400 block mt-0.5 truncate">
+                      <span className="text-xs text-slate-400 block mt-0.5 truncate">
                         {item.req.domainName}
                       </span>
 
@@ -885,7 +885,7 @@ export const MASTRMComplianceFlowDashboard: React.FC = () => {
                       </div>
 
                       {/* Cross-Referenced Open Findings & Tech Risks */}
-                      <div className="mt-3 space-y-1.5 text-[11px]">
+                      <div className="mt-3 space-y-1.5 text-xs">
                         {item.correlatedFindings.length > 0 ? (
                           <div className="p-2 rounded bg-rose-950/30 border border-rose-900/40 text-rose-300">
                             <div className="flex items-center justify-between">
@@ -894,24 +894,24 @@ export const MASTRMComplianceFlowDashboard: React.FC = () => {
                                 {item.correlatedFindings.length} Open Finding(s)
                               </span>
                               {item.majorCount > 0 && (
-                                <span className="text-[10px] font-bold text-rose-400 bg-rose-900/60 px-1.5 py-0.5 rounded">
+                                <span className="text-xs font-bold text-rose-400 bg-rose-900/60 px-1.5 py-0.5 rounded">
                                   {item.majorCount} Major NC
                                 </span>
                               )}
                             </div>
-                            <span className="text-[10px] text-slate-400 block truncate mt-0.5">
+                            <span className="text-xs text-slate-400 block truncate mt-0.5">
                               {item.correlatedFindings[0]?.title}
                             </span>
                           </div>
                         ) : (
                           <div className="p-2 rounded bg-amber-950/20 border border-amber-900/40 text-amber-300 flex items-center gap-1.5">
                             <Clock className="w-3 h-3 text-amber-400 shrink-0" />
-                            <span className="text-[10px]">Statutory requirement gap pending evidence</span>
+                            <span className="text-xs">Statutory requirement gap pending evidence</span>
                           </div>
                         )}
 
                         {item.correlatedTechRisks.length > 0 && (
-                          <div className="flex items-center gap-1 text-[10px] text-orange-400 font-mono">
+                          <div className="flex items-center gap-1 text-xs text-orange-400 font-mono">
                             <Flame className="w-3 h-3 text-orange-400 shrink-0" />
                             <span>Risk {item.correlatedTechRisks[0].riskCode}: Residual {item.correlatedTechRisks[0].residualScore}</span>
                           </div>
@@ -925,7 +925,7 @@ export const MASTRMComplianceFlowDashboard: React.FC = () => {
                         setSelectedAuditReqCode(item.req.requirementCode);
                         setViewMode('audit_report');
                       }}
-                      className="mt-3 w-full py-1.5 rounded-lg text-[11px] font-semibold bg-slate-900/80 hover:bg-rose-600 hover:text-white text-slate-300 border border-slate-700/80 transition-all flex items-center justify-center gap-1"
+                      className="mt-3 w-full py-1.5 rounded-lg text-xs font-semibold bg-slate-900/80 hover:bg-rose-600 hover:text-white text-slate-300 border border-slate-700/80 transition-all flex items-center justify-center gap-1"
                     >
                       <span>Inspect Audit Detail</span>
                       <ArrowRight className="w-3 h-3" />
@@ -950,7 +950,7 @@ export const MASTRMComplianceFlowDashboard: React.FC = () => {
                 <div className="space-y-1.5">
                   {[5, 4, 3, 2, 1].map(likelihood => (
                     <div key={likelihood} className="flex items-center gap-1.5">
-                      <span className="text-[10px] text-slate-400 w-4 font-bold">{likelihood}</span>
+                      <span className="text-xs text-slate-400 w-4 font-bold">{likelihood}</span>
                       <div className="grid grid-cols-5 gap-1.5 flex-1">
                         {[1, 2, 3, 4, 5].map(impact => {
                           const score = likelihood * impact;
@@ -981,7 +981,7 @@ export const MASTRMComplianceFlowDashboard: React.FC = () => {
                       </div>
                     </div>
                   ))}
-                  <div className="flex justify-between text-[10px] text-slate-400 pl-6 pt-1 font-mono">
+                  <div className="flex justify-between text-xs text-slate-400 pl-6 pt-1 font-mono">
                     <span>1: Negligible</span>
                     <span>2: Minor</span>
                     <span>3: Moderate</span>
@@ -1010,17 +1010,17 @@ export const MASTRMComplianceFlowDashboard: React.FC = () => {
                     <div key={rsk.id} className="py-2.5 flex items-center justify-between gap-3 text-xs">
                       <div>
                         <div className="flex items-center gap-2 mb-0.5">
-                          <span className="font-mono text-[10px] font-bold text-rose-400">{rsk.riskCode}</span>
+                          <span className="font-mono text-xs font-bold text-rose-400">{rsk.riskCode}</span>
                           <strong className="text-white">{rsk.title}</strong>
                         </div>
-                        <span className="text-[11px] text-slate-400">
+                        <span className="text-xs text-slate-400">
                           Threat: {rsk.threatDescription}
                         </span>
                       </div>
 
                       <div className="flex items-center gap-3 shrink-0">
                         <div className="text-right">
-                          <span className="text-[10px] text-slate-400 block">Inherent / Residual</span>
+                          <span className="text-xs text-slate-400 block">Inherent / Residual</span>
                           <strong className="text-slate-200">
                             <span className="text-rose-400">{rsk.inherentScore}</span> &rarr;{' '}
                             <span className="text-emerald-400">{rsk.residualScore}</span>

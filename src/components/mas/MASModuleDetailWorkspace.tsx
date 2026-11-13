@@ -112,7 +112,7 @@ export const MASModuleDetailWorkspace: React.FC<Props> = ({
                   MODULE {moduleData.number}
                 </span>
                 <span className="text-xs text-slate-400">{moduleData.trmSection}</span>
-                <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-rose-500/10 text-rose-300 border border-rose-500/20">
+                <span className="px-2 py-0.5 rounded text-xs font-semibold bg-rose-500/10 text-rose-300 border border-rose-500/20">
                   {moduleData.criticality} CRITICALITY
                 </span>
               </div>
@@ -125,17 +125,17 @@ export const MASModuleDetailWorkspace: React.FC<Props> = ({
 
           <div className="flex items-center gap-4 bg-slate-800/60 p-4 rounded-xl border border-slate-700/60 shrink-0">
             <div className="text-center">
-              <span className="text-[11px] text-slate-400 block">Total Requirements</span>
+              <span className="text-xs text-slate-400 block">Total Requirements</span>
               <strong className="text-xl font-bold text-white">{moduleData.totalRequirements}</strong>
             </div>
             <div className="w-px h-8 bg-slate-700" />
             <div className="text-center">
-              <span className="text-[11px] text-slate-400 block">Implemented</span>
+              <span className="text-xs text-slate-400 block">Implemented</span>
               <strong className="text-xl font-bold text-emerald-400">{moduleData.implementedCount}</strong>
             </div>
             <div className="w-px h-8 bg-slate-700" />
             <div className="text-center">
-              <span className="text-[11px] text-slate-400 block">In Progress</span>
+              <span className="text-xs text-slate-400 block">In Progress</span>
               <strong className="text-xl font-bold text-amber-400">{moduleData.inProgressCount}</strong>
             </div>
           </div>
@@ -212,7 +212,7 @@ export const MASModuleDetailWorkspace: React.FC<Props> = ({
                     <h4 className="text-sm font-semibold text-white">
                       Mandatory Policy & Procedural Governance Standards
                     </h4>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                    <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                       COMPLIANT
                     </span>
                   </div>
@@ -221,7 +221,7 @@ export const MASModuleDetailWorkspace: React.FC<Props> = ({
                     incorporating zero trust network architecture, defense-in-depth, and annual review cycles.
                   </p>
 
-                  <div className="flex flex-wrap items-center gap-3 mt-3 text-[11px] text-slate-400">
+                  <div className="flex flex-wrap items-center gap-3 mt-3 text-xs text-slate-400">
                     <span className="flex items-center gap-1 text-slate-300">
                       <FileText className="w-3.5 h-3.5 text-rose-400" />
                       Required Evidence: <strong>Approved Security Policy v3.2 (Signed by CISO)</strong>
@@ -249,7 +249,7 @@ export const MASModuleDetailWorkspace: React.FC<Props> = ({
                     <h4 className="text-sm font-semibold text-white">
                       Technical Control Implementation & Independent Verification
                     </h4>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                    <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">
                       IN PROGRESS (92%)
                     </span>
                   </div>
@@ -258,7 +258,7 @@ export const MASModuleDetailWorkspace: React.FC<Props> = ({
                     session recording, log retention for 12 months minimum, and four-eyes access reviews.
                   </p>
 
-                  <div className="flex flex-wrap items-center gap-3 mt-3 text-[11px] text-slate-400">
+                  <div className="flex flex-wrap items-center gap-3 mt-3 text-xs text-slate-400">
                     <span className="flex items-center gap-1 text-slate-300">
                       <FileText className="w-3.5 h-3.5 text-rose-400" />
                       Required Evidence: <strong>Technical Configuration Audit Logs & SIEM Ingestion Proof</strong>
@@ -299,7 +299,7 @@ export const MASModuleDetailWorkspace: React.FC<Props> = ({
                         {sys.id}
                       </span>
                       <h4 className="text-sm font-semibold text-white">{sys.systemName}</h4>
-                      <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-rose-500/20 text-rose-300">
+                      <span className="px-2 py-0.5 rounded text-xs font-semibold bg-rose-500/20 text-rose-300">
                         {sys.systemClassification}
                       </span>
                     </div>
@@ -310,7 +310,7 @@ export const MASModuleDetailWorkspace: React.FC<Props> = ({
                       <span>RTO: <strong className="text-rose-400">&le; {sys.rtoTargetHours} Hours</strong></span>
                       <span>RPO: <strong className="text-amber-400">&le; {sys.rpoTargetHours} Hours</strong></span>
                       <span>Next DR Drill: <strong className="text-white">{sys.nextRecoveryTestDate}</strong></span>
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                      <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                         sys.testStatus === 'Compliant'
                           ? 'bg-emerald-500/20 text-emerald-300'
                           : sys.testStatus === 'Due Soon'
@@ -350,7 +350,7 @@ export const MASModuleDetailWorkspace: React.FC<Props> = ({
                         {rsk.riskCode}
                       </span>
                       <h4 className="text-sm font-semibold text-white">{rsk.title}</h4>
-                      <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-500/20 text-amber-300">
+                      <span className="px-2 py-0.5 rounded text-xs font-semibold bg-amber-500/20 text-amber-300">
                         {rsk.category} Risk
                       </span>
                     </div>

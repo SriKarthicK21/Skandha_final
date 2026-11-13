@@ -233,7 +233,7 @@ export const ISO27001ControlsBreakdownModal: React.FC<ISO27001ControlsBreakdownM
                 <h2 className="text-base sm:text-lg font-bold tracking-tight">
                   ISO/IEC 27001:2022 Compliance Health — Controls Breakdown
                 </h2>
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                <span className="px-2 py-0.5 rounded text-xs font-mono font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                   Annex A (93 Controls)
                 </span>
               </div>
@@ -336,7 +336,7 @@ export const ISO27001ControlsBreakdownModal: React.FC<ISO27001ControlsBreakdownM
                 <span className="text-xs font-bold uppercase tracking-wider text-indigo-400">
                   ISO 27001 Health
                 </span>
-                <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                <span className="px-1.5 py-0.2 rounded text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
                   {data?.status || 'Attention Required'}
                 </span>
               </div>
@@ -364,7 +364,7 @@ export const ISO27001ControlsBreakdownModal: React.FC<ISO27001ControlsBreakdownM
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>Verified Controls</span>
               </span>
-              <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-400">
+              <span className="px-1.5 py-0.5 rounded text-xs font-mono font-bold bg-emerald-500/20 text-emerald-400">
                 {data?.counts.verifiedPercentage || 74.2}%
               </span>
             </div>
@@ -376,7 +376,7 @@ export const ISO27001ControlsBreakdownModal: React.FC<ISO27001ControlsBreakdownM
                 / {data?.totalControls || 93} controls
               </span>
             </div>
-            <p className={`text-[11px] mt-1 line-clamp-1 ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>
+            <p className={`text-xs mt-1 line-clamp-1 ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>
               Fully effective with cryptographic SHA-256 evidence.
             </p>
           </div>
@@ -399,7 +399,7 @@ export const ISO27001ControlsBreakdownModal: React.FC<ISO27001ControlsBreakdownM
                 <AlertTriangle className="w-3.5 h-3.5" />
                 <span>Remediating</span>
               </span>
-              <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-400">
+              <span className="px-1.5 py-0.5 rounded text-xs font-mono font-bold bg-amber-500/20 text-amber-400">
                 {data?.counts.remediatingPercentage || 15.1}%
               </span>
             </div>
@@ -411,7 +411,7 @@ export const ISO27001ControlsBreakdownModal: React.FC<ISO27001ControlsBreakdownM
                 / {data?.totalControls || 93} controls
               </span>
             </div>
-            <p className={`text-[11px] mt-1 line-clamp-1 ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>
+            <p className={`text-xs mt-1 line-clamp-1 ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>
               Active CAPA tickets assigned; operating with minor gap.
             </p>
           </div>
@@ -434,7 +434,7 @@ export const ISO27001ControlsBreakdownModal: React.FC<ISO27001ControlsBreakdownM
                 <XCircle className="w-3.5 h-3.5" />
                 <span>Failed / Non-Conformant</span>
               </span>
-              <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-rose-500/20 text-rose-400">
+              <span className="px-1.5 py-0.5 rounded text-xs font-mono font-bold bg-rose-500/20 text-rose-400">
                 {data?.counts.failedPercentage || 10.7}%
               </span>
             </div>
@@ -446,7 +446,7 @@ export const ISO27001ControlsBreakdownModal: React.FC<ISO27001ControlsBreakdownM
                 / {data?.totalControls || 93} controls
               </span>
             </div>
-            <p className={`text-[11px] mt-1 line-clamp-1 ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>
+            <p className={`text-xs mt-1 line-clamp-1 ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>
               Audit deficiencies: 1 Major NC, 9 Minor NCs open.
             </p>
           </div>
@@ -482,7 +482,7 @@ export const ISO27001ControlsBreakdownModal: React.FC<ISO27001ControlsBreakdownM
             }`}
           >
             <span>Organizational (A.5)</span>
-            <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-black/20">
+            <span className="px-1.5 py-0.2 rounded-full text-xs font-mono bg-black/20">
               37
             </span>
           </button>
@@ -498,7 +498,7 @@ export const ISO27001ControlsBreakdownModal: React.FC<ISO27001ControlsBreakdownM
             }`}
           >
             <span>People (A.6)</span>
-            <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-black/20">
+            <span className="px-1.5 py-0.2 rounded-full text-xs font-mono bg-black/20">
               8
             </span>
           </button>
@@ -514,7 +514,7 @@ export const ISO27001ControlsBreakdownModal: React.FC<ISO27001ControlsBreakdownM
             }`}
           >
             <span>Physical (A.7)</span>
-            <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-black/20">
+            <span className="px-1.5 py-0.2 rounded-full text-xs font-mono bg-black/20">
               14
             </span>
           </button>
@@ -530,7 +530,7 @@ export const ISO27001ControlsBreakdownModal: React.FC<ISO27001ControlsBreakdownM
             }`}
           >
             <span>Technological (A.8)</span>
-            <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-black/20">
+            <span className="px-1.5 py-0.2 rounded-full text-xs font-mono bg-black/20">
               34
             </span>
           </button>
@@ -665,7 +665,7 @@ export const ISO27001ControlsBreakdownModal: React.FC<ISO27001ControlsBreakdownM
             </div>
           ) : (
             <table className="w-full text-left border-collapse">
-              <thead className={`sticky top-0 z-10 text-[11px] font-bold uppercase tracking-wider border-b ${
+              <thead className={`sticky top-0 z-10 text-xs font-bold uppercase tracking-wider border-b ${
                 isLight ? 'bg-slate-100 text-slate-600 border-slate-200' : 'bg-[#0E1628] text-slate-400 border-[#1B2639]'
               }`}>
                 <tr>
@@ -699,13 +699,13 @@ export const ISO27001ControlsBreakdownModal: React.FC<ISO27001ControlsBreakdownM
                       <td className="py-3 px-4 whitespace-nowrap font-mono font-bold align-top">
                         <div className="flex flex-col space-y-1">
                           <span className="text-indigo-400 text-sm">{ctrl.controlCode}</span>
-                          <span className={`text-[10px] font-sans px-1.5 py-0.2 rounded w-fit ${
+                          <span className={`text-xs font-sans px-1.5 py-0.2 rounded w-fit ${
                             isLight ? 'bg-slate-200 text-slate-700' : 'bg-[#182338] text-slate-300'
                           }`}>
                             {ctrl.category}
                           </span>
                           {ctrl.isNewIn2022 && (
-                            <span className="text-[9px] font-sans font-bold px-1.5 py-0.2 rounded w-fit bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                            <span className="text-xs font-sans font-bold px-1.5 py-0.2 rounded w-fit bg-purple-500/20 text-purple-300 border border-purple-500/30">
                               NEW 2022
                             </span>
                           )}
@@ -719,12 +719,12 @@ export const ISO27001ControlsBreakdownModal: React.FC<ISO27001ControlsBreakdownM
                             {ctrl.title}
                           </span>
                         </div>
-                        <p className={`text-[11px] mt-1 line-clamp-2 leading-relaxed ${
+                        <p className={`text-xs mt-1 line-clamp-2 leading-relaxed ${
                           isLight ? 'text-slate-600' : 'text-slate-400'
                         }`}>
                           {ctrl.description}
                         </p>
-                        <div className="mt-1.5 flex items-center space-x-2 text-[10px] font-mono text-slate-500">
+                        <div className="mt-1.5 flex items-center space-x-2 text-xs font-mono text-slate-500">
                           <span className="flex items-center space-x-1">
                             <Building className="w-3 h-3 text-slate-400" />
                             <span>{ctrl.responsibleDepartment}</span>
@@ -737,24 +737,24 @@ export const ISO27001ControlsBreakdownModal: React.FC<ISO27001ControlsBreakdownM
                       {/* Breakdown Status Badge */}
                       <td className="py-3 px-4 whitespace-nowrap text-center align-top">
                         {isVerified && (
-                          <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                          <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
                             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                             <span>Verified</span>
                           </span>
                         )}
                         {isRemediating && (
-                          <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                          <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">
                             <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                             <span>Remediating</span>
                           </span>
                         )}
                         {isFailed && (
-                          <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30">
+                          <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30">
                             <XCircle className="w-3.5 h-3.5 text-rose-400 shrink-0" />
                             <span>Failed</span>
                           </span>
                         )}
-                        <div className="mt-1 text-[10px] font-mono text-slate-400">
+                        <div className="mt-1 text-xs font-mono text-slate-400">
                           {ctrl.effectiveness}
                         </div>
                       </td>
@@ -777,7 +777,7 @@ export const ISO27001ControlsBreakdownModal: React.FC<ISO27001ControlsBreakdownM
                             {ctrl.findingItems.map(f => (
                               <span
                                 key={f.id}
-                                className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded border flex items-center space-x-1 ${
+                                className={`text-xs font-mono font-bold px-1.5 py-0.5 rounded border flex items-center space-x-1 ${
                                   f.severity === 'Major NC'
                                     ? 'bg-rose-950/60 text-rose-300 border-rose-500/40'
                                     : f.severity === 'Minor NC'
@@ -802,7 +802,7 @@ export const ISO27001ControlsBreakdownModal: React.FC<ISO27001ControlsBreakdownM
                             <FileCheck className="w-3.5 h-3.5" />
                             <span>{ctrl.verifiedEvidenceCount}/{ctrl.evidenceCount}</span>
                           </span>
-                          <span className="text-[10px] text-slate-500 font-mono mt-0.5">
+                          <span className="text-xs text-slate-500 font-mono mt-0.5">
                             SHA-256 Valid
                           </span>
                         </div>
@@ -827,7 +827,7 @@ export const ISO27001ControlsBreakdownModal: React.FC<ISO27001ControlsBreakdownM
                               />
                             ))}
                           </div>
-                          <span className="text-[10px] font-mono text-slate-400 mt-1">
+                          <span className="text-xs font-mono text-slate-400 mt-1">
                             L{ctrl.maturityLevel}/5
                           </span>
                         </div>
@@ -984,7 +984,7 @@ export const ISO27001ControlsBreakdownModal: React.FC<ISO27001ControlsBreakdownM
                 >
                   <Database className="w-3.5 h-3.5 text-emerald-400" />
                   <span>Drill-Down Breakdown</span>
-                  <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-black/25 text-emerald-300">
+                  <span className="px-1.5 py-0.2 rounded text-xs font-mono bg-black/25 text-emerald-300">
                     Status &amp; Criteria
                   </span>
                 </button>
@@ -1001,7 +1001,7 @@ export const ISO27001ControlsBreakdownModal: React.FC<ISO27001ControlsBreakdownM
                 >
                   <GitFork className="w-3.5 h-3.5 text-indigo-300" />
                   <span>Lineage Explorer</span>
-                  <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-black/25 text-indigo-200">
+                  <span className="px-1.5 py-0.2 rounded text-xs font-mono bg-black/25 text-indigo-200">
                     4-Hop Provenance
                   </span>
                 </button>
@@ -1021,7 +1021,7 @@ export const ISO27001ControlsBreakdownModal: React.FC<ISO27001ControlsBreakdownM
                 </button>
               </div>
 
-              <span className="text-[11px] font-mono text-slate-400 hidden sm:inline">
+              <span className="text-xs font-mono text-slate-400 hidden sm:inline">
                 SQLite Relational Engine (node:sqlite)
               </span>
             </div>
@@ -1064,7 +1064,7 @@ export const ISO27001ControlsBreakdownModal: React.FC<ISO27001ControlsBreakdownM
                   {selectedControl.breakdownStatus === 'Failed' && <XCircle className="w-6 h-6 text-rose-400" />}
                   <div>
                     <span className="font-bold text-sm">Status: {selectedControl.breakdownStatus}</span>
-                    <p className="text-[11px] opacity-90">{selectedControl.breakdownReason}</p>
+                    <p className="text-xs opacity-90">{selectedControl.breakdownReason}</p>
                   </div>
                 </div>
                 <span className="font-mono text-xs font-bold uppercase px-2 py-1 rounded bg-black/30">
@@ -1089,7 +1089,7 @@ export const ISO27001ControlsBreakdownModal: React.FC<ISO27001ControlsBreakdownM
                 <div className={`p-3 rounded-lg border ${
                   isLight ? 'bg-slate-50 border-slate-200' : 'bg-[#121E33] border-[#1D2B44]'
                 }`}>
-                  <span className="text-[10px] font-bold uppercase text-slate-400">2013 Edition Crosswalk</span>
+                  <span className="text-xs font-bold uppercase text-slate-400">2013 Edition Crosswalk</span>
                   <p className="font-mono text-xs font-semibold text-indigo-400 mt-1">
                     {selectedControl.iso2013Mapping || 'Direct Annex A mapping'}
                   </p>
@@ -1097,7 +1097,7 @@ export const ISO27001ControlsBreakdownModal: React.FC<ISO27001ControlsBreakdownM
                 <div className={`p-3 rounded-lg border ${
                   isLight ? 'bg-slate-50 border-slate-200' : 'bg-[#121E33] border-[#1D2B44]'
                 }`}>
-                  <span className="text-[10px] font-bold uppercase text-slate-400">Responsible Department</span>
+                  <span className="text-xs font-bold uppercase text-slate-400">Responsible Department</span>
                   <p className="font-mono text-xs font-semibold text-slate-200 mt-1">
                     {selectedControl.responsibleDepartment} (SLA: {selectedControl.evidenceCollectionSlaDays}d)
                   </p>
@@ -1111,7 +1111,7 @@ export const ISO27001ControlsBreakdownModal: React.FC<ISO27001ControlsBreakdownM
                     <FileCheck className="w-3.5 h-3.5 text-indigo-400" />
                     <span>Auditor Verification Procedure</span>
                   </h4>
-                  <div className={`p-3.5 rounded-lg border font-mono text-[11px] leading-relaxed ${
+                  <div className={`p-3.5 rounded-lg border font-mono text-xs leading-relaxed ${
                     isLight ? 'bg-slate-50 border-slate-200 text-slate-700' : 'bg-[#121E33] border-[#1D2B44] text-slate-300'
                   }`}>
                     {selectedControl.auditorVerificationProcedure}
@@ -1126,7 +1126,7 @@ export const ISO27001ControlsBreakdownModal: React.FC<ISO27001ControlsBreakdownM
                     <Lock className="w-3.5 h-3.5 text-emerald-400" />
                     <span>Linked Evidence Artifacts (Cryptographic Vault)</span>
                   </span>
-                  <span className="text-[10px] font-mono text-emerald-400 font-normal">
+                  <span className="text-xs font-mono text-emerald-400 font-normal">
                     SHA-256 Tamper-Evident
                   </span>
                 </h4>
@@ -1148,7 +1148,7 @@ export const ISO27001ControlsBreakdownModal: React.FC<ISO27001ControlsBreakdownM
                         <div className="space-y-1">
                           <div className="flex items-center space-x-2">
                             <span className="font-semibold text-slate-200">{evd.title}</span>
-                            <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${
+                            <span className={`px-1.5 py-0.2 rounded text-xs font-bold ${
                               evd.status === 'Verified'
                                 ? 'bg-emerald-500/20 text-emerald-300'
                                 : evd.status === 'Pending Review'
@@ -1158,7 +1158,7 @@ export const ISO27001ControlsBreakdownModal: React.FC<ISO27001ControlsBreakdownM
                               {evd.status}
                             </span>
                           </div>
-                          <div className="flex items-center space-x-2 text-[10px] font-mono text-slate-400">
+                          <div className="flex items-center space-x-2 text-xs font-mono text-slate-400">
                             <span>{evd.fileName}</span>
                             <span>•</span>
                             <span className="text-indigo-400">Hash: {evd.sha256Hash.substring(0, 16)}...</span>
@@ -1202,21 +1202,21 @@ export const ISO27001ControlsBreakdownModal: React.FC<ISO27001ControlsBreakdownM
                       >
                         <div className="flex items-center justify-between">
                           <span className="font-bold text-sm text-slate-100">{fnd.findingCode}: {fnd.title}</span>
-                          <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-black/40 text-rose-300">
+                          <span className="px-2 py-0.5 rounded text-xs font-bold uppercase bg-black/40 text-rose-300">
                             {fnd.severity}
                           </span>
                         </div>
                         {fnd.rootCause && (
-                          <div className="mt-2 text-[11px] text-slate-300">
+                          <div className="mt-2 text-xs text-slate-300">
                             <strong>Root Cause:</strong> {fnd.rootCause}
                           </div>
                         )}
                         {fnd.remediationPlan && (
-                          <div className="mt-1 text-[11px] text-slate-300">
+                          <div className="mt-1 text-xs text-slate-300">
                             <strong>Remediation Plan:</strong> {fnd.remediationPlan}
                           </div>
                         )}
-                        <div className="mt-2 text-[10px] font-mono text-slate-400 flex items-center justify-between">
+                        <div className="mt-2 text-xs font-mono text-slate-400 flex items-center justify-between">
                           <span>Target Date: {fnd.targetRemediationDate}</span>
                           <span className="text-amber-400">Status: {fnd.status}</span>
                         </div>
@@ -1282,7 +1282,7 @@ export const ISO27001ControlsBreakdownModal: React.FC<ISO27001ControlsBreakdownM
 
                   {/* Effectiveness Selector */}
                   <div>
-                    <label className="text-[11px] font-semibold text-slate-400 block mb-1">
+                    <label className="text-xs font-semibold text-slate-400 block mb-1">
                       Operational Effectiveness
                     </label>
                     <select
@@ -1300,7 +1300,7 @@ export const ISO27001ControlsBreakdownModal: React.FC<ISO27001ControlsBreakdownM
 
                   {/* Auditor Notes */}
                   <div>
-                    <label className="text-[11px] font-semibold text-slate-400 block mb-1">
+                    <label className="text-xs font-semibold text-slate-400 block mb-1">
                       Auditor Evaluation & Test Notes
                     </label>
                     <textarea
@@ -1350,7 +1350,7 @@ export const ISO27001ControlsBreakdownModal: React.FC<ISO27001ControlsBreakdownM
             <div className={`p-4 border-t flex items-center justify-between text-xs ${
               isLight ? 'bg-slate-50 border-slate-200' : 'bg-[#111C30] border-[#1B2639]'
             }`}>
-              <span className="text-slate-400 font-mono text-[11px]">
+              <span className="text-slate-400 font-mono text-xs">
                 Control ID: {selectedControl.id}
               </span>
               <button
@@ -1403,7 +1403,7 @@ export const ISO27001ControlsBreakdownModal: React.FC<ISO27001ControlsBreakdownM
                 </button>
               </div>
 
-              <pre className="p-3.5 rounded-lg bg-[#080D1A] border border-[#182338] text-indigo-300 font-mono text-[11px] overflow-x-auto max-h-96 leading-relaxed">
+              <pre className="p-3.5 rounded-lg bg-[#080D1A] border border-[#182338] text-indigo-300 font-mono text-xs overflow-x-auto max-h-96 leading-relaxed">
                 {data?.executedSqlQuery}
               </pre>
 

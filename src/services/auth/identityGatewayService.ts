@@ -930,7 +930,7 @@ function safeBase64Encode(str: string): string {
     const session = Array.from(this.activeSessions.values()).find(s => s.tokenSignature === sessionToken);
     if (!session) return null;
 
-    const newSessionToken = `skanda_jwt_${safeBase64Encode(`${session.sessionId}:${session.userId}:${session.tenantId}:${Date.now()}`)}`;
+    const newSessionToken = `skanda_jwt_${btoa(unescape(encodeURIComponent(`${session.sessionId}:${session.userId}:${session.tenantId}:${Date.now()}`)))}`;
     const newRefreshToken = `skanda_rft_${Math.random().toString(36).substring(2, 15)}`;
     const newExpiresAt = new Date(Date.now() + 8 * 60 * 60 * 1000).toISOString();
 

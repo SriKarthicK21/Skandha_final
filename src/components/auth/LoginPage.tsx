@@ -212,12 +212,12 @@ export const EnterpriseInput = React.forwardRef<HTMLInputElement, EnterpriseInpu
       {reserveErrorSpace && (
         <div className="min-h-[18px] mt-1 flex items-center">
           {error ? (
-            <p id={errorId} role="alert" className="text-[11px] font-medium text-rose-600 dark:text-rose-400 flex items-center gap-1">
+            <p id={errorId} role="alert" className="text-xs font-medium text-rose-600 dark:text-rose-400 flex items-center gap-1">
               <AlertCircle size={12} className="shrink-0" />
               <span>{error}</span>
             </p>
           ) : helperText ? (
-            <p id={helperId} className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+            <p id={helperId} className="text-xs text-[#64748B] dark:text-[#94A3B8]">
               {helperText}
             </p>
           ) : null}
@@ -950,10 +950,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
             </span>
             <span className="h-4 w-px bg-slate-200 dark:bg-slate-700 hidden sm:inline-block" aria-hidden="true" />
             <div className="hidden sm:flex items-center space-x-2">
-              <span className="text-[11.5px] font-medium tracking-tight text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-medium tracking-tight text-slate-500 dark:text-slate-400">
                 Enterprise GRC Platform
               </span>
-              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9.5px] font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80">
+              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 SOVEREIGN
               </span>
@@ -977,9 +977,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
             >
               <SovereignFlag regionId={selectedRegion.id} className="w-4.5 h-3" />
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.7)] animate-pulse shrink-0" title="Residency Active & Cryptographically Isolated" />
-              <span className="font-semibold text-slate-800 dark:text-slate-100 text-[11.5px] tracking-tight">{selectedRegion.country}</span>
-              <span className="text-slate-300 dark:text-slate-600 text-[11px]">·</span>
-              <span className="font-mono text-[11px] font-medium text-slate-600 dark:text-slate-300 hidden md:inline">{selectedRegion.code}</span>
+              <span className="font-semibold text-slate-800 dark:text-slate-100 text-xs tracking-tight">{selectedRegion.country}</span>
+              <span className="text-slate-300 dark:text-slate-600 text-xs">·</span>
+              <span className="font-mono text-xs font-medium text-slate-600 dark:text-slate-300 hidden md:inline">{selectedRegion.code}</span>
               <ChevronDown className={`w-3.5 h-3.5 text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300 transition-transform duration-200 ${isRegionDropdownOpen ? 'rotate-180 text-blue-600 dark:text-blue-400' : ''}`} />
             </button>
 
@@ -990,10 +990,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                 }`}
               >
                 <div className="flex items-center justify-between px-2.5 py-1.5 border-b border-[#D8E2F2] dark:border-[#293750] mb-1">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
+                  <span className="text-xs font-mono uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
                     Sovereign Cloud Residency
                   </span>
-                  <span className="text-[9.5px] font-mono text-emerald-600 dark:text-emerald-400 font-medium flex items-center gap-1 shrink-0">
+                  <span className="text-xs font-mono text-emerald-600 dark:text-emerald-400 font-medium flex items-center gap-1 shrink-0">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                     FIPS 140-3
                   </span>
@@ -1016,7 +1016,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                       <SovereignFlag regionId={region.id} className="w-5 h-3.5" />
                       <div>
                         <div className="font-medium text-slate-900 dark:text-slate-100 text-xs leading-snug">{region.name}</div>
-                        <div className="text-[10px] font-mono text-slate-500 dark:text-slate-400 leading-snug">{region.code} · {region.compliance}</div>
+                        <div className="text-xs font-mono text-slate-500 dark:text-slate-400 leading-snug">{region.code} · {region.compliance}</div>
                       </div>
                     </div>
                     {selectedRegion.id === region.id && (
@@ -1107,7 +1107,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
           <div className="lg:col-span-6 xl:col-span-7 min-w-0 flex flex-col space-y-3">
             {/* Value Proposition Headline */}
             <div className="space-y-1.5">
-              <div className="flex items-center space-x-2 text-[10.5px] font-mono font-semibold tracking-wider text-slate-500 dark:text-slate-400 uppercase">
+              <div className="flex items-center space-x-2 text-xs font-mono font-semibold tracking-wider text-slate-500 dark:text-slate-400 uppercase">
                 <span>Enterprise GRC Platform</span>
                 <span aria-hidden="true">·</span>
                 <span>Sovereign Identity Gateway</span>
@@ -1156,12 +1156,12 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                     <div className="w-5 h-5 rounded-md bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800/60 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
                       <Shield size={12} strokeWidth={2.5} />
                     </div>
-                    <span className="font-mono text-[10.5px] uppercase tracking-wider text-slate-700 dark:text-slate-300 font-bold">
+                    <span className="font-mono text-xs uppercase tracking-wider text-slate-700 dark:text-slate-300 font-bold">
                       Sovereign Gateway
                     </span>
                   </div>
 
-                  <div className="flex items-center space-x-1.5 px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300 text-[10px] font-mono font-semibold">
+                  <div className="flex items-center space-x-1.5 px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300 text-xs font-mono font-semibold">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                     <span>FIPS 140-3</span>
                   </div>
@@ -1195,10 +1195,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                     <Lock size={14} className="shrink-0" />
                     <span>Access Temporarily Suspended</span>
                   </div>
-                  <p className="text-[11px] leading-relaxed">
+                  <p className="text-xs leading-relaxed">
                     Threshold reached due to consecutive invalid attempts.
                   </p>
-                  <div className="flex items-center justify-between pt-1 border-t border-amber-200/80 dark:border-amber-800/60 text-[11px]">
+                  <div className="flex items-center justify-between pt-1 border-t border-amber-200/80 dark:border-amber-800/60 text-xs">
                     <span className="font-mono">Auto-unlock in {lockoutTimer}s</span>
                     <button
                       type="button"
@@ -1344,7 +1344,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                             </span>
                           </label>
 
-                          <div className="flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 text-[11px] text-slate-600 dark:text-slate-300 font-medium">
+                          <div className="flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 text-xs text-slate-600 dark:text-slate-300 font-medium">
                             <ShieldCheck className="w-3 h-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
                             <span>30-Day Trusted Session</span>
                           </div>
@@ -1372,7 +1372,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                               <Lock size={14} className="opacity-80 group-hover:opacity-100 transition-opacity shrink-0" />
                               <span>Sign In to SKANDA</span>
                               <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform duration-200 shrink-0" />
-                              <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[9.5px] font-mono font-bold rounded bg-white/15 text-white/90 border border-white/20 ml-2">
+                              <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-xs font-mono font-bold rounded bg-white/15 text-white/90 border border-white/20 ml-2">
                                 ↵
                               </kbd>
                             </>
@@ -1413,7 +1413,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
 
                       <div className="relative flex py-1 items-center">
                         <div className={`flex-grow border-t ${isLight ? 'border-slate-200' : 'border-slate-800'}`}></div>
-                        <span className="flex-shrink mx-3 text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wider font-mono">
+                        <span className="flex-shrink mx-3 text-xs text-slate-500 dark:text-slate-400 uppercase tracking-wider font-mono">
                           Or sign in with Identity Provider
                         </span>
                         <div className={`flex-grow border-t ${isLight ? 'border-slate-200' : 'border-slate-800'}`}></div>
@@ -1436,16 +1436,16 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                             }`}
                           >
                             <div className="flex items-center space-x-3">
-                              <span className={`w-6 h-6 rounded-lg flex items-center justify-center text-white text-[11px] font-bold shadow-2xs ${idp.color}`}>
+                              <span className={`w-6 h-6 rounded-lg flex items-center justify-center text-white text-xs font-bold shadow-2xs ${idp.color}`}>
                                 {idp.initial}
                               </span>
                               <div className="text-left">
                                 <div className="leading-tight font-semibold">{idp.name}</div>
-                                <div className="text-[10.5px] font-normal text-slate-500 dark:text-slate-400">{idp.sub}</div>
+                                <div className="text-xs font-normal text-slate-500 dark:text-slate-400">{idp.sub}</div>
                               </div>
                             </div>
                             <div className="flex items-center space-x-2">
-                              <span className="text-[9.5px] font-mono px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                              <span className="text-xs font-mono px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
                                 {idp.protocol}
                               </span>
                               <ChevronRight size={14} className="text-slate-400" />
@@ -1475,7 +1475,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                         <h3 className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white">
                           Hardware Security Key or Biometrics
                         </h3>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400 max-w-xs mx-auto mt-1">
+                        <p className="text-xs text-slate-500 dark:text-slate-400 max-w-xs mx-auto mt-1">
                           Touch ID, Windows Hello, or FIDO2 hardware token (YubiKey).
                         </p>
                       </div>
@@ -1576,7 +1576,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                         <CheckCircle2 size={16} />
                         <span>Recovery Email Dispatched</span>
                       </div>
-                      <p className="text-emerald-700 dark:text-emerald-300 leading-relaxed text-[11px]">
+                      <p className="text-emerald-700 dark:text-emerald-300 leading-relaxed text-xs">
                         Instructions to reset your password have been sent to <strong>{forgotPasswordEmail}</strong>.
                       </p>
                       <button
@@ -1637,7 +1637,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                     <h3 className="text-xs font-semibold text-[#101828] dark:text-[#F8FAFC]">
                       Authorizing Workspace Session
                     </h3>
-                    <p className="text-[11px] font-mono text-[#3157D5] dark:text-[#4F7DFF] mt-1 truncate">
+                    <p className="text-xs font-mono text-[#3157D5] dark:text-[#4F7DFF] mt-1 truncate">
                       {authProgressMessage}
                     </p>
                   </div>
@@ -1671,7 +1671,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
 
             {/* Discreet Evaluator Sandbox & Realm Status Strip (Big Firm Corporate Tier) */}
             <div className="w-full max-w-[450px] xl:max-w-[470px] mt-3.5 flex items-center justify-between text-xs px-1 select-none">
-              <div className="flex items-center space-x-2 text-[11.5px] text-slate-500 dark:text-slate-400">
+              <div className="flex items-center space-x-2 text-xs text-slate-500 dark:text-slate-400">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
@@ -1680,7 +1680,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                   Single-Tenant Sovereign Realm
                 </span>
                 <span className="opacity-40">·</span>
-                <span className="font-mono text-[10.5px] font-semibold text-slate-600 dark:text-slate-400">
+                <span className="font-mono text-xs font-semibold text-slate-600 dark:text-slate-400">
                   TLS 1.3
                 </span>
               </div>
@@ -1688,7 +1688,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
               <button
                 type="button"
                 onClick={() => setIsSandboxModalOpen(true)}
-                className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 hover:bg-slate-100 dark:hover:bg-slate-800 text-[11px] font-semibold text-slate-700 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400 transition cursor-pointer shadow-2xs"
+                className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400 transition cursor-pointer shadow-2xs"
                 title="Switch persona for evaluation sandbox"
               >
                 <UserCheck size={12} className="text-indigo-600 dark:text-indigo-400" />
@@ -1707,7 +1707,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
             : 'bg-[#101A30]/90 border-[#293750] text-[#CBD5E1]'
         }`}
       >
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2.5 text-[11px]">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs">
           <div className="flex items-center space-x-2">
             <ShieldCheck size={14} className="text-[#3157D5] dark:text-[#4F7DFF]" />
             <span>© 2026 SKANDA Enterprise Technologies · Sovereign GRC Operating System</span>
@@ -1779,7 +1779,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                     <p>
                       SKANDA enforces a server-authoritative zero-trust identity pipeline. Every session is evaluated with client risk hints, device binding, and mandatory RBAC/ABAC role resolution before tenant routing.
                     </p>
-                    <p className="font-mono text-[11px] p-3 rounded-lg bg-slate-100 dark:bg-slate-900 text-[#101828] dark:text-[#F8FAFC]">
+                    <p className="font-mono text-xs p-3 rounded-lg bg-slate-100 dark:bg-slate-900 text-[#101828] dark:text-[#F8FAFC]">
                       Authentication → IdP Verification → Tenant Resolution → Granular RBAC → Persona Dispatch → Audit Logging
                     </p>
                   </>
@@ -1818,7 +1818,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                     <UserCheck size={16} className="text-[#3157D5] dark:text-[#4F7DFF]" />
                     <span>Evaluation Sandbox: Stakeholder Roles</span>
                   </h3>
-                  <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
+                  <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-0.5">
                     Select a designated persona to evaluate role-based access and workflows.
                   </p>
                 </div>
@@ -1855,11 +1855,11 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                       <span className="font-semibold text-xs text-[#101828] dark:text-[#F8FAFC]">
                         {p.name}
                       </span>
-                      <span className="text-[9px] font-mono px-1 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold">
+                      <span className="text-xs font-mono px-1 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold">
                         {p.badge}
                       </span>
                     </div>
-                    <span className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+                    <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                       {p.title}
                     </span>
                   </button>

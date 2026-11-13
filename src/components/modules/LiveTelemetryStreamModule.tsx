@@ -486,7 +486,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
     if (badge === 'FRESH') {
       return (
         <span className={`inline-flex items-center space-x-1.5 font-bold font-mono rounded-lg border transition-all ${
-          size === 'sm' ? 'px-2 py-0.5 text-[10px]' : 'px-2.5 py-1 text-xs'
+          size === 'sm' ? 'px-2 py-0.5 text-xs' : 'px-2.5 py-1 text-xs'
         } bg-emerald-500/15 text-emerald-300 border-emerald-500/30 shadow-xs shadow-emerald-950/40`}>
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -500,7 +500,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
     if (badge === 'STALE') {
       return (
         <span className={`inline-flex items-center space-x-1.5 font-bold font-mono rounded-lg border transition-all ${
-          size === 'sm' ? 'px-2 py-0.5 text-[10px]' : 'px-2.5 py-1 text-xs'
+          size === 'sm' ? 'px-2 py-0.5 text-xs' : 'px-2.5 py-1 text-xs'
         } bg-amber-500/15 text-amber-300 border-amber-500/30 shadow-xs shadow-amber-950/40`}>
           <AlertTriangle className={`${size === 'sm' ? 'w-3 h-3' : 'w-3.5 h-3.5'} text-amber-400`} />
           <span>STALE</span>
@@ -510,7 +510,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
     // DEAD
     return (
       <span className={`inline-flex items-center space-x-1.5 font-bold font-mono rounded-lg border transition-all ${
-        size === 'sm' ? 'px-2 py-0.5 text-[10px]' : 'px-2.5 py-1 text-xs'
+        size === 'sm' ? 'px-2 py-0.5 text-xs' : 'px-2.5 py-1 text-xs'
       } bg-rose-500/20 text-rose-300 border-rose-500/40 shadow-xs shadow-rose-950/50`}>
         <span className="relative flex h-2 w-2">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75"></span>
@@ -816,11 +816,11 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div className="flex items-center space-x-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-rose-400 px-2 py-0.5 rounded bg-rose-950/80 border border-rose-800 flex items-center space-x-1.5">
+              <span className="text-xs font-bold uppercase tracking-wider text-rose-400 px-2 py-0.5 rounded bg-rose-950/80 border border-rose-800 flex items-center space-x-1.5">
                 <Radio className="w-3.5 h-3.5 text-rose-400 animate-pulse" />
                 <span>Continuous Controls Monitoring (CCM)</span>
               </span>
-              <span className="text-[11px] font-mono text-emerald-400 flex items-center space-x-1 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-800">
+              <span className="text-xs font-mono text-emerald-400 flex items-center space-x-1 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-800">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                 <span>{sseConnected ? 'SSE Real-Time Push Active' : 'Polling Fallback Active'}</span>
               </span>
@@ -866,7 +866,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
             <AlertOctagon className="w-4 h-4" />
             <span>Automated Drift & Self-Healing</span>
             {activeDriftsCount > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-rose-900 text-rose-200 border border-rose-700">
+              <span className="px-1.5 py-0.2 rounded-full text-xs font-mono bg-rose-900 text-rose-200 border border-rose-700">
                 {activeDriftsCount}
               </span>
             )}
@@ -883,7 +883,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
             <Timer className="w-4 h-4" />
             <span>Heartbeat Freshness SLA & Evidence Decay</span>
             {(freshnessSlas.filter(s => s.healthBadge === 'DEAD').length + decayingEvidence.filter(e => e.healthBadge === 'DEAD').length) > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-rose-900 text-rose-200 border border-rose-700">
+              <span className="px-1.5 py-0.2 rounded-full text-xs font-mono bg-rose-900 text-rose-200 border border-rose-700">
                 {freshnessSlas.filter(s => s.healthBadge === 'DEAD').length + decayingEvidence.filter(e => e.healthBadge === 'DEAD').length} DEAD
               </span>
             )}
@@ -899,7 +899,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
           >
             <Radio className="w-4 h-4" />
             <span>Live Stream & Cryptographic Ledger</span>
-            <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-sky-950 text-sky-200">
+            <span className="px-1.5 py-0.2 rounded text-xs font-mono bg-sky-950 text-sky-200">
               {events.length}
             </span>
           </button>
@@ -933,41 +933,41 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
           {/* High-Level Metric Strip */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
-              <span className="text-slate-400 text-[10px] uppercase font-bold tracking-wider">Monitored Controls</span>
+              <span className="text-slate-400 text-xs uppercase font-bold tracking-wider">Monitored Controls</span>
               <div className="text-2xl font-black text-white flex items-baseline space-x-2">
                 <span>{monitoredControls.length}</span>
                 <span className="text-xs font-medium text-emerald-400">100% Telemetry Bound</span>
               </div>
-              <p className="text-[11px] text-slate-500">ISO 27001 / MAS TRM Baselines</p>
+              <p className="text-xs text-slate-500">ISO 27001 / MAS TRM Baselines</p>
             </div>
 
             <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
-              <span className="text-slate-400 text-[10px] uppercase font-bold tracking-wider">Active Drifts Detected</span>
+              <span className="text-slate-400 text-xs uppercase font-bold tracking-wider">Active Drifts Detected</span>
               <div className="text-2xl font-black text-rose-400 flex items-baseline space-x-2">
                 <span>{activeDriftsCount}</span>
                 <span className="text-xs font-semibold px-2 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-800">
                   ACTION REQUIRED
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500">Unapproved configuration shifts</p>
+              <p className="text-xs text-slate-500">Unapproved configuration shifts</p>
             </div>
 
             <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
-              <span className="text-slate-400 text-[10px] uppercase font-bold tracking-wider">Grace Period Countdowns</span>
+              <span className="text-slate-400 text-xs uppercase font-bold tracking-wider">Grace Period Countdowns</span>
               <div className="text-2xl font-black text-amber-400 flex items-baseline space-x-2">
                 <span>{inGracePeriodCount}</span>
                 <span className="text-xs font-medium text-amber-300">Ticking to Auto-CAPA</span>
               </div>
-              <p className="text-[11px] text-slate-500">Auto-escalates upon SLA breach</p>
+              <p className="text-xs text-slate-500">Auto-escalates upon SLA breach</p>
             </div>
 
             <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
-              <span className="text-slate-400 text-[10px] uppercase font-bold tracking-wider">Controls Conforming</span>
+              <span className="text-slate-400 text-xs uppercase font-bold tracking-wider">Controls Conforming</span>
               <div className="text-2xl font-black text-emerald-400 flex items-baseline space-x-2">
                 <span>{conformingCount}</span>
                 <span className="text-xs font-medium text-slate-400">Continuous Green</span>
               </div>
-              <p className="text-[11px] text-slate-500">Passing live probe assertions</p>
+              <p className="text-xs text-slate-500">Passing live probe assertions</p>
             </div>
           </div>
 
@@ -976,7 +976,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
             <div className="flex items-center space-x-2">
               <Zap className="w-4 h-4 text-amber-400" />
               <span className="text-xs font-bold text-white">Simulate Real-Time Control Drift Ingestion:</span>
-              <span className="text-[11px] text-slate-400">Triggers live assertion failure and starts countdown</span>
+              <span className="text-xs text-slate-400">Triggers live assertion failure and starts countdown</span>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
@@ -986,7 +986,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
                   await handleSimulateWebhook();
                 }}
                 disabled={simulating}
-                className="px-2.5 py-1.5 rounded-lg bg-rose-950/70 hover:bg-rose-900 border border-rose-800 text-rose-300 text-[11px] font-bold flex items-center space-x-1.5 transition disabled:opacity-50"
+                className="px-2.5 py-1.5 rounded-lg bg-rose-950/70 hover:bg-rose-900 border border-rose-800 text-rose-300 text-xs font-bold flex items-center space-x-1.5 transition disabled:opacity-50"
               >
                 <AlertTriangle className="w-3.5 h-3.5 text-rose-400" />
                 <span>Simulate S3 Public Access Drift</span>
@@ -998,7 +998,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
                   await handleSimulateWebhook();
                 }}
                 disabled={simulating}
-                className="px-2.5 py-1.5 rounded-lg bg-amber-950/70 hover:bg-amber-900 border border-amber-800 text-amber-300 text-[11px] font-bold flex items-center space-x-1.5 transition disabled:opacity-50"
+                className="px-2.5 py-1.5 rounded-lg bg-amber-950/70 hover:bg-amber-900 border border-amber-800 text-amber-300 text-xs font-bold flex items-center space-x-1.5 transition disabled:opacity-50"
               >
                 <Lock className="w-3.5 h-3.5 text-amber-400" />
                 <span>Simulate Admin MFA Removed Drift</span>
@@ -1010,7 +1010,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
                   await handleSimulateWebhook();
                 }}
                 disabled={simulating}
-                className="px-2.5 py-1.5 rounded-lg bg-indigo-950/70 hover:bg-indigo-900 border border-indigo-800 text-indigo-300 text-[11px] font-bold flex items-center space-x-1.5 transition disabled:opacity-50"
+                className="px-2.5 py-1.5 rounded-lg bg-indigo-950/70 hover:bg-indigo-900 border border-indigo-800 text-indigo-300 text-xs font-bold flex items-center space-x-1.5 transition disabled:opacity-50"
               >
                 <ShieldAlert className="w-3.5 h-3.5 text-indigo-400" />
                 <span>Simulate Critical RCE Drift</span>
@@ -1051,7 +1051,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
                       <div className="space-y-1">
                         <div className="flex flex-wrap items-center gap-2">
                           <span
-                            className={`text-[10px] font-bold px-2 py-0.5 rounded font-mono ${
+                            className={`text-xs font-bold px-2 py-0.5 rounded font-mono ${
                               ctrl.status === 'CONFORMING'
                                 ? 'bg-emerald-950 text-emerald-300 border border-emerald-800'
                                 : ctrl.status === 'DRIFT_DETECTED'
@@ -1066,7 +1066,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
                           <span className="text-slate-500">•</span>
                           <span className="text-xs font-bold text-slate-200">{ctrl.title}</span>
 
-                          <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 font-mono">
+                          <span className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 font-mono">
                             {ctrl.standard} ({ctrl.provider})
                           </span>
                         </div>
@@ -1082,7 +1082,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
                           <div className="p-2 rounded-xl bg-slate-900 border border-amber-800/80 flex items-center space-x-2">
                             <Clock className="w-4 h-4 text-amber-400 animate-spin" />
                             <div>
-                              <div className="text-[10px] uppercase font-bold text-amber-400">Grace Period Remaining</div>
+                              <div className="text-xs uppercase font-bold text-amber-400">Grace Period Remaining</div>
                               <div className="text-xs font-mono font-bold text-white">{remainingFormatted}</div>
                             </div>
                           </div>
@@ -1124,7 +1124,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
                     </div>
 
                     {/* Footer Details */}
-                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80 text-[11px] text-slate-400 font-mono">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80 text-xs text-slate-400 font-mono">
                       <div className="flex items-center space-x-3">
                         <span>Resource: <strong className="text-slate-200">{ctrl.targetResource}</strong></span>
                         <span>•</span>
@@ -1185,7 +1185,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
                       <div className="flex items-center space-x-2">
                         <span className="text-xs font-bold text-white">{entry.controlCode}: {entry.controlTitle}</span>
                         <span
-                          className={`text-[10px] font-bold px-2 py-0.5 rounded font-mono ${
+                          className={`text-xs font-bold px-2 py-0.5 rounded font-mono ${
                             isResolved
                               ? 'bg-emerald-950 text-emerald-300 border border-emerald-800'
                               : 'bg-rose-950 text-rose-300 border border-rose-800'
@@ -1195,7 +1195,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
                         </span>
                       </div>
 
-                      <span className="text-[11px] font-mono text-slate-500">
+                      <span className="text-xs font-mono text-slate-500">
                         Drift Started: {new Date(entry.driftStartedAt).toLocaleTimeString()}
                       </span>
                     </div>
@@ -1204,7 +1204,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
                       {entry.remediationSummary}
                     </p>
 
-                    <div className="flex flex-wrap items-center gap-3 pt-1 text-[11px] text-slate-400 font-mono">
+                    <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-slate-400 font-mono">
                       <span>Source: <strong className="text-slate-300">{entry.triggerSource}</strong></span>
                       <span>•</span>
                       <span>Action: <strong className="text-slate-300">{entry.remediationType}</strong></span>
@@ -1265,10 +1265,10 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div className="space-y-1">
                   <div className="flex items-center space-x-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800">
+                    <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800">
                       Continuous Operating Effectiveness
                     </span>
-                    <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-800">
+                    <span className="text-xs font-mono text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-800">
                       SOC 2 CC7.1 • ISO 27001 A.8.16 • MAS TRM Sec 13.0
                     </span>
                   </div>
@@ -1304,7 +1304,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
                 {/* Score Card 1: Operating Freshness Index */}
                 <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800/90 space-y-2">
-                  <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Continuous Freshness Index</span>
+                  <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">Continuous Freshness Index</span>
                   <div className="flex items-baseline space-x-2">
                     <span className={`text-2xl font-black ${
                       ccmOperatingFreshnessIndex >= 85 ? 'text-emerald-400' : ccmOperatingFreshnessIndex >= 65 ? 'text-amber-400' : 'text-rose-400'
@@ -1321,7 +1321,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
                       style={{ width: `${ccmOperatingFreshnessIndex}%` }}
                     />
                   </div>
-                  <span className="text-[10px] text-slate-500 block font-mono">
+                  <span className="text-xs text-slate-500 block font-mono">
                     {totalFreshItems} of {totalItems} total streams/artifacts conforming
                   </span>
                 </div>
@@ -1329,11 +1329,11 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
                 {/* Score Card 2: Visual Health Status - FRESH */}
                 <div className="p-4 rounded-xl bg-slate-950/60 border border-emerald-900/40 space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-bold text-emerald-400 uppercase tracking-wider">FRESH Status</span>
+                    <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider">FRESH Status</span>
                     {renderHealthBadge('FRESH', 'sm')}
                   </div>
                   <div className="text-2xl font-black text-emerald-300">{freshProvidersCount + freshEvidenceCount}</div>
-                  <p className="text-[11px] text-slate-400 font-mono">
+                  <p className="text-xs text-slate-400 font-mono">
                     {freshProvidersCount} providers active • {freshEvidenceCount} evidence valid
                   </p>
                 </div>
@@ -1341,11 +1341,11 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
                 {/* Score Card 3: Visual Health Status - STALE */}
                 <div className="p-4 rounded-xl bg-slate-950/60 border border-amber-900/40 space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-bold text-amber-400 uppercase tracking-wider">STALE Warning</span>
+                    <span className="text-xs font-bold text-amber-400 uppercase tracking-wider">STALE Warning</span>
                     {renderHealthBadge('STALE', 'sm')}
                   </div>
                   <div className="text-2xl font-black text-amber-300">{staleProvidersCount + staleEvidenceCount}</div>
-                  <p className="text-[11px] text-slate-400 font-mono">
+                  <p className="text-xs text-slate-400 font-mono">
                     {staleProvidersCount} SLA breached • {staleEvidenceCount} decaying (&lt;30d)
                   </p>
                 </div>
@@ -1353,11 +1353,11 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
                 {/* Score Card 4: Visual Health Status - DEAD */}
                 <div className="p-4 rounded-xl bg-slate-950/60 border border-rose-900/40 space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-bold text-rose-400 uppercase tracking-wider">DEAD Lost / Expired</span>
+                    <span className="text-xs font-bold text-rose-400 uppercase tracking-wider">DEAD Lost / Expired</span>
                     {renderHealthBadge('DEAD', 'sm')}
                   </div>
                   <div className="text-2xl font-black text-rose-300">{deadProvidersCount + deadEvidenceCount}</div>
-                  <p className="text-[11px] text-rose-400/90 font-mono font-bold">
+                  <p className="text-xs text-rose-400/90 font-mono font-bold">
                     {deadProvidersCount} heartbeats dropped • {deadEvidenceCount} expired artifacts
                   </p>
                 </div>
@@ -1463,20 +1463,20 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
                           <h4 className="text-xs font-bold text-white truncate font-mono">{sla.provider}</h4>
-                          <span className="text-[10px] text-slate-400 block truncate">{sla.category}</span>
+                          <span className="text-xs text-slate-400 block truncate">{sla.category}</span>
                         </div>
                         <div className="shrink-0">
                           {renderHealthBadge(sla.healthBadge, 'sm')}
                         </div>
                       </div>
 
-                      <div className="text-[11px] text-slate-300 font-mono truncate bg-slate-900/80 px-2 py-1 rounded border border-slate-800/80">
+                      <div className="text-xs text-slate-300 font-mono truncate bg-slate-900/80 px-2 py-1 rounded border border-slate-800/80">
                         {sla.telemetryType}
                       </div>
 
                       {/* SLA Progress Bar Indicator */}
                       <div className="space-y-1">
-                        <div className="flex items-center justify-between text-[10px] font-mono">
+                        <div className="flex items-center justify-between text-xs font-mono">
                           <span className="text-slate-400">SLA Window:</span>
                           <span className={`${
                             sla.healthBadge === 'FRESH' ? 'text-emerald-400' : sla.healthBadge === 'STALE' ? 'text-amber-400' : 'text-rose-400'
@@ -1499,7 +1499,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
                       </div>
 
                       {/* Provider Stats Grid */}
-                      <div className="grid grid-cols-2 gap-2 pt-1 border-t border-slate-800/80 text-[10px] font-mono">
+                      <div className="grid grid-cols-2 gap-2 pt-1 border-t border-slate-800/80 text-xs font-mono">
                         <div>
                           <span className="text-slate-500 block">SLA Threshold:</span>
                           <div className="flex items-center space-x-1">
@@ -1507,7 +1507,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
                             <select
                               value={sla.slaIntervalHours}
                               onChange={e => handleUpdateSlaInterval(sla.id, Number(e.target.value))}
-                              className="bg-slate-900 border border-slate-700 text-slate-300 text-[10px] rounded px-1 py-0.5 cursor-pointer"
+                              className="bg-slate-900 border border-slate-700 text-slate-300 text-xs rounded px-1 py-0.5 cursor-pointer"
                               title="Configure SLA Interval"
                             >
                               <option value={1}>1h</option>
@@ -1541,7 +1541,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
                         </div>
                       </div>
 
-                      <div className="text-[10px] text-slate-500 font-mono truncate">
+                      <div className="text-xs text-slate-500 font-mono truncate">
                         Audit Ref: {sla.auditStandardRef}
                       </div>
 
@@ -1550,7 +1550,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
                         <button
                           onClick={() => handlePingProvider(sla)}
                           disabled={isPinging}
-                          className="flex-1 py-1.5 px-2 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-800 text-[11px] font-bold flex items-center justify-center space-x-1 transition disabled:opacity-50"
+                          className="flex-1 py-1.5 px-2 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-800 text-xs font-bold flex items-center justify-center space-x-1 transition disabled:opacity-50"
                         >
                           {isPinging ? (
                             <RefreshCw className="w-3 h-3 animate-spin text-emerald-300" />
@@ -1562,7 +1562,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
 
                         <button
                           onClick={() => handleSimulateHeartbeatDrop(sla)}
-                          className="py-1.5 px-2 rounded-lg bg-slate-900 hover:bg-rose-950 text-slate-400 hover:text-rose-300 border border-slate-800 hover:border-rose-800 text-[11px] font-bold flex items-center space-x-1 transition"
+                          className="py-1.5 px-2 rounded-lg bg-slate-900 hover:bg-rose-950 text-slate-400 hover:text-rose-300 border border-slate-800 hover:border-rose-800 text-xs font-bold flex items-center space-x-1 transition"
                           title="Simulate lost telemetry heartbeat to trigger DEAD badge"
                         >
                           <AlertOctagon className="w-3 h-3" />
@@ -1714,10 +1714,10 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
                           <div className="flex flex-wrap items-center gap-2">
                             {renderHealthBadge(item.healthBadge, 'sm')}
                             <span className="text-xs font-bold text-white">{item.title}</span>
-                            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-indigo-300 border border-slate-700">
+                            <span className="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-indigo-300 border border-slate-700">
                               {item.controlCode}
                             </span>
-                            <span className="text-[10px] text-slate-400 font-mono">
+                            <span className="text-xs text-slate-400 font-mono">
                               Source: {item.provider}
                             </span>
                           </div>
@@ -1738,7 +1738,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
 
                         {/* Retention Window Lifespan Visual Bar */}
                         <div className="space-y-1">
-                          <div className="flex items-center justify-between text-[10px] font-mono text-slate-400">
+                          <div className="flex items-center justify-between text-xs font-mono text-slate-400">
                             <span>Harvested: {new Date(item.harvestedDate).toISOString().split('T')[0]}</span>
                             <span>Retention Window: {item.retentionWindowDays} Days</span>
                           </div>
@@ -1764,13 +1764,13 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
                             ? 'bg-amber-950/30 text-amber-200 border border-amber-800/60'
                             : 'bg-slate-900 text-slate-300 border border-slate-800'
                         }`}>
-                          <strong className="block text-[10px] uppercase font-bold text-slate-400 mb-0.5">Required Audit Action:</strong>
+                          <strong className="block text-xs uppercase font-bold text-slate-400 mb-0.5">Required Audit Action:</strong>
                           {item.decayActionRequired}
                         </div>
 
                         {/* Action Toolbar */}
                         <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                          <div className="flex items-center space-x-3 text-[11px] font-mono text-slate-400">
+                          <div className="flex items-center space-x-3 text-xs font-mono text-slate-400">
                             <span>Hash: <strong className="text-indigo-300">{item.proofHash || '0x7e8b91...a9f1'}</strong></span>
                             {item.fileFormat && (
                               <span>Format: <strong className="text-slate-300">{item.fileFormat}</strong></span>
@@ -1819,7 +1819,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
                               <span className="font-bold text-sky-300">Auditor Evidence Verification Details</span>
                               <span>WORM Immutable Storage Compliant</span>
                             </div>
-                            <div className="space-y-1 text-slate-300 text-[11px]">
+                            <div className="space-y-1 text-slate-300 text-xs">
                               <div><strong>Auditor Verification Procedure:</strong> {item.auditorVerificationProcedure || 'Examine digital artifact signature, cross-reference against provider event hash, and ensure valid retention window.'}</div>
                               <div><strong>Digital Signature / Proof Digest:</strong> <span className="text-indigo-400 select-all">{item.proofHash || '0x7e8b91c4d284...a9f1'}</span></div>
                               <div><strong>Retention Enforcement:</strong> Non-erasable WORM policy active. Automatic non-conformity triggered at Day 0.</div>
@@ -1845,32 +1845,32 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
           {telemetry && (
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
-                <span className="text-slate-400 text-[10px] uppercase font-bold">Continuous Audit Status</span>
+                <span className="text-slate-400 text-xs uppercase font-bold">Continuous Audit Status</span>
                 <div className="text-sm font-bold text-emerald-400 flex items-center space-x-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                   <span>{telemetry.continuousAuditStatus}</span>
                 </div>
-                <p className="text-[11px] text-slate-500">Uptime: {Math.floor(telemetry.uptimeSeconds / 60)} mins</p>
+                <p className="text-xs text-slate-500">Uptime: {Math.floor(telemetry.uptimeSeconds / 60)} mins</p>
               </div>
 
               <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
-                <span className="text-slate-400 text-[10px] uppercase font-bold">Events Ingested</span>
+                <span className="text-slate-400 text-xs uppercase font-bold">Events Ingested</span>
                 <div className="text-2xl font-black text-white">{events.length}</div>
-                <p className="text-[11px] text-slate-500 font-mono">Stream buffer: 200 max</p>
+                <p className="text-xs text-slate-500 font-mono">Stream buffer: 200 max</p>
               </div>
 
               <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
-                <span className="text-slate-400 text-[10px] uppercase font-bold">Crypto Ledger Blocks</span>
+                <span className="text-slate-400 text-xs uppercase font-bold">Crypto Ledger Blocks</span>
                 <div className="text-2xl font-black text-indigo-400">{cryptoBlocks.length}</div>
-                <p className="text-[11px] text-slate-500 font-mono">SHA-256 Merkle sealed</p>
+                <p className="text-xs text-slate-500 font-mono">SHA-256 Merkle sealed</p>
               </div>
 
               <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
-                <span className="text-slate-400 text-[10px] uppercase font-bold">Active Integrations</span>
+                <span className="text-slate-400 text-xs uppercase font-bold">Active Integrations</span>
                 <div className="text-sm font-bold text-sky-300">
                   {telemetry.activeIntegrations.length} Providers
                 </div>
-                <p className="text-[11px] text-slate-500 truncate">{telemetry.activeIntegrations.slice(0, 2).join(', ')}</p>
+                <p className="text-xs text-slate-500 truncate">{telemetry.activeIntegrations.slice(0, 2).join(', ')}</p>
               </div>
             </div>
           )}
@@ -1884,7 +1884,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
                   <Terminal className="w-4 h-4 text-sky-400" />
                   <span>Tenant Webhook Ingestion Gateway</span>
                 </h3>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
+                <span className="text-xs font-bold px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
                   HMAC-SHA256 Protected
                 </span>
               </div>
@@ -1920,7 +1920,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
 
               <div className="space-y-3">
                 <div>
-                  <label className="text-[11px] font-bold text-slate-400 block mb-1">Select Preset Payload</label>
+                  <label className="text-xs font-bold text-slate-400 block mb-1">Select Preset Payload</label>
                   <select
                     value={selectedTemplate}
                     onChange={e => setSelectedTemplate(e.target.value)}
@@ -1977,7 +1977,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
                   <strong className="text-white">Auditor Attestation: {ledgerVerificationResult.integrityConfidence}</strong>
                 </div>
                 <p>{ledgerVerificationResult.auditorSignOff}</p>
-                <div className="text-[11px] text-slate-400 font-mono">
+                <div className="text-xs text-slate-400 font-mono">
                   Audited {ledgerVerificationResult.blocksAudited} blocks at {new Date(ledgerVerificationResult.verifiedAt).toLocaleTimeString()}
                 </div>
               </div>
@@ -1985,10 +1985,10 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
               {cryptoBlocks.slice(0, 6).map(block => (
-                <div key={block.blockHeight} className="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 space-y-2 font-mono text-[11px]">
+                <div key={block.blockHeight} className="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 space-y-2 font-mono text-xs">
                   <div className="flex items-center justify-between">
                     <span className="text-indigo-400 font-bold">Block #{block.blockHeight}</span>
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                    <span className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300">
                       {block.auditSeal}
                     </span>
                   </div>
@@ -2000,7 +2000,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
                     <div>Merkle Root: <span className="text-sky-400">{block.merkleRoot.slice(0, 16)}...</span></div>
                   </div>
 
-                  <div className="pt-1 text-[10px] text-slate-500 flex items-center justify-between">
+                  <div className="pt-1 text-xs text-slate-500 flex items-center justify-between">
                     <span>{new Date(block.timestamp).toLocaleTimeString()}</span>
                     <span className="text-emerald-400">SEALED</span>
                   </div>
@@ -2023,7 +2023,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
                   <button
                     key={sev}
                     onClick={() => setFilterSeverity(sev)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
+                    className={`px-2.5 py-1 rounded-lg text-xs font-bold transition ${
                       filterSeverity === sev
                         ? 'bg-rose-600 text-white'
                         : 'bg-slate-800 text-slate-400 hover:text-white'
@@ -2059,7 +2059,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
                       <div className="flex flex-col md:flex-row md:items-center justify-between gap-2">
                         <div className="flex items-center space-x-2.5 min-w-0">
                           <span
-                            className={`text-[10px] font-bold px-2 py-0.5 rounded font-mono shrink-0 ${
+                            className={`text-xs font-bold px-2 py-0.5 rounded font-mono shrink-0 ${
                               evt.severity === 'CRITICAL'
                                 ? 'bg-rose-950 text-rose-300 border border-rose-800'
                                 : evt.severity === 'HIGH'
@@ -2087,7 +2087,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-slate-800/60">
                         <button
                           onClick={() => setExpandedEventId(isExpanded ? null : evt.id)}
-                          className="text-[11px] text-slate-400 hover:text-white flex items-center space-x-1"
+                          className="text-xs text-slate-400 hover:text-white flex items-center space-x-1"
                         >
                           <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
                           <span>{isExpanded ? 'Hide Raw JSON Payload' : 'View Raw JSON Payload'}</span>
@@ -2096,7 +2096,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
                         <div className="flex items-center space-x-2">
                           <button
                             onClick={() => handleSaveEventAsEvidence(evt)}
-                            className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold flex items-center space-x-1 transition"
+                            className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold flex items-center space-x-1 transition"
                           >
                             <FolderPlus className="w-3 h-3 text-sky-400" />
                             <span>Save as Evidence</span>
@@ -2105,7 +2105,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
                       </div>
 
                       {isExpanded && (
-                        <div className="p-3 rounded-lg bg-black/70 border border-slate-800 font-mono text-[11px] text-emerald-400 overflow-x-auto">
+                        <div className="p-3 rounded-lg bg-black/70 border border-slate-800 font-mono text-xs text-emerald-400 overflow-x-auto">
                           <pre>{JSON.stringify(evt.payload, null, 2)}</pre>
                         </div>
                       )}
@@ -2126,7 +2126,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
           <div className="p-6 rounded-2xl bg-gradient-to-r from-emerald-950/50 via-slate-900 to-indigo-950/40 border border-slate-800 space-y-4">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 px-2 py-0.5 rounded bg-emerald-950 border border-emerald-800 flex items-center space-x-1.5 w-max">
+                <span className="text-xs font-bold uppercase tracking-wider text-emerald-400 px-2 py-0.5 rounded bg-emerald-950 border border-emerald-800 flex items-center space-x-1.5 w-max">
                   <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
                   <span>Gemini 3.8 Flash Threat Intelligence</span>
                 </span>
@@ -2154,21 +2154,21 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
               {/* Stat Cards */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
-                  <span className="text-slate-400 text-[10px] uppercase font-bold">Noise Reduction Ratio</span>
+                  <span className="text-slate-400 text-xs uppercase font-bold">Noise Reduction Ratio</span>
                   <div className="text-2xl font-black text-emerald-400">{aiCorrelationResult.noiseReductionRatio}</div>
-                  <p className="text-[11px] text-slate-500">{aiCorrelationResult.totalEventsAnalyzed} raw telemetry events parsed</p>
+                  <p className="text-xs text-slate-500">{aiCorrelationResult.totalEventsAnalyzed} raw telemetry events parsed</p>
                 </div>
 
                 <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
-                  <span className="text-slate-400 text-[10px] uppercase font-bold">Net Enterprise Risk Delta</span>
+                  <span className="text-slate-400 text-xs uppercase font-bold">Net Enterprise Risk Delta</span>
                   <div className="text-2xl font-black text-rose-400">+{aiCorrelationResult.netEnterpriseRiskScoreDelta} Pts</div>
-                  <p className="text-[11px] text-slate-500">Unmitigated threat exposure jump</p>
+                  <p className="text-xs text-slate-500">Unmitigated threat exposure jump</p>
                 </div>
 
                 <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
-                  <span className="text-slate-400 text-[10px] uppercase font-bold">AI Intelligence Engine</span>
+                  <span className="text-slate-400 text-xs uppercase font-bold">AI Intelligence Engine</span>
                   <div className="text-sm font-bold text-sky-300 font-mono truncate">{aiCorrelationResult.model || 'gemini-3.8-flash'}</div>
-                  <p className="text-[11px] text-slate-500">MITRE ATT&CK framework mapped</p>
+                  <p className="text-xs text-slate-500">MITRE ATT&CK framework mapped</p>
                 </div>
               </div>
 
@@ -2184,7 +2184,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
                     <div key={inc.incidentId} className="p-5 rounded-xl bg-slate-950/70 border border-rose-900/40 space-y-3">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div className="flex items-center space-x-2">
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-800 font-mono">
+                          <span className="text-xs font-bold px-2 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-800 font-mono">
                             {inc.severity}
                           </span>
                           <span className="text-xs font-bold text-white font-mono">{inc.incidentId}</span>
@@ -2201,24 +2201,24 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
                       </p>
 
                       <div className="p-3 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300 font-mono space-y-1">
-                        <span className="text-rose-400 font-bold block text-[11px] uppercase">Kill-Chain Sequence:</span>
+                        <span className="text-rose-400 font-bold block text-xs uppercase">Kill-Chain Sequence:</span>
                         <p>{inc.killChainNarrative}</p>
                       </div>
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 text-xs">
                         <div className="p-3 rounded-lg bg-indigo-950/30 border border-indigo-900/50 space-y-1">
-                          <span className="text-[11px] font-bold text-indigo-300 block">Auditor Defense Note</span>
-                          <p className="text-slate-300 text-[11px]">{inc.auditorDefenseNote}</p>
+                          <span className="text-xs font-bold text-indigo-300 block">Auditor Defense Note</span>
+                          <p className="text-slate-300 text-xs">{inc.auditorDefenseNote}</p>
                         </div>
                         <div className="p-3 rounded-lg bg-emerald-950/30 border border-emerald-900/50 space-y-1">
-                          <span className="text-[11px] font-bold text-emerald-300 block">Recommended Self-Healing</span>
-                          <p className="text-slate-300 text-[11px]">{inc.recommendedMitigation}</p>
+                          <span className="text-xs font-bold text-emerald-300 block">Recommended Self-Healing</span>
+                          <p className="text-slate-300 text-xs">{inc.recommendedMitigation}</p>
                         </div>
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2 pt-1">
                         {inc.mitreTactics.map((tac, i) => (
-                          <span key={i} className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">
+                          <span key={i} className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">
                             {tac}
                           </span>
                         ))}
@@ -2240,7 +2240,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
                     <div key={clus.clusterId} className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 space-y-2">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold text-white">{clus.representativeEvent}</span>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 font-mono">
+                        <span className="text-xs font-bold px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 font-mono">
                           {clus.noiseReductionPct}% Noise Cut
                         </span>
                       </div>
@@ -2249,7 +2249,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
                         {clus.complianceAssertion}
                       </p>
 
-                      <div className="flex items-center justify-between text-[11px] text-slate-500 font-mono pt-1">
+                      <div className="flex items-center justify-between text-xs text-slate-500 font-mono pt-1">
                         <span>Merged: {clus.totalMergedCount} signals</span>
                         <span>Sources: {clus.sources.join(', ')}</span>
                       </div>
@@ -2276,7 +2276,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
           <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-xl w-full p-6 space-y-4 shadow-2xl">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div>
-                <span className="text-[10px] font-mono text-sky-400 font-bold uppercase">{selectedControlForAudit.standard}</span>
+                <span className="text-xs font-mono text-sky-400 font-bold uppercase">{selectedControlForAudit.standard}</span>
                 <h3 className="text-sm font-bold text-white">{selectedControlForAudit.controlCode}: {selectedControlForAudit.title}</h3>
               </div>
               <button
@@ -2293,7 +2293,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
                 <p className="text-slate-200 bg-slate-950 p-2.5 rounded-lg border border-slate-800">{selectedControlForAudit.statusMessage}</p>
               </div>
 
-              <div className="grid grid-cols-2 gap-2 text-slate-300 font-mono text-[11px]">
+              <div className="grid grid-cols-2 gap-2 text-slate-300 font-mono text-xs">
                 <div>Domain: <strong className="text-white">{selectedControlForAudit.domain}</strong></div>
                 <div>Provider: <strong className="text-white">{selectedControlForAudit.provider}</strong></div>
                 <div>Assigned Owner: <strong className="text-white">{selectedControlForAudit.assignedOwner}</strong></div>
@@ -2303,8 +2303,8 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
               </div>
 
               <div className="p-3 rounded-lg bg-emerald-950/30 border border-emerald-800/50 space-y-1">
-                <span className="text-[11px] font-bold text-emerald-300 block">Self-Healing Script Bound</span>
-                <p className="text-slate-300 text-[11px]">{selectedControlForAudit.remediationActionLabel}</p>
+                <span className="text-xs font-bold text-emerald-300 block">Self-Healing Script Bound</span>
+                <p className="text-slate-300 text-xs">{selectedControlForAudit.remediationActionLabel}</p>
               </div>
             </div>
 

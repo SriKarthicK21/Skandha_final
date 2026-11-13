@@ -1,5 +1,8 @@
 # SKANDA — Comprehensive Defect Register & Resolution Log
 
+> **Note (2026-11-12):** ZTNA module defects found after this register was closed are tracked in `docs/ztna/04-defect-register.md` (7 Critical, 11 High found; 3 High open).
+
+
 **Document Code:** SKD-VERIF-09-DEFECT-REGISTER  
 **Audit Date:** 2026-11-12  
 **Baseline Commit:** `b56609e`  

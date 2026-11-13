@@ -12,24 +12,36 @@ import {
 } from 'lucide-react';
 import { useTelemetryStore } from '../../stores/useTelemetryStore';
 import { GrcNavigationService } from '../../services/grc/grcNavigationService';
+import { useGRC } from '../../context/GRCContext';
 
 export const ContinuousComplianceWidget: React.FC = () => {
   const { complianceSummary, fetchComplianceSummary, isLoading } = useTelemetryStore();
+  const { currentTenant } = useGRC();
 
   useEffect(() => {
-    fetchComplianceSummary('tenant-acme');
-  }, [fetchComplianceSummary]);
+    if (currentTenant?.id) fetchComplianceSummary(currentTenant.id);
+  }, [fetchComplianceSummary, currentTenant?.id]);
 
-  const summary = complianceSummary || {
-    controlsMonitoredCount: 72,
-    controlsPassingCount: 68,
-    controlsDriftingCount: 3,
-    controlsFailedCount: 1,
-    evidenceFreshnessPercentage: 94,
-    activeConnectorsCount: 6,
-    healthyConnectorsCount: 6,
-    activeDriftAlerts: []
-  };
+  // No made-up fallback figures: without real monitoring data we say so.
+  const summary = complianceSummary;
+  if (!summary || !summary.controlsMonitoredCount) {
+    return (
+      <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5" role="status">
+        <h3 className="text-sm font-semibold text-slate-900 dark:text-white">Control monitoring</h3>
+        <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">
+          {isLoading ? 'Loading monitoring data…' : 'No monitoring data yet. Connect a tool (for example your cloud or code platform) so SKANDA can check your controls automatically.'}
+        </p>
+        {!isLoading && (
+          <button
+            onClick={() => GrcNavigationService.navigate({ module: 'integrations' })}
+            className="mt-3 h-9 px-3 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-sm font-semibold"
+          >
+            Connect a tool <ArrowRight className="w-4 h-4" aria-hidden />
+          </button>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
@@ -44,7 +56,7 @@ export const ContinuousComplianceWidget: React.FC = () => {
               Continuous Compliance & Live Telemetry
             </h3>
             <span className="text-xs text-slate-500 dark:text-slate-400">
-              Real-time posture derived from 6 active connectors
+              Based on {summary.activeConnectorsCount} connected tool{summary.activeConnectorsCount === 1 ? '' : 's'}
             </span>
           </div>
         </div>
@@ -61,11 +73,11 @@ export const ContinuousComplianceWidget: React.FC = () => {
       {/* Grid of Key Continuous Telemetry Metrics */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60">
-          <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 block">Controls Monitored</span>
+          <span className="text-xs font-medium text-slate-500 dark:text-slate-400 block">Controls Monitored</span>
           <div className="text-xl font-bold text-slate-900 dark:text-white mt-0.5">
             {summary.controlsMonitoredCount}
           </div>
-          <span className="text-[10px] text-emerald-600 dark:text-emerald-400">
+          <span className="text-xs text-emerald-600 dark:text-emerald-400">
             {summary.controlsPassingCount} passing ({(summary.controlsPassingCount / summary.controlsMonitoredCount * 100).toFixed(0)}%)
           </span>
         </div>
@@ -75,32 +87,32 @@ export const ContinuousComplianceWidget: React.FC = () => {
             ? 'bg-red-50/40 dark:bg-red-950/20 border-red-200 dark:border-red-900/60'
             : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-700/60'
         }`}>
-          <span className="text-[11px] font-medium text-red-700 dark:text-red-400 block">Controls Drifting</span>
+          <span className="text-xs font-medium text-red-700 dark:text-red-400 block">Controls Drifting</span>
           <div className="text-xl font-bold text-red-600 dark:text-red-400 mt-0.5">
             {summary.controlsDriftingCount}
           </div>
-          <span className="text-[10px] text-red-700 dark:text-red-300">
+          <span className="text-xs text-red-700 dark:text-red-300">
             Requires attention
           </span>
         </div>
 
         <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60">
-          <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 block">Evidence Freshness</span>
+          <span className="text-xs font-medium text-slate-500 dark:text-slate-400 block">Evidence Freshness</span>
           <div className="text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">
             {summary.evidenceFreshnessPercentage}%
           </div>
-          <span className="text-[10px] text-slate-500 dark:text-slate-400">
+          <span className="text-xs text-slate-500 dark:text-slate-400">
             Auto-harvested via WORM
           </span>
         </div>
 
         <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60">
-          <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 block">Connector Health</span>
+          <span className="text-xs font-medium text-slate-500 dark:text-slate-400 block">Connector Health</span>
           <div className="text-xl font-bold text-slate-900 dark:text-white mt-0.5 flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             {summary.healthyConnectorsCount} / {summary.activeConnectorsCount}
           </div>
-          <span className="text-[10px] text-emerald-600 dark:text-emerald-400">
+          <span className="text-xs text-emerald-600 dark:text-emerald-400">
             100% telemetry online
           </span>
         </div>
@@ -116,7 +128,7 @@ export const ContinuousComplianceWidget: React.FC = () => {
             </div>
             <button
               onClick={() => GrcNavigationService.navigate({ module: 'control-drift' })}
-              className="text-[11px] font-bold text-red-700 dark:text-red-300 hover:underline flex items-center gap-1"
+              className="text-xs font-bold text-red-700 dark:text-red-300 hover:underline flex items-center gap-1"
             >
               Investigate All ({summary.activeDriftAlerts.length})
               <ArrowRight className="w-3 h-3" />

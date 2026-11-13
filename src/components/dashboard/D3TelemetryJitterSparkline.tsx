@@ -312,7 +312,7 @@ export const D3TelemetryJitterSparkline: React.FC<D3TelemetryJitterSparklineProp
       title="Click to launch Auditor Network Congestion & Telemetry Jitter Inspector"
     >
       {/* Top micro metric label: Latency & Jitter reading */}
-      <div className="flex items-center justify-between gap-1 text-[9px] font-mono leading-none mb-1">
+      <div className="flex items-center justify-between gap-1 text-xs font-mono leading-none mb-1">
         <span className="text-slate-400 flex items-center space-x-1">
           <Activity className="w-2.5 h-2.5 text-emerald-500 shrink-0" />
           <span>Jitter:</span>
@@ -323,7 +323,7 @@ export const D3TelemetryJitterSparkline: React.FC<D3TelemetryJitterSparklineProp
           </span>
         </span>
 
-        <span className={`text-[8.5px] px-1 py-0.2 rounded font-bold uppercase inline-flex items-center space-x-1 ${
+        <span className={`text-xs px-1 py-0.2 rounded font-bold uppercase inline-flex items-center space-x-1 ${
           isThresholdBreached
             ? breachSeverity === 'CRITICAL'
               ? 'bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/40'
@@ -361,7 +361,7 @@ export const D3TelemetryJitterSparkline: React.FC<D3TelemetryJitterSparklineProp
 
       {/* Real-time Hover Tooltip */}
       {hoveredPoint && (
-        <div className={`absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 z-50 pointer-events-none px-2 py-1 rounded-md text-[9px] font-mono whitespace-nowrap shadow-md border ${
+        <div className={`absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 z-50 pointer-events-none px-2 py-1 rounded-md text-xs font-mono whitespace-nowrap shadow-md border ${
           theme === 'light'
             ? 'bg-slate-900 text-white border-slate-700'
             : 'bg-black text-slate-100 border-slate-800'
@@ -371,7 +371,7 @@ export const D3TelemetryJitterSparkline: React.FC<D3TelemetryJitterSparklineProp
             <span className="opacity-60">•</span>
             <span>Jitter: ±{hoveredPoint.jitter}ms</span>
           </div>
-          <div className="text-[8px] opacity-75 flex items-center justify-between gap-2 mt-0.5">
+          <div className="text-xs opacity-75 flex items-center justify-between gap-2 mt-0.5">
             <span>Status: {hoveredPoint.congestion}</span>
             <span>SLA &lt;{latencyWarningThreshold}ms</span>
           </div>
@@ -379,7 +379,7 @@ export const D3TelemetryJitterSparkline: React.FC<D3TelemetryJitterSparklineProp
       )}
 
       {/* Bottom Hint */}
-      <div className="flex items-center justify-between text-[8px] font-mono text-slate-400 opacity-80 mt-0.5 group-hover:text-indigo-500 transition-colors">
+      <div className="flex items-center justify-between text-xs font-mono text-slate-400 opacity-80 mt-0.5 group-hover:text-indigo-500 transition-colors">
         <span>RTT {latest?.latency ?? 14}ms</span>
         <span className="group-hover:underline">Audit Graph »</span>
       </div>

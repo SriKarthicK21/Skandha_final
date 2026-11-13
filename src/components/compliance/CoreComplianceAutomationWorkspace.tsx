@@ -244,7 +244,7 @@ export const CoreComplianceAutomationWorkspace: React.FC<CoreComplianceAutomatio
                 <ShieldCheck className="w-4 h-4" />
                 {summary.overallPostureGrade}
               </div>
-              <div className="text-[11px] text-slate-400 mt-0.5">{summary.controlAssuranceCoveragePercent}% Assurance</div>
+              <div className="text-xs text-slate-400 mt-0.5">{summary.controlAssuranceCoveragePercent}% Assurance</div>
             </div>
 
             <div className="bg-slate-800/60 rounded-xl p-3 border border-slate-700/60">
@@ -253,7 +253,7 @@ export const CoreComplianceAutomationWorkspace: React.FC<CoreComplianceAutomatio
                 <Layers className="w-4 h-4 text-indigo-400" />
                 {summary.activeProgramsCount} Programs
               </div>
-              <div className="text-[11px] text-slate-400 mt-0.5">{summary.activeFrameworksCount} Frameworks</div>
+              <div className="text-xs text-slate-400 mt-0.5">{summary.activeFrameworksCount} Frameworks</div>
             </div>
 
             <div className="bg-slate-800/60 rounded-xl p-3 border border-slate-700/60">
@@ -262,7 +262,7 @@ export const CoreComplianceAutomationWorkspace: React.FC<CoreComplianceAutomatio
                 <Cpu className="w-4 h-4" />
                 {summary.automatedEvidencePercent}%
               </div>
-              <div className="text-[11px] text-slate-400 mt-0.5">WORM Verified</div>
+              <div className="text-xs text-slate-400 mt-0.5">WORM Verified</div>
             </div>
 
             <div className="bg-slate-800/60 rounded-xl p-3 border border-slate-700/60">
@@ -271,7 +271,7 @@ export const CoreComplianceAutomationWorkspace: React.FC<CoreComplianceAutomatio
                 <Activity className="w-4 h-4" />
                 {summary.totalCanonicalControls - summary.failedControlsCount}/{summary.totalCanonicalControls} Passing
               </div>
-              <div className="text-[11px] text-slate-400 mt-0.5">Continuous Monitoring</div>
+              <div className="text-xs text-slate-400 mt-0.5">Continuous Monitoring</div>
             </div>
 
             <div className="bg-slate-800/60 rounded-xl p-3 border border-slate-700/60">
@@ -280,7 +280,7 @@ export const CoreComplianceAutomationWorkspace: React.FC<CoreComplianceAutomatio
                 <Server className="w-4 h-4" />
                 {summary.activeConnectorsCount} Connected
               </div>
-              <div className="text-[11px] text-emerald-400 mt-0.5">100% Healthy</div>
+              <div className="text-xs text-emerald-400 mt-0.5">100% Healthy</div>
             </div>
 
             <div className="bg-slate-800/60 rounded-xl p-3 border border-slate-700/60">
@@ -289,7 +289,7 @@ export const CoreComplianceAutomationWorkspace: React.FC<CoreComplianceAutomatio
                 <FileCheck2 className="w-4 h-4" />
                 {summary.auditReadinessAveragePercent}% Ready
               </div>
-              <div className="text-[11px] text-slate-400 mt-0.5">Stage 2 Prepared</div>
+              <div className="text-xs text-slate-400 mt-0.5">Stage 2 Prepared</div>
             </div>
           </div>
         )}
@@ -324,7 +324,7 @@ export const CoreComplianceAutomationWorkspace: React.FC<CoreComplianceAutomatio
               <Icon className="w-4 h-4" />
               <span>{tab.label}</span>
               {tab.badge !== undefined && (
-                <span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
+                <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${
                   isActive ? 'bg-indigo-700/80 text-white' : 'bg-slate-800 text-slate-300 border border-slate-700'
                 }`}>
                   {tab.badge}
@@ -361,7 +361,7 @@ export const CoreComplianceAutomationWorkspace: React.FC<CoreComplianceAutomatio
                   <div className="text-xs text-slate-400 font-medium">Included Frameworks:</div>
                   <div className="flex flex-wrap gap-1.5">
                     {prog.frameworkCodes.map(fc => (
-                      <span key={fc} className="px-2 py-0.5 rounded text-[11px] bg-slate-800 text-slate-300 border border-slate-700">
+                      <span key={fc} className="px-2 py-0.5 rounded text-xs bg-slate-800 text-slate-300 border border-slate-700">
                         {fc.replace(/_/g, ' ')}
                       </span>
                     ))}
@@ -370,11 +370,11 @@ export const CoreComplianceAutomationWorkspace: React.FC<CoreComplianceAutomatio
 
                 <div className="grid grid-cols-2 gap-3 pt-2">
                   <div className="bg-slate-800/50 p-2.5 rounded-lg border border-slate-700/40">
-                    <div className="text-[11px] text-slate-400">Assurance Coverage</div>
+                    <div className="text-xs text-slate-400">Assurance Coverage</div>
                     <div className="text-base font-bold text-emerald-400 mt-0.5">{prog.metrics.controlAssuranceCoveragePercent}%</div>
                   </div>
                   <div className="bg-slate-800/50 p-2.5 rounded-lg border border-slate-700/40">
-                    <div className="text-[11px] text-slate-400">Audit Readiness</div>
+                    <div className="text-xs text-slate-400">Audit Readiness</div>
                     <div className="text-base font-bold text-indigo-400 mt-0.5">{prog.metrics.auditReadinessScore}%</div>
                   </div>
                 </div>
@@ -419,14 +419,14 @@ export const CoreComplianceAutomationWorkspace: React.FC<CoreComplianceAutomatio
                         <div className="text-xs text-slate-400 line-clamp-1">{ctrl.title}</div>
                       </td>
                       <td className="p-3.5">
-                        <span className="px-2 py-0.5 rounded text-[11px] bg-slate-800 text-indigo-300 border border-slate-700">
+                        <span className="px-2 py-0.5 rounded text-xs bg-slate-800 text-indigo-300 border border-slate-700">
                           {ctrl.category}
                         </span>
                       </td>
                       <td className="p-3.5">
                         <div className="flex flex-wrap gap-1.5 max-w-xl">
                           {ctrl.mappedFrameworkRequirements.map(m => (
-                            <span key={`${m.frameworkCode}-${m.requirementCode}`} className="px-2 py-0.5 rounded text-[11px] bg-slate-800/80 border border-slate-700 text-slate-200">
+                            <span key={`${m.frameworkCode}-${m.requirementCode}`} className="px-2 py-0.5 rounded text-xs bg-slate-800/80 border border-slate-700 text-slate-200">
                               <strong className="text-indigo-400">{m.frameworkCode.split('_')[0]}:</strong> {m.requirementCode} ({m.sectionOrClause})
                             </span>
                           ))}
@@ -467,7 +467,7 @@ export const CoreComplianceAutomationWorkspace: React.FC<CoreComplianceAutomatio
                 <div key={adapter.providerId} className="rounded-2xl border border-slate-700/80 bg-slate-900/90 p-5 shadow-xl space-y-4">
                   <div className="flex items-start justify-between">
                     <div>
-                      <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-800 text-indigo-300 border border-slate-700">
+                      <span className="px-2 py-0.5 rounded text-xs font-semibold bg-slate-800 text-indigo-300 border border-slate-700">
                         {adapter.category}
                       </span>
                       <h4 className="text-base font-bold text-white mt-1.5">{adapter.name}</h4>
@@ -481,15 +481,15 @@ export const CoreComplianceAutomationWorkspace: React.FC<CoreComplianceAutomatio
 
                   <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-800 text-center">
                     <div className="bg-slate-800/40 p-2 rounded">
-                      <div className="text-[10px] text-slate-400">Latency</div>
+                      <div className="text-xs text-slate-400">Latency</div>
                       <div className="text-xs font-bold text-white mt-0.5">12.5ms</div>
                     </div>
                     <div className="bg-slate-800/40 p-2 rounded">
-                      <div className="text-[10px] text-slate-400">30d Success</div>
+                      <div className="text-xs text-slate-400">30d Success</div>
                       <div className="text-xs font-bold text-emerald-400 mt-0.5">99.8%</div>
                     </div>
                     <div className="bg-slate-800/40 p-2 rounded">
-                      <div className="text-[10px] text-slate-400">Freshness</div>
+                      <div className="text-xs text-slate-400">Freshness</div>
                       <div className="text-xs font-bold text-indigo-400 mt-0.5">1 min ago</div>
                     </div>
                   </div>
@@ -540,7 +540,7 @@ export const CoreComplianceAutomationWorkspace: React.FC<CoreComplianceAutomatio
                         <div className="text-xs text-slate-400 line-clamp-1">{ev.title}</div>
                       </td>
                       <td className="p-3.5">
-                        <span className="px-2 py-0.5 rounded text-[11px] bg-slate-800 text-indigo-300 border border-slate-700">
+                        <span className="px-2 py-0.5 rounded text-xs bg-slate-800 text-indigo-300 border border-slate-700">
                           {ev.sourceProvider}
                         </span>
                       </td>
@@ -594,7 +594,7 @@ export const CoreComplianceAutomationWorkspace: React.FC<CoreComplianceAutomatio
 
                   <div className="flex items-center gap-2">
                     {t.affectedFrameworkCodes.map(f => (
-                      <span key={f} className="px-2 py-0.5 rounded text-[11px] bg-slate-800 text-slate-300 border border-slate-700">
+                      <span key={f} className="px-2 py-0.5 rounded text-xs bg-slate-800 text-slate-300 border border-slate-700">
                         {f.split('_')[0]}
                       </span>
                     ))}
@@ -689,21 +689,21 @@ export const CoreComplianceAutomationWorkspace: React.FC<CoreComplianceAutomatio
                   </div>
                   <div className="text-right">
                     <div className="text-2xl font-black text-emerald-400">{rp.readinessScore}%</div>
-                    <div className="text-[11px] text-emerald-400 font-medium">{rp.readinessRating}</div>
+                    <div className="text-xs text-emerald-400 font-medium">{rp.readinessRating}</div>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-800 text-center">
                   <div className="bg-slate-800/40 p-2 rounded">
-                    <div className="text-[10px] text-slate-400">Checkpoints</div>
+                    <div className="text-xs text-slate-400">Checkpoints</div>
                     <div className="text-xs font-bold text-white mt-0.5">{rp.passingCheckpoints}/{rp.totalCheckpoints}</div>
                   </div>
                   <div className="bg-slate-800/40 p-2 rounded">
-                    <div className="text-[10px] text-slate-400">Evidence Freshness</div>
+                    <div className="text-xs text-slate-400">Evidence Freshness</div>
                     <div className="text-xs font-bold text-emerald-400 mt-0.5">{rp.evidenceFreshnessScore}%</div>
                   </div>
                   <div className="bg-slate-800/40 p-2 rounded">
-                    <div className="text-[10px] text-slate-400">Auditor Days</div>
+                    <div className="text-xs text-slate-400">Auditor Days</div>
                     <div className="text-xs font-bold text-indigo-400 mt-0.5">{rp.estimatedAuditorTestingDays} Days</div>
                   </div>
                 </div>

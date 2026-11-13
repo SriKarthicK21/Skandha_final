@@ -434,7 +434,7 @@ export const KPICard: React.FC<KPICardProps> = ({
         {/* Critical Alert Beacon Badge */}
         {shouldPulseAlert && (
           <span
-            className={`inline-flex items-center space-x-1 px-1.5 py-0.5 rounded text-[9.5px] font-mono font-bold border shrink-0 transition-colors ${
+            className={`inline-flex items-center space-x-1 px-1.5 py-0.5 rounded text-xs font-mono font-bold border shrink-0 transition-colors ${
               isLight
                 ? 'bg-rose-100 text-rose-900 border-rose-300 shadow-2xs'
                 : 'bg-rose-950/90 text-rose-300 border-rose-500/60 shadow-xs'
@@ -485,7 +485,7 @@ export const KPICard: React.FC<KPICardProps> = ({
 
           {shouldShowTrend && resolvedTrend && (
             <span
-              className={`inline-flex items-center space-x-0.5 font-mono text-[10px] font-bold shrink-0 px-1.5 py-0.5 rounded border transition-colors leading-none ${
+              className={`inline-flex items-center space-x-0.5 font-mono text-xs font-bold shrink-0 px-1.5 py-0.5 rounded border transition-colors leading-none ${
                 resolvedTrend.direction === 'neutral' || resolvedTrend.direction === 'flat'
                   ? isLight
                     ? 'text-slate-600 bg-slate-100/90 border-slate-200'
@@ -529,14 +529,14 @@ export const KPICard: React.FC<KPICardProps> = ({
                 <Minus className="w-2.5 h-2.5 shrink-0 text-slate-400" />
               )}
               {resolvedTrend.value && (
-                <span className="text-[9.5px] whitespace-nowrap">{resolvedTrend.value}</span>
+                <span className="text-xs whitespace-nowrap">{resolvedTrend.value}</span>
               )}
             </span>
           )}
 
           {secondaryBadge && (
             <span
-              className={`h-5 px-1.5 inline-flex items-center justify-center rounded font-mono text-[9.5px] font-bold border tracking-wider uppercase leading-none whitespace-nowrap shrink-0 ${getSecondaryBadgeClasses(
+              className={`h-5 px-1.5 inline-flex items-center justify-center rounded font-mono text-xs font-bold border tracking-wider uppercase leading-none whitespace-nowrap shrink-0 ${getSecondaryBadgeClasses(
                 secondaryBadgeType,
                 isLight
               )}`}
@@ -550,7 +550,7 @@ export const KPICard: React.FC<KPICardProps> = ({
         <div className="col-span-2 flex items-center justify-between min-w-0 h-5 mt-0.5">
           {statusPill ? (
             <span
-              className={`h-5 px-2 inline-flex items-center justify-center rounded text-[10px] font-semibold border leading-none whitespace-nowrap truncate max-w-full ${getStatusPillClasses(
+              className={`h-5 px-2 inline-flex items-center justify-center rounded text-xs font-semibold border leading-none whitespace-nowrap truncate max-w-full ${getStatusPillClasses(
                 statusType,
                 isLight
               )}`}
@@ -582,7 +582,7 @@ export const KPICard: React.FC<KPICardProps> = ({
   const renderedTooltipContent = (tooltipContent || shouldPulseAlert) ? (
     <div className="space-y-1.5">
       {shouldPulseAlert && (
-        <div className="p-1.5 rounded-md bg-rose-500/15 border border-rose-500/40 text-rose-600 dark:text-rose-300 text-[11px] font-medium flex items-start space-x-1.5 leading-snug">
+        <div className="p-1.5 rounded-md bg-rose-500/15 border border-rose-500/40 text-rose-600 dark:text-rose-300 text-xs font-medium flex items-start space-x-1.5 leading-snug">
           <AlertTriangle className="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" />
           <span>
             <strong>Executive Alert:</strong> Metric value ({value}) has breached the {criticalThreshold ?? 85}% critical threshold. Immediate remediation recommended.

@@ -379,10 +379,10 @@ export const ReadinessScoreWidget: React.FC<ReadinessScoreWidgetProps> = ({
           </div>
           <div>
             <div className="flex items-center space-x-2">
-              <span className="text-[10px] font-bold font-mono tracking-wider text-slate-400 uppercase">
+              <span className="text-xs font-bold font-mono tracking-wider text-slate-400 uppercase">
                 Real-Time Telemetry Engine
               </span>
-              <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-950/80 text-sky-400 border border-sky-800/60 shadow-sm">
+              <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-xs font-bold bg-sky-950/80 text-sky-400 border border-sky-800/60 shadow-sm">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping mr-0.5" />
                 <span>LIVE SYNCED</span>
               </span>
@@ -489,7 +489,7 @@ export const ReadinessScoreWidget: React.FC<ReadinessScoreWidgetProps> = ({
               >
                 {activeScore}%
               </motion.span>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-400 mt-0.5">
                 Audit Readiness
               </span>
             </div>
@@ -501,7 +501,7 @@ export const ReadinessScoreWidget: React.FC<ReadinessScoreWidgetProps> = ({
               {theme.label}
             </span>
 
-            <div className="text-[11px] text-slate-400 flex items-center justify-center space-x-1.5 pt-1">
+            <div className="text-xs text-slate-400 flex items-center justify-center space-x-1.5 pt-1">
               {isStage1Ready ? (
                 <span className="text-emerald-400 font-semibold flex items-center">
                   <CheckCircle2 className="w-3.5 h-3.5 mr-1" />
@@ -525,10 +525,10 @@ export const ReadinessScoreWidget: React.FC<ReadinessScoreWidgetProps> = ({
         {/* Tri-Pillar Telemetry Breakdown (8 Cols) */}
         <div className="lg:col-span-8 space-y-3.5">
           <div className="flex items-center justify-between text-xs text-slate-400 px-1">
-            <span className="font-bold uppercase tracking-wider text-[11px] text-slate-300">
+            <span className="font-bold uppercase tracking-wider text-xs text-slate-300">
               Live Tri-Pillar Assessment Composition
             </span>
-            <span className="font-mono text-[10px] text-slate-400">
+            <span className="font-mono text-xs text-slate-400">
               Formula: Controls (45%) + Evidence (35%) + CAPA (20%)
             </span>
           </div>
@@ -543,11 +543,11 @@ export const ReadinessScoreWidget: React.FC<ReadinessScoreWidgetProps> = ({
                 <div>
                   <div className="flex items-center space-x-2">
                     <h4 className="text-xs font-bold text-white">1. Completed & Monitored Controls</h4>
-                    <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-800 text-slate-300">
+                    <span className="text-xs font-mono px-1.5 py-0.2 rounded bg-slate-800 text-slate-300">
                       45% Weight
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-xs text-slate-400">
                     {implementedControlsCount} of {totalApplicableCount} applicable controls implemented ({inProgressControlsCount} in progress)
                   </p>
                 </div>
@@ -556,13 +556,13 @@ export const ReadinessScoreWidget: React.FC<ReadinessScoreWidgetProps> = ({
               <div className="text-right flex flex-col items-end">
                 <div className="flex items-center space-x-1.5">
                   <span className="text-sm font-black text-sky-400 font-mono">{liveControlRate}%</span>
-                  <span className="text-[10px] font-mono text-emerald-400 font-bold bg-emerald-950/80 px-1.5 py-0.5 rounded border border-emerald-800">
+                  <span className="text-xs font-mono text-emerald-400 font-bold bg-emerald-950/80 px-1.5 py-0.5 rounded border border-emerald-800">
                     +{weightedControlsScore}% wt
                   </span>
                 </div>
                 <button
                   onClick={() => handleNavigate('statement_of_applicability')}
-                  className="text-[10px] font-semibold text-sky-400 hover:text-sky-300 flex items-center space-x-0.5 mt-0.5 group"
+                  className="text-xs font-semibold text-sky-400 hover:text-sky-300 flex items-center space-x-0.5 mt-0.5 group"
                 >
                   <span>View SoA</span>
                   <ArrowUpRight className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" />
@@ -580,7 +580,7 @@ export const ReadinessScoreWidget: React.FC<ReadinessScoreWidgetProps> = ({
               />
             </div>
 
-            <div className="flex items-center justify-between text-[10px] text-slate-400 pt-0.5">
+            <div className="flex items-center justify-between text-xs text-slate-400 pt-0.5">
               <span>✅ Implemented: <strong className="text-slate-200">{implementedControlsCount}</strong></span>
               <span>🔄 In Progress: <strong className="text-slate-200">{inProgressControlsCount}</strong></span>
               <span>⏳ Not Started: <strong className="text-slate-200">{notStartedControlsCount}</strong></span>
@@ -597,11 +597,11 @@ export const ReadinessScoreWidget: React.FC<ReadinessScoreWidgetProps> = ({
                 <div>
                   <div className="flex items-center space-x-2">
                     <h4 className="text-xs font-bold text-white">2. Uploaded & Verified Evidence Artifacts</h4>
-                    <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-800 text-slate-300">
+                    <span className="text-xs font-mono px-1.5 py-0.2 rounded bg-slate-800 text-slate-300">
                       35% Weight
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-xs text-slate-400">
                     {verifiedEvidenceCount} of {totalEvidenceCount} artifacts verified ({controlsWithVerifiedEvidence} controls covered)
                   </p>
                 </div>
@@ -610,13 +610,13 @@ export const ReadinessScoreWidget: React.FC<ReadinessScoreWidgetProps> = ({
               <div className="text-right flex flex-col items-end">
                 <div className="flex items-center space-x-1.5">
                   <span className="text-sm font-black text-indigo-400 font-mono">{liveEvidenceRate}%</span>
-                  <span className="text-[10px] font-mono text-emerald-400 font-bold bg-emerald-950/80 px-1.5 py-0.5 rounded border border-emerald-800">
+                  <span className="text-xs font-mono text-emerald-400 font-bold bg-emerald-950/80 px-1.5 py-0.5 rounded border border-emerald-800">
                     +{weightedEvidenceScore}% wt
                   </span>
                 </div>
                 <button
                   onClick={() => handleNavigate('evidence_centre')}
-                  className="text-[10px] font-semibold text-indigo-400 hover:text-indigo-300 flex items-center space-x-0.5 mt-0.5 group"
+                  className="text-xs font-semibold text-indigo-400 hover:text-indigo-300 flex items-center space-x-0.5 mt-0.5 group"
                 >
                   <span>Evidence Vault</span>
                   <ArrowUpRight className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" />
@@ -634,7 +634,7 @@ export const ReadinessScoreWidget: React.FC<ReadinessScoreWidgetProps> = ({
               />
             </div>
 
-            <div className="flex items-center justify-between text-[10px] text-slate-400 pt-0.5">
+            <div className="flex items-center justify-between text-xs text-slate-400 pt-0.5">
               <span>🛡️ Verified: <strong className="text-emerald-400">{verifiedEvidenceCount}</strong></span>
               <span>⏱️ Pending Review: <strong className="text-amber-400">{pendingEvidenceCount}</strong></span>
               <span>⚠️ Action Req: <strong className="text-rose-400">{actionRequiredEvidenceCount}</strong></span>
@@ -651,11 +651,11 @@ export const ReadinessScoreWidget: React.FC<ReadinessScoreWidgetProps> = ({
                 <div>
                   <div className="flex items-center space-x-2">
                     <h4 className="text-xs font-bold text-white">3. Resolved Findings & CAPA Remediation</h4>
-                    <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-800 text-slate-300">
+                    <span className="text-xs font-mono px-1.5 py-0.2 rounded bg-slate-800 text-slate-300">
                       20% Weight
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-xs text-slate-400">
                     {closedFindingsCount} of {totalFindingsCount || '0'} findings closed verified ({openMajorFindingsCount} major, {openMinorFindingsCount} minor open)
                   </p>
                 </div>
@@ -664,13 +664,13 @@ export const ReadinessScoreWidget: React.FC<ReadinessScoreWidgetProps> = ({
               <div className="text-right flex flex-col items-end">
                 <div className="flex items-center space-x-1.5">
                   <span className="text-sm font-black text-emerald-400 font-mono">{liveCapaRate}%</span>
-                  <span className="text-[10px] font-mono text-emerald-400 font-bold bg-emerald-950/80 px-1.5 py-0.5 rounded border border-emerald-800">
+                  <span className="text-xs font-mono text-emerald-400 font-bold bg-emerald-950/80 px-1.5 py-0.5 rounded border border-emerald-800">
                     +{weightedCapaScore}% wt
                   </span>
                 </div>
                 <button
                   onClick={() => handleNavigate('findings_capa')}
-                  className="text-[10px] font-semibold text-emerald-400 hover:text-emerald-300 flex items-center space-x-0.5 mt-0.5 group"
+                  className="text-xs font-semibold text-emerald-400 hover:text-emerald-300 flex items-center space-x-0.5 mt-0.5 group"
                 >
                   <span>CAPA Tracker</span>
                   <ArrowUpRight className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" />
@@ -688,7 +688,7 @@ export const ReadinessScoreWidget: React.FC<ReadinessScoreWidgetProps> = ({
               />
             </div>
 
-            <div className="flex items-center justify-between text-[10px] text-slate-400 pt-0.5">
+            <div className="flex items-center justify-between text-xs text-slate-400 pt-0.5">
               <span>🎯 Closed Verified: <strong className="text-emerald-400">{closedFindingsCount}</strong></span>
               <span>🔴 Major NC: <strong className={openMajorFindingsCount > 0 ? 'text-rose-400 font-bold' : 'text-slate-400'}>{openMajorFindingsCount}</strong></span>
               <span>🟡 Minor NC: <strong className="text-amber-400">{openMinorFindingsCount}</strong></span>
@@ -714,7 +714,7 @@ export const ReadinessScoreWidget: React.FC<ReadinessScoreWidgetProps> = ({
                 <h3 className="text-sm font-bold text-white">
                   What-If Readiness Simulation Sandbox
                 </h3>
-                <span className="text-[11px] text-slate-400">
+                <span className="text-xs text-slate-400">
                   Simulate the impact of pending operational actions on your live audit readiness score.
                 </span>
               </div>
@@ -749,7 +749,7 @@ export const ReadinessScoreWidget: React.FC<ReadinessScoreWidgetProps> = ({
                   onChange={e => setSimExtraControls(Number(e.target.value))}
                   className="w-full h-1.5 bg-slate-950 rounded-lg appearance-none cursor-pointer accent-sky-500"
                 />
-                <div className="text-[10px] text-slate-400 flex justify-between">
+                <div className="text-xs text-slate-400 flex justify-between">
                   <span>Current: {implementedControlsCount}</span>
                   <span>Simulated: {simImplementedControls}</span>
                 </div>
@@ -769,7 +769,7 @@ export const ReadinessScoreWidget: React.FC<ReadinessScoreWidgetProps> = ({
                   onChange={e => setSimExtraEvidence(Number(e.target.value))}
                   className="w-full h-1.5 bg-slate-950 rounded-lg appearance-none cursor-pointer accent-indigo-500"
                 />
-                <div className="text-[10px] text-slate-400 flex justify-between">
+                <div className="text-xs text-slate-400 flex justify-between">
                   <span>Current: {verifiedEvidenceCount}</span>
                   <span>Simulated: {simVerifiedEvidence}</span>
                 </div>
@@ -789,7 +789,7 @@ export const ReadinessScoreWidget: React.FC<ReadinessScoreWidgetProps> = ({
                   onChange={e => setSimResolvedCapas(Number(e.target.value))}
                   className="w-full h-1.5 bg-slate-950 rounded-lg appearance-none cursor-pointer accent-emerald-500"
                 />
-                <div className="text-[10px] text-slate-400 flex justify-between">
+                <div className="text-xs text-slate-400 flex justify-between">
                   <span>Closed: {closedFindingsCount}</span>
                   <span>Simulated: {simClosedFindings}</span>
                 </div>
@@ -806,7 +806,7 @@ export const ReadinessScoreWidget: React.FC<ReadinessScoreWidgetProps> = ({
                   ({simulatedReadinessScore >= liveReadinessScore ? `+${simulatedReadinessScore - liveReadinessScore}%` : `${simulatedReadinessScore - liveReadinessScore}%`} delta)
                 </span>
               </div>
-              <span className="font-mono text-[11px] text-sky-400">
+              <span className="font-mono text-xs text-sky-400">
                 {simulatedReadinessScore >= 85 ? '✅ Would Qualify for Stage 1' : `⚠️ Needs ${85 - simulatedReadinessScore}% more for Stage 1`}
               </span>
             </div>
@@ -857,7 +857,7 @@ export const ReadinessScoreWidget: React.FC<ReadinessScoreWidgetProps> = ({
                     <h5 className={`text-xs font-bold ${chk.met ? 'text-white' : 'text-slate-200'}`}>
                       {chk.label}
                     </h5>
-                    <p className="text-[11px] text-slate-400 mt-0.5">{chk.detail}</p>
+                    <p className="text-xs text-slate-400 mt-0.5">{chk.detail}</p>
                   </div>
                 </div>
               ))}
@@ -883,11 +883,11 @@ export const ReadinessScoreWidget: React.FC<ReadinessScoreWidgetProps> = ({
               </h3>
             </div>
 
-            <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 font-mono text-[11px] text-slate-300 space-y-1 leading-relaxed">
+            <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 font-mono text-xs text-slate-300 space-y-1 leading-relaxed">
               <p className="text-sky-300 font-bold">
                 Readiness Score = (Control Completion % × 0.45) + (Evidence Verification & Coverage % × 0.35) + (CAPA Remediation % × 0.20)
               </p>
-              <div className="text-slate-400 text-[10px] pt-1 border-t border-slate-800 space-y-0.5">
+              <div className="text-slate-400 text-xs pt-1 border-t border-slate-800 space-y-0.5">
                 <div>• Controls Factor (45%): Evaluates implemented vs applicable controls in the locked Statement of Applicability.</div>
                 <div>• Evidence Factor (35%): Evaluates reviewed & verified artifacts (70%) combined with unique control coverage (30%).</div>
                 <div>• CAPA Factor (20%): Evaluates percentage of closed verified audit findings and non-conformities.</div>
@@ -906,7 +906,7 @@ export const ReadinessScoreWidget: React.FC<ReadinessScoreWidgetProps> = ({
               <Zap className="w-3.5 h-3.5 text-amber-400" />
               <span>Priority Actions to Maximize Readiness</span>
             </div>
-            <span className="text-[10px] text-slate-400">Dynamically prioritized by scoring impact</span>
+            <span className="text-xs text-slate-400">Dynamically prioritized by scoring impact</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
@@ -917,7 +917,7 @@ export const ReadinessScoreWidget: React.FC<ReadinessScoreWidgetProps> = ({
                 className="p-3 rounded-xl bg-slate-950/60 border border-slate-800 hover:border-sky-500/60 hover:bg-slate-900 cursor-pointer transition space-y-1.5 group shadow-sm"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded bg-amber-950/80 text-amber-300 border border-amber-800">
+                  <span className="text-xs font-bold font-mono px-2 py-0.5 rounded bg-amber-950/80 text-amber-300 border border-amber-800">
                     {rec.impact}
                   </span>
                   <ArrowRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-sky-400 group-hover:translate-x-0.5 transition" />
@@ -925,7 +925,7 @@ export const ReadinessScoreWidget: React.FC<ReadinessScoreWidgetProps> = ({
                 <h5 className="text-xs font-bold text-white group-hover:text-sky-300 transition-colors">
                   {rec.title}
                 </h5>
-                <p className="text-[11px] text-slate-400 line-clamp-2">
+                <p className="text-xs text-slate-400 line-clamp-2">
                   {rec.desc}
                 </p>
               </div>

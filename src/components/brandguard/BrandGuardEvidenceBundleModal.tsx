@@ -184,10 +184,10 @@ export const BrandGuardEvidenceBundleModal: React.FC<BrandGuardEvidenceBundleMod
                 <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-800 text-amber-300 border border-slate-700">
                   {evidenceBundle.bundleId}
                 </span>
-                <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                   ISO/IEC 27037 CERTIFIED
                 </span>
-                <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                <span className="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
                   RFC 3161 QUALIFIED
                 </span>
               </div>
@@ -240,7 +240,7 @@ export const BrandGuardEvidenceBundleModal: React.FC<BrandGuardEvidenceBundleMod
               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
               <span>{verificationFeedback}</span>
             </div>
-            <span className="font-mono text-[10px] text-emerald-400">STATUS: ZERO BIT-ROT</span>
+            <span className="font-mono text-xs text-emerald-400">STATUS: ZERO BIT-ROT</span>
           </div>
         )}
 
@@ -284,7 +284,7 @@ export const BrandGuardEvidenceBundleModal: React.FC<BrandGuardEvidenceBundleMod
               {/* Top Summary Card */}
               <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3 font-mono">
                 <div className="flex items-center justify-between flex-wrap gap-2">
-                  <span className="text-slate-400 text-[11px]">MASTER MERKLE ROOT (SHA-256):</span>
+                  <span className="text-slate-400 text-xs">MASTER MERKLE ROOT (SHA-256):</span>
                   <button
                     onClick={() => handleCopy(evidenceBundle.sha256BundleDigest, 'master_digest')}
                     className="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 hover:bg-slate-800 text-slate-300 flex items-center space-x-1"
@@ -297,7 +297,7 @@ export const BrandGuardEvidenceBundleModal: React.FC<BrandGuardEvidenceBundleMod
                   {evidenceBundle.sha256BundleDigest}
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-[11px] text-slate-300">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs text-slate-300">
                   <div className="space-y-1">
                     <span className="text-slate-500 block">RFC 3161 Qualified Timestamp Token:</span>
                     <span className="text-emerald-400 font-bold">{evidenceBundle.rfc3161TimestampToken}</span>
@@ -318,11 +318,11 @@ export const BrandGuardEvidenceBundleModal: React.FC<BrandGuardEvidenceBundleMod
                       <h4 className="text-xs font-bold text-white uppercase tracking-wider">
                         Signed Cryptographic Bundle (ZIP) for UDRP / ACPA Filings
                       </h4>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                      <span className="text-xs font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
                         LEGAL ADMISSIBLE
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-400 leading-relaxed">
+                    <p className="text-xs text-slate-400 leading-relaxed">
                       Download a standalone signed ZIP archive containing full-page viewport screenshots, raw HTTP HAR network traces,
                       authoritative DNS records, TLS certificate PEM chains, SHA256SUMS.txt manifest, and the FRE 902 court affidavit.
                     </p>
@@ -345,7 +345,7 @@ export const BrandGuardEvidenceBundleModal: React.FC<BrandGuardEvidenceBundleMod
                     <Layers className="w-4 h-4 text-indigo-400" />
                     <span>Cryptographic Artifact Merkle Tree Leaves</span>
                   </h4>
-                  <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                  <span className="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
                     FIPS 180-4 SHA-256 BINARY TREE
                   </span>
                 </div>
@@ -383,8 +383,8 @@ export const BrandGuardEvidenceBundleModal: React.FC<BrandGuardEvidenceBundleMod
                         <span className="text-white font-bold text-xs">{leaf.title}</span>
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                       </div>
-                      <p className="text-[10px] text-slate-400 font-sans">{leaf.sub}</p>
-                      <div className="flex items-center justify-between text-[10px] text-amber-300/90 pt-1">
+                      <p className="text-xs text-slate-400 font-sans">{leaf.sub}</p>
+                      <div className="flex items-center justify-between text-xs text-amber-300/90 pt-1">
                         <span className="truncate max-w-[280px]" title={leaf.hash}>
                           SHA-256: {leaf.hash.slice(0, 24)}...
                         </span>
@@ -440,19 +440,19 @@ export const BrandGuardEvidenceBundleModal: React.FC<BrandGuardEvidenceBundleMod
                     <div key={event.id || idx} className="relative space-y-1">
                       <span className="absolute -left-6 top-1 w-2.5 h-2.5 rounded-full bg-indigo-500 border-2 border-slate-900" />
                       <div className="flex items-center space-x-2 flex-wrap font-mono">
-                        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                        <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                           {event.action}
                         </span>
-                        <span className="text-[11px] text-slate-400">
+                        <span className="text-xs text-slate-400">
                           {new Date(event.timestampIso).toUTCString()}
                         </span>
                       </div>
                       <p className="text-xs text-slate-200">
                         <strong>{event.actor}</strong> ({event.actorRole})
                       </p>
-                      <p className="text-[11px] text-slate-400">{event.notes}</p>
+                      <p className="text-xs text-slate-400">{event.notes}</p>
                       {event.verificationHash && (
-                        <div className="text-[10px] font-mono text-slate-500 flex items-center space-x-1">
+                        <div className="text-xs font-mono text-slate-500 flex items-center space-x-1">
                           <span>Verification Seal:</span>
                           <span className="text-slate-400 font-bold">{event.verificationHash}...</span>
                         </div>
@@ -463,7 +463,7 @@ export const BrandGuardEvidenceBundleModal: React.FC<BrandGuardEvidenceBundleMod
               </div>
 
               {/* Capture Environment Specs */}
-              <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-[11px] text-slate-400 font-mono">
+              <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-xs text-slate-400 font-mono">
                 <span className="text-white font-bold block text-xs">HARDENED CAPTURE ENVIRONMENT METRICS:</span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <div>Egress Node: <span className="text-slate-300">{evidenceBundle.captureEnvironment?.egressNodeIp || '185.190.141.22 (Frankfurt)'}</span></div>
@@ -484,7 +484,7 @@ export const BrandGuardEvidenceBundleModal: React.FC<BrandGuardEvidenceBundleMod
                     <Eye className="w-4 h-4 text-emerald-400" />
                     <span>Full-Page Viewport Screenshot (1920x1080)</span>
                   </h4>
-                  <p className="text-[11px] text-slate-400">Captured in sandboxed Chromium worker with anti-evasion instrumentation.</p>
+                  <p className="text-xs text-slate-400">Captured in sandboxed Chromium worker with anti-evasion instrumentation.</p>
                 </div>
 
                 <div className="flex items-center space-x-2">
@@ -512,7 +512,7 @@ export const BrandGuardEvidenceBundleModal: React.FC<BrandGuardEvidenceBundleMod
               {/* Watermarked Screenshot Container */}
               <div className="relative rounded-xl border border-slate-800 overflow-hidden bg-slate-950 flex flex-col items-center justify-center p-2">
                 {/* Browser bar mockup */}
-                <div className="w-full bg-slate-900 px-4 py-2 border-b border-slate-800 flex items-center space-x-2 text-[11px] font-mono text-slate-400">
+                <div className="w-full bg-slate-900 px-4 py-2 border-b border-slate-800 flex items-center space-x-2 text-xs font-mono text-slate-400">
                   <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
                   <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
@@ -533,7 +533,7 @@ export const BrandGuardEvidenceBundleModal: React.FC<BrandGuardEvidenceBundleMod
                     <div className="absolute inset-0 pointer-events-none p-4 flex flex-col justify-between">
                       {/* Top Watermark Badge */}
                       <div className="flex justify-between items-start">
-                        <div className="bg-black/85 backdrop-blur-md text-white border border-amber-500/40 p-2.5 rounded-lg font-mono text-[10px] space-y-0.5 shadow-xl max-w-sm">
+                        <div className="bg-black/85 backdrop-blur-md text-white border border-amber-500/40 p-2.5 rounded-lg font-mono text-xs space-y-0.5 shadow-xl max-w-sm">
                           <div className="text-amber-400 font-bold flex items-center space-x-1">
                             <Lock className="w-3 h-3" />
                             <span>SKANDA BRANDGUARD FORENSIC EVIDENCE</span>
@@ -544,7 +544,7 @@ export const BrandGuardEvidenceBundleModal: React.FC<BrandGuardEvidenceBundleMod
                           <div className="truncate text-amber-300">SHA-256: {evidenceBundle.screenshotSha256 || evidenceBundle.sha256BundleDigest.slice(0, 32)}...</div>
                         </div>
 
-                        <div className="bg-emerald-950/80 text-emerald-300 border border-emerald-500/40 px-2 py-1 rounded text-[10px] font-bold">
+                        <div className="bg-emerald-950/80 text-emerald-300 border border-emerald-500/40 px-2 py-1 rounded text-xs font-bold">
                           ISO 27037 COURT DEFENSIVE
                         </div>
                       </div>
@@ -555,7 +555,7 @@ export const BrandGuardEvidenceBundleModal: React.FC<BrandGuardEvidenceBundleMod
                       </div>
 
                       {/* Bottom Stamp */}
-                      <div className="bg-black/85 backdrop-blur-md text-slate-300 border border-slate-700/60 p-2 rounded-lg font-mono text-[10px] self-end shadow-xl">
+                      <div className="bg-black/85 backdrop-blur-md text-slate-300 border border-slate-700/60 p-2 rounded-lg font-mono text-xs self-end shadow-xl">
                         RFC 3161 TIMESTAMPED • DIGICERT QUALIFIED TSA • HSM SEALED
                       </div>
                     </div>
@@ -574,7 +574,7 @@ export const BrandGuardEvidenceBundleModal: React.FC<BrandGuardEvidenceBundleMod
                     <FileCode className="w-4 h-4 text-indigo-400" />
                     <span>HTTP Archive (HAR v1.2) Network Socket Trace</span>
                   </h4>
-                  <p className="text-[11px] text-slate-400">Chronological HTTP requests, server response headers, cookies, and payloads.</p>
+                  <p className="text-xs text-slate-400">Chronological HTTP requests, server response headers, cookies, and payloads.</p>
                 </div>
 
                 <div className="flex items-center space-x-2">
@@ -609,7 +609,7 @@ export const BrandGuardEvidenceBundleModal: React.FC<BrandGuardEvidenceBundleMod
               {harViewMode === 'TABLE' ? (
                 <div className="rounded-xl border border-slate-800 overflow-hidden bg-slate-950">
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left font-mono text-[11px]">
+                    <table className="w-full text-left font-mono text-xs">
                       <thead className="bg-slate-900 border-b border-slate-800 text-slate-400">
                         <tr>
                           <th className="px-3 py-2">Method</th>
@@ -636,7 +636,7 @@ export const BrandGuardEvidenceBundleModal: React.FC<BrandGuardEvidenceBundleMod
                                 {entry.request?.url}
                               </td>
                               <td className="px-3 py-2">
-                                <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                                <span className={`px-1.5 py-0.5 rounded text-xs font-bold ${
                                   isOk ? 'bg-emerald-500/20 text-emerald-300' : isRedir ? 'bg-amber-500/20 text-amber-300' : 'bg-rose-500/20 text-rose-300'
                                 }`}>
                                   {status} {entry.response?.statusText}
@@ -660,7 +660,7 @@ export const BrandGuardEvidenceBundleModal: React.FC<BrandGuardEvidenceBundleMod
                 </div>
               ) : (
                 <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 max-h-[440px] overflow-y-auto">
-                  <pre className="font-mono text-[11px] text-indigo-300 whitespace-pre leading-relaxed">
+                  <pre className="font-mono text-xs text-indigo-300 whitespace-pre leading-relaxed">
                     {evidenceBundle.httpHarArchiveJson}
                   </pre>
                 </div>
@@ -677,7 +677,7 @@ export const BrandGuardEvidenceBundleModal: React.FC<BrandGuardEvidenceBundleMod
                     <Lock className="w-4 h-4 text-emerald-400" />
                     <span>TLS X.509 Cryptographic Certificate Hierarchy</span>
                   </h4>
-                  <p className="text-[11px] text-slate-400">Extracted during socket handshake with certificate pinning and SAN verification.</p>
+                  <p className="text-xs text-slate-400">Extracted during socket handshake with certificate pinning and SAN verification.</p>
                 </div>
 
                 <button
@@ -690,7 +690,7 @@ export const BrandGuardEvidenceBundleModal: React.FC<BrandGuardEvidenceBundleMod
               </div>
 
               {/* Certificate Hierarchy Card */}
-              <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-4 font-mono text-[11px]">
+              <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-4 font-mono text-xs">
                 {/* 3 Tiers of Cert Chain */}
                 <div className="space-y-2">
                   <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between">
@@ -699,7 +699,7 @@ export const BrandGuardEvidenceBundleModal: React.FC<BrandGuardEvidenceBundleMod
                       <span className="text-slate-400">Root CA:</span>
                       <span className="text-white font-bold">{evidenceBundle.tlsCertificateChain.rootCa || 'DST Root CA X3 / ISRG Root X1'}</span>
                     </div>
-                    <span className="text-[10px] text-emerald-400 font-sans font-bold">TRUST ANCHOR</span>
+                    <span className="text-xs text-emerald-400 font-sans font-bold">TRUST ANCHOR</span>
                   </div>
 
                   <div className="ml-4 p-2.5 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between">
@@ -708,7 +708,7 @@ export const BrandGuardEvidenceBundleModal: React.FC<BrandGuardEvidenceBundleMod
                       <span className="text-slate-400">Intermediate CA:</span>
                       <span className="text-white font-bold">{evidenceBundle.tlsCertificateChain.intermediateIssuer || 'R3 Intermediate Authority'}</span>
                     </div>
-                    <span className="text-[10px] text-indigo-300 font-sans font-bold">ISSUING AUTHORITY</span>
+                    <span className="text-xs text-indigo-300 font-sans font-bold">ISSUING AUTHORITY</span>
                   </div>
 
                   <div className="ml-8 p-3 rounded-lg bg-amber-950/30 border border-amber-500/40 space-y-2">
@@ -718,17 +718,17 @@ export const BrandGuardEvidenceBundleModal: React.FC<BrandGuardEvidenceBundleMod
                         <span className="text-amber-300 font-bold">Leaf Certificate (Subject):</span>
                         <span className="text-white font-bold">{evidenceBundle.targetDomain}</span>
                       </div>
-                      <span className="text-[10px] text-amber-300 font-sans font-bold">TARGET ENTITY</span>
+                      <span className="text-xs text-amber-300 font-sans font-bold">TARGET ENTITY</span>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-slate-300 pt-1 text-[10px]">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-slate-300 pt-1 text-xs">
                       <div>Issuer: <span className="text-slate-400">{evidenceBundle.tlsCertificateChain.issuerCommonName}</span></div>
                       <div>Key Algorithm: <span className="text-slate-400">{evidenceBundle.tlsCertificateChain.keyAlgorithm || 'RSA 2048 bits'}</span></div>
                       <div>Cipher Suite: <span className="text-slate-400">{evidenceBundle.tlsCertificateChain.cipherSuite || 'TLS_AES_256_GCM_SHA384'}</span></div>
                       <div>Validity: <span className="text-emerald-400">{new Date(evidenceBundle.tlsCertificateChain.validityNotBefore).toLocaleDateString()} to {new Date(evidenceBundle.tlsCertificateChain.validityNotAfter).toLocaleDateString()}</span></div>
                     </div>
 
-                    <div className="text-[10px] text-slate-400 pt-1">
+                    <div className="text-xs text-slate-400 pt-1">
                       Subject Alternative Names (SANs): <span className="text-slate-200">{evidenceBundle.tlsCertificateChain.subjectAlternativeNames.join(', ')}</span>
                     </div>
                   </div>
@@ -737,7 +737,7 @@ export const BrandGuardEvidenceBundleModal: React.FC<BrandGuardEvidenceBundleMod
                 {/* Raw PEM Chain Preview */}
                 <div className="space-y-1 pt-2">
                   <span className="text-slate-400 text-xs font-bold font-sans">Raw X.509 Base64 PEM Chain:</span>
-                  <div className="p-3 rounded-lg bg-black/60 border border-slate-800 text-indigo-300 text-[10px] max-h-36 overflow-y-auto whitespace-pre font-mono">
+                  <div className="p-3 rounded-lg bg-black/60 border border-slate-800 text-indigo-300 text-xs max-h-36 overflow-y-auto whitespace-pre font-mono">
                     {evidenceBundle.tlsCertificateChain.rawPemChain}
                   </div>
                 </div>
@@ -754,16 +754,16 @@ export const BrandGuardEvidenceBundleModal: React.FC<BrandGuardEvidenceBundleMod
                     <Globe className="w-4 h-4 text-indigo-400" />
                     <span>Recursive & Authoritative DNS Resolution Tree</span>
                   </h4>
-                  <p className="text-[11px] text-slate-400">Root-to-leaf nameserver delegation and DNSSEC authentication status.</p>
+                  <p className="text-xs text-slate-400">Root-to-leaf nameserver delegation and DNSSEC authentication status.</p>
                 </div>
 
-                <span className="px-2 py-1 rounded text-[10px] font-mono font-bold bg-amber-500/10 text-amber-300 border border-amber-500/20">
+                <span className="px-2 py-1 rounded text-xs font-mono font-bold bg-amber-500/10 text-amber-300 border border-amber-500/20">
                   DNSSEC: {evidenceBundle.dnsResolutionTree.dnssecStatus}
                 </span>
               </div>
 
               {/* Resolution Hops Table */}
-              <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-4 font-mono text-[11px]">
+              <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-4 font-mono text-xs">
                 <h5 className="text-xs font-bold text-white font-sans">Iterative Resolution Delegation Hops:</h5>
                 <div className="space-y-2">
                   {(evidenceBundle.dnsResolutionTree.resolutionHops || [
@@ -775,7 +775,7 @@ export const BrandGuardEvidenceBundleModal: React.FC<BrandGuardEvidenceBundleMod
                     <div key={idx} className="p-2.5 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between">
                       <div className="flex items-center space-x-2.5">
                         <span className="w-6 text-center text-slate-500 font-bold">{idx + 1}</span>
-                        <span className="px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 text-[10px] font-bold">
+                        <span className="px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 text-xs font-bold">
                           {hop.level}
                         </span>
                         <span className="text-white font-bold">{hop.server}</span>
@@ -824,7 +824,7 @@ export const BrandGuardEvidenceBundleModal: React.FC<BrandGuardEvidenceBundleMod
                     <Scale className="w-4 h-4 text-amber-400" />
                     <span>Court-Admissible Forensic Affidavit (FRE 902(13)/(14))</span>
                   </h4>
-                  <p className="text-[11px] text-slate-400">Self-authenticating declaration under penalty of perjury for WIPO UDRP & federal courts.</p>
+                  <p className="text-xs text-slate-400">Self-authenticating declaration under penalty of perjury for WIPO UDRP & federal courts.</p>
                 </div>
 
                 <div className="flex items-center space-x-2">
@@ -855,7 +855,7 @@ export const BrandGuardEvidenceBundleModal: React.FC<BrandGuardEvidenceBundleMod
               </div>
 
               {/* Affidavit Display */}
-              <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 font-mono text-[11px] text-slate-300 max-h-[440px] overflow-y-auto whitespace-pre-wrap leading-relaxed space-y-2">
+              <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-slate-300 max-h-[440px] overflow-y-auto whitespace-pre-wrap leading-relaxed space-y-2">
                 {BrandGuardForensicCaptureService.generateLegalAffidavit(evidenceBundle)}
               </div>
             </div>
@@ -869,7 +869,7 @@ export const BrandGuardEvidenceBundleModal: React.FC<BrandGuardEvidenceBundleMod
                   <Zap className="w-4 h-4 text-amber-400" />
                   <span>Automated Abuse API Dispatch (SOAR Direct Takedown)</span>
                 </h4>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-xs text-slate-400">
                   Transmit certified ISO 27037 forensic digests directly to upstream cloud hosts, registrars, and browser safety blocks.
                 </p>
               </div>
@@ -905,11 +905,11 @@ export const BrandGuardEvidenceBundleModal: React.FC<BrandGuardEvidenceBundleMod
                   <div key={item.provider} className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-white text-xs">{item.name}</span>
-                      <span className="text-[9px] font-bold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                      <span className="text-xs font-bold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                         {item.badge}
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-400">{item.desc}</p>
+                    <p className="text-xs text-slate-400">{item.desc}</p>
                     <button
                       onClick={() => handleTriggerDirectAbuse(item.provider)}
                       disabled={isDispatching === item.provider}
@@ -924,16 +924,16 @@ export const BrandGuardEvidenceBundleModal: React.FC<BrandGuardEvidenceBundleMod
 
               {/* Dispatched Results Stream */}
               {dispatchResults.length > 0 && (
-                <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2 font-mono text-[11px]">
+                <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2 font-mono text-xs">
                   <span className="text-white font-bold font-sans block text-xs">DISPATCH CONFIRMATION RECEIPTS:</span>
                   <div className="space-y-1.5">
                     {dispatchResults.map(res => (
                       <div key={res.id} className="p-2 rounded bg-slate-900 border border-slate-800 flex items-center justify-between text-xs">
                         <div className="space-y-0.5">
                           <span className="text-emerald-400 font-bold">{res.provider}</span>
-                          <div className="text-[10px] text-slate-400">Ticket Ref: {res.ticketReferenceId} • Dispatched: {new Date(res.dispatchedAt).toLocaleTimeString()}</div>
+                          <div className="text-xs text-slate-400">Ticket Ref: {res.ticketReferenceId} • Dispatched: {new Date(res.dispatchedAt).toLocaleTimeString()}</div>
                         </div>
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300">
+                        <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/20 text-emerald-300">
                           SUBMITTED (MTTR ~{res.mttrHoursAchieved}h)
                         </span>
                       </div>

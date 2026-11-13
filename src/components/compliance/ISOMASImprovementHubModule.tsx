@@ -372,7 +372,7 @@ export const ISOMASImprovementHubModule: React.FC = () => {
                 <ArrowRightLeft className="w-3.5 h-3.5 text-emerald-400" />
                 Test Once, Comply with Both (~82% Synergy)
               </span>
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-rose-500/20 text-rose-300 border border-rose-500/30">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono bg-rose-500/20 text-rose-300 border border-rose-500/30">
                 MAS Notices 644 / 655 Enforced
               </span>
             </div>
@@ -390,7 +390,7 @@ export const ISOMASImprovementHubModule: React.FC = () => {
           {/* Quick Metrics Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 min-w-[320px]">
             <div className="bg-slate-950/80 border border-slate-800/90 rounded-2xl p-3.5 shadow-sm">
-              <span className="text-[11px] font-semibold text-slate-400 block">11 New ISO Controls</span>
+              <span className="text-xs font-semibold text-slate-400 block">11 New ISO Controls</span>
               <div className="flex items-baseline gap-2 mt-1">
                 <span className="text-2xl font-bold text-sky-400">{isoImplementedCount}/11</span>
                 <span className="text-xs text-slate-400 font-mono">({isoScorePercent}%)</span>
@@ -401,7 +401,7 @@ export const ISOMASImprovementHubModule: React.FC = () => {
             </div>
 
             <div className="bg-slate-950/80 border border-slate-800/90 rounded-2xl p-3.5 shadow-sm">
-              <span className="text-[11px] font-semibold text-slate-400 block">MAS Cyber Hygiene</span>
+              <span className="text-xs font-semibold text-slate-400 block">MAS Cyber Hygiene</span>
               <div className="flex items-baseline gap-2 mt-1">
                 <span className="text-2xl font-bold text-emerald-400">{hygieneCompliantCount}/4</span>
                 <span className="text-xs text-slate-400 font-mono">({hygieneScorePercent}%)</span>
@@ -412,12 +412,12 @@ export const ISOMASImprovementHubModule: React.FC = () => {
             </div>
 
             <div className="col-span-2 sm:col-span-1 bg-slate-950/80 border border-slate-800/90 rounded-2xl p-3.5 shadow-sm">
-              <span className="text-[11px] font-semibold text-slate-400 block">Notice 644 Readiness</span>
+              <span className="text-xs font-semibold text-slate-400 block">Notice 644 Readiness</span>
               <div className="flex items-baseline gap-2 mt-1">
                 <span className="text-2xl font-bold text-rose-400">&lt; 60m</span>
-                <span className="text-[11px] text-slate-400 font-mono">SLA Drill</span>
+                <span className="text-xs text-slate-400 font-mono">SLA Drill</span>
               </div>
-              <span className="text-[10px] text-emerald-400 font-medium flex items-center gap-1 mt-1.5">
+              <span className="text-xs text-emerald-400 font-medium flex items-center gap-1 mt-1.5">
                 <CheckCircle2 className="w-3 h-3" /> Template Pre-Staged
               </span>
             </div>
@@ -448,7 +448,7 @@ export const ISOMASImprovementHubModule: React.FC = () => {
           >
             <Clock className="w-4 h-4 text-rose-300" />
             <span>MAS Notice 644: 1-Hour Incident Simulator</span>
-            <span className="px-1.5 py-0.5 rounded bg-rose-950 text-rose-300 text-[10px] font-mono border border-rose-800">
+            <span className="px-1.5 py-0.5 rounded bg-rose-950 text-rose-300 text-xs font-mono border border-rose-800">
               Statutory
             </span>
           </button>
@@ -463,7 +463,7 @@ export const ISOMASImprovementHubModule: React.FC = () => {
           >
             <ShieldCheck className="w-4 h-4 text-emerald-300" />
             <span>MAS Notice 655: Cyber Hygiene Engine</span>
-            <span className="px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 text-[10px] font-mono border border-emerald-800">
+            <span className="px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 text-xs font-mono border border-emerald-800">
               4 Mandates
             </span>
           </button>
@@ -478,7 +478,7 @@ export const ISOMASImprovementHubModule: React.FC = () => {
           >
             <Layers className="w-4 h-4 text-sky-300" />
             <span>11 New ISO 27001:2022 Controls Deck</span>
-            <span className="px-1.5 py-0.5 rounded bg-sky-950 text-sky-300 text-[10px] font-mono border border-sky-800">
+            <span className="px-1.5 py-0.5 rounded bg-sky-950 text-sky-300 text-xs font-mono border border-sky-800">
               Annex A Focus
             </span>
           </button>
@@ -598,13 +598,13 @@ export const ISOMASImprovementHubModule: React.FC = () => {
                     <div className="space-y-1.5 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <h3 className="font-bold text-white text-sm">{pillar.title}</h3>
-                        <span className="px-2 py-0.5 rounded bg-sky-950 text-sky-300 text-[10px] font-mono border border-sky-800">
+                        <span className="px-2 py-0.5 rounded bg-sky-950 text-sky-300 text-xs font-mono border border-sky-800">
                           {pillar.isoRef}
                         </span>
-                        <span className="px-2 py-0.5 rounded bg-rose-950 text-rose-300 text-[10px] font-mono border border-rose-800">
+                        <span className="px-2 py-0.5 rounded bg-rose-950 text-rose-300 text-xs font-mono border border-rose-800">
                           {pillar.masRef}
                         </span>
-                        <span className="px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-400 text-[10px] font-semibold border border-emerald-800">
+                        <span className="px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-400 text-xs font-semibold border border-emerald-800">
                           {pillar.synergyPercent}% Synergy
                         </span>
                       </div>
@@ -615,9 +615,9 @@ export const ISOMASImprovementHubModule: React.FC = () => {
                       </p>
 
                       <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                        <span className="text-[11px] text-slate-400 font-semibold">Shared Evidence:</span>
+                        <span className="text-xs text-slate-400 font-semibold">Shared Evidence:</span>
                         {pillar.sharedEvidence.map((ev, i) => (
-                          <span key={i} className="text-[11px] bg-slate-900 text-slate-300 px-2 py-0.5 rounded border border-slate-800">
+                          <span key={i} className="text-xs bg-slate-900 text-slate-300 px-2 py-0.5 rounded border border-slate-800">
                             {ev}
                           </span>
                         ))}
@@ -654,7 +654,7 @@ export const ISOMASImprovementHubModule: React.FC = () => {
               </div>
               <div className="space-y-1 flex-1">
                 <div className="flex items-center gap-2">
-                  <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-600 text-white uppercase tracking-wider">
+                  <span className="px-2 py-0.5 rounded text-xs font-bold bg-rose-600 text-white uppercase tracking-wider">
                     Statutory Obligation
                   </span>
                   <span className="text-xs font-mono text-rose-300">
@@ -717,7 +717,7 @@ export const ISOMASImprovementHubModule: React.FC = () => {
             <div className="lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-2xl p-6 space-y-4">
               <h3 className="text-sm font-bold text-white flex items-center justify-between">
                 <span>MAS Statutory Initial Notification Form (Notice 644)</span>
-                <span className="text-[11px] font-normal text-slate-400">Section 13.1.2 Compliance</span>
+                <span className="text-xs font-normal text-slate-400">Section 13.1.2 Compliance</span>
               </h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -838,7 +838,7 @@ export const ISOMASImprovementHubModule: React.FC = () => {
                   </button>
                 </div>
 
-                <div className="p-3.5 bg-slate-950 rounded-xl border border-slate-800/90 font-mono text-[11px] text-slate-300 space-y-2 leading-relaxed max-h-56 overflow-y-auto">
+                <div className="p-3.5 bg-slate-950 rounded-xl border border-slate-800/90 font-mono text-xs text-slate-300 space-y-2 leading-relaxed max-h-56 overflow-y-auto">
                   <p className="text-rose-400 font-bold">FORMAL NOTIFICATION UNDER MAS NOTICE 644 (PARA 3)</p>
                   <p><strong>TO:</strong> Monetary Authority of Singapore (Technology Risk Department)</p>
                   <p><strong>FROM:</strong> {incidentDetails.cisoSignOff}</p>
@@ -857,7 +857,7 @@ export const ISOMASImprovementHubModule: React.FC = () => {
                     <Calendar className="w-3.5 h-3.5 text-sky-400" />
                     14-Day Root Cause Investigation (RCI) Milestones
                   </span>
-                  <span className="text-[10px] text-sky-300 font-mono">MAS Notice 644 Para 4</span>
+                  <span className="text-xs text-sky-300 font-mono">MAS Notice 644 Para 4</span>
                 </h4>
 
                 <div className="space-y-2 text-xs">
@@ -879,7 +879,7 @@ export const ISOMASImprovementHubModule: React.FC = () => {
                         onChange={() => {}}
                         className="rounded border-slate-700 text-rose-600 focus:ring-rose-500 w-3.5 h-3.5"
                       />
-                      <span className="font-mono text-[10px] text-slate-400">{step.day}:</span>
+                      <span className="font-mono text-xs text-slate-400">{step.day}:</span>
                       <span className={`text-xs ${rciChecklist[step.key] ? 'text-white line-through opacity-80' : 'text-slate-300'}`}>
                         {step.label}
                       </span>
@@ -901,7 +901,7 @@ export const ISOMASImprovementHubModule: React.FC = () => {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded text-[11px] font-bold bg-emerald-600 text-white uppercase tracking-wider">
+                  <span className="px-2.5 py-0.5 rounded text-xs font-bold bg-emerald-600 text-white uppercase tracking-wider">
                     Statutory Cyber Hygiene
                   </span>
                   <span className="text-xs font-mono text-emerald-300">MAS Notice 655 (Legally Binding for all FIs)</span>
@@ -939,9 +939,9 @@ export const ISOMASImprovementHubModule: React.FC = () => {
               <div key={ctrl.id} className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3.5 hover:border-slate-700 transition-all">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <span className="text-[11px] font-mono text-emerald-400 font-semibold block">{ctrl.mandateRef}</span>
+                    <span className="text-xs font-mono text-emerald-400 font-semibold block">{ctrl.mandateRef}</span>
                     <h3 className="font-bold text-white text-sm mt-0.5">{ctrl.title}</h3>
-                    <span className="text-[10px] text-sky-400 font-mono">Cross-Mapped: {ctrl.isoMapping}</span>
+                    <span className="text-xs text-sky-400 font-mono">Cross-Mapped: {ctrl.isoMapping}</span>
                   </div>
 
                   <span
@@ -962,22 +962,22 @@ export const ISOMASImprovementHubModule: React.FC = () => {
                 </p>
 
                 <div className="p-3 bg-slate-950 rounded-xl border border-slate-800/80 space-y-1.5 text-xs">
-                  <div className="flex justify-between items-center text-[11px]">
+                  <div className="flex justify-between items-center text-xs">
                     <span className="text-slate-400">Current Measured SLA:</span>
                     <span className="font-mono font-bold text-emerald-400">{ctrl.slaScore}</span>
                   </div>
-                  <div className="flex justify-between items-center text-[11px]">
+                  <div className="flex justify-between items-center text-xs">
                     <span className="text-slate-400">Last External Penetration Audit:</span>
                     <span className="text-slate-300 font-mono">{ctrl.lastAudited}</span>
                   </div>
-                  <div className="flex justify-between items-center text-[11px] pt-1 border-t border-slate-900">
+                  <div className="flex justify-between items-center text-xs pt-1 border-t border-slate-900">
                     <span className="text-slate-400">Required Remediation:</span>
                     <span className="text-amber-300 font-medium">{ctrl.actionNeeded}</span>
                   </div>
                 </div>
 
                 <div className="flex items-center justify-between pt-2">
-                  <span className="text-[11px] text-slate-400">Status Override:</span>
+                  <span className="text-xs text-slate-400">Status Override:</span>
                   <div className="flex items-center gap-1.5">
                     {(['Compliant', 'In Progress', 'Action Required'] as const).map(st => (
                       <button
@@ -986,7 +986,7 @@ export const ISOMASImprovementHubModule: React.FC = () => {
                           setHygieneControls(prev => prev.map(c => c.id === ctrl.id ? { ...c, status: st } : c));
                           showToast({ title: 'Notice 655 Status Updated', message: `${ctrl.title} set to ${st}.`, type: 'info' });
                         }}
-                        className={`px-2 py-1 rounded text-[10px] font-semibold cursor-pointer transition-colors ${
+                        className={`px-2 py-1 rounded text-xs font-semibold cursor-pointer transition-colors ${
                           ctrl.status === st
                             ? 'bg-slate-700 text-white'
                             : 'bg-slate-950 text-slate-400 hover:text-white'
@@ -1012,7 +1012,7 @@ export const ISOMASImprovementHubModule: React.FC = () => {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded text-[11px] font-bold bg-sky-600 text-white uppercase tracking-wider">
+                  <span className="px-2.5 py-0.5 rounded text-xs font-bold bg-sky-600 text-white uppercase tracking-wider">
                     ISO/IEC 27001:2022 Upgrade
                   </span>
                   <span className="text-xs font-mono text-sky-300">11 Newly Introduced Annex A Controls</span>
@@ -1063,14 +1063,14 @@ export const ISOMASImprovementHubModule: React.FC = () => {
                   <div className="space-y-2">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30">
+                        <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30">
                           {ctrl.code}
                         </span>
-                        <span className="text-[10px] text-slate-400 ml-2 font-medium">{ctrl.theme}</span>
+                        <span className="text-xs text-slate-400 ml-2 font-medium">{ctrl.theme}</span>
                       </div>
 
                       <span
-                        className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                        className={`px-2 py-0.5 rounded text-xs font-bold ${
                           currentStatus === 'Implemented'
                             ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
                             : currentStatus === 'In Progress'
@@ -1086,19 +1086,19 @@ export const ISOMASImprovementHubModule: React.FC = () => {
                     <p className="text-xs text-slate-300 leading-relaxed">{ctrl.purpose}</p>
 
                     <div className="p-3 bg-slate-950 rounded-xl border border-slate-800/80 space-y-1.5 text-xs">
-                      <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">
+                      <span className="text-xs uppercase font-bold text-slate-400 block tracking-wider">
                         Lead Auditor Expectation:
                       </span>
-                      <p className="text-slate-300 text-[11px] leading-relaxed italic">"{ctrl.auditorExpectation}"</p>
+                      <p className="text-slate-300 text-xs leading-relaxed italic">"{ctrl.auditorExpectation}"</p>
                     </div>
 
                     <div className="space-y-1 pt-1">
-                      <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">
+                      <span className="text-xs uppercase font-bold text-slate-400 block tracking-wider">
                         Mandatory Audit Evidence:
                       </span>
                       <div className="flex flex-wrap gap-1">
                         {ctrl.mandatoryEvidence.map((ev, i) => (
-                          <span key={i} className="text-[10px] bg-slate-950 text-slate-300 px-2 py-0.5 rounded border border-slate-800">
+                          <span key={i} className="text-xs bg-slate-950 text-slate-300 px-2 py-0.5 rounded border border-slate-800">
                             {ev}
                           </span>
                         ))}
@@ -1108,13 +1108,13 @@ export const ISOMASImprovementHubModule: React.FC = () => {
 
                   {/* Status Toggle Bar */}
                   <div className="pt-3 border-t border-slate-800 flex items-center justify-between">
-                    <span className="text-[10px] text-slate-400">Set Status:</span>
+                    <span className="text-xs text-slate-400">Set Status:</span>
                     <div className="flex items-center gap-1">
                       {(['Implemented', 'In Progress', 'Action Required'] as const).map(st => (
                         <button
                           key={st}
                           onClick={() => handleUpdateISOStatus(ctrl.code, st)}
-                          className={`px-2 py-1 rounded text-[10px] font-semibold cursor-pointer transition-colors ${
+                          className={`px-2 py-1 rounded text-xs font-semibold cursor-pointer transition-colors ${
                             currentStatus === st
                               ? 'bg-sky-600 text-white'
                               : 'bg-slate-950 text-slate-400 hover:text-white'
@@ -1169,9 +1169,9 @@ export const ISOMASImprovementHubModule: React.FC = () => {
                   <div key={idx} className="p-3 bg-slate-950 rounded-xl border border-slate-800 flex items-start justify-between gap-3 text-xs">
                     <div className="space-y-0.5">
                       <span className="font-bold text-white">{item.check}</span>
-                      <p className="text-[11px] text-slate-400">{item.detail}</p>
+                      <p className="text-xs text-slate-400">{item.detail}</p>
                     </div>
-                    <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 font-mono text-[10px] font-bold border border-emerald-800">
+                    <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 font-mono text-xs font-bold border border-emerald-800">
                       {item.status}
                     </span>
                   </div>
@@ -1211,13 +1211,13 @@ export const ISOMASImprovementHubModule: React.FC = () => {
                     <div className="space-y-0.5">
                       <div className="flex items-center gap-2">
                         <span className="font-bold text-white">{v.vendor}</span>
-                        <span className="text-[10px] text-slate-400">({v.tier})</span>
+                        <span className="text-xs text-slate-400">({v.tier})</span>
                       </div>
-                      <p className={`text-[11px] ${v.rightToAudit.includes('MISSING') ? 'text-rose-400 font-bold' : 'text-slate-400'}`}>
+                      <p className={`text-xs ${v.rightToAudit.includes('MISSING') ? 'text-rose-400 font-bold' : 'text-slate-400'}`}>
                         Right to Audit: {v.rightToAudit}
                       </p>
                     </div>
-                    <span className="px-2 py-0.5 rounded bg-slate-900 text-slate-300 font-mono text-[10px] border border-slate-800">
+                    <span className="px-2 py-0.5 rounded bg-slate-900 text-slate-300 font-mono text-xs border border-slate-800">
                       {v.soc2Status}
                     </span>
                   </div>
@@ -1237,7 +1237,7 @@ export const ISOMASImprovementHubModule: React.FC = () => {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded text-[11px] font-bold bg-amber-600 text-white uppercase tracking-wider">
+                  <span className="px-2.5 py-0.5 rounded text-xs font-bold bg-amber-600 text-white uppercase tracking-wider">
                     Executive Governance
                   </span>
                   <span className="text-xs font-mono text-amber-300">MAS TRM Domain 2 & ISO 27001 Clause 5 / 9.3</span>
@@ -1273,7 +1273,7 @@ export const ISOMASImprovementHubModule: React.FC = () => {
               <p className="text-slate-300 text-xs leading-relaxed">
                 Annual aggregate downtime for critical customer-facing banking and payment switches must remain under 4 hours per rolling 12 months (MAS Notice 644 availability SLA).
               </p>
-              <span className="inline-block mt-2 px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 font-mono text-[10px] font-bold border border-emerald-800">
+              <span className="inline-block mt-2 px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 font-mono text-xs font-bold border border-emerald-800">
                 Current: 99.98% Uptime
               </span>
             </div>
@@ -1284,7 +1284,7 @@ export const ISOMASImprovementHubModule: React.FC = () => {
               <p className="text-slate-300 text-xs leading-relaxed">
                 Underwritten by Tier-1 Lloyd's syndicate covering ransomware extortion, business interruption, forensic investigation, and regulatory penalty defense.
               </p>
-              <span className="inline-block mt-2 px-2 py-0.5 rounded bg-sky-950 text-sky-400 font-mono text-[10px] font-bold border border-sky-800">
+              <span className="inline-block mt-2 px-2 py-0.5 rounded bg-sky-950 text-sky-400 font-mono text-xs font-bold border border-sky-800">
                 Policy Active through 2027
               </span>
             </div>
@@ -1295,7 +1295,7 @@ export const ISOMASImprovementHubModule: React.FC = () => {
               <p className="text-slate-300 text-xs leading-relaxed">
                 Full-scope external black-box and internal assumed-breach penetration test conducted every 12 months. All high findings remediated within 14 days.
               </p>
-              <span className="inline-block mt-2 px-2 py-0.5 rounded bg-purple-950 text-purple-400 font-mono text-[10px] font-bold border border-purple-800">
+              <span className="inline-block mt-2 px-2 py-0.5 rounded bg-purple-950 text-purple-400 font-mono text-xs font-bold border border-purple-800">
                 Next Scheduled: 2026-11-15
               </span>
             </div>

@@ -90,10 +90,10 @@ export const AssuranceIntelligenceHub: React.FC<AssuranceIntelligenceHubProps> =
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2 mt-4 pt-3 border-t border-slate-800/80">
           {summary.confidenceBreakdown.map(factor => (
             <div key={factor.factorId} className="bg-slate-800/40 border border-slate-700/50 rounded-lg p-2.5">
-              <span className="text-[10px] text-slate-400 font-medium block truncate">{factor.name}</span>
+              <span className="text-xs text-slate-400 font-medium block truncate">{factor.name}</span>
               <div className="flex items-baseline space-x-1 mt-1">
                 <span className="text-sm font-bold text-slate-100">{factor.scorePercent}%</span>
-                <span className="text-[10px] text-indigo-400 font-mono">+{factor.weightedScore}pts</span>
+                <span className="text-xs text-indigo-400 font-mono">+{factor.weightedScore}pts</span>
               </div>
             </div>
           ))}
@@ -107,7 +107,7 @@ export const AssuranceIntelligenceHub: React.FC<AssuranceIntelligenceHubProps> =
             <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />
             <span>Top Priorities Requiring CISO Attention ({summary.topAttentionItems.length})</span>
           </h3>
-          <span className="text-[11px] text-slate-500 font-mono">Automated Sentry Active</span>
+          <span className="text-xs text-slate-500 font-mono">Automated Sentry Active</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
@@ -115,19 +115,19 @@ export const AssuranceIntelligenceHub: React.FC<AssuranceIntelligenceHubProps> =
             <div key={item.id} className="bg-slate-800/40 border border-slate-700/50 hover:border-slate-600/60 rounded-lg p-3 transition-all flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between">
-                  <span className={`text-[10px] font-bold font-mono px-1.5 py-0.2 rounded uppercase ${
+                  <span className={`text-xs font-bold font-mono px-1.5 py-0.2 rounded uppercase ${
                     item.severity === 'HIGH' ? 'bg-rose-500/10 text-rose-400' : 'bg-amber-500/10 text-amber-400'
                   }`}>
                     {item.category.replace(/_/g, ' ')}
                   </span>
-                  <span className="text-[10px] text-slate-400 font-mono">{item.controlCode}</span>
+                  <span className="text-xs text-slate-400 font-mono">{item.controlCode}</span>
                 </div>
                 <h4 className="text-xs font-semibold text-slate-200 mt-2 line-clamp-1">{item.title}</h4>
-                <p className="text-[11px] text-slate-400 mt-1 line-clamp-2 leading-relaxed">{item.description}</p>
+                <p className="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">{item.description}</p>
               </div>
 
               <div className="mt-3 pt-2 border-t border-slate-800/80 flex items-center justify-between">
-                <span className="text-[10px] text-indigo-300 font-medium truncate max-w-[150px]">{item.actionRequired}</span>
+                <span className="text-xs text-indigo-300 font-medium truncate max-w-[150px]">{item.actionRequired}</span>
                 <button
                   onClick={() => handleOpenShowMeWhy(item.controlCode)}
                   className="text-xs text-indigo-400 hover:text-indigo-300 font-medium flex items-center space-x-1 shrink-0 ml-2"

@@ -69,7 +69,7 @@ export const BrandGuardIgnoreDomainModal: React.FC<BrandGuardIgnoreDomainModalPr
               <h2 id="ignore-domain-modal-title" className="text-sm font-bold">
                 Ignore Impersonation Domain
               </h2>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-xs text-slate-400">
                 Hide false positive and persist exception in database
               </p>
             </div>
@@ -90,14 +90,14 @@ export const BrandGuardIgnoreDomainModal: React.FC<BrandGuardIgnoreDomainModalPr
           <div className={`p-3.5 rounded-xl border ${
             theme === 'light' ? 'bg-slate-100 border-slate-300' : 'bg-slate-950/80 border-slate-800'
           }`}>
-            <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider block">
+            <span className="text-xs uppercase font-bold text-slate-400 tracking-wider block">
               Target Impersonation Domain
             </span>
             <div className="font-mono text-sm font-bold text-indigo-400 mt-0.5 break-all">
               {targetDomain}
             </div>
             {finding && (
-              <div className="mt-1 flex items-center space-x-2 text-[11px] text-slate-400">
+              <div className="mt-1 flex items-center space-x-2 text-xs text-slate-400">
                 <span>Code: {finding.findingCode}</span>
                 <span>•</span>
                 <span>Type: {finding.findingType.replace(/_/g, ' ')}</span>
@@ -141,7 +141,7 @@ export const BrandGuardIgnoreDomainModal: React.FC<BrandGuardIgnoreDomainModalPr
           {/* Custom Reason Textarea */}
           {selectedReason === 'Custom justification' && (
             <div>
-              <label className="block text-[11px] font-semibold text-slate-400 mb-1">
+              <label className="block text-xs font-semibold text-slate-400 mb-1">
                 Custom Justification Details
               </label>
               <textarea
@@ -160,7 +160,7 @@ export const BrandGuardIgnoreDomainModal: React.FC<BrandGuardIgnoreDomainModalPr
           )}
 
           {/* Persistence Notice */}
-          <div className="flex items-start space-x-2 p-2.5 rounded-xl border border-indigo-500/20 bg-indigo-500/5 text-slate-300 text-[11px]">
+          <div className="flex items-start space-x-2 p-2.5 rounded-xl border border-indigo-500/20 bg-indigo-500/5 text-slate-300 text-xs">
             <ShieldCheck className="w-4 h-4 text-indigo-400 shrink-0 mt-0.5" />
             <div>
               <span className="font-semibold text-indigo-300">Persistent Preference:</span> This domain will be stored in your organization&apos;s False-Positive Whitelist registry. Future automated crawler sweeps and Certificate Transparency feeds will automatically suppress alerts for this domain.

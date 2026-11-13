@@ -90,7 +90,7 @@ export const ImplementationPlanModule: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded text-[11px] font-bold tracking-wider uppercase bg-sky-500/10 text-sky-400 border border-sky-500/30">
+              <span className="px-2.5 py-0.5 rounded text-xs font-bold tracking-wider uppercase bg-sky-500/10 text-sky-400 border border-sky-500/30">
                 Project Schedule & Milestones
               </span>
               <span className="text-xs text-slate-500">•</span>
@@ -109,7 +109,7 @@ export const ImplementationPlanModule: React.FC = () => {
           <div className="bg-slate-950/60 border border-slate-800 p-4 rounded-xl shrink-0 flex items-center gap-5">
             <div className="text-center">
               <div className="text-3xl font-bold text-sky-400">{stats.pct}%</div>
-              <div className="text-[11px] text-slate-400 font-medium">Plan Executed</div>
+              <div className="text-xs text-slate-400 font-medium">Plan Executed</div>
             </div>
             <div className="h-10 w-px bg-slate-800" />
             <div className="text-xs text-slate-400 space-y-1">
@@ -171,7 +171,7 @@ export const ImplementationPlanModule: React.FC = () => {
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
               <div className="space-y-1">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-800 text-sky-400 border border-slate-700">
+                  <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-800 text-sky-400 border border-slate-700">
                     Phase {item.phaseNumber} • {item.phaseTitle}
                   </span>
                   <span className="text-slate-600">•</span>
@@ -179,12 +179,12 @@ export const ImplementationPlanModule: React.FC = () => {
                     Dept: <strong className="text-slate-300">{item.department}</strong>
                   </span>
                   {item.isoClause && (
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                    <span className="text-xs font-mono px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
                       Clause {item.isoClause}
                     </span>
                   )}
                   {item.annexAControl && (
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <span className="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                       Annex A {item.annexAControl}
                     </span>
                   )}
@@ -238,8 +238,8 @@ export const ImplementationPlanModule: React.FC = () => {
             {/* Deliverables Checklist */}
             {item.evidenceRequirement && (
               <div className="pt-2 border-t border-slate-800 flex items-center gap-2 flex-wrap">
-                <span className="text-[11px] font-semibold text-slate-400">Required Evidence:</span>
-                <span className="text-[10px] font-medium px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                <span className="text-xs font-semibold text-slate-400">Required Evidence:</span>
+                <span className="text-xs font-medium px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
                   {item.evidenceRequirement}
                 </span>
               </div>

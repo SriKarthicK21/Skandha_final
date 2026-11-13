@@ -127,7 +127,7 @@ export const ApplicabilityCenterView: React.FC<ApplicabilityCenterViewProps> = (
               <SlidersHorizontal className="w-4 h-4 text-indigo-500" />
               Organizational Parameters
             </h3>
-            <span className="text-[11px] text-indigo-600 dark:text-indigo-400 font-semibold">Real-Time Scoring</span>
+            <span className="text-xs text-indigo-600 dark:text-indigo-400 font-semibold">Real-Time Scoring</span>
           </div>
 
           {/* Business Model & Sector */}
@@ -169,7 +169,7 @@ export const ApplicabilityCenterView: React.FC<ApplicabilityCenterViewProps> = (
                     key={j.id}
                     type="button"
                     onClick={() => toggleJurisdiction(j.id)}
-                    className={`p-2 rounded-xl text-[11px] font-semibold text-left border transition-all flex items-center justify-between ${
+                    className={`p-2 rounded-xl text-xs font-semibold text-left border transition-all flex items-center justify-between ${
                       isSelected
                         ? 'bg-indigo-50 dark:bg-indigo-950/70 border-indigo-500 text-indigo-700 dark:text-indigo-300'
                         : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400'
@@ -202,7 +202,7 @@ export const ApplicabilityCenterView: React.FC<ApplicabilityCenterViewProps> = (
                     key={dt.id}
                     type="button"
                     onClick={() => toggleDataType(dt.id)}
-                    className={`w-full p-2.5 rounded-xl text-[11px] font-semibold text-left border transition-all flex items-center justify-between ${
+                    className={`w-full p-2.5 rounded-xl text-xs font-semibold text-left border transition-all flex items-center justify-between ${
                       isSelected
                         ? 'bg-cyan-50 dark:bg-cyan-950/70 border-cyan-500 text-cyan-800 dark:text-cyan-300'
                         : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400'
@@ -239,15 +239,15 @@ export const ApplicabilityCenterView: React.FC<ApplicabilityCenterViewProps> = (
           {/* Summary KPIs */}
           <div className="grid grid-cols-3 gap-3">
             <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-              <span className="text-[10px] text-slate-600 dark:text-slate-300 font-semibold uppercase">Applicable Frameworks</span>
+              <span className="text-xs text-slate-600 dark:text-slate-300 font-semibold uppercase">Applicable Frameworks</span>
               <div className="text-2xl font-bold text-slate-900 dark:text-white mt-1">{applicableResults.length}</div>
             </div>
             <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-              <span className="text-[10px] text-rose-500 font-semibold uppercase">Statutory Critical</span>
+              <span className="text-xs text-rose-500 font-semibold uppercase">Statutory Critical</span>
               <div className="text-2xl font-bold text-rose-600 dark:text-rose-400 mt-1">{criticalResults.length}</div>
             </div>
             <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-              <span className="text-[10px] text-emerald-500 font-semibold uppercase">Synergy Savings</span>
+              <span className="text-xs text-emerald-500 font-semibold uppercase">Synergy Savings</span>
               <div className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">78.5%</div>
             </div>
           </div>
@@ -276,7 +276,7 @@ export const ApplicabilityCenterView: React.FC<ApplicabilityCenterViewProps> = (
                         </h4>
                       </div>
 
-                      <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                      <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider ${
                         isCritical
                           ? 'bg-rose-100 dark:bg-rose-950/80 text-rose-700 dark:text-rose-300 border border-rose-300/40'
                           : 'bg-indigo-100 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300'
@@ -292,7 +292,7 @@ export const ApplicabilityCenterView: React.FC<ApplicabilityCenterViewProps> = (
                     </div>
 
                     <div className="flex items-center justify-between pt-1 text-xs">
-                      <span className="text-slate-500 dark:text-slate-400 text-[11px]">
+                      <span className="text-slate-500 dark:text-slate-400 text-xs">
                         Scoring Confidence: <strong>{res.confidenceScore}%</strong>
                       </span>
 
@@ -319,7 +319,7 @@ export const ApplicabilityCenterView: React.FC<ApplicabilityCenterViewProps> = (
               {bundles.map(b => (
                 <div key={b.bundleId} className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2 hover:border-indigo-400 transition-all shadow-sm">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400">
+                    <span className="text-xs font-bold px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400">
                       {b.category.replace(/_/g, ' ')}
                     </span>
                     <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
@@ -328,9 +328,9 @@ export const ApplicabilityCenterView: React.FC<ApplicabilityCenterViewProps> = (
                   </div>
 
                   <h4 className="text-xs font-bold text-slate-900 dark:text-white">{b.bundleName}</h4>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2">{b.description}</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">{b.description}</p>
 
-                  <div className="pt-2 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800">
+                  <div className="pt-2 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800">
                     <span>{b.frameworkCodes.length} Frameworks</span>
                     <span>~{b.estimatedEffortMonths} Months Transition</span>
                   </div>

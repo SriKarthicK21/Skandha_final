@@ -380,7 +380,7 @@ export const ISO42001ScopingModule: React.FC = () => {
                       <div>
                         <div className="flex items-center space-x-2">
                           <span className="text-xs font-mono font-bold text-slate-400">{sys.id}</span>
-                          <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                          <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                             sys.riskTier === 'HIGH_RISK' ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40' :
                             sys.riskTier === 'MEDIUM_RISK' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' :
                             'bg-slate-800 text-slate-300 border border-slate-700'
@@ -408,7 +408,7 @@ export const ISO42001ScopingModule: React.FC = () => {
                     </div>
                     <div className="flex items-center justify-between text-slate-400">
                       <span>Training Dataset & Lineage:</span>
-                      <span className="text-slate-200 font-mono text-[11px] truncate max-w-[200px]" title={sys.datasetName}>
+                      <span className="text-slate-200 font-mono text-xs truncate max-w-[200px]" title={sys.datasetName}>
                         {sys.datasetName}
                       </span>
                     </div>
@@ -442,7 +442,7 @@ export const ISO42001ScopingModule: React.FC = () => {
 
                 {/* Bottom Action Bar */}
                 <div className="pt-3 border-t border-slate-800 flex items-center justify-between">
-                  <span className="text-[11px] text-slate-400">Annex A.5 Requirement</span>
+                  <span className="text-xs text-slate-400">Annex A.5 Requirement</span>
                   <button
                     onClick={() => handleOpenAisiaForSystem(sys.id)}
                     className="px-3 py-1.5 rounded-lg bg-purple-600/20 hover:bg-purple-600/30 text-purple-300 border border-purple-500/40 text-xs font-semibold flex items-center space-x-1.5 transition"

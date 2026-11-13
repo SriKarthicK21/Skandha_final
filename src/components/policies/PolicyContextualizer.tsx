@@ -1362,7 +1362,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <span className="px-2 py-0.5 rounded bg-indigo-100/70 border border-indigo-200 text-indigo-800 font-bold text-[10px] tracking-wider uppercase">
+                <span className="px-2 py-0.5 rounded bg-indigo-100/70 border border-indigo-200 text-indigo-800 font-bold text-xs tracking-wider uppercase">
                   Pillar 1 Operationalizer
                 </span>
                 <span className="text-xs text-slate-500 font-medium">
@@ -1374,8 +1374,8 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
               </h2>
               <p className="text-xs text-slate-600 max-w-3xl leading-relaxed mt-0.5">
                 Eliminate generic boilerplate shelfware. Map real infrastructure components (such as{' '}
-                <code className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px] font-semibold">AWS-IAM</code> or{' '}
-                <code className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px] font-semibold">Azure-Blob-Storage</code>)
+                <code className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-xs font-semibold">AWS-IAM</code> or{' '}
+                <code className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-xs font-semibold">Azure-Blob-Storage</code>)
                 to any policy document, and automatically inject live compliance metadata like <strong>DPO details</strong> and <strong>incident escalation SLAs</strong> directly into auditor-grade templates.
               </p>
             </div>
@@ -1455,7 +1455,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
               <Globe className="w-4 h-4 text-blue-600" />
               <span className="font-semibold">{translationSuccessMessage}</span>
             </div>
-            <span className="text-[10px] font-mono bg-blue-200/60 text-blue-900 px-2 py-0.5 rounded-full font-bold">
+            <span className="text-xs font-mono bg-blue-200/60 text-blue-900 px-2 py-0.5 rounded-full font-bold">
               ISO 27001 Clause 7.5.3 Ready
             </span>
           </div>
@@ -1468,7 +1468,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
               {activePolicyTags.length}
             </div>
             <div>
-              <div className="text-[10px] text-slate-500 font-medium uppercase">Mapped Infra Tags</div>
+              <div className="text-xs text-slate-500 font-medium uppercase">Mapped Infra Tags</div>
               <div className="font-bold text-slate-800">
                 {activePolicyTags.length > 0 ? `${activePolicyTags.length} Active Cloud Tags` : '0 (Select Below)'}
               </div>
@@ -1480,7 +1480,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
               {placeholderStats.resolvedCount}
             </div>
             <div>
-              <div className="text-[10px] text-slate-500 font-medium uppercase">Variables Injected</div>
+              <div className="text-xs text-slate-500 font-medium uppercase">Variables Injected</div>
               <div className="font-bold text-slate-800">
                 {placeholderStats.totalPlaceholders} Live Tokens Synced
               </div>
@@ -1492,7 +1492,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
               <User className="w-4 h-4" />
             </div>
             <div>
-              <div className="text-[10px] text-slate-500 font-medium uppercase">Active DPO</div>
+              <div className="text-xs text-slate-500 font-medium uppercase">Active DPO</div>
               <div className="font-bold text-slate-800 truncate max-w-[140px]" title={metadata.dpoName}>
                 {metadata.dpoName}
               </div>
@@ -1504,7 +1504,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
               <Clock className="w-4 h-4" />
             </div>
             <div>
-              <div className="text-[10px] text-slate-500 font-medium uppercase">Sev-1 Escalation SLA</div>
+              <div className="text-xs text-slate-500 font-medium uppercase">Sev-1 Escalation SLA</div>
               <div className="font-bold text-slate-800 truncate max-w-[140px]" title={metadata.escalationSlaSev1}>
                 {metadata.escalationSlaSev1}
               </div>
@@ -1528,7 +1528,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
             >
               <ArrowRightLeft className="w-3.5 h-3.5" />
               <span>Contextual Mapping (Drag & Drop)</span>
-              <span className="text-[10px] px-1.5 py-0.2 rounded font-mono bg-emerald-800/40 text-emerald-100 ml-0.5">
+              <span className="text-xs px-1.5 py-0.2 rounded font-mono bg-emerald-800/40 text-emerald-100 ml-0.5">
                 {mappingStats.percent}% Grounded
               </span>
             </button>
@@ -1585,7 +1585,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
 
         {/* Quick policy selector dropdown */}
         <div className="flex items-center space-x-2">
-          <span className="text-[11px] font-semibold text-slate-500">Active Document:</span>
+          <span className="text-xs font-semibold text-slate-500">Active Document:</span>
           <select
             value={selectedTemplateId}
             onChange={(e) => setSelectedTemplateId(e.target.value)}
@@ -1623,16 +1623,16 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                 >
                   <div className="min-w-0 pr-2">
                     <div className="flex items-center space-x-1.5">
-                      <span className="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded bg-slate-100 text-slate-800">
+                      <span className="text-xs font-mono font-bold px-1.5 py-0.2 rounded bg-slate-100 text-slate-800">
                         {tpl.code}
                       </span>
-                      <span className="text-[10px] text-slate-500 truncate">{tpl.isoClause}</span>
+                      <span className="text-xs text-slate-500 truncate">{tpl.isoClause}</span>
                     </div>
                     <div className="text-xs font-bold text-slate-900 truncate mt-1">{tpl.title}</div>
                   </div>
 
                   <div className="text-right shrink-0">
-                    <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-md border ${
+                    <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded-md border ${
                       covPct === 100
                         ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                         : covPct > 0
@@ -1641,7 +1641,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                     }`}>
                       {covPct}% Grounded
                     </span>
-                    <div className="text-[9px] text-slate-500 mt-0.5">{clauses.length} Clauses</div>
+                    <div className="text-xs text-slate-500 mt-0.5">{clauses.length} Clauses</div>
                   </div>
                 </button>
               );
@@ -1653,7 +1653,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="space-y-0.5">
                 <div className="flex items-center space-x-2">
-                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                  <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                     {activeTemplate.code}
                   </span>
                   <h4 className="text-sm font-bold text-white tracking-wide">
@@ -1758,7 +1758,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                     Policy Clauses & Target Drop Zones ({activePolicyClauses.length} Clauses)
                   </h5>
                 </div>
-                <span className="text-[11px] text-slate-500 font-medium">
+                <span className="text-xs text-slate-500 font-medium">
                   {mappingStats.totalServices} Unique Infrastructure Services Enforcing
                 </span>
               </div>
@@ -1785,32 +1785,32 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div className="space-y-1">
                           <div className="flex items-center space-x-2">
-                            <span className="px-2 py-0.5 rounded-md font-mono text-[11px] font-bold bg-slate-100 text-slate-800 border border-slate-200">
+                            <span className="px-2 py-0.5 rounded-md font-mono text-xs font-bold bg-slate-100 text-slate-800 border border-slate-200">
                               Section {clause.sectionNumber}
                             </span>
                             <h6 className="text-xs font-bold text-slate-900 leading-tight">
                               {clause.title}
                             </h6>
                             {selectedLanguage !== 'en' && (
-                              <span className="text-[10px] px-1.5 py-0.2 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 font-semibold flex items-center space-x-1">
+                              <span className="text-xs px-1.5 py-0.2 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 font-semibold flex items-center space-x-1">
                                 <Globe className="w-2.5 h-2.5" />
                                 <span>{selectedLanguage.toUpperCase()}</span>
                               </span>
                             )}
                           </div>
                           <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                            <span className="text-[10px] font-semibold font-mono text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
+                            <span className="text-xs font-semibold font-mono text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
                               {clause.isoReference}
                             </span>
                             {clause.frameworks.map(fw => (
-                              <span key={fw} className="text-[10px] text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded">
+                              <span key={fw} className="text-xs text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded">
                                 {fw}
                               </span>
                             ))}
                           </div>
                         </div>
 
-                        <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${
+                        <span className={`text-xs font-semibold px-2 py-0.5 rounded-full border ${
                           mappedTagNames.length > 0
                             ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                             : 'bg-amber-50 text-amber-700 border-amber-200'
@@ -1828,11 +1828,11 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                         {/* Bilingual mode side-by-side verification */}
                         {isBilingualView && selectedLanguage !== 'en' && rawActivePolicyClauses.find(c => c.id === clause.id) && (
                           <div className="p-2.5 rounded-xl bg-slate-100/90 border border-slate-200/90 text-xs text-slate-600 space-y-1">
-                            <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center space-x-1">
+                            <div className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center space-x-1">
                               <Globe className="w-3 h-3 text-slate-400" />
                               <span>English Master Clause (ISO 27001 Baseline):</span>
                             </div>
-                            <p className="text-[11px] text-slate-700 italic leading-relaxed">
+                            <p className="text-xs text-slate-700 italic leading-relaxed">
                               {rawActivePolicyClauses.find(c => c.id === clause.id)?.requirementText}
                             </p>
                           </div>
@@ -1840,7 +1840,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                       </div>
 
                       {/* Enforcement Objective Callout */}
-                      <div className="text-[11px] text-slate-500 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200/60 flex items-start space-x-1.5">
+                      <div className="text-xs text-slate-500 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200/60 flex items-start space-x-1.5">
                         <ShieldCheck className="w-3.5 h-3.5 text-indigo-500 shrink-0 mt-0.5" />
                         <span><strong className="text-slate-700">Audit Proof Expectation:</strong> {clause.enforcementObjective}</span>
                       </div>
@@ -1861,7 +1861,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                             <ArrowRightLeft className="w-3.5 h-3.5 text-emerald-600" />
                             <span>Bound Infrastructure Services:</span>
                           </div>
-                          <span className="text-[11px] text-slate-400">
+                          <span className="text-xs text-slate-400">
                             {isOver ? '✨ Drop service now to link' : 'Drag service here or use quick selector'}
                           </span>
                         </div>
@@ -1877,9 +1877,9 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                                   className="group inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-white border border-slate-300 shadow-2xs text-xs font-medium text-slate-800 hover:border-emerald-400 transition"
                                 >
                                   <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                                  <span className="font-mono font-bold text-[11px] text-slate-900">{tagStr}</span>
+                                  <span className="font-mono font-bold text-xs text-slate-900">{tagStr}</span>
                                   {tagObj && (
-                                    <span className="text-[10px] font-semibold text-slate-500 bg-slate-100 px-1 py-0.2 rounded ml-1">
+                                    <span className="text-xs font-semibold text-slate-500 bg-slate-100 px-1 py-0.2 rounded ml-1">
                                       {tagObj.vendor}
                                     </span>
                                   )}
@@ -1916,7 +1916,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                                   e.target.value = '';
                                 }
                               }}
-                              className="text-[11px] font-semibold text-slate-600 bg-white hover:bg-slate-100 border border-slate-300 px-2 py-1 rounded-lg cursor-pointer transition"
+                              className="text-xs font-semibold text-slate-600 bg-white hover:bg-slate-100 border border-slate-300 px-2 py-1 rounded-lg cursor-pointer transition"
                             >
                               <option value="" disabled>+ Quick Link Service...</option>
                               {tags
@@ -1933,8 +1933,8 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
 
                       {/* Live Synthesized Technical Enforcement Clause Box */}
                       {mappedTagNames.length > 0 && (
-                        <div className="p-3 rounded-xl bg-slate-900 text-slate-200 text-[11px] font-mono leading-relaxed space-y-1 border border-slate-800">
-                          <div className="flex items-center justify-between text-slate-400 pb-1 border-b border-slate-800 text-[10px]">
+                        <div className="p-3 rounded-xl bg-slate-900 text-slate-200 text-xs font-mono leading-relaxed space-y-1 border border-slate-800">
+                          <div className="flex items-center justify-between text-slate-400 pb-1 border-b border-slate-800 text-xs">
                             <span className="font-bold flex items-center space-x-1 text-emerald-400">
                               <Terminal className="w-3 h-3" />
                               <span>SYNTHESIZED TECHNICAL ENFORCEMENT CLAUSE:</span>
@@ -1966,17 +1966,17 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                     </div>
                     <div>
                       <h5 className="text-xs font-bold text-slate-900">Environment Architecture</h5>
-                      <p className="text-[10px] text-slate-500 font-medium">Underlying Cloud & SaaS Infrastructure</p>
+                      <p className="text-xs text-slate-500 font-medium">Underlying Cloud & SaaS Infrastructure</p>
                     </div>
                   </div>
-                  <span className="inline-flex items-center space-x-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                  <span className="inline-flex items-center space-x-1 text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                     <span>Telemetry Active</span>
                   </span>
                 </div>
 
                 {/* Drag Tip */}
-                <div className="p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-200/80 text-[11px] text-indigo-900 flex items-start space-x-2">
+                <div className="p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-200/80 text-xs text-indigo-900 flex items-start space-x-2">
                   <GripVertical className="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
                   <div>
                     <strong>Drag-and-Drop:</strong> Drag any service card below and drop it onto any policy clause on the left to create a bidirectional link.
@@ -2002,7 +2002,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                       <button
                         key={cat}
                         onClick={() => setArchitectureCategoryFilter(cat)}
-                        className={`text-[10px] font-semibold px-2 py-0.5 rounded-md transition cursor-pointer ${
+                        className={`text-xs font-semibold px-2 py-0.5 rounded-md transition cursor-pointer ${
                           architectureCategoryFilter === cat
                             ? 'bg-slate-900 text-white'
                             : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -2043,7 +2043,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                             <div>
                               <div className="flex items-center space-x-1.5">
                                 <span className="font-mono text-xs font-bold text-slate-900">{service.tag}</span>
-                                <span className={`text-[9px] font-bold px-1.5 py-0.2 rounded border ${
+                                <span className={`text-xs font-bold px-1.5 py-0.2 rounded border ${
                                   service.vendor === 'AWS' ? 'bg-amber-50 text-amber-800 border-amber-200' :
                                   service.vendor === 'Azure' ? 'bg-sky-50 text-sky-800 border-sky-200' :
                                   service.vendor === 'Okta' ? 'bg-blue-50 text-blue-800 border-blue-200' :
@@ -2052,22 +2052,22 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                                   {service.vendor}
                                 </span>
                               </div>
-                              <p className="text-[11px] text-slate-600 line-clamp-1">{service.name}</p>
+                              <p className="text-xs text-slate-600 line-clamp-1">{service.name}</p>
                             </div>
                           </div>
 
-                          <span className="text-[9px] font-semibold text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded shrink-0">
+                          <span className="text-xs font-semibold text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded shrink-0">
                             {service.category}
                           </span>
                         </div>
 
                         {/* Concrete Resource Identifier & IaC info */}
-                        <div className="mt-2 text-[10px] font-mono text-slate-500 bg-slate-50 p-1.5 rounded-lg border border-slate-100 space-y-0.5">
+                        <div className="mt-2 text-xs font-mono text-slate-500 bg-slate-50 p-1.5 rounded-lg border border-slate-100 space-y-0.5">
                           <div className="truncate flex items-center space-x-1">
                             <Cpu className="w-3 h-3 text-slate-400 shrink-0" />
                             <span className="truncate">{service.resourceIdentifier || 'In-scope resource'}</span>
                           </div>
-                          <div className="flex items-center justify-between text-[9px] text-slate-400">
+                          <div className="flex items-center justify-between text-xs text-slate-400">
                             <span>IaC: {service.iacProvider}</span>
                             <span className="text-emerald-600 font-bold">Drift: 0 (Compliant)</span>
                           </div>
@@ -2079,21 +2079,21 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                             {linkedClausesInCurrentPolicy.length > 0 ? (
                               <button
                                 onClick={() => handleHighlightServiceClauses(service.tag)}
-                                className="text-[10px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2 py-0.5 rounded border border-emerald-200 flex items-center space-x-1 transition cursor-pointer"
+                                className="text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2 py-0.5 rounded border border-emerald-200 flex items-center space-x-1 transition cursor-pointer"
                                 title="Highlight clauses enforced by this service"
                               >
                                 <Link2 className="w-3 h-3 text-emerald-600" />
                                 <span>Enforcing {linkedClausesInCurrentPolicy.length} Clauses</span>
                               </button>
                             ) : (
-                              <span className="text-[10px] text-slate-400 italic">Unmapped in this policy</span>
+                              <span className="text-xs text-slate-400 italic">Unmapped in this policy</span>
                             )}
                           </div>
 
                           <div className="flex items-center space-x-1">
                             <button
                               onClick={() => setInspectedServiceTag(service.tag)}
-                              className="text-[10px] font-semibold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-2 py-0.5 rounded border border-indigo-200 transition cursor-pointer flex items-center space-x-1"
+                              className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-2 py-0.5 rounded border border-indigo-200 transition cursor-pointer flex items-center space-x-1"
                               title="Inspect Architecture Details & Cryptographic Evidence"
                             >
                               <Eye className="w-3 h-3" />
@@ -2123,7 +2123,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                 <FileText className="w-4 h-4 text-indigo-600" />
                 <span>Target Policy Document</span>
               </span>
-              <span className="text-[11px] font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-100">
+              <span className="text-xs font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-100">
                 {CONTEXTUAL_POLICY_TEMPLATES.length} Available
               </span>
             </div>
@@ -2144,7 +2144,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                   >
                     <div className="flex items-center space-x-2.5 min-w-0">
                       <div
-                        className={`w-6 h-6 rounded-md flex items-center justify-center text-[10px] font-mono font-bold ${
+                        className={`w-6 h-6 rounded-md flex items-center justify-center text-xs font-mono font-bold ${
                           isSelected ? 'bg-indigo-600 text-white' : 'bg-slate-200 text-slate-700'
                         }`}
                       >
@@ -2152,13 +2152,13 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                       </div>
                       <div className="min-w-0">
                         <div className="text-xs font-bold truncate">{tpl.title}</div>
-                        <div className="text-[10px] text-slate-500 truncate">{tpl.isoClause}</div>
+                        <div className="text-xs text-slate-500 truncate">{tpl.isoClause}</div>
                       </div>
                     </div>
 
                     <div className="flex items-center space-x-1.5 shrink-0">
                       <span
-                        className={`px-1.5 py-0.5 rounded text-[10px] font-mono ${
+                        className={`px-1.5 py-0.5 rounded text-xs font-mono ${
                           mappedCount > 0
                             ? 'bg-emerald-100 text-emerald-800 font-bold'
                             : 'bg-slate-200 text-slate-600'
@@ -2182,18 +2182,18 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                   <Tag className="w-4 h-4 text-emerald-600" />
                   <span>Infrastructure Tags Definition & Mapping</span>
                 </span>
-                <p className="text-[11px] text-slate-500 mt-0.5">
+                <p className="text-xs text-slate-500 mt-0.5">
                   Define architecture tags (e.g. <strong>AWS-IAM</strong>, <strong>Azure-Blob-Storage</strong>) and map them to <strong>{activeTemplate.code}</strong>.
                 </p>
               </div>
 
               <div className="flex items-center space-x-1.5">
-                <span className="text-[10px] text-slate-500 font-mono bg-slate-100 px-2 py-0.5 rounded border border-slate-200">
+                <span className="text-xs text-slate-500 font-mono bg-slate-100 px-2 py-0.5 rounded border border-slate-200">
                   {tags.length} Defined
                 </span>
                 <button
                   onClick={() => setShowAddTagModal(true)}
-                  className="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-[11px] font-bold transition flex items-center space-x-1 cursor-pointer"
+                  className="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-xs font-bold transition flex items-center space-x-1 cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Custom Tag</span>
@@ -2214,7 +2214,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
               <button
                 type="submit"
                 disabled={!quickTagInput.trim()}
-                className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white text-[11px] font-bold transition flex items-center space-x-1 cursor-pointer shadow-2xs"
+                className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white text-xs font-bold transition flex items-center space-x-1 cursor-pointer shadow-2xs"
               >
                 <Plus className="w-3 h-3" />
                 <span>Define & Map</span>
@@ -2222,7 +2222,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
             </form>
 
             {/* Category Filter Pills */}
-            <div className="flex items-center space-x-1 overflow-x-auto pb-1 text-[11px]">
+            <div className="flex items-center space-x-1 overflow-x-auto pb-1 text-xs">
               {categories.map(cat => (
                 <button
                   key={cat}
@@ -2241,9 +2241,9 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
             {/* Active Tags Chips Summary */}
             {activePolicyTags.length > 0 ? (
               <div className="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80 space-y-1.5">
-                <div className="flex items-center justify-between text-[11px] text-emerald-900 font-bold">
+                <div className="flex items-center justify-between text-xs text-emerald-900 font-bold">
                   <span>Currently Mapped to {activeTemplate.code}:</span>
-                  <span className="text-[10px] text-emerald-700 font-normal">Click tag to unmap</span>
+                  <span className="text-xs text-emerald-700 font-normal">Click tag to unmap</span>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {activePolicyTags.map(tagStr => {
@@ -2251,7 +2251,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                       <span
                         key={tagStr}
                         onClick={() => handleToggleTag(tagStr)}
-                        className="px-2 py-0.5 rounded-md bg-emerald-700 text-white text-[11px] font-mono font-bold flex items-center space-x-1 cursor-pointer hover:bg-emerald-800 transition"
+                        className="px-2 py-0.5 rounded-md bg-emerald-700 text-white text-xs font-mono font-bold flex items-center space-x-1 cursor-pointer hover:bg-emerald-800 transition"
                       >
                         <span>{tagStr}</span>
                         <X className="w-3 h-3 text-emerald-200 hover:text-white" />
@@ -2292,17 +2292,17 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                         >
                           {t.tag}
                         </span>
-                        <span className="text-[10px] text-slate-500 font-medium px-1.5 py-0.2 rounded bg-slate-100">
+                        <span className="text-xs text-slate-500 font-medium px-1.5 py-0.2 rounded bg-slate-100">
                           {t.vendor}
                         </span>
                         {t.isCustom && (
-                          <span className="text-[10px] text-indigo-700 font-bold px-1.5 py-0.2 rounded bg-indigo-50 border border-indigo-200">
+                          <span className="text-xs text-indigo-700 font-bold px-1.5 py-0.2 rounded bg-indigo-50 border border-indigo-200">
                             Custom
                           </span>
                         )}
                       </div>
                       <div className="text-xs font-semibold text-slate-800">{t.name}</div>
-                      <p className="text-[11px] text-slate-500 line-clamp-1">{t.description}</p>
+                      <p className="text-xs text-slate-500 line-clamp-1">{t.description}</p>
                     </div>
 
                     <div className="shrink-0 flex items-center space-x-1.5 mt-1">
@@ -2341,7 +2341,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
               </span>
 
               {/* Subtabs for Metadata: DPO, SLAs, Org */}
-              <div className="flex items-center space-x-1 bg-slate-100 p-0.5 rounded-lg text-[10px]">
+              <div className="flex items-center space-x-1 bg-slate-100 p-0.5 rounded-lg text-xs">
                 <button
                   onClick={() => setActiveMetadataTab('dpo')}
                   className={`px-2 py-0.5 rounded-md font-semibold transition cursor-pointer ${
@@ -2374,7 +2374,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
               <div className="space-y-3 pt-1">
                 {/* DPO Quick Presets */}
                 <div className="flex items-center space-x-1.5 pb-1 border-b border-slate-100">
-                  <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Presets:</span>
+                  <span className="text-xs text-slate-500 font-bold uppercase tracking-wider">Presets:</span>
                   <button
                     type="button"
                     onClick={() => setMetadata(prev => ({
@@ -2384,7 +2384,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                       dpoPhone: '+1 (800) 555-0199 (24/7 Priority)',
                       dpoRegistrationId: 'DPO-EU-GDPR-2026-88412'
                     }))}
-                    className="text-[10px] px-2 py-0.5 rounded bg-purple-50 text-purple-700 hover:bg-purple-100 border border-purple-200 cursor-pointer font-medium transition"
+                    className="text-xs px-2 py-0.5 rounded bg-purple-50 text-purple-700 hover:bg-purple-100 border border-purple-200 cursor-pointer font-medium transition"
                   >
                     EU CIPP/E Lead DPO
                   </button>
@@ -2397,14 +2397,14 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                       dpoPhone: '+44 20 7946 0991',
                       dpoRegistrationId: 'ICO-UK-REG-449102'
                     }))}
-                    className="text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 cursor-pointer font-medium transition"
+                    className="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 cursor-pointer font-medium transition"
                   >
                     UK ICO Privacy Lead
                   </button>
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-bold text-slate-700 flex items-center space-x-1">
+                  <label className="text-xs font-bold text-slate-700 flex items-center space-x-1">
                     <User className="w-3.5 h-3.5 text-indigo-500" />
                     <span>Data Protection Officer (DPO) Name & Credentials</span>
                   </label>
@@ -2415,12 +2415,12 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                     className="mt-1 w-full text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-900 focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="e.g. Dr. Sarah Lin, CIPP/E, CIPM"
                   />
-                  <div className="text-[10px] text-slate-400 mt-0.5">Injects into token: {'{{DPO_NAME}}'}</div>
+                  <div className="text-xs text-slate-400 mt-0.5">Injects into token: {'{{DPO_NAME}}'}</div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="text-[11px] font-bold text-slate-700 flex items-center space-x-1">
+                    <label className="text-xs font-bold text-slate-700 flex items-center space-x-1">
                       <Mail className="w-3.5 h-3.5 text-indigo-500" />
                       <span>DPO Email</span>
                     </label>
@@ -2432,7 +2432,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] font-bold text-slate-700 flex items-center space-x-1">
+                    <label className="text-xs font-bold text-slate-700 flex items-center space-x-1">
                       <Phone className="w-3.5 h-3.5 text-indigo-500" />
                       <span>DPO Escalation Hotline</span>
                     </label>
@@ -2446,7 +2446,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-bold text-slate-700 flex items-center space-x-1">
+                  <label className="text-xs font-bold text-slate-700 flex items-center space-x-1">
                     <ShieldCheck className="w-3.5 h-3.5 text-indigo-500" />
                     <span>DPO Regulatory Registration ID</span>
                   </label>
@@ -2466,7 +2466,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
               <div className="space-y-3 pt-1">
                 {/* SLAs Quick Presets */}
                 <div className="flex items-center space-x-1.5 pb-1 border-b border-slate-100">
-                  <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Presets:</span>
+                  <span className="text-xs text-slate-500 font-bold uppercase tracking-wider">Presets:</span>
                   <button
                     type="button"
                     onClick={() => setMetadata(prev => ({
@@ -2477,7 +2477,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                       escalationSlaSev4: '24 Hours (Next Business Day)',
                       regulatoryNotificationSla: '72 Hours (Mandatory GDPR Art. 33 / ISO 27001 Notice)'
                     }))}
-                    className="text-[10px] px-2 py-0.5 rounded bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200 cursor-pointer font-medium transition"
+                    className="text-xs px-2 py-0.5 rounded bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200 cursor-pointer font-medium transition"
                   >
                     High-Criticality (15-min)
                   </button>
@@ -2491,7 +2491,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                       escalationSlaSev4: '72 Hours (Standard Support)',
                       regulatoryNotificationSla: '72 Hours to Lead Supervisory Authority'
                     }))}
-                    className="text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 cursor-pointer font-medium transition"
+                    className="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 cursor-pointer font-medium transition"
                   >
                     Cloud SaaS (30-min)
                   </button>
@@ -2499,7 +2499,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
 
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="text-[11px] font-bold text-rose-700 flex items-center space-x-1">
+                    <label className="text-xs font-bold text-rose-700 flex items-center space-x-1">
                       <Clock className="w-3 h-3 text-rose-600" />
                       <span>Sev-1 Critical SLA</span>
                     </label>
@@ -2511,7 +2511,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] font-bold text-amber-700 flex items-center space-x-1">
+                    <label className="text-xs font-bold text-amber-700 flex items-center space-x-1">
                       <Clock className="w-3 h-3 text-amber-600" />
                       <span>Sev-2 High SLA</span>
                     </label>
@@ -2526,7 +2526,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
 
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="text-[11px] font-bold text-sky-700 flex items-center space-x-1">
+                    <label className="text-xs font-bold text-sky-700 flex items-center space-x-1">
                       <Clock className="w-3 h-3 text-sky-600" />
                       <span>Sev-3 Medium SLA</span>
                     </label>
@@ -2538,7 +2538,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] font-bold text-slate-700 flex items-center space-x-1">
+                    <label className="text-xs font-bold text-slate-700 flex items-center space-x-1">
                       <Clock className="w-3 h-3 text-slate-600" />
                       <span>Sev-4 Low SLA</span>
                     </label>
@@ -2552,7 +2552,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-bold text-purple-700 flex items-center space-x-1">
+                  <label className="text-xs font-bold text-purple-700 flex items-center space-x-1">
                     <ShieldCheck className="w-3.5 h-3.5 text-purple-600" />
                     <span>Regulatory Supervisory Authority Notification SLA</span>
                   </label>
@@ -2562,7 +2562,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                     onChange={e => setMetadata(prev => ({ ...prev, regulatoryNotificationSla: e.target.value }))}
                     className="mt-1 w-full text-xs font-medium px-2.5 py-1.5 rounded-lg border border-purple-200 bg-purple-50/50 text-slate-900 focus:ring-1 focus:ring-purple-500"
                   />
-                  <div className="text-[10px] text-slate-500 mt-0.5">GDPR Article 33 & ISO 27001 Control A.5.24 compliance</div>
+                  <div className="text-xs text-slate-500 mt-0.5">GDPR Article 33 & ISO 27001 Control A.5.24 compliance</div>
                 </div>
               </div>
             )}
@@ -2571,7 +2571,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
             {activeMetadataTab === 'org' && (
               <div className="space-y-3 pt-1">
                 <div>
-                  <label className="text-[11px] font-bold text-slate-700 flex items-center space-x-1">
+                  <label className="text-xs font-bold text-slate-700 flex items-center space-x-1">
                     <Building2 className="w-3.5 h-3.5 text-slate-500" />
                     <span>Company Legal Entity</span>
                   </label>
@@ -2585,7 +2585,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
 
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="text-[11px] font-bold text-slate-700">CISO / SecOps Lead</label>
+                    <label className="text-xs font-bold text-slate-700">CISO / SecOps Lead</label>
                     <input
                       type="text"
                       value={metadata.cisoName}
@@ -2594,7 +2594,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] font-bold text-slate-700">CISO Email</label>
+                    <label className="text-xs font-bold text-slate-700">CISO Email</label>
                     <input
                       type="email"
                       value={metadata.cisoEmail}
@@ -2605,7 +2605,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-bold text-slate-700 flex items-center space-x-1">
+                  <label className="text-xs font-bold text-slate-700 flex items-center space-x-1">
                     <Server className="w-3.5 h-3.5 text-slate-500" />
                     <span>Primary Cloud Providers & Regions</span>
                   </label>
@@ -2618,7 +2618,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-bold text-slate-700 flex items-center space-x-1">
+                  <label className="text-xs font-bold text-slate-700 flex items-center space-x-1">
                     <Database className="w-3.5 h-3.5 text-slate-500" />
                     <span>Backup RPO & RTO SLA</span>
                   </label>
@@ -2645,7 +2645,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                   </span>
                   <h3 className="text-sm font-bold text-slate-900">{activeTemplate.title}</h3>
                 </div>
-                <div className="text-[11px] text-slate-500 mt-0.5">
+                <div className="text-xs text-slate-500 mt-0.5">
                   Live Preview with real-time tag injection and metadata replacement
                 </div>
               </div>
@@ -2780,14 +2780,14 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                         <span className="font-bold">
                           {SUPPORTED_LANGUAGES.find(l => l.code === selectedLanguage)?.nativeName} ({SUPPORTED_LANGUAGES.find(l => l.code === selectedLanguage)?.name})
                         </span>
-                        <span className="text-slate-600 ml-1.5 text-[11px]">
+                        <span className="text-slate-600 ml-1.5 text-xs">
                           — Auto-translated ISO governance document for distributed team compliance under ISO/IEC 27001 Clause 7.5.3.
                         </span>
                       </div>
                     </div>
                     <button
                       onClick={() => handleLanguageChange('en')}
-                      className="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-50 border border-blue-200 text-blue-700 text-[11px] font-semibold transition cursor-pointer shadow-2xs shrink-0"
+                      className="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-50 border border-blue-200 text-blue-700 text-xs font-semibold transition cursor-pointer shadow-2xs shrink-0"
                     >
                       Revert to English Master
                     </button>
@@ -2819,21 +2819,21 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                 {/* Left: Template Placeholders */}
                 <div className="space-y-1.5">
-                  <div className="text-[11px] font-bold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200">
+                  <div className="text-xs font-bold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200">
                     1. Template Placeholders (Shelfware Prevention)
                   </div>
-                  <div className="p-3.5 rounded-xl bg-slate-900 text-amber-300 font-mono text-[11px] leading-relaxed max-h-[480px] overflow-y-auto border border-slate-800 whitespace-pre-wrap">
+                  <div className="p-3.5 rounded-xl bg-slate-900 text-amber-300 font-mono text-xs leading-relaxed max-h-[480px] overflow-y-auto border border-slate-800 whitespace-pre-wrap">
                     {activeTemplate.templateText}
                   </div>
                 </div>
 
                 {/* Right: Resolved Reality */}
                 <div className="space-y-1.5">
-                  <div className="flex items-center justify-between text-[11px] font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">
+                  <div className="flex items-center justify-between text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">
                     <div className="flex items-center space-x-1.5">
                       <span>2. Injected Reality ({selectedLanguage !== 'en' ? `${selectedLanguage.toUpperCase()} Translated` : 'Auditor-Grade Operational'} Document)</span>
                       {selectedLanguage !== 'en' && (
-                        <span className="px-1.5 py-0.2 rounded bg-indigo-100 text-indigo-800 text-[10px] font-mono">
+                        <span className="px-1.5 py-0.2 rounded bg-indigo-100 text-indigo-800 text-xs font-mono">
                           {SUPPORTED_LANGUAGES.find(l => l.code === selectedLanguage)?.nativeName}
                         </span>
                       )}
@@ -2841,14 +2841,14 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                     <button
                       onClick={handleExportPDF}
                       disabled={isExportingPdf}
-                      className="px-2 py-0.5 rounded bg-rose-600 hover:bg-rose-700 text-white font-semibold flex items-center space-x-1 cursor-pointer text-[10px] transition disabled:opacity-50"
+                      className="px-2 py-0.5 rounded bg-rose-600 hover:bg-rose-700 text-white font-semibold flex items-center space-x-1 cursor-pointer text-xs transition disabled:opacity-50"
                       title="Export to PDF with ISO standard headings"
                     >
                       <FileText className="w-3 h-3" />
                       <span>PDF</span>
                     </button>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-slate-950 text-emerald-300 font-mono text-[11px] leading-relaxed max-h-[480px] overflow-y-auto border border-slate-800 whitespace-pre-wrap">
+                  <div className="p-3.5 rounded-xl bg-slate-950 text-emerald-300 font-mono text-xs leading-relaxed max-h-[480px] overflow-y-auto border border-slate-800 whitespace-pre-wrap">
                     {resolvedDocumentContent}
                   </div>
                 </div>
@@ -2864,7 +2864,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                       <strong>Policy-as-Code Placeholder Mappings Matrix</strong>: Dynamic tokens injected into <strong>{activeTemplate.code}</strong>.
                     </span>
                   </div>
-                  <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-white text-purple-800 font-bold border border-purple-200">
+                  <span className="text-xs font-mono px-2 py-0.5 rounded bg-white text-purple-800 font-bold border border-purple-200">
                     {placeholderMappingsList.length} Tokens Tracked
                   </span>
                 </div>
@@ -2873,7 +2873,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                   <div className="max-h-[480px] overflow-y-auto">
                     <table className="w-full text-left text-xs border-collapse">
                       <thead>
-                        <tr className="bg-slate-50/80 text-[11px] font-bold text-slate-600 uppercase border-b border-slate-200">
+                        <tr className="bg-slate-50/80 text-xs font-bold text-slate-600 uppercase border-b border-slate-200">
                           <th className="py-2.5 px-3">Placeholder Token</th>
                           <th className="py-2.5 px-3">Domain / Category</th>
                           <th className="py-2.5 px-3">Dynamic Source</th>
@@ -2884,13 +2884,13 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                       <tbody className="divide-y divide-slate-100">
                         {placeholderMappingsList.map(item => (
                           <tr key={item.token} className="hover:bg-slate-50/60 transition">
-                            <td className="py-2.5 px-3 font-mono text-[11px] font-bold text-slate-900">
+                            <td className="py-2.5 px-3 font-mono text-xs font-bold text-slate-900">
                               <span className="bg-slate-100 text-slate-800 px-1.5 py-0.5 rounded border border-slate-200">
                                 {item.token}
                               </span>
                             </td>
                             <td className="py-2.5 px-3">
-                              <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
+                              <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${
                                 item.category === 'Infrastructure Tags'
                                   ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                   : item.category === 'DPO Contact Info'
@@ -2902,20 +2902,20 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                                 {item.category}
                               </span>
                             </td>
-                            <td className="py-2.5 px-3 text-slate-500 text-[11px]">
+                            <td className="py-2.5 px-3 text-slate-500 text-xs">
                               {item.source}
                             </td>
-                            <td className="py-2.5 px-3 font-mono text-[11px] text-slate-800 max-w-[200px] truncate" title={item.injectedPreview}>
+                            <td className="py-2.5 px-3 font-mono text-xs text-slate-800 max-w-[200px] truncate" title={item.injectedPreview}>
                               {item.injectedPreview}
                             </td>
                             <td className="py-2.5 px-3 text-right">
                               {item.isResolved ? (
-                                <span className="inline-flex items-center space-x-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                                <span className="inline-flex items-center space-x-1 text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
                                   <CheckCircle className="w-3 h-3" />
                                   <span>Injected</span>
                                 </span>
                               ) : (
-                                <span className="inline-flex items-center space-x-1 text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
+                                <span className="inline-flex items-center space-x-1 text-xs font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
                                   <AlertTriangle className="w-3 h-3" />
                                   <span>Unset</span>
                                 </span>
@@ -2954,11 +2954,11 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                           <span>{tagObj.tag}</span>
                           <span className="text-slate-400 font-normal">({tagObj.name})</span>
                         </span>
-                        <span className="text-[10px] font-semibold text-slate-500 bg-white px-2 py-0.5 rounded border border-slate-200">
+                        <span className="text-xs font-semibold text-slate-500 bg-white px-2 py-0.5 rounded border border-slate-200">
                           {tagObj.category}
                         </span>
                       </div>
-                      <p className="text-[11px] text-slate-600 font-mono whitespace-pre-wrap pl-3.5 border-l-2 border-emerald-400">
+                      <p className="text-xs text-slate-600 font-mono whitespace-pre-wrap pl-3.5 border-l-2 border-emerald-400">
                         {tagObj.technicalEnforcementSnippet}
                       </p>
                     </div>
@@ -3009,7 +3009,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                       <div>
                         <div className="flex items-center space-x-2">
                           <h3 className="text-sm font-bold text-slate-900">{service.tag}</h3>
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-800 border border-slate-200">
+                          <span className="text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-800 border border-slate-200">
                             {service.vendor}
                           </span>
                         </div>
@@ -3027,37 +3027,37 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                   {/* Telemetry & Architecture Specifications */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                     <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Resource Identifier</span>
-                      <p className="font-mono font-semibold text-slate-900 text-[11px] break-all">
+                      <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Resource Identifier</span>
+                      <p className="font-mono font-semibold text-slate-900 text-xs break-all">
                         {service.resourceIdentifier || 'arn:aws:security::production-resource'}
                       </p>
                     </div>
 
                     <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">IaC Provisioning Engine</span>
-                      <p className="font-mono font-semibold text-slate-900 text-[11px]">
+                      <span className="text-xs font-bold uppercase tracking-wider text-slate-400">IaC Provisioning Engine</span>
+                      <p className="font-mono font-semibold text-slate-900 text-xs">
                         {service.iacProvider || 'Terraform v1.8 (Policy as Code)'}
                       </p>
                     </div>
 
                     <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Real-Time Telemetry Pipeline</span>
-                      <p className="font-mono font-semibold text-slate-900 text-[11px]">
+                      <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Real-Time Telemetry Pipeline</span>
+                      <p className="font-mono font-semibold text-slate-900 text-xs">
                         {service.telemetryStream || 'CloudTrail Streaming -> Datadog SIEM'}
                       </p>
                     </div>
 
                     <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Drift Detection Status</span>
+                      <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Drift Detection Status</span>
                       <div className="flex items-center space-x-1.5 pt-0.5">
                         <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                        <span className="font-bold text-emerald-700 font-mono text-[11px]">100% COMPLIANT (0 Drift)</span>
+                        <span className="font-bold text-emerald-700 font-mono text-xs">100% COMPLIANT (0 Drift)</span>
                       </div>
                     </div>
                   </div>
 
                   {/* Cryptographic Evidence Hash */}
-                  <div className="p-2.5 rounded-xl bg-slate-950 text-slate-300 font-mono text-[10px] space-y-1 border border-slate-800">
+                  <div className="p-2.5 rounded-xl bg-slate-950 text-slate-300 font-mono text-xs space-y-1 border border-slate-800">
                     <div className="flex items-center justify-between text-slate-400">
                       <span>CRYPTOGRAPHIC AUDIT EVIDENCE HASH:</span>
                       <span className="text-emerald-400">Verified Immutable</span>
@@ -3082,7 +3082,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                         <ArrowRightLeft className="w-4 h-4 text-emerald-600" />
                         <span>ISMS Governance Traceability ({allLinkedClauses.length} Clauses Enforced)</span>
                       </span>
-                      <span className="text-[10px] text-slate-500">Bidirectional Cloud Link</span>
+                      <span className="text-xs text-slate-500">Bidirectional Cloud Link</span>
                     </div>
 
                     {allLinkedClauses.length > 0 ? (
@@ -3094,12 +3094,12 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                           >
                             <div className="space-y-0.5">
                               <div className="flex items-center space-x-2">
-                                <span className="font-mono text-[10px] font-bold text-slate-700 bg-white px-1.5 py-0.2 rounded border border-slate-200">
+                                <span className="font-mono text-xs font-bold text-slate-700 bg-white px-1.5 py-0.2 rounded border border-slate-200">
                                   Section {clause.sectionNumber}
                                 </span>
                                 <span className="text-xs font-bold text-slate-900">{clause.title}</span>
                               </div>
-                              <p className="text-[10px] text-slate-500 font-medium">
+                              <p className="text-xs text-slate-500 font-medium">
                                 Policy: {policyTitle} | {clause.isoReference}
                               </p>
                             </div>
@@ -3111,7 +3111,7 @@ export const PolicyContextualizer: React.FC<PolicyContextualizerProps> = ({
                                 setViewMode('contextual_mapping');
                                 handleHighlightServiceClauses(service.tag);
                               }}
-                              className="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold transition cursor-pointer shrink-0 flex items-center space-x-1"
+                              className="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition cursor-pointer shrink-0 flex items-center space-x-1"
                             >
                               <span>Jump to Clause</span>
                               <ChevronRight className="w-3 h-3" />

@@ -179,14 +179,14 @@ export const Clause93ManagementReviewBinder: React.FC<Clause93BinderProps> = ({
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-800">
         <div>
           <div className="flex items-center space-x-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
               ISO/IEC 27001:2022 CLAUSE 9.3
             </span>
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
               STAGE 2 MANDATORY BINDER
             </span>
             {currentReview.status === 'Signed Off' && (
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500 text-slate-950 flex items-center space-x-1">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-500 text-slate-950 flex items-center space-x-1">
                 <ShieldCheck className="w-3 h-3" />
                 <span>CRYPTOGRAPHICALLY SEALED</span>
               </span>
@@ -240,19 +240,19 @@ export const Clause93ManagementReviewBinder: React.FC<Clause93BinderProps> = ({
       {/* Meeting Context Banner */}
       <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
         <div>
-          <span className="text-[10px] uppercase font-bold text-slate-400 block">Meeting Session</span>
+          <span className="text-xs uppercase font-bold text-slate-400 block">Meeting Session</span>
           <span className="text-white font-semibold">{currentReview.meetingTitle}</span>
         </div>
         <div>
-          <span className="text-[10px] uppercase font-bold text-slate-400 block">Convened Date</span>
+          <span className="text-xs uppercase font-bold text-slate-400 block">Convened Date</span>
           <span className="text-slate-200 font-mono">{currentReview.meetingDate}</span>
         </div>
         <div>
-          <span className="text-[10px] uppercase font-bold text-slate-400 block">Session Chairperson</span>
+          <span className="text-xs uppercase font-bold text-slate-400 block">Session Chairperson</span>
           <span className="text-slate-200">{currentReview.chairPerson}</span>
         </div>
         <div>
-          <span className="text-[10px] uppercase font-bold text-slate-400 block">Quorum Status</span>
+          <span className="text-xs uppercase font-bold text-slate-400 block">Quorum Status</span>
           <span className="text-emerald-400 font-semibold flex items-center space-x-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             <span>Executive Quorum Confirmed</span>
@@ -267,26 +267,26 @@ export const Clause93ManagementReviewBinder: React.FC<Clause93BinderProps> = ({
             <Layers className="w-4 h-4 text-indigo-400" />
             <span>1. Mandatory Statutory Inputs (ISO 27001:2022 Clause 9.3.2 Subclauses a–g)</span>
           </h3>
-          <span className="text-[10px] text-indigo-300 font-mono">7 of 7 Satisfied</span>
+          <span className="text-xs text-indigo-300 font-mono">7 of 7 Satisfied</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           {/* Subclause (a) */}
           <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800 hover:border-slate-700 transition space-y-2">
             <div className="flex items-center justify-between">
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                 Input 9.3.2(a)
               </span>
-              <span className="text-[10px] font-semibold text-emerald-400 flex items-center space-x-1">
+              <span className="text-xs font-semibold text-emerald-400 flex items-center space-x-1">
                 <CheckCircle2 className="w-3 h-3" />
                 <span>100% Closed</span>
               </span>
             </div>
             <h4 className="text-xs font-bold text-white">Status of Actions from Previous Management Reviews</h4>
-            <p className="text-[11px] text-slate-300 leading-relaxed">
+            <p className="text-xs text-slate-300 leading-relaxed">
               All 4 corrective action commitments and resource milestones established during previous review (Q2) were validated as completed. Zero carried-over overdue actions.
             </p>
-            <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[10px] font-mono text-slate-400">
+            <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400">
               <span>Carried Over: 0</span>
               <span className="text-emerald-400">Completed: 4 items</span>
             </div>
@@ -295,19 +295,19 @@ export const Clause93ManagementReviewBinder: React.FC<Clause93BinderProps> = ({
           {/* Subclause (b) */}
           <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800 hover:border-slate-700 transition space-y-2">
             <div className="flex items-center justify-between">
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                 Input 9.3.2(b)
               </span>
-              <span className="text-[10px] font-semibold text-emerald-400 flex items-center space-x-1">
+              <span className="text-xs font-semibold text-emerald-400 flex items-center space-x-1">
                 <CheckCircle2 className="w-3 h-3" />
                 <span>Evaluated</span>
               </span>
             </div>
             <h4 className="text-xs font-bold text-white">Changes in External and Internal Issues (Clause 4.1)</h4>
-            <p className="text-[11px] text-slate-300 leading-relaxed">
+            <p className="text-xs text-slate-300 leading-relaxed">
               Assessed regulatory updates including MAS TRM 2026 revisions and India DPDP Act compliance. Internal changes evaluated: 18% engineering headcount expansion and AWS multi-AZ VPC peering in ap-southeast-1.
             </p>
-            <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[10px] font-mono text-slate-400">
+            <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400">
               <span>Regulatory Changes: 2</span>
               <span className="text-sky-400">Cloud Expansion: In-Scope</span>
             </div>
@@ -316,19 +316,19 @@ export const Clause93ManagementReviewBinder: React.FC<Clause93BinderProps> = ({
           {/* Subclause (c) */}
           <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800 hover:border-slate-700 transition space-y-2">
             <div className="flex items-center justify-between">
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                 Input 9.3.2(c)
               </span>
-              <span className="text-[10px] font-semibold text-emerald-400 flex items-center space-x-1">
+              <span className="text-xs font-semibold text-emerald-400 flex items-center space-x-1">
                 <CheckCircle2 className="w-3 h-3" />
                 <span>Conforming</span>
               </span>
             </div>
             <h4 className="text-xs font-bold text-white">Needs & Expectations of Interested Parties (Clause 4.2)</h4>
-            <p className="text-[11px] text-slate-300 leading-relaxed">
+            <p className="text-xs text-slate-300 leading-relaxed">
               Customer security questionnaires evaluated (14 enterprise inquiries processed, 100% SLA met). Regulatory notifications and external statutory audit scheduling harmonized with Board calendar.
             </p>
-            <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[10px] font-mono text-slate-400">
+            <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400">
               <span>Enterprise Reviews: 14</span>
               <span className="text-emerald-400">Fulfillment: 100%</span>
             </div>
@@ -337,19 +337,19 @@ export const Clause93ManagementReviewBinder: React.FC<Clause93BinderProps> = ({
           {/* Subclause (d) */}
           <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800 hover:border-slate-700 transition space-y-2">
             <div className="flex items-center justify-between">
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                 Input 9.3.2(d)
               </span>
-              <span className="text-[10px] font-semibold text-emerald-400 flex items-center space-x-1">
+              <span className="text-xs font-semibold text-emerald-400 flex items-center space-x-1">
                 <CheckCircle2 className="w-3 h-3" />
                 <span>Monitored</span>
               </span>
             </div>
             <h4 className="text-xs font-bold text-white">Feedback on ISMS Performance & Nonconformities</h4>
-            <p className="text-[11px] text-slate-300 leading-relaxed">
+            <p className="text-xs text-slate-300 leading-relaxed">
               Internal audit (Cl. 9.2) completed with 0 major NCs and 2 minor NCs. CAPA resolution rate: {closedFindingsCount} closed verified, {openFindingsCount} under active remediation. Evidence freshness index: {freshnessSummary.overallHealthScore}%.
             </p>
-            <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[10px] font-mono text-slate-400">
+            <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400">
               <span>Open CAPAs: {openFindingsCount}</span>
               <span className="text-emerald-400">Freshness: {freshnessSummary.overallHealthScore}%</span>
             </div>
@@ -358,19 +358,19 @@ export const Clause93ManagementReviewBinder: React.FC<Clause93BinderProps> = ({
           {/* Subclause (e) */}
           <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800 hover:border-slate-700 transition space-y-2">
             <div className="flex items-center justify-between">
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                 Input 9.3.2(e)
               </span>
-              <span className="text-[10px] font-semibold text-emerald-400 flex items-center space-x-1">
+              <span className="text-xs font-semibold text-emerald-400 flex items-center space-x-1">
                 <CheckCircle2 className="w-3 h-3" />
                 <span>Reviewed</span>
               </span>
             </div>
             <h4 className="text-xs font-bold text-white">Feedback from Interested Parties & Customer Audits</h4>
-            <p className="text-[11px] text-slate-300 leading-relaxed">
+            <p className="text-xs text-slate-300 leading-relaxed">
               Customer satisfaction metrics for security uptime achieved 99.98%. Third-party penetration test by CREST-certified team completed; all findings remediated within 30-day window.
             </p>
-            <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[10px] font-mono text-slate-400">
+            <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400">
               <span>SLA Uptime: 99.98%</span>
               <span className="text-emerald-400">Pen-Test: Remediated</span>
             </div>
@@ -379,19 +379,19 @@ export const Clause93ManagementReviewBinder: React.FC<Clause93BinderProps> = ({
           {/* Subclause (f) */}
           <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800 hover:border-slate-700 transition space-y-2">
             <div className="flex items-center justify-between">
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                 Input 9.3.2(f)
               </span>
-              <span className="text-[10px] font-semibold text-emerald-400 flex items-center space-x-1">
+              <span className="text-xs font-semibold text-emerald-400 flex items-center space-x-1">
                 <CheckCircle2 className="w-3 h-3" />
                 <span>Dynamic SoA Synced</span>
               </span>
             </div>
             <h4 className="text-xs font-bold text-white">Results of Risk Assessment & Status of Risk Treatment</h4>
-            <p className="text-[11px] text-slate-300 leading-relaxed">
+            <p className="text-xs text-slate-300 leading-relaxed">
               Reviewed {tenantRisks.length} active risk scenarios. {highRisksCount} high inherent risks mitigated down to acceptable residual levels. Statement of Applicability v2.0 validated (93/93 controls mapped).
             </p>
-            <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[10px] font-mono text-slate-400">
+            <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400">
               <span>Active Risks: {tenantRisks.length}</span>
               <span className="text-sky-400">Implemented Controls: {implementedControlsCount}</span>
             </div>
@@ -400,19 +400,19 @@ export const Clause93ManagementReviewBinder: React.FC<Clause93BinderProps> = ({
           {/* Subclause (g) */}
           <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800 hover:border-slate-700 transition space-y-2 md:col-span-2">
             <div className="flex items-center justify-between">
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                 Input 9.3.2(g)
               </span>
-              <span className="text-[10px] font-semibold text-emerald-400 flex items-center space-x-1">
+              <span className="text-xs font-semibold text-emerald-400 flex items-center space-x-1">
                 <CheckCircle2 className="w-3 h-3" />
                 <span>Continuous Optimization</span>
               </span>
             </div>
             <h4 className="text-xs font-bold text-white">Opportunities for Continual Improvement & Innovation</h4>
-            <p className="text-[11px] text-slate-300 leading-relaxed">
+            <p className="text-xs text-slate-300 leading-relaxed">
               Deployed automated evidence freshness tracking engine and live telemetry webhook connectors. Security awareness phishing simulation click rate dropped from 7.4% to 1.1% post-training campaign.
             </p>
-            <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[10px] font-mono text-slate-400">
+            <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400">
               <span>Phishing Simulation: 1.1%</span>
               <span className="text-emerald-400">Automated Telemetry: Active</span>
             </div>
@@ -427,33 +427,33 @@ export const Clause93ManagementReviewBinder: React.FC<Clause93BinderProps> = ({
             <Target className="w-4 h-4 text-emerald-400" />
             <span>2. Statutory Management Review Outputs (Clause 9.3.3)</span>
           </h3>
-          <span className="text-[10px] text-emerald-400 font-mono">Formally Ratified</span>
+          <span className="text-xs text-emerald-400 font-mono">Formally Ratified</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
           <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800 space-y-2">
-            <span className="text-[10px] uppercase font-bold text-emerald-400 block">
+            <span className="text-xs uppercase font-bold text-emerald-400 block">
               Clause 9.3.3(a): Continual Improvement Decisions
             </span>
-            <p className="text-[11px] text-slate-200 leading-relaxed font-medium">
+            <p className="text-xs text-slate-200 leading-relaxed font-medium">
               Approved transition to automated evidence triangulation (ISO 19011 §6.4.7) and dynamic cloud vulnerability scanning telemetry.
             </p>
           </div>
 
           <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800 space-y-2">
-            <span className="text-[10px] uppercase font-bold text-sky-400 block">
+            <span className="text-xs uppercase font-bold text-sky-400 block">
               Clause 9.3.3(b): ISMS Scope & Policy Changes
             </span>
-            <p className="text-[11px] text-slate-200 leading-relaxed font-medium">
+            <p className="text-xs text-slate-200 leading-relaxed font-medium">
               Ratified Statement of Applicability v2.0 with defensible Clause 6.1.3(d) exclusions. Approved minor amendments to Cryptographic Policy.
             </p>
           </div>
 
           <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800 space-y-2">
-            <span className="text-[10px] uppercase font-bold text-indigo-400 block">
+            <span className="text-xs uppercase font-bold text-indigo-400 block">
               Clause 9.3.3(c): Resource Needs & Budget
             </span>
-            <p className="text-[11px] text-slate-200 leading-relaxed font-medium">
+            <p className="text-xs text-slate-200 leading-relaxed font-medium">
               Authorized $45,000 security engineering allocation and confirmed headcount approval for 1 Dedicated DevSecOps Engineer.
             </p>
           </div>
@@ -468,12 +468,12 @@ export const Clause93ManagementReviewBinder: React.FC<Clause93BinderProps> = ({
               <Award className="w-5 h-5 text-emerald-400" />
               <h4 className="text-sm font-bold text-white">Tri-Party Executive Attestation & Cryptographic Seal</h4>
             </div>
-            <p className="text-[11px] text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-400 mt-0.5">
               Pursuant to ISO 27001 Clause 5.1 & Clause 9.3, formal management review records require multi-stakeholder ratification.
             </p>
           </div>
           <div className="flex items-center space-x-2">
-            <span className="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-mono font-bold">
+            <span className="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-mono font-bold">
               3 of 3 Sign-Offs Captured
             </span>
           </div>
@@ -484,15 +484,15 @@ export const Clause93ManagementReviewBinder: React.FC<Clause93BinderProps> = ({
           {/* Signatory 1: CEO */}
           <div className="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] uppercase font-bold text-slate-400">Chairperson / Executive Leadership</span>
-              <span className="text-[10px] text-emerald-400 font-bold flex items-center space-x-0.5">
+              <span className="text-xs uppercase font-bold text-slate-400">Chairperson / Executive Leadership</span>
+              <span className="text-xs text-emerald-400 font-bold flex items-center space-x-0.5">
                 <CheckCircle2 className="w-3 h-3" />
                 <span>SIGNED</span>
               </span>
             </div>
             <div className="text-xs font-bold text-white">Marcus Vance</div>
-            <div className="text-[10px] text-slate-400">Chief Executive Officer & Board Member</div>
-            <div className="pt-2 border-t border-slate-800/80 text-[9px] font-mono text-slate-500 truncate">
+            <div className="text-xs text-slate-400">Chief Executive Officer & Board Member</div>
+            <div className="pt-2 border-t border-slate-800/80 text-xs font-mono text-slate-500 truncate">
               SIG: 0x8a92f1b4c3e8701a...
             </div>
           </div>
@@ -500,15 +500,15 @@ export const Clause93ManagementReviewBinder: React.FC<Clause93BinderProps> = ({
           {/* Signatory 2: CISO */}
           <div className="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] uppercase font-bold text-slate-400">ISMS Lead Implementer</span>
-              <span className="text-[10px] text-emerald-400 font-bold flex items-center space-x-0.5">
+              <span className="text-xs uppercase font-bold text-slate-400">ISMS Lead Implementer</span>
+              <span className="text-xs text-emerald-400 font-bold flex items-center space-x-0.5">
                 <CheckCircle2 className="w-3 h-3" />
                 <span>SIGNED</span>
               </span>
             </div>
             <div className="text-xs font-bold text-white">SriKarthiK</div>
-            <div className="text-[10px] text-slate-400">Chief Information Security Officer (CISO)</div>
-            <div className="pt-2 border-t border-slate-800/80 text-[9px] font-mono text-slate-500 truncate">
+            <div className="text-xs text-slate-400">Chief Information Security Officer (CISO)</div>
+            <div className="pt-2 border-t border-slate-800/80 text-xs font-mono text-slate-500 truncate">
               SIG: 0x4f12d98c2b7193aa...
             </div>
           </div>
@@ -516,22 +516,22 @@ export const Clause93ManagementReviewBinder: React.FC<Clause93BinderProps> = ({
           {/* Signatory 3: Lead Auditor */}
           <div className="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] uppercase font-bold text-slate-400">Independent Reviewer / Auditor</span>
-              <span className="text-[10px] text-emerald-400 font-bold flex items-center space-x-0.5">
+              <span className="text-xs uppercase font-bold text-slate-400">Independent Reviewer / Auditor</span>
+              <span className="text-xs text-emerald-400 font-bold flex items-center space-x-0.5">
                 <CheckCircle2 className="w-3 h-3" />
                 <span>RATIFIED</span>
               </span>
             </div>
             <div className="text-xs font-bold text-white">Dr. Elena Rostova</div>
-            <div className="text-[10px] text-slate-400">Senior Lead Auditor (PECB / TÜV Certified)</div>
-            <div className="pt-2 border-t border-slate-800/80 text-[9px] font-mono text-slate-500 truncate">
+            <div className="text-xs text-slate-400">Senior Lead Auditor (PECB / TÜV Certified)</div>
+            <div className="pt-2 border-t border-slate-800/80 text-xs font-mono text-slate-500 truncate">
               SIG: 0x7c91e03a985172db...
             </div>
           </div>
         </div>
 
         {/* Cryptographic SHA-256 Digest Box */}
-        <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-[10px]">
+        <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-xs">
           <div className="flex items-center space-x-2 truncate">
             <Lock className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
             <span className="text-slate-400">SHA-256 Executive Binder Seal:</span>

@@ -164,7 +164,7 @@ export const FrameworkDetailView: React.FC<FrameworkDetailViewProps> = ({
           <div className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
             <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
             <span>Authoritative Source SHA-256:</span>
-            <code className="font-mono text-[11px] bg-white dark:bg-slate-900 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-indigo-600 dark:text-indigo-400">
+            <code className="font-mono text-xs bg-white dark:bg-slate-900 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-indigo-600 dark:text-indigo-400">
               {framework.sourceHash.slice(0, 32)}...
             </code>
           </div>
@@ -172,13 +172,13 @@ export const FrameworkDetailView: React.FC<FrameworkDetailViewProps> = ({
           <div className="flex items-center gap-3">
             <button
               onClick={handleCopyHash}
-              className="text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1 text-[11px] font-semibold"
+              className="text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1 text-xs font-semibold"
             >
               {copiedHash ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
               {copiedHash ? 'Copied Full SHA-256' : 'Copy Hash'}
             </button>
             <span className="text-slate-300 dark:text-slate-700">|</span>
-            <span className="text-[11px] text-slate-500 dark:text-slate-400">
+            <span className="text-xs text-slate-500 dark:text-slate-400">
               Verified: {new Date(framework.verifiedAt).toLocaleDateString()}
             </span>
           </div>
@@ -203,7 +203,7 @@ export const FrameworkDetailView: React.FC<FrameworkDetailViewProps> = ({
               <Icon className="w-3.5 h-3.5" />
               {tab.label}
               {tab.count !== undefined && (
-                <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
+                <span className={`px-1.5 py-0.2 rounded-full text-xs font-bold ${
                   isActive ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
                 }`}>
                   {tab.count}
@@ -226,19 +226,19 @@ export const FrameworkDetailView: React.FC<FrameworkDetailViewProps> = ({
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
                 <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-800">
-                  <span className="text-[10px] text-slate-600 dark:text-slate-300 font-semibold uppercase">Total Sections</span>
+                  <span className="text-xs text-slate-600 dark:text-slate-300 font-semibold uppercase">Total Sections</span>
                   <div className="text-lg font-bold text-slate-900 dark:text-white mt-1">{framework.totalSectionsCount}</div>
                 </div>
                 <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-800">
-                  <span className="text-[10px] text-slate-600 dark:text-slate-300 font-semibold uppercase">Requirements</span>
+                  <span className="text-xs text-slate-600 dark:text-slate-300 font-semibold uppercase">Requirements</span>
                   <div className="text-lg font-bold text-slate-900 dark:text-white mt-1">{framework.totalRequirementsCount}</div>
                 </div>
                 <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-800">
-                  <span className="text-[10px] text-slate-600 dark:text-slate-300 font-semibold uppercase">Mapped Controls</span>
+                  <span className="text-xs text-slate-600 dark:text-slate-300 font-semibold uppercase">Mapped Controls</span>
                   <div className="text-lg font-bold text-slate-900 dark:text-white mt-1">{framework.mappedControlsCount}</div>
                 </div>
                 <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-800">
-                  <span className="text-[10px] text-slate-600 dark:text-slate-300 font-semibold uppercase">Automated Checks</span>
+                  <span className="text-xs text-slate-600 dark:text-slate-300 font-semibold uppercase">Automated Checks</span>
                   <div className="text-lg font-bold text-sky-600 dark:text-sky-400 mt-1">{framework.automatedChecksCount}</div>
                 </div>
               </div>
@@ -270,7 +270,7 @@ export const FrameworkDetailView: React.FC<FrameworkDetailViewProps> = ({
                           {sec.title}
                         </h4>
                       </div>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">{sec.description}</p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-1">{sec.description}</p>
                     </div>
                     <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all" />
                   </div>
@@ -314,7 +314,7 @@ export const FrameworkDetailView: React.FC<FrameworkDetailViewProps> = ({
               <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                 {framework.copyrightNotice}
               </p>
-              <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700">
+              <div className="text-xs font-mono text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700">
                 Official Citation: {framework.citation}
               </div>
             </div>
@@ -360,14 +360,14 @@ export const FrameworkDetailView: React.FC<FrameworkDetailViewProps> = ({
                       <span className="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400">
                         {req.requirementCode}
                       </span>
-                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                      <span className="text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                         {req.mappingConfidence}
                       </span>
                     </div>
                     <h4 className="text-xs font-semibold text-slate-900 dark:text-white line-clamp-1">
                       {req.title}
                     </h4>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 mt-1">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mt-1">
                       {req.description}
                     </p>
                   </div>
@@ -411,15 +411,15 @@ export const FrameworkDetailView: React.FC<FrameworkDetailViewProps> = ({
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-2 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/60">
-                    <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                    <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                       Source Reference
                     </span>
                     <p className="text-xs font-semibold text-slate-900 dark:text-white">{selectedRequirement.sourceReference}</p>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">{selectedRequirement.sourceLocation}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">{selectedRequirement.sourceLocation}</p>
                   </div>
 
                   <div className="space-y-2 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/60">
-                    <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                    <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                       Applicability Scope
                     </span>
                     <p className="text-xs text-slate-800 dark:text-slate-200">{selectedRequirement.applicabilityScope}</p>
@@ -432,9 +432,9 @@ export const FrameworkDetailView: React.FC<FrameworkDetailViewProps> = ({
                   </h4>
                   <div className="p-3.5 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200/60 dark:border-sky-900/40 text-xs text-sky-900 dark:text-sky-200 space-y-1.5">
                     <div className="font-semibold">Required Evidence:</div>
-                    <p className="text-[11px] text-sky-800 dark:text-sky-300">{selectedRequirement.evidenceRequirementSummary}</p>
+                    <p className="text-xs text-sky-800 dark:text-sky-300">{selectedRequirement.evidenceRequirementSummary}</p>
                     <div className="font-semibold pt-1">Automated Test Procedure:</div>
-                    <p className="text-[11px] text-sky-800 dark:text-sky-300">{selectedRequirement.testProcedureSummary}</p>
+                    <p className="text-xs text-sky-800 dark:text-sky-300">{selectedRequirement.testProcedureSummary}</p>
                   </div>
                 </div>
 
@@ -479,7 +479,7 @@ export const FrameworkDetailView: React.FC<FrameworkDetailViewProps> = ({
                   <span className="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/80 px-2 py-0.5 rounded">
                     {ctrl.controlCode}
                   </span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300">
+                  <span className="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300">
                     {ctrl.type}
                   </span>
                 </div>
@@ -487,7 +487,7 @@ export const FrameworkDetailView: React.FC<FrameworkDetailViewProps> = ({
                 <h4 className="text-sm font-bold text-slate-900 dark:text-white">{ctrl.title}</h4>
                 <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{ctrl.description}</p>
 
-                <div className="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 flex items-center justify-between">
+                <div className="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 flex items-center justify-between">
                   <span>Satisfies <strong>{ctrl.supportedFrameworks.length}</strong> Frameworks</span>
                   <span className="text-indigo-600 dark:text-indigo-400 font-semibold">{ctrl.automatedCheckIds.length} Auto Checks</span>
                 </div>
@@ -520,10 +520,10 @@ export const FrameworkDetailView: React.FC<FrameworkDetailViewProps> = ({
                 </div>
 
                 <div className="flex items-center gap-3 shrink-0">
-                  <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300">
+                  <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300">
                     Confidence: {map.confidence}
                   </span>
-                  <span className="px-2.5 py-1 rounded-full text-[10px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                  <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                     {map.provenance}
                   </span>
                 </div>

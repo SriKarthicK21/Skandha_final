@@ -1,0 +1,1845 @@
+[
+ {
+  "route": "command_center",
+  "w": 1440,
+  "theme": "light",
+  "ms": 19081,
+  "vw": 1440,
+  "sw": 1440,
+  "overflow": false,
+  "h1count": 4,
+  "h1": [
+   "SKANDA Command Center",
+   "Executive Stakeholder Summary",
+   "Executive GRC Stakeholder Report",
+   "EXECUTIVE COMMAND CENTRELIVE TELEMETRY ACTIVE"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 1,
+  "textNodes": 1615,
+  "textUnder11px": 237,
+  "domNodes": 6084,
+  "errors": [],
+  "axe": {
+   "counts": {
+    "critical": 2,
+    "serious": 22,
+    "moderate": 0,
+    "minor": 0
+   },
+   "rules": {
+    "aria-prohibited-attr": 19,
+    "aria-valid-attr-value": 1,
+    "label-content-name-mismatch": 3,
+    "select-name": 1
+   }
+  }
+ },
+ {
+  "route": "command_center",
+  "w": 1280,
+  "theme": "light",
+  "ms": 11788,
+  "vw": 1280,
+  "sw": 1280,
+  "overflow": false,
+  "h1count": 4,
+  "h1": [
+   "SKANDA Command Center",
+   "Executive Stakeholder Summary",
+   "Executive GRC Stakeholder Report",
+   "EXECUTIVE COMMAND CENTRELIVE TELEMETRY ACTIVE"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 13,
+  "textNodes": 1615,
+  "textUnder11px": 237,
+  "domNodes": 6073,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "command_center",
+  "w": 1024,
+  "theme": "light",
+  "ms": 7335,
+  "vw": 1024,
+  "sw": 1024,
+  "overflow": false,
+  "h1count": 4,
+  "h1": [
+   "SKANDA Command Center",
+   "Executive Stakeholder Summary",
+   "Executive GRC Stakeholder Report",
+   "EXECUTIVE COMMAND CENTRELIVE TELEMETRY ACTIVE"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 92,
+  "textNodes": 1577,
+  "textUnder11px": 237,
+  "domNodes": 5947,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "command_center",
+  "w": 768,
+  "theme": "light",
+  "ms": 8065,
+  "vw": 768,
+  "sw": 768,
+  "overflow": false,
+  "h1count": 4,
+  "h1": [
+   "SKANDA Command Center",
+   "Executive Stakeholder Summary",
+   "Executive GRC Stakeholder Report",
+   "EXECUTIVE COMMAND CENTRELIVE TELEMETRY ACTIVE"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 172,
+  "textNodes": 1577,
+  "textUnder11px": 237,
+  "domNodes": 6020,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "command_center",
+  "w": 390,
+  "theme": "light",
+  "ms": 4503,
+  "vw": 390,
+  "sw": 390,
+  "overflow": false,
+  "h1count": 4,
+  "h1": [
+   "SKANDA Command Center",
+   "Executive Stakeholder Summary",
+   "Executive GRC Stakeholder Report",
+   "EXECUTIVE COMMAND CENTRELIVE TELEMETRY ACTIVE"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 331,
+  "textNodes": 1577,
+  "textUnder11px": 237,
+  "domNodes": 5959,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "my_work",
+  "w": 1440,
+  "theme": "light",
+  "ms": 6368,
+  "vw": 1440,
+  "sw": 1440,
+  "overflow": false,
+  "h1count": 1,
+  "h1": [
+   "My Work & Operational Queue"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 0,
+  "textNodes": 196,
+  "textUnder11px": 0,
+  "domNodes": 680,
+  "errors": [],
+  "axe": {
+   "counts": {
+    "critical": 0,
+    "serious": 1,
+    "moderate": 0,
+    "minor": 0
+   },
+   "rules": {
+    "label-content-name-mismatch": 1
+   }
+  }
+ },
+ {
+  "route": "my_work",
+  "w": 1280,
+  "theme": "light",
+  "ms": 4716,
+  "vw": 1280,
+  "sw": 1280,
+  "overflow": false,
+  "h1count": 1,
+  "h1": [
+   "My Work & Operational Queue"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 4,
+  "textNodes": 196,
+  "textUnder11px": 0,
+  "domNodes": 680,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "my_work",
+  "w": 1024,
+  "theme": "light",
+  "ms": 4527,
+  "vw": 1024,
+  "sw": 1024,
+  "overflow": false,
+  "h1count": 1,
+  "h1": [
+   "My Work & Operational Queue"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 6,
+  "textNodes": 158,
+  "textUnder11px": 0,
+  "domNodes": 609,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "my_work",
+  "w": 768,
+  "theme": "light",
+  "ms": 4742,
+  "vw": 768,
+  "sw": 768,
+  "overflow": false,
+  "h1count": 1,
+  "h1": [
+   "My Work & Operational Queue"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 9,
+  "textNodes": 158,
+  "textUnder11px": 0,
+  "domNodes": 609,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "my_work",
+  "w": 390,
+  "theme": "light",
+  "ms": 4417,
+  "vw": 390,
+  "sw": 390,
+  "overflow": false,
+  "h1count": 1,
+  "h1": [
+   "My Work & Operational Queue"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 18,
+  "textNodes": 158,
+  "textUnder11px": 0,
+  "domNodes": 609,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "frameworks",
+  "w": 1440,
+  "theme": "light",
+  "ms": 7676,
+  "vw": 1440,
+  "sw": 1440,
+  "overflow": false,
+  "h1count": 3,
+  "h1": [
+   "Compliance & Frameworks",
+   "SKANDA Framework FactoryPROD HARDENED",
+   "Continuous Framework Ingestion, Harmonization & As"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 66,
+  "textNodes": 323,
+  "textUnder11px": 0,
+  "domNodes": 1126,
+  "errors": [],
+  "axe": {
+   "counts": {
+    "critical": 0,
+    "serious": 1,
+    "moderate": 0,
+    "minor": 0
+   },
+   "rules": {
+    "label-content-name-mismatch": 1
+   }
+  }
+ },
+ {
+  "route": "frameworks",
+  "w": 1280,
+  "theme": "light",
+  "ms": 5322,
+  "vw": 1280,
+  "sw": 1280,
+  "overflow": false,
+  "h1count": 3,
+  "h1": [
+   "Compliance & Frameworks",
+   "SKANDA Framework FactoryPROD HARDENED",
+   "Continuous Framework Ingestion, Harmonization & As"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 73,
+  "textNodes": 323,
+  "textUnder11px": 0,
+  "domNodes": 1126,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "frameworks",
+  "w": 1024,
+  "theme": "light",
+  "ms": 4922,
+  "vw": 1024,
+  "sw": 1024,
+  "overflow": false,
+  "h1count": 3,
+  "h1": [
+   "Compliance & Frameworks",
+   "SKANDA Framework FactoryPROD HARDENED",
+   "Continuous Framework Ingestion, Harmonization & As"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 78,
+  "textNodes": 273,
+  "textUnder11px": 0,
+  "domNodes": 1043,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "frameworks",
+  "w": 768,
+  "theme": "light",
+  "ms": 4945,
+  "vw": 768,
+  "sw": 768,
+  "overflow": false,
+  "h1count": 3,
+  "h1": [
+   "Compliance & Frameworks",
+   "SKANDA Framework FactoryPROD HARDENED",
+   "Continuous Framework Ingestion, Harmonization & As"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 90,
+  "textNodes": 273,
+  "textUnder11px": 0,
+  "domNodes": 1043,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "frameworks",
+  "w": 390,
+  "theme": "light",
+  "ms": 5243,
+  "vw": 390,
+  "sw": 390,
+  "overflow": false,
+  "h1count": 3,
+  "h1": [
+   "Compliance & Frameworks",
+   "SKANDA Framework FactoryPROD HARDENED",
+   "Continuous Framework Ingestion, Harmonization & As"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 98,
+  "textNodes": 273,
+  "textUnder11px": 0,
+  "domNodes": 1043,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "iso27001",
+  "w": 1440,
+  "theme": "light",
+  "ms": 10305,
+  "vw": 1440,
+  "sw": 1440,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Compliance & Frameworks",
+   "Annex A Control Testing & Evaluation Workbench"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 46,
+  "textNodes": 2156,
+  "textUnder11px": 0,
+  "domNodes": 5048,
+  "errors": [],
+  "axe": {
+   "counts": {
+    "critical": 2,
+    "serious": 3,
+    "moderate": 0,
+    "minor": 0
+   },
+   "rules": {
+    "color-contrast": 2,
+    "label-content-name-mismatch": 1,
+    "select-name": 2
+   }
+  }
+ },
+ {
+  "route": "iso27001",
+  "w": 1280,
+  "theme": "light",
+  "ms": 5662,
+  "vw": 1280,
+  "sw": 1280,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Compliance & Frameworks",
+   "Annex A Control Testing & Evaluation Workbench"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 52,
+  "textNodes": 2156,
+  "textUnder11px": 0,
+  "domNodes": 5048,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "iso27001",
+  "w": 1024,
+  "theme": "light",
+  "ms": 5891,
+  "vw": 1024,
+  "sw": 1024,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Compliance & Frameworks",
+   "Annex A Control Testing & Evaluation Workbench"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 52,
+  "textNodes": 2106,
+  "textUnder11px": 0,
+  "domNodes": 4965,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "iso27001",
+  "w": 768,
+  "theme": "light",
+  "ms": 5816,
+  "vw": 768,
+  "sw": 768,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Compliance & Frameworks",
+   "Annex A Control Testing & Evaluation Workbench"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 59,
+  "textNodes": 2106,
+  "textUnder11px": 0,
+  "domNodes": 4965,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "iso27001",
+  "w": 390,
+  "theme": "light",
+  "ms": 5988,
+  "vw": 390,
+  "sw": 390,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Compliance & Frameworks",
+   "Annex A Control Testing & Evaluation Workbench"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 66,
+  "textNodes": 2106,
+  "textUnder11px": 0,
+  "domNodes": 4965,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "statement_of_applicability",
+  "w": 1440,
+  "theme": "light",
+  "ms": 7433,
+  "vw": 1440,
+  "sw": 1440,
+  "overflow": false,
+  "h1count": 1,
+  "h1": [
+   "Compliance & Frameworks"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 46,
+  "textNodes": 212,
+  "textUnder11px": 0,
+  "domNodes": 716,
+  "errors": [],
+  "axe": {
+   "counts": {
+    "critical": 0,
+    "serious": 1,
+    "moderate": 0,
+    "minor": 0
+   },
+   "rules": {
+    "label-content-name-mismatch": 1
+   }
+  }
+ },
+ {
+  "route": "statement_of_applicability",
+  "w": 1280,
+  "theme": "light",
+  "ms": 4481,
+  "vw": 1280,
+  "sw": 1280,
+  "overflow": false,
+  "h1count": 1,
+  "h1": [
+   "Compliance & Frameworks"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 52,
+  "textNodes": 212,
+  "textUnder11px": 0,
+  "domNodes": 716,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "statement_of_applicability",
+  "w": 1024,
+  "theme": "light",
+  "ms": 4648,
+  "vw": 1024,
+  "sw": 1024,
+  "overflow": false,
+  "h1count": 1,
+  "h1": [
+   "Compliance & Frameworks"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 52,
+  "textNodes": 162,
+  "textUnder11px": 0,
+  "domNodes": 633,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "statement_of_applicability",
+  "w": 768,
+  "theme": "light",
+  "ms": 4513,
+  "vw": 768,
+  "sw": 768,
+  "overflow": false,
+  "h1count": 1,
+  "h1": [
+   "Compliance & Frameworks"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 59,
+  "textNodes": 162,
+  "textUnder11px": 0,
+  "domNodes": 633,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "statement_of_applicability",
+  "w": 390,
+  "theme": "light",
+  "ms": 4368,
+  "vw": 390,
+  "sw": 390,
+  "overflow": false,
+  "h1count": 1,
+  "h1": [
+   "Compliance & Frameworks"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 66,
+  "textNodes": 162,
+  "textUnder11px": 0,
+  "domNodes": 633,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "risk_register",
+  "w": 1440,
+  "theme": "light",
+  "ms": 6626,
+  "vw": 1440,
+  "sw": 1440,
+  "overflow": false,
+  "h1count": 1,
+  "h1": [
+   "Enterprise Risk Intelligence & Continuous Risk Ass"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 60,
+  "textNodes": 312,
+  "textUnder11px": 0,
+  "domNodes": 968,
+  "errors": [],
+  "axe": {
+   "counts": {
+    "critical": 0,
+    "serious": 1,
+    "moderate": 0,
+    "minor": 0
+   },
+   "rules": {
+    "label-content-name-mismatch": 1
+   }
+  }
+ },
+ {
+  "route": "risk_register",
+  "w": 1280,
+  "theme": "light",
+  "ms": 5142,
+  "vw": 1280,
+  "sw": 1280,
+  "overflow": false,
+  "h1count": 1,
+  "h1": [
+   "Enterprise Risk Intelligence & Continuous Risk Ass"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 61,
+  "textNodes": 312,
+  "textUnder11px": 0,
+  "domNodes": 968,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "risk_register",
+  "w": 1024,
+  "theme": "light",
+  "ms": 5461,
+  "vw": 1024,
+  "sw": 1024,
+  "overflow": false,
+  "h1count": 1,
+  "h1": [
+   "Enterprise Risk Intelligence & Continuous Risk Ass"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 64,
+  "textNodes": 259,
+  "textUnder11px": 0,
+  "domNodes": 882,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "risk_register",
+  "w": 768,
+  "theme": "light",
+  "ms": 4535,
+  "vw": 768,
+  "sw": 768,
+  "overflow": false,
+  "h1count": 1,
+  "h1": [
+   "Enterprise Risk Intelligence & Continuous Risk Ass"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 67,
+  "textNodes": 259,
+  "textUnder11px": 0,
+  "domNodes": 882,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "risk_register",
+  "w": 390,
+  "theme": "light",
+  "ms": 4256,
+  "vw": 390,
+  "sw": 390,
+  "overflow": false,
+  "h1count": 1,
+  "h1": [
+   "Enterprise Risk Intelligence & Continuous Risk Ass"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 79,
+  "textNodes": 259,
+  "textUnder11px": 0,
+  "domNodes": 882,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "control_library",
+  "w": 1440,
+  "theme": "light",
+  "ms": 9099,
+  "vw": 1440,
+  "sw": 1440,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Controls & Evidence Operations",
+   "Control Library & Statement of Applicability"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 4,
+  "textNodes": 1032,
+  "textUnder11px": 0,
+  "domNodes": 2806,
+  "errors": [],
+  "axe": {
+   "counts": {
+    "critical": 2,
+    "serious": 1,
+    "moderate": 0,
+    "minor": 0
+   },
+   "rules": {
+    "label-content-name-mismatch": 1,
+    "select-name": 2
+   }
+  }
+ },
+ {
+  "route": "control_library",
+  "w": 1280,
+  "theme": "light",
+  "ms": 4328,
+  "vw": 1280,
+  "sw": 1280,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Controls & Evidence Operations",
+   "Control Library & Statement of Applicability"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 11,
+  "textNodes": 1032,
+  "textUnder11px": 0,
+  "domNodes": 2806,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "control_library",
+  "w": 1024,
+  "theme": "light",
+  "ms": 4366,
+  "vw": 1024,
+  "sw": 1024,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Controls & Evidence Operations",
+   "Control Library & Statement of Applicability"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 12,
+  "textNodes": 979,
+  "textUnder11px": 0,
+  "domNodes": 2720,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "control_library",
+  "w": 768,
+  "theme": "light",
+  "ms": 4434,
+  "vw": 768,
+  "sw": 768,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Controls & Evidence Operations",
+   "Control Library & Statement of Applicability"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 18,
+  "textNodes": 979,
+  "textUnder11px": 0,
+  "domNodes": 2720,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "control_library",
+  "w": 390,
+  "theme": "light",
+  "ms": 4387,
+  "vw": 390,
+  "sw": 390,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Controls & Evidence Operations",
+   "Control Library & Statement of Applicability"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 30,
+  "textNodes": 979,
+  "textUnder11px": 0,
+  "domNodes": 2720,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "evidence_centre",
+  "w": 1440,
+  "theme": "light",
+  "ms": 6481,
+  "vw": 1440,
+  "sw": 1440,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Controls & Evidence Operations",
+   "Evidence Centre & Chain-of-Custody"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 4,
+  "textNodes": 246,
+  "textUnder11px": 0,
+  "domNodes": 963,
+  "errors": [],
+  "axe": {
+   "counts": {
+    "critical": 5,
+    "serious": 6,
+    "moderate": 0,
+    "minor": 0
+   },
+   "rules": {
+    "color-contrast": 5,
+    "label-content-name-mismatch": 1,
+    "select-name": 5
+   }
+  }
+ },
+ {
+  "route": "evidence_centre",
+  "w": 1280,
+  "theme": "light",
+  "ms": 4505,
+  "vw": 1280,
+  "sw": 1280,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Controls & Evidence Operations",
+   "Evidence Centre & Chain-of-Custody"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 11,
+  "textNodes": 246,
+  "textUnder11px": 0,
+  "domNodes": 963,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "evidence_centre",
+  "w": 1024,
+  "theme": "light",
+  "ms": 4567,
+  "vw": 1024,
+  "sw": 1024,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Controls & Evidence Operations",
+   "Evidence Centre & Chain-of-Custody"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 15,
+  "textNodes": 208,
+  "textUnder11px": 0,
+  "domNodes": 892,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "evidence_centre",
+  "w": 768,
+  "theme": "light",
+  "ms": 4508,
+  "vw": 768,
+  "sw": 768,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Controls & Evidence Operations",
+   "Evidence Centre & Chain-of-Custody"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 27,
+  "textNodes": 208,
+  "textUnder11px": 0,
+  "domNodes": 892,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "evidence_centre",
+  "w": 390,
+  "theme": "light",
+  "ms": 4187,
+  "vw": 390,
+  "sw": 390,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Controls & Evidence Operations",
+   "Evidence Centre & Chain-of-Custody"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 33,
+  "textNodes": 208,
+  "textUnder11px": 0,
+  "domNodes": 892,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "internal_audit",
+  "w": 1440,
+  "theme": "light",
+  "ms": 6811,
+  "vw": 1440,
+  "sw": 1440,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Audit, Assurance & Remediation",
+   "Audit & Assurance"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 196,
+  "textNodes": 724,
+  "textUnder11px": 206,
+  "domNodes": 2051,
+  "errors": [],
+  "axe": {
+   "counts": {
+    "critical": 0,
+    "serious": 3,
+    "moderate": 0,
+    "minor": 0
+   },
+   "rules": {
+    "color-contrast": 1,
+    "label-content-name-mismatch": 1,
+    "scrollable-region-focusable": 1
+   }
+  }
+ },
+ {
+  "route": "internal_audit",
+  "w": 1280,
+  "theme": "light",
+  "ms": 5484,
+  "vw": 1280,
+  "sw": 1280,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Audit, Assurance & Remediation",
+   "Audit & Assurance"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 314,
+  "textNodes": 724,
+  "textUnder11px": 206,
+  "domNodes": 2051,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "internal_audit",
+  "w": 1024,
+  "theme": "light",
+  "ms": 5071,
+  "vw": 1024,
+  "sw": 1024,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Audit, Assurance & Remediation",
+   "Audit & Assurance"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 390,
+  "textNodes": 668,
+  "textUnder11px": 206,
+  "domNodes": 1962,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "internal_audit",
+  "w": 768,
+  "theme": "light",
+  "ms": 4826,
+  "vw": 768,
+  "sw": 768,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Audit, Assurance & Remediation",
+   "Audit & Assurance"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 552,
+  "textNodes": 668,
+  "textUnder11px": 206,
+  "domNodes": 1962,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "internal_audit",
+  "w": 390,
+  "theme": "light",
+  "ms": 4428,
+  "vw": 390,
+  "sw": 390,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Audit, Assurance & Remediation",
+   "Audit & Assurance"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 678,
+  "textNodes": 668,
+  "textUnder11px": 206,
+  "domNodes": 1962,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "iso42001",
+  "w": 1440,
+  "theme": "light",
+  "ms": 6593,
+  "vw": 1440,
+  "sw": 1440,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Compliance & Frameworks",
+   "Artificial Intelligence Management System Command "
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 77,
+  "textNodes": 285,
+  "textUnder11px": 0,
+  "domNodes": 1190,
+  "errors": [],
+  "axe": {
+   "counts": {
+    "critical": 0,
+    "serious": 2,
+    "moderate": 0,
+    "minor": 0
+   },
+   "rules": {
+    "color-contrast": 1,
+    "label-content-name-mismatch": 1
+   }
+  }
+ },
+ {
+  "route": "iso42001",
+  "w": 1280,
+  "theme": "light",
+  "ms": 6271,
+  "vw": 1280,
+  "sw": 1280,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Compliance & Frameworks",
+   "Artificial Intelligence Management System Command "
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 87,
+  "textNodes": 285,
+  "textUnder11px": 0,
+  "domNodes": 1190,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "iso42001",
+  "w": 1024,
+  "theme": "light",
+  "ms": 5870,
+  "vw": 1024,
+  "sw": 1024,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Compliance & Frameworks",
+   "Artificial Intelligence Management System Command "
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 90,
+  "textNodes": 253,
+  "textUnder11px": 0,
+  "domNodes": 1125,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "iso42001",
+  "w": 768,
+  "theme": "light",
+  "ms": 5366,
+  "vw": 768,
+  "sw": 768,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Compliance & Frameworks",
+   "Artificial Intelligence Management System Command "
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 104,
+  "textNodes": 253,
+  "textUnder11px": 0,
+  "domNodes": 1125,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "iso42001",
+  "w": 390,
+  "theme": "light",
+  "ms": 5672,
+  "vw": 390,
+  "sw": 390,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Compliance & Frameworks",
+   "Artificial Intelligence Management System Command "
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 125,
+  "textNodes": 253,
+  "textUnder11px": 0,
+  "domNodes": 1125,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "live_monitoring",
+  "w": 1440,
+  "theme": "light",
+  "ms": 7506,
+  "vw": 1440,
+  "sw": 1440,
+  "overflow": false,
+  "h1count": 1,
+  "h1": [
+   "Live Monitoring & Continuous Compliance"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 0,
+  "textNodes": 225,
+  "textUnder11px": 0,
+  "domNodes": 691,
+  "errors": [],
+  "axe": {
+   "counts": {
+    "critical": 0,
+    "serious": 1,
+    "moderate": 0,
+    "minor": 0
+   },
+   "rules": {
+    "label-content-name-mismatch": 1
+   }
+  }
+ },
+ {
+  "route": "live_monitoring",
+  "w": 1280,
+  "theme": "light",
+  "ms": 4605,
+  "vw": 1280,
+  "sw": 1280,
+  "overflow": false,
+  "h1count": 1,
+  "h1": [
+   "Live Monitoring & Continuous Compliance"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 0,
+  "textNodes": 225,
+  "textUnder11px": 0,
+  "domNodes": 691,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "live_monitoring",
+  "w": 1024,
+  "theme": "light",
+  "ms": 4609,
+  "vw": 1024,
+  "sw": 1024,
+  "overflow": false,
+  "h1count": 1,
+  "h1": [
+   "Live Monitoring & Continuous Compliance"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 0,
+  "textNodes": 187,
+  "textUnder11px": 0,
+  "domNodes": 620,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "live_monitoring",
+  "w": 768,
+  "theme": "light",
+  "ms": 4713,
+  "vw": 768,
+  "sw": 768,
+  "overflow": false,
+  "h1count": 1,
+  "h1": [
+   "Live Monitoring & Continuous Compliance"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 0,
+  "textNodes": 187,
+  "textUnder11px": 0,
+  "domNodes": 620,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "live_monitoring",
+  "w": 390,
+  "theme": "light",
+  "ms": 4541,
+  "vw": 390,
+  "sw": 390,
+  "overflow": false,
+  "h1count": 1,
+  "h1": [
+   "Live Monitoring & Continuous Compliance"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 0,
+  "textNodes": 187,
+  "textUnder11px": 0,
+  "domNodes": 620,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "reports_analytics",
+  "w": 1440,
+  "theme": "light",
+  "ms": 6443,
+  "vw": 1440,
+  "sw": 1440,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Reports & Insights",
+   "Reports & Intelligence Hub"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 21,
+  "textNodes": 381,
+  "textUnder11px": 0,
+  "domNodes": 1500,
+  "errors": [],
+  "axe": {
+   "counts": {
+    "critical": 0,
+    "serious": 1,
+    "moderate": 0,
+    "minor": 0
+   },
+   "rules": {
+    "label-content-name-mismatch": 1
+   }
+  }
+ },
+ {
+  "route": "reports_analytics",
+  "w": 1280,
+  "theme": "light",
+  "ms": 5800,
+  "vw": 1280,
+  "sw": 1280,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Reports & Insights",
+   "Reports & Intelligence Hub"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 30,
+  "textNodes": 381,
+  "textUnder11px": 0,
+  "domNodes": 1500,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "reports_analytics",
+  "w": 1024,
+  "theme": "light",
+  "ms": 5626,
+  "vw": 1024,
+  "sw": 1024,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Reports & Insights",
+   "Reports & Intelligence Hub"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 39,
+  "textNodes": 334,
+  "textUnder11px": 0,
+  "domNodes": 1420,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "reports_analytics",
+  "w": 768,
+  "theme": "light",
+  "ms": 4558,
+  "vw": 768,
+  "sw": 768,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Reports & Insights",
+   "Reports & Intelligence Hub"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 80,
+  "textNodes": 334,
+  "textUnder11px": 0,
+  "domNodes": 1420,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "reports_analytics",
+  "w": 390,
+  "theme": "light",
+  "ms": 4381,
+  "vw": 390,
+  "sw": 390,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Reports & Insights",
+   "Reports & Intelligence Hub"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 137,
+  "textNodes": 334,
+  "textUnder11px": 0,
+  "domNodes": 1400,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "vendors",
+  "w": 1440,
+  "theme": "light",
+  "ms": 6304,
+  "vw": 1440,
+  "sw": 1440,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Assets & Third Parties",
+   "Third-Party Risk Intelligence Command Center"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 18,
+  "textNodes": 312,
+  "textUnder11px": 55,
+  "domNodes": 897,
+  "errors": [],
+  "axe": {
+   "counts": {
+    "critical": 0,
+    "serious": 1,
+    "moderate": 0,
+    "minor": 0
+   },
+   "rules": {
+    "label-content-name-mismatch": 1
+   }
+  }
+ },
+ {
+  "route": "vendors",
+  "w": 1280,
+  "theme": "light",
+  "ms": 4601,
+  "vw": 1280,
+  "sw": 1280,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Assets & Third Parties",
+   "Third-Party Risk Intelligence Command Center"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 20,
+  "textNodes": 312,
+  "textUnder11px": 55,
+  "domNodes": 897,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "vendors",
+  "w": 1024,
+  "theme": "light",
+  "ms": 4353,
+  "vw": 1024,
+  "sw": 1024,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Assets & Third Parties",
+   "Third-Party Risk Intelligence Command Center"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 25,
+  "textNodes": 265,
+  "textUnder11px": 55,
+  "domNodes": 817,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "vendors",
+  "w": 768,
+  "theme": "light",
+  "ms": 4308,
+  "vw": 768,
+  "sw": 768,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Assets & Third Parties",
+   "Third-Party Risk Intelligence Command Center"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 72,
+  "textNodes": 265,
+  "textUnder11px": 55,
+  "domNodes": 817,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "vendors",
+  "w": 390,
+  "theme": "light",
+  "ms": 4203,
+  "vw": 390,
+  "sw": 390,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Assets & Third Parties",
+   "Third-Party Risk Intelligence Command Center"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 139,
+  "textNodes": 265,
+  "textUnder11px": 55,
+  "domNodes": 817,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "policies",
+  "w": 1440,
+  "theme": "light",
+  "ms": 7295,
+  "vw": 1440,
+  "sw": 1440,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Governance & Organization",
+   "Policies & Standard Operating Procedures"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 64,
+  "textNodes": 325,
+  "textUnder11px": 0,
+  "domNodes": 1131,
+  "errors": [],
+  "axe": {
+   "counts": {
+    "critical": 0,
+    "serious": 1,
+    "moderate": 0,
+    "minor": 0
+   },
+   "rules": {
+    "label-content-name-mismatch": 1
+   }
+  }
+ },
+ {
+  "route": "policies",
+  "w": 1280,
+  "theme": "light",
+  "ms": 5742,
+  "vw": 1280,
+  "sw": 1280,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Governance & Organization",
+   "Policies & Standard Operating Procedures"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 76,
+  "textNodes": 325,
+  "textUnder11px": 0,
+  "domNodes": 1131,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "policies",
+  "w": 1024,
+  "theme": "light",
+  "ms": 5712,
+  "vw": 1024,
+  "sw": 1024,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Governance & Organization",
+   "Policies & Standard Operating Procedures"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 69,
+  "textNodes": 272,
+  "textUnder11px": 0,
+  "domNodes": 1045,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "policies",
+  "w": 768,
+  "theme": "light",
+  "ms": 4706,
+  "vw": 768,
+  "sw": 768,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Governance & Organization",
+   "Policies & Standard Operating Procedures"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 90,
+  "textNodes": 272,
+  "textUnder11px": 0,
+  "domNodes": 1045,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "policies",
+  "w": 390,
+  "theme": "light",
+  "ms": 4505,
+  "vw": 390,
+  "sw": 390,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Governance & Organization",
+   "Policies & Standard Operating Procedures"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 125,
+  "textNodes": 272,
+  "textUnder11px": 0,
+  "domNodes": 1045,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "ztna_overview",
+  "w": 1440,
+  "theme": "light",
+  "ms": 8106,
+  "vw": 1440,
+  "sw": 1440,
+  "overflow": false,
+  "h1count": 1,
+  "h1": [
+   "SKANDA Zero Trust Network Access (ZTNA)"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 28,
+  "textNodes": 233,
+  "textUnder11px": 0,
+  "domNodes": 831,
+  "errors": [],
+  "axe": {
+   "counts": {
+    "critical": 0,
+    "serious": 50,
+    "moderate": 0,
+    "minor": 0
+   },
+   "rules": {
+    "color-contrast": 49,
+    "label-content-name-mismatch": 1
+   }
+  }
+ },
+ {
+  "route": "ztna_overview",
+  "w": 1280,
+  "theme": "light",
+  "ms": 5560,
+  "vw": 1280,
+  "sw": 1280,
+  "overflow": false,
+  "h1count": 1,
+  "h1": [
+   "SKANDA Zero Trust Network Access (ZTNA)"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 34,
+  "textNodes": 233,
+  "textUnder11px": 0,
+  "domNodes": 831,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "ztna_overview",
+  "w": 1024,
+  "theme": "light",
+  "ms": 5534,
+  "vw": 1024,
+  "sw": 1024,
+  "overflow": false,
+  "h1count": 1,
+  "h1": [
+   "SKANDA Zero Trust Network Access (ZTNA)"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 40,
+  "textNodes": 195,
+  "textUnder11px": 0,
+  "domNodes": 760,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "ztna_overview",
+  "w": 768,
+  "theme": "light",
+  "ms": 4502,
+  "vw": 768,
+  "sw": 768,
+  "overflow": false,
+  "h1count": 1,
+  "h1": [
+   "SKANDA Zero Trust Network Access (ZTNA)"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 49,
+  "textNodes": 195,
+  "textUnder11px": 0,
+  "domNodes": 760,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "ztna_overview",
+  "w": 390,
+  "theme": "light",
+  "ms": 4531,
+  "vw": 390,
+  "sw": 390,
+  "overflow": false,
+  "h1count": 1,
+  "h1": [
+   "SKANDA Zero Trust Network Access (ZTNA)"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 67,
+  "textNodes": 195,
+  "textUnder11px": 0,
+  "domNodes": 760,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "settings",
+  "w": 1440,
+  "theme": "light",
+  "ms": 5902,
+  "vw": 1440,
+  "sw": 1440,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Platform Settings & Administration",
+   "Enterprise SaaS & Subscription Hub"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 32,
+  "textNodes": 246,
+  "textUnder11px": 0,
+  "domNodes": 829,
+  "errors": [],
+  "axe": {
+   "counts": {
+    "critical": 0,
+    "serious": 3,
+    "moderate": 0,
+    "minor": 0
+   },
+   "rules": {
+    "color-contrast": 2,
+    "label-content-name-mismatch": 1
+   }
+  }
+ },
+ {
+  "route": "settings",
+  "w": 1280,
+  "theme": "light",
+  "ms": 4427,
+  "vw": 1280,
+  "sw": 1280,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Platform Settings & Administration",
+   "Enterprise SaaS & Subscription Hub"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 41,
+  "textNodes": 246,
+  "textUnder11px": 0,
+  "domNodes": 829,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "settings",
+  "w": 1024,
+  "theme": "light",
+  "ms": 4326,
+  "vw": 1024,
+  "sw": 1024,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Platform Settings & Administration",
+   "Enterprise SaaS & Subscription Hub"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 41,
+  "textNodes": 202,
+  "textUnder11px": 0,
+  "domNodes": 752,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "settings",
+  "w": 768,
+  "theme": "light",
+  "ms": 4255,
+  "vw": 768,
+  "sw": 768,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Platform Settings & Administration",
+   "Enterprise SaaS & Subscription Hub"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 55,
+  "textNodes": 202,
+  "textUnder11px": 0,
+  "domNodes": 752,
+  "errors": [],
+  "axe": null
+ },
+ {
+  "route": "settings",
+  "w": 390,
+  "theme": "light",
+  "ms": 4321,
+  "vw": 390,
+  "sw": 390,
+  "overflow": false,
+  "h1count": 2,
+  "h1": [
+   "Platform Settings & Administration",
+   "Enterprise SaaS & Subscription Hub"
+  ],
+  "headerOverlaps": 0,
+  "elementsBeyondViewport": 87,
+  "textNodes": 202,
+  "textUnder11px": 0,
+  "domNodes": 752,
+  "errors": [],
+  "axe": null
+ }
+]

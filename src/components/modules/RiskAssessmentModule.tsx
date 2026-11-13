@@ -237,7 +237,7 @@ export const RiskAssessmentModule: React.FC = () => {
       <div className="p-5 rounded-xl bg-white border border-slate-200 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center space-x-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-blue-700 px-2 py-0.5 rounded bg-blue-50 border border-blue-200">
+            <span className="text-xs font-bold uppercase tracking-wider text-blue-700 px-2 py-0.5 rounded bg-blue-50 border border-blue-200">
               ISO/IEC 27001:2022 Clause 6.1.2 & 6.1.3
             </span>
             <span className="text-xs text-slate-500 font-medium">Tenant: {currentTenant?.name}</span>
@@ -317,11 +317,11 @@ export const RiskAssessmentModule: React.FC = () => {
             <div>
               <div className="flex items-center gap-2">
                 <strong className="font-bold text-amber-900">SoA Sync Verifier Alert (ISO 27001 Cl. 6.1.3 d):</strong>
-                <span className="px-1.5 py-0.5 rounded bg-amber-200/80 text-amber-900 font-mono font-bold text-[10px]">
+                <span className="px-1.5 py-0.5 rounded bg-amber-200/80 text-amber-900 font-mono font-bold text-xs">
                   {soaVerifierReport.outdatedCount} Outdated Exclusion(s)
                 </span>
               </div>
-              <p className="text-amber-800 text-[11px] mt-0.5">
+              <p className="text-amber-800 text-xs mt-0.5">
                 New risks identified in this register have invalidated exclusion justifications for control(s):{' '}
                 <strong>{soaVerificationIssues.map(i => i.controlCode).join(', ')}</strong>.
               </p>
@@ -368,19 +368,19 @@ export const RiskAssessmentModule: React.FC = () => {
         <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-xs">
           <span className="text-xs text-slate-500 font-medium">Total Risks Identified</span>
           <div className="text-xl font-bold text-slate-900 mt-1">{tenantRisks.length} Risks</div>
-          <p className="text-[11px] text-slate-400 mt-0.5">Across all departments</p>
+          <p className="text-xs text-slate-400 mt-0.5">Across all departments</p>
         </div>
 
         <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-xs">
           <span className="text-xs text-slate-500 font-medium">Critical Inherent Risks (Score ≥ 15)</span>
           <div className="text-xl font-bold text-rose-600 mt-1">{criticalCount} Critical</div>
-          <p className="text-[11px] text-rose-500 mt-0.5">Requires Lead Auditor Escalation</p>
+          <p className="text-xs text-rose-500 mt-0.5">Requires Lead Auditor Escalation</p>
         </div>
 
         <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-xs">
           <span className="text-xs text-slate-500 font-medium">Active Treatment Plans</span>
           <div className="text-xl font-bold text-blue-600 mt-1">{mitigatedCount} Mitigations</div>
-          <p className="text-[11px] text-slate-400 mt-0.5">ISO 27001 controls assigned</p>
+          <p className="text-xs text-slate-400 mt-0.5">ISO 27001 controls assigned</p>
         </div>
 
         <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-xs">
@@ -389,7 +389,7 @@ export const RiskAssessmentModule: React.FC = () => {
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
             <span>Model Ready (Clause 6.1.3)</span>
           </div>
-          <p className="text-[11px] text-slate-400 mt-1">Live residual score projections</p>
+          <p className="text-xs text-slate-400 mt-1">Live residual score projections</p>
         </div>
       </div>
 
@@ -455,10 +455,10 @@ export const RiskAssessmentModule: React.FC = () => {
                 <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">
                   {risk.riskCode}
                 </span>
-                <span className="text-[11px] font-semibold text-slate-600 px-2 py-0.5 rounded bg-slate-100 border border-slate-200">
+                <span className="text-xs font-semibold text-slate-600 px-2 py-0.5 rounded bg-slate-100 border border-slate-200">
                   {risk.category}
                 </span>
-                <span className="text-[11px] text-slate-500 font-medium">
+                <span className="text-xs text-slate-500 font-medium">
                   Asset: <strong className="text-slate-700">{risk.linkedItem}</strong> ({risk.department})
                 </span>
               </div>
@@ -501,29 +501,29 @@ export const RiskAssessmentModule: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs pt-1">
               <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-500 text-[11px] font-medium">Inherent Risk</span>
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md border ${getScoreBadge(risk.inherentScore)}`}>
+                  <span className="text-slate-500 text-xs font-medium">Inherent Risk</span>
+                  <span className={`text-xs font-bold px-2 py-0.5 rounded-md border ${getScoreBadge(risk.inherentScore)}`}>
                     Score: {risk.inherentScore} (L{risk.likelihood} × I{risk.impact})
                   </span>
                 </div>
-                <div className="text-[11px] text-slate-700 mt-1">
+                <div className="text-xs text-slate-700 mt-1">
                   Treatment: <strong className="text-blue-700 font-semibold">{risk.treatmentOption}</strong>
                 </div>
               </div>
 
               <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-500 text-[11px] font-medium">Residual Risk</span>
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md border ${getScoreBadge(risk.residualScore)}`}>
+                  <span className="text-slate-500 text-xs font-medium">Residual Risk</span>
+                  <span className={`text-xs font-bold px-2 py-0.5 rounded-md border ${getScoreBadge(risk.residualScore)}`}>
                     Score: {risk.residualScore} (L{risk.residualLikelihood} × I{risk.residualImpact})
                   </span>
                 </div>
-                <div className="text-[11px] text-slate-700 mt-1 truncate">
+                <div className="text-xs text-slate-700 mt-1 truncate">
                   Controls: <span className="text-slate-600">{risk.mitigationControl}</span>
                 </div>
               </div>
 
-              <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 flex flex-col justify-between text-[11px]">
+              <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 flex flex-col justify-between text-xs">
                 <div className="text-slate-500">Risk Owner: <strong className="text-slate-800">{risk.treatmentOwner}</strong></div>
                 <div className="text-slate-500">Target Date: <strong className="text-slate-800">{risk.targetDate}</strong></div>
               </div>
@@ -735,10 +735,10 @@ export const RiskAssessmentModule: React.FC = () => {
                     <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
                     <span>SoA Exclusion Conflict Detected (ISO 27001 Cl. 6.1.3 d)</span>
                   </div>
-                  <p className="text-[11px] text-amber-800 leading-relaxed">
+                  <p className="text-xs text-amber-800 leading-relaxed">
                     Control <strong>{conflictingExcludedControls.map(c => `${c.controlCode} (${c.title})`).join(', ')}</strong> is currently marked <strong>EXCLUDED</strong> in your Statement of Applicability with justification: <em>"{conflictingExcludedControls[0].justification}"</em>.
                   </p>
-                  <p className="text-[11px] text-amber-900 font-semibold">
+                  <p className="text-xs text-amber-900 font-semibold">
                     Saving this risk will automatically flag this justification as outdated in the SoA Sync Verifier.
                   </p>
                 </div>

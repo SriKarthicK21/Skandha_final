@@ -381,7 +381,7 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
                     <h1 className="text-xl font-bold text-white tracking-tight">
                       Organizational Discovery & Documentation Studio
                     </h1>
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                    <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                       Phase 13.1 Active
                     </span>
                   </div>
@@ -414,35 +414,35 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
           {/* Canonical Metrics Bar */}
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 mt-6 pt-5 border-t border-slate-800/80">
             <div className="p-2.5 bg-slate-950/60 border border-slate-800/60 rounded-xl">
-              <div className="text-[10px] font-medium text-slate-400 uppercase">Departments</div>
+              <div className="text-xs font-medium text-slate-400 uppercase">Departments</div>
               <div className="text-lg font-bold text-white mt-0.5">{metrics.totalDepartmentsInScope}</div>
             </div>
             <div className="p-2.5 bg-slate-950/60 border border-slate-800/60 rounded-xl">
-              <div className="text-[10px] font-medium text-slate-400 uppercase">Processes</div>
+              <div className="text-xs font-medium text-slate-400 uppercase">Processes</div>
               <div className="text-lg font-bold text-white mt-0.5">{metrics.totalProcessesDiscovered}</div>
             </div>
             <div className="p-2.5 bg-slate-950/60 border border-slate-800/60 rounded-xl">
-              <div className="text-[10px] font-medium text-slate-400 uppercase">SME Coverage</div>
+              <div className="text-xs font-medium text-slate-400 uppercase">SME Coverage</div>
               <div className="text-lg font-bold text-indigo-400 mt-0.5">{metrics.smeCoveragePercentage}%</div>
             </div>
             <div className="p-2.5 bg-slate-950/60 border border-slate-800/60 rounded-xl">
-              <div className="text-[10px] font-medium text-slate-400 uppercase">Process Coverage</div>
+              <div className="text-xs font-medium text-slate-400 uppercase">Process Coverage</div>
               <div className="text-lg font-bold text-sky-400 mt-0.5">{metrics.processCoveragePercentage}%</div>
             </div>
             <div className="p-2.5 bg-slate-950/60 border border-slate-800/60 rounded-xl">
-              <div className="text-[10px] font-medium text-slate-400 uppercase">Control Coverage</div>
+              <div className="text-xs font-medium text-slate-400 uppercase">Control Coverage</div>
               <div className="text-lg font-bold text-teal-400 mt-0.5">{metrics.controlCoveragePercentage}%</div>
             </div>
             <div className="p-2.5 bg-slate-950/60 border border-slate-800/60 rounded-xl">
-              <div className="text-[10px] font-medium text-slate-400 uppercase">Evidence Coverage</div>
+              <div className="text-xs font-medium text-slate-400 uppercase">Evidence Coverage</div>
               <div className="text-lg font-bold text-emerald-400 mt-0.5">{metrics.evidenceCoveragePercentage}%</div>
             </div>
             <div className="p-2.5 bg-slate-950/60 border border-slate-800/60 rounded-xl">
-              <div className="text-[10px] font-medium text-slate-400 uppercase">Readiness Score</div>
+              <div className="text-xs font-medium text-slate-400 uppercase">Readiness Score</div>
               <div className="text-lg font-bold text-amber-400 mt-0.5">{metrics.overallDocumentationReadinessScore}/100</div>
             </div>
             <div className="p-2.5 bg-slate-950/60 border border-slate-800/60 rounded-xl">
-              <div className="text-[10px] font-medium text-slate-400 uppercase">Open Conflicts</div>
+              <div className="text-xs font-medium text-slate-400 uppercase">Open Conflicts</div>
               <div className="text-lg font-bold text-rose-400 mt-0.5">{metrics.openDiscoveryConflictsCount}</div>
             </div>
           </div>
@@ -477,12 +477,12 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
                 <Icon className="w-4 h-4" />
                 <span>{tab.label}</span>
                 {tab.count !== undefined && (
-                  <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${isActive ? 'bg-white/20 text-white' : 'bg-slate-800 text-slate-400'}`}>
+                  <span className={`text-xs px-1.5 py-0.2 rounded-full ${isActive ? 'bg-white/20 text-white' : 'bg-slate-800 text-slate-400'}`}>
                     {tab.count}
                   </span>
                 )}
                 {tab.badge && (
-                  <span className={`text-[9px] font-bold px-1.5 py-0.2 rounded-full uppercase ${
+                  <span className={`text-xs font-bold px-1.5 py-0.2 rounded-full uppercase ${
                     isActive ? 'bg-white/20 text-white' : 'bg-indigo-500/20 text-indigo-300'
                   }`}>
                     {tab.badge}
@@ -507,7 +507,7 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
                     Strict Architectural Principle: No Organizational Truth → No Authoritative Document
                   </p>
                 </div>
-                <span className="text-[10px] font-mono text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-lg border border-indigo-500/20">
+                <span className="text-xs font-mono text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-lg border border-indigo-500/20">
                   ISO 27001 / ISO 27701 Aligned
                 </span>
               </div>
@@ -524,9 +524,9 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
                   { step: '7. GOVERNANCE', desc: 'CISO Formal Approval', status: 'PENDING', color: 'purple' }
                 ].map((item, idx) => (
                   <div key={idx} className="p-3 bg-slate-950/80 border border-slate-800 rounded-xl space-y-1 relative">
-                    <div className="text-[11px] font-bold text-slate-200">{item.step}</div>
-                    <div className="text-[10px] text-slate-400">{item.desc}</div>
-                    <span className="inline-block text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">
+                    <div className="text-xs font-bold text-slate-200">{item.step}</div>
+                    <div className="text-xs text-slate-400">{item.desc}</div>
+                    <span className="inline-block text-xs font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">
                       {item.status}
                     </span>
                   </div>
@@ -617,7 +617,7 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
 
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs text-slate-300">
-                  <thead className="bg-slate-950/60 text-slate-400 font-semibold border-b border-slate-800 uppercase text-[10px]">
+                  <thead className="bg-slate-950/60 text-slate-400 font-semibold border-b border-slate-800 uppercase text-xs">
                     <tr>
                       <th className="py-3 px-4">Department</th>
                       <th className="py-3 px-4">Owner</th>
@@ -638,7 +638,7 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
                         </td>
                         <td className="py-3 px-4 text-slate-300">{d.ownerName}</td>
                         <td className="py-3 px-4">
-                          <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                          <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                             d.priority === 'CRITICAL' ? 'bg-rose-500/20 text-rose-300' :
                             d.priority === 'HIGH' ? 'bg-amber-500/20 text-amber-300' :
                             'bg-blue-500/20 text-blue-300'
@@ -647,7 +647,7 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
                           </span>
                         </td>
                         <td className="py-3 px-4">
-                          <span className="text-slate-300 font-mono text-[11px]">{d.status}</span>
+                          <span className="text-slate-300 font-mono text-xs">{d.status}</span>
                         </td>
                         <td className="py-3 px-4 text-sky-400 font-semibold">{d.processCoveragePercentage}%</td>
                         <td className="py-3 px-4 text-teal-400 font-semibold">{d.controlCoveragePercentage}%</td>
@@ -659,7 +659,7 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
                             onClick={() => {
                               setSelectedDept360(d);
                             }}
-                            className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-[11px] font-medium transition-colors"
+                            className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs font-medium transition-colors"
                           >
                             Inspect 360
                           </button>
@@ -725,7 +725,7 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
                       <div className="flex items-center space-x-2">
                         <Building2 className="w-4 h-4 text-indigo-400" />
                         <h3 className="text-sm font-bold text-white">{dept.departmentName}</h3>
-                        <span className={`px-2 py-0.5 rounded text-[9px] font-bold ${
+                        <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                           dept.priority === 'CRITICAL' ? 'bg-rose-500/20 text-rose-300' :
                           dept.priority === 'HIGH' ? 'bg-amber-500/20 text-amber-300' :
                           'bg-blue-500/20 text-blue-300'
@@ -738,7 +738,7 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
                       </p>
                     </div>
 
-                    <span className="text-[10px] font-mono px-2.5 py-1 rounded-md bg-slate-950 text-slate-300 border border-slate-800">
+                    <span className="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-950 text-slate-300 border border-slate-800">
                       {dept.status}
                     </span>
                   </div>
@@ -746,22 +746,22 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
                   {/* Coverage Progress Meters */}
                   <div className="grid grid-cols-3 gap-2 pt-1">
                     <div className="p-2.5 bg-slate-950/70 rounded-xl border border-slate-800/80">
-                      <div className="text-[9px] text-slate-400 uppercase font-medium">Process Cov.</div>
+                      <div className="text-xs text-slate-400 uppercase font-medium">Process Cov.</div>
                       <div className="text-sm font-bold text-sky-400 mt-0.5">{dept.processCoveragePercentage}%</div>
                     </div>
                     <div className="p-2.5 bg-slate-950/70 rounded-xl border border-slate-800/80">
-                      <div className="text-[9px] text-slate-400 uppercase font-medium">Control Cov.</div>
+                      <div className="text-xs text-slate-400 uppercase font-medium">Control Cov.</div>
                       <div className="text-sm font-bold text-teal-400 mt-0.5">{dept.controlCoveragePercentage}%</div>
                     </div>
                     <div className="p-2.5 bg-slate-950/70 rounded-xl border border-slate-800/80">
-                      <div className="text-[9px] text-slate-400 uppercase font-medium">Readiness</div>
+                      <div className="text-xs text-slate-400 uppercase font-medium">Readiness</div>
                       <div className="text-sm font-bold text-emerald-400 mt-0.5">{dept.documentationReadinessScore}/100</div>
                     </div>
                   </div>
 
                   {/* Discovered Processes List */}
                   <div className="space-y-1.5">
-                    <div className="text-[11px] font-semibold text-slate-300">In-Scope Processes:</div>
+                    <div className="text-xs font-semibold text-slate-300">In-Scope Processes:</div>
                     <div className="space-y-1">
                       {dept.processes.map(proc => (
                         <div
@@ -769,7 +769,7 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
                           className="p-2 bg-slate-950/40 rounded-lg flex items-center justify-between text-xs text-slate-300 border border-slate-800/40"
                         >
                           <span className="font-medium truncate pr-2">{proc.name}</span>
-                          <span className="text-[10px] font-bold text-indigo-400 font-mono">
+                          <span className="text-xs font-bold text-indigo-400 font-mono">
                             {proc.readiness}% Ready
                           </span>
                         </div>
@@ -779,7 +779,7 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
 
                   {/* Next Best Action & Actions Footer */}
                   <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between">
-                    <div className="text-[11px] text-amber-300 font-medium flex items-center space-x-1">
+                    <div className="text-xs text-amber-300 font-medium flex items-center space-x-1">
                       <Sparkles className="w-3.5 h-3.5" />
                       <span className="truncate max-w-[240px]">{dept.nextBestAction}</span>
                     </div>
@@ -873,10 +873,10 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
                   <div className="flex items-start justify-between">
                     <div className="space-y-1">
                       <div className="flex items-center space-x-2">
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 uppercase">
+                        <span className="text-xs font-bold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 uppercase">
                           {activeQuestionCategory} DISCOVERY
                         </span>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 uppercase">
+                        <span className="text-xs font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 uppercase">
                           MANDATORY
                         </span>
                       </div>
@@ -1011,7 +1011,7 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
 
                   <div className="space-y-3 text-xs">
                     <div>
-                      <div className="text-slate-400 uppercase text-[10px] font-semibold">Mapped Framework Requirements</div>
+                      <div className="text-slate-400 uppercase text-xs font-semibold">Mapped Framework Requirements</div>
                       <div className="flex flex-wrap gap-1.5 mt-1">
                         <span className="px-2 py-0.5 bg-indigo-500/20 text-indigo-300 rounded font-mono font-bold">
                           ISO 27001 A.5.15
@@ -1026,28 +1026,28 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
                     </div>
 
                     <div>
-                      <div className="text-slate-400 uppercase text-[10px] font-semibold">Discovered Systems & IdPs</div>
+                      <div className="text-slate-400 uppercase text-xs font-semibold">Discovered Systems & IdPs</div>
                       <div className="space-y-1 mt-1">
                         <div className="p-2 bg-slate-950 rounded-lg flex items-center justify-between text-slate-300">
                           <span className="font-medium">Keka HRMS</span>
-                          <span className="text-[10px] text-emerald-400 font-bold">Active Master</span>
+                          <span className="text-xs text-emerald-400 font-bold">Active Master</span>
                         </div>
                         <div className="p-2 bg-slate-950 rounded-lg flex items-center justify-between text-slate-300">
                           <span className="font-medium">Microsoft Entra ID</span>
-                          <span className="text-[10px] text-emerald-400 font-bold">IdP / MFA</span>
+                          <span className="text-xs text-emerald-400 font-bold">IdP / MFA</span>
                         </div>
                         <div className="p-2 bg-slate-950 rounded-lg flex items-center justify-between text-slate-300">
                           <span className="font-medium">ServiceNow ITSM</span>
-                          <span className="text-[10px] text-sky-400 font-bold">Ticketing</span>
+                          <span className="text-xs text-sky-400 font-bold">Ticketing</span>
                         </div>
                       </div>
                     </div>
 
                     <div>
-                      <div className="text-slate-400 uppercase text-[10px] font-semibold">Identified Process Risks</div>
+                      <div className="text-slate-400 uppercase text-xs font-semibold">Identified Process Risks</div>
                       <div className="p-2.5 bg-rose-950/30 border border-rose-800/30 rounded-lg text-rose-300 mt-1">
                         <div className="font-bold">RSK-IAM-001 (Privileged Access Creep)</div>
-                        <div className="text-[11px] text-slate-400 mt-0.5">
+                        <div className="text-xs text-slate-400 mt-0.5">
                           Risk of unauthorized access if default role permissions exceed minimum required duties.
                         </div>
                       </div>
@@ -1068,7 +1068,7 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
             <div className="p-5 bg-slate-900 border border-slate-800 rounded-2xl shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="space-y-1">
                 <div className="flex items-center space-x-2">
-                  <span className="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">
+                  <span className="text-xs font-bold uppercase px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">
                     Process Blueprint Authoritative Model
                   </span>
                   <span className="text-xs text-slate-400 font-mono">CODE: {blueprint.processId}</span>
@@ -1117,10 +1117,10 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-bold font-mono text-indigo-400">
+                        <span className="text-xs font-bold font-mono text-indigo-400">
                           {step.stepId}
                         </span>
-                        <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300">
+                        <span className="text-xs font-bold px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300">
                           {step.validationStatus}
                         </span>
                       </div>
@@ -1129,7 +1129,7 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
                         {step.activity}
                       </div>
 
-                      <div className="pt-2 border-t border-slate-800/80 space-y-1 text-[10px]">
+                      <div className="pt-2 border-t border-slate-800/80 space-y-1 text-xs">
                         <div className="text-slate-400">
                           Actor: <span className="text-slate-200 font-medium">{step.actor}</span>
                         </div>
@@ -1161,27 +1161,27 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
 
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs pt-2">
                   <div className="p-3 bg-slate-950 rounded-xl border border-slate-800/80 space-y-1">
-                    <div className="text-slate-400 uppercase text-[10px] font-semibold">Accountability (RACI)</div>
+                    <div className="text-slate-400 uppercase text-xs font-semibold">Accountability (RACI)</div>
                     <div className="text-slate-200 font-medium">Responsible: {selectedStep.responsibleRole}</div>
                     <div className="text-indigo-400 font-medium">Accountable: {selectedStep.accountableRole}</div>
                   </div>
 
                   <div className="p-3 bg-slate-950 rounded-xl border border-slate-800/80 space-y-1">
-                    <div className="text-slate-400 uppercase text-[10px] font-semibold">Application & Trigger</div>
+                    <div className="text-slate-400 uppercase text-xs font-semibold">Application & Trigger</div>
                     <div className="text-sky-300 font-medium">{selectedStep.application}</div>
-                    <div className="text-slate-400 text-[11px] truncate">Trigger: {selectedStep.inputTrigger}</div>
+                    <div className="text-slate-400 text-xs truncate">Trigger: {selectedStep.inputTrigger}</div>
                   </div>
 
                   <div className="p-3 bg-slate-950 rounded-xl border border-slate-800/80 space-y-1">
-                    <div className="text-slate-400 uppercase text-[10px] font-semibold">Control & Evidence</div>
+                    <div className="text-slate-400 uppercase text-xs font-semibold">Control & Evidence</div>
                     <div className="text-teal-300 font-mono font-bold">{selectedStep.mappedControlCode} (ISO 27001)</div>
-                    <div className="text-slate-400 text-[11px] truncate">Proof: {selectedStep.evidenceSource}</div>
+                    <div className="text-slate-400 text-xs truncate">Proof: {selectedStep.evidenceSource}</div>
                   </div>
 
                   <div className="p-3 bg-slate-950 rounded-xl border border-slate-800/80 space-y-1">
-                    <div className="text-slate-400 uppercase text-[10px] font-semibold">Risk & Exception Gate</div>
+                    <div className="text-slate-400 uppercase text-xs font-semibold">Risk & Exception Gate</div>
                     <div className="text-rose-300 font-medium truncate">{selectedStep.identifiedRisk}</div>
-                    <div className="text-amber-400 text-[11px]">Approval Required: {selectedStep.approvalRequired ? 'YES' : 'NO'}</div>
+                    <div className="text-amber-400 text-xs">Approval Required: {selectedStep.approvalRequired ? 'YES' : 'NO'}</div>
                   </div>
                 </div>
               </div>
@@ -1208,7 +1208,7 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
 
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs text-slate-300">
-                  <thead className="bg-slate-950/60 text-slate-400 font-semibold border-b border-slate-800 uppercase text-[10px]">
+                  <thead className="bg-slate-950/60 text-slate-400 font-semibold border-b border-slate-800 uppercase text-xs">
                     <tr>
                       <th className="py-3 px-4">Control Code</th>
                       <th className="py-3 px-4">Control Title</th>
@@ -1225,12 +1225,12 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
                       <td className="py-3 px-4 text-white font-medium">Access Control & Privileged IAM</td>
                       <td className="py-3 px-4 text-slate-300">David Miller (IAM Lead)</td>
                       <td className="py-3 px-4">
-                        <span className="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 rounded font-bold text-[10px]">
+                        <span className="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 rounded font-bold text-xs">
                           IMPLEMENTED
                         </span>
                       </td>
                       <td className="py-3 px-4 text-sky-300">Microsoft Entra ID, ServiceNow</td>
-                      <td className="py-3 px-4 text-slate-300 font-mono text-[11px]">Entra MFA Conditional Access Log</td>
+                      <td className="py-3 px-4 text-slate-300 font-mono text-xs">Entra MFA Conditional Access Log</td>
                       <td className="py-3 px-4 text-emerald-400 font-semibold">✓ Verified</td>
                     </tr>
                     <tr className="hover:bg-slate-800/40">
@@ -1238,12 +1238,12 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
                       <td className="py-3 px-4 text-white font-medium">Access Rights Deprovisioning Sync</td>
                       <td className="py-3 px-4 text-slate-300">Rachel Green (HR Lead)</td>
                       <td className="py-3 px-4">
-                        <span className="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 rounded font-bold text-[10px]">
+                        <span className="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 rounded font-bold text-xs">
                           IMPLEMENTED
                         </span>
                       </td>
                       <td className="py-3 px-4 text-sky-300">Keka HRMS, Entra ID</td>
-                      <td className="py-3 px-4 text-slate-300 font-mono text-[11px]">Keka Joiner/Leaver Audit Log</td>
+                      <td className="py-3 px-4 text-slate-300 font-mono text-xs">Keka Joiner/Leaver Audit Log</td>
                       <td className="py-3 px-4 text-emerald-400 font-semibold">✓ Verified</td>
                     </tr>
                     <tr className="hover:bg-slate-800/40">
@@ -1251,12 +1251,12 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
                       <td className="py-3 px-4 text-white font-medium">Privacy and Protection of PII</td>
                       <td className="py-3 px-4 text-slate-300">Harvey Specter (DPO)</td>
                       <td className="py-3 px-4">
-                        <span className="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 rounded font-bold text-[10px]">
+                        <span className="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 rounded font-bold text-xs">
                           IMPLEMENTED
                         </span>
                       </td>
                       <td className="py-3 px-4 text-sky-300">Keka HRMS Encrypted DB</td>
-                      <td className="py-3 px-4 text-slate-300 font-mono text-[11px]">DPDP Employee Consent Form</td>
+                      <td className="py-3 px-4 text-slate-300 font-mono text-xs">DPDP Employee Consent Form</td>
                       <td className="py-3 px-4 text-emerald-400 font-semibold">✓ Verified</td>
                     </tr>
                   </tbody>
@@ -1281,13 +1281,13 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
                   <div className="flex items-start justify-between">
                     <div>
                       <div className="text-xs font-bold text-white">ServiceNow Access Request & Approval Ticket</div>
-                      <div className="text-[11px] text-slate-400 font-mono">ID: EVIDSRC-SN-01 • Control: A.5.15</div>
+                      <div className="text-xs text-slate-400 font-mono">ID: EVIDSRC-SN-01 • Control: A.5.15</div>
                     </div>
-                    <span className="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 rounded text-[10px] font-bold">
+                    <span className="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 rounded text-xs font-bold">
                       AUTOMATED
                     </span>
                   </div>
-                  <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-300">
+                  <div className="grid grid-cols-2 gap-2 text-xs text-slate-300">
                     <div>Source: <span className="text-sky-300">ServiceNow ITSM</span></div>
                     <div>Owner: <span className="text-slate-200">IT Service Desk</span></div>
                     <div>Retention: <span className="text-emerald-300 font-mono">1,095 Days (3 Years)</span></div>
@@ -1299,13 +1299,13 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
                   <div className="flex items-start justify-between">
                     <div>
                       <div className="text-xs font-bold text-white">Microsoft Entra ID User Provisioning & MFA Log</div>
-                      <div className="text-[11px] text-slate-400 font-mono">ID: EVIDSRC-ENTRA-02 • Control: A.5.15</div>
+                      <div className="text-xs text-slate-400 font-mono">ID: EVIDSRC-ENTRA-02 • Control: A.5.15</div>
                     </div>
-                    <span className="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 rounded text-[10px] font-bold">
+                    <span className="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 rounded text-xs font-bold">
                       LIVE STREAM
                     </span>
                   </div>
-                  <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-300">
+                  <div className="grid grid-cols-2 gap-2 text-xs text-slate-300">
                     <div>Source: <span className="text-sky-300">Microsoft Entra ID</span></div>
                     <div>Owner: <span className="text-slate-200">IAM Lead</span></div>
                     <div>Retention: <span className="text-emerald-300 font-mono">365 Days</span></div>
@@ -1344,33 +1344,33 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
                 <div key={conf.id} className="p-5 bg-slate-950 border border-rose-900/40 rounded-xl space-y-4">
                   <div className="flex items-start justify-between">
                     <div>
-                      <span className="text-[10px] font-mono font-bold text-rose-400 uppercase">
+                      <span className="text-xs font-mono font-bold text-rose-400 uppercase">
                         {conf.id} • SEVERITY: {conf.severity}
                       </span>
                       <h4 className="text-sm font-bold text-white mt-0.5">{conf.title}</h4>
                     </div>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300">
+                    <span className="px-2 py-0.5 rounded text-xs font-bold bg-amber-500/20 text-amber-300">
                       {conf.status}
                     </span>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                     <div className="p-3 bg-slate-900/80 rounded-lg border border-slate-800 space-y-1">
-                      <div className="text-slate-400 uppercase text-[10px] font-semibold flex items-center space-x-1 text-indigo-300">
+                      <div className="text-slate-400 uppercase text-xs font-semibold flex items-center space-x-1 text-indigo-300">
                         <MessageSquare className="w-3 h-3" />
                         <span>Source A: SME Interview Claim</span>
                       </div>
                       <div className="text-slate-200 font-medium">{conf.claimA.claim}</div>
-                      <div className="text-slate-400 text-[10px]">Actor: {conf.claimA.actor}</div>
+                      <div className="text-slate-400 text-xs">Actor: {conf.claimA.actor}</div>
                     </div>
 
                     <div className="p-3 bg-slate-900/80 rounded-lg border border-slate-800 space-y-1">
-                      <div className="text-slate-400 uppercase text-[10px] font-semibold flex items-center space-x-1 text-rose-300">
+                      <div className="text-slate-400 uppercase text-xs font-semibold flex items-center space-x-1 text-rose-300">
                         <Server className="w-3 h-3" />
                         <span>Source B: Cloud Telemetry Fact</span>
                       </div>
                       <div className="text-slate-200 font-medium">{conf.claimB.claim}</div>
-                      <div className="text-slate-400 text-[10px]">Actor: {conf.claimB.actor}</div>
+                      <div className="text-slate-400 text-xs">Actor: {conf.claimB.actor}</div>
                     </div>
                   </div>
 
@@ -1406,7 +1406,7 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
                     <button
                       key={cat}
                       onClick={() => setSelectedGapCategory(cat)}
-                      className={`px-2.5 py-1 rounded text-[11px] font-semibold transition-all ${
+                      className={`px-2.5 py-1 rounded text-xs font-semibold transition-all ${
                         selectedGapCategory === cat
                           ? 'bg-indigo-600 text-white'
                           : 'bg-slate-800 text-slate-400 hover:text-slate-200'
@@ -1426,12 +1426,12 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
                       <div className="flex items-start justify-between">
                         <div className="flex items-center space-x-2">
                           <span className="font-mono font-bold text-indigo-400">{gap.id}</span>
-                          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-300">
+                          <span className="px-2 py-0.5 rounded text-xs font-bold bg-slate-800 text-slate-300">
                             {gap.category}
                           </span>
                           <span className="font-semibold text-white">{gap.department}</span>
                         </div>
-                        <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                        <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                           gap.riskSeverity === 'CRITICAL' ? 'bg-rose-500/20 text-rose-300' :
                           gap.riskSeverity === 'HIGH' ? 'bg-amber-500/20 text-amber-300' :
                           'bg-blue-500/20 text-blue-300'
@@ -1442,7 +1442,7 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
 
                       <p className="text-slate-300">{gap.description}</p>
                       
-                      <div className="p-2.5 bg-slate-900/60 rounded-lg border border-slate-800/80 text-[11px] flex items-start space-x-2 text-indigo-300">
+                      <div className="p-2.5 bg-slate-900/60 rounded-lg border border-slate-800/80 text-xs flex items-start space-x-2 text-indigo-300">
                         <Sparkles className="w-3.5 h-3.5 shrink-0 mt-0.5" />
                         <div><span className="font-bold">Remediation: </span>{gap.recommendedRemediation}</div>
                       </div>
@@ -1463,7 +1463,7 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div className="space-y-1">
                   <div className="flex items-center space-x-2">
-                    <span className="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                    <span className="text-xs font-bold uppercase px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                       Gated Authoritative Generation
                     </span>
                     <span className="text-xs text-slate-400 font-mono">READINESS SCORE: {readinessScore}/100</span>
@@ -1500,10 +1500,10 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
 
               {/* 12-Factor Readiness Checklist Bar */}
               <div className="p-4 bg-slate-950 rounded-xl border border-slate-800/80 space-y-2">
-                <div className="text-[11px] font-bold text-slate-300 uppercase tracking-wider">
+                <div className="text-xs font-bold text-slate-300 uppercase tracking-wider">
                   Documentation Readiness Gate (Score: {readinessScore}/100 — {readinessTier})
                 </div>
-                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2 text-[11px]">
+                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2 text-xs">
                   <div className="flex items-center space-x-1.5 text-emerald-400">
                     <Check className="w-3.5 h-3.5" /> <span>Process Owner Verified</span>
                   </div>
@@ -1535,11 +1535,11 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
                     <div className="flex items-center space-x-2">
                       <span className="text-xs font-mono font-bold text-indigo-400">{generatedDoc.code}</span>
                       <span className="text-xs text-slate-400 font-mono">v{generatedDoc.version}</span>
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-300">
+                      <span className="px-2 py-0.5 rounded text-xs font-bold bg-indigo-500/20 text-indigo-300">
                         {generatedDoc.lifecycleStatus}
                       </span>
                       {generatedDoc.impactedByChange && (
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300">
+                        <span className="px-2 py-0.5 rounded text-xs font-bold bg-rose-500/20 text-rose-300">
                           IMPACTED BY CHANGE
                         </span>
                       )}
@@ -1576,7 +1576,7 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
                     <h3 className="text-sm font-bold text-white">1. Purpose & Organizational Scope</h3>
                     <button
                       onClick={() => setSelectedProvenanceSection(generatedDoc.provenance[0])}
-                      className="px-2.5 py-1 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 rounded-lg text-[11px] font-semibold flex items-center space-x-1"
+                      className="px-2.5 py-1 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 rounded-lg text-xs font-semibold flex items-center space-x-1"
                     >
                       <Fingerprint className="w-3.5 h-3.5" />
                       <span>VIEW SOURCE</span>
@@ -1592,7 +1592,7 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
                     <h3 className="text-sm font-bold text-white">2. RACI Responsibilities & Accountable Owners</h3>
                     <button
                       onClick={() => setSelectedProvenanceSection(generatedDoc.provenance[1])}
-                      className="px-2.5 py-1 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 rounded-lg text-[11px] font-semibold flex items-center space-x-1"
+                      className="px-2.5 py-1 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 rounded-lg text-xs font-semibold flex items-center space-x-1"
                     >
                       <Fingerprint className="w-3.5 h-3.5" />
                       <span>VIEW SOURCE</span>
@@ -1614,7 +1614,7 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
                     <h3 className="text-sm font-bold text-white">3. Step-by-Step Execution Workflow</h3>
                     <button
                       onClick={() => setSelectedProvenanceSection(generatedDoc.provenance[2])}
-                      className="px-2.5 py-1 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 rounded-lg text-[11px] font-semibold flex items-center space-x-1"
+                      className="px-2.5 py-1 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 rounded-lg text-xs font-semibold flex items-center space-x-1"
                     >
                       <Fingerprint className="w-3.5 h-3.5" />
                       <span>VIEW SOURCE</span>
@@ -1623,12 +1623,12 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
                   <div className="space-y-2">
                     {generatedDoc.content.requirementsOrSteps.map(step => (
                       <div key={step.stepNumber} className="p-3 bg-slate-950 rounded-xl border border-slate-800 text-xs space-y-1">
-                        <div className="flex items-center justify-between text-[11px]">
+                        <div className="flex items-center justify-between text-xs">
                           <span className="font-bold text-indigo-400">Step {step.stepNumber}: {step.actor}</span>
                           <span className="text-sky-300 font-medium">{step.system}</span>
                         </div>
                         <div className="text-slate-200">{step.action}</div>
-                        <div className="text-slate-400 text-[11px]">Output: {step.expectedOutput} • Proof: {step.evidenceProduced}</div>
+                        <div className="text-slate-400 text-xs">Output: {step.expectedOutput} • Proof: {step.evidenceProduced}</div>
                       </div>
                     ))}
                   </div>
@@ -1640,7 +1640,7 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
                     <h3 className="text-sm font-bold text-white">4. Control Implementations & Auditable Proof</h3>
                     <button
                       onClick={() => setSelectedProvenanceSection(generatedDoc.provenance[3])}
-                      className="px-2.5 py-1 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 rounded-lg text-[11px] font-semibold flex items-center space-x-1"
+                      className="px-2.5 py-1 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 rounded-lg text-xs font-semibold flex items-center space-x-1"
                     >
                       <Fingerprint className="w-3.5 h-3.5" />
                       <span>VIEW SOURCE</span>
@@ -1657,7 +1657,7 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
                 </div>
 
                 {/* Footer Cryptographic Hash */}
-                <div className="pt-4 border-t border-slate-800 text-[11px] text-slate-500 font-mono flex items-center justify-between">
+                <div className="pt-4 border-t border-slate-800 text-xs text-slate-500 font-mono flex items-center justify-between">
                   <span>SHA256: {generatedDoc.sha256Digest}</span>
                   <span>WORM Audit Trail Immutable</span>
                 </div>
@@ -1704,11 +1704,11 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
                   <p className="text-xs text-slate-300">{impactReport.description}</p>
                   
                   <div className="space-y-1.5 pt-2">
-                    <div className="text-[11px] font-semibold text-slate-300 uppercase">Impacted Authoritative Documents:</div>
+                    <div className="text-xs font-semibold text-slate-300 uppercase">Impacted Authoritative Documents:</div>
                     {impactReport.impactedDocs.map((docTitle, idx) => (
                       <div key={idx} className="p-2.5 bg-slate-900 rounded-lg border border-slate-800 flex items-center justify-between text-xs">
                         <span className="text-white font-medium">{docTitle}</span>
-                        <span className="text-[10px] font-bold text-amber-300">Requires Delta Review</span>
+                        <span className="text-xs font-bold text-amber-300">Requires Delta Review</span>
                       </div>
                     ))}
                   </div>
@@ -1744,23 +1744,23 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
 
             <div className="space-y-3 text-xs">
               <div>
-                <div className="text-slate-400 uppercase text-[10px] font-semibold">Document Section</div>
+                <div className="text-slate-400 uppercase text-xs font-semibold">Document Section</div>
                 <div className="text-white font-bold text-sm">{selectedProvenanceSection.title}</div>
               </div>
 
               <div>
-                <div className="text-slate-400 uppercase text-[10px] font-semibold">Source Classification</div>
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-300 font-mono">
+                <div className="text-slate-400 uppercase text-xs font-semibold">Source Classification</div>
+                <span className="px-2 py-0.5 rounded text-xs font-bold bg-indigo-500/20 text-indigo-300 font-mono">
                   {selectedProvenanceSection.sourceType}
                 </span>
               </div>
 
               <div>
-                <div className="text-slate-400 uppercase text-[10px] font-semibold">Lineage References</div>
+                <div className="text-slate-400 uppercase text-xs font-semibold">Lineage References</div>
                 <div className="space-y-1.5 mt-1">
                   {selectedProvenanceSection.sourceReferences.map((ref, i) => (
                     <div key={i} className="p-2.5 bg-slate-950 rounded-lg border border-slate-800 space-y-0.5">
-                      <div className="text-indigo-300 font-bold font-mono text-[11px]">{ref.type}: {ref.id}</div>
+                      <div className="text-indigo-300 font-bold font-mono text-xs">{ref.type}: {ref.id}</div>
                       <div className="text-slate-300">{ref.description}</div>
                     </div>
                   ))}
@@ -1823,13 +1823,13 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
               </p>
 
               <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1">
-                <div className="text-slate-400 text-[10px] uppercase font-semibold">Approver Details</div>
+                <div className="text-slate-400 text-xs uppercase font-semibold">Approver Details</div>
                 <div>Role: <span className="text-white font-bold">{currentRole.toUpperCase()}</span></div>
                 <div>Email: <span className="text-indigo-400 font-mono">{currentUser?.email || 'ciso@acmefintech.io'}</span></div>
               </div>
 
               <div className="space-y-1">
-                <label className="text-slate-400 text-[10px] uppercase font-semibold">Approval Rationale / Comment:</label>
+                <label className="text-slate-400 text-xs uppercase font-semibold">Approval Rationale / Comment:</label>
                 <input
                   type="text"
                   value={approvalComment}
@@ -1845,7 +1845,7 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
                   onChange={e => setApprovalConfirmedCheck(e.target.checked)}
                   className="mt-0.5 rounded bg-slate-950 border-slate-800 text-emerald-500 focus:ring-emerald-500"
                 />
-                <span className="text-[11px] text-slate-300 leading-snug">
+                <span className="text-xs text-slate-300 leading-snug">
                   I explicitly confirm that I have reviewed this document and verified its underlying interview, process blueprint, and evidence provenance. I approve this document for publication.
                 </span>
               </label>
@@ -1892,25 +1892,25 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
             <div className="space-y-4 text-xs">
               <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
                 <div className="p-3 bg-slate-950 rounded-xl border border-slate-800">
-                  <div className="text-[10px] text-slate-400 uppercase">Owner</div>
+                  <div className="text-xs text-slate-400 uppercase">Owner</div>
                   <div className="text-white font-bold mt-0.5">{selectedDept360.ownerName}</div>
                 </div>
                 <div className="p-3 bg-slate-950 rounded-xl border border-slate-800">
-                  <div className="text-[10px] text-slate-400 uppercase">Priority</div>
+                  <div className="text-xs text-slate-400 uppercase">Priority</div>
                   <div className="text-indigo-400 font-bold mt-0.5">{selectedDept360.priority}</div>
                 </div>
                 <div className="p-3 bg-slate-950 rounded-xl border border-slate-800">
-                  <div className="text-[10px] text-slate-400 uppercase">Readiness</div>
+                  <div className="text-xs text-slate-400 uppercase">Readiness</div>
                   <div className="text-emerald-400 font-bold mt-0.5">{selectedDept360.documentationReadinessScore}/100</div>
                 </div>
                 <div className="p-3 bg-slate-950 rounded-xl border border-slate-800">
-                  <div className="text-[10px] text-slate-400 uppercase">Processes</div>
+                  <div className="text-xs text-slate-400 uppercase">Processes</div>
                   <div className="text-sky-400 font-bold mt-0.5">{selectedDept360.processesCount}</div>
                 </div>
               </div>
 
               <div>
-                <div className="text-slate-400 uppercase text-[10px] font-semibold mb-1">Applicable Frameworks & Controls</div>
+                <div className="text-slate-400 uppercase text-xs font-semibold mb-1">Applicable Frameworks & Controls</div>
                 <div className="flex flex-wrap gap-1.5">
                   {selectedDept360.applicableFrameworks.map(f => (
                     <span key={f} className="px-2 py-0.5 bg-indigo-500/20 text-indigo-300 rounded font-bold">
@@ -1926,12 +1926,12 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
               </div>
 
               <div>
-                <div className="text-slate-400 uppercase text-[10px] font-semibold mb-1">Assigned SMEs</div>
+                <div className="text-slate-400 uppercase text-xs font-semibold mb-1">Assigned SMEs</div>
                 <div className="space-y-1">
                   {selectedDept360.smes.map((sme, idx) => (
                     <div key={idx} className="p-2.5 bg-slate-950 rounded-lg flex items-center justify-between text-slate-300">
                       <span className="font-medium text-white">{sme.name} ({sme.role})</span>
-                      <span className="text-indigo-400 font-mono text-[11px]">{sme.email}</span>
+                      <span className="text-indigo-400 font-mono text-xs">{sme.email}</span>
                     </div>
                   ))}
                 </div>

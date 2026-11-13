@@ -156,7 +156,7 @@ LEAD AUDITOR ATTESTATION:
                 <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-slate-800 text-sky-400">
                   {meeting.meetingCode}
                 </span>
-                <span className="text-[10px] uppercase font-bold tracking-wider text-emerald-400 bg-emerald-950/80 border border-emerald-800/60 px-2 py-0.5 rounded">
+                <span className="text-xs uppercase font-bold tracking-wider text-emerald-400 bg-emerald-950/80 border border-emerald-800/60 px-2 py-0.5 rounded">
                   ISO Audit Working Paper
                 </span>
               </div>
@@ -196,34 +196,34 @@ LEAD AUDITOR ATTESTATION:
           <div className="p-5 rounded-xl bg-slate-950 border border-slate-800 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-800 pb-4 gap-2">
               <div>
-                <span className="text-[10px] font-mono tracking-widest uppercase text-slate-400 font-bold">
+                <span className="text-xs font-mono tracking-widest uppercase text-slate-400 font-bold">
                   Document Classification: CONFIDENTIAL / ISO 27001 CLAUSE 7.5
                 </span>
                 <h1 className="text-lg font-black text-white mt-1">{meeting.title}</h1>
                 <p className="text-xs text-sky-400 font-medium">{meeting.projectName}</p>
               </div>
               <div className="text-right sm:shrink-0 font-mono text-xs">
-                <div className="text-slate-400 text-[10px] uppercase font-bold">Audit Ref Code</div>
+                <div className="text-slate-400 text-xs uppercase font-bold">Audit Ref Code</div>
                 <div className="text-white font-bold text-sm">{meeting.meetingCode}</div>
-                <div className="text-emerald-400 text-[11px] font-semibold">{meeting.status}</div>
+                <div className="text-emerald-400 text-xs font-semibold">{meeting.status}</div>
               </div>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
               <div>
-                <span className="text-[10px] uppercase font-bold text-slate-500 block">Interview Date</span>
+                <span className="text-xs uppercase font-bold text-slate-500 block">Interview Date</span>
                 <span className="font-medium text-white">{meeting.scheduledDate} ({meeting.scheduledTime})</span>
               </div>
               <div>
-                <span className="text-[10px] uppercase font-bold text-slate-500 block">Duration</span>
+                <span className="text-xs uppercase font-bold text-slate-500 block">Duration</span>
                 <span className="font-medium text-white">{meeting.durationMinutes} Minutes</span>
               </div>
               <div>
-                <span className="text-[10px] uppercase font-bold text-slate-500 block">Implementation Phase</span>
+                <span className="text-xs uppercase font-bold text-slate-500 block">Implementation Phase</span>
                 <span className="font-medium text-indigo-300">{meeting.isoProjectMapping.projectPhase}</span>
               </div>
               <div>
-                <span className="text-[10px] uppercase font-bold text-slate-500 block">Lead Interviewer</span>
+                <span className="text-xs uppercase font-bold text-slate-500 block">Lead Interviewer</span>
                 <span className="font-medium text-white">{meeting.interviewer.name}</span>
               </div>
             </div>
@@ -256,7 +256,7 @@ LEAD AUDITOR ATTESTATION:
               </div>
               <div className="flex flex-wrap gap-1.5 pt-2">
                 {meeting.frameworks.map(fw => (
-                  <span key={fw} className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-sky-300 border border-slate-700">
+                  <span key={fw} className="text-xs font-bold px-2 py-0.5 rounded bg-slate-800 text-sky-300 border border-slate-700">
                     {fw}
                   </span>
                 ))}
@@ -271,27 +271,27 @@ LEAD AUDITOR ATTESTATION:
                 <Layers className="w-4 h-4" />
                 <span>ISO Implementation Project Mapping Specifications</span>
               </div>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800">
+              <span className="text-xs font-mono px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800">
                 {meeting.isoProjectMapping.targetMilestone}
               </span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs pt-1">
               <div>
-                <span className="text-slate-500 block text-[10px] uppercase font-bold">Mapped ISO Clauses</span>
+                <span className="text-slate-500 block text-xs uppercase font-bold">Mapped ISO Clauses</span>
                 <div className="flex flex-wrap gap-1 mt-1">
                   {meeting.isoProjectMapping.mappedClauses.map(clause => (
-                    <span key={clause} className="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-800 text-sky-300 font-semibold">
+                    <span key={clause} className="font-mono text-xs px-2 py-0.5 rounded bg-slate-800 text-sky-300 font-semibold">
                       {clause}
                     </span>
                   ))}
                 </div>
               </div>
               <div>
-                <span className="text-slate-500 block text-[10px] uppercase font-bold">Mapped Annex A Security Controls</span>
+                <span className="text-slate-500 block text-xs uppercase font-bold">Mapped Annex A Security Controls</span>
                 <div className="flex flex-wrap gap-1 mt-1">
                   {meeting.isoProjectMapping.mappedAnnexAControls.map(ctrl => (
-                    <span key={ctrl} className="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-800 text-emerald-300 font-semibold">
+                    <span key={ctrl} className="font-mono text-xs px-2 py-0.5 rounded bg-slate-800 text-emerald-300 font-semibold">
                       {ctrl}
                     </span>
                   ))}
@@ -300,7 +300,7 @@ LEAD AUDITOR ATTESTATION:
             </div>
 
             <div className="pt-2 border-t border-slate-800 text-xs">
-              <span className="text-slate-500 block text-[10px] uppercase font-bold">Expected Deliverable Output</span>
+              <span className="text-slate-500 block text-xs uppercase font-bold">Expected Deliverable Output</span>
               <span className="text-white font-medium">{meeting.isoProjectMapping.deliverableOutput}</span>
             </div>
           </div>
@@ -324,7 +324,7 @@ LEAD AUDITOR ATTESTATION:
                     <Sparkles className="w-4 h-4" />
                     <span>AI-Suggested Scope Checklist (3 Critical Discussion Areas)</span>
                   </div>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800">
+                  <span className="text-xs font-mono px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800">
                     {meeting.primaryFramework}
                   </span>
                 </div>
@@ -337,18 +337,18 @@ LEAD AUDITOR ATTESTATION:
                     >
                       <div className="space-y-1">
                         <div className="flex items-center justify-between gap-1">
-                          <span className="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-slate-800 text-indigo-300">
+                          <span className="text-xs font-mono font-bold px-1.5 py-0.2 rounded bg-slate-800 text-indigo-300">
                             #{idx + 1}
                           </span>
-                          <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-sky-950 text-sky-300">
+                          <span className="text-xs font-mono px-1.5 py-0.2 rounded bg-sky-950 text-sky-300">
                             {area.mappedControlOrClause}
                           </span>
                         </div>
-                        <h4 className="text-[11px] font-bold text-white leading-snug">{area.topic}</h4>
-                        <p className="text-[10px] text-slate-300 leading-relaxed">{area.rationale}</p>
+                        <h4 className="text-xs font-bold text-white leading-snug">{area.topic}</h4>
+                        <p className="text-xs text-slate-300 leading-relaxed">{area.rationale}</p>
                       </div>
                       {area.suggestedQuestions && area.suggestedQuestions.length > 0 && (
-                        <div className="pt-1.5 border-t border-slate-800/80 text-[10px] text-slate-400">
+                        <div className="pt-1.5 border-t border-slate-800/80 text-xs text-slate-400">
                           <span className="text-indigo-300 block font-semibold">Audit Probe:</span>
                           <span className="italic text-slate-300">"{area.suggestedQuestions[0]}"</span>
                         </div>
@@ -367,7 +367,7 @@ LEAD AUDITOR ATTESTATION:
                 <Clock className="w-4 h-4 text-indigo-400" />
                 <span>ISO 19011:2018 Clause 6.4 Structured Audit Agenda ({agenda.totalDurationMinutes}m)</span>
               </div>
-              <span className="text-[10px] font-mono text-slate-400">
+              <span className="text-xs font-mono text-slate-400">
                 Baseline: {agenda.leadAuditorStandardProtocol}
               </span>
             </div>
@@ -380,12 +380,12 @@ LEAD AUDITOR ATTESTATION:
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                     <div className="flex items-center space-x-2">
-                      <span className="px-1.5 py-0.5 rounded bg-indigo-950 border border-indigo-700/60 text-indigo-300 font-bold text-[10px] font-mono">
+                      <span className="px-1.5 py-0.5 rounded bg-indigo-950 border border-indigo-700/60 text-indigo-300 font-bold text-xs font-mono">
                         {item.phaseLabel}
                       </span>
                       <span className="font-bold text-white text-xs">{item.title}</span>
                     </div>
-                    <div className="flex items-center space-x-2 text-[10px]">
+                    <div className="flex items-center space-x-2 text-xs">
                       <span className="font-mono text-indigo-300 bg-indigo-950/80 px-2 py-0.5 rounded border border-indigo-800">
                         {item.timeOffsetMinutes}m - {item.timeOffsetMinutes + item.durationMinutes}m ({item.durationMinutes}m)
                       </span>
@@ -400,7 +400,7 @@ LEAD AUDITOR ATTESTATION:
                     {item.isoAuditPoints.map((pt, pIdx) => (
                       <span
                         key={pIdx}
-                        className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-sky-300"
+                        className="text-xs font-mono px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-sky-300"
                       >
                         ✓ {pt}
                       </span>
@@ -408,7 +408,7 @@ LEAD AUDITOR ATTESTATION:
                   </div>
 
                   {/* Checkpoints & Evidence */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 border-t border-slate-800/60 text-[10px]">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 border-t border-slate-800/60 text-xs">
                     <div>
                       <span className="font-bold text-slate-400 block mb-0.5">Key Checkpoints:</span>
                       <ul className="space-y-0.5 text-slate-300 list-disc list-inside">
@@ -444,61 +444,61 @@ LEAD AUDITOR ATTESTATION:
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
               <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
-                <span className="text-[10px] text-slate-400 block font-bold">A/V Recording</span>
+                <span className="text-xs text-slate-400 block font-bold">A/V Recording</span>
                 <span className="text-emerald-400 font-bold flex items-center space-x-1 mt-0.5">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>Consented</span>
                 </span>
                 {meeting.consents.recordingConsentTimestamp && (
-                  <span className="text-[9px] font-mono text-slate-400 block mt-1 truncate">
+                  <span className="text-xs font-mono text-slate-400 block mt-1 truncate">
                     {meeting.consents.recordingConsentTimestamp.split('T')[1]?.slice(0, 8) || meeting.consents.recordingConsentTimestamp}
                   </span>
                 )}
               </div>
               <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
-                <span className="text-[10px] text-slate-400 block font-bold">AI Transcription</span>
+                <span className="text-xs text-slate-400 block font-bold">AI Transcription</span>
                 <span className="text-emerald-400 font-bold flex items-center space-x-1 mt-0.5">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>Authorized</span>
                 </span>
                 {meeting.consents.transcriptConsentTimestamp && (
-                  <span className="text-[9px] font-mono text-slate-400 block mt-1 truncate">
+                  <span className="text-xs font-mono text-slate-400 block mt-1 truncate">
                     {meeting.consents.transcriptConsentTimestamp.split('T')[1]?.slice(0, 8) || meeting.consents.transcriptConsentTimestamp}
                   </span>
                 )}
               </div>
               <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
-                <span className="text-[10px] text-slate-400 block font-bold">NDA & Cl. 7.5</span>
+                <span className="text-xs text-slate-400 block font-bold">NDA & Cl. 7.5</span>
                 <span className="text-emerald-400 font-bold flex items-center space-x-1 mt-0.5">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>Ratified</span>
                 </span>
                 {meeting.consents.confidentialityConsentTimestamp && (
-                  <span className="text-[9px] font-mono text-slate-400 block mt-1 truncate">
+                  <span className="text-xs font-mono text-slate-400 block mt-1 truncate">
                     {meeting.consents.confidentialityConsentTimestamp.split('T')[1]?.slice(0, 8) || meeting.consents.confidentialityConsentTimestamp}
                   </span>
                 )}
               </div>
               <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
-                <span className="text-[10px] text-slate-400 block font-bold">Auditor Sampling</span>
+                <span className="text-xs text-slate-400 block font-bold">Auditor Sampling</span>
                 <span className="text-emerald-400 font-bold flex items-center space-x-1 mt-0.5">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>Permitted</span>
                 </span>
                 {meeting.consents.auditorAccessConsentTimestamp && (
-                  <span className="text-[9px] font-mono text-slate-400 block mt-1 truncate">
+                  <span className="text-xs font-mono text-slate-400 block mt-1 truncate">
                     {meeting.consents.auditorAccessConsentTimestamp.split('T')[1]?.slice(0, 8) || meeting.consents.auditorAccessConsentTimestamp}
                   </span>
                 )}
               </div>
             </div>
 
-            <div className="p-3 rounded-lg bg-slate-900 border border-slate-800 space-y-1 font-mono text-[11px]">
+            <div className="p-3 rounded-lg bg-slate-900 border border-slate-800 space-y-1 font-mono text-xs">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between text-slate-400">
                 <span>Signer: <strong className="text-white">{meeting.consents.consentSignerName}</strong> ({meeting.consents.consentSignerEmail})</span>
                 <span>Timestamp: {meeting.consents.consentSignedAt}</span>
               </div>
-              <div className="text-slate-500 text-[10px] truncate">
+              <div className="text-slate-500 text-xs truncate">
                 SHA-256 Digital Verification Hash: <span className="text-sky-400">{meeting.consents.consentIntegrityHash}</span>
               </div>
             </div>
@@ -516,13 +516,13 @@ LEAD AUDITOR ATTESTATION:
                 <div key={q.id} className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
                   <div className="flex items-start justify-between gap-3">
                     <div className="space-y-1">
-                      <span className="text-[10px] font-mono font-bold text-sky-400 px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800">
+                      <span className="text-xs font-mono font-bold text-sky-400 px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800">
                         {q.mappedClauseOrControl}
                       </span>
                       <p className="text-xs font-bold text-white pt-1">{idx + 1}. {q.question}</p>
                     </div>
                     <span
-                      className={`text-[10px] font-bold px-2 py-0.5 rounded shrink-0 border ${
+                      className={`text-xs font-bold px-2 py-0.5 rounded shrink-0 border ${
                         q.complianceFinding === 'Conforming'
                           ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                           : q.complianceFinding === 'Observation'
@@ -537,7 +537,7 @@ LEAD AUDITOR ATTESTATION:
                   </div>
 
                   <div className="p-3 rounded-lg bg-slate-900/90 border border-slate-800/80 text-xs text-slate-300">
-                    <span className="text-[10px] uppercase font-bold text-slate-500 block mb-0.5">Stakeholder Testimony & Notes:</span>
+                    <span className="text-xs uppercase font-bold text-slate-500 block mb-0.5">Stakeholder Testimony & Notes:</span>
                     <p className="leading-relaxed">{q.responseNotes || 'Detailed walkthrough completed without deviations.'}</p>
                   </div>
                 </div>
@@ -558,17 +558,17 @@ LEAD AUDITOR ATTESTATION:
           {/* Formal Audit Sign-Off Box */}
           <div className="pt-4 border-t border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-              <span className="text-[10px] uppercase font-bold text-slate-500 block">Lead ISO Implementer / Auditor</span>
+              <span className="text-xs uppercase font-bold text-slate-500 block">Lead ISO Implementer / Auditor</span>
               <div className="font-bold text-white mt-1">{meeting.interviewer.name}</div>
-              <div className="text-[11px] text-slate-400">{meeting.interviewer.role}</div>
-              <div className="text-[10px] text-emerald-400 font-mono mt-2">✓ Certified Independent Working Paper</div>
+              <div className="text-xs text-slate-400">{meeting.interviewer.role}</div>
+              <div className="text-xs text-emerald-400 font-mono mt-2">✓ Certified Independent Working Paper</div>
             </div>
 
             <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-              <span className="text-[10px] uppercase font-bold text-slate-500 block">Audited Department Stakeholder</span>
+              <span className="text-xs uppercase font-bold text-slate-500 block">Audited Department Stakeholder</span>
               <div className="font-bold text-white mt-1">{meeting.stakeholder.name}</div>
-              <div className="text-[11px] text-slate-400">{meeting.stakeholder.title}</div>
-              <div className="text-[10px] text-emerald-400 font-mono mt-2">✓ Consents & Testimony Digitally Attested</div>
+              <div className="text-xs text-slate-400">{meeting.stakeholder.title}</div>
+              <div className="text-xs text-emerald-400 font-mono mt-2">✓ Consents & Testimony Digitally Attested</div>
             </div>
           </div>
         </div>

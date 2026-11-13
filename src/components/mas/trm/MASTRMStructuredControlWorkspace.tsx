@@ -331,7 +331,7 @@ export const MASTRMStructuredControlWorkspace: React.FC<Props> = ({
 
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {clause.riskCategories.map(r => (
-                    <span key={r} className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400">
+                    <span key={r} className="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400">
                       {r.replace('_', ' ')}
                     </span>
                   ))}
@@ -465,7 +465,7 @@ export const MASTRMStructuredControlWorkspace: React.FC<Props> = ({
                         {ctrl.crossFrameworkMappings.map(m => (
                           <span
                             key={m.mappingId}
-                            className="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 font-mono text-[11px] text-cyan-300"
+                            className="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 font-mono text-xs text-cyan-300"
                             title={`${m.targetFramework} - Confidence: ${m.mappingConfidence}`}
                           >
                             {m.targetFramework.includes('NIST') ? 'NIST ' : 'ISO '}
@@ -544,7 +544,7 @@ export const MASTRMStructuredControlWorkspace: React.FC<Props> = ({
                         {map.mappingConfidence}
                       </span>
                     </td>
-                    <td className="p-3 text-slate-400 font-mono text-[11px]">{map.mappingSource}</td>
+                    <td className="p-3 text-slate-400 font-mono text-xs">{map.mappingSource}</td>
                     <td className="p-3 text-slate-300 max-w-md">{map.mappingRationale}</td>
                   </tr>
                 ))}

@@ -101,7 +101,7 @@ export const DPDPCrossBorderModule: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-950 text-emerald-300 border border-emerald-800 flex items-center gap-1">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-950 text-emerald-300 border border-emerald-800 flex items-center gap-1">
                 <Globe className="w-3 h-3 text-emerald-400" />
                 Section 16 DPDP Act 2023
               </span>
@@ -129,27 +129,27 @@ export const DPDPCrossBorderModule: React.FC = () => {
         {/* Residency Metrics */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
           <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
-            <span className="text-[10px] font-bold uppercase text-slate-400 tracking-wider">Active Outbound Flows</span>
+            <span className="text-xs font-bold uppercase text-slate-400 tracking-wider">Active Outbound Flows</span>
             <div className="text-2xl font-bold text-white mt-1">{flows.length}</div>
-            <span className="text-[10px] text-slate-500">Cross-Border Channels</span>
+            <span className="text-xs text-slate-500">Cross-Border Channels</span>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
-            <span className="text-[10px] font-bold uppercase text-emerald-400 tracking-wider">DPO Cleared</span>
+            <span className="text-xs font-bold uppercase text-emerald-400 tracking-wider">DPO Cleared</span>
             <div className="text-2xl font-bold text-emerald-400 mt-1">{clearedCount} / {flows.length}</div>
-            <span className="text-[10px] text-emerald-500/80">Statutory Safeguards Active</span>
+            <span className="text-xs text-emerald-500/80">Statutory Safeguards Active</span>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
-            <span className="text-[10px] font-bold uppercase text-indigo-400 tracking-wider">Transit & Rest Encryption</span>
+            <span className="text-xs font-bold uppercase text-indigo-400 tracking-wider">Transit & Rest Encryption</span>
             <div className="text-2xl font-bold text-indigo-400 mt-1">100% (AES-256)</div>
-            <span className="text-[10px] text-indigo-400/80">TLS 1.3 / mTLS Enforced</span>
+            <span className="text-xs text-indigo-400/80">TLS 1.3 / mTLS Enforced</span>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
-            <span className="text-[10px] font-bold uppercase text-amber-400 tracking-wider">Restricted Countries Alert</span>
+            <span className="text-xs font-bold uppercase text-amber-400 tracking-wider">Restricted Countries Alert</span>
             <div className="text-2xl font-bold text-emerald-400 mt-1">0 Blacklisted</div>
-            <span className="text-[10px] text-emerald-500/80">Compliant with Gazette</span>
+            <span className="text-xs text-emerald-500/80">Compliant with Gazette</span>
           </div>
         </div>
       </div>
@@ -199,11 +199,11 @@ export const DPDPCrossBorderModule: React.FC = () => {
               </div>
 
               <div className="flex items-center space-x-2">
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-800 flex items-center gap-1">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-950 text-emerald-300 border border-emerald-800 flex items-center gap-1">
                   <CheckCircle2 className="w-3 h-3 text-emerald-400" />
                   MeitY Notification: Permitted
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-950 text-indigo-300 border border-indigo-800">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-950 text-indigo-300 border border-indigo-800">
                   DPO Cleared
                 </span>
               </div>
@@ -217,12 +217,12 @@ export const DPDPCrossBorderModule: React.FC = () => {
                 </div>
                 <div>
                   <div className="font-bold text-white">{flow.sourceRegion}</div>
-                  <div className="text-[10px] text-slate-400">Primary Indian Custody</div>
+                  <div className="text-xs text-slate-400">Primary Indian Custody</div>
                 </div>
               </div>
 
               <div className="flex items-center space-x-2 text-emerald-400">
-                <span className="text-[10px] font-mono uppercase bg-slate-800 px-2 py-0.5 rounded text-slate-300">
+                <span className="text-xs font-mono uppercase bg-slate-800 px-2 py-0.5 rounded text-slate-300">
                   TLS 1.3 / AES-256
                 </span>
                 <ArrowRight className="w-4 h-4" />
@@ -234,23 +234,23 @@ export const DPDPCrossBorderModule: React.FC = () => {
                 </div>
                 <div>
                   <div className="font-bold text-white">{flow.destinationCountry} ({flow.destinationCloudRegion})</div>
-                  <div className="text-[10px] text-slate-400">{flow.recipientEntity}</div>
+                  <div className="text-xs text-slate-400">{flow.recipientEntity}</div>
                 </div>
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-300">
               <div>
-                <span className="text-[10px] font-bold uppercase text-slate-500 block">Transfer Mechanism</span>
+                <span className="text-xs font-bold uppercase text-slate-500 block">Transfer Mechanism</span>
                 <span className="font-medium text-white">{flow.statutoryTransferMechanism}</span>
-                <p className="text-[11px] text-slate-400 mt-1">{flow.purposeOfTransfer}</p>
+                <p className="text-xs text-slate-400 mt-1">{flow.purposeOfTransfer}</p>
               </div>
 
               <div>
-                <span className="text-[10px] font-bold uppercase text-slate-500 block">Categories of Personal Data</span>
+                <span className="text-xs font-bold uppercase text-slate-500 block">Categories of Personal Data</span>
                 <div className="flex flex-wrap gap-1.5 mt-1">
                   {flow.dataCategoriesTransferred.map((cat, idx) => (
-                    <span key={idx} className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px]">
+                    <span key={idx} className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-xs">
                       {cat}
                     </span>
                   ))}

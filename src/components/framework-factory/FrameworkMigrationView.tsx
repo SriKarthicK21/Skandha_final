@@ -80,19 +80,19 @@ export const FrameworkMigrationView: React.FC<FrameworkMigrationViewProps> = ({
         {/* Impact Highlights Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
           <div className="bg-white/10 p-3 rounded-xl border border-white/10">
-            <span className="text-[10px] text-emerald-300 font-semibold uppercase">Net-New Controls</span>
+            <span className="text-xs text-emerald-300 font-semibold uppercase">Net-New Controls</span>
             <div className="text-xl font-bold mt-0.5">+{activePlan?.addedRequirements.length}</div>
           </div>
           <div className="bg-white/10 p-3 rounded-xl border border-white/10">
-            <span className="text-[10px] text-rose-300 font-semibold uppercase">Deprecated</span>
+            <span className="text-xs text-rose-300 font-semibold uppercase">Deprecated</span>
             <div className="text-xl font-bold mt-0.5">-{activePlan?.removedRequirements.length}</div>
           </div>
           <div className="bg-white/10 p-3 rounded-xl border border-white/10">
-            <span className="text-[10px] text-amber-300 font-semibold uppercase">Modified / Restructured</span>
+            <span className="text-xs text-amber-300 font-semibold uppercase">Modified / Restructured</span>
             <div className="text-xl font-bold mt-0.5">{activePlan?.modifiedRequirements.length}</div>
           </div>
           <div className="bg-white/10 p-3 rounded-xl border border-white/10">
-            <span className="text-[10px] text-cyan-300 font-semibold uppercase">New Tech Controls</span>
+            <span className="text-xs text-cyan-300 font-semibold uppercase">New Tech Controls</span>
             <div className="text-xl font-bold mt-0.5">{activePlan?.newControlsRequired.length}</div>
           </div>
         </div>
@@ -116,12 +116,12 @@ export const FrameworkMigrationView: React.FC<FrameworkMigrationViewProps> = ({
                   <span className="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400">
                     {req.code}
                   </span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-200/60 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200">
+                  <span className="text-xs font-bold px-2 py-0.5 rounded bg-emerald-200/60 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200">
                     NEW
                   </span>
                 </div>
                 <h4 className="text-xs font-bold text-slate-900 dark:text-white">{req.title}</h4>
-                <p className="text-[11px] text-slate-600 dark:text-slate-300">{req.notes}</p>
+                <p className="text-xs text-slate-600 dark:text-slate-300">{req.notes}</p>
               </div>
             ))}
           </div>
@@ -143,12 +143,12 @@ export const FrameworkMigrationView: React.FC<FrameworkMigrationViewProps> = ({
                   <span className="font-mono text-xs font-bold text-amber-700 dark:text-amber-400">
                     {req.code}
                   </span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-200/60 dark:bg-amber-900/60 text-amber-800 dark:text-amber-200">
+                  <span className="text-xs font-bold px-2 py-0.5 rounded bg-amber-200/60 dark:bg-amber-900/60 text-amber-800 dark:text-amber-200">
                     {req.structuralImpact} IMPACT
                   </span>
                 </div>
                 <h4 className="text-xs font-bold text-slate-900 dark:text-white">{req.title}</h4>
-                <p className="text-[11px] text-slate-600 dark:text-slate-300">{req.changeSummary}</p>
+                <p className="text-xs text-slate-600 dark:text-slate-300">{req.changeSummary}</p>
               </div>
             ))}
 
@@ -158,12 +158,12 @@ export const FrameworkMigrationView: React.FC<FrameworkMigrationViewProps> = ({
                   <span className="font-mono text-xs font-bold text-rose-700 dark:text-rose-400">
                     {req.code}
                   </span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-200/60 dark:bg-rose-900/60 text-rose-800 dark:text-rose-200">
+                  <span className="text-xs font-bold px-2 py-0.5 rounded bg-rose-200/60 dark:bg-rose-900/60 text-rose-800 dark:text-rose-200">
                     DEPRECATED / MERGED
                   </span>
                 </div>
                 <h4 className="text-xs font-bold text-slate-900 dark:text-white">{req.title}</h4>
-                <p className="text-[11px] text-slate-600 dark:text-slate-300">{req.rationale}</p>
+                <p className="text-xs text-slate-600 dark:text-slate-300">{req.rationale}</p>
               </div>
             ))}
           </div>

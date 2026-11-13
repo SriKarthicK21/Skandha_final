@@ -1,4 +1,7 @@
 # SKANDA ZTNA — STRIDE Threat Model & Security Assurance Specification
+
+> **RESIDUAL-RISK RATINGS UNDER REVIEW (2026-11-12).** Several mitigations listed below did not exist in code at the time of writing (e.g. step-up MFA, signed-only webhooks, verified enforcement). They have now been implemented or are tracked as open defects in `04-defect-register.md`; residual risk must be re-rated after P0 item 3.
+
 **Document ID:** SEC-ZTNA-TM-001  
 **Version:** 1.0.0 (Production Release)  
 **Standard Compliance:** NIST SP 800-207, ISO/IEC 27001:2022 (A.5.15, A.8.20, A.8.24), SOC 2 (CC6.1, CC6.6), PCI DSS v4.0.1 (Req 7, 8, 10)  

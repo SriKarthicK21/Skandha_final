@@ -138,7 +138,7 @@ Ask me questions like:
                   {/* Provenance Badge for AI Responses */}
                   {!isUser && provenance && (
                     <div className="flex items-center gap-2">
-                      <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                      <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider ${
                         provenance === 'DIRECT_SOURCE'
                           ? 'bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 border border-emerald-300/40'
                           : provenance === 'SOURCE_DERIVED'
@@ -151,7 +151,7 @@ Ask me questions like:
                       }`}>
                         PROVENANCE: {provenance.replace(/_/g, ' ')}
                       </span>
-                      <span className="text-[10px] text-slate-600 dark:text-slate-300">{msg.timestamp}</span>
+                      <span className="text-xs text-slate-600 dark:text-slate-300">{msg.timestamp}</span>
                     </div>
                   )}
 
@@ -165,7 +165,7 @@ Ask me questions like:
 
                     {/* Citations Box if available */}
                     {msg.response?.sourceCitations && msg.response.sourceCitations.length > 0 && (
-                      <div className="pt-2 border-t border-slate-200/60 dark:border-slate-700/60 space-y-1 text-[11px] text-slate-500 dark:text-slate-400 font-mono">
+                      <div className="pt-2 border-t border-slate-200/60 dark:border-slate-700/60 space-y-1 text-xs text-slate-500 dark:text-slate-400 font-mono">
                         <div className="font-bold text-slate-700 dark:text-slate-300">Authoritative Citations:</div>
                         {msg.response.sourceCitations.map((cit, idx) => (
                           <div key={idx} className="flex items-center gap-1.5">
@@ -184,12 +184,12 @@ Ask me questions like:
 
         {/* Quick Prompts Bar */}
         <div className="px-6 py-2 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 flex items-center gap-2 overflow-x-auto scrollbar-none text-xs">
-          <span className="text-[11px] font-bold text-slate-400 shrink-0">Quick Queries:</span>
+          <span className="text-xs font-bold text-slate-400 shrink-0">Quick Queries:</span>
           {quickPrompts.map((prompt, idx) => (
             <button
               key={idx}
               onClick={() => handleSend(prompt)}
-              className="px-3 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-400 hover:text-indigo-600 whitespace-nowrap transition-all text-[11px]"
+              className="px-3 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-400 hover:text-indigo-600 whitespace-nowrap transition-all text-xs"
             >
               {prompt}
             </button>

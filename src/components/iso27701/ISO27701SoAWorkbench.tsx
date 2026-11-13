@@ -690,20 +690,20 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 flex items-center space-x-1.5">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 flex items-center space-x-1.5">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>ISO/IEC 27701:2019 PIMS Extension</span>
               </span>
-              <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+              <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
                 Annex A (31) + Annex B (18) Controls
               </span>
               {isLocked ? (
-                <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 flex items-center space-x-1">
+                <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 flex items-center space-x-1">
                   <Lock className="w-3 h-3" />
                   <span>Baseline Sealed ({cryptoDigest.substring(0, 10)}...)</span>
                 </span>
               ) : (
-                <span className="text-[11px] font-mono text-slate-400">
+                <span className="text-xs font-mono text-slate-400">
                   Version: {soaVersion}
                 </span>
               )}
@@ -810,7 +810,7 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
           >
             <FileCheck2 className="w-4 h-4" />
             <span>Interactive SoA Builder (Annex A & B)</span>
-            <span className="ml-1 px-1.5 py-0.5 rounded text-[10px] bg-black/20 text-white">
+            <span className="ml-1 px-1.5 py-0.5 rounded text-xs bg-black/20 text-white">
               {soaMetrics.total} Controls
             </span>
           </button>
@@ -827,7 +827,7 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
           >
             <ClipboardList className="w-4 h-4" />
             <span>PIMS Stage 1 & Stage 2 Audit Dossier</span>
-            <span className="ml-1 px-1.5 py-0.5 rounded text-[10px] bg-black/20 text-white">
+            <span className="ml-1 px-1.5 py-0.5 rounded text-xs bg-black/20 text-white">
               {dossierMetrics.total} Clauses
             </span>
           </button>
@@ -851,57 +851,57 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
             <div className={`p-4 rounded-xl border ${
               theme === 'light' ? 'bg-white border-slate-200' : 'bg-slate-900 border-slate-800'
             }`}>
-              <span className="text-[11px] text-slate-500 dark:text-slate-400 uppercase font-semibold">Total Controls</span>
+              <span className="text-xs text-slate-500 dark:text-slate-400 uppercase font-semibold">Total Controls</span>
               <div className="mt-1 flex items-baseline justify-between">
                 <span className={`text-2xl font-extrabold ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
                   {soaMetrics.total}
                 </span>
-                <span className="text-[11px] font-mono text-indigo-500">
+                <span className="text-xs font-mono text-indigo-500">
                   {soaMetrics.annexACount}A / {soaMetrics.annexBCount}B
                 </span>
               </div>
-              <span className="text-[10px] text-slate-400 block mt-0.5">31 Controller + 18 Processor</span>
+              <span className="text-xs text-slate-400 block mt-0.5">31 Controller + 18 Processor</span>
             </div>
 
             <div className={`p-4 rounded-xl border ${
               theme === 'light' ? 'bg-white border-slate-200' : 'bg-slate-900 border-slate-800'
             }`}>
-              <span className="text-[11px] text-emerald-600 dark:text-emerald-400 uppercase font-semibold">Implemented</span>
+              <span className="text-xs text-emerald-600 dark:text-emerald-400 uppercase font-semibold">Implemented</span>
               <div className="mt-1 flex items-baseline justify-between">
                 <span className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">
                   {soaMetrics.implemented}
                 </span>
-                <span className="text-[11px] font-mono text-emerald-500">
+                <span className="text-xs font-mono text-emerald-500">
                   {Math.round((soaMetrics.implemented / soaMetrics.total) * 100)}%
                 </span>
               </div>
-              <span className="text-[10px] text-slate-400 block mt-0.5">Fully operational controls</span>
+              <span className="text-xs text-slate-400 block mt-0.5">Fully operational controls</span>
             </div>
 
             <div className={`p-4 rounded-xl border ${
               theme === 'light' ? 'bg-white border-slate-200' : 'bg-slate-900 border-slate-800'
             }`}>
-              <span className="text-[11px] text-amber-600 dark:text-amber-400 uppercase font-semibold">Partially Implemented</span>
+              <span className="text-xs text-amber-600 dark:text-amber-400 uppercase font-semibold">Partially Implemented</span>
               <div className="mt-1 flex items-baseline justify-between">
                 <span className="text-2xl font-extrabold text-amber-600 dark:text-amber-400">
                   {soaMetrics.partiallyImplemented}
                 </span>
-                <span className="text-[11px] font-mono text-amber-500">In Progress</span>
+                <span className="text-xs font-mono text-amber-500">In Progress</span>
               </div>
-              <span className="text-[10px] text-slate-400 block mt-0.5">Under remediation SLA</span>
+              <span className="text-xs text-slate-400 block mt-0.5">Under remediation SLA</span>
             </div>
 
             <div className={`p-4 rounded-xl border ${
               theme === 'light' ? 'bg-white border-slate-200' : 'bg-slate-900 border-slate-800'
             }`}>
-              <span className="text-[11px] text-slate-500 dark:text-slate-400 uppercase font-semibold">Not Applicable</span>
+              <span className="text-xs text-slate-500 dark:text-slate-400 uppercase font-semibold">Not Applicable</span>
               <div className="mt-1 flex items-baseline justify-between">
                 <span className={`text-2xl font-extrabold ${theme === 'light' ? 'text-slate-700' : 'text-slate-300'}`}>
                   {soaMetrics.notApplicable}
                 </span>
-                <span className="text-[11px] font-mono text-slate-400">Excluded</span>
+                <span className="text-xs font-mono text-slate-400">Excluded</span>
               </div>
-              <span className="text-[10px] text-slate-400 block mt-0.5">Requires justification</span>
+              <span className="text-xs text-slate-400 block mt-0.5">Requires justification</span>
             </div>
 
             <div className={`p-4 rounded-xl border ${
@@ -911,7 +911,7 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
                 ? 'bg-white border-slate-200'
                 : 'bg-slate-900 border-slate-800'
             }`}>
-              <span className={`text-[11px] uppercase font-semibold ${
+              <span className={`text-xs uppercase font-semibold ${
                 soaMetrics.missingJustifications > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-500'
               }`}>
                 Missing Justifications
@@ -923,12 +923,12 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
                   {soaMetrics.missingJustifications}
                 </span>
                 {soaMetrics.missingJustifications > 0 && (
-                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-500 text-white">
+                  <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-rose-500 text-white">
                     Audit Risk
                   </span>
                 )}
               </div>
-              <span className="text-[10px] text-slate-400 block mt-0.5">
+              <span className="text-xs text-slate-400 block mt-0.5">
                 {soaMetrics.missingJustifications === 0 ? 'All 100% justified' : 'Mandatory for certification'}
               </span>
             </div>
@@ -936,14 +936,14 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
             <div className={`p-4 rounded-xl border ${
               theme === 'light' ? 'bg-white border-slate-200' : 'bg-slate-900 border-slate-800'
             }`}>
-              <span className="text-[11px] text-slate-500 dark:text-slate-400 uppercase font-semibold">PIMS Coverage</span>
+              <span className="text-xs text-slate-500 dark:text-slate-400 uppercase font-semibold">PIMS Coverage</span>
               <div className="mt-1 flex items-baseline justify-between">
                 <span className="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">
                   {soaMetrics.compliancePercent}%
                 </span>
-                <span className="text-[11px] font-mono text-indigo-500">SoA Index</span>
+                <span className="text-xs font-mono text-indigo-500">SoA Index</span>
               </div>
-              <span className="text-[10px] text-slate-400 block mt-0.5">Calculated posture score</span>
+              <span className="text-xs text-slate-400 block mt-0.5">Calculated posture score</span>
             </div>
           </div>
 
@@ -970,7 +970,7 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
                     }`}
                   >
                     <span>Hybrid (Both Controller & Processor)</span>
-                    <span className="text-[10px] px-1.5 py-0.2 rounded bg-black/20 text-white">49 Controls</span>
+                    <span className="text-xs px-1.5 py-0.2 rounded bg-black/20 text-white">49 Controls</span>
                   </button>
 
                   <button
@@ -984,7 +984,7 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
                     }`}
                   >
                     <span>PII Controller Primary (Annex A Only)</span>
-                    <span className="text-[10px] px-1.5 py-0.2 rounded bg-black/20 text-white">31 Controls</span>
+                    <span className="text-xs px-1.5 py-0.2 rounded bg-black/20 text-white">31 Controls</span>
                   </button>
 
                   <button
@@ -998,7 +998,7 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
                     }`}
                   >
                     <span>PII Processor / SaaS Provider (Annex B Only)</span>
-                    <span className="text-[10px] px-1.5 py-0.2 rounded bg-black/20 text-white">18 Controls</span>
+                    <span className="text-xs px-1.5 py-0.2 rounded bg-black/20 text-white">18 Controls</span>
                   </button>
                 </div>
               </div>
@@ -1198,7 +1198,7 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className={`border-b text-[11px] font-bold uppercase tracking-wider ${
+                <thead className={`border-b text-xs font-bold uppercase tracking-wider ${
                   theme === 'light'
                     ? 'bg-slate-50/80 text-slate-500 border-slate-200'
                     : 'bg-slate-950/60 text-slate-400 border-slate-800'
@@ -1260,7 +1260,7 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
                                   </div>
 
                                   <span
-                                    className={`text-[10px] font-mono font-extrabold px-2 py-0.5 rounded tracking-wider uppercase ${
+                                    className={`text-xs font-mono font-extrabold px-2 py-0.5 rounded tracking-wider uppercase ${
                                       group.category.annex === 'Annex A'
                                         ? 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-400 border border-indigo-500/30'
                                         : 'bg-purple-500/15 text-purple-700 dark:text-purple-400 border border-purple-500/30'
@@ -1283,7 +1283,7 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
                                     <span className={`text-xs font-bold ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
                                       {group.category.title}
                                     </span>
-                                    <span className="text-[11px] text-slate-400 font-mono">
+                                    <span className="text-xs text-slate-400 font-mono">
                                       ({group.totalCount} {group.totalCount === 1 ? 'control' : 'controls'})
                                     </span>
                                   </div>
@@ -1291,7 +1291,7 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
 
                                 {/* Right: Stats badges & expand/collapse label */}
                                 <div className="flex items-center space-x-3">
-                                  <div className="flex items-center space-x-1.5 text-[11px] font-mono">
+                                  <div className="flex items-center space-x-1.5 text-xs font-mono">
                                     <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 font-bold">
                                       {group.implementedCount}/{group.totalCount} Implemented
                                     </span>
@@ -1308,7 +1308,7 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
                                   </div>
 
                                   <span
-                                    className={`text-[11px] font-medium px-2 py-0.5 rounded flex items-center space-x-1 transition ${
+                                    className={`text-xs font-medium px-2 py-0.5 rounded flex items-center space-x-1 transition ${
                                       isExpanded
                                         ? 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
                                         : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300/80 dark:border-slate-700 font-semibold shadow-2xs'
@@ -1346,21 +1346,21 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
                                     }`}>
                                       {ctrl.controlCode}
                                     </span>
-                                    <span className="block text-[10px] font-normal text-slate-400 mt-0.5">
+                                    <span className="block text-xs font-normal text-slate-400 mt-0.5">
                                       {ctrl.annex}
                                     </span>
                                   </td>
 
                                   {/* Domain & Role */}
                                   <td className="py-3.5 px-4 align-top">
-                                    <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded ${
+                                    <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded ${
                                       ctrl.roleType === 'CONTROLLER'
                                         ? 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20'
                                         : 'bg-purple-500/15 text-purple-600 dark:text-purple-400 border border-purple-500/20'
                                     }`}>
                                       {ctrl.roleType}
                                     </span>
-                                    <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">
+                                    <span className="block text-xs font-medium text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">
                                       {ctrl.domainCode} {ctrl.domainTitle}
                                     </span>
                                   </td>
@@ -1370,17 +1370,17 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
                                     <div className={`font-bold text-xs ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
                                       {ctrl.title}
                                     </div>
-                                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2 leading-relaxed">
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2 leading-relaxed">
                                       {ctrl.guidanceSummary}
                                     </p>
                                     <div className="flex flex-wrap items-center gap-1 mt-1.5">
                                       {ctrl.mappedIso27001Controls.slice(0, 2).map((isoRef, idx) => (
-                                        <span key={idx} className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                                        <span key={idx} className="text-xs font-mono px-1.5 py-0.2 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
                                           ISO {isoRef}
                                         </span>
                                       ))}
                                       {ctrl.mappedGdprArticles.slice(0, 2).map((gdprRef, idx) => (
-                                        <span key={idx} className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-blue-500/10 text-blue-600 dark:text-blue-400">
+                                        <span key={idx} className="text-xs font-mono px-1.5 py-0.2 rounded bg-blue-500/10 text-blue-600 dark:text-blue-400">
                                           GDPR {gdprRef}
                                         </span>
                                       ))}
@@ -1403,7 +1403,7 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
                                           <option value="Not Applicable">Not Applicable</option>
                                         </select>
 
-                                        <label className="flex items-center space-x-1.5 text-[11px] text-slate-500 cursor-pointer select-none">
+                                        <label className="flex items-center space-x-1.5 text-xs text-slate-500 cursor-pointer select-none">
                                           <input
                                             type="checkbox"
                                             checked={editedApplicable}
@@ -1424,7 +1424,7 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
                                           theme={theme}
                                         />
 
-                                        <span className="block text-[10px] text-slate-400 mt-1">
+                                        <span className="block text-xs text-slate-400 mt-1">
                                           {ctrl.applicable ? 'Scope: Applicable' : 'Scope: Excluded'}
                                         </span>
                                       </div>
@@ -1437,7 +1437,7 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
                                       <div className="space-y-2">
                                         {editedApplicable ? (
                                           <div>
-                                            <label className="text-[10px] font-bold uppercase text-slate-400 block mb-1">
+                                            <label className="text-xs font-bold uppercase text-slate-400 block mb-1">
                                               Auditor Inclusion Justification (Mandatory):
                                             </label>
                                             <textarea
@@ -1452,7 +1452,7 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
                                           </div>
                                         ) : (
                                           <div>
-                                            <label className="text-[10px] font-bold uppercase text-rose-500 block mb-1">
+                                            <label className="text-xs font-bold uppercase text-rose-500 block mb-1">
                                               Formal Exclusion Justification (Mandatory for Auditor):
                                             </label>
                                             <textarea
@@ -1477,7 +1477,7 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
                                               }`}>
                                                 {ctrl.justification}
                                               </p>
-                                              <span className="inline-flex items-center space-x-1 text-[10px] font-medium text-emerald-500">
+                                              <span className="inline-flex items-center space-x-1 text-xs font-medium text-emerald-500">
                                                 <Check className="w-2.5 h-2.5" />
                                                 <span>Auditor verified inclusion rationale</span>
                                               </span>
@@ -1488,12 +1488,12 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
                                                 <AlertTriangle className="w-3.5 h-3.5" />
                                                 <span>Justification Missing</span>
                                               </div>
-                                              <span className="text-[11px]">Mandatory text field required for Stage 1 audit pass.</span>
+                                              <span className="text-xs">Mandatory text field required for Stage 1 audit pass.</span>
                                             </div>
                                           )
                                         ) : (
                                           <div className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
-                                            <span className="text-[10px] font-bold uppercase text-slate-500 block">Exclusion Rationale:</span>
+                                            <span className="text-xs font-bold uppercase text-slate-500 block">Exclusion Rationale:</span>
                                             <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5 italic">
                                               {ctrl.exclusionReason || 'No formal exclusion rationale documented.'}
                                             </p>
@@ -1589,42 +1589,42 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
             <div className={`p-4 rounded-xl border ${
               theme === 'light' ? 'bg-white border-slate-200' : 'bg-slate-900 border-slate-800'
             }`}>
-              <span className="text-[11px] text-slate-500 uppercase font-semibold">Certifier Readiness</span>
+              <span className="text-xs text-slate-500 uppercase font-semibold">Certifier Readiness</span>
               <div className="mt-1 flex items-baseline justify-between">
                 <span className={`text-2xl font-extrabold ${
                   dossierMetrics.readinessScore >= 85 ? 'text-emerald-500' : 'text-amber-500'
                 }`}>
                   {dossierMetrics.readinessScore}%
                 </span>
-                <span className="text-[11px] font-mono text-emerald-500">Stage 1 & 2</span>
+                <span className="text-xs font-mono text-emerald-500">Stage 1 & 2</span>
               </div>
-              <span className="text-[10px] text-slate-400 block mt-0.5">Clauses 5.1 to 8.5 checked</span>
+              <span className="text-xs text-slate-400 block mt-0.5">Clauses 5.1 to 8.5 checked</span>
             </div>
 
             <div className={`p-4 rounded-xl border ${
               theme === 'light' ? 'bg-white border-slate-200' : 'bg-slate-900 border-slate-800'
             }`}>
-              <span className="text-[11px] text-emerald-600 dark:text-emerald-400 uppercase font-semibold">Audited Pass</span>
+              <span className="text-xs text-emerald-600 dark:text-emerald-400 uppercase font-semibold">Audited Pass</span>
               <div className="mt-1 flex items-baseline justify-between">
                 <span className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">
                   {dossierMetrics.passed} / {dossierMetrics.total}
                 </span>
-                <span className="text-[11px] font-mono text-emerald-500">Verified</span>
+                <span className="text-xs font-mono text-emerald-500">Verified</span>
               </div>
-              <span className="text-[10px] text-slate-400 block mt-0.5">Evidence cross-referenced</span>
+              <span className="text-xs text-slate-400 block mt-0.5">Evidence cross-referenced</span>
             </div>
 
             <div className={`p-4 rounded-xl border ${
               theme === 'light' ? 'bg-white border-slate-200' : 'bg-slate-900 border-slate-800'
             }`}>
-              <span className="text-[11px] text-amber-600 dark:text-amber-400 uppercase font-semibold">In Review / Action Req.</span>
+              <span className="text-xs text-amber-600 dark:text-amber-400 uppercase font-semibold">In Review / Action Req.</span>
               <div className="mt-1 flex items-baseline justify-between">
                 <span className="text-2xl font-extrabold text-amber-600 dark:text-amber-400">
                   {dossierMetrics.inReview + dossierMetrics.actionRequired}
                 </span>
-                <span className="text-[11px] font-mono text-amber-500">Workpapers</span>
+                <span className="text-xs font-mono text-amber-500">Workpapers</span>
               </div>
-              <span className="text-[10px] text-slate-400 block mt-0.5">Lead auditor testing</span>
+              <span className="text-xs text-slate-400 block mt-0.5">Lead auditor testing</span>
             </div>
 
             <div className={`p-4 rounded-xl border ${
@@ -1634,7 +1634,7 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
                 ? 'bg-white border-slate-200'
                 : 'bg-slate-900 border-slate-800'
             }`}>
-              <span className={`text-[11px] uppercase font-semibold ${
+              <span className={`text-xs uppercase font-semibold ${
                 dossierMetrics.majorGaps > 0 ? 'text-rose-600' : 'text-slate-500'
               }`}>
                 Major Non-Conformities
@@ -1645,9 +1645,9 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
                 }`}>
                   {dossierMetrics.majorGaps}
                 </span>
-                <span className="text-[11px] font-mono text-slate-400">Certifier Risk</span>
+                <span className="text-xs font-mono text-slate-400">Certifier Risk</span>
               </div>
-              <span className="text-[10px] text-slate-400 block mt-0.5">
+              <span className="text-xs text-slate-400 block mt-0.5">
                 {dossierMetrics.majorGaps === 0 ? 'Zero critical blockers' : 'Blocks Stage 2 certification'}
               </span>
             </div>
@@ -1728,14 +1728,14 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
                       <span className="text-xs font-bold text-slate-900 dark:text-white">
                         {item.clauseTitle}
                       </span>
-                      <span className={`text-[10px] font-mono px-2 py-0.5 rounded ${
+                      <span className={`text-xs font-mono px-2 py-0.5 rounded ${
                         item.stage === 'STAGE_1_DOCUMENTATION'
                           ? 'bg-sky-500/10 text-sky-600 dark:text-sky-400'
                           : 'bg-purple-500/10 text-purple-600 dark:text-purple-400'
                       }`}>
                         {item.stage === 'STAGE_1_DOCUMENTATION' ? 'Stage 1 Document Review' : 'Stage 2 Operational Audit'}
                       </span>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                      <span className="text-xs font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
                         Role: {item.targetRole}
                       </span>
                     </div>
@@ -1747,7 +1747,7 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
 
                     {/* Testing procedure */}
                     <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 text-xs">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-0.5">
+                      <span className="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-0.5">
                         Lead Auditor Testing Procedure:
                       </span>
                       <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -1758,11 +1758,11 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
                     {/* Evidence Cross-Referencing */}
                     <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-slate-100 dark:border-slate-800/80">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="text-[10px] font-bold uppercase text-slate-400">Mandatory Artifacts:</span>
+                        <span className="text-xs font-bold uppercase text-slate-400">Mandatory Artifacts:</span>
                         {item.mandatoryEvidence.map((evd, idx) => (
                           <span
                             key={idx}
-                            className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
+                            className="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
                           >
                             {evd}
                           </span>
@@ -1787,7 +1787,7 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
                             initial={{ opacity: 0, scale: 0.7, x: 4 }}
                             animate={{ opacity: 1, scale: 1, x: 0 }}
                             exit={{ opacity: 0, scale: 0.8 }}
-                            className="inline-flex items-center space-x-1 text-[10px] font-mono font-bold text-emerald-500"
+                            className="inline-flex items-center space-x-1 text-xs font-mono font-bold text-emerald-500"
                           >
                             <Sparkles className="w-2.5 h-2.5 animate-pulse" />
                             <span>Updated</span>
@@ -1828,7 +1828,7 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
                     </div>
 
                     <div className="text-right">
-                      <span className="text-[10px] text-slate-400 block">Lead Auditor Attestation:</span>
+                      <span className="text-xs text-slate-400 block">Lead Auditor Attestation:</span>
                       <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
                         {item.leadAuditorVerificationNotes}
                       </span>
@@ -1898,7 +1898,7 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
 
             <div className="space-y-3 text-xs">
               <div>
-                <span className="font-bold uppercase text-[10px] text-slate-400 block mb-1">Objective:</span>
+                <span className="font-bold uppercase text-xs text-slate-400 block mb-1">Objective:</span>
                 <p className={`p-3 rounded-xl leading-relaxed ${
                   theme === 'light' ? 'bg-slate-50 text-slate-700' : 'bg-slate-950 text-slate-300'
                 }`}>
@@ -1907,7 +1907,7 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
               </div>
 
               <div>
-                <span className="font-bold uppercase text-[10px] text-slate-400 block mb-1">Auditor Testing Procedure:</span>
+                <span className="font-bold uppercase text-xs text-slate-400 block mb-1">Auditor Testing Procedure:</span>
                 <p className={`p-3 rounded-xl leading-relaxed ${
                   theme === 'light' ? 'bg-slate-50 text-slate-700' : 'bg-slate-950 text-slate-300'
                 }`}>
@@ -1916,10 +1916,10 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
               </div>
 
               <div>
-                <span className="font-bold uppercase text-[10px] text-slate-400 block mb-1">Recommended Evidence Types:</span>
+                <span className="font-bold uppercase text-xs text-slate-400 block mb-1">Recommended Evidence Types:</span>
                 <div className="flex flex-wrap gap-1.5">
                   {inspectingControl.suggestedEvidenceTypes.map((evd, i) => (
-                    <span key={i} className="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-[11px] font-mono">
+                    <span key={i} className="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-xs font-mono">
                       {evd}
                     </span>
                   ))}
@@ -1927,8 +1927,8 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
               </div>
 
               <div className="p-3 rounded-xl border border-indigo-500/20 bg-indigo-500/5 space-y-1">
-                <span className="text-[10px] font-bold uppercase text-indigo-400 block">Regulatory Crosswalks:</span>
-                <div className="flex flex-wrap gap-2 text-[11px] text-slate-600 dark:text-slate-300">
+                <span className="text-xs font-bold uppercase text-indigo-400 block">Regulatory Crosswalks:</span>
+                <div className="flex flex-wrap gap-2 text-xs text-slate-600 dark:text-slate-300">
                   <span><strong>ISO 27001:</strong> {inspectingControl.mappedIso27001Controls.join(', ')}</span>
                   <span>•</span>
                   <span><strong>GDPR:</strong> {inspectingControl.mappedGdprArticles.join(', ')}</span>
@@ -1986,7 +1986,7 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
                     <span>1. Policy & Scope Documentation</span>
                     <CheckCircle2 className="w-4 h-4 text-emerald-500" />
                   </div>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     Joint ISMS-PIMS Scope Charter v2.4, Board Ratified PIMS Policy v3.0, DPO Appointment Charter.
                   </p>
                 </div>
@@ -1996,7 +1996,7 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
                     <span>2. Training & Competence Logs</span>
                     <CheckCircle2 className="w-4 h-4 text-emerald-500" />
                   </div>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     96.8% LMS course completion logs, DPO CIPP/E & CIPM credentials, phishing simulation records.
                   </p>
                 </div>
@@ -2006,7 +2006,7 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
                     <span>3. DPIA & Risk Assessment Dossiers</span>
                     <CheckCircle2 className="w-4 h-4 text-emerald-500" />
                   </div>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     Section 10 / ISO 29134 DPIA for AI credit underwriting and biometric facial match onboarding.
                   </p>
                 </div>
@@ -2016,7 +2016,7 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
                     <span>4. Third-Party & Subprocessor Audit Reports</span>
                     <CheckCircle2 className="w-4 h-4 text-emerald-500" />
                   </div>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     Executed DPAs for AWS/Datadog, SOC 2 Type II reports, 30-day prior change customer notices.
                   </p>
                 </div>
@@ -2028,7 +2028,7 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
                 <ShieldCheck className="w-4 h-4" />
                 <span>Certification Body Attestation Statement</span>
               </span>
-              <p className="text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                 This dossier package satisfies ISO/IEC 17021-1 and ISO/IEC 27006 audit evidence requirements for PIMS
                 accreditation. All sampled records demonstrate continuous operational effectiveness across the 12-month
                 audit cycle.
@@ -2066,7 +2066,7 @@ export const ISO27701SoAWorkbench: React.FC<ISO27701SoAWorkbenchProps> = ({
               during the Stage 1 certifier audit.
             </p>
 
-            <div className="p-3 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-[11px] text-slate-600 dark:text-slate-400">
+            <div className="p-3 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-xs text-slate-600 dark:text-slate-400">
               Target Baseline: ISO 27701:2019 v2.4 ({organizationService.getOrganizationName(currentTenant, tenantName)})
             </div>
 

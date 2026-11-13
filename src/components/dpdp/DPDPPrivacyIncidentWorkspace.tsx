@@ -119,26 +119,26 @@ export const DPDPPrivacyIncidentWorkspace: React.FC<DPDPPrivacyIncidentWorkspace
         <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
           <div className="text-xs font-semibold text-slate-400">Total Privacy Incidents</div>
           <div className="text-2xl font-bold text-white mt-1 font-mono">{incidents.length}</div>
-          <div className="text-[11px] text-slate-500 mt-1">Lifetime recorded events</div>
+          <div className="text-xs text-slate-500 mt-1">Lifetime recorded events</div>
         </div>
         <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
           <div className="text-xs font-semibold text-slate-400">Active / Under Investigation</div>
           <div className="text-2xl font-bold text-amber-400 mt-1 font-mono">
             {incidents.filter((i) => i.status !== 'CLOSED_RESOLVED').length}
           </div>
-          <div className="text-[11px] text-amber-400/80 mt-1">Contained or in review</div>
+          <div className="text-xs text-amber-400/80 mt-1">Contained or in review</div>
         </div>
         <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
           <div className="text-xs font-semibold text-slate-400">DPBI Notified Incidents</div>
           <div className="text-2xl font-bold text-rose-400 mt-1 font-mono">
             {incidents.filter((i) => i.dpbiNotified).length}
           </div>
-          <div className="text-[11px] text-slate-500 mt-1">Statutory filings dispatched</div>
+          <div className="text-xs text-slate-500 mt-1">Statutory filings dispatched</div>
         </div>
         <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
           <div className="text-xs font-semibold text-slate-400">Avg Containment Time</div>
           <div className="text-2xl font-bold text-emerald-400 mt-1 font-mono">1.4 hrs</div>
-          <div className="text-[11px] text-emerald-400/80 mt-1">Well within 6h SLA</div>
+          <div className="text-xs text-emerald-400/80 mt-1">Well within 6h SLA</div>
         </div>
       </div>
 
@@ -201,21 +201,21 @@ export const DPDPPrivacyIncidentWorkspace: React.FC<DPDPPrivacyIncidentWorkspace
             <div className="space-y-1.5 flex-1">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-mono text-xs font-bold text-rose-400">{inc.incidentId}</span>
-                <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${getSeverityBadge(inc.severity)}`}>
+                <span className={`px-2 py-0.5 rounded-full text-xs font-bold border ${getSeverityBadge(inc.severity)}`}>
                   {inc.severity}
                 </span>
-                <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${getStatusBadge(inc.status)}`}>
+                <span className={`px-2 py-0.5 rounded-full text-xs font-bold border ${getStatusBadge(inc.status)}`}>
                   {inc.status.replace(/_/g, ' ')}
                 </span>
                 {inc.dpbiNotified && (
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                  <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
                     DPBI Form Notified
                   </span>
                 )}
               </div>
               <h3 className="text-sm font-bold text-white">{inc.title}</h3>
               <p className="text-xs text-slate-400 line-clamp-1">{inc.rootCauseAnalysis}</p>
-              <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500">
+              <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
                 <span>Detected: {inc.detectionTimestamp}</span>
                 <span>•</span>
                 <span>Contained: {inc.containmentTimestamp}</span>
@@ -345,7 +345,7 @@ export const DPDPPrivacyIncidentWorkspace: React.FC<DPDPPrivacyIncidentWorkspace
                       <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                       <span>{capa}</span>
                     </div>
-                    <span className="px-2 py-0.5 rounded text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                    <span className="px-2 py-0.5 rounded text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                       Verified
                     </span>
                   </div>

@@ -205,7 +205,7 @@ export const CustomerTrustCenterModal: React.FC<CustomerTrustCenterModalProps> =
                     <div>
                       <div className="flex items-center gap-2">
                         <h5 className="font-bold text-xs text-slate-900 dark:text-white">{cert.name}</h5>
-                        <span className="text-[10px] text-slate-500 font-mono">({cert.standardCode})</span>
+                        <span className="text-xs text-slate-500 font-mono">({cert.standardCode})</span>
                       </div>
                       <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{cert.scopeSummary}</p>
                     </div>
@@ -241,12 +241,12 @@ export const CustomerTrustCenterModal: React.FC<CustomerTrustCenterModalProps> =
                 <div className="p-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-xs text-blue-600 dark:text-blue-400">Clause 7.5: Documented Information</span>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200">100% Indexed</span>
+                    <span className="px-2 py-0.5 rounded text-xs font-bold bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200">100% Indexed</span>
                   </div>
                   <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                     {STATUTORY_CLAUSES['7.5'].executiveSummary}
                   </p>
-                  <p className="text-[11px] text-slate-500 pt-1 border-t border-slate-100 dark:border-slate-800">
+                  <p className="text-xs text-slate-500 pt-1 border-t border-slate-100 dark:border-slate-800">
                     Governs lifecycle control, cryptographic SHA-256 evidence indexing, and retention SLAs mapped to governing mandates (MAS Notice 655 7-year audit retention).
                   </p>
                 </div>
@@ -254,12 +254,12 @@ export const CustomerTrustCenterModal: React.FC<CustomerTrustCenterModalProps> =
                 <div className="p-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-xs text-purple-600 dark:text-purple-400">Clause 9.3: Executive Management Review</span>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200">7 / 7 Ratified</span>
+                    <span className="px-2 py-0.5 rounded text-xs font-bold bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200">7 / 7 Ratified</span>
                   </div>
                   <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                     {STATUTORY_CLAUSES['9.3'].executiveSummary}
                   </p>
-                  <p className="text-[11px] text-slate-500 pt-1 border-t border-slate-100 dark:border-slate-800">
+                  <p className="text-xs text-slate-500 pt-1 border-t border-slate-100 dark:border-slate-800">
                     Last completed review: 2026-06-25 (Signed off by Marcus Vance, CEO & SriKarthiK, CISO). Next review scheduled: 2026-12-15.
                   </p>
                 </div>
@@ -277,7 +277,7 @@ export const CustomerTrustCenterModal: React.FC<CustomerTrustCenterModalProps> =
                 <div key={sub.id} className="p-3.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 space-y-1">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-xs text-slate-900 dark:text-white">{sub.name}</span>
-                    <span className="text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                    <span className="text-xs px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                       {sub.dataCenterLocations[0]}
                     </span>
                   </div>

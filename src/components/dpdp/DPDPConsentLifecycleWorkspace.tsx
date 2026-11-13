@@ -57,7 +57,7 @@ export const DPDPConsentLifecycleWorkspace: React.FC<DPDPConsentLifecycleWorkspa
             <FileCheck2 className="w-4 h-4 text-emerald-600" />
             <span>Consent Lifecycle & Programmatic Restriction Engine</span>
           </h2>
-          <p className="text-[11px] text-slate-500">
+          <p className="text-xs text-slate-500">
             Section 6 consent state tracking with cryptographic receipts and automated downstream pipeline restriction cascades upon withdrawal.
           </p>
         </div>
@@ -74,7 +74,7 @@ export const DPDPConsentLifecycleWorkspace: React.FC<DPDPConsentLifecycleWorkspa
               <div className="flex items-center space-x-2">
                 <span className="font-mono text-xs font-bold text-slate-900 dark:text-white">{c.id}</span>
                 <span className="text-xs text-slate-500">Principal: <strong>{c.dataPrincipalEmailMasked}</strong></span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                <span className="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
                   Notice v{c.noticeVersion}
                 </span>
               </div>
@@ -93,7 +93,7 @@ export const DPDPConsentLifecycleWorkspace: React.FC<DPDPConsentLifecycleWorkspa
                 {c.consentState === 'GIVEN' && (
                   <button
                     onClick={() => setWithdrawingId(c.id)}
-                    className="px-2.5 py-1 text-[11px] font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 rounded border border-rose-200 dark:border-rose-800 transition-colors"
+                    className="px-2.5 py-1 text-xs font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 rounded border border-rose-200 dark:border-rose-800 transition-colors"
                   >
                     Simulate Withdrawal
                   </button>
@@ -104,26 +104,26 @@ export const DPDPConsentLifecycleWorkspace: React.FC<DPDPConsentLifecycleWorkspa
             {/* Cryptographic Hash & Timeline */}
             <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/60 space-y-2 text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-slate-400 font-bold uppercase text-[10px]">Consent Artifact SHA-256 Proof:</span>
-                <span className="font-mono text-[10px] text-indigo-600 dark:text-indigo-400 truncate max-w-sm">
+                <span className="text-slate-400 font-bold uppercase text-xs">Consent Artifact SHA-256 Proof:</span>
+                <span className="font-mono text-xs text-indigo-600 dark:text-indigo-400 truncate max-w-sm">
                   {c.consentArtifactSha256}
                 </span>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 border-t border-slate-200/60 dark:border-slate-700/60 text-[11px]">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 border-t border-slate-200/60 dark:border-slate-700/60 text-xs">
                 <div>
-                  <span className="text-slate-400 block text-[10px]">Granted Date</span>
+                  <span className="text-slate-400 block text-xs">Granted Date</span>
                   <span className="font-medium text-slate-800 dark:text-slate-200">{new Date(c.grantedAt).toLocaleDateString()}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[10px]">Channel</span>
+                  <span className="text-slate-400 block text-xs">Channel</span>
                   <span className="font-medium text-slate-800 dark:text-slate-200">{c.sourceChannel}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[10px]">Downstream Status</span>
+                  <span className="text-slate-400 block text-xs">Downstream Status</span>
                   <span className="font-bold text-emerald-600 dark:text-emerald-400">{c.downstreamRestrictionStatus}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[10px]">Masked Origin IP</span>
+                  <span className="text-slate-400 block text-xs">Masked Origin IP</span>
                   <span className="font-mono text-slate-600 dark:text-slate-400">{c.ipAddressMasked}</span>
                 </div>
               </div>
@@ -136,7 +136,7 @@ export const DPDPConsentLifecycleWorkspace: React.FC<DPDPConsentLifecycleWorkspa
                   <AlertTriangle className="w-4 h-4 text-rose-600" />
                   <span>Execute Downstream Processing Restriction Cascade</span>
                 </div>
-                <p className="text-[11px] text-rose-700 dark:text-rose-300 leading-snug">
+                <p className="text-xs text-rose-700 dark:text-rose-300 leading-snug">
                   Executing consent withdrawal will instantly notify all downstream processing queues (Analytics, Email Dispatcher, Marketing DB) to halt processing.
                 </p>
                 <input

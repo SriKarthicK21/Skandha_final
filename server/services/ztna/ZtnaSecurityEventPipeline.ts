@@ -2,9 +2,15 @@
 // SKANDA ZERO TRUST NETWORK ACCESS: SECURITY EVENT PIPELINE
 // Path: server/services/ztna/ZtnaSecurityEventPipeline.ts
 //
-// Ingests real-time security events from IdP, EDR, SIEM, and PEP webhooks.
-// Verifies HMAC-SHA256 signatures, provides replay protection & deduplication,
-// routes to the CAE pipeline, and commits to the Transactional Outbox.
+// Ingests security events from IdP / EDR / PEP webhooks (ZTNA-005, ZTNA-015):
+//  - signing secret is mandatory (ZTNA_WEBHOOK_SECRET, >= 32 chars); no fallback;
+//  - signature, timestamp and idempotency key are all mandatory;
+//  - the HMAC covers `${timestamp}.${idempotencyKey}.${body}` so neither the
+//    timestamp nor the idempotency key can be altered to replay a captured event;
+//  - timestamp must be within ±300 s;
+//  - de-duplication is tenant-scoped and durable (UNIQUE(tenant_id, idempotency_key))
+//    with a bounded in-memory front cache;
+//  - event types and severities are validated against the documented enums.
 // ============================================================================
 
 import crypto from 'crypto';
@@ -12,26 +18,53 @@ import { ztnaRepository } from '../../repositories/ZtnaRepository.js';
 import { ZtnaSecurityEvent, ZtnaEventType } from '../../../src/types/ztnaTypes.js';
 import { outboxBrokerService } from '../OutboxBrokerService.js';
 import { ztnaContinuousAccessEvaluationService } from './ZtnaContinuousAccessEvaluationService.js';
+import { ZtnaError } from './ZtnaErrors.js';
+
+export const WEBHOOK_MAX_SKEW_SECONDS = 300;
+const MIN_SECRET_LENGTH = 32;
+const DEDUP_CACHE_MAX = 50000;
+
+export const ZTNA_EVENT_TYPES: ReadonlyArray<ZtnaEventType> = [
+  'USER_TERMINATED', 'USER_ACCOUNT_DISABLED', 'MFA_REVOKED', 'DEVICE_NON_COMPLIANT', 'DEVICE_EDR_COMPROMISED',
+  'IDENTITY_RISK_ELEVATED', 'IMPOSSIBLE_TRAVEL_DETECTED', 'RESOURCE_SENSITIVITY_ELEVATED', 'POLICY_UPDATED',
+  'PEP_SESSION_TERMINATED_EXTERNALLY', 'ADMIN_EMERGENCY_REVOCATION', 'JIT_GRANT_EXPIRED',
+];
+const SEVERITIES = ['INFO', 'LOW', 'MEDIUM', 'HIGH', 'CRITICAL'] as const;
 
 export interface IngestEventInput {
   tenantId: string;
-  eventType: ZtnaEventType;
-  subjectUserId?: string;
-  deviceId?: string;
-  applicationId?: string;
-  sessionId?: string;
-  severity?: 'INFO' | 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
-  source?: string;
+  /** Exact body string that was signed (for JSON bodies: JSON.stringify of the parsed body). */
+  body: string;
   payload: Record<string, any>;
-  idempotencyKey?: string;
   signature?: string;
-  signatureSecret?: string;
-  timestamp?: string | number;
+  timestamp?: string;
+  idempotencyKey?: string;
+  source?: string;
+}
+
+export function resolveWebhookSecret(): string {
+  const secret = process.env.ZTNA_WEBHOOK_SECRET;
+  if (!secret || secret.length < MIN_SECRET_LENGTH) {
+    throw new ZtnaError('WEBHOOK_SECRET_NOT_CONFIGURED', 'Webhook ingestion is disabled: ZTNA_WEBHOOK_SECRET (>= 32 characters) is not configured');
+  }
+  return secret;
+}
+
+/** Computes the expected signature. Exported for senders/tests. */
+export function signWebhook(secret: string, timestamp: string, idempotencyKey: string, body: string): string {
+  return crypto.createHmac('sha256', secret).update(`${timestamp}.${idempotencyKey}.${body}`).digest('hex');
+}
+
+function parseTimestampSeconds(ts: string): number {
+  if (/^\d{10}$/.test(ts)) return Number(ts);
+  if (/^\d{13}$/.test(ts)) return Math.floor(Number(ts) / 1000);
+  const ms = Date.parse(ts);
+  return Number.isNaN(ms) ? NaN : Math.floor(ms / 1000);
 }
 
 export class ZtnaSecurityEventPipeline {
   private static instance: ZtnaSecurityEventPipeline;
-  private processedKeys: Set<string> = new Set();
+  private recentKeys: Map<string, number> = new Map(); // `${tenant}\u0000${key}` → expiry ms
 
   private constructor() {}
 
@@ -42,93 +75,120 @@ export class ZtnaSecurityEventPipeline {
     return ZtnaSecurityEventPipeline.instance;
   }
 
+  private seenRecently(tenantId: string, key: string): boolean {
+    const k = `${tenantId}\u0000${key}`;
+    const exp = this.recentKeys.get(k);
+    if (exp && exp > Date.now()) return true;
+    if (exp) this.recentKeys.delete(k);
+    return false;
+  }
+
+  private remember(tenantId: string, key: string): void {
+    if (this.recentKeys.size >= DEDUP_CACHE_MAX) {
+      const oldest = this.recentKeys.keys().next().value;
+      if (oldest !== undefined) this.recentKeys.delete(oldest);
+    }
+    this.recentKeys.set(`${tenantId}\u0000${key}`, Date.now() + 24 * 3600 * 1000);
+  }
+
+  /** Verifies authenticity, freshness and uniqueness. Throws ZtnaError on any failure. */
+  public verify(input: IngestEventInput): { timestampSeconds: number; idempotencyKey: string } {
+    const secret = resolveWebhookSecret();
+    const idempotencyKey = (input.idempotencyKey || '').trim();
+    if (!idempotencyKey || idempotencyKey.length > 200) {
+      throw new ZtnaError('WEBHOOK_IDEMPOTENCY_KEY_REQUIRED', 'Idempotency-Key header (1–200 chars) is required');
+    }
+    const ts = (input.timestamp || '').trim();
+    const tsSeconds = ts ? parseTimestampSeconds(ts) : NaN;
+    if (!ts || Number.isNaN(tsSeconds) || Math.abs(Math.floor(Date.now() / 1000) - tsSeconds) > WEBHOOK_MAX_SKEW_SECONDS) {
+      throw new ZtnaError('WEBHOOK_TIMESTAMP_INVALID', `X-ZTNA-Timestamp is missing or outside the ±${WEBHOOK_MAX_SKEW_SECONDS}s window`);
+    }
+    const provided = (input.signature || '').replace(/^sha256=/, '').trim();
+    const expected = signWebhook(secret, ts, idempotencyKey, input.body);
+    const a = Buffer.from(provided, 'hex');
+    const b = Buffer.from(expected, 'hex');
+    if (!/^[0-9a-fA-F]{64}$/.test(provided) || a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+      throw new ZtnaError('WEBHOOK_SIGNATURE_INVALID', 'Webhook HMAC-SHA256 signature verification failed');
+    }
+    return { timestampSeconds: tsSeconds, idempotencyKey };
+  }
+
   public async ingestSecurityEvent(input: IngestEventInput): Promise<{
     accepted: boolean;
-    eventId: string;
+    duplicate: boolean;
+    eventId: string | null;
     caeTriggered: boolean;
     affectedSessionsCount: number;
     evaluationResult?: any;
   }> {
-    const now = new Date().toISOString();
-    const eventId = `evt-${crypto.randomUUID()}`;
-    // 1. Timestamp Freshness Check (>300 seconds is rejected as expired replay)
-    if (input.timestamp) {
-      const eventTime = typeof input.timestamp === 'number' ? input.timestamp : new Date(input.timestamp).getTime();
-      const nowMs = Date.now();
-      if (isNaN(eventTime) || Math.abs(nowMs - eventTime) > 300 * 1000) {
-        throw new Error('Webhook event timestamp expired or exceeded maximum clock skew tolerance (300s)');
-      }
+    const receivedAt = new Date().toISOString();
+    const { idempotencyKey } = this.verify(input);
+
+    const p = input.payload || {};
+    if (!ZTNA_EVENT_TYPES.includes(p.eventType)) {
+      throw new ZtnaError('VALIDATION_ERROR', `Unsupported eventType '${String(p.eventType)}'`);
     }
+    const severity = p.severity === undefined ? 'MEDIUM' : p.severity;
+    if (!SEVERITIES.includes(severity)) throw new ZtnaError('VALIDATION_ERROR', `Unsupported severity '${String(p.severity)}'`);
+    const str = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, 200) : undefined);
 
-    // 2. Cryptographic HMAC-SHA256 Signature Verification
-    let signatureVerified = false;
-    if (input.signature) {
-      const secret = input.signatureSecret || process.env.ZTNA_WEBHOOK_SECRET || 'skanda_ztna_webhook_signing_key_2026';
-      const computedHex = crypto.createHmac('sha256', secret).update(JSON.stringify(input.payload)).digest('hex');
-      const sigClean = input.signature.replace(/^sha256=/, '').trim();
-
-      // Safe buffer length comparison before timingSafeEqual to avoid RangeError
-      const sigBuf = Buffer.from(sigClean, 'hex');
-      const compBuf = Buffer.from(computedHex, 'hex');
-
-      if (sigBuf.length === 0 || sigBuf.length !== compBuf.length || !crypto.timingSafeEqual(sigBuf, compBuf)) {
-        throw new Error('Webhook cryptographic HMAC-SHA256 signature verification failed');
-      }
-      signatureVerified = true;
+    if (this.seenRecently(input.tenantId, idempotencyKey) || ztnaRepository.hasSecurityEvent(input.tenantId, idempotencyKey)) {
+      return { accepted: true, duplicate: true, eventId: null, caeTriggered: false, affectedSessionsCount: 0 };
     }
-
-    // 3. Replay Protection & Event Deduplication
-    const idempotencyKey = input.idempotencyKey || (input.payload?.eventId ? `idemp-${input.payload.eventId}` : crypto.createHash('sha256').update(JSON.stringify(input.payload) + now).digest('hex'));
-
-    if (this.processedKeys.has(idempotencyKey)) {
-      return {
-        accepted: true,
-        eventId: `dedup-${idempotencyKey}`,
-        caeTriggered: false,
-        affectedSessionsCount: 0,
-      };
-    }
-    this.processedKeys.add(idempotencyKey);
 
     const eventRecord: ZtnaSecurityEvent = {
-      eventId,
+      eventId: `evt-${crypto.randomUUID()}`,
       tenantId: input.tenantId,
       idempotencyKey,
-      eventType: input.eventType,
-      subjectUserId: input.subjectUserId,
-      deviceId: input.deviceId,
-      applicationId: input.applicationId,
-      sessionId: input.sessionId,
-      severity: input.severity || 'HIGH',
-      source: input.source || 'WEBHOOK_PIPELINE',
-      timestamp: now,
-      signatureVerified,
-      payload: input.payload,
+      eventType: p.eventType,
+      subjectUserId: str(p.userId ?? p.subjectUserId),
+      deviceId: str(p.deviceId),
+      applicationId: str(p.applicationId),
+      sessionId: str(p.sessionId),
+      severity,
+      source: str(input.source) || 'SIGNED_WEBHOOK',
+      timestamp: receivedAt,
+      signatureVerified: true,
+      payload: p,
       processed: false,
     };
 
-    // Commit to SQLite
-    ztnaRepository.recordSecurityEvent(input.tenantId, eventRecord);
+    const inserted = ztnaRepository.recordSecurityEvent(input.tenantId, eventRecord);
+    this.remember(input.tenantId, idempotencyKey);
+    if (!inserted) {
+      return { accepted: true, duplicate: true, eventId: null, caeTriggered: false, affectedSessionsCount: 0 };
+    }
 
-    // Transactional Outbox
     outboxBrokerService.enqueueEvent({
       tenantId: input.tenantId,
-      eventType: `ZTNA_EVENT_${input.eventType}`,
+      eventType: `ZTNA_EVENT_${eventRecord.eventType}`,
       aggregateType: 'ZTNA_SECURITY_EVENT',
-      aggregateId: eventId,
+      aggregateId: eventRecord.eventId,
       payload: eventRecord,
     });
 
-    // Continuous Access Evaluation (CAE) Dispatch
-    const caeResult = await ztnaContinuousAccessEvaluationService.evaluateSecurityEvent(input.tenantId, eventRecord);
+    const caeResult = await ztnaContinuousAccessEvaluationService.evaluateSecurityEvent(input.tenantId, eventRecord, { eventReceivedAt: receivedAt });
+    ztnaRepository.markSecurityEventProcessed(input.tenantId, eventRecord.eventId, {
+      actionRequired: caeResult.actionRequired,
+      actionType: caeResult.actionType,
+      enforcementStatus: caeResult.enforcementStatus,
+      affectedSessionIds: caeResult.affectedSessionIds,
+      evaluatedAt: caeResult.evaluatedAt,
+    });
 
     return {
       accepted: true,
-      eventId,
+      duplicate: false,
+      eventId: eventRecord.eventId,
       caeTriggered: caeResult.actionRequired,
       affectedSessionsCount: caeResult.affectedSessionIds.length,
       evaluationResult: caeResult,
     };
+  }
+
+  /** Test hook. */
+  public clearReplayCache(): void {
+    this.recentKeys.clear();
   }
 }
 

@@ -180,7 +180,7 @@ export const DPDPPrivacyReportsStudio: React.FC<DPDPPrivacyReportsStudioProps> =
                   />
                   <div className="space-y-0.5">
                     <div className="text-xs font-bold">{rep.title}</div>
-                    <div className="text-[10px] text-slate-400">{rep.section}</div>
+                    <div className="text-xs text-slate-400">{rep.section}</div>
                   </div>
                 </button>
               );
@@ -194,7 +194,7 @@ export const DPDPPrivacyReportsStudio: React.FC<DPDPPrivacyReportsStudioProps> =
             {/* Report Header */}
             <div className="border-b border-slate-800 pb-4 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                <span className="px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                   {activeReport.section}
                 </span>
                 <span className="text-xs text-slate-400 font-mono">
@@ -239,15 +239,15 @@ export const DPDPPrivacyReportsStudio: React.FC<DPDPPrivacyReportsStudioProps> =
                   </p>
                   <div className="grid grid-cols-3 gap-2 text-center pt-2">
                     <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-                      <div className="text-slate-400 text-[10px]">Statutory Clauses</div>
+                      <div className="text-slate-400 text-xs">Statutory Clauses</div>
                       <div className="text-lg font-bold text-white font-mono">44</div>
                     </div>
                     <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-                      <div className="text-slate-400 text-[10px]">Fully Verified</div>
+                      <div className="text-slate-400 text-xs">Fully Verified</div>
                       <div className="text-lg font-bold text-emerald-400 font-mono">41</div>
                     </div>
                     <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-                      <div className="text-slate-400 text-[10px]">Readiness Index</div>
+                      <div className="text-slate-400 text-xs">Readiness Index</div>
                       <div className="text-lg font-bold text-indigo-400 font-mono">93.2%</div>
                     </div>
                   </div>
@@ -259,7 +259,7 @@ export const DPDPPrivacyReportsStudio: React.FC<DPDPPrivacyReportsStudioProps> =
                   <p>
                     Full inventory of all personal data elements, data classifications, ingestion channels, and lineage mapping across relational, NoSQL, and third-party SaaS environments.
                   </p>
-                  <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 font-mono text-[11px] text-indigo-300">
+                  <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 font-mono text-xs text-indigo-300">
                     Discovered Elements: 142 • Masked Attributes: 89 • Unnotified Elements: 0
                   </div>
                 </div>
@@ -278,7 +278,7 @@ export const DPDPPrivacyReportsStudio: React.FC<DPDPPrivacyReportsStudioProps> =
                   <p>
                     Comprehensive audit log of all 7 Data Principal statutory rights (Access, Correction, Updating, Erasure, Grievance, Nomination), with strict 9-stage fulfillment tracking.
                   </p>
-                  <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 font-mono text-[11px] text-emerald-300">
+                  <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 font-mono text-xs text-emerald-300">
                     Total Requests: 12 • Average SLA: 2.1 Days • Evidence Verification: 100%
                   </div>
                 </div>

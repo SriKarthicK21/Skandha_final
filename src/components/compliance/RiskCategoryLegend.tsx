@@ -269,11 +269,11 @@ export const RiskCategoryLegend: React.FC<RiskCategoryLegendProps> = ({
                 <span className={`text-xs font-bold uppercase tracking-wider ${theme === 'light' ? 'text-slate-800' : 'text-slate-200'}`}>
                   Filter by Residual Risk Severity
                 </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-500 font-bold border border-indigo-500/30">
+                <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-500 font-bold border border-indigo-500/30">
                   {activeCellsCount} / {total} Active
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Click risk categories below to toggle matrix cell visibility in real time.
               </p>
             </div>
@@ -312,7 +312,7 @@ export const RiskCategoryLegend: React.FC<RiskCategoryLegendProps> = ({
                     />
                     <Icon className="w-3.5 h-3.5 shrink-0" />
                     <span>{cat.shortLabel}</span>
-                    <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-black/10 dark:bg-white/10">
+                    <span className="text-xs font-mono px-1.5 py-0.2 rounded bg-black/10 dark:bg-white/10">
                       {count}
                     </span>
                     {isSelected ? (
@@ -328,7 +328,7 @@ export const RiskCategoryLegend: React.FC<RiskCategoryLegendProps> = ({
                       e.stopPropagation();
                       onIsolateCategory(cat.level);
                     }}
-                    className={`ml-1 px-1.5 py-1 rounded text-[10px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer border ${
+                    className={`ml-1 px-1.5 py-1 rounded text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer border ${
                       theme === 'light'
                         ? 'bg-white border-slate-300 text-slate-600 hover:bg-slate-100 hover:text-indigo-600'
                         : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700 hover:text-indigo-400'
@@ -346,7 +346,7 @@ export const RiskCategoryLegend: React.FC<RiskCategoryLegendProps> = ({
           <div className="flex items-center space-x-2 flex-wrap">
             {/* Display Mode: Dim vs Blank Out */}
             <div
-              className={`flex items-center p-0.5 rounded-lg border text-[11px] font-medium ${
+              className={`flex items-center p-0.5 rounded-lg border text-xs font-medium ${
                 theme === 'light' ? 'bg-white border-slate-300' : 'bg-slate-950 border-slate-800'
               }`}
               title="Change how non-matching cells are visualized in the matrix"
@@ -428,11 +428,11 @@ export const RiskCategoryLegend: React.FC<RiskCategoryLegendProps> = ({
                 <h3 className={`text-base font-bold ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
                   Dynamic Residual Risk Category Legend &amp; Filtering
                 </h3>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-rose-500/15 text-rose-500 border border-rose-500/30">
+                <span className="px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-rose-500/15 text-rose-500 border border-rose-500/30">
                   Critical &bull; High &bull; Medium &bull; Low
                 </span>
                 {!allSelected && (
-                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/15 text-indigo-500 border border-indigo-500/30 flex items-center space-x-1">
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-500 border border-indigo-500/30 flex items-center space-x-1">
                     <Filter className="w-2.5 h-2.5" />
                     <span>{selectedCategories.length} of 4 Categories Active ({activeCellsCount} cells)</span>
                   </span>
@@ -574,7 +574,7 @@ export const RiskCategoryLegend: React.FC<RiskCategoryLegendProps> = ({
 
       {/* 4-Column Interactive Risk Category Cards Grid */}
       <div className="p-4 sm:p-5">
-        <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3 flex items-center justify-between">
+        <div className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3 flex items-center justify-between">
           <span>Toggle any risk category card below to include / exclude it from the matrix view:</span>
           {!allSelected && (
             <button
@@ -621,7 +621,7 @@ export const RiskCategoryLegend: React.FC<RiskCategoryLegendProps> = ({
                         {cat.badgeCode}
                       </span>
                       <span
-                        className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded border ${
+                        className={`text-xs font-mono font-bold px-1.5 py-0.5 rounded border ${
                           isSelected
                             ? theme === 'light'
                               ? cat.badgeActiveLight
@@ -648,12 +648,12 @@ export const RiskCategoryLegend: React.FC<RiskCategoryLegendProps> = ({
                       {isSelected ? (
                         <>
                           <Eye className="w-3.5 h-3.5" />
-                          <span className="text-[10px]">Active</span>
+                          <span className="text-xs">Active</span>
                         </>
                       ) : (
                         <>
                           <EyeOff className="w-3.5 h-3.5" />
-                          <span className="text-[10px]">Hidden</span>
+                          <span className="text-xs">Hidden</span>
                         </>
                       )}
                     </button>
@@ -676,9 +676,9 @@ export const RiskCategoryLegend: React.FC<RiskCategoryLegendProps> = ({
                   </div>
 
                   {/* Metrics Quick Chips */}
-                  <div className="grid grid-cols-2 gap-2 mt-3 pt-2.5 border-t border-black/10 dark:border-white/10 text-[11px]">
+                  <div className="grid grid-cols-2 gap-2 mt-3 pt-2.5 border-t border-black/10 dark:border-white/10 text-xs">
                     <div className="p-2 rounded-xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5">
-                      <span className="text-[10px] uppercase font-bold tracking-wider opacity-60 block">
+                      <span className="text-xs uppercase font-bold tracking-wider opacity-60 block">
                         Statutory SLA
                       </span>
                       <span className="font-mono font-bold flex items-center space-x-1 mt-0.5">
@@ -687,7 +687,7 @@ export const RiskCategoryLegend: React.FC<RiskCategoryLegendProps> = ({
                       </span>
                     </div>
                     <div className="p-2 rounded-xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5">
-                      <span className="text-[10px] uppercase font-bold tracking-wider opacity-60 block">
+                      <span className="text-xs uppercase font-bold tracking-wider opacity-60 block">
                         Open Findings
                       </span>
                       <span className="font-mono font-bold flex items-center space-x-1 mt-0.5">
@@ -699,7 +699,7 @@ export const RiskCategoryLegend: React.FC<RiskCategoryLegendProps> = ({
 
                   {/* Process State Description */}
                   <div className="mt-3 pt-2 border-t border-black/10 dark:border-white/10">
-                    <span className="text-[10px] uppercase font-bold tracking-wider opacity-70 block">
+                    <span className="text-xs uppercase font-bold tracking-wider opacity-70 block">
                       Operational Severity
                     </span>
                     <p className="text-xs leading-relaxed mt-0.5 font-medium line-clamp-3">
@@ -709,9 +709,9 @@ export const RiskCategoryLegend: React.FC<RiskCategoryLegendProps> = ({
 
                   {/* Expanded Section: Audit Evidence, Action, and Regulatory Breach Risk */}
                   {isExpanded && (
-                    <div className="mt-3 pt-2.5 border-t border-black/10 dark:border-white/10 space-y-2 text-[11px]">
+                    <div className="mt-3 pt-2.5 border-t border-black/10 dark:border-white/10 space-y-2 text-xs">
                       <div>
-                        <span className="text-[10px] uppercase font-bold tracking-wider opacity-70 block">
+                        <span className="text-xs uppercase font-bold tracking-wider opacity-70 block">
                           External Auditor Evidence Expectation
                         </span>
                         <p className="leading-snug mt-0.5 opacity-90">
@@ -720,7 +720,7 @@ export const RiskCategoryLegend: React.FC<RiskCategoryLegendProps> = ({
                       </div>
 
                       <div>
-                        <span className="text-[10px] uppercase font-bold tracking-wider opacity-70 block">
+                        <span className="text-xs uppercase font-bold tracking-wider opacity-70 block">
                           Mandatory Remediation Protocol
                         </span>
                         <p className="leading-snug mt-0.5 opacity-90 font-medium">
@@ -728,7 +728,7 @@ export const RiskCategoryLegend: React.FC<RiskCategoryLegendProps> = ({
                         </p>
                       </div>
 
-                      <div className="p-2 rounded-lg bg-black/5 dark:bg-white/5 text-[10px]">
+                      <div className="p-2 rounded-lg bg-black/5 dark:bg-white/5 text-xs">
                         <span className="font-bold opacity-80 block">Regulatory Compliance Impact:</span>
                         <span className="font-semibold text-rose-600 dark:text-rose-400">
                           {cat.regulatoryBreachRisk}
@@ -782,7 +782,7 @@ export const RiskCategoryLegend: React.FC<RiskCategoryLegendProps> = ({
                   <Flame className="w-4 h-4 text-rose-500" />
                   <span>Inherent Threat Weighting Formula</span>
                 </div>
-                <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
+                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                   Effective Exposure = <code>Math.min(100, (100 - Score) × InherentWeight)</code>.
                   Clauses like Annex A.8 (1.8x) or MAS Domain 10 (1.6x) are mathematically amplified, promoting gaps directly into the Critical tier.
                 </p>
@@ -795,7 +795,7 @@ export const RiskCategoryLegend: React.FC<RiskCategoryLegendProps> = ({
                   <SlidersHorizontal className="w-4 h-4 text-indigo-500" />
                   <span>Dual Filter Matrix Behavior</span>
                 </div>
-                <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
+                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                   When you toggle risk categories, cells matching unselected categories are either dimmed or masked out.
                   Active KPI cards, export files, and composite scorecards update dynamically to match your filtered view.
                 </p>
@@ -808,7 +808,7 @@ export const RiskCategoryLegend: React.FC<RiskCategoryLegendProps> = ({
                   <FileCheck2 className="w-4 h-4 text-emerald-500" />
                   <span>Audit Trail Traceability</span>
                 </div>
-                <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
+                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                   Every filtered cell maintains its full forensic lineage: Click any cell to view underlying ISO clauses, MAS requirements, cryptographic evidence hashes, and CAPA remediation history.
                 </p>
               </div>

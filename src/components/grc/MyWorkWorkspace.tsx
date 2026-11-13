@@ -135,7 +135,7 @@ export const MyWorkWorkspace: React.FC = () => {
             }`}
           >
             <span>{tab.label}</span>
-            <span className={`px-1.5 py-0.5 rounded-full text-[10px] ${
+            <span className={`px-1.5 py-0.5 rounded-full text-xs ${
               activeTab === tab.id ? 'bg-white/20 dark:bg-slate-950/30 text-white dark:text-slate-950 font-black' : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-400'
             }`}>
               {tab.count}
@@ -168,7 +168,7 @@ export const MyWorkWorkspace: React.FC = () => {
                   <div className="flex items-center gap-3 shrink-0">
                     <div className="text-right hidden sm:block">
                       <div className="text-xs font-bold text-slate-700 dark:text-slate-300">{task.slaHoursRemaining}h SLA</div>
-                      <div className="text-[11px] text-slate-500">{task.state}</div>
+                      <div className="text-xs text-slate-500">{task.state}</div>
                     </div>
                     <PremiumButton size="sm" variant="secondary">
                       Open Action
@@ -202,7 +202,7 @@ export const MyWorkWorkspace: React.FC = () => {
                     </div>
                     <h3 className="text-sm font-bold text-slate-900 dark:text-white">{task.title}</h3>
                     <p className="text-xs text-slate-600 dark:text-slate-300">{task.description}</p>
-                    <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                    <div className="text-xs text-slate-500 dark:text-slate-400">
                       Submitted by: <strong className="text-slate-800 dark:text-slate-200">{task.assignee}</strong> • SLA Remaining: <strong className="text-amber-600 dark:text-amber-400">{task.slaHoursRemaining} hours</strong>
                     </div>
                   </div>
@@ -306,7 +306,7 @@ export const MyWorkWorkspace: React.FC = () => {
                     </div>
                     <h4 className="text-sm font-bold text-slate-900 dark:text-white">{exc.title}</h4>
                     <p className="text-xs text-slate-600 dark:text-slate-300">Compensating Safeguards: {exc.compensatingControls}</p>
-                    <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                    <div className="text-xs text-slate-500 dark:text-slate-400">
                       Expiry Date: <strong className="text-rose-600 dark:text-rose-400">{exc.expiryDate}</strong> • Inherent Risk: {exc.inherentRiskScore} → Residual Risk: {exc.residualRiskScore}
                     </div>
                   </div>

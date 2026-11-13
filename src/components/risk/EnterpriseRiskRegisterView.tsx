@@ -112,7 +112,7 @@ export const EnterpriseRiskRegisterView: React.FC<EnterpriseRiskRegisterProps> =
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-slate-950/70 border-b border-slate-800 text-slate-400 font-semibold uppercase text-[11px] tracking-wider">
+              <tr className="bg-slate-950/70 border-b border-slate-800 text-slate-400 font-semibold uppercase text-xs tracking-wider">
                 <th className="py-3.5 px-4">Risk Identifier & Title</th>
                 <th className="py-3.5 px-3">Category</th>
                 <th className="py-3.5 px-3 text-center">Inherent</th>
@@ -150,7 +150,7 @@ export const EnterpriseRiskRegisterView: React.FC<EnterpriseRiskRegisterProps> =
                       <td className="py-3 px-4">
                         <div className="space-y-0.5">
                           <div className="flex items-center gap-1.5">
-                            <span className="font-mono text-indigo-400 font-bold bg-indigo-500/10 px-1.5 py-0.5 rounded text-[10px] border border-indigo-500/20">
+                            <span className="font-mono text-indigo-400 font-bold bg-indigo-500/10 px-1.5 py-0.5 rounded text-xs border border-indigo-500/20">
                               {risk.riskCode}
                             </span>
                             <span
@@ -160,14 +160,14 @@ export const EnterpriseRiskRegisterView: React.FC<EnterpriseRiskRegisterProps> =
                               {risk.title}
                             </span>
                           </div>
-                          <p className="text-[11px] text-slate-400 line-clamp-1 max-w-md">
+                          <p className="text-xs text-slate-400 line-clamp-1 max-w-md">
                             {risk.riskStatement}
                           </p>
                         </div>
                       </td>
 
                       <td className="py-3 px-3">
-                        <span className="text-slate-300 bg-slate-800 px-2 py-0.5 rounded text-[11px] whitespace-nowrap">
+                        <span className="text-slate-300 bg-slate-800 px-2 py-0.5 rounded text-xs whitespace-nowrap">
                           {risk.category}
                         </span>
                       </td>
@@ -183,18 +183,18 @@ export const EnterpriseRiskRegisterView: React.FC<EnterpriseRiskRegisterProps> =
                       </td>
 
                       <td className="py-3 px-3 text-center">
-                        <span className={`px-2 py-0.5 rounded font-mono font-bold text-[11px] border ${severityBadge}`}>
+                        <span className={`px-2 py-0.5 rounded font-mono font-bold text-xs border ${severityBadge}`}>
                           {risk.residualRiskScore}/25 ({risk.residualLevel})
                         </span>
                       </td>
 
                       <td className="py-3 px-3 text-center">
                         {risk.isOutsideAppetite ? (
-                          <span className="text-[10px] font-bold text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded border border-rose-500/30 inline-flex items-center gap-1">
+                          <span className="text-xs font-bold text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded border border-rose-500/30 inline-flex items-center gap-1">
                             <AlertTriangle className="w-3 h-3" /> Breach ({risk.riskAppetiteScore})
                           </span>
                         ) : (
-                          <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                          <span className="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
                             Nominal (≤{risk.riskAppetiteScore})
                           </span>
                         )}
@@ -202,7 +202,7 @@ export const EnterpriseRiskRegisterView: React.FC<EnterpriseRiskRegisterProps> =
 
                       <td className="py-3 px-3 text-center">
                         <span
-                          className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
+                          className={`text-xs font-bold px-1.5 py-0.5 rounded ${
                             risk.riskVelocity === 'INCREASING'
                               ? 'text-orange-400 bg-orange-500/10'
                               : risk.riskVelocity === 'DECREASING'
@@ -215,29 +215,29 @@ export const EnterpriseRiskRegisterView: React.FC<EnterpriseRiskRegisterProps> =
                       </td>
 
                       <td className="py-3 px-3 text-slate-300">
-                        <div className="text-[11px] font-medium">{risk.riskOwner}</div>
-                        <div className="text-[10px] text-slate-500">{risk.accountableExecutive}</div>
+                        <div className="text-xs font-medium">{risk.riskOwner}</div>
+                        <div className="text-xs text-slate-500">{risk.accountableExecutive}</div>
                       </td>
 
                       <td className="py-3 px-4 text-right whitespace-nowrap">
                         <div className="flex items-center justify-end gap-2">
                           <button
                             onClick={() => onOpenExplainability(risk, 'why')}
-                            className="text-[11px] text-indigo-400 hover:text-indigo-300 font-medium hover:underline"
+                            className="text-xs text-indigo-400 hover:text-indigo-300 font-medium hover:underline"
                           >
                             Why
                           </button>
                           <span className="text-slate-700">|</span>
                           <button
                             onClick={() => onOpenExplainability(risk, 'what-changed')}
-                            className="text-[11px] text-slate-400 hover:text-slate-300 font-medium hover:underline"
+                            className="text-xs text-slate-400 hover:text-slate-300 font-medium hover:underline"
                           >
                             Changed
                           </button>
                           <span className="text-slate-700">|</span>
                           <button
                             onClick={() => onOpenExplainability(risk, 'next-action')}
-                            className="text-[11px] text-amber-400 hover:text-amber-300 font-medium hover:underline"
+                            className="text-xs text-amber-400 hover:text-amber-300 font-medium hover:underline"
                           >
                             Action
                           </button>

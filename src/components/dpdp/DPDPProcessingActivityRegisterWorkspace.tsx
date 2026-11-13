@@ -57,7 +57,7 @@ export const DPDPProcessingActivityRegisterWorkspace: React.FC<DPDPProcessingAct
             <Layers className="w-4 h-4 text-indigo-600" />
             <span>Record of Processing Activities (RoPA) Register</span>
           </h2>
-          <p className="text-[11px] text-slate-500">
+          <p className="text-xs text-slate-500">
             Authoritative inventory of business processing operations, lawful basis, data elements, and third-party recipients.
           </p>
         </div>
@@ -94,28 +94,28 @@ export const DPDPProcessingActivityRegisterWorkspace: React.FC<DPDPProcessingAct
                 <div>
                   <div className="flex items-center space-x-2">
                     <span className="text-xs font-bold text-slate-900 dark:text-white">{act.name}</span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                    <span className="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                       {act.id}
                     </span>
                   </div>
                   <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-snug">{act.businessPurpose}</p>
                 </div>
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 whitespace-nowrap">
+                <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 whitespace-nowrap">
                   {act.applicableBasis}
                 </span>
               </div>
 
-              <div className="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-slate-100 dark:border-slate-800/80 text-[11px]">
+              <div className="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-slate-100 dark:border-slate-800/80 text-xs">
                 <div>
-                  <span className="text-slate-400 text-[10px] block uppercase font-bold">Data Principals</span>
+                  <span className="text-slate-400 text-xs block uppercase font-bold">Data Principals</span>
                   <span className="font-medium text-slate-800 dark:text-slate-200">{act.dataPrincipalCategories.join(', ')}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 text-[10px] block uppercase font-bold">Systems & Stores</span>
+                  <span className="text-slate-400 text-xs block uppercase font-bold">Systems & Stores</span>
                   <span className="font-medium text-slate-800 dark:text-slate-200 truncate block">{act.processingSystems.join(', ')}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 text-[10px] block uppercase font-bold">DPIA Requirement</span>
+                  <span className="text-slate-400 text-xs block uppercase font-bold">DPIA Requirement</span>
                   <span className="font-medium text-indigo-600 dark:text-indigo-400">{act.dpiaRequired ? `Required (${act.dpiaScore}/100)` : 'Standard'}</span>
                 </div>
               </div>
@@ -136,19 +136,19 @@ export const DPDPProcessingActivityRegisterWorkspace: React.FC<DPDPProcessingAct
 
               <div className="space-y-2 text-xs">
                 <div>
-                  <span className="text-slate-400 font-bold uppercase text-[10px]">Owner:</span>
+                  <span className="text-slate-400 font-bold uppercase text-xs">Owner:</span>
                   <div className="font-medium text-slate-900 dark:text-white">{selectedActivity.owner}</div>
                 </div>
                 <div>
-                  <span className="text-slate-400 font-bold uppercase text-[10px]">Deletion & Retention:</span>
+                  <span className="text-slate-400 font-bold uppercase text-xs">Deletion & Retention:</span>
                   <div className="font-medium text-slate-700 dark:text-slate-300">{selectedActivity.deletionRule}</div>
                 </div>
                 <div>
-                  <span className="text-slate-400 font-bold uppercase text-[10px]">Security Safeguards:</span>
+                  <span className="text-slate-400 font-bold uppercase text-xs">Security Safeguards:</span>
                   <div className="font-medium text-slate-700 dark:text-slate-300">{selectedActivity.securityControls.join(' • ')}</div>
                 </div>
                 <div>
-                  <span className="text-slate-400 font-bold uppercase text-[10px]">Review SLA:</span>
+                  <span className="text-slate-400 font-bold uppercase text-xs">Review SLA:</span>
                   <div className="font-medium text-emerald-600">Every {selectedActivity.reviewFrequencyDays} Days (Next: {selectedActivity.nextReviewDate})</div>
                 </div>
               </div>

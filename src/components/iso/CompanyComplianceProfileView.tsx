@@ -30,7 +30,7 @@ export const CompanyComplianceProfileView: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded text-[11px] font-bold tracking-wider uppercase bg-sky-500/10 text-sky-400 border border-sky-500/30">
+              <span className="px-2.5 py-0.5 rounded text-xs font-bold tracking-wider uppercase bg-sky-500/10 text-sky-400 border border-sky-500/30">
                 Calibrated Profile
               </span>
               <span className="text-xs text-slate-500">•</span>
@@ -79,7 +79,7 @@ export const CompanyComplianceProfileView: React.FC = () => {
       {/* 4 Dimension Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
-          <span className="text-[11px] font-semibold text-slate-400 uppercase">Primary Industry & Size</span>
+          <span className="text-xs font-semibold text-slate-400 uppercase">Primary Industry & Size</span>
           <div className="text-sm font-bold text-white truncate">
             {profile?.industry || currentTenant?.industryType || 'Enterprise FinTech'}
           </div>
@@ -89,7 +89,7 @@ export const CompanyComplianceProfileView: React.FC = () => {
         </div>
 
         <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
-          <span className="text-[11px] font-semibold text-slate-400 uppercase">Cloud Infrastructure</span>
+          <span className="text-xs font-semibold text-slate-400 uppercase">Cloud Infrastructure</span>
           <div className="text-sm font-bold text-sky-400 truncate">
             {profile?.primaryCloud || 'AWS & Multi-Cloud'}
           </div>
@@ -99,7 +99,7 @@ export const CompanyComplianceProfileView: React.FC = () => {
         </div>
 
         <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
-          <span className="text-[11px] font-semibold text-slate-400 uppercase">Data Sensitivity Profile</span>
+          <span className="text-xs font-semibold text-slate-400 uppercase">Data Sensitivity Profile</span>
           <div className="text-sm font-bold text-emerald-400 truncate">
             {profile?.handlesPersonalData ? 'Personal & Financial Data' : 'Standard Business Data'}
           </div>
@@ -109,7 +109,7 @@ export const CompanyComplianceProfileView: React.FC = () => {
         </div>
 
         <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
-          <span className="text-[11px] font-semibold text-slate-400 uppercase">Third-Party Complexity</span>
+          <span className="text-xs font-semibold text-slate-400 uppercase">Third-Party Complexity</span>
           <div className="text-sm font-bold text-amber-400 truncate">
             {profile?.usesThirdParties ? 'Multi-Vendor Ecosystem' : 'Internal Operations'}
           </div>
@@ -139,10 +139,10 @@ export const CompanyComplianceProfileView: React.FC = () => {
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-sky-500/10 text-sky-400 border border-sky-500/20">
+                    <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-sky-500/10 text-sky-400 border border-sky-500/20">
                       {area.priority} Priority
                     </span>
-                    <span className="text-[11px] text-slate-400">Trigger: {area.triggeredBy}</span>
+                    <span className="text-xs text-slate-400">Trigger: {area.triggeredBy}</span>
                   </div>
                   <h3 className="text-sm font-bold text-white mt-1.5">
                     {area.name}
@@ -157,18 +157,18 @@ export const CompanyComplianceProfileView: React.FC = () => {
               {/* Mandatory Controls and Clauses */}
               <div className="space-y-2 pt-2 border-t border-slate-800">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-[11px] font-semibold text-slate-400">Mandatory Controls:</span>
+                  <span className="text-xs font-semibold text-slate-400">Mandatory Controls:</span>
                   {area.mandatoryAnnexAControls.map(c => (
-                    <span key={c} className="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-800 text-sky-300 border border-slate-700">
+                    <span key={c} className="text-xs font-semibold px-2 py-0.5 rounded bg-slate-800 text-sky-300 border border-slate-700">
                       {c}
                     </span>
                   ))}
                 </div>
 
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-[11px] font-semibold text-slate-400">Required Clauses:</span>
+                  <span className="text-xs font-semibold text-slate-400">Required Clauses:</span>
                   {area.mandatoryClauses.map(cl => (
-                    <span key={cl} className="text-[10px] font-medium px-2 py-0.5 rounded bg-slate-800/80 text-emerald-300 border border-slate-700">
+                    <span key={cl} className="text-xs font-medium px-2 py-0.5 rounded bg-slate-800/80 text-emerald-300 border border-slate-700">
                       {cl}
                     </span>
                   ))}
@@ -195,7 +195,7 @@ export const CompanyComplianceProfileView: React.FC = () => {
             className="p-3 rounded-lg bg-slate-850 hover:bg-slate-800 border border-slate-750 text-left transition-all"
           >
             <div className="text-xs font-bold text-white">Statement of Applicability (SoA)</div>
-            <div className="text-[11px] text-slate-400 mt-0.5">Annex A Control Justifications</div>
+            <div className="text-xs text-slate-400 mt-0.5">Annex A Control Justifications</div>
           </button>
 
           <button
@@ -203,7 +203,7 @@ export const CompanyComplianceProfileView: React.FC = () => {
             className="p-3 rounded-lg bg-slate-850 hover:bg-slate-800 border border-slate-750 text-left transition-all"
           >
             <div className="text-xs font-bold text-white">Asset-Based Risk Assessment</div>
-            <div className="text-[11px] text-slate-400 mt-0.5">ISO 27001 Clause 6.1.2</div>
+            <div className="text-xs text-slate-400 mt-0.5">ISO 27001 Clause 6.1.2</div>
           </button>
 
           <button
@@ -211,7 +211,7 @@ export const CompanyComplianceProfileView: React.FC = () => {
             className="p-3 rounded-lg bg-slate-850 hover:bg-slate-800 border border-slate-750 text-left transition-all"
           >
             <div className="text-xs font-bold text-white">Policy Generation Studio</div>
-            <div className="text-[11px] text-slate-400 mt-0.5">Auditor-Grade Policy Set</div>
+            <div className="text-xs text-slate-400 mt-0.5">Auditor-Grade Policy Set</div>
           </button>
 
           <button
@@ -219,7 +219,7 @@ export const CompanyComplianceProfileView: React.FC = () => {
             className="p-3 rounded-lg bg-slate-850 hover:bg-slate-800 border border-slate-750 text-left transition-all"
           >
             <div className="text-xs font-bold text-white">Evidence Custody & Hash Vault</div>
-            <div className="text-[11px] text-slate-400 mt-0.5">SHA-256 Verified Artifacts</div>
+            <div className="text-xs text-slate-400 mt-0.5">SHA-256 Verified Artifacts</div>
           </button>
         </div>
       </div>

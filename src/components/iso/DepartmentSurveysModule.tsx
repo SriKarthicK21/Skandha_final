@@ -81,7 +81,7 @@ export const DepartmentSurveysModule: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded text-[11px] font-bold tracking-wider uppercase bg-sky-500/10 text-sky-400 border border-sky-500/30">
+              <span className="px-2.5 py-0.5 rounded text-xs font-bold tracking-wider uppercase bg-sky-500/10 text-sky-400 border border-sky-500/30">
                 Departmental Governance
               </span>
               <span className="text-xs text-slate-500">•</span>
@@ -100,7 +100,7 @@ export const DepartmentSurveysModule: React.FC = () => {
           <div className="bg-slate-950/60 border border-slate-800 p-4 rounded-xl shrink-0 flex items-center gap-5">
             <div className="text-center">
               <div className="text-3xl font-bold text-sky-400">{overallProgress}%</div>
-              <div className="text-[11px] text-slate-400 font-medium">Completed</div>
+              <div className="text-xs text-slate-400 font-medium">Completed</div>
             </div>
             <div className="h-10 w-px bg-slate-800" />
             <div className="text-xs text-slate-400 space-y-1">
@@ -127,7 +127,7 @@ export const DepartmentSurveysModule: React.FC = () => {
         <div className="lg:col-span-4 space-y-2">
           <div className="text-xs font-bold uppercase tracking-wider text-slate-400 px-2 mb-1 flex items-center justify-between">
             <span>In-Scope Departments ({surveys.length})</span>
-            <span className="text-[10px] text-sky-400 font-semibold">ISO 27001 Cl. 4.3</span>
+            <span className="text-xs text-sky-400 font-semibold">ISO 27001 Cl. 4.3</span>
           </div>
 
           <div className="space-y-2">
@@ -157,19 +157,19 @@ export const DepartmentSurveysModule: React.FC = () => {
                         <div className="text-xs font-bold text-white">
                           {survey.departmentName}
                         </div>
-                        <div className="text-[11px] text-slate-400 mt-0.5">
+                        <div className="text-xs text-slate-400 mt-0.5">
                           Lead: {survey.headOfDepartment || 'Designated Lead'}
                         </div>
                       </div>
                     </div>
 
                     <div className="text-right shrink-0">
-                      <span className={`text-[11px] font-bold ${
+                      <span className={`text-xs font-bold ${
                         pct === 100 ? 'text-emerald-400' : 'text-slate-400'
                       }`}>
                         {pct}%
                       </span>
-                      <div className="text-[10px] text-slate-500">{answered}/{survey.questions.length}</div>
+                      <div className="text-xs text-slate-500">{answered}/{survey.questions.length}</div>
                     </div>
                   </div>
 
@@ -195,7 +195,7 @@ export const DepartmentSurveysModule: React.FC = () => {
               {/* Department Survey Header */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
                 <div className="space-y-1">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-sky-400">
+                  <span className="text-xs font-bold uppercase tracking-wider text-sky-400">
                     Department Assessment Survey
                   </span>
                   <h2 className="text-lg font-bold text-white">
@@ -228,11 +228,11 @@ export const DepartmentSurveysModule: React.FC = () => {
                     <div className="flex items-start justify-between gap-4">
                       <div className="space-y-1">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="text-[11px] font-bold text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded border border-sky-500/20">
+                          <span className="text-xs font-bold text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded border border-sky-500/20">
                             Requirement {idx + 1}
                           </span>
                           {q.controlMapping && (
-                            <span className="text-[10px] font-semibold text-indigo-300 bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-500/20">
+                            <span className="text-xs font-semibold text-indigo-300 bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-500/20">
                               Annex {q.controlMapping}
                             </span>
                           )}
@@ -271,7 +271,7 @@ export const DepartmentSurveysModule: React.FC = () => {
 
                     {/* Evidence & Implementation Notes */}
                     <div className="pt-1">
-                      <label className="text-[11px] font-medium text-slate-400 block mb-1">
+                      <label className="text-xs font-medium text-slate-400 block mb-1">
                         Supporting Departmental Evidence & Verification Artifacts
                       </label>
                       <input

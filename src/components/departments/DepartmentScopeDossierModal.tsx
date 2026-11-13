@@ -43,7 +43,7 @@ export const DepartmentScopeDossierModal: React.FC<Props> = ({
             <Shield className="w-5 h-5 text-sky-400" />
             <div>
               <h3 className="text-sm font-bold">ISO 27001:2022 Departmental Scope & Policy Applicability Dossier</h3>
-              <p className="text-[11px] text-slate-400">Formal Clause 4.3 & 5.3 Audit Dossier for Lead External Certification</p>
+              <p className="text-xs text-slate-400">Formal Clause 4.3 & 5.3 Audit Dossier for Lead External Certification</p>
             </div>
           </div>
           <div className="flex items-center space-x-2">
@@ -68,10 +68,10 @@ export const DepartmentScopeDossierModal: React.FC<Props> = ({
           {/* Header Cover */}
           <div className="border-b-2 border-slate-900 pb-6 space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-mono uppercase font-bold tracking-widest text-blue-700 px-2.5 py-1 bg-blue-50 border border-blue-200 rounded">
+              <span className="text-xs font-mono uppercase font-bold tracking-widest text-blue-700 px-2.5 py-1 bg-blue-50 border border-blue-200 rounded">
                 ISO/IEC 27001:2022 • ISMS CLAUSE 4.3 & 5.3
               </span>
-              <span className="text-[10px] text-slate-500 font-mono">
+              <span className="text-xs text-slate-500 font-mono">
                 Date: {new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
               </span>
             </div>
@@ -105,19 +105,19 @@ export const DepartmentScopeDossierModal: React.FC<Props> = ({
                   <div className="flex items-start justify-between border-b border-slate-100 pb-2">
                     <div>
                       <div className="flex items-center space-x-2">
-                        <span className="w-5 h-5 rounded-full bg-slate-900 text-white flex items-center justify-center font-mono text-[10px] font-bold">
+                        <span className="w-5 h-5 rounded-full bg-slate-900 text-white flex items-center justify-center font-mono text-xs font-bold">
                           {idx + 1}
                         </span>
                         <h4 className="text-sm font-bold text-slate-900">{dept.name}</h4>
-                        <span className="text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold">
+                        <span className="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold">
                           {dept.category}
                         </span>
                       </div>
-                      <div className="text-[11px] text-slate-500 mt-0.5 pl-7">
+                      <div className="text-xs text-slate-500 mt-0.5 pl-7">
                         Lead Asset Owner: <strong className="text-slate-800">{dept.leadOwner}</strong> • Staff Headcount: <strong>{dept.headcount}</strong> • Locations: <strong>{dept.workLocations?.join(', ')}</strong>
                       </div>
                     </div>
-                    <div className="text-right text-[11px]">
+                    <div className="text-right text-xs">
                       <span className="font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
                         {dept.readinessScore}% Audit-Ready (CMMI L{dept.maturityLevel})
                       </span>
@@ -126,23 +126,23 @@ export const DepartmentScopeDossierModal: React.FC<Props> = ({
 
                   {/* Scope Boundary */}
                   <div className="pl-7 space-y-1">
-                    <div className="text-[10px] uppercase font-bold text-slate-500">Operational Boundary:</div>
+                    <div className="text-xs uppercase font-bold text-slate-500">Operational Boundary:</div>
                     <p className="text-slate-700 text-xs">{dept.scopeBoundary}</p>
                   </div>
 
                   {/* Systems & Processes */}
                   <div className="pl-7 grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
                     <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-100 space-y-1">
-                      <div className="text-[10px] uppercase font-bold text-slate-500">Critical Systems & Repositories:</div>
-                      <ul className="list-disc list-inside text-[11px] text-slate-700 space-y-0.5">
+                      <div className="text-xs uppercase font-bold text-slate-500">Critical Systems & Repositories:</div>
+                      <ul className="list-disc list-inside text-xs text-slate-700 space-y-0.5">
                         {(dept.criticalAssetsAndSystems || []).map((sys, i) => (
                           <li key={i}>{sys}</li>
                         ))}
                       </ul>
                     </div>
                     <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-100 space-y-1">
-                      <div className="text-[10px] uppercase font-bold text-slate-500">Core Business Processes:</div>
-                      <ul className="list-disc list-inside text-[11px] text-slate-700 space-y-0.5">
+                      <div className="text-xs uppercase font-bold text-slate-500">Core Business Processes:</div>
+                      <ul className="list-disc list-inside text-xs text-slate-700 space-y-0.5">
                         {(dept.coreProcesses || []).map((proc, i) => (
                           <li key={i}>{proc}</li>
                         ))}
@@ -152,11 +152,11 @@ export const DepartmentScopeDossierModal: React.FC<Props> = ({
 
                   {/* Policy Compliance Table */}
                   <div className="pl-7 pt-1">
-                    <div className="text-[10px] uppercase font-bold text-slate-500 mb-1">
+                    <div className="text-xs uppercase font-bold text-slate-500 mb-1">
                       Mandatory ISMS Policies & SOP Enforcements:
                     </div>
                     <div className="rounded-lg border border-slate-200 overflow-hidden">
-                      <table className="w-full text-left text-[11px]">
+                      <table className="w-full text-left text-xs">
                         <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold">
                           <tr>
                             <th className="p-2">Code</th>
@@ -174,7 +174,7 @@ export const DepartmentScopeDossierModal: React.FC<Props> = ({
                               <td className="p-2 text-slate-500">{pol.type}</td>
                               <td className="p-2 text-slate-600 font-mono">{pol.isoClause}</td>
                               <td className="p-2">
-                                <span className={`px-2 py-0.5 rounded font-bold text-[10px] ${
+                                <span className={`px-2 py-0.5 rounded font-bold text-xs ${
                                   pol.status === 'Compliant & Approved'
                                     ? 'bg-emerald-100 text-emerald-800'
                                     : 'bg-amber-100 text-amber-800'
@@ -196,19 +196,19 @@ export const DepartmentScopeDossierModal: React.FC<Props> = ({
           {/* Signatures */}
           <div className="pt-8 border-t-2 border-slate-900 grid grid-cols-2 gap-8 text-xs">
             <div className="space-y-3">
-              <div className="text-[10px] uppercase font-bold text-slate-500">Prepared by (ISMS Lead Implementer):</div>
+              <div className="text-xs uppercase font-bold text-slate-500">Prepared by (ISMS Lead Implementer):</div>
               <div className="h-12 border-b border-slate-400 flex items-end pb-1 italic font-medium text-slate-800">
                 Arjun Mehta, Lead DevOps Architect
               </div>
-              <div className="text-[10px] text-slate-500">Signature & Date</div>
+              <div className="text-xs text-slate-500">Signature & Date</div>
             </div>
 
             <div className="space-y-3">
-              <div className="text-[10px] uppercase font-bold text-slate-500">Approved by (Chief Information Security Officer):</div>
+              <div className="text-xs uppercase font-bold text-slate-500">Approved by (Chief Information Security Officer):</div>
               <div className="h-12 border-b border-slate-400 flex items-end pb-1 italic font-medium text-slate-800">
                 Elena Rostova, CISO
               </div>
-              <div className="text-[10px] text-slate-500">Signature & Date</div>
+              <div className="text-xs text-slate-500">Signature & Date</div>
             </div>
           </div>
         </div>

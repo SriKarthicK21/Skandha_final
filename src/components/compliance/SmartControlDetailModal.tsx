@@ -131,7 +131,7 @@ export const SmartControlDetailModal: React.FC<SmartControlDetailModalProps> = (
                   {ctrl.code}
                 </span>
                 <span
-                  className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase ${
+                  className={`text-xs font-bold px-2 py-0.5 rounded uppercase ${
                     ctrl.currentStatus === 'EFFECTIVE'
                       ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300'
                       : ctrl.currentStatus === 'PARTIALLY_EFFECTIVE'
@@ -217,7 +217,7 @@ export const SmartControlDetailModal: React.FC<SmartControlDetailModalProps> = (
               <ol className="space-y-2 text-xs text-slate-600 dark:text-slate-300">
                 {ctrl.implementationSteps.map((step, idx) => (
                   <li key={idx} className="flex items-start space-x-2">
-                    <span className="w-4 h-4 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300 flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">
+                    <span className="w-4 h-4 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
                       {idx + 1}
                     </span>
                     <span>{step}</span>
@@ -231,7 +231,7 @@ export const SmartControlDetailModal: React.FC<SmartControlDetailModalProps> = (
                 isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-800/50 border-slate-700'
               }`}
             >
-              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+              <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
                 Responsible Owner & Role
               </div>
               <div className="flex items-center space-x-2.5">
@@ -242,14 +242,14 @@ export const SmartControlDetailModal: React.FC<SmartControlDetailModalProps> = (
                   <div className="text-xs font-bold text-[#0F172A] dark:text-white">
                     {ctrl.responsibleOwner}
                   </div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <div className="text-xs text-slate-500 dark:text-slate-400">
                     {ctrl.responsibleRole}
                   </div>
                 </div>
               </div>
 
               <div className="pt-2 border-t border-slate-200 dark:border-slate-700">
-                <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
                   Identified Gap
                 </div>
                 <p className="text-xs text-rose-600 dark:text-rose-400 font-medium">
@@ -306,7 +306,7 @@ export const SmartControlDetailModal: React.FC<SmartControlDetailModalProps> = (
                 <GitBranch className="w-4 h-4 text-emerald-600" />
                 <span>Multi-Framework Harmonization (One Control → Multiple Standards)</span>
               </div>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">
+              <span className="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">
                 6x Multiplier (83% Effort Saved)
               </span>
             </div>
@@ -316,7 +316,7 @@ export const SmartControlDetailModal: React.FC<SmartControlDetailModalProps> = (
                   key={idx}
                   className="p-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center"
                 >
-                  <div className="text-[10px] font-bold text-slate-500 truncate">{fw.framework}</div>
+                  <div className="text-xs font-bold text-slate-500 truncate">{fw.framework}</div>
                   <div className="text-xs font-mono font-bold text-blue-600 dark:text-blue-400 mt-0.5">
                     {fw.controlRef}
                   </div>
@@ -343,7 +343,7 @@ export const SmartControlDetailModal: React.FC<SmartControlDetailModalProps> = (
                     <span className="font-medium text-slate-700 dark:text-slate-300">
                       <strong>{r.code}</strong>: {r.title}
                     </span>
-                    <span className="text-[10px] font-bold text-rose-600">{r.severity}</span>
+                    <span className="text-xs font-bold text-rose-600">{r.severity}</span>
                   </div>
                 ))}
               </div>
@@ -365,7 +365,7 @@ export const SmartControlDetailModal: React.FC<SmartControlDetailModalProps> = (
                     <span className="font-medium text-slate-700 dark:text-slate-300">
                       <strong>{p.code}</strong>: {p.title}
                     </span>
-                    <span className="text-[10px] font-mono text-slate-500">{p.version}</span>
+                    <span className="text-xs font-mono text-slate-500">{p.version}</span>
                   </div>
                 ))}
               </div>

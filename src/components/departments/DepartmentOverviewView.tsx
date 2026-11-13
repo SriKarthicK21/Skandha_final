@@ -196,17 +196,17 @@ export const DepartmentOverviewView: React.FC<Props> = ({
               }`}
             >
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[10px] font-mono uppercase font-bold text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800/80">
+                <span className="text-xs font-mono uppercase font-bold text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800/80">
                   {dept.category.split(' ')[0]}
                 </span>
-                <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
+                <span className={`text-xs font-bold px-1.5 py-0.5 rounded ${
                   pct >= 80 ? 'bg-emerald-500/20 text-emerald-300' : pct >= 50 ? 'bg-amber-500/20 text-amber-300' : 'bg-rose-500/20 text-rose-300'
                 }`}>
                   {pct}% Comp
                 </span>
               </div>
               <h4 className="text-xs font-bold text-white truncate">{dept.name}</h4>
-              <p className="text-[11px] text-slate-400 truncate mt-0.5">
+              <p className="text-xs text-slate-400 truncate mt-0.5">
                 Lead: {dept.leadOwner} • {dept.headcount} staff
               </p>
               <div className="mt-2 w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
@@ -227,17 +227,17 @@ export const DepartmentOverviewView: React.FC<Props> = ({
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[10px] font-mono uppercase font-bold text-sky-400 px-2.5 py-0.5 rounded-full bg-sky-950 border border-sky-800">
+              <span className="text-xs font-mono uppercase font-bold text-sky-400 px-2.5 py-0.5 rounded-full bg-sky-950 border border-sky-800">
                 {currentDept.category}
               </span>
-              <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${
+              <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full border ${
                 currentDept.isInScope
                   ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                   : 'bg-slate-800 text-slate-400 border-slate-700'
               }`}>
                 {currentDept.isInScope ? 'Included in ISMS Scope (Clause 4.3)' : 'Formally Excluded from Scope'}
               </span>
-              <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/40">
+              <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/40">
                 CMMI Maturity: Level {currentDept.maturityLevel || 3} of 5
               </span>
             </div>
@@ -287,60 +287,60 @@ export const DepartmentOverviewView: React.FC<Props> = ({
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3 pt-2">
           <div className="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 space-y-1">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] uppercase font-bold text-slate-400">Department Lead</span>
+              <span className="text-xs uppercase font-bold text-slate-400">Department Lead</span>
               <Users className="w-3.5 h-3.5 text-sky-400" />
             </div>
             <div className="text-sm font-bold text-white truncate">{currentDept.leadOwner}</div>
-            <span className="text-[10px] text-slate-400">{currentDept.headcount} Personnel (Clause 7.2)</span>
+            <span className="text-xs text-slate-400">{currentDept.headcount} Personnel (Clause 7.2)</span>
           </div>
 
           <div className="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 space-y-1">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] uppercase font-bold text-slate-400">Core Processes</span>
+              <span className="text-xs uppercase font-bold text-slate-400">Core Processes</span>
               <Layers className="w-3.5 h-3.5 text-indigo-400" />
             </div>
             <div className="text-sm font-bold text-indigo-300">
               {(currentDept.coreProcesses || []).length} Business Procedures
             </div>
-            <span className="text-[10px] text-slate-400">Clause 8.1 Operations</span>
+            <span className="text-xs text-slate-400">Clause 8.1 Operations</span>
           </div>
 
           <div className="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 space-y-1">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] uppercase font-bold text-slate-400">Critical Systems</span>
+              <span className="text-xs uppercase font-bold text-slate-400">Critical Systems</span>
               <Server className="w-3.5 h-3.5 text-amber-400" />
             </div>
             <div className="text-sm font-bold text-amber-300">
               {(currentDept.criticalAssetsAndSystems || []).length} Tech Assets
             </div>
-            <span className="text-[10px] text-slate-400">Annex A.5.9 Inventory</span>
+            <span className="text-xs text-slate-400">Annex A.5.9 Inventory</span>
           </div>
 
           <div className="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 space-y-1">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] uppercase font-bold text-slate-400">Policy Compliance</span>
+              <span className="text-xs uppercase font-bold text-slate-400">Policy Compliance</span>
               <FileText className="w-3.5 h-3.5 text-emerald-400" />
             </div>
             <div className="text-base font-bold text-emerald-400 flex items-center space-x-1">
               <span>{complianceRate}%</span>
-              <span className="text-[10px] text-slate-400 font-normal">
+              <span className="text-xs text-slate-400 font-normal">
                 ({compliantPolicies.length}/{currentPolicies.length})
               </span>
             </div>
-            <span className="text-[10px] text-slate-400">
+            <span className="text-xs text-slate-400">
               {gapPolicies.length} Required Gaps
             </span>
           </div>
 
           <div className="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 space-y-1 col-span-2 sm:col-span-1">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] uppercase font-bold text-slate-400">Audit Readiness</span>
+              <span className="text-xs uppercase font-bold text-slate-400">Audit Readiness</span>
               <Shield className="w-3.5 h-3.5 text-sky-400" />
             </div>
             <div className="text-base font-bold text-sky-300">
               {currentDept.readinessScore || 85} / 100
             </div>
-            <span className="text-[10px] text-emerald-400">Stage 2 Audit Ready</span>
+            <span className="text-xs text-emerald-400">Stage 2 Audit Ready</span>
           </div>
         </div>
 
@@ -450,14 +450,14 @@ export const DepartmentOverviewView: React.FC<Props> = ({
                     <span className="font-mono text-xs font-bold text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800">
                       {policy.docCode}
                     </span>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                    <span className="text-xs font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300">
                       {policy.type}
                     </span>
-                    <span className="text-[10px] font-mono text-indigo-300 px-2 py-0.5 rounded bg-indigo-950/50 border border-indigo-900/60">
+                    <span className="text-xs font-mono text-indigo-300 px-2 py-0.5 rounded bg-indigo-950/50 border border-indigo-900/60">
                       {policy.isoClause} • {policy.annexAControl}
                     </span>
                     {policy.mandatory && (
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-950/60 text-rose-300 border border-rose-800/60">
+                      <span className="text-xs font-bold px-2 py-0.5 rounded bg-rose-950/60 text-rose-300 border border-rose-800/60">
                         Mandatory ISO Core
                       </span>
                     )}
@@ -473,7 +473,7 @@ export const DepartmentOverviewView: React.FC<Props> = ({
                   </p>
 
                   {policy.implementationNotes && (
-                    <p className="text-[11px] text-slate-400 bg-slate-900/80 p-2 rounded-lg border border-slate-800/60 mt-1 italic">
+                    <p className="text-xs text-slate-400 bg-slate-900/80 p-2 rounded-lg border border-slate-800/60 mt-1 italic">
                       Evidence/Notes: {policy.implementationNotes}
                     </p>
                   )}
@@ -522,7 +522,7 @@ export const DepartmentOverviewView: React.FC<Props> = ({
                 <Layers className="w-4 h-4 text-indigo-400" />
                 <span>Core Business Processes (Clause 8.1)</span>
               </h3>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-xs text-slate-400">
                 Key operational procedures managed by {currentDept.name}
               </p>
             </div>
@@ -538,15 +538,15 @@ export const DepartmentOverviewView: React.FC<Props> = ({
                 className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center justify-between"
               >
                 <div className="flex items-center space-x-2.5">
-                  <div className="w-6 h-6 rounded-lg bg-indigo-950/60 border border-indigo-800/80 flex items-center justify-center text-[10px] font-bold text-indigo-400">
+                  <div className="w-6 h-6 rounded-lg bg-indigo-950/60 border border-indigo-800/80 flex items-center justify-center text-xs font-bold text-indigo-400">
                     {idx + 1}
                   </div>
                   <div>
                     <h5 className="text-xs font-bold text-slate-200">{process}</h5>
-                    <p className="text-[10px] text-slate-400">Operational SLA: High Availability • ISO 8.1 Mapped</p>
+                    <p className="text-xs text-slate-400">Operational SLA: High Availability • ISO 8.1 Mapped</p>
                   </div>
                 </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800/50">
+                <span className="text-xs font-bold px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800/50">
                   Active
                 </span>
               </div>
@@ -562,7 +562,7 @@ export const DepartmentOverviewView: React.FC<Props> = ({
                 <Server className="w-4 h-4 text-amber-400" />
                 <span>Critical Systems & Tech Assets (A.5.9)</span>
               </h3>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-xs text-slate-400">
                 Primary cloud, database, code and vendor assets
               </p>
             </div>
@@ -578,15 +578,15 @@ export const DepartmentOverviewView: React.FC<Props> = ({
                 className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center justify-between"
               >
                 <div className="flex items-center space-x-2.5">
-                  <div className="w-6 h-6 rounded-lg bg-amber-950/60 border border-amber-800/80 flex items-center justify-center text-[10px] font-bold text-amber-400">
+                  <div className="w-6 h-6 rounded-lg bg-amber-950/60 border border-amber-800/80 flex items-center justify-center text-xs font-bold text-amber-400">
                     {idx + 1}
                   </div>
                   <div>
                     <h5 className="text-xs font-bold text-slate-200">{asset}</h5>
-                    <p className="text-[10px] text-slate-400">Tier 1 Production Infrastructure • Encrypted At Rest</p>
+                    <p className="text-xs text-slate-400">Tier 1 Production Infrastructure • Encrypted At Rest</p>
                   </div>
                 </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-sky-950 text-sky-400 border border-sky-800/50">
+                <span className="text-xs font-bold px-2 py-0.5 rounded bg-sky-950 text-sky-400 border border-sky-800/50">
                   Tier 1
                 </span>
               </div>
@@ -603,7 +603,7 @@ export const DepartmentOverviewView: React.FC<Props> = ({
               <Shield className="w-4 h-4 text-rose-400" />
               <span>Departmental Threat Vectors & Risk Profile (Clause 6.1.2)</span>
             </h3>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-xs text-slate-400">
               Specific threat scenarios mapped to {currentDept.name} with mitigation controls
             </p>
           </div>
@@ -621,14 +621,14 @@ export const DepartmentOverviewView: React.FC<Props> = ({
               <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
               <div className="space-y-1">
                 <h5 className="text-xs font-bold text-white">{threat}</h5>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-xs text-slate-400">
                   Controls: MFA, Zero-Standing Access, SIEM Monitoring, Regular Penetration Testing.
                 </p>
                 <div className="flex items-center space-x-2 pt-1">
-                  <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800">
+                  <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800">
                     Mitigation Active
                   </span>
-                  <span className="text-[9px] text-slate-500">Residual Risk: Low</span>
+                  <span className="text-xs text-slate-500">Residual Risk: Low</span>
                 </div>
               </div>
             </div>
@@ -641,10 +641,10 @@ export const DepartmentOverviewView: React.FC<Props> = ({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
           <div>
             <div className="flex items-center space-x-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-400 px-2 py-0.5 rounded bg-indigo-950 border border-indigo-800">
+              <span className="text-xs font-bold uppercase tracking-wider text-indigo-400 px-2 py-0.5 rounded bg-indigo-950 border border-indigo-800">
                 Multi-Standard Harmonization
               </span>
-              <span className="text-[10px] text-slate-400 font-medium">
+              <span className="text-xs text-slate-400 font-medium">
                 ISO 27001 • MAS TRM • DPDP • GDPR • NDPR
               </span>
             </div>
@@ -678,15 +678,15 @@ export const DepartmentOverviewView: React.FC<Props> = ({
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-2">
                   <span className="font-mono text-xs font-bold text-white">{fw.code}</span>
-                  <span className="text-[10px] text-slate-400">({fw.jurisdiction})</span>
+                  <span className="text-xs text-slate-400">({fw.jurisdiction})</span>
                 </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-950/60 text-rose-300 border border-rose-800/60">
+                <span className="text-xs font-bold px-2 py-0.5 rounded bg-rose-950/60 text-rose-300 border border-rose-800/60">
                   Incident: {fw.incidentNotificationWindow.authorityWindow.split(' ')[0]} {fw.incidentNotificationWindow.authorityWindow.split(' ')[1] || ''}
                 </span>
               </div>
 
               <div className="space-y-1.5">
-                <span className="text-[11px] font-bold text-slate-300 uppercase tracking-wider">
+                <span className="text-xs font-bold text-slate-300 uppercase tracking-wider">
                   Mandatory Duties for {currentDept.name}:
                 </span>
                 <ul className="space-y-1">

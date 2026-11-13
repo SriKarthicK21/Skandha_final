@@ -763,7 +763,7 @@ export const RecentActivityFeed: React.FC<RecentActivityFeedProps> = ({
               >
                 <span>Recent Activity & Governance Actions</span>
                 <span
-                  className={`inline-flex items-center space-x-1 text-[10px] font-mono px-2 py-0.5 rounded-full border ${
+                  className={`inline-flex items-center space-x-1 text-xs font-mono px-2 py-0.5 rounded-full border ${
                     theme === 'light'
                       ? 'bg-emerald-50 text-emerald-800 border-emerald-300 shadow-2xs font-semibold'
                       : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
@@ -783,7 +783,7 @@ export const RecentActivityFeed: React.FC<RecentActivityFeedProps> = ({
                 Chronological log of evidence deposits, risk evaluations, policy updates, and staff attestations
               </p>
               <span className="hidden sm:inline text-slate-300 dark:text-slate-700">•</span>
-              <div className="inline-flex items-center space-x-1.5 text-[11px] font-mono font-medium text-slate-500 dark:text-slate-400">
+              <div className="inline-flex items-center space-x-1.5 text-xs font-mono font-medium text-slate-500 dark:text-slate-400">
                 <Clock className="w-3 h-3 text-slate-400 shrink-0" />
                 <span>Last updated:</span>
                 <span
@@ -794,9 +794,9 @@ export const RecentActivityFeed: React.FC<RecentActivityFeedProps> = ({
                 >
                   {lastUpdatedTimeFormatted}
                 </span>
-                <span className="text-[10px] text-slate-400">({relativeLastUpdated})</span>
+                <span className="text-xs text-slate-400">({relativeLastUpdated})</span>
                 {justRefreshedNotice && (
-                  <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-sans font-medium animate-pulse">
+                  <span className="text-xs text-emerald-600 dark:text-emerald-400 font-sans font-medium animate-pulse">
                     • Refreshed
                   </span>
                 )}
@@ -847,7 +847,7 @@ export const RecentActivityFeed: React.FC<RecentActivityFeedProps> = ({
                 <button
                   onClick={() => setIsIntervalMenuOpen(prev => !prev)}
                   title="Configure periodic auto-refresh interval"
-                  className={`text-[11px] px-2 py-1 rounded-md font-mono flex items-center space-x-1 transition ${
+                  className={`text-xs px-2 py-1 rounded-md font-mono flex items-center space-x-1 transition ${
                     theme === 'light'
                       ? 'hover:bg-slate-100 text-slate-600'
                       : 'hover:bg-slate-800 text-slate-300'
@@ -873,7 +873,7 @@ export const RecentActivityFeed: React.FC<RecentActivityFeedProps> = ({
                         : 'bg-slate-900 border-slate-800 text-slate-100'
                     }`}
                   >
-                    <div className="px-2.5 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                    <div className="px-2.5 py-1 text-xs font-bold text-slate-400 uppercase tracking-wider">
                       Auto-Refresh Frequency
                     </div>
                     {[
@@ -908,7 +908,7 @@ export const RecentActivityFeed: React.FC<RecentActivityFeedProps> = ({
                             )}
                             <span>{opt.label}</span>
                           </div>
-                          <span className="text-[10px] font-mono text-slate-400">{opt.tag}</span>
+                          <span className="text-xs font-mono text-slate-400">{opt.tag}</span>
                         </button>
                       );
                     })}
@@ -941,7 +941,7 @@ export const RecentActivityFeed: React.FC<RecentActivityFeedProps> = ({
                       : 'bg-slate-900 border-slate-800 text-slate-100'
                   }`}
                 >
-                  <div className="px-2.5 py-1 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                  <div className="px-2.5 py-1 text-xs font-bold text-slate-400 uppercase tracking-wider">
                     Simulate Significant Action
                   </div>
                   <button
@@ -1023,7 +1023,7 @@ export const RecentActivityFeed: React.FC<RecentActivityFeedProps> = ({
           >
             <span>All Actions</span>
             <span
-              className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
+              className={`text-xs px-1.5 py-0.2 rounded-full font-mono ${
                 categoryFilter === 'all'
                   ? 'bg-black/25 text-white'
                   : theme === 'light'
@@ -1050,7 +1050,7 @@ export const RecentActivityFeed: React.FC<RecentActivityFeedProps> = ({
             <FileCheck2 className="w-3 h-3 text-emerald-500" />
             <span>Evidence Uploads</span>
             <span
-              className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
+              className={`text-xs px-1.5 py-0.2 rounded-full font-mono ${
                 categoryFilter === 'evidence'
                   ? 'bg-white/20 text-white'
                   : theme === 'light'
@@ -1077,7 +1077,7 @@ export const RecentActivityFeed: React.FC<RecentActivityFeedProps> = ({
             <AlertTriangle className="w-3 h-3 text-amber-500" />
             <span>Risk Assessments</span>
             <span
-              className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
+              className={`text-xs px-1.5 py-0.2 rounded-full font-mono ${
                 categoryFilter === 'risk'
                   ? 'bg-white/20 text-white'
                   : theme === 'light'
@@ -1104,7 +1104,7 @@ export const RecentActivityFeed: React.FC<RecentActivityFeedProps> = ({
             <FileText className="w-3 h-3 text-indigo-500" />
             <span>Policy Updates</span>
             <span
-              className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
+              className={`text-xs px-1.5 py-0.2 rounded-full font-mono ${
                 categoryFilter === 'policy'
                   ? 'bg-white/20 text-white'
                   : theme === 'light'
@@ -1131,7 +1131,7 @@ export const RecentActivityFeed: React.FC<RecentActivityFeedProps> = ({
             <ShieldCheck className="w-3 h-3 text-sky-500" />
             <span>Ledger & Security</span>
             <span
-              className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
+              className={`text-xs px-1.5 py-0.2 rounded-full font-mono ${
                 categoryFilter === 'audit'
                   ? 'bg-white/20 text-white'
                   : theme === 'light'
@@ -1172,11 +1172,11 @@ export const RecentActivityFeed: React.FC<RecentActivityFeedProps> = ({
       {/* 2b. Status Visibility Filter Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
         <div className="flex items-center space-x-2">
-          <span className="text-slate-400 text-[11px] font-medium shrink-0">Filter by Status:</span>
+          <span className="text-slate-400 text-xs font-medium shrink-0">Filter by Status:</span>
           <div className="flex items-center space-x-1.5 overflow-x-auto py-0.5">
             <button
               onClick={() => setStatusFilter('all')}
-              className={`text-[11px] font-medium px-2.5 py-0.5 rounded-full border transition-all ${
+              className={`text-xs font-medium px-2.5 py-0.5 rounded-full border transition-all ${
                 statusFilter === 'all'
                   ? theme === 'light'
                     ? 'bg-slate-800 text-white border-slate-800'
@@ -1191,7 +1191,7 @@ export const RecentActivityFeed: React.FC<RecentActivityFeedProps> = ({
 
             <button
               onClick={() => setStatusFilter(statusFilter === 'Verified' ? 'all' : 'Verified')}
-              className={`text-[11px] font-medium px-2.5 py-0.5 rounded-full border transition-all inline-flex items-center space-x-1.5 ${
+              className={`text-xs font-medium px-2.5 py-0.5 rounded-full border transition-all inline-flex items-center space-x-1.5 ${
                 statusFilter === 'Verified'
                   ? 'bg-emerald-600 text-white border-emerald-600 shadow-2xs'
                   : theme === 'light'
@@ -1205,7 +1205,7 @@ export const RecentActivityFeed: React.FC<RecentActivityFeedProps> = ({
 
             <button
               onClick={() => setStatusFilter(statusFilter === 'Pending Review' ? 'all' : 'Pending Review')}
-              className={`text-[11px] font-medium px-2.5 py-0.5 rounded-full border transition-all inline-flex items-center space-x-1.5 ${
+              className={`text-xs font-medium px-2.5 py-0.5 rounded-full border transition-all inline-flex items-center space-x-1.5 ${
                 statusFilter === 'Pending Review'
                   ? 'bg-amber-600 text-white border-amber-600 shadow-2xs'
                   : theme === 'light'
@@ -1220,12 +1220,12 @@ export const RecentActivityFeed: React.FC<RecentActivityFeedProps> = ({
         </div>
 
         {/* Status bar auto-refresh & last updated indicator */}
-        <div className="flex items-center space-x-2 text-[11px] font-mono text-slate-500 shrink-0 self-end sm:self-center">
+        <div className="flex items-center space-x-2 text-xs font-mono text-slate-500 shrink-0 self-end sm:self-center">
           <Clock className="w-3 h-3 text-slate-400" />
           <span>Updated {relativeLastUpdated}</span>
           {isAutoRefreshEnabled ? (
             <span
-              className={`inline-flex items-center space-x-1 text-[10px] px-1.5 py-0.2 rounded border font-medium ${
+              className={`inline-flex items-center space-x-1 text-xs px-1.5 py-0.2 rounded border font-medium ${
                 theme === 'light'
                   ? 'bg-sky-50 text-sky-700 border-sky-200'
                   : 'bg-sky-500/10 text-sky-400 border-sky-500/20'
@@ -1236,7 +1236,7 @@ export const RecentActivityFeed: React.FC<RecentActivityFeedProps> = ({
               <span>{countdown}s</span>
             </span>
           ) : (
-            <span className="text-[10px] text-slate-400 font-sans">(Paused)</span>
+            <span className="text-xs text-slate-400 font-sans">(Paused)</span>
           )}
         </div>
       </div>
@@ -1298,7 +1298,7 @@ export const RecentActivityFeed: React.FC<RecentActivityFeedProps> = ({
                         const badgeConfig = getStatusBadgeConfig(act.statusBadge.variant);
                         return (
                           <span
-                            className={`inline-flex items-center space-x-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full border transition-colors ${badgeConfig.container}`}
+                            className={`inline-flex items-center space-x-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full border transition-colors ${badgeConfig.container}`}
                           >
                             <span
                               className={`w-1.5 h-1.5 rounded-full shrink-0 ${badgeConfig.dot} ${
@@ -1314,7 +1314,7 @@ export const RecentActivityFeed: React.FC<RecentActivityFeedProps> = ({
 
                       {act.controlCode && (
                         <span
-                          className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded border ${
+                          className={`text-xs font-mono font-semibold px-2 py-0.5 rounded border ${
                             theme === 'light'
                               ? 'bg-slate-100 text-slate-700 border-slate-200'
                               : 'bg-slate-900 text-slate-300 border-slate-800'
@@ -1325,7 +1325,7 @@ export const RecentActivityFeed: React.FC<RecentActivityFeedProps> = ({
                       )}
 
                       <span
-                        className={`text-[11px] font-mono flex items-center space-x-1 ${
+                        className={`text-xs font-mono flex items-center space-x-1 ${
                           theme === 'light' ? 'text-slate-500' : 'text-slate-500'
                         }`}
                         title={new Date(act.timestamp).toLocaleString()}
@@ -1352,7 +1352,7 @@ export const RecentActivityFeed: React.FC<RecentActivityFeedProps> = ({
                     </p>
 
                     {/* Actor & Module attribution */}
-                    <div className="flex items-center flex-wrap gap-x-3 gap-y-1 pt-0.5 text-[11px]">
+                    <div className="flex items-center flex-wrap gap-x-3 gap-y-1 pt-0.5 text-xs">
                       <span
                         className={`flex items-center space-x-1 font-medium ${
                           theme === 'light' ? 'text-slate-600' : 'text-slate-400'
@@ -1362,7 +1362,7 @@ export const RecentActivityFeed: React.FC<RecentActivityFeedProps> = ({
                         <span className="font-semibold text-slate-700 dark:text-slate-300">
                           {act.actorName}
                         </span>
-                        <span className="text-[10px] text-slate-400">({act.actorRole})</span>
+                        <span className="text-xs text-slate-400">({act.actorRole})</span>
                       </span>
 
                       {act.sha256Hash && (
@@ -1371,7 +1371,7 @@ export const RecentActivityFeed: React.FC<RecentActivityFeedProps> = ({
                             e.stopPropagation();
                             handleCopyHash(act.sha256Hash);
                           }}
-                          className={`flex items-center space-x-1 font-mono text-[10px] px-1.5 py-0.5 rounded border transition ${
+                          className={`flex items-center space-x-1 font-mono text-xs px-1.5 py-0.5 rounded border transition ${
                             copiedHash === act.sha256Hash
                               ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                               : theme === 'light'
@@ -1484,7 +1484,7 @@ export const RecentActivityFeed: React.FC<RecentActivityFeedProps> = ({
                       const badgeConfig = getStatusBadgeConfig(selectedActivity.statusBadge.variant);
                       return (
                         <span
-                          className={`inline-flex items-center space-x-1.5 text-[10px] font-semibold px-2 py-0.5 rounded-full border ${badgeConfig.container}`}
+                          className={`inline-flex items-center space-x-1.5 text-xs font-semibold px-2 py-0.5 rounded-full border ${badgeConfig.container}`}
                         >
                           <span
                             className={`w-1.5 h-1.5 rounded-full shrink-0 ${badgeConfig.dot} ${
@@ -1511,7 +1511,7 @@ export const RecentActivityFeed: React.FC<RecentActivityFeedProps> = ({
 
             <div className="space-y-3 text-xs">
               <div>
-                <span className="font-semibold text-slate-500 uppercase tracking-wider text-[10px] block">
+                <span className="font-semibold text-slate-500 uppercase tracking-wider text-xs block">
                   Action Description
                 </span>
                 <p
@@ -1529,9 +1529,9 @@ export const RecentActivityFeed: React.FC<RecentActivityFeedProps> = ({
                     theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950 border-slate-800'
                   }`}
                 >
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Actor</span>
+                  <span className="text-xs uppercase font-bold text-slate-400 block">Actor</span>
                   <span className="font-semibold block mt-0.5">{selectedActivity.actorName}</span>
-                  <span className="text-[10px] text-slate-500 block">{selectedActivity.actorRole}</span>
+                  <span className="text-xs text-slate-500 block">{selectedActivity.actorRole}</span>
                 </div>
 
                 <div
@@ -1539,9 +1539,9 @@ export const RecentActivityFeed: React.FC<RecentActivityFeedProps> = ({
                     theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950 border-slate-800'
                   }`}
                 >
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Timestamp</span>
+                  <span className="text-xs uppercase font-bold text-slate-400 block">Timestamp</span>
                   <span className="font-semibold block mt-0.5">{selectedActivity.relativeTime}</span>
-                  <span className="text-[10px] font-mono text-slate-500 block truncate">
+                  <span className="text-xs font-mono text-slate-500 block truncate">
                     {new Date(selectedActivity.timestamp).toLocaleString()}
                   </span>
                 </div>
@@ -1550,19 +1550,19 @@ export const RecentActivityFeed: React.FC<RecentActivityFeedProps> = ({
               {selectedActivity.sha256Hash && (
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-slate-500 uppercase tracking-wider text-[10px]">
+                    <span className="font-semibold text-slate-500 uppercase tracking-wider text-xs">
                       Cryptographic SHA-256 Digest
                     </span>
                     <button
                       onClick={() => handleCopyHash(selectedActivity.sha256Hash)}
-                      className="text-[11px] text-sky-500 hover:text-sky-600 font-semibold flex items-center space-x-1"
+                      className="text-xs text-sky-500 hover:text-sky-600 font-semibold flex items-center space-x-1"
                     >
                       <Copy className="w-3 h-3" />
                       <span>{copiedHash === selectedActivity.sha256Hash ? 'Copied!' : 'Copy Hash'}</span>
                     </button>
                   </div>
                   <div
-                    className={`mt-1 p-2 rounded-lg border font-mono text-[11px] break-all ${
+                    className={`mt-1 p-2 rounded-lg border font-mono text-xs break-all ${
                       theme === 'light' ? 'bg-slate-50 border-slate-200 text-slate-800' : 'bg-slate-950 border-slate-800 text-emerald-400'
                     }`}
                   >
@@ -1573,11 +1573,11 @@ export const RecentActivityFeed: React.FC<RecentActivityFeedProps> = ({
 
               {selectedActivity.metadata && Object.keys(selectedActivity.metadata).length > 0 && (
                 <div>
-                  <span className="font-semibold text-slate-500 uppercase tracking-wider text-[10px] block">
+                  <span className="font-semibold text-slate-500 uppercase tracking-wider text-xs block">
                     Event Context Payload
                   </span>
                   <pre
-                    className={`mt-1 p-2 rounded-lg border font-mono text-[10px] overflow-x-auto ${
+                    className={`mt-1 p-2 rounded-lg border font-mono text-xs overflow-x-auto ${
                       theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950 border-slate-800'
                     }`}
                   >
@@ -1589,7 +1589,7 @@ export const RecentActivityFeed: React.FC<RecentActivityFeedProps> = ({
 
             <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
               <span
-                className={`text-[11px] font-mono ${
+                className={`text-xs font-mono ${
                   theme === 'light' ? 'text-slate-500' : 'text-slate-400'
                 }`}
               >

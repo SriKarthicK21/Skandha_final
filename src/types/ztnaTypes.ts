@@ -47,7 +47,8 @@ export type ZtnaEnforcementStatus =
   | 'ENFORCEMENT_REQUESTED'
   | 'ENFORCEMENT_CONFIRMED'
   | 'ENFORCEMENT_FAILED'
-  | 'ENFORCEMENT_UNSUPPORTED';
+  | 'ENFORCEMENT_UNSUPPORTED'
+  | 'NOT_REQUESTED';
 
 /**
  * Explicit Session Lifecycle State Machine
@@ -72,6 +73,7 @@ export type ZtnaAccessRequestStatus =
   | 'PENDING_IDENTITY_VERIFICATION'
   | 'PENDING_DEVICE_POSTURE'
   | 'PENDING_SPONSOR_APPROVAL'
+  | 'PENDING_SECURITY_APPROVAL'
   | 'APPROVED'
   | 'PROVISIONED'
   | 'REJECTED'
@@ -116,8 +118,8 @@ export type ZtnaResourceType =
 /**
  * Sensitivity & Classification Levels
  */
-export type ZtnaSensitivityLevel = 'PUBLIC' | 'INTERNAL' | 'CONFIDENTIAL' | 'RESTRICTED' | 'HIGHLY_SENSITIVE';
-export type ZtnaDataClassification = 'PUBLIC' | 'BUSINESS' | 'PII' | 'FINANCIAL' | 'HEALTH_PHI' | 'INTELLECTUAL_PROPERTY';
+export type ZtnaSensitivityLevel = 'PUBLIC' | 'INTERNAL' | 'CONFIDENTIAL' | 'RESTRICTED' | 'HIGHLY_SENSITIVE' | 'CRITICAL';
+export type ZtnaDataClassification = 'PUBLIC' | 'BUSINESS' | 'PII' | 'FINANCIAL' | 'HEALTH_PHI' | 'INTELLECTUAL_PROPERTY' | 'RESTRICTED' | 'UNCLASSIFIED';
 
 // ============================================================================
 // 2. PROVIDER ADAPTER CAPABILITY MANIFEST CONTRACT
@@ -128,7 +130,11 @@ export interface ZtnaProviderCapabilityManifest {
   providerDisplayName: string;
   documentationUrl: string;
   verifiedAt: string; // ISO-8601 Date
-  verificationStatus: 'VERIFIED_API' | 'UNVERIFIED_PREVIEW' | 'DOCUMENTED_ONLY';
+  verificationStatus: 'VERIFIED_API' | 'UNVERIFIED_PREVIEW' | 'DOCUMENTED_ONLY' | 'NOT_IMPLEMENTED';
+  /** Whether SKANDA contains a working implementation of this adapter (independent of vendor docs). */
+  implementationStatus?: 'NOT_IMPLEMENTED' | 'IMPLEMENTED_UNVERIFIED' | 'IMPLEMENTED_VERIFIED';
+  /** Human-readable explanation of what has / has not been verified, and against which source. */
+  verificationNotes?: string;
   capabilities: {
     userGroupSync: boolean;
     appInventorySync: boolean;
@@ -162,10 +168,11 @@ export interface ZtnaProviderConnection {
   providerType: ZtnaProviderType;
   name: string;
   status: 'ACTIVE' | 'DEGRADED' | 'DISCONNECTED' | 'ERROR' | 'UNVERIFIED';
-  apiEndpoint: string;
-  credentialVaultKey: string; // KMS Key reference; never store plaintext credentials
-  tenantExternalIdentifier: string; // e.g. Azure Directory ID, Cloudflare Account Tag, Zscaler Customer ID
-  capabilityManifest: ZtnaProviderCapabilityManifest;
+  apiEndpoint: string | null;
+  credentialVaultKey: string | null; // KMS Key reference; never store plaintext credentials
+  tenantExternalIdentifier: string | null; // e.g. Azure Directory ID, Cloudflare Account Tag, Zscaler Customer ID
+  capabilityManifest: ZtnaProviderCapabilityManifest | null;
+  isEnabled?: boolean;
   lastSyncAt: string | null;
   lastHeartbeatAt: string | null;
   isProductionReady: boolean;
@@ -200,9 +207,9 @@ export interface ZtnaApplication {
   requiredIdentityAssurance: 'STANDARD' | 'MFA_REQUIRED' | 'FIDO2_PASSKEY' | 'HARDWARE_TOKEN';
   requiredDevicePostureProfileId: string;
   approvedGroupIds: string[];
-  enforcementStatus: 'FULLY_PROTECTED' | 'MONITORING_ONLY' | 'NOT_ENFORCED' | 'DEGRADED';
-  lastHealthCheckAt: string;
-  healthCheckResult: 'HEALTHY' | 'UNHEALTHY' | 'TIMEOUT';
+  enforcementStatus: 'FULLY_PROTECTED' | 'MONITORING_ONLY' | 'NOT_ENFORCED' | 'DEGRADED' | 'UNVERIFIED';
+  lastHealthCheckAt: string | null;
+  healthCheckResult: 'HEALTHY' | 'UNHEALTHY' | 'TIMEOUT' | 'NOT_CONNECTED' | 'UNKNOWN';
   createdAt: string;
   updatedAt: string;
 }
@@ -219,15 +226,15 @@ export interface ZtnaConnector {
   version: string;
   deploymentLocation: string; // e.g., "AWS ap-southeast-1 VPC", "On-Premises SG DC"
   hostPlatform: 'LINUX_CONTAINER' | 'KUBERNETES_DAEMONSET' | 'WINDOWS_SERVER';
-  status: 'ONLINE' | 'OFFLINE' | 'DEGRADED' | 'REVOKED';
-  outboundIpAddress: string;
+  status: 'PENDING_ENROLLMENT' | 'ONLINE' | 'OFFLINE' | 'DEGRADED' | 'REVOKED';
+  outboundIpAddress: string | null;
   isMutualTlsActive: boolean;
-  certificateThumbprint: string;
-  certificateExpiresAt: string;
-  lastHeartbeatAt: string;
+  certificateThumbprint: string | null;
+  certificateExpiresAt: string | null;
+  lastHeartbeatAt: string | null;
   activeWorkloadCount: number;
-  cpuUtilizationPercent: number;
-  memoryUtilizationPercent: number;
+  cpuUtilizationPercent: number | null;
+  memoryUtilizationPercent: number | null;
   redundancyGroupId?: string;
   enrolledBy: string;
   createdAt: string;
@@ -248,7 +255,9 @@ export interface ZtnaIdentityLink {
   accountStatus: 'ACTIVE' | 'DISABLED' | 'SUSPENDED' | 'TERMINATED';
   mfaEnrolled: boolean;
   mfaMethods: string[];
-  lastAuthenticationAt: string;
+  lastAuthenticationAt: string | null;
+  /** Where this identity record came from (e.g. IDP_SYNC, MANUAL_API, LEGACY_UNVERIFIED). */
+  recordSource?: string;
   currentRiskScore: number; // 0 - 100
   identityRiskLevel: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
   identityRiskReasons: string[];
@@ -278,11 +287,14 @@ export interface DevicePostureRecord {
   isStale: boolean;
   isEncrypted: boolean;
   endpointProtectionActive: boolean;
-  edrAgentVersion: string;
+  edrAgentVersion: string | null;
   edrDefinitionFresh: boolean;
-  patchLevelDaysOld: number;
+  patchLevelDaysOld: number | null;
   jailbrokenOrRooted: boolean;
   postureStatus: DevicePostureStatus;
+  /** Provenance of the posture record: MDM/EDR integration, manual API submission, or legacy unverified row. */
+  recordSource?: 'MDM_EDR_INTEGRATION' | 'MANUAL_API_SUBMISSION' | 'LEGACY_UNVERIFIED';
+  submittedBy?: string;
   failedConditions: string[];
   createdAt: string;
   updatedAt: string;
@@ -334,6 +346,10 @@ export interface ZtnaPolicy {
   publishedAt?: string;
   hashSignature: string;
   rules: ZtnaPolicyRule[];
+  authorEmail?: string;
+  publishedByEmail?: string;
+  /** True for rows created before rules were persisted; such policies are never evaluated. */
+  legacyUnverified?: boolean;
   createdAt: string;
   updatedAt: string;
 }
@@ -406,13 +422,29 @@ export interface ZtnaAccessDecision {
     network: {
       sourceIp: string;
       country: string;
-      networkTrustLevel: 'TRUSTED_CORP' | 'BRANCH_OFFICE' | 'PUBLIC_INTERNET' | 'ANOMALOUS_GEO';
+      networkTrustLevel: 'TRUSTED_CORP' | 'BRANCH_OFFICE' | 'PUBLIC_INTERNET' | 'ANOMALOUS_GEO' | 'UNCLASSIFIED';
     };
     sessionDurationHours?: number;
   };
+  /** Deterministic, attribute-level decision trace (what was evaluated, from where, how fresh, pass/fail). */
+  trace?: ZtnaDecisionTraceEntry[];
+  isSimulation?: boolean;
   evaluationLatencyMs: number;
   evaluatedAt: string;
   expiresAt: string;
+}
+
+export interface ZtnaDecisionTraceEntry {
+  step: 'BASELINE' | 'POLICY_RULE' | 'COMBINING';
+  attribute: string;
+  value: string | number | boolean | null;
+  source: string;
+  observedAt: string | null;
+  freshnessSeconds: number | null;
+  result: 'PASS' | 'FAIL' | 'NOT_EVALUATED' | 'INFO';
+  detail: string;
+  policyId?: string;
+  ruleId?: string;
 }
 
 /**
@@ -444,6 +476,7 @@ export interface ZtnaSession {
   enforcementFailureReason?: string;
   enforcementActionId?: string;
   createdAt: string;
+  updatedAt?: string;
 }
 
 /**
@@ -467,6 +500,25 @@ export interface ZtnaEnforcementAction {
   httpStatusCode?: number;
   rawProviderResponse?: Record<string, any>;
   errorMessage?: string;
+  /** Latency instrumentation (ISO timestamps). eventReceivedAt is set when the action was triggered by an event. */
+  eventReceivedAt?: string;
+  decidedAt?: string;
+  providerAcknowledgedAt?: string;
+  confirmationMethod?: 'PROVIDER_SYNCHRONOUS' | 'FOLLOW_UP_READ' | 'PROVIDER_CALLBACK' | 'NONE';
+  updatedAt?: string;
+}
+
+export interface ZtnaDriftFinding {
+  id: string;
+  tenantId: string;
+  findingType: 'REVOCATION_UNCONFIRMED_TIMEOUT' | 'REVOKED_IN_SKANDA_ACTIVE_AT_PROVIDER' | 'UNKNOWN_PROVIDER_SESSION' | 'PROVIDER_STATE_UNAVAILABLE';
+  severity: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
+  sessionId?: string;
+  enforcementActionId?: string;
+  providerType?: ZtnaProviderType;
+  detail: string;
+  detectedAt: string;
+  status: 'OPEN' | 'RESOLVED';
 }
 
 /**
@@ -475,23 +527,35 @@ export interface ZtnaEnforcementAction {
 export interface ZtnaAccessRequest {
   id: string;
   tenantId: string;
-  requesterUserId: string;
-  requesterEmail: string;
-  isVendorThirdParty: boolean;
-  vendorOrganization?: string;
-  internalSponsorUserId: string;
-  requestedApplicationId: string;
-  businessJustification: string;
-  requestedDurationMinutes: number;
+  requestNumber: string;
+  applicantUserId: string;
+  applicantEmail: string;
+  applicantType: 'EMPLOYEE' | 'CONTRACTOR' | 'VENDOR' | 'AUDITOR' | string;
+  sponsorUserId?: string | null;
+  sponsorEmail?: string | null;
+  targetApplicationId: string;
+  targetApplicationName: string;
+  justification: string;
+  requestedDurationHours: number;
+  devicePostureRequired: boolean;
   status: ZtnaAccessRequestStatus;
-  identityVerificationCompleted: boolean;
-  deviceEvaluationCompleted: boolean;
-  sponsorApprovedAt?: string;
-  rejectedReason?: string;
-  activeGrantId?: string;
+  requestedAt: string;
+  sponsorApprovedBy?: string | null;
+  sponsorApprovedAt?: string | null;
+  securityApprovedBy?: string | null;
+  securityApprovedAt?: string | null;
+  /** Legacy fields kept for backwards compatibility with existing UI. */
+  approvedBy?: string | null;
+  approvedAt?: string | null;
+  rejectedBy?: string | null;
+  rejectionReason?: string | null;
+  expiresAt?: string | null;
+  providerSyncStatus?: 'NOT_PROVISIONED_UNSUPPORTED' | 'SYNC_PENDING' | 'PROVISIONED' | 'FAILED' | string;
   createdAt: string;
   updatedAt: string;
 }
+
+export type ZtnaJitGrant = ZtnaAccessGrant;
 
 export interface ZtnaAccessGrant {
   id: string;
@@ -576,9 +640,15 @@ export interface ZtnaOverviewKpis {
   accessRequests24h: number;
   grantedRequests24h: number;
   deniedRequests24h: number;
+  /** HIGH/CRITICAL security events received in the last 24h. */
   highRiskAttempts24h: number;
-  activeSecurityIncidents: number;
+  /** null = incident module not connected to ZTNA (no data). */
+  activeSecurityIncidents: number | null;
   connectedGateways: number;
+  /** DENY decisions recorded in the last 24h. */
   policyViolations24h: number;
-  p95EvaluationLatencyMs: number;
+  /** null when no (non-simulated) decisions were recorded in the last 24h. */
+  p95EvaluationLatencyMs: number | null;
+  decisionsMeasured24h?: number;
+  computedAt?: string;
 }

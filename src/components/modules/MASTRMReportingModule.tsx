@@ -122,19 +122,19 @@ export const MASTRMReportingModule: React.FC = () => {
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 text-xs">
             <div className="bg-slate-950/80 print:bg-gray-100 p-3 rounded-lg border border-slate-800 print:border-gray-300">
-              <span className="text-slate-400 print:text-gray-600 block text-[10px]">Total Requirements</span>
+              <span className="text-slate-400 print:text-gray-600 block text-xs">Total Requirements</span>
               <span className="text-base font-bold text-white print:text-black">{masRequirements.length}</span>
             </div>
             <div className="bg-slate-950/80 print:bg-gray-100 p-3 rounded-lg border border-slate-800 print:border-gray-300">
-              <span className="text-slate-400 print:text-gray-600 block text-[10px]">Compliant Controls</span>
+              <span className="text-slate-400 print:text-gray-600 block text-xs">Compliant Controls</span>
               <span className="text-base font-bold text-emerald-400 print:text-emerald-700">{compliantCount}</span>
             </div>
             <div className="bg-slate-950/80 print:bg-gray-100 p-3 rounded-lg border border-slate-800 print:border-gray-300">
-              <span className="text-slate-400 print:text-gray-600 block text-[10px]">Partially Compliant</span>
+              <span className="text-slate-400 print:text-gray-600 block text-xs">Partially Compliant</span>
               <span className="text-base font-bold text-amber-400 print:text-amber-700">{partialCount}</span>
             </div>
             <div className="bg-slate-950/80 print:bg-gray-100 p-3 rounded-lg border border-slate-800 print:border-gray-300">
-              <span className="text-slate-400 print:text-gray-600 block text-[10px]">Designated CIS</span>
+              <span className="text-slate-400 print:text-gray-600 block text-xs">Designated CIS</span>
               <span className="text-base font-bold text-rose-400 print:text-rose-700">3 Critical Systems</span>
             </div>
           </div>
@@ -166,7 +166,7 @@ export const MASTRMReportingModule: React.FC = () => {
                       <td className="p-2.5 font-mono font-bold text-slate-300 print:text-black">{dom.domainNumber}</td>
                       <td className="p-2.5 font-semibold text-white print:text-black">{dom.name}</td>
                       <td className="p-2.5">
-                        <span className={`px-1.5 py-0.5 rounded text-[10px] font-mono ${
+                        <span className={`px-1.5 py-0.5 rounded text-xs font-mono ${
                           dom.criticality === 'CRITICAL' ? 'bg-rose-950 text-rose-300 print:text-rose-700' : 'text-slate-400 print:text-gray-700'
                         }`}>
                           {dom.criticality}
@@ -194,9 +194,9 @@ export const MASTRMReportingModule: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
             {(masProfile.criticalSystemsList || []).map(sys => (
               <div key={sys.id} className="p-3 bg-slate-950/80 print:bg-gray-50 border border-slate-800 print:border-gray-300 rounded-lg space-y-1.5">
-                <span className="font-mono text-rose-400 print:text-rose-700 text-[10px] font-bold">{sys.id}</span>
+                <span className="font-mono text-rose-400 print:text-rose-700 text-xs font-bold">{sys.id}</span>
                 <h4 className="font-bold text-white print:text-black text-xs">{sys.systemName}</h4>
-                <div className="space-y-0.5 pt-1 text-[11px] text-slate-400 print:text-gray-700">
+                <div className="space-y-0.5 pt-1 text-xs text-slate-400 print:text-gray-700">
                   <div>RTO Target: <strong className="text-white print:text-black">{sys.rtoTargetHours} Hours</strong> (Limit &le; 4h)</div>
                   <div>RPO Target: <strong className="text-white print:text-black">{sys.rpoTargetHours} Hours</strong> (Limit &le; 1h)</div>
                   <div>Max Downtime: <strong className="text-white print:text-black">{sys.maxAnnualDowntimeHours} Hours/yr</strong> (Limit &le; 4h/yr)</div>
@@ -214,7 +214,7 @@ export const MASTRMReportingModule: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs">
             <div className="p-4 bg-slate-950/80 print:bg-gray-100 rounded-lg border border-slate-800 print:border-gray-300 space-y-2">
-              <span className="text-slate-400 print:text-gray-600 block text-[10px] uppercase font-bold">Attesting Officer</span>
+              <span className="text-slate-400 print:text-gray-600 block text-xs uppercase font-bold">Attesting Officer</span>
               <div className="font-bold text-white print:text-black text-sm">{signatoryName}</div>
               <div className="text-slate-400 print:text-gray-700">{signatoryRole}</div>
               <div className="text-emerald-400 print:text-emerald-700 font-semibold pt-1 flex items-center gap-1">
@@ -223,9 +223,9 @@ export const MASTRMReportingModule: React.FC = () => {
               </div>
             </div>
 
-            <div className="p-4 bg-slate-950/80 print:bg-gray-100 rounded-lg border border-slate-800 print:border-gray-300 space-y-2 font-mono text-[11px]">
-              <span className="text-slate-400 print:text-gray-600 block text-[10px] uppercase font-bold">Cryptographic Report Hash (SHA-256)</span>
-              <div className="text-slate-300 print:text-black break-all text-[10px]">{reportHash}</div>
+            <div className="p-4 bg-slate-950/80 print:bg-gray-100 rounded-lg border border-slate-800 print:border-gray-300 space-y-2 font-mono text-xs">
+              <span className="text-slate-400 print:text-gray-600 block text-xs uppercase font-bold">Cryptographic Report Hash (SHA-256)</span>
+              <div className="text-slate-300 print:text-black break-all text-xs">{reportHash}</div>
               <div className="text-slate-500 pt-1">
                 Timestamp: {new Date().toISOString()}
               </div>

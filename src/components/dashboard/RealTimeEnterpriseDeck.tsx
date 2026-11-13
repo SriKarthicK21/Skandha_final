@@ -128,7 +128,7 @@ export const RealTimeEnterpriseDeck: React.FC<RealTimeEnterpriseDeckProps> = ({
               <span className="text-xs font-mono font-black uppercase tracking-widest text-emerald-400">
                 ENTERPRISE CONTINUOUS CONTROLS MONITORING (CCM)
               </span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-white/10 text-slate-300 border border-white/15">
+              <span className="px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-white/10 text-slate-300 border border-white/15">
                 {stats.latencyMs}ms ultra-low latency
               </span>
             </div>
@@ -168,39 +168,39 @@ export const RealTimeEnterpriseDeck: React.FC<RealTimeEnterpriseDeckProps> = ({
         {/* Real-Time Metrics Strip */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-4 border-t border-white/10">
           <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-            <div className="text-[10px] uppercase font-mono tracking-wider text-slate-400">Connection State</div>
+            <div className="text-xs uppercase font-mono tracking-wider text-slate-400">Connection State</div>
             <div className="flex items-center space-x-2 mt-1">
               <Radio className="w-4 h-4 text-emerald-400 animate-pulse" />
               <span className="text-sm font-black text-emerald-400 font-mono">{stats.status}</span>
             </div>
-            <div className="text-[10px] text-slate-400 mt-0.5">Uptime: {Math.floor(stats.uptimeSeconds / 60)}m {stats.uptimeSeconds % 60}s</div>
+            <div className="text-xs text-slate-400 mt-0.5">Uptime: {Math.floor(stats.uptimeSeconds / 60)}m {stats.uptimeSeconds % 60}s</div>
           </div>
 
           <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-            <div className="text-[10px] uppercase font-mono tracking-wider text-slate-400">Cryptographic Ledger</div>
+            <div className="text-xs uppercase font-mono tracking-wider text-slate-400">Cryptographic Ledger</div>
             <div className="flex items-center space-x-2 mt-1">
               <Binary className="w-4 h-4 text-sky-400" />
               <span className="text-sm font-black text-sky-400 font-mono">#{stats.cryptoLedgerBlocks} Blocks</span>
             </div>
-            <div className="text-[10px] text-slate-400 mt-0.5">Seal: {stats.latestAuditSeal}</div>
+            <div className="text-xs text-slate-400 mt-0.5">Seal: {stats.latestAuditSeal}</div>
           </div>
 
           <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-            <div className="text-[10px] uppercase font-mono tracking-wider text-slate-400">Connected Connectors</div>
+            <div className="text-xs uppercase font-mono tracking-wider text-slate-400">Connected Connectors</div>
             <div className="flex items-center space-x-2 mt-1">
               <Server className="w-4 h-4 text-indigo-400" />
               <span className="text-sm font-black text-indigo-400 font-mono">6 Cloud / Git Providers</span>
             </div>
-            <div className="text-[10px] text-slate-400 mt-0.5">AWS • GitHub • Okta • CrowdStrike</div>
+            <div className="text-xs text-slate-400 mt-0.5">AWS • GitHub • Okta • CrowdStrike</div>
           </div>
 
           <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-            <div className="text-[10px] uppercase font-mono tracking-wider text-slate-400">Controls Conformance</div>
+            <div className="text-xs uppercase font-mono tracking-wider text-slate-400">Controls Conformance</div>
             <div className="flex items-center space-x-2 mt-1">
               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
               <span className="text-sm font-black text-emerald-400 font-mono">10/10 Conforming</span>
             </div>
-            <div className="text-[10px] text-slate-400 mt-0.5">0 Critical Drifts Detected</div>
+            <div className="text-xs text-slate-400 mt-0.5">0 Critical Drifts Detected</div>
           </div>
         </div>
 
@@ -214,7 +214,7 @@ export const RealTimeEnterpriseDeck: React.FC<RealTimeEnterpriseDeckProps> = ({
           <button
             type="button"
             onClick={handleCopyRoot}
-            className="flex items-center space-x-1.5 px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 text-white text-[11px] transition cursor-pointer shrink-0"
+            className="flex items-center space-x-1.5 px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 text-white text-xs transition cursor-pointer shrink-0"
           >
             {copiedRoot ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
             <span>{copiedRoot ? 'Copied' : 'Copy Hash'}</span>
@@ -230,7 +230,7 @@ export const RealTimeEnterpriseDeck: React.FC<RealTimeEnterpriseDeckProps> = ({
             <div className="space-y-0.5">
               <h3 className="text-base font-black tracking-tight flex items-center space-x-2">
                 <span>10 Core Technical Controls Live Monitor</span>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
+                <span className="px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
                   ISO 27001:2022 Annex A
                 </span>
               </h3>
@@ -272,7 +272,7 @@ export const RealTimeEnterpriseDeck: React.FC<RealTimeEnterpriseDeckProps> = ({
                         {ctrl.name}
                       </span>
                     </div>
-                    <div className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center space-x-2 mt-0.5 font-mono">
+                    <div className="text-xs text-slate-500 dark:text-slate-400 flex items-center space-x-2 mt-0.5 font-mono">
                       <span>Source: {ctrl.provider}</span>
                       <span>•</span>
                       <span>Latency: {ctrl.latency}</span>
@@ -281,7 +281,7 @@ export const RealTimeEnterpriseDeck: React.FC<RealTimeEnterpriseDeckProps> = ({
                 </div>
 
                 <div className="flex items-center space-x-3 shrink-0 self-end sm:self-center">
-                  <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded text-[10px] font-mono bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                  <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded text-xs font-mono bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
                     <Lock className="w-2.5 h-2.5" />
                     <span>{ctrl.seal}</span>
                   </span>
@@ -309,7 +309,7 @@ export const RealTimeEnterpriseDeck: React.FC<RealTimeEnterpriseDeckProps> = ({
             </div>
 
             {/* Severity Filter */}
-            <div className="flex items-center space-x-1 text-[10px]">
+            <div className="flex items-center space-x-1 text-xs">
               {(['ALL', 'HIGH', 'PASS'] as const).map(f => (
                 <button
                   key={f}
@@ -333,7 +333,7 @@ export const RealTimeEnterpriseDeck: React.FC<RealTimeEnterpriseDeckProps> = ({
               ? 'bg-slate-900 text-slate-100 border-slate-800'
               : 'bg-[#070D19] text-slate-100 border-slate-800'
           }`}>
-            <div className="flex items-center justify-between pb-2 border-b border-white/10 text-[11px] font-mono text-slate-400">
+            <div className="flex items-center justify-between pb-2 border-b border-white/10 text-xs font-mono text-slate-400">
               <div className="flex items-center space-x-2">
                 <Terminal className="w-3.5 h-3.5 text-emerald-400" />
                 <span>/api/telemetry/stream [Active]</span>
@@ -349,7 +349,7 @@ export const RealTimeEnterpriseDeck: React.FC<RealTimeEnterpriseDeckProps> = ({
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-2">
-                      <span className={`px-1.5 py-0.2 rounded text-[9px] font-black uppercase ${
+                      <span className={`px-1.5 py-0.2 rounded text-xs font-black uppercase ${
                         e.severity === 'CRITICAL'
                           ? 'bg-rose-500/30 text-rose-300 border border-rose-500/40'
                           : e.severity === 'HIGH'
@@ -362,7 +362,7 @@ export const RealTimeEnterpriseDeck: React.FC<RealTimeEnterpriseDeckProps> = ({
                       </span>
                       <span className="text-sky-300 font-bold">{e.source}</span>
                     </div>
-                    <span className="text-[10px] text-slate-400">
+                    <span className="text-xs text-slate-400">
                       {new Date(e.timestamp).toLocaleTimeString()}
                     </span>
                   </div>
@@ -371,7 +371,7 @@ export const RealTimeEnterpriseDeck: React.FC<RealTimeEnterpriseDeckProps> = ({
                     {e.summary}
                   </div>
 
-                  <div className="flex items-center justify-between pt-1 text-[10px] text-slate-400">
+                  <div className="flex items-center justify-between pt-1 text-xs text-slate-400">
                     <span className="truncate">{e.isoMapping}</span>
                     {e.auditSeal && (
                       <span className="text-indigo-400 font-mono font-bold shrink-0 ml-2">
@@ -392,7 +392,7 @@ export const RealTimeEnterpriseDeck: React.FC<RealTimeEnterpriseDeckProps> = ({
               <div className="text-xs font-bold text-indigo-600 dark:text-indigo-400">
                 Test Real-Time Cloud Ingestion
               </div>
-              <div className="text-[11px] text-slate-500">
+              <div className="text-xs text-slate-500">
                 Dispatch AWS GuardDuty / GitHub secret event into live stream.
               </div>
             </div>

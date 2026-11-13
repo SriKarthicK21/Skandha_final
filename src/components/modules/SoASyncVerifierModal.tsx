@@ -90,7 +90,7 @@ export const SoASyncVerifierModal: React.FC<SoASyncVerifierModalProps> = ({ isOp
         <div className="p-5 sm:p-6 bg-gradient-to-r from-slate-900 via-slate-900 to-indigo-950/60 border-b border-slate-800 flex items-start justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-400 px-2.5 py-0.5 rounded-full bg-indigo-950/80 border border-indigo-800/80 flex items-center gap-1.5">
+              <span className="text-xs font-bold uppercase tracking-wider text-indigo-400 px-2.5 py-0.5 rounded-full bg-indigo-950/80 border border-indigo-800/80 flex items-center gap-1.5">
                 <Sparkles className="w-3 h-3 text-indigo-400" />
                 ISO/IEC 27001:2022 Clause 6.1.3(d)
               </span>
@@ -130,7 +130,7 @@ export const SoASyncVerifierModal: React.FC<SoASyncVerifierModalProps> = ({ isOp
         {/* Health Stats Grid */}
         <div className="p-4 sm:p-6 grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-900/50 border-b border-slate-800">
           <div className="p-3.5 rounded-xl bg-slate-800/50 border border-slate-800">
-            <span className="text-[11px] font-semibold uppercase text-slate-400 tracking-wider">Verifier Health</span>
+            <span className="text-xs font-semibold uppercase text-slate-400 tracking-wider">Verifier Health</span>
             <div className="flex items-baseline gap-2 mt-1">
               <span
                 className={`text-2xl font-bold ${
@@ -143,33 +143,33 @@ export const SoASyncVerifierModal: React.FC<SoASyncVerifierModalProps> = ({ isOp
               >
                 {soaVerifierReport.verificationHealthScore}%
               </span>
-              <span className="text-[11px] text-slate-500">Defensible</span>
+              <span className="text-xs text-slate-500">Defensible</span>
             </div>
           </div>
 
           <div className="p-3.5 rounded-xl bg-slate-800/50 border border-slate-800">
-            <span className="text-[11px] font-semibold uppercase text-slate-400 tracking-wider">Total Excluded Controls</span>
+            <span className="text-xs font-semibold uppercase text-slate-400 tracking-wider">Total Excluded Controls</span>
             <div className="flex items-baseline gap-2 mt-1">
               <span className="text-2xl font-bold text-white">{soaVerifierReport.totalExcludedControls}</span>
-              <span className="text-[11px] text-slate-500">in SoA Baseline</span>
+              <span className="text-xs text-slate-500">in SoA Baseline</span>
             </div>
           </div>
 
           <div className="p-3.5 rounded-xl bg-slate-800/50 border border-slate-800">
-            <span className="text-[11px] font-semibold uppercase text-amber-400 tracking-wider">Outdated Justifications</span>
+            <span className="text-xs font-semibold uppercase text-amber-400 tracking-wider">Outdated Justifications</span>
             <div className="flex items-baseline gap-2 mt-1">
               <span className="text-2xl font-bold text-amber-400">{soaVerifierReport.outdatedCount}</span>
               {soaVerifierReport.criticalIssuesCount > 0 && (
-                <span className="text-[11px] font-medium text-rose-400">({soaVerifierReport.criticalIssuesCount} Critical)</span>
+                <span className="text-xs font-medium text-rose-400">({soaVerifierReport.criticalIssuesCount} Critical)</span>
               )}
             </div>
           </div>
 
           <div className="p-3.5 rounded-xl bg-slate-800/50 border border-slate-800">
-            <span className="text-[11px] font-semibold uppercase text-emerald-400 tracking-wider">Valid Exclusions</span>
+            <span className="text-xs font-semibold uppercase text-emerald-400 tracking-wider">Valid Exclusions</span>
             <div className="flex items-baseline gap-2 mt-1">
               <span className="text-2xl font-bold text-emerald-400">{soaVerifierReport.validExclusionCount}</span>
-              <span className="text-[11px] text-emerald-500/80">Certified</span>
+              <span className="text-xs text-emerald-500/80">Certified</span>
             </div>
           </div>
         </div>
@@ -278,14 +278,14 @@ export const SoASyncVerifierModal: React.FC<SoASyncVerifierModalProps> = ({ isOp
                         {issue.controlCode}
                       </span>
                       <h4 className="text-sm font-bold text-white">{issue.controlTitle}</h4>
-                      <span className="text-[11px] text-slate-400 px-2 py-0.5 rounded bg-slate-800/80">
+                      <span className="text-xs text-slate-400 px-2 py-0.5 rounded bg-slate-800/80">
                         {issue.category}
                       </span>
                     </div>
 
                     <div className="flex items-center gap-2">
                       <span
-                        className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
+                        className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${
                           issue.severity === 'Critical'
                             ? 'bg-rose-950/80 text-rose-300 border border-rose-800/80'
                             : issue.severity === 'High'
@@ -295,7 +295,7 @@ export const SoASyncVerifierModal: React.FC<SoASyncVerifierModalProps> = ({ isOp
                       >
                         {issue.severity} Severity
                       </span>
-                      <span className="text-[11px] font-medium text-slate-400">
+                      <span className="text-xs font-medium text-slate-400">
                         {issue.conflictType === 'DIRECT_MITIGATION_MAPPING'
                           ? 'Mitigation Conflict'
                           : issue.conflictType === 'THREAT_CONTRADICTION'
@@ -319,10 +319,10 @@ export const SoASyncVerifierModal: React.FC<SoASyncVerifierModalProps> = ({ isOp
                     {/* Current SoA Justification */}
                     <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1.5">
                       <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                        <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
                           Current Excluded Justification (in SoA)
                         </span>
-                        <span className="text-[10px] text-rose-400 font-semibold">Exclusion Status: Applicable = No</span>
+                        <span className="text-xs text-rose-400 font-semibold">Exclusion Status: Applicable = No</span>
                       </div>
                       <p className="text-xs text-slate-300 italic leading-relaxed">
                         "{issue.currentJustification}"
@@ -332,11 +332,11 @@ export const SoASyncVerifierModal: React.FC<SoASyncVerifierModalProps> = ({ isOp
                     {/* Triggering Risk Details */}
                     <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1.5">
                       <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-bold text-indigo-400 uppercase tracking-wider flex items-center gap-1">
+                        <span className="text-xs font-bold text-indigo-400 uppercase tracking-wider flex items-center gap-1">
                           <Layers className="w-3 h-3" />
                           Contradicting Risk ({issue.triggeringRisk.riskCode})
                         </span>
-                        <span className="text-[10px] text-amber-400 font-semibold">
+                        <span className="text-xs text-amber-400 font-semibold">
                           Score: {issue.triggeringRisk.inherentScore}/25 | {issue.triggeringRisk.department}
                         </span>
                       </div>

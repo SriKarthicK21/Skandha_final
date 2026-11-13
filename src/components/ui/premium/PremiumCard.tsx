@@ -176,7 +176,7 @@ export const PremiumCardHeader: React.FC<PremiumCardHeaderProps> = ({
               title
             )}
             {badge && (
-              <span className="text-[10.5px] font-medium px-2 py-0.5 rounded-md border bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700">
+              <span className="text-xs font-medium px-2 py-0.5 rounded-md border bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700">
                 {badge}
               </span>
             )}

@@ -236,7 +236,7 @@ export const ControlTestingWorkspace: React.FC = () => {
                         <span className="font-mono text-xs font-bold text-purple-400">{test.id}</span>
                         <span className="text-xs text-white font-medium">{test.controlCode}</span>
                       </div>
-                      <div className="text-[11px] text-slate-400 mt-0.5">{test.testTitle}</div>
+                      <div className="text-xs text-slate-400 mt-0.5">{test.testTitle}</div>
                     </div>
                     <PremiumBadge variant={test.testResult === 'PASS' ? 'success' : test.testResult === 'PARTIAL' ? 'warning' : 'critical'}>
                       {test.testResult}

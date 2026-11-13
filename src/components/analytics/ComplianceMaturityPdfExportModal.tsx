@@ -105,7 +105,7 @@ export const ComplianceMaturityPdfExportModal: React.FC<ComplianceMaturityPdfExp
             <div>
               <h3 className="text-base font-bold text-white tracking-tight flex items-center gap-2">
                 Export Compliance Maturity Scorecard
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                   Formatted PDF
                 </span>
               </h3>
@@ -140,15 +140,15 @@ export const ComplianceMaturityPdfExportModal: React.FC<ComplianceMaturityPdfExp
             </div>
             <div className="grid grid-cols-3 gap-2 pt-1 text-center font-mono">
               <div className="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20">
-                <div className="text-[10px] text-emerald-400 font-semibold">ISO 27001</div>
+                <div className="text-xs text-emerald-400 font-semibold">ISO 27001</div>
                 <div className="text-sm font-bold text-emerald-300">{overallIso27001}%</div>
               </div>
               <div className="p-2 rounded-lg bg-purple-500/10 border border-purple-500/20">
-                <div className="text-[10px] text-purple-400 font-semibold">ISO 42001</div>
+                <div className="text-xs text-purple-400 font-semibold">ISO 42001</div>
                 <div className="text-sm font-bold text-purple-300">{overallIso42001}%</div>
               </div>
               <div className="p-2 rounded-lg bg-sky-500/10 border border-sky-500/20">
-                <div className="text-[10px] text-sky-400 font-semibold">Synergy</div>
+                <div className="text-xs text-sky-400 font-semibold">Synergy</div>
                 <div className="text-sm font-bold text-sky-300">{harmonizationSynergyPct}%</div>
               </div>
             </div>
@@ -174,7 +174,7 @@ export const ComplianceMaturityPdfExportModal: React.FC<ComplianceMaturityPdfExp
                     <Sparkles className="w-3.5 h-3.5 text-sky-400" />
                     Multi-Axial Dual-Framework Radar Spider Chart
                   </div>
-                  <div className="text-[11px] text-slate-400 mt-0.5">
+                  <div className="text-xs text-slate-400 mt-0.5">
                     High-resolution polar rendering comparing ISMS and AIMS coverage against the 85% benchmark
                   </div>
                 </div>
@@ -193,7 +193,7 @@ export const ComplianceMaturityPdfExportModal: React.FC<ComplianceMaturityPdfExp
                     <Layers className="w-3.5 h-3.5 text-emerald-400" />
                     Comparative Dimensional Adherence Matrix & Progress Bars
                   </div>
-                  <div className="text-[11px] text-slate-400 mt-0.5">
+                  <div className="text-xs text-slate-400 mt-0.5">
                     Full control breakdown across {activeDataset.length} dimensions with evidence freshness and CMMI levels
                   </div>
                 </div>
@@ -212,7 +212,7 @@ export const ComplianceMaturityPdfExportModal: React.FC<ComplianceMaturityPdfExp
                     <TrendingUp className="w-3.5 h-3.5 text-amber-400" />
                     6-Month Historical Progress Trajectory & Audit Velocity
                   </div>
-                  <div className="text-[11px] text-slate-400 mt-0.5">
+                  <div className="text-xs text-slate-400 mt-0.5">
                     Month-over-month trajectory ledger (Apr - Sep 2026) documenting testing milestones and CAPA closures
                   </div>
                 </div>
@@ -231,7 +231,7 @@ export const ComplianceMaturityPdfExportModal: React.FC<ComplianceMaturityPdfExp
                     <Brain className="w-3.5 h-3.5 text-purple-400" />
                     Actionable Strategic & Tactical Recommendations
                   </div>
-                  <div className="text-[11px] text-slate-400 mt-0.5">
+                  <div className="text-xs text-slate-400 mt-0.5">
                     Prioritized 0-30 day, 30-90 day, and cross-framework harmonization remediation roadmaps
                   </div>
                 </div>
@@ -250,7 +250,7 @@ export const ComplianceMaturityPdfExportModal: React.FC<ComplianceMaturityPdfExp
                     <Award className="w-3.5 h-3.5 text-sky-400" />
                     Lead Auditor & CISO Attestation Sign-off Docket
                   </div>
-                  <div className="text-[11px] text-slate-400 mt-0.5">
+                  <div className="text-xs text-slate-400 mt-0.5">
                     Formal tripartite sign-off with SHA-256 cryptographic verification seal
                   </div>
                 </div>
@@ -276,7 +276,7 @@ export const ComplianceMaturityPdfExportModal: React.FC<ComplianceMaturityPdfExp
 
         {/* Modal Footer */}
         <div className="p-4 border-t border-slate-800 bg-slate-950/60 flex items-center justify-between gap-3">
-          <div className="text-[11px] text-slate-400">
+          <div className="text-xs text-slate-400">
             Document Format: <span className="text-white font-mono">ISO 216 A4 (Portrait, 3 Pages)</span>
           </div>
 

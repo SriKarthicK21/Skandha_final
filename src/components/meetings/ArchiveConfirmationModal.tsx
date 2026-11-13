@@ -95,7 +95,7 @@ export const ArchiveConfirmationModal: React.FC<ArchiveConfirmationModalProps> =
             <div>
               <h2 className="text-base font-bold text-white flex items-center space-x-2">
                 <span>{isBulk ? `Archive ${meetingsToArchive.length} Completed Sessions` : 'Move Session to Audit Archive'}</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-950 border border-amber-700/50 text-amber-300 font-bold uppercase">
+                <span className="text-xs font-mono px-2 py-0.5 rounded bg-amber-950 border border-amber-700/50 text-amber-300 font-bold uppercase">
                   ISO 19011 Vault
                 </span>
               </h2>
@@ -128,7 +128,7 @@ export const ArchiveConfirmationModal: React.FC<ArchiveConfirmationModalProps> =
                       <span className="font-mono text-sky-400 font-bold">{m.meetingCode}</span>
                       <span className="text-white truncate max-w-xs">{m.title}</span>
                     </div>
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 font-semibold shrink-0">
+                    <span className="text-xs px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 font-semibold shrink-0">
                       {m.status}
                     </span>
                   </div>
@@ -162,7 +162,7 @@ export const ArchiveConfirmationModal: React.FC<ArchiveConfirmationModalProps> =
             <ShieldCheck className="w-5 h-5 text-indigo-400 shrink-0 mt-0.5" />
             <div className="space-y-1">
               <span className="font-bold text-indigo-200 block">Audit Working Papers Integrity Guarantee</span>
-              <p className="text-slate-300 leading-relaxed text-[11px]">
+              <p className="text-slate-300 leading-relaxed text-xs">
                 Archived records are strictly preserved for regulatory compliance (ISO 19011:2018 Cl. 6.6 & ISO 27001:2022 Cl. 7.5). All SHA-256 consent hashes, transcripts, AI summaries, and mapped controls remain fully immutable, searchable, and exportable to official PDF reports.
               </p>
             </div>
@@ -174,7 +174,7 @@ export const ArchiveConfirmationModal: React.FC<ArchiveConfirmationModalProps> =
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-slate-300 flex items-center justify-between">
                 <span>Archive Reason / Milestone</span>
-                <span className="text-[11px] text-slate-500 font-normal">Audit Trail Log</span>
+                <span className="text-xs text-slate-500 font-normal">Audit Trail Log</span>
               </label>
               <select
                 value={selectedReason}
@@ -193,7 +193,7 @@ export const ArchiveConfirmationModal: React.FC<ArchiveConfirmationModalProps> =
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-slate-300 flex items-center justify-between">
                 <span>Custom Archive Notes (Optional)</span>
-                <span className="text-[11px] text-slate-500 font-normal">Included in working paper</span>
+                <span className="text-xs text-slate-500 font-normal">Included in working paper</span>
               </label>
               <input
                 type="text"
@@ -231,7 +231,7 @@ export const ArchiveConfirmationModal: React.FC<ArchiveConfirmationModalProps> =
                 </label>
                 <div className="px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-emerald-400 font-mono text-xs font-bold flex items-center justify-between">
                   <span>{calculatedRetentionExpiry}</span>
-                  <span className="text-[10px] text-slate-500 uppercase font-sans">Active Retention</span>
+                  <span className="text-xs text-slate-500 uppercase font-sans">Active Retention</span>
                 </div>
               </div>
             </div>

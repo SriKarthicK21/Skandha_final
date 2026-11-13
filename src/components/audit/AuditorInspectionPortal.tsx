@@ -341,14 +341,14 @@ export const AuditorInspectionPortal: React.FC<AuditorInspectionPortalProps> = (
                 <Lock className="w-3.5 h-3.5" />
                 Auditor Read-Only Inspection Mode
               </span>
-              <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-mono border ${
+              <span className={`px-2.5 py-0.5 rounded-full text-xs font-mono border ${
                 theme === 'light'
                   ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
                   : 'bg-indigo-950 text-indigo-300 border-indigo-800'
               }`}>
                 TÜV • BSI • PECB • DNV Audit Protocol
               </span>
-              <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+              <span className={`px-2 py-0.5 rounded-full text-xs font-bold border ${
                 theme === 'light'
                   ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                   : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
@@ -406,47 +406,47 @@ export const AuditorInspectionPortal: React.FC<AuditorInspectionPortalProps> = (
         {/* 4 Summary Metric Cards for Auditor Findings */}
         <div className={`grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t mt-6 ${theme === 'light' ? 'border-slate-200' : 'border-slate-800/80'}`}>
           <div className={`p-3 rounded-xl border ${theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-900/80 border-slate-800'}`}>
-            <div className={`text-[11px] font-medium flex items-center gap-1.5 ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>
+            <div className={`text-xs font-medium flex items-center gap-1.5 ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
               <span>Conformities</span>
             </div>
             <div className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 font-mono mt-1">
               {counts.conformity}
             </div>
-            <div className="text-[10px] text-slate-500 mt-0.5">Satisfies ISO standard</div>
+            <div className="text-xs text-slate-500 mt-0.5">Satisfies ISO standard</div>
           </div>
 
           <div className={`p-3 rounded-xl border ${theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-900/80 border-slate-800'}`}>
-            <div className={`text-[11px] font-medium flex items-center gap-1.5 ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>
+            <div className={`text-xs font-medium flex items-center gap-1.5 ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>
               <Sparkles className="w-3.5 h-3.5 text-sky-500" />
               <span>OFI (Opportunities)</span>
             </div>
             <div className="text-2xl font-bold text-sky-600 dark:text-sky-400 font-mono mt-1">
               {counts.ofi}
             </div>
-            <div className="text-[10px] text-slate-500 mt-0.5">Improvement suggestions</div>
+            <div className="text-xs text-slate-500 mt-0.5">Improvement suggestions</div>
           </div>
 
           <div className={`p-3 rounded-xl border ${theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-900/80 border-slate-800'}`}>
-            <div className={`text-[11px] font-medium flex items-center gap-1.5 ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>
+            <div className={`text-xs font-medium flex items-center gap-1.5 ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>
               <AlertTriangle className="w-3.5 h-3.5 text-amber-500" />
               <span>Minor Non-Conformities</span>
             </div>
             <div className="text-2xl font-bold text-amber-600 dark:text-amber-400 font-mono mt-1">
               {counts.minorNC}
             </div>
-            <div className="text-[10px] text-slate-500 mt-0.5">Requires 90d CAPA plan</div>
+            <div className="text-xs text-slate-500 mt-0.5">Requires 90d CAPA plan</div>
           </div>
 
           <div className={`p-3 rounded-xl border ${theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-900/80 border-slate-800'}`}>
-            <div className={`text-[11px] font-medium flex items-center gap-1.5 ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>
+            <div className={`text-xs font-medium flex items-center gap-1.5 ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>
               <AlertOctagon className="w-3.5 h-3.5 text-rose-500" />
               <span>Major Non-Conformities</span>
             </div>
             <div className="text-2xl font-bold text-rose-600 dark:text-rose-400 font-mono mt-1">
               {counts.majorNC}
             </div>
-            <div className="text-[10px] text-slate-500 mt-0.5">Blocks certification</div>
+            <div className="text-xs text-slate-500 mt-0.5">Blocks certification</div>
           </div>
         </div>
       </div>
@@ -554,7 +554,7 @@ export const AuditorInspectionPortal: React.FC<AuditorInspectionPortalProps> = (
                   key={type}
                   type="button"
                   onClick={() => setSelectedObservationType(type)}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
                     selectedObservationType === type
                       ? 'bg-indigo-600 text-white shadow-xs'
                       : theme === 'light'
@@ -604,7 +604,7 @@ export const AuditorInspectionPortal: React.FC<AuditorInspectionPortalProps> = (
                       }`}>
                         {obs.id}
                       </span>
-                      <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${badgeStyle}`}>
+                      <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full border ${badgeStyle}`}>
                         {obs.type}
                       </span>
                       <span className={`font-mono text-xs px-2 py-0.5 rounded border ${
@@ -619,7 +619,7 @@ export const AuditorInspectionPortal: React.FC<AuditorInspectionPortalProps> = (
 
                     <div className={`text-xs flex items-center gap-2 ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>
                       <span className={`font-semibold ${theme === 'light' ? 'text-slate-800' : 'text-slate-300'}`}>{obs.auditorName}</span>
-                      <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold border ${
+                      <span className={`px-1.5 py-0.5 rounded text-xs font-bold border ${
                         theme === 'light' ? 'bg-slate-100 text-slate-700 border-slate-200' : 'bg-slate-900 text-slate-400 border-slate-800'
                       }`}>
                         {obs.auditorBody}
@@ -640,7 +640,7 @@ export const AuditorInspectionPortal: React.FC<AuditorInspectionPortalProps> = (
                       <p className={`leading-relaxed pl-5 ${theme === 'light' ? 'text-slate-800' : 'text-slate-200'}`}>
                         {obs.objectiveEvidenceExamined}
                       </p>
-                      <div className={`text-[11px] pl-5 ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>
+                      <div className={`text-xs pl-5 ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>
                         Standard Citation: <strong className={theme === 'light' ? 'text-slate-900' : 'text-slate-300'}>{obs.requirementCitation}</strong>
                       </div>
                     </div>
@@ -655,7 +655,7 @@ export const AuditorInspectionPortal: React.FC<AuditorInspectionPortalProps> = (
                       <p className={`leading-relaxed pl-5 ${theme === 'light' ? 'text-slate-700' : 'text-slate-300'}`}>
                         {obs.auditorNotes}
                       </p>
-                      <div className={`text-[11px] pl-5 ${theme === 'light' ? 'text-indigo-700 font-medium' : 'text-indigo-300'}`}>
+                      <div className={`text-xs pl-5 ${theme === 'light' ? 'text-indigo-700 font-medium' : 'text-indigo-300'}`}>
                         <strong>Recommended Action:</strong> {obs.recommendedAction}
                       </div>
                     </div>
@@ -679,7 +679,7 @@ export const AuditorInspectionPortal: React.FC<AuditorInspectionPortalProps> = (
                   Repository of Operational Evidence ({filteredEvidence.length} of {evidence.length} Artifacts)
                 </h3>
                 {auditStageFilter !== 'ALL' && (
-                  <span className="text-[11px] font-semibold text-indigo-300 bg-indigo-950 px-2 py-0.5 rounded border border-indigo-800">
+                  <span className="text-xs font-semibold text-indigo-300 bg-indigo-950 px-2 py-0.5 rounded border border-indigo-800">
                     Filtered by: {auditStageFilter}
                   </span>
                 )}
@@ -738,16 +738,16 @@ export const AuditorInspectionPortal: React.FC<AuditorInspectionPortalProps> = (
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="space-y-1">
-                      <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border ${
+                      <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded border ${
                         theme === 'light' ? 'text-indigo-700 bg-indigo-50 border-indigo-200' : 'text-indigo-400 bg-indigo-950 px-2 py-0.5 rounded border-indigo-800'
                       }`}>
                         {item.controlCode}
                       </span>
                       <h4 className={`text-xs font-bold pt-1 ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>{item.title}</h4>
-                      <p className={`text-[11px] ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>{item.fileName} • {item.fileSize}</p>
+                      <p className={`text-xs ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>{item.fileName} • {item.fileSize}</p>
                     </div>
                     <span
-                      className={`px-2 py-0.5 rounded text-[10px] font-bold shrink-0 border ${
+                      className={`px-2 py-0.5 rounded text-xs font-bold shrink-0 border ${
                         item.status === 'Verified'
                           ? theme === 'light'
                             ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
@@ -765,7 +765,7 @@ export const AuditorInspectionPortal: React.FC<AuditorInspectionPortalProps> = (
                     </span>
                   </div>
 
-                  <div className={`pt-2 border-t flex items-center justify-between text-[10px] ${
+                  <div className={`pt-2 border-t flex items-center justify-between text-xs ${
                     theme === 'light' ? 'border-slate-100 text-slate-500' : 'border-slate-900 text-slate-400'
                   }`}>
                     <span>Uploaded: {item.uploadedDate}</span>

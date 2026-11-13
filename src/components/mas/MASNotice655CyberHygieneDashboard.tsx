@@ -174,7 +174,7 @@ export const MASNotice655CyberHygieneDashboard: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center space-x-2">
-              <span className="px-2.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 font-mono">
+              <span className="px-2.5 py-0.5 rounded text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 font-mono">
                 NOTICE 655 • STATUTORY REGULATION
               </span>
               <span className="text-xs text-rose-400 font-mono font-bold">LEGALLY BINDING CYBER HYGIENE</span>
@@ -202,43 +202,43 @@ export const MASNotice655CyberHygieneDashboard: React.FC = () => {
         {/* 4 Scorecard Metrics */}
         <div className="mt-5 pt-4 border-t border-amber-900/40 grid grid-cols-2 sm:grid-cols-4 gap-4">
           <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800">
-            <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block">
+            <span className="text-xs uppercase font-bold tracking-wider text-slate-400 block">
               Notice 655 Statutory Health
             </span>
             <div className="text-2xl font-black font-mono text-emerald-400 mt-0.5">
               {complianceScore}%
             </div>
-            <span className="text-[10px] text-slate-400">Zero Critical Mandate Breaches</span>
+            <span className="text-xs text-slate-400">Zero Critical Mandate Breaches</span>
           </div>
 
           <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800">
-            <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block">
+            <span className="text-xs uppercase font-bold tracking-wider text-slate-400 block">
               Fully Compliant Mandates
             </span>
             <div className="text-2xl font-bold text-white font-mono mt-0.5">
               {compliantCount} / {mandates.length}
             </div>
-            <span className="text-[10px] text-emerald-400">Statutory Baselines Met</span>
+            <span className="text-xs text-emerald-400">Statutory Baselines Met</span>
           </div>
 
           <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800">
-            <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block">
+            <span className="text-xs uppercase font-bold tracking-wider text-slate-400 block">
               Action Required / In-Flight
             </span>
             <div className="text-2xl font-bold text-amber-400 font-mono mt-0.5">
               {partialCount}
             </div>
-            <span className="text-[10px] text-amber-400">Canary Patch SLA Active</span>
+            <span className="text-xs text-amber-400">Canary Patch SLA Active</span>
           </div>
 
           <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800">
-            <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block">
+            <span className="text-xs uppercase font-bold tracking-wider text-slate-400 block">
               Non-Compliance Penalties
             </span>
             <div className="text-xs font-bold text-rose-400 mt-1">
               Max SGD $100k + License Sanction
             </div>
-            <span className="text-[10px] text-slate-400 mt-0.5 block">
+            <span className="text-xs text-slate-400 mt-0.5 block">
               Monetary Authority of Singapore
             </span>
           </div>
@@ -255,7 +255,7 @@ export const MASNotice655CyberHygieneDashboard: React.FC = () => {
                 <ShieldCheck className="w-4 h-4 text-emerald-400" />
                 <span>The 6 Legally Enforceable Mandates</span>
               </h3>
-              <span className="text-[10px] font-mono text-slate-400">Notice 655</span>
+              <span className="text-xs font-mono text-slate-400">Notice 655</span>
             </div>
 
             <div className="relative">
@@ -283,11 +283,11 @@ export const MASNotice655CyberHygieneDashboard: React.FC = () => {
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-[10px] font-bold text-amber-300">
+                      <span className="font-mono text-xs font-bold text-amber-300">
                         {mandate.paragraphRef}
                       </span>
                       <span
-                        className={`px-2 py-0.5 rounded text-[9px] font-bold ${
+                        className={`px-2 py-0.5 rounded text-xs font-bold ${
                           mandate.status === 'COMPLIANT'
                             ? 'bg-emerald-950 text-emerald-300 border border-emerald-800'
                             : 'bg-amber-950 text-amber-300 border border-amber-800'
@@ -301,13 +301,13 @@ export const MASNotice655CyberHygieneDashboard: React.FC = () => {
                       {mandate.requirementTitle}
                     </div>
 
-                    <p className="text-[11px] text-slate-400 mt-1 line-clamp-1">
+                    <p className="text-xs text-slate-400 mt-1 line-clamp-1">
                       {mandate.currentTelemetryValue}
                     </p>
 
                     <div className="flex items-center space-x-1.5 mt-2">
                       {mandate.isoMapping.map(iso => (
-                        <span key={iso} className="px-1.5 py-0.5 rounded text-[9px] font-mono bg-slate-800 text-slate-300">
+                        <span key={iso} className="px-1.5 py-0.5 rounded text-xs font-mono bg-slate-800 text-slate-300">
                           {iso}
                         </span>
                       ))}
@@ -325,7 +325,7 @@ export const MASNotice655CyberHygieneDashboard: React.FC = () => {
             <div className="flex items-start justify-between border-b border-slate-800 pb-4">
               <div>
                 <div className="flex items-center space-x-2">
-                  <span className="px-2.5 py-0.5 rounded text-[10px] font-bold bg-amber-950 text-amber-300 border border-amber-800 font-mono">
+                  <span className="px-2.5 py-0.5 rounded text-xs font-bold bg-amber-950 text-amber-300 border border-amber-800 font-mono">
                     {selectedMandate.paragraphRef}
                   </span>
                   <span className="text-xs text-slate-400 font-mono">Statutory Obligation</span>
@@ -348,7 +348,7 @@ export const MASNotice655CyberHygieneDashboard: React.FC = () => {
 
             {/* Legally Binding Clause Excerpt */}
             <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1.5">
-              <span className="text-[10px] uppercase font-bold tracking-wider text-amber-400 block">
+              <span className="text-xs uppercase font-bold tracking-wider text-amber-400 block">
                 Statutory Legal Clause (MAS Notice 655)
               </span>
               <p className="text-xs text-slate-200 italic leading-relaxed">
@@ -359,21 +359,21 @@ export const MASNotice655CyberHygieneDashboard: React.FC = () => {
             {/* Operational Implementation & Live Telemetry */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 space-y-1.5">
-                <span className="text-[10px] text-slate-400 block">Live Operating Telemetry</span>
+                <span className="text-xs text-slate-400 block">Live Operating Telemetry</span>
                 <div className="text-xs font-bold text-emerald-400">
                   {selectedMandate.currentTelemetryValue}
                 </div>
-                <span className="text-[10px] text-slate-500 block">
+                <span className="text-xs text-slate-500 block">
                   Last verified: {selectedMandate.lastAuditedDate}
                 </span>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 space-y-1.5">
-                <span className="text-[10px] text-slate-400 block">Statutory Non-Compliance Threshold</span>
+                <span className="text-xs text-slate-400 block">Statutory Non-Compliance Threshold</span>
                 <div className="text-xs font-bold text-rose-300">
                   {selectedMandate.statutoryThreshold}
                 </div>
-                <span className="text-[10px] text-slate-500 block">
+                <span className="text-xs text-slate-500 block">
                   Regulatory Breach Level
                 </span>
               </div>
@@ -406,7 +406,7 @@ export const MASNotice655CyberHygieneDashboard: React.FC = () => {
             </div>
 
             {/* Bottom CISO Action Note */}
-            <div className="p-3 rounded-xl bg-indigo-950/30 border border-indigo-800/40 text-[11px] text-indigo-200 leading-relaxed flex items-center gap-2">
+            <div className="p-3 rounded-xl bg-indigo-950/30 border border-indigo-800/40 text-xs text-indigo-200 leading-relaxed flex items-center gap-2">
               <ShieldAlert className="w-4 h-4 text-indigo-400 shrink-0" />
               <span>
                 <strong>Chief Implementer Advisory:</strong> All 6 Notice 655 mandates must have verifiable machine logs stored for a minimum of 1 year for MAS inspection readiness.

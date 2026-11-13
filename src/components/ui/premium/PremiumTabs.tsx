@@ -127,7 +127,7 @@ export const PremiumTabs: React.FC<PremiumTabsProps> = ({
             <span className="truncate whitespace-nowrap">{tab.label}</span>
             {tab.badge !== undefined && (
               <span
-                className={`font-mono text-[10px] font-bold px-1.5 py-0.2 rounded-full border shrink-0 ${getBadgeClasses(
+                className={`font-mono text-xs font-bold px-1.5 py-0.2 rounded-full border shrink-0 ${getBadgeClasses(
                   tab.badgeVariant,
                   isActive
                 )}`}

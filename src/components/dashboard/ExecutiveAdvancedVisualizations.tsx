@@ -137,7 +137,7 @@ export const ExecutiveAdvancedVisualizations: React.FC<ExecutiveAdvancedVisualiz
                 <h2 className="text-base sm:text-lg font-black tracking-tight text-[var(--skanda-text-heading)]">
                   ADVANCED GRC ANALYTICS & VISUALIZATIONS STUDIO
                 </h2>
-                <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border ${
+                <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded-full border ${
                   isLight ? 'bg-indigo-50 text-indigo-700 border-indigo-300' : 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20'
                 }`}>
                   RECHARTS 3.10
@@ -189,7 +189,7 @@ export const ExecutiveAdvancedVisualizations: React.FC<ExecutiveAdvancedVisualiz
                     Risk Distribution
                   </h3>
                 </div>
-                <span className="text-[10px] font-mono text-emerald-400 font-bold">0 Critical Active</span>
+                <span className="text-xs font-mono text-emerald-400 font-bold">0 Critical Active</span>
               </div>
               <div className="h-56 w-full my-2">
                 <ResponsiveContainer width="100%" height="100%">
@@ -213,7 +213,7 @@ export const ExecutiveAdvancedVisualizations: React.FC<ExecutiveAdvancedVisualiz
                   </PieChart>
                 </ResponsiveContainer>
               </div>
-              <p className="text-[11px] text-[var(--skanda-text-muted)] text-center">
+              <p className="text-xs text-[var(--skanda-text-muted)] text-center">
                 12 active register risks safely distributed within board appetite limits.
               </p>
             </div>
@@ -229,7 +229,7 @@ export const ExecutiveAdvancedVisualizations: React.FC<ExecutiveAdvancedVisualiz
                     Framework Compliance
                   </h3>
                 </div>
-                <span className="text-[10px] font-mono text-purple-400 font-bold">96.4% Aggregate</span>
+                <span className="text-xs font-mono text-purple-400 font-bold">96.4% Aggregate</span>
               </div>
               <div className="h-56 w-full my-2">
                 <ResponsiveContainer width="100%" height="100%">
@@ -257,7 +257,7 @@ export const ExecutiveAdvancedVisualizations: React.FC<ExecutiveAdvancedVisualiz
                   </RadialBarChart>
                 </ResponsiveContainer>
               </div>
-              <p className="text-[11px] text-[var(--skanda-text-muted)] text-center">
+              <p className="text-xs text-[var(--skanda-text-muted)] text-center">
                 Multi-standard adherence across ISO 27001, 42001, MAS TRM, and SOC 2.
               </p>
             </div>
@@ -273,7 +273,7 @@ export const ExecutiveAdvancedVisualizations: React.FC<ExecutiveAdvancedVisualiz
                     6-Month Risk Trajectory
                   </h3>
                 </div>
-                <span className="text-[10px] font-mono text-emerald-400 font-bold">-52.9% Exposure</span>
+                <span className="text-xs font-mono text-emerald-400 font-bold">-52.9% Exposure</span>
               </div>
               <div className="h-56 w-full my-2">
                 <ResponsiveContainer width="100%" height="100%">
@@ -289,7 +289,7 @@ export const ExecutiveAdvancedVisualizations: React.FC<ExecutiveAdvancedVisualiz
                   </LineChart>
                 </ResponsiveContainer>
               </div>
-              <p className="text-[11px] text-[var(--skanda-text-muted)] text-center">
+              <p className="text-xs text-[var(--skanda-text-muted)] text-center">
                 Residual risk comfortably sustained beneath the 5.0 board appetite tolerance ceiling.
               </p>
             </div>
@@ -305,7 +305,7 @@ export const ExecutiveAdvancedVisualizations: React.FC<ExecutiveAdvancedVisualiz
                     Audit Findings & Nonconformity Velocity
                   </h3>
                 </div>
-                <span className="text-[10px] font-mono text-purple-400 font-bold">Zero Major NCs</span>
+                <span className="text-xs font-mono text-purple-400 font-bold">Zero Major NCs</span>
               </div>
               <div className="h-56 w-full my-2">
                 <ResponsiveContainer width="100%" height="100%">
@@ -321,7 +321,7 @@ export const ExecutiveAdvancedVisualizations: React.FC<ExecutiveAdvancedVisualiz
                   </BarChart>
                 </ResponsiveContainer>
               </div>
-              <p className="text-[11px] text-[var(--skanda-text-muted)] text-center">
+              <p className="text-xs text-[var(--skanda-text-muted)] text-center">
                 Demonstrates continuous reduction of audit friction leading into Stage 2 surveillance.
               </p>
             </div>
@@ -337,7 +337,7 @@ export const ExecutiveAdvancedVisualizations: React.FC<ExecutiveAdvancedVisualiz
                     CAPA Remediation Status & SLA Burndown
                   </h3>
                 </div>
-                <span className="text-[10px] font-mono text-emerald-400 font-bold">100% SLA Adherence</span>
+                <span className="text-xs font-mono text-emerald-400 font-bold">100% SLA Adherence</span>
               </div>
               <div className="h-56 w-full my-2">
                 <ResponsiveContainer width="100%" height="100%">
@@ -358,7 +358,7 @@ export const ExecutiveAdvancedVisualizations: React.FC<ExecutiveAdvancedVisualiz
                   </BarChart>
                 </ResponsiveContainer>
               </div>
-              <p className="text-[11px] text-[var(--skanda-text-muted)] text-center">
+              <p className="text-xs text-[var(--skanda-text-muted)] text-center">
                 24 corrective actions fully verified and attested; 0 items past assigned SLA deadline.
               </p>
             </div>
@@ -374,7 +374,7 @@ export const ExecutiveAdvancedVisualizations: React.FC<ExecutiveAdvancedVisualiz
                     Department-Wise Compliance Health vs 90% Target
                   </h3>
                 </div>
-                <span className="text-[10px] font-mono text-emerald-400 font-bold">All 6 Depts &gt; 90%</span>
+                <span className="text-xs font-mono text-emerald-400 font-bold">All 6 Depts &gt; 90%</span>
               </div>
               <div className="h-56 w-full my-2">
                 <ResponsiveContainer width="100%" height="100%">
@@ -389,7 +389,7 @@ export const ExecutiveAdvancedVisualizations: React.FC<ExecutiveAdvancedVisualiz
                   </BarChart>
                 </ResponsiveContainer>
               </div>
-              <p className="text-[11px] text-[var(--skanda-text-muted)] text-center">
+              <p className="text-xs text-[var(--skanda-text-muted)] text-center">
                 Every operating division exceeds the 90.0% enterprise baseline; Cloud Platform leads at 98%.
               </p>
             </div>
@@ -405,7 +405,7 @@ export const ExecutiveAdvancedVisualizations: React.FC<ExecutiveAdvancedVisualiz
                     Control Implementation
                   </h3>
                 </div>
-                <span className="text-[10px] font-mono text-emerald-400 font-bold">93 Controls (100%)</span>
+                <span className="text-xs font-mono text-emerald-400 font-bold">93 Controls (100%)</span>
               </div>
 
               {/* Multi-tier progress bar */}
@@ -425,15 +425,15 @@ export const ExecutiveAdvancedVisualizations: React.FC<ExecutiveAdvancedVisualiz
                 <div className="grid grid-cols-3 gap-2 text-center text-xs">
                   <div className="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20">
                     <span className="text-lg font-black font-mono text-emerald-400 block">85</span>
-                    <span className="text-[10px] text-slate-400">Implemented</span>
+                    <span className="text-xs text-slate-400">Implemented</span>
                   </div>
                   <div className="p-2 rounded-lg bg-amber-500/10 border border-amber-500/20">
                     <span className="text-lg font-black font-mono text-amber-400 block">5</span>
-                    <span className="text-[10px] text-slate-400">Partial</span>
+                    <span className="text-xs text-slate-400">Partial</span>
                   </div>
                   <div className="p-2 rounded-lg bg-slate-800 border border-slate-700">
                     <span className="text-lg font-black font-mono text-slate-300 block">3</span>
-                    <span className="text-[10px] text-slate-400">Not Impl.</span>
+                    <span className="text-xs text-slate-400">Not Impl.</span>
                   </div>
                 </div>
 

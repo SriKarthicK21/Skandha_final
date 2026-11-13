@@ -77,7 +77,9 @@ function levelBadge(level: string) {
 // ── Main Component ────────────────────────────────────────────────────────────
 export const AIPolicyGeneratorModule: React.FC = () => {
   const { currentTenant, currentRole, currentUser } = useGRC();
-  const { addToast } = useToast();
+  const { showToast } = useToast();
+  // Toast API is showToast({ title, type }); addToast did not exist and threw at runtime.
+  const addToast = (t: { type: 'success' | 'error' | 'warning' | 'info'; message: string }) => showToast({ title: t.message, type: t.type });
 
   // Guard: only SUPER_ADMIN
   const isAdmin = ['SUPER_ADMIN', 'SUPER_ADMINISTRATOR', 'COMPANY_ADMIN', 'CISO'].includes(currentRole);
@@ -267,18 +269,18 @@ export const AIPolicyGeneratorModule: React.FC = () => {
                         {t.title}
                       </span>
                       {t.isMandatory && (
-                        <span className="shrink-0 text-[10px] px-1.5 py-0.5 rounded bg-rose-100 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 font-semibold">
+                        <span className="shrink-0 text-xs px-1.5 py-0.5 rounded bg-rose-100 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 font-semibold">
                           Required
                         </span>
                       )}
                     </div>
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className={`text-[10px] px-1.5 py-0.5 rounded font-medium ${levelBadge(t.level)}`}>
+                      <span className={`text-xs px-1.5 py-0.5 rounded font-medium ${levelBadge(t.level)}`}>
                         {t.level.split('—')[0].trim()}
                       </span>
-                      <span className="text-[10px] text-slate-400 font-mono">{t.code}</span>
+                      <span className="text-xs text-slate-400 font-mono">{t.code}</span>
                     </div>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">{t.summary}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">{t.summary}</p>
                   </button>
                 ))}
               </div>
@@ -291,8 +293,8 @@ export const AIPolicyGeneratorModule: React.FC = () => {
                   <ShieldCheck className="w-4 h-4 text-primary-600 dark:text-primary-400 mt-0.5 shrink-0" />
                   <div>
                     <p className="text-xs font-semibold text-primary-800 dark:text-primary-300">{selectedTemplate.title}</p>
-                    <p className="text-[11px] text-primary-600/80 dark:text-primary-400/80 mt-0.5">{selectedTemplate.isoClause}</p>
-                    <p className="text-[11px] text-primary-600/70 dark:text-primary-400/70 mt-0.5">~{selectedTemplate.estimatedPages} pages</p>
+                    <p className="text-xs text-primary-600/80 dark:text-primary-400/80 mt-0.5">{selectedTemplate.isoClause}</p>
+                    <p className="text-xs text-primary-600/70 dark:text-primary-400/70 mt-0.5">~{selectedTemplate.estimatedPages} pages</p>
                   </div>
                 </div>
               </div>
@@ -311,7 +313,7 @@ export const AIPolicyGeneratorModule: React.FC = () => {
               >
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
                   <Building2 className="w-3.5 h-3.5" /> Organizational Context
-                  <span className="text-[10px] font-normal text-slate-400 normal-case tracking-normal ml-1">— used to generate real content</span>
+                  <span className="text-xs font-normal text-slate-400 normal-case tracking-normal ml-1">— used to generate real content</span>
                 </h3>
                 {showContext ? <ChevronUp className="w-3.5 h-3.5 text-slate-400" /> : <ChevronDown className="w-3.5 h-3.5 text-slate-400" />}
               </button>
@@ -399,7 +401,7 @@ export const AIPolicyGeneratorModule: React.FC = () => {
                       <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                       <div>
                         <p className="text-xs font-bold text-slate-800 dark:text-slate-200">{generatedPolicy.title}</p>
-                        <p className="text-[10px] text-slate-500 dark:text-slate-400">
+                        <p className="text-xs text-slate-500 dark:text-slate-400">
                           {generatedPolicy.wordCount.toLocaleString()} words · Generated {new Date(generatedPolicy.generatedAt).toLocaleTimeString()} · {generatedPolicy.model}
                         </p>
                       </div>

@@ -382,15 +382,15 @@ export const PredictiveAnomalyScoreWidget: React.FC<PredictiveAnomalyScoreWidget
             </span>
             <h4 className="text-xs font-bold text-white font-mono uppercase tracking-wider flex items-center space-x-1.5">
               <span>Predictive Anomaly Score</span>
-              <span className="text-[10px] text-slate-400 font-normal">({node.code})</span>
+              <span className="text-xs text-slate-400 font-normal">({node.code})</span>
             </h4>
             <span
-              className={`text-[9px] px-2 py-0.5 rounded-full font-bold font-mono uppercase tracking-wider border ${riskTheme.bg} ${riskTheme.text} ${riskTheme.border}`}
+              className={`text-xs px-2 py-0.5 rounded-full font-bold font-mono uppercase tracking-wider border ${riskTheme.bg} ${riskTheme.text} ${riskTheme.border}`}
             >
               {breakdown.riskBand} RISK
             </span>
           </div>
-          <p className="text-[11px] text-slate-400 font-mono">
+          <p className="text-xs text-slate-400 font-mono">
             Rolling statistical drift algorithm estimating pre-outage likelihood.
           </p>
         </div>
@@ -398,7 +398,7 @@ export const PredictiveAnomalyScoreWidget: React.FC<PredictiveAnomalyScoreWidget
         {/* Action Controls: Window Selector & Simulation Toggle */}
         <div className="flex items-center space-x-1.5 self-start sm:self-auto shrink-0">
           {/* Time Window Tabs */}
-          <div className="flex items-center rounded-lg bg-slate-900 border border-slate-800 p-0.5 text-[10px] font-mono">
+          <div className="flex items-center rounded-lg bg-slate-900 border border-slate-800 p-0.5 text-xs font-mono">
             {(['5m', '15m', '1h'] as RollingTimeWindow[]).map(win => (
               <button
                 key={win}
@@ -420,7 +420,7 @@ export const PredictiveAnomalyScoreWidget: React.FC<PredictiveAnomalyScoreWidget
           <button
             type="button"
             onClick={() => setIsSpikeInjected(prev => !prev)}
-            className={`px-2.5 py-1 rounded-lg border text-[10px] font-mono font-bold transition flex items-center space-x-1 cursor-pointer ${
+            className={`px-2.5 py-1 rounded-lg border text-xs font-mono font-bold transition flex items-center space-x-1 cursor-pointer ${
               isSpikeInjected
                 ? 'bg-rose-500/20 text-rose-300 border-rose-500/50 shadow-[0_0_12px_rgba(244,63,94,0.4)] animate-pulse'
                 : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700 hover:border-slate-600'
@@ -562,14 +562,14 @@ export const PredictiveAnomalyScoreWidget: React.FC<PredictiveAnomalyScoreWidget
                 </span>
                 <span className="text-xs font-mono text-slate-500 font-bold">/ 100</span>
               </div>
-              <span className="text-[9px] font-mono text-slate-400 font-semibold uppercase tracking-wider">
+              <span className="text-xs font-mono text-slate-400 font-semibold uppercase tracking-wider">
                 Anomaly Index
               </span>
             </div>
           </div>
 
           {/* Mini Sparkline History Under Gauge */}
-          <div className="w-full flex items-center justify-between pt-2 border-t border-slate-800/80 text-[10px] font-mono">
+          <div className="w-full flex items-center justify-between pt-2 border-t border-slate-800/80 text-xs font-mono">
             <div className="flex items-center space-x-1.5 text-slate-400">
               <span>Trend:</span>
               <span
@@ -618,7 +618,7 @@ export const PredictiveAnomalyScoreWidget: React.FC<PredictiveAnomalyScoreWidget
           <div
             className={`p-3 rounded-xl border transition-colors ${riskTheme.bg} ${riskTheme.border}`}
           >
-            <div className="flex items-center justify-between text-[11px] font-mono">
+            <div className="flex items-center justify-between text-xs font-mono">
               <span className="text-slate-300 font-bold uppercase">Estimated Outage Likelihood</span>
               <span className={`font-mono font-bold text-sm ${riskTheme.text}`}>
                 {breakdown.outageLikelihoodPercent}%
@@ -640,7 +640,7 @@ export const PredictiveAnomalyScoreWidget: React.FC<PredictiveAnomalyScoreWidget
               />
             </div>
 
-            <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 mt-2">
+            <div className="flex items-center justify-between text-xs font-mono text-slate-400 mt-2">
               <span className="flex items-center space-x-1">
                 <Clock className="w-3 h-3 text-slate-500" />
                 <span>Est. Window:</span>
@@ -651,7 +651,7 @@ export const PredictiveAnomalyScoreWidget: React.FC<PredictiveAnomalyScoreWidget
 
           {/* Actionable Engineering Recommendation */}
           <div className="p-3 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1">
-            <div className="flex items-center space-x-1.5 text-[10px] font-mono text-indigo-300 font-bold uppercase tracking-wider">
+            <div className="flex items-center space-x-1.5 text-xs font-mono text-indigo-300 font-bold uppercase tracking-wider">
               <Server className="w-3 h-3 text-indigo-400" />
               <span>SRE Mitigation Advisory</span>
             </div>
@@ -664,19 +664,19 @@ export const PredictiveAnomalyScoreWidget: React.FC<PredictiveAnomalyScoreWidget
 
       {/* Algorithmic Breakdown Factors Grid */}
       <div className="space-y-1.5 pt-1">
-        <div className="flex items-center justify-between text-[10px] font-mono text-slate-400">
+        <div className="flex items-center justify-between text-xs font-mono text-slate-400">
           <span className="font-bold uppercase text-slate-300">
             Rolling Algorithmic Factor Decomposition ({timeWindow} Window)
           </span>
           <span>5-Parameter Weighted Matrix</span>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-[10px] font-mono">
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs font-mono">
           {/* Factor 1: Latency Drift */}
           <div className="p-2.5 rounded-xl bg-slate-900/70 border border-slate-800 space-y-1">
             <div className="flex items-center justify-between text-slate-400">
               <span>Latency Drift</span>
-              <span className="text-[9px] text-indigo-400 font-bold">28% wt</span>
+              <span className="text-xs text-indigo-400 font-bold">28% wt</span>
             </div>
             <div className="flex items-baseline justify-between">
               <span className="text-white font-bold">{breakdown.rollingMeanLatency}ms avg</span>
@@ -700,7 +700,7 @@ export const PredictiveAnomalyScoreWidget: React.FC<PredictiveAnomalyScoreWidget
           <div className="p-2.5 rounded-xl bg-slate-900/70 border border-slate-800 space-y-1">
             <div className="flex items-center justify-between text-slate-400">
               <span>Packet Loss</span>
-              <span className="text-[9px] text-indigo-400 font-bold">32% wt</span>
+              <span className="text-xs text-indigo-400 font-bold">32% wt</span>
             </div>
             <div className="flex items-baseline justify-between">
               <span className="text-white font-bold">{breakdown.rollingMeanLoss}%</span>
@@ -724,7 +724,7 @@ export const PredictiveAnomalyScoreWidget: React.FC<PredictiveAnomalyScoreWidget
           <div className="p-2.5 rounded-xl bg-slate-900/70 border border-slate-800 space-y-1">
             <div className="flex items-center justify-between text-slate-400">
               <span>Jitter Flutter</span>
-              <span className="text-[9px] text-indigo-400 font-bold">18% wt</span>
+              <span className="text-xs text-indigo-400 font-bold">18% wt</span>
             </div>
             <div className="flex items-baseline justify-between">
               <span className="text-white font-bold">±{breakdown.rollingJitterSigma}ms σ</span>
@@ -748,7 +748,7 @@ export const PredictiveAnomalyScoreWidget: React.FC<PredictiveAnomalyScoreWidget
           <div className="p-2.5 rounded-xl bg-slate-900/70 border border-slate-800 space-y-1">
             <div className="flex items-center justify-between text-slate-400">
               <span>Throughput Flux</span>
-              <span className="text-[9px] text-indigo-400 font-bold">10% wt</span>
+              <span className="text-xs text-indigo-400 font-bold">10% wt</span>
             </div>
             <div className="flex items-baseline justify-between">
               <span className="text-white font-bold">{currentThroughput} p/m</span>
@@ -772,7 +772,7 @@ export const PredictiveAnomalyScoreWidget: React.FC<PredictiveAnomalyScoreWidget
           <div className="p-2.5 rounded-xl bg-slate-900/70 border border-slate-800 space-y-1 col-span-2 sm:col-span-1">
             <div className="flex items-center justify-between text-slate-400">
               <span>Threat Vector</span>
-              <span className="text-[9px] text-indigo-400 font-bold">12% wt</span>
+              <span className="text-xs text-indigo-400 font-bold">12% wt</span>
             </div>
             <div className="flex items-baseline justify-between">
               <span className="text-white font-bold">
@@ -830,7 +830,7 @@ export const PredictiveAnomalyScoreWidget: React.FC<PredictiveAnomalyScoreWidget
               </div>
 
               <div className="space-y-2 text-xs text-slate-300 leading-relaxed font-mono">
-                <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-indigo-300 text-[11px]">
+                <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-indigo-300 text-xs">
                   <code>
                     Score = 0.28·Z(Latency) + 0.32·F(PacketLoss) + 0.18·F(Jitter) +
                     0.10·F(Throughput) + 0.12·F(Threats)

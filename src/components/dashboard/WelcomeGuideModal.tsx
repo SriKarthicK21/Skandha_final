@@ -172,7 +172,7 @@ export const WelcomeGuideModal: React.FC<WelcomeGuideModalProps> = ({
                 {/* Header Titles & Metadata */}
                 <div className="min-w-0 space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="welcome-guide-badge text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-indigo-500/25 text-indigo-300 border border-indigo-500/40">
+                    <span className="welcome-guide-badge text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-indigo-500/25 text-indigo-300 border border-indigo-500/40">
                       Getting Started Guide
                     </span>
                     <span className="welcome-guide-tenant text-xs text-slate-200 font-semibold truncate">
@@ -297,7 +297,7 @@ export const WelcomeGuideModal: React.FC<WelcomeGuideModalProps> = ({
                 <span className="welcome-section-intro text-slate-800 dark:text-slate-100 font-bold text-xs sm:text-sm">
                   Direct access to the primary operational engines for ISO/MAS compliance:
                 </span>
-                <span className="text-[11px] font-mono font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-700/70 px-2.5 py-0.5 rounded-md shrink-0 self-start sm:self-auto shadow-2xs">
+                <span className="text-xs font-mono font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-700/70 px-2.5 py-0.5 rounded-md shrink-0 self-start sm:self-auto shadow-2xs">
                   Click any card to launch immediately
                 </span>
               </div>
@@ -331,11 +331,11 @@ export const WelcomeGuideModal: React.FC<WelcomeGuideModalProps> = ({
                             <h3 className="guide-title text-sm font-bold text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
                               Risk Assessment & Treatment
                             </h3>
-                            <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950/70 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-700/80 shadow-2xs">
+                            <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950/70 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-700/80 shadow-2xs">
                               Core
                             </span>
                           </div>
-                          <p className="guide-clause-ref text-[11px] text-slate-600 dark:text-slate-300 font-semibold mt-0.5">
+                          <p className="guide-clause-ref text-xs text-slate-600 dark:text-slate-300 font-semibold mt-0.5">
                             Clause 6.1.2 & MAS TRM Section 4
                           </p>
                         </div>
@@ -349,7 +349,7 @@ export const WelcomeGuideModal: React.FC<WelcomeGuideModalProps> = ({
                     </p>
 
                     {/* Capability Checkmarks List */}
-                    <div className="space-y-1.5 pt-2 text-[11px] border-t border-slate-100 dark:border-slate-700/60">
+                    <div className="space-y-1.5 pt-2 text-xs border-t border-slate-100 dark:border-slate-700/60">
                       <div className="guide-feature-item flex items-center space-x-2 text-slate-800 dark:text-slate-100 font-medium">
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                         <span>Dynamic 5×5 Likelihood vs. Impact Heatmap</span>
@@ -367,7 +367,7 @@ export const WelcomeGuideModal: React.FC<WelcomeGuideModalProps> = ({
 
                   {/* Card Footer */}
                   <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-700/60 flex items-center justify-between">
-                    <span className="text-[11px] font-mono font-bold text-amber-900 dark:text-amber-200 bg-amber-100 dark:bg-amber-950/70 px-2.5 py-0.5 rounded border border-amber-300 dark:border-amber-700/80">
+                    <span className="text-xs font-mono font-bold text-amber-900 dark:text-amber-200 bg-amber-100 dark:bg-amber-950/70 px-2.5 py-0.5 rounded border border-amber-300 dark:border-amber-700/80">
                       {activeRisksCount} Active Identified Risks
                     </span>
                     <span className="text-xs font-bold text-amber-800 dark:text-amber-300 group-hover:text-amber-900 dark:group-hover:text-amber-200 group-hover:underline inline-flex items-center space-x-1">
@@ -404,11 +404,11 @@ export const WelcomeGuideModal: React.FC<WelcomeGuideModalProps> = ({
                             <h3 className="guide-title text-sm font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                               Cryptographic Evidence Centre
                             </h3>
-                            <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-950/70 text-blue-900 dark:text-blue-200 border border-blue-300 dark:border-blue-700/80 shadow-2xs">
+                            <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-950/70 text-blue-900 dark:text-blue-200 border border-blue-300 dark:border-blue-700/80 shadow-2xs">
                               Audit Proof
                             </span>
                           </div>
-                          <p className="guide-clause-ref text-[11px] text-slate-600 dark:text-slate-300 font-semibold mt-0.5">
+                          <p className="guide-clause-ref text-xs text-slate-600 dark:text-slate-300 font-semibold mt-0.5">
                             Clause 9.1 & Annex A 5.37 Verification
                           </p>
                         </div>
@@ -422,7 +422,7 @@ export const WelcomeGuideModal: React.FC<WelcomeGuideModalProps> = ({
                     </p>
 
                     {/* Capability Checkmarks List */}
-                    <div className="space-y-1.5 pt-2 text-[11px] border-t border-slate-100 dark:border-slate-700/60">
+                    <div className="space-y-1.5 pt-2 text-xs border-t border-slate-100 dark:border-slate-700/60">
                       <div className="guide-feature-item flex items-center space-x-2 text-slate-800 dark:text-slate-100 font-medium">
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                         <span>SHA-256 Digital Checksum & Tamper Detection</span>
@@ -440,7 +440,7 @@ export const WelcomeGuideModal: React.FC<WelcomeGuideModalProps> = ({
 
                   {/* Card Footer */}
                   <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-700/60 flex items-center justify-between">
-                    <span className="text-[11px] font-mono font-bold text-blue-900 dark:text-blue-200 bg-blue-100 dark:bg-blue-950/70 px-2.5 py-0.5 rounded border border-blue-300 dark:border-blue-700/80">
+                    <span className="text-xs font-mono font-bold text-blue-900 dark:text-blue-200 bg-blue-100 dark:bg-blue-950/70 px-2.5 py-0.5 rounded border border-blue-300 dark:border-blue-700/80">
                       {verifiedEvidenceCount.toLocaleString()} Verified Vault Items
                     </span>
                     <span className="text-xs font-bold text-blue-800 dark:text-blue-300 group-hover:text-blue-900 dark:group-hover:text-blue-200 group-hover:underline inline-flex items-center space-x-1">
@@ -464,14 +464,14 @@ export const WelcomeGuideModal: React.FC<WelcomeGuideModalProps> = ({
                     <div className="p-1.5 rounded-lg bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700 mb-1">
                       <FileText className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
                     </div>
-                    <span className="text-[10px] font-mono font-bold text-emerald-900 dark:text-emerald-200 bg-emerald-100 dark:bg-emerald-950/70 px-2 py-0.5 rounded border border-emerald-300 dark:border-emerald-700/80">
+                    <span className="text-xs font-mono font-bold text-emerald-900 dark:text-emerald-200 bg-emerald-100 dark:bg-emerald-950/70 px-2 py-0.5 rounded border border-emerald-300 dark:border-emerald-700/80">
                       18 Master Docs
                     </span>
                   </div>
                   <h4 className="guide-title text-xs font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 mt-1">
                     Policies & Procedures (P01–P18)
                   </h4>
-                  <p className="guide-description text-[11px] text-slate-700 dark:text-slate-200 mt-1 leading-relaxed">
+                  <p className="guide-description text-xs text-slate-700 dark:text-slate-200 mt-1 leading-relaxed">
                     Complete ISMS mandatory document set with version control and employee acknowledgment.
                   </p>
                 </button>
@@ -487,14 +487,14 @@ export const WelcomeGuideModal: React.FC<WelcomeGuideModalProps> = ({
                     <div className="p-1.5 rounded-lg bg-indigo-100 dark:bg-indigo-950/70 text-indigo-800 dark:text-indigo-300 border border-indigo-300 dark:border-indigo-700 mb-1">
                       <ShieldCheck className="w-4 h-4 text-indigo-700 dark:text-indigo-400" />
                     </div>
-                    <span className="text-[10px] font-mono font-bold text-indigo-900 dark:text-indigo-200 bg-indigo-100 dark:bg-indigo-950/70 px-2 py-0.5 rounded border border-indigo-300 dark:border-indigo-700/80">
+                    <span className="text-xs font-mono font-bold text-indigo-900 dark:text-indigo-200 bg-indigo-100 dark:bg-indigo-950/70 px-2 py-0.5 rounded border border-indigo-300 dark:border-indigo-700/80">
                       {controlsCount} Controls
                     </span>
                   </div>
                   <h4 className="guide-title text-xs font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 mt-1">
                     Annex A & MAS Control Library
                   </h4>
-                  <p className="guide-description text-[11px] text-slate-700 dark:text-slate-200 mt-1 leading-relaxed">
+                  <p className="guide-description text-xs text-slate-700 dark:text-slate-200 mt-1 leading-relaxed">
                     Unified crosswalk mapping organizational controls across ISO 27001, SOC 2, and MAS TRM.
                   </p>
                 </button>
@@ -510,14 +510,14 @@ export const WelcomeGuideModal: React.FC<WelcomeGuideModalProps> = ({
                     <div className="p-1.5 rounded-lg bg-purple-100 dark:bg-purple-950/70 text-purple-800 dark:text-purple-300 border border-purple-300 dark:border-purple-700 mb-1">
                       <CalendarCheck className="w-4 h-4 text-purple-700 dark:text-purple-400" />
                     </div>
-                    <span className="text-[10px] font-mono font-bold text-purple-900 dark:text-purple-200 bg-purple-100 dark:bg-purple-950/70 px-2 py-0.5 rounded border border-purple-300 dark:border-purple-700/80">
+                    <span className="text-xs font-mono font-bold text-purple-900 dark:text-purple-200 bg-purple-100 dark:bg-purple-950/70 px-2 py-0.5 rounded border border-purple-300 dark:border-purple-700/80">
                       Stage 1 Ready
                     </span>
                   </div>
                   <h4 className="guide-title text-xs font-bold text-slate-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 mt-1">
                     Internal & External Audit Hub
                   </h4>
-                  <p className="guide-description text-[11px] text-slate-700 dark:text-slate-200 mt-1 leading-relaxed">
+                  <p className="guide-description text-xs text-slate-700 dark:text-slate-200 mt-1 leading-relaxed">
                     Conduct mock clause audits, track findings with CAPA remediation, and manage certification timelines.
                   </p>
                 </button>
@@ -583,7 +583,7 @@ export const WelcomeGuideModal: React.FC<WelcomeGuideModalProps> = ({
                       <div>
                         <div className="flex items-center space-x-2 flex-wrap">
                           <h4 className="guide-title text-xs sm:text-sm font-bold text-slate-900 dark:text-white">{item.title}</h4>
-                          <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border ${item.badgeTheme}`}>
+                          <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded border ${item.badgeTheme}`}>
                             {item.badge}
                           </span>
                         </div>
@@ -627,7 +627,7 @@ export const WelcomeGuideModal: React.FC<WelcomeGuideModalProps> = ({
                     <h4 className="guide-title text-xs font-bold text-slate-900 dark:text-white">Global Command Palette</h4>
                   </div>
                   <p className="guide-description text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
-                    Press <kbd className="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded font-mono text-[10px] text-slate-900 dark:text-white font-bold shadow-2xs">⌘K</kbd> or <kbd className="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded font-mono text-[10px] text-slate-900 dark:text-white font-bold shadow-2xs">Ctrl+K</kbd> anywhere to jump to any clause, control, department, or evidence record in milliseconds.
+                    Press <kbd className="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded font-mono text-xs text-slate-900 dark:text-white font-bold shadow-2xs">⌘K</kbd> or <kbd className="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded font-mono text-xs text-slate-900 dark:text-white font-bold shadow-2xs">Ctrl+K</kbd> anywhere to jump to any clause, control, department, or evidence record in milliseconds.
                   </p>
                 </div>
 

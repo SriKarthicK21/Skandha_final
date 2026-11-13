@@ -278,74 +278,74 @@ export const LogoMonitoringDashboard: React.FC = () => {
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
         <div className={`p-4 rounded-xl border ${theme === 'light' ? 'bg-white border-slate-200' : 'bg-slate-900/90 border-slate-800'}`}>
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Official Assets</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Official Assets</span>
             <Camera className="w-4 h-4 text-indigo-400" />
           </div>
           <div className="mt-2 flex items-baseline space-x-1">
             <span className="text-2xl font-black text-white">{assets.length}</span>
-            <span className="text-[10px] text-slate-500">marks</span>
+            <span className="text-xs text-slate-500">marks</span>
           </div>
-          <span className="text-[10px] text-slate-400 block mt-0.5">pHash registered</span>
+          <span className="text-xs text-slate-400 block mt-0.5">pHash registered</span>
         </div>
 
         <div className={`p-4 rounded-xl border ${theme === 'light' ? 'bg-white border-slate-200' : 'bg-slate-900/90 border-slate-800'}`}>
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total Matches</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Total Matches</span>
             <Eye className="w-4 h-4 text-sky-400" />
           </div>
           <div className="mt-2 flex items-baseline space-x-1">
             <span className="text-2xl font-black text-white">{matches.length}</span>
-            <span className="text-[10px] text-slate-500">detected</span>
+            <span className="text-xs text-slate-500">detected</span>
           </div>
-          <span className="text-[10px] text-slate-400 block mt-0.5">Surface web + CT</span>
+          <span className="text-xs text-slate-400 block mt-0.5">Surface web + CT</span>
         </div>
 
         <div className={`p-4 rounded-xl border ${theme === 'light' ? 'bg-white border-slate-200' : 'bg-slate-900/90 border-slate-800'}`}>
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Critical / High</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Critical / High</span>
             <ShieldAlert className="w-4 h-4 text-rose-400" />
           </div>
           <div className="mt-2 flex items-baseline space-x-1">
             <span className="text-2xl font-black text-rose-400">{criticalCount + highCount}</span>
-            <span className="text-[10px] text-slate-500">high risk</span>
+            <span className="text-xs text-slate-500">high risk</span>
           </div>
-          <span className="text-[10px] text-slate-400 block mt-0.5">{criticalCount} Critical Active</span>
+          <span className="text-xs text-slate-400 block mt-0.5">{criticalCount} Critical Active</span>
         </div>
 
         <div className={`p-4 rounded-xl border ${theme === 'light' ? 'bg-white border-slate-200' : 'bg-slate-900/90 border-slate-800'}`}>
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Confirmed Phishing</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Confirmed Phishing</span>
             <AlertTriangle className="w-4 h-4 text-red-500" />
           </div>
           <div className="mt-2 flex items-baseline space-x-1">
             <span className="text-2xl font-black text-red-500">{confirmedPhishingCount}</span>
-            <span className="text-[10px] text-slate-500">verified</span>
+            <span className="text-xs text-slate-500">verified</span>
           </div>
-          <span className="text-[10px] text-slate-400 block mt-0.5">Corroborated fraud</span>
+          <span className="text-xs text-slate-400 block mt-0.5">Corroborated fraud</span>
         </div>
 
         <div className={`p-4 rounded-xl border ${theme === 'light' ? 'bg-white border-slate-200' : 'bg-slate-900/90 border-slate-800'}`}>
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Open Cases</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Open Cases</span>
             <Layers className="w-4 h-4 text-purple-400" />
           </div>
           <div className="mt-2 flex items-baseline space-x-1">
             <span className="text-2xl font-black text-purple-400">{openCasesCount}</span>
-            <span className="text-[10px] text-slate-500">cases</span>
+            <span className="text-xs text-slate-500">cases</span>
           </div>
-          <span className="text-[10px] text-slate-400 block mt-0.5">Security ops triage</span>
+          <span className="text-xs text-slate-400 block mt-0.5">Security ops triage</span>
         </div>
 
         <div className={`p-4 rounded-xl border ${theme === 'light' ? 'bg-white border-slate-200' : 'bg-slate-900/90 border-slate-800'}`}>
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Active Takedowns</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Active Takedowns</span>
             <Send className="w-4 h-4 text-teal-400" />
           </div>
           <div className="mt-2 flex items-baseline space-x-1">
             <span className="text-2xl font-black text-teal-400">{activeTakedownsCount}</span>
-            <span className="text-[10px] text-slate-500">enforcing</span>
+            <span className="text-xs text-slate-500">enforcing</span>
           </div>
-          <span className="text-[10px] text-slate-400 block mt-0.5">Registrar / CDN desk</span>
+          <span className="text-xs text-slate-400 block mt-0.5">Registrar / CDN desk</span>
         </div>
       </div>
 
@@ -440,7 +440,7 @@ export const LogoMonitoringDashboard: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-slate-950/80 border-b border-slate-800 text-slate-400 font-bold uppercase tracking-wider text-[10px]">
+                  <tr className="bg-slate-950/80 border-b border-slate-800 text-slate-400 font-bold uppercase tracking-wider text-xs">
                     <th className="py-3 px-4">Discovered Candidate Logo</th>
                     <th className="py-3 px-4">Target Host / Domain</th>
                     <th className="py-3 px-4">Matched Brand Asset</th>
@@ -476,10 +476,10 @@ export const LogoMonitoringDashboard: React.FC = () => {
                               />
                             </div>
                             <div>
-                              <span className="font-mono text-[10px] font-bold text-indigo-400 block">
+                              <span className="font-mono text-xs font-bold text-indigo-400 block">
                                 {match.matchCode}
                               </span>
-                              <span className="text-[10px] text-slate-500 block">
+                              <span className="text-xs text-slate-500 block">
                                 {new Date(match.firstSeenAt).toLocaleDateString()}
                               </span>
                             </div>
@@ -493,7 +493,7 @@ export const LogoMonitoringDashboard: React.FC = () => {
                               <span>{match.targetDomain}</span>
                               <ExternalLink className="w-3 h-3 text-slate-500 shrink-0" />
                             </div>
-                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 font-mono inline-block">
+                            <span className="text-xs px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 font-mono inline-block">
                               {match.sourceType}
                             </span>
                           </div>
@@ -502,7 +502,7 @@ export const LogoMonitoringDashboard: React.FC = () => {
                         {/* Brand Asset */}
                         <td className="py-3 px-4">
                           <span className="text-slate-200 font-medium block">{match.brandAssetName}</span>
-                          <span className="text-[10px] text-slate-500">{organizationService.getOrganizationName(null, 'Enterprise')} Master</span>
+                          <span className="text-xs text-slate-500">{organizationService.getOrganizationName(null, 'Enterprise')} Master</span>
                         </td>
 
                         {/* Similarity & AI Engine */}
@@ -515,11 +515,11 @@ export const LogoMonitoringDashboard: React.FC = () => {
                                   style={{ width: `${match.similarityScore}%` }}
                                 ></div>
                               </div>
-                              <span className="font-mono font-bold text-indigo-300 text-[11px]">
+                              <span className="font-mono font-bold text-indigo-300 text-xs">
                                 {match.similarityScore}%
                               </span>
                             </div>
-                            <span className="text-[10px] text-slate-500 block truncate max-w-[120px]">
+                            <span className="text-xs text-slate-500 block truncate max-w-[120px]">
                               {match.aiVisionProvider.replace(/_/g, ' ')}
                             </span>
                           </div>
@@ -528,7 +528,7 @@ export const LogoMonitoringDashboard: React.FC = () => {
                         {/* Risk Gauge */}
                         <td className="py-3 px-4">
                           <div className="flex items-center space-x-2">
-                            <span className={`px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider border ${getRiskBadge(match.riskAssessment.riskLevel)}`}>
+                            <span className={`px-2 py-0.5 rounded-md text-xs font-black uppercase tracking-wider border ${getRiskBadge(match.riskAssessment.riskLevel)}`}>
                               {match.riskAssessment.riskLevel} ({match.riskAssessment.riskScore})
                             </span>
                           </div>
@@ -536,7 +536,7 @@ export const LogoMonitoringDashboard: React.FC = () => {
 
                         {/* Lifecycle Status */}
                         <td className="py-3 px-4">
-                          <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-800 text-slate-300 border border-slate-700 whitespace-nowrap">
+                          <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700 whitespace-nowrap">
                             {match.status.replace(/_/g, ' ')}
                           </span>
                         </td>
@@ -601,10 +601,10 @@ export const LogoMonitoringDashboard: React.FC = () => {
                 className="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-4 shadow-lg hover:border-indigo-500/40 transition-all"
               >
                 <div className="flex items-center justify-between">
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                  <span className="px-2 py-0.5 rounded text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                     {asset.assetType.replace(/_/g, ' ')}
                   </span>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-emerald-400 font-bold">
+                  <span className="px-2 py-0.5 rounded text-xs font-mono bg-slate-800 text-emerald-400 font-bold">
                     v{asset.currentVersion} Active
                   </span>
                 </div>
@@ -616,7 +616,7 @@ export const LogoMonitoringDashboard: React.FC = () => {
                     className="max-h-full max-w-full object-contain filter drop-shadow-md"
                     referrerPolicy="no-referrer"
                   />
-                  <div className="absolute bottom-2 left-2 text-[10px] font-mono text-slate-500 bg-black/60 px-1.5 py-0.5 rounded">
+                  <div className="absolute bottom-2 left-2 text-xs font-mono text-slate-500 bg-black/60 px-1.5 py-0.5 rounded">
                     {asset.dimensions.width}x{asset.dimensions.height}px
                   </div>
                 </div>
@@ -628,7 +628,7 @@ export const LogoMonitoringDashboard: React.FC = () => {
 
                 {/* Color Swatches */}
                 <div className="flex items-center space-x-1.5">
-                  <span className="text-[10px] font-bold uppercase text-slate-500">Palette:</span>
+                  <span className="text-xs font-bold uppercase text-slate-500">Palette:</span>
                   {asset.colorPalette.map((color, idx) => (
                     <span
                       key={idx}
@@ -640,7 +640,7 @@ export const LogoMonitoringDashboard: React.FC = () => {
                 </div>
 
                 {/* Hashes & Metadata */}
-                <div className="p-2.5 rounded-lg bg-slate-950/80 border border-slate-800/80 space-y-1 font-mono text-[10px] text-slate-400">
+                <div className="p-2.5 rounded-lg bg-slate-950/80 border border-slate-800/80 space-y-1 font-mono text-xs text-slate-400">
                   <div className="truncate">
                     <span className="text-slate-500">SHA-256: </span>
                     <span className="text-slate-300">{asset.sha256}</span>
@@ -656,7 +656,7 @@ export const LogoMonitoringDashboard: React.FC = () => {
                 </div>
 
                 {/* Version History Quick Strip */}
-                <div className="pt-2 border-t border-slate-800 text-[11px] text-slate-500 flex justify-between">
+                <div className="pt-2 border-t border-slate-800 text-xs text-slate-500 flex justify-between">
                   <span>Registered: {new Date(asset.uploadDate).toLocaleDateString()}</span>
                   <span>{asset.versionHistory?.length || 1} Version(s)</span>
                 </div>
@@ -692,7 +692,7 @@ export const LogoMonitoringDashboard: React.FC = () => {
               <p className="text-xs text-slate-400">
                 Vector cosine distance & perceptual hash invariance across crops, color alterations, and rotations.
               </p>
-              <span className="inline-block text-[11px] font-mono text-indigo-300 font-bold">Weight: Up to 35 Points</span>
+              <span className="inline-block text-xs font-mono text-indigo-300 font-bold">Weight: Up to 35 Points</span>
             </div>
 
             <div className="p-5 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2">
@@ -701,7 +701,7 @@ export const LogoMonitoringDashboard: React.FC = () => {
               <p className="text-xs text-slate-400">
                 Homoglyph detection, Levenshtein distance, bulletproof ASN hosting, and newly registered domain flags (&lt;30 days).
               </p>
-              <span className="inline-block text-[11px] font-mono text-sky-300 font-bold">Weight: Up to 25 Points</span>
+              <span className="inline-block text-xs font-mono text-sky-300 font-bold">Weight: Up to 25 Points</span>
             </div>
 
             <div className="p-5 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2">
@@ -710,7 +710,7 @@ export const LogoMonitoringDashboard: React.FC = () => {
               <p className="text-xs text-slate-400">
                 DOM parsing for fake login forms, 2FA/OTP interception scripts, fake investment promises, and rogue APK downloads.
               </p>
-              <span className="inline-block text-[11px] font-mono text-rose-300 font-bold">Weight: Up to 25 Points</span>
+              <span className="inline-block text-xs font-mono text-rose-300 font-bold">Weight: Up to 25 Points</span>
             </div>
 
             <div className="p-5 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2">
@@ -719,7 +719,7 @@ export const LogoMonitoringDashboard: React.FC = () => {
               <p className="text-xs text-slate-400">
                 Cross-referencing AlienVault OTX, URLhaus, Google Safe Browsing, and historical infringement recidivism.
               </p>
-              <span className="inline-block text-[11px] font-mono text-purple-300 font-bold">Weight: Up to 15 Points</span>
+              <span className="inline-block text-xs font-mono text-purple-300 font-bold">Weight: Up to 15 Points</span>
             </div>
           </div>
 
@@ -731,23 +731,23 @@ export const LogoMonitoringDashboard: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
               <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 space-y-1">
                 <span className="font-bold text-white block">OpenCLIP ViT (ViT-B/32)</span>
-                <span className="text-slate-400 block text-[11px]">Primary semantic embedding model running with cosine similarity threshold &gt; 0.78.</span>
-                <span className="text-emerald-400 font-mono text-[10px] block">Inference: ~18ms</span>
+                <span className="text-slate-400 block text-xs">Primary semantic embedding model running with cosine similarity threshold &gt; 0.78.</span>
+                <span className="text-emerald-400 font-mono text-xs block">Inference: ~18ms</span>
               </div>
               <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 space-y-1">
                 <span className="font-bold text-white block">Perceptual Hash (64-bit DCT)</span>
-                <span className="text-slate-400 block text-[11px]">First-pass high-throughput filter. Discards non-matches in O(1) Hamming distance checks.</span>
-                <span className="text-emerald-400 font-mono text-[10px] block">Inference: ~1.2ms</span>
+                <span className="text-slate-400 block text-xs">First-pass high-throughput filter. Discards non-matches in O(1) Hamming distance checks.</span>
+                <span className="text-emerald-400 font-mono text-xs block">Inference: ~1.2ms</span>
               </div>
               <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 space-y-1">
                 <span className="font-bold text-white block">Tesseract / Cloud OCR</span>
-                <span className="text-slate-400 block text-[11px]">Extracts embedded wordmarks to identify brand name variants and copyright notices.</span>
-                <span className="text-emerald-400 font-mono text-[10px] block">Inference: ~34ms</span>
+                <span className="text-slate-400 block text-xs">Extracts embedded wordmarks to identify brand name variants and copyright notices.</span>
+                <span className="text-emerald-400 font-mono text-xs block">Inference: ~34ms</span>
               </div>
               <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 space-y-1">
                 <span className="font-bold text-white block">Bounding Box Localizer</span>
-                <span className="text-slate-400 block text-[11px]">YOLOv8 custom head detects sub-region logo coordinates inside viewport screenshots.</span>
-                <span className="text-emerald-400 font-mono text-[10px] block">Inference: ~22ms</span>
+                <span className="text-slate-400 block text-xs">YOLOv8 custom head detects sub-region logo coordinates inside viewport screenshots.</span>
+                <span className="text-emerald-400 font-mono text-xs block">Inference: ~22ms</span>
               </div>
             </div>
           </div>
@@ -774,20 +774,20 @@ export const LogoMonitoringDashboard: React.FC = () => {
                     <div className="space-y-1">
                       <div className="flex items-center space-x-2">
                         <span className="font-mono font-bold text-purple-400">{c.caseNumber}</span>
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-300">
+                        <span className="px-2 py-0.5 rounded text-xs font-bold bg-slate-800 text-slate-300">
                           {c.status}
                         </span>
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300">
+                        <span className="px-2 py-0.5 rounded text-xs font-bold bg-rose-500/20 text-rose-300">
                           {c.priority} PRIORITY
                         </span>
                       </div>
                       <h4 className="font-bold text-white">{c.title}</h4>
-                      <p className="text-slate-400 text-[11px]">{c.summary}</p>
+                      <p className="text-slate-400 text-xs">{c.summary}</p>
                     </div>
 
                     <div className="text-right shrink-0">
-                      <span className="text-[11px] text-slate-400 block">Lead: <strong>{c.assignedTo}</strong></span>
-                      <span className="text-[10px] font-mono text-slate-500 block">
+                      <span className="text-xs text-slate-400 block">Lead: <strong>{c.assignedTo}</strong></span>
+                      <span className="text-xs font-mono text-slate-500 block">
                         Opened: {new Date(c.createdAt).toLocaleDateString()}
                       </span>
                     </div>
@@ -814,22 +814,22 @@ export const LogoMonitoringDashboard: React.FC = () => {
                     <div className="space-y-1">
                       <div className="flex items-center space-x-2">
                         <span className="font-mono font-bold text-rose-400">{t.takedownNumber}</span>
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-teal-500/20 text-teal-300">
+                        <span className="px-2 py-0.5 rounded text-xs font-bold bg-teal-500/20 text-teal-300">
                           {t.status}
                         </span>
                         <span className="text-slate-400 font-bold">{t.targetDomain}</span>
                       </div>
-                      <p className="text-slate-300 text-[11px]">{t.notes}</p>
+                      <p className="text-slate-300 text-xs">{t.notes}</p>
                       {t.externalTicketId && (
-                        <span className="text-[10px] font-mono text-indigo-400 block">
+                        <span className="text-xs font-mono text-indigo-400 block">
                           Provider Ticket: {t.externalTicketId}
                         </span>
                       )}
                     </div>
 
                     <div className="text-right shrink-0">
-                      <span className="text-[11px] text-slate-300 font-bold block">{t.providerName}</span>
-                      <span className="text-[10px] text-slate-500 block">Type: {t.providerType}</span>
+                      <span className="text-xs text-slate-300 font-bold block">{t.providerName}</span>
+                      <span className="text-xs text-slate-500 block">Type: {t.providerType}</span>
                     </div>
                   </div>
                 ))
@@ -862,7 +862,7 @@ export const LogoMonitoringDashboard: React.FC = () => {
               <div key={job.id} className="p-5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-3 text-xs">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-white text-sm">{job.sourceName}</span>
-                  <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                  <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                     job.status === 'RUNNING' ? 'bg-indigo-500/20 text-indigo-400 animate-pulse' :
                     job.status === 'COMPLETED' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-slate-800 text-slate-400'
                   }`}>
@@ -870,7 +870,7 @@ export const LogoMonitoringDashboard: React.FC = () => {
                   </span>
                 </div>
 
-                <div className="space-y-1.5 text-[11px] text-slate-400">
+                <div className="space-y-1.5 text-xs text-slate-400">
                   <div className="flex justify-between">
                     <span>Candidates Ingested:</span>
                     <span className="font-mono text-indigo-300 font-bold">{job.candidatesDiscovered} candidates</span>

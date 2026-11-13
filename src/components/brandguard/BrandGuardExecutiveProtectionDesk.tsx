@@ -78,7 +78,7 @@ export const BrandGuardExecutiveProtectionDesk: React.FC<BrandGuardExecutiveProt
             <UserCheck className="w-5 h-5 text-indigo-400" />
           </div>
           <span className="text-2xl font-bold mt-2 block">{executives.length}</span>
-          <span className="text-[11px] text-emerald-400 font-semibold mt-1 block">Full Board & C-Suite Enrolled</span>
+          <span className="text-xs text-emerald-400 font-semibold mt-1 block">Full Board & C-Suite Enrolled</span>
         </div>
 
         <div className={`p-4 rounded-xl border ${
@@ -89,7 +89,7 @@ export const BrandGuardExecutiveProtectionDesk: React.FC<BrandGuardExecutiveProt
             <ShieldAlert className="w-5 h-5 text-rose-400" />
           </div>
           <span className="text-2xl font-bold text-rose-400 mt-2 block">{criticalExposuresCount}</span>
-          <span className="text-[11px] text-slate-400 mt-1 block">Dark web combolists & SIM risk</span>
+          <span className="text-xs text-slate-400 mt-1 block">Dark web combolists & SIM risk</span>
         </div>
 
         <div className={`p-4 rounded-xl border ${
@@ -100,7 +100,7 @@ export const BrandGuardExecutiveProtectionDesk: React.FC<BrandGuardExecutiveProt
             <Mic className="w-5 h-5 text-purple-400" />
           </div>
           <span className="text-2xl font-bold text-purple-400 mt-2 block">1 Detected</span>
-          <span className="text-[11px] text-slate-400 mt-1 block">CEO Fraud Wire Request Vector</span>
+          <span className="text-xs text-slate-400 mt-1 block">CEO Fraud Wire Request Vector</span>
         </div>
 
         <div className={`p-4 rounded-xl border ${
@@ -111,7 +111,7 @@ export const BrandGuardExecutiveProtectionDesk: React.FC<BrandGuardExecutiveProt
             <Share2 className="w-5 h-5 text-amber-400" />
           </div>
           <span className="text-2xl font-bold text-amber-400 mt-2 block">{activeImpostorsCount}</span>
-          <span className="text-[11px] text-slate-400 mt-1 block">Telegram, X & WhatsApp</span>
+          <span className="text-xs text-slate-400 mt-1 block">Telegram, X & WhatsApp</span>
         </div>
       </div>
 
@@ -178,10 +178,10 @@ export const BrandGuardExecutiveProtectionDesk: React.FC<BrandGuardExecutiveProt
                         <div>
                           <h4 className="text-sm font-bold">{exec.fullName}</h4>
                           <span className="text-xs text-indigo-400 font-medium block">{exec.professionalTitle}</span>
-                          <span className="text-[10px] text-slate-500">{exec.department}</span>
+                          <span className="text-xs text-slate-500">{exec.department}</span>
                         </div>
                       </div>
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                      <span className="px-2 py-0.5 rounded text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                         ACTIVE VIP
                       </span>
                     </div>
@@ -229,7 +229,7 @@ export const BrandGuardExecutiveProtectionDesk: React.FC<BrandGuardExecutiveProt
             >
               <div className="space-y-1 max-w-2xl">
                 <div className="flex items-center space-x-2 flex-wrap">
-                  <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                  <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                     exp.severity === 'CRITICAL'
                       ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
                       : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
@@ -237,10 +237,10 @@ export const BrandGuardExecutiveProtectionDesk: React.FC<BrandGuardExecutiveProt
                     {exp.severity} EXPOSURE
                   </span>
                   <span className="text-xs font-bold text-slate-200">{exp.executiveName}</span>
-                  <span className="text-[11px] font-mono text-slate-400">({exp.details.targetIdentifier})</span>
+                  <span className="text-xs font-mono text-slate-400">({exp.details.targetIdentifier})</span>
                 </div>
                 <p className="text-xs text-slate-300 mt-1 font-medium">{exp.details.suspectedAttackVector}</p>
-                <div className="text-[11px] text-slate-400 pt-1 flex items-center space-x-3">
+                <div className="text-xs text-slate-400 pt-1 flex items-center space-x-3">
                   <span>Source: <strong className="text-slate-300">{exp.details.sourceBreachName || 'OSINT'}</strong></span>
                   <span>Discovered: {new Date(exp.discoveredAt).toLocaleDateString()}</span>
                   {exp.details.compromisedPasswordMasked && (
@@ -290,7 +290,7 @@ export const BrandGuardExecutiveProtectionDesk: React.FC<BrandGuardExecutiveProt
 
             <div className="p-3 rounded-lg bg-slate-900 border border-slate-800 text-xs space-y-2">
               <span className="font-bold text-slate-300 block">Acoustic Artifact Analysis:</span>
-              <p className="text-slate-400 leading-relaxed font-mono text-[11px]">
+              <p className="text-slate-400 leading-relaxed font-mono text-xs">
                 Audio spectral variance shows artificial pitch stabilization, vocoder latency harmonics, and zero ambient room reverberation typical of ElevenLabs / VALL-E clone engines. Target was Finance Director requesting expedited offshore treasury wire.
               </p>
             </div>
@@ -326,14 +326,14 @@ export const BrandGuardExecutiveProtectionDesk: React.FC<BrandGuardExecutiveProt
                 />
                 <div className="space-y-1">
                   <div className="flex items-center space-x-2">
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-indigo-300 border border-slate-700">
+                    <span className="px-2 py-0.5 rounded text-xs font-bold bg-slate-800 text-indigo-300 border border-slate-700">
                       {imp.platform}
                     </span>
                     <span className="font-bold text-sm text-slate-200">{imp.impostorHandle}</span>
                     <span className="text-xs text-slate-400">targeting {imp.executiveName}</span>
                   </div>
                   <p className="text-xs text-slate-300">{imp.detectedSolicitation}</p>
-                  <span className="text-[11px] text-slate-500 block">Followers: {imp.followerCount.toLocaleString()}</span>
+                  <span className="text-xs text-slate-500 block">Followers: {imp.followerCount.toLocaleString()}</span>
                 </div>
               </div>
 

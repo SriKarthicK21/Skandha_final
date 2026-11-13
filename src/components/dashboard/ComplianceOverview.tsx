@@ -410,7 +410,7 @@ export const ComplianceOverview: React.FC<ComplianceOverviewProps> = ({
               <div className="flex items-center space-x-1">
                 <button
                   onClick={() => handleOpenBreakdown('ALL')}
-                  className={`transition px-1.5 py-0.5 rounded text-[11px] font-semibold flex items-center space-x-1 cursor-pointer border ${
+                  className={`transition px-1.5 py-0.5 rounded text-xs font-semibold flex items-center space-x-1 cursor-pointer border ${
                     theme === 'light'
                       ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
                       : 'bg-emerald-950/60 text-emerald-300 border-emerald-500/30 hover:bg-emerald-900/60'
@@ -422,7 +422,7 @@ export const ComplianceOverview: React.FC<ComplianceOverviewProps> = ({
                 </button>
                 <button
                   onClick={() => onNavigateModule('control_lineage_graph')}
-                  className={`transition px-1.5 py-0.5 rounded text-[11px] font-semibold flex items-center space-x-1 cursor-pointer border ${
+                  className={`transition px-1.5 py-0.5 rounded text-xs font-semibold flex items-center space-x-1 cursor-pointer border ${
                     theme === 'light'
                       ? 'bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100'
                       : 'bg-indigo-950/60 text-indigo-300 border-indigo-500/30 hover:bg-indigo-900/60'
@@ -434,7 +434,7 @@ export const ComplianceOverview: React.FC<ComplianceOverviewProps> = ({
                 </button>
                 <button
                   onClick={onOpenScoreModal}
-                  className={`transition p-1 rounded-md flex items-center space-x-1 text-[11px] cursor-pointer ${
+                  className={`transition p-1 rounded-md flex items-center space-x-1 text-xs cursor-pointer ${
                     theme === 'light'
                       ? 'text-slate-600 hover:text-indigo-600 hover:bg-slate-200/80'
                       : 'text-[#7F8BA3] hover:text-[#A78BFA] hover:bg-[#111A2C]'
@@ -463,7 +463,7 @@ export const ComplianceOverview: React.FC<ComplianceOverviewProps> = ({
                   {currentScoreData.score}%
                 </span>
                 <span
-                  className={`inline-flex items-center space-x-0.5 px-1.5 py-0.5 rounded font-mono text-[10.5px] font-bold border leading-none shrink-0 ${
+                  className={`inline-flex items-center space-x-0.5 px-1.5 py-0.5 rounded font-mono text-xs font-bold border leading-none shrink-0 ${
                     calculatedHealthTrend.direction === 'up'
                       ? theme === 'light'
                         ? 'bg-emerald-50 text-emerald-800 border-emerald-300 shadow-2xs'
@@ -497,7 +497,7 @@ export const ComplianceOverview: React.FC<ComplianceOverviewProps> = ({
                   unit="%"
                   isLight={theme === 'light'}
                 />
-                <span className={`inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold border shrink-0 justify-self-start ${
+                <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-bold border shrink-0 justify-self-start ${
                   theme === 'light'
                     ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
                     : 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
@@ -508,7 +508,7 @@ export const ComplianceOverview: React.FC<ComplianceOverviewProps> = ({
             </Tooltip>
 
             {/* Real Controls Breakdown Banner (Mandate Section 1 / Section 23) - Clickable Drill-down */}
-            <div className={`mt-2.5 pt-2 border-t text-[11px] grid grid-cols-3 gap-1.5 font-mono ${
+            <div className={`mt-2.5 pt-2 border-t text-xs grid grid-cols-3 gap-1.5 font-mono ${
               theme === 'light' ? 'border-slate-200 text-slate-600' : 'border-[#1B2639] text-[#94A3B8]'
             }`}>
               <button
@@ -517,7 +517,7 @@ export const ComplianceOverview: React.FC<ComplianceOverviewProps> = ({
                 className="flex flex-col text-left p-1 rounded transition hover:bg-emerald-500/10 cursor-pointer"
                 title="Drill down into 69 Verified Controls (SQLite)"
               >
-                <span className="text-[9.5px] uppercase font-sans text-[var(--skanda-text-muted)] flex items-center space-x-0.5">
+                <span className="text-xs uppercase font-sans text-[var(--skanda-text-muted)] flex items-center space-x-0.5">
                   <span>Verified</span>
                   <ChevronRight className="w-2.5 h-2.5 text-emerald-500" />
                 </span>
@@ -529,7 +529,7 @@ export const ComplianceOverview: React.FC<ComplianceOverviewProps> = ({
                 className="flex flex-col text-left p-1 rounded transition hover:bg-amber-500/10 cursor-pointer"
                 title="Drill down into 14 Remediating Controls (SQLite)"
               >
-                <span className="text-[9.5px] uppercase font-sans text-[var(--skanda-text-muted)] flex items-center space-x-0.5">
+                <span className="text-xs uppercase font-sans text-[var(--skanda-text-muted)] flex items-center space-x-0.5">
                   <span>Remediating</span>
                   <ChevronRight className="w-2.5 h-2.5 text-amber-500" />
                 </span>
@@ -541,7 +541,7 @@ export const ComplianceOverview: React.FC<ComplianceOverviewProps> = ({
                 className="flex flex-col text-left p-1 rounded transition hover:bg-sky-500/10 cursor-pointer"
                 title="View Evidence Vault & Pending Collections"
               >
-                <span className="text-[9.5px] uppercase font-sans text-[var(--skanda-text-muted)]">Pending Evd</span>
+                <span className="text-xs uppercase font-sans text-[var(--skanda-text-muted)]">Pending Evd</span>
                 <span className="font-bold text-sky-500">{evidencePendingCount}</span>
               </button>
               <button
@@ -550,7 +550,7 @@ export const ComplianceOverview: React.FC<ComplianceOverviewProps> = ({
                 className="flex flex-col text-left p-1 rounded transition hover:bg-rose-500/10 cursor-pointer"
                 title="Drill down into 10 Failed Controls / Open Non-Conformities (SQLite)"
               >
-                <span className="text-[9.5px] uppercase font-sans text-[var(--skanda-text-muted)] flex items-center space-x-0.5">
+                <span className="text-xs uppercase font-sans text-[var(--skanda-text-muted)] flex items-center space-x-0.5">
                   <span>Open NCs</span>
                   <ChevronRight className="w-2.5 h-2.5 text-rose-500" />
                 </span>
@@ -562,7 +562,7 @@ export const ComplianceOverview: React.FC<ComplianceOverviewProps> = ({
                 className="flex flex-col text-left p-1 rounded transition hover:bg-purple-500/10 cursor-pointer"
                 title="View Board-Approved Risk Exceptions"
               >
-                <span className="text-[9.5px] uppercase font-sans text-[var(--skanda-text-muted)]">Exceptions</span>
+                <span className="text-xs uppercase font-sans text-[var(--skanda-text-muted)]">Exceptions</span>
                 <span className="font-bold text-purple-400">{riskExceptionsCount}</span>
               </button>
               <button
@@ -571,7 +571,7 @@ export const ComplianceOverview: React.FC<ComplianceOverviewProps> = ({
                 className="flex flex-col text-left p-1 rounded transition hover:bg-indigo-500/10 cursor-pointer"
                 title="View Full Stage 2 Controls Readiness"
               >
-                <span className="text-[9.5px] uppercase font-sans text-[var(--skanda-text-muted)]">Readiness</span>
+                <span className="text-xs uppercase font-sans text-[var(--skanda-text-muted)]">Readiness</span>
                 <span className="font-bold text-indigo-400">{currentScoreData.status}</span>
               </button>
             </div>
@@ -652,7 +652,7 @@ export const ComplianceOverview: React.FC<ComplianceOverviewProps> = ({
                   <div className="flex flex-col items-end gap-1 shrink-0">
                     {item.trendValue && (
                       <span
-                        className={`inline-flex items-center space-x-0.5 px-1 py-0.5 rounded font-mono text-[9.5px] font-bold border leading-none ${
+                        className={`inline-flex items-center space-x-0.5 px-1 py-0.5 rounded font-mono text-xs font-bold border leading-none ${
                           item.trendIsPositive
                             ? theme === 'light'
                               ? 'bg-emerald-50 text-emerald-800 border-emerald-300 shadow-2xs'
@@ -685,7 +685,7 @@ export const ComplianceOverview: React.FC<ComplianceOverviewProps> = ({
                   </div>
                   <div className="col-span-2 flex items-center justify-between text-xs font-mono text-[var(--skanda-text-muted)] mt-0.5">
                     <span className="truncate">{item.subtext}</span>
-                    <span className="text-[10px] text-slate-400 font-medium shrink-0 ml-1">MoM</span>
+                    <span className="text-xs text-slate-400 font-medium shrink-0 ml-1">MoM</span>
                   </div>
                 </div>
               </button>
@@ -832,7 +832,7 @@ export const ComplianceOverview: React.FC<ComplianceOverviewProps> = ({
                         {data.value}
                         {activeTab === 'risk' ? ' / 10' : '%'}
                       </div>
-                      <div className="text-[10px] mt-0.5" style={{ color: 'var(--skanda-text-muted, #7F8BA3)' }}>
+                      <div className="text-xs mt-0.5" style={{ color: 'var(--skanda-text-muted, #7F8BA3)' }}>
                         {data.label || data.date}
                       </div>
                     </div>

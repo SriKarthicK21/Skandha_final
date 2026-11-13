@@ -85,7 +85,7 @@ export const BrandGuardEasmTakeoverDesk: React.FC = () => {
                 <ShieldAlert className="w-3.5 h-3.5" />
                 <span>Chief Cyber Security Architect Suite</span>
               </span>
-              <span className="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+              <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
                 EASM & SUBDOMAIN TAKEOVER SENTRY
               </span>
             </div>
@@ -126,7 +126,7 @@ export const BrandGuardEasmTakeoverDesk: React.FC = () => {
             <span className="text-3xl font-black text-rose-400">{vulnerableCount}</span>
             <span className="text-xs text-rose-400 font-bold">Vulnerable Subdomains</span>
           </div>
-          <p className="text-[11px] text-slate-400 mt-1">Orphaned cloud pointers susceptible to takeover.</p>
+          <p className="text-xs text-slate-400 mt-1">Orphaned cloud pointers susceptible to takeover.</p>
         </div>
 
         <div className={`p-5 rounded-2xl border ${
@@ -142,7 +142,7 @@ export const BrandGuardEasmTakeoverDesk: React.FC = () => {
             <span className="text-3xl font-black text-emerald-400">{secureCount}</span>
             <span className="text-xs text-emerald-400 font-bold">Protected Endpoints</span>
           </div>
-          <p className="text-[11px] text-slate-400 mt-1">Validated production hosts with active TLS and WAF.</p>
+          <p className="text-xs text-slate-400 mt-1">Validated production hosts with active TLS and WAF.</p>
         </div>
 
         <div className={`p-5 rounded-2xl border ${
@@ -158,7 +158,7 @@ export const BrandGuardEasmTakeoverDesk: React.FC = () => {
             <span className="text-3xl font-black text-indigo-400">{deepfakeAlerts.length}</span>
             <span className="text-xs text-indigo-400 font-bold">Monitored VIP Incidents</span>
           </div>
-          <p className="text-[11px] text-slate-400 mt-1">Voice diffusion clone and smishing intelligence alerts.</p>
+          <p className="text-xs text-slate-400 mt-1">Voice diffusion clone and smishing intelligence alerts.</p>
         </div>
       </div>
 
@@ -191,7 +191,7 @@ export const BrandGuardEasmTakeoverDesk: React.FC = () => {
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-800/60 text-slate-400 font-bold uppercase tracking-wider text-[10px]">
+            <thead className="bg-slate-800/60 text-slate-400 font-bold uppercase tracking-wider text-xs">
               <tr>
                 <th className="py-3 px-4">Subdomain & Apex</th>
                 <th className="py-3 px-4">Record & CNAME Target</th>
@@ -213,13 +213,13 @@ export const BrandGuardEasmTakeoverDesk: React.FC = () => {
                   >
                     <td className="py-3.5 px-4">
                       <div className="font-bold text-slate-200">{record.subdomain}</div>
-                      <div className="text-[10px] text-slate-400">{record.apexDomain}</div>
+                      <div className="text-xs text-slate-400">{record.apexDomain}</div>
                     </td>
                     <td className="py-3.5 px-4">
-                      <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-300 mr-2">
+                      <span className="px-1.5 py-0.5 rounded text-xs font-bold bg-slate-800 text-slate-300 mr-2">
                         {record.recordType}
                       </span>
-                      <span className="text-slate-300 text-[11px] truncate max-w-[200px] inline-block align-middle" title={record.cnameTarget}>
+                      <span className="text-slate-300 text-xs truncate max-w-[200px] inline-block align-middle" title={record.cnameTarget}>
                         {record.cnameTarget}
                       </span>
                     </td>
@@ -229,23 +229,23 @@ export const BrandGuardEasmTakeoverDesk: React.FC = () => {
                     <td className="py-3.5 px-4 font-sans">
                       {isVuln ? (
                         <div className="space-y-1">
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center space-x-1 w-fit">
+                          <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center space-x-1 w-fit">
                             <AlertTriangle className="w-3 h-3 text-rose-400" />
                             <span>DANGLING CNAME (TAKE OVER RISKS)</span>
                           </span>
-                          <p className="text-[11px] text-rose-300/90 font-mono">
+                          <p className="text-xs text-rose-300/90 font-mono">
                             {record.httpFingerprintSignature}
                           </p>
                         </div>
                       ) : (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center space-x-1 w-fit">
+                        <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center space-x-1 w-fit">
                           <CheckCircle2 className="w-3 h-3 text-emerald-400" />
                           <span>SECURE & ACTIVE</span>
                         </span>
                       )}
                     </td>
                     <td className="py-3.5 px-4">
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                      <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                         record.takeoverImpact === 'CRITICAL'
                           ? 'bg-rose-500/20 text-rose-300'
                           : 'bg-amber-500/20 text-amber-300'
@@ -306,7 +306,7 @@ export const BrandGuardEasmTakeoverDesk: React.FC = () => {
 
               <div>
                 <span className="text-slate-400 block font-semibold mb-1">Simulated Exploit Proof:</span>
-                <div className="p-3 rounded-xl bg-black font-mono text-[11px] text-emerald-400 border border-slate-800">
+                <div className="p-3 rounded-xl bg-black font-mono text-xs text-emerald-400 border border-slate-800">
                   <div className="text-slate-500 mb-1">// Terminal Command Probe</div>
                   {selectedSubdomain.exploitSimulationProof}
                 </div>
@@ -369,7 +369,7 @@ export const BrandGuardEasmTakeoverDesk: React.FC = () => {
                   <span className="font-bold text-white text-sm">{alert.executiveName}</span>
                   <span className="text-slate-400 text-xs">({alert.executiveTitle})</span>
                 </div>
-                <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                   alert.status === 'ACTIVE_CAMPAIGN'
                     ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30 animate-pulse'
                     : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
@@ -400,7 +400,7 @@ export const BrandGuardEasmTakeoverDesk: React.FC = () => {
               </div>
 
               {/* Synthetic Indicators */}
-              <div className="p-2.5 rounded-lg bg-black/40 border border-slate-800 font-mono text-[10px] text-slate-300 space-y-1">
+              <div className="p-2.5 rounded-lg bg-black/40 border border-slate-800 font-mono text-xs text-slate-300 space-y-1">
                 <div className="text-indigo-300 font-bold">Detection Heuristics:</div>
                 {alert.syntheticIndicators.map((ind, i) => (
                   <div key={i} className="flex items-start space-x-1.5">
@@ -411,7 +411,7 @@ export const BrandGuardEasmTakeoverDesk: React.FC = () => {
               </div>
 
               <div className="flex items-center justify-between pt-1">
-                <span className="text-[10px] text-slate-400">
+                <span className="text-xs text-slate-400">
                   Discovered: {new Date(alert.recordedAt).toLocaleString()}
                 </span>
                 {alert.status === 'ACTIVE_CAMPAIGN' && (

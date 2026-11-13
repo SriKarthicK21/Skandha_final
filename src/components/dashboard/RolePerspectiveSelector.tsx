@@ -103,7 +103,7 @@ export const RolePerspectiveSelector: React.FC<RolePerspectiveSelectorProps> = (
           : 'bg-slate-900/90 border-slate-800'
       } ${className}`}
     >
-      <div className="px-2 py-1 text-[10px] font-mono uppercase tracking-wider text-slate-400 font-bold shrink-0">
+      <div className="px-2 py-1 text-xs font-mono uppercase tracking-wider text-slate-400 font-bold shrink-0">
         Perspective:
       </div>
       {roles.map((role, idx) => {

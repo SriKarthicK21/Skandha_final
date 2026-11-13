@@ -412,7 +412,7 @@ export const DPDPConsentGrievanceRegister: React.FC = () => {
           >
             <Timer className="w-4 h-4" />
             <span>Grievance SLA Dashboard</span>
-            <span className="px-2 py-0.5 rounded-full text-[10px] bg-rose-950/80 text-rose-300 border border-rose-800/80 font-mono flex items-center gap-1">
+            <span className="px-2 py-0.5 rounded-full text-xs bg-rose-950/80 text-rose-300 border border-rose-800/80 font-mono flex items-center gap-1">
               <Flame className="w-2.5 h-2.5 text-rose-400" />
               <span>Prioritized Queue</span>
             </span>
@@ -429,7 +429,7 @@ export const DPDPConsentGrievanceRegister: React.FC = () => {
           >
             <Languages className="w-4 h-4" />
             <span>Consent & Multilingual Tracker (Section 6)</span>
-            <span className="px-2 py-0.5 rounded-full text-[10px] bg-slate-950/40 text-current font-mono">
+            <span className="px-2 py-0.5 rounded-full text-xs bg-slate-950/40 text-current font-mono">
               {consents.length}
             </span>
           </button>
@@ -445,7 +445,7 @@ export const DPDPConsentGrievanceRegister: React.FC = () => {
           >
             <Clock className="w-4 h-4" />
             <span>Grievance Redressal Queue & SLA Timers (Section 13)</span>
-            <span className="px-2 py-0.5 rounded-full text-[10px] bg-slate-950/40 text-current font-mono">
+            <span className="px-2 py-0.5 rounded-full text-xs bg-slate-950/40 text-current font-mono">
               {grievances.filter(g => g.status !== 'CLOSED').length} Open
             </span>
           </button>
@@ -461,7 +461,7 @@ export const DPDPConsentGrievanceRegister: React.FC = () => {
           >
             <History className="w-4 h-4" />
             <span>Immutable Consent History Log</span>
-            <span className="px-2 py-0.5 rounded-full text-[10px] bg-slate-950/40 text-current font-mono">
+            <span className="px-2 py-0.5 rounded-full text-xs bg-slate-950/40 text-current font-mono">
               {consentHistory.length}
             </span>
           </button>
@@ -518,23 +518,23 @@ export const DPDPConsentGrievanceRegister: React.FC = () => {
           {/* Summary Strip */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
-              <div className="text-[11px] text-slate-400">Total Consent Records</div>
+              <div className="text-xs text-slate-400">Total Consent Records</div>
               <div className="text-2xl font-bold font-mono text-white mt-0.5">{consents.length}</div>
             </div>
             <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
-              <div className="text-[11px] text-emerald-400">Active Consents</div>
+              <div className="text-xs text-emerald-400">Active Consents</div>
               <div className="text-2xl font-bold font-mono text-emerald-400 mt-0.5">
                 {consents.filter(c => c.status === 'ACTIVE').length}
               </div>
             </div>
             <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
-              <div className="text-[11px] text-rose-400">Revoked / Withdrawn</div>
+              <div className="text-xs text-rose-400">Revoked / Withdrawn</div>
               <div className="text-2xl font-bold font-mono text-rose-400 mt-0.5">
                 {consents.filter(c => c.status === 'REVOKED').length}
               </div>
             </div>
             <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
-              <div className="text-[11px] text-sky-400">Languages Represented</div>
+              <div className="text-xs text-sky-400">Languages Represented</div>
               <div className="text-2xl font-bold font-mono text-sky-400 mt-0.5">
                 {new Set(consents.map(c => c.noticeLanguage)).size}
               </div>
@@ -570,7 +570,7 @@ export const DPDPConsentGrievanceRegister: React.FC = () => {
           <div className="bg-slate-900/90 rounded-xl border border-slate-800 overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-slate-800 bg-slate-950/60 text-slate-400 text-[11px] font-semibold">
+                <tr className="border-b border-slate-800 bg-slate-950/60 text-slate-400 text-xs font-semibold">
                   <th className="p-3">Data Principal</th>
                   <th className="p-3">Notice Language (22 Sched.)</th>
                   <th className="p-3">Processing Purpose & Data</th>
@@ -587,25 +587,25 @@ export const DPDPConsentGrievanceRegister: React.FC = () => {
                     <tr key={consent.id} className="hover:bg-slate-800/40 transition-colors">
                       <td className="p-3">
                         <div className="font-semibold text-white">{consent.principalName}</div>
-                        <div className="text-[11px] text-slate-400 font-mono">{consent.dataPrincipalId}</div>
-                        <div className="text-[11px] text-slate-500">{consent.principalEmail}</div>
+                        <div className="text-xs text-slate-400 font-mono">{consent.dataPrincipalId}</div>
+                        <div className="text-xs text-slate-500">{consent.principalEmail}</div>
                       </td>
                       <td className="p-3">
                         <span className="px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-300 border border-sky-500/20 font-medium">
                           {consent.noticeLanguage}
                         </span>
-                        <div className="text-[10px] text-slate-400 mt-1">{consent.jurisdictionState}</div>
+                        <div className="text-xs text-slate-400 mt-1">{consent.jurisdictionState}</div>
                       </td>
                       <td className="p-3 max-w-xs">
                         <div className="text-slate-200 font-medium">{consent.processingPurpose}</div>
-                        <div className="text-[10px] text-slate-400 mt-1 line-clamp-1">
+                        <div className="text-xs text-slate-400 mt-1 line-clamp-1">
                           {consent.dataCategoriesCollected.join(', ')}
                         </div>
                       </td>
                       <td className="p-3">
                         <div className="text-slate-300">{consent.consentChannel}</div>
                         {consent.consentManagerRef && (
-                          <div className="text-[10px] text-amber-400 font-mono mt-0.5">
+                          <div className="text-xs text-amber-400 font-mono mt-0.5">
                             CMP: {consent.consentManagerRef}
                           </div>
                         )}
@@ -621,7 +621,7 @@ export const DPDPConsentGrievanceRegister: React.FC = () => {
                           {consent.status}
                         </span>
                         {consent.downstreamProcessorsNotified && (
-                          <div className="text-[10px] text-emerald-400/80 flex items-center gap-1 mt-1">
+                          <div className="text-xs text-emerald-400/80 flex items-center gap-1 mt-1">
                             <CheckCircle2 className="w-3 h-3" />
                             <span>Processors Synced</span>
                           </div>
@@ -666,7 +666,7 @@ export const DPDPConsentGrievanceRegister: React.FC = () => {
                             <span>Simulate 1-Click Withdrawal</span>
                           </button>
                         ) : (
-                          <span className="text-[11px] text-slate-500 italic">Revocation Processed</span>
+                          <span className="text-xs text-slate-500 italic">Revocation Processed</span>
                         )}
                       </td>
                     </tr>
@@ -742,11 +742,11 @@ export const DPDPConsentGrievanceRegister: React.FC = () => {
                         <div className="flex items-center space-x-2 flex-wrap">
                           <h4 className="text-sm font-semibold text-white">{grievance.principalName}</h4>
                           <span className="text-xs text-slate-400 font-mono">({grievance.dataPrincipalId})</span>
-                          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-300 border border-slate-700">
+                          <span className="px-2 py-0.5 rounded text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700">
                             {grievance.category.replace(/_/g, ' ')}
                           </span>
                           {grievance.dpoEscalationRequired && (
-                            <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                            <span className="px-2 py-0.5 rounded text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
                               DPO Alert Triggered
                             </span>
                           )}
@@ -793,7 +793,7 @@ export const DPDPConsentGrievanceRegister: React.FC = () => {
                   </div>
 
                   {/* Resolution Footnote */}
-                  <div className="pt-2 border-t border-slate-800/60 flex flex-col sm:flex-row sm:items-center justify-between text-[11px] text-slate-400 gap-2">
+                  <div className="pt-2 border-t border-slate-800/60 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-400 gap-2">
                     <div>
                       Assigned Officer: <span className="text-slate-200">{grievance.assignedOfficer}</span>
                     </div>
@@ -1050,14 +1050,14 @@ export const DPDPConsentGrievanceRegister: React.FC = () => {
                 <ShieldCheck className="w-6 h-6 text-amber-400" />
                 <div>
                   <h3 className="text-base font-bold text-white">Registered Consent Manager (CM) Artifact</h3>
-                  <div className="text-[11px] text-slate-400">Section 6(7)–(9) DPDP Act 2023 • MeitY JSON-LD Schema v1.0</div>
+                  <div className="text-xs text-slate-400">Section 6(7)–(9) DPDP Act 2023 • MeitY JSON-LD Schema v1.0</div>
                 </div>
               </div>
               <button onClick={() => setSelectedArtifact(null)} className="text-slate-400 hover:text-white">✕</button>
             </div>
 
-            <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 font-mono text-[11px] text-slate-300 max-h-[50vh] overflow-y-auto space-y-2">
-              <div className="flex items-center justify-between text-[10px] text-amber-400 font-bold border-b border-slate-800 pb-1">
+            <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-slate-300 max-h-[50vh] overflow-y-auto space-y-2">
+              <div className="flex items-center justify-between text-xs text-amber-400 font-bold border-b border-slate-800 pb-1">
                 <span>DIGITALLY SIGNED CONSENT ARTIFACT</span>
                 <span>{selectedArtifact.consentId}</span>
               </div>
@@ -1068,7 +1068,7 @@ export const DPDPConsentGrievanceRegister: React.FC = () => {
 
             <div className="p-3 rounded-xl bg-amber-950/20 border border-amber-900/40 text-slate-300 text-xs flex items-start gap-2.5">
               <ShieldAlert className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-              <p className="text-[11px] text-slate-400">
+              <p className="text-xs text-slate-400">
                 This machine-readable artifact is generated in conformance with DPBI interoperability standards. It includes a SHA-256 cryptographic signature digest, pseudonymized token identifier, and standardized revocation callback webhook.
               </p>
             </div>

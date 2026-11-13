@@ -147,7 +147,7 @@ const ToastContainer: React.FC<{ toasts: Toast[]; onRemove: (id: string) => void
                   <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
                     {toast.severity && (
                       <span
-                        className={`text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded border ${
+                        className={`text-xs font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded border ${
                           severityBadgeStyles[toast.severity]
                         }`}
                       >
@@ -155,12 +155,12 @@ const ToastContainer: React.FC<{ toasts: Toast[]; onRemove: (id: string) => void
                       </span>
                     )}
                     {toast.controlCode && (
-                      <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                      <span className="text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
                         {toast.controlCode}
                       </span>
                     )}
                     {toast.badgeText && !toast.severity && (
-                      <span className="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                      <span className="text-xs font-bold uppercase px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
                         {toast.badgeText}
                       </span>
                     )}
@@ -169,7 +169,7 @@ const ToastContainer: React.FC<{ toasts: Toast[]; onRemove: (id: string) => void
 
                 <p className="font-semibold text-white leading-tight">{toast.title}</p>
                 {(toast.message || toast.description) && (
-                  <p className="text-[11px] text-slate-300 mt-1 leading-normal break-words">
+                  <p className="text-xs text-slate-300 mt-1 leading-normal break-words">
                     {toast.message || toast.description}
                   </p>
                 )}
@@ -183,7 +183,7 @@ const ToastContainer: React.FC<{ toasts: Toast[]; onRemove: (id: string) => void
                         toast.action?.onClick();
                         onRemove(toast.id);
                       }}
-                      className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition cursor-pointer"
+                      className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition cursor-pointer"
                     >
                       <span>{toast.action.label}</span>
                       <ArrowRight className="w-3 h-3" />
@@ -195,7 +195,7 @@ const ToastContainer: React.FC<{ toasts: Toast[]; onRemove: (id: string) => void
                           toast.secondaryAction?.onClick();
                           onRemove(toast.id);
                         }}
-                        className="text-[11px] text-slate-400 hover:text-white transition px-2 py-1 cursor-pointer"
+                        className="text-xs text-slate-400 hover:text-white transition px-2 py-1 cursor-pointer"
                       >
                         {toast.secondaryAction.label}
                       </button>

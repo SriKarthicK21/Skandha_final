@@ -532,33 +532,33 @@ export const D3RiskHeatmapChart: React.FC<D3RiskHeatmapChartProps> = ({
           className="absolute z-40 p-3 rounded-xl bg-slate-900/95 border border-sky-500/50 shadow-2xl backdrop-blur-md text-xs text-white max-w-xs pointer-events-none top-4 right-4 animate-in fade-in zoom-in-95 duration-150"
         >
           <div className="flex items-center justify-between pb-1 mb-1.5 border-b border-slate-700">
-            <span className="font-mono font-bold text-sky-400 text-[11px]">{hoveredRisk.riskCode}</span>
-            <span className="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-slate-800 text-slate-300">
+            <span className="font-mono font-bold text-sky-400 text-xs">{hoveredRisk.riskCode}</span>
+            <span className="px-1.5 py-0.5 rounded text-xs font-bold uppercase bg-slate-800 text-slate-300">
               {hoveredRisk.category}
             </span>
           </div>
           <div className="font-semibold text-white leading-tight mb-1">{hoveredRisk.title}</div>
-          <div className="text-[11px] text-slate-300 line-clamp-2 mb-2">{hoveredRisk.threatDescription}</div>
+          <div className="text-xs text-slate-300 line-clamp-2 mb-2">{hoveredRisk.threatDescription}</div>
           
           {/* Quick Badges in Tooltip */}
           <div className="flex flex-wrap gap-1 mb-2">
             {hoveredRisk.executiveAcceptance?.status === 'Accepted' && (
-              <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-800">
+              <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-800">
                 Clause 6.1.3 Accepted
               </span>
             )}
             {(hoveredRisk.telemetrySignals || []).some(s => s.active) && (
-              <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-800 animate-pulse">
+              <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-800 animate-pulse">
                 Live Telemetry Active
               </span>
             )}
             {(hoveredRisk.evidenceLinks || []).length > 0 && (
-              <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
+              <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
                 {hoveredRisk.evidenceLinks?.length} Evidences Linked
               </span>
             )}
             {(hoveredRisk.frameworkMappings?.masTrmRequirementIds || []).length > 0 && (
-              <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800 flex items-center gap-1 font-mono">
+              <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800 flex items-center gap-1 font-mono">
                 <span>MAS:</span>
                 <span>{hoveredRisk.frameworkMappings?.masTrmRequirementIds?.slice(0, 2).join(', ')}</span>
                 {(hoveredRisk.frameworkMappings?.masTrmRequirementIds?.length || 0) > 2 && (
@@ -571,9 +571,9 @@ export const D3RiskHeatmapChart: React.FC<D3RiskHeatmapChartProps> = ({
           {/* MAS TRM Exposure Metrics Ribbon in Risk Tooltip */}
           {hoveredCellData && hoveredCellData.technologyRisksCount > 0 && (
             <div className="p-2 mb-2 rounded-lg bg-indigo-950/70 border border-indigo-800/80">
-              <div className="flex items-center justify-between text-[10px] mb-1">
+              <div className="flex items-center justify-between text-xs mb-1">
                 <span className="font-bold text-indigo-300">MAS TRM Exposure</span>
-                <span className={`px-1.5 py-0.2 rounded font-bold font-mono text-[9px] ${
+                <span className={`px-1.5 py-0.2 rounded font-bold font-mono text-xs ${
                   hoveredCellData.exposureTier === 'CRITICAL_EXPOSURE' ? 'bg-rose-900 text-rose-200' :
                   hoveredCellData.exposureTier === 'HIGH_EXPOSURE' ? 'bg-orange-900 text-orange-200' :
                   hoveredCellData.exposureTier === 'MEDIUM_EXPOSURE' ? 'bg-amber-900 text-amber-200' :
@@ -583,7 +583,7 @@ export const D3RiskHeatmapChart: React.FC<D3RiskHeatmapChartProps> = ({
                 </span>
               </div>
               {hoveredCellData.isStatutoryExposed && (
-                <div className="flex flex-wrap gap-1 text-[8.5px] font-semibold text-rose-300 mb-1">
+                <div className="flex flex-wrap gap-1 text-xs font-semibold text-rose-300 mb-1">
                   {hoveredCellData.isStatutoryNotice644Exposed && (
                     <span className="bg-rose-950 px-1 py-0.5 rounded border border-rose-800">
                       ⚠️ Notice 644 (Critical 4h RTO)
@@ -597,7 +597,7 @@ export const D3RiskHeatmapChart: React.FC<D3RiskHeatmapChartProps> = ({
                 </div>
               )}
               {hoveredCellData.mappedRequirementCodes.length > 0 && (
-                <div className="text-[9px] text-slate-300 truncate">
+                <div className="text-xs text-slate-300 truncate">
                   <span className="text-slate-400">Mapped: </span>
                   <span className="font-mono text-indigo-200">{hoveredCellData.mappedRequirementCodes.slice(0, 3).join(', ')}</span>
                   {hoveredCellData.mappedRequirementCodes.length > 3 && (
@@ -608,7 +608,7 @@ export const D3RiskHeatmapChart: React.FC<D3RiskHeatmapChartProps> = ({
             </div>
           )}
 
-          <div className="grid grid-cols-2 gap-1.5 pt-1.5 border-t border-slate-800 text-[10px]">
+          <div className="grid grid-cols-2 gap-1.5 pt-1.5 border-t border-slate-800 text-xs">
             <div className="bg-slate-800/80 p-1.5 rounded">
               <span className="text-slate-400 block">Inherent:</span>
               <span className="font-mono font-bold text-rose-300">
@@ -622,7 +622,7 @@ export const D3RiskHeatmapChart: React.FC<D3RiskHeatmapChartProps> = ({
               </span>
             </div>
           </div>
-          <div className="mt-2 text-[10px] text-sky-300 flex items-center justify-between">
+          <div className="mt-2 text-xs text-sky-300 flex items-center justify-between">
             <span>Owner: {hoveredRisk.treatmentOwner}</span>
             <span className="underline font-semibold">Click to view details</span>
           </div>
@@ -635,10 +635,10 @@ export const D3RiskHeatmapChart: React.FC<D3RiskHeatmapChartProps> = ({
           className="absolute z-40 p-3 rounded-xl bg-slate-900/95 border border-indigo-500/50 shadow-2xl backdrop-blur-md text-xs text-white max-w-xs pointer-events-none top-4 right-4 animate-in fade-in zoom-in-95 duration-150"
         >
           <div className="flex items-center justify-between pb-1 mb-2 border-b border-slate-700">
-            <span className="font-mono font-bold text-indigo-300 text-[11px]">
+            <span className="font-mono font-bold text-indigo-300 text-xs">
               Cell L{hoveredCellData.likelihood} × I{hoveredCellData.impact} (Risk: {hoveredCellData.score})
             </span>
-            <span className={`px-2 py-0.5 rounded text-[9.5px] font-bold uppercase font-mono ${
+            <span className={`px-2 py-0.5 rounded text-xs font-bold uppercase font-mono ${
               hoveredCellData.exposureTier === 'CRITICAL_EXPOSURE' ? 'bg-rose-900 text-rose-200' :
               hoveredCellData.exposureTier === 'HIGH_EXPOSURE' ? 'bg-orange-900 text-orange-200' :
               hoveredCellData.exposureTier === 'MEDIUM_EXPOSURE' ? 'bg-amber-900 text-amber-200' :
@@ -649,19 +649,19 @@ export const D3RiskHeatmapChart: React.FC<D3RiskHeatmapChartProps> = ({
           </div>
 
           {/* Metrics summary */}
-          <div className="grid grid-cols-2 gap-1.5 mb-2 text-[10px]">
+          <div className="grid grid-cols-2 gap-1.5 mb-2 text-xs">
             <div className="bg-slate-800/80 p-1.5 rounded">
-              <span className="text-slate-400 block text-[9px]">MAS Exposure:</span>
+              <span className="text-slate-400 block text-xs">MAS Exposure:</span>
               <span className="font-mono font-bold text-indigo-300 text-sm">
                 {hoveredCellData.masExposureScore}/100
               </span>
             </div>
             <div className="bg-slate-800/80 p-1.5 rounded">
-              <span className="text-slate-400 block text-[9px]">Total Risks:</span>
+              <span className="text-slate-400 block text-xs">Total Risks:</span>
               <span className="font-mono font-bold text-white text-sm">
                 {hoveredCellData.totalRisks}
               </span>
-              <span className="text-[8.5px] text-slate-400 ml-1">
+              <span className="text-xs text-slate-400 ml-1">
                 ({hoveredCellData.mappedTechnologyRisksCount} tech mapped)
               </span>
             </div>
@@ -669,13 +669,13 @@ export const D3RiskHeatmapChart: React.FC<D3RiskHeatmapChartProps> = ({
 
           {/* Statutory Notices Alert */}
           {hoveredCellData.isStatutoryExposed && (
-            <div className="p-1.5 mb-2 rounded bg-rose-950/80 border border-rose-800 text-[9.5px] text-rose-200">
+            <div className="p-1.5 mb-2 rounded bg-rose-950/80 border border-rose-800 text-xs text-rose-200">
               <span className="font-bold block">⚠️ Statutory Exposure Alert</span>
               {hoveredCellData.isStatutoryNotice644Exposed && (
-                <div className="text-[8.5px] text-rose-300">• Notice 644 (Critical Systems 4h RTO)</div>
+                <div className="text-xs text-rose-300">• Notice 644 (Critical Systems 4h RTO)</div>
               )}
               {hoveredCellData.isStatutoryNotice655Exposed && (
-                <div className="text-[8.5px] text-rose-300">• Notice 655 (Cyber Hygiene Mandate)</div>
+                <div className="text-xs text-rose-300">• Notice 655 (Cyber Hygiene Mandate)</div>
               )}
             </div>
           )}
@@ -683,10 +683,10 @@ export const D3RiskHeatmapChart: React.FC<D3RiskHeatmapChartProps> = ({
           {/* Mapped Requirements */}
           {hoveredCellData.mappedRequirementCodes.length > 0 && (
             <div className="mb-2">
-              <span className="text-[9px] text-slate-400 block mb-1">Mapped MAS TRM Requirements:</span>
+              <span className="text-xs text-slate-400 block mb-1">Mapped MAS TRM Requirements:</span>
               <div className="flex flex-wrap gap-1">
                 {hoveredCellData.mappedRequirementCodes.map(code => (
-                  <span key={code} className="px-1.5 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800 text-[8.5px] font-mono">
+                  <span key={code} className="px-1.5 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800 text-xs font-mono">
                     {code}
                   </span>
                 ))}
@@ -695,7 +695,7 @@ export const D3RiskHeatmapChart: React.FC<D3RiskHeatmapChartProps> = ({
           )}
 
           {/* Top Risk Codes */}
-          <div className="flex items-center justify-between pt-1 border-t border-slate-800 text-[9px] text-slate-400">
+          <div className="flex items-center justify-between pt-1 border-t border-slate-800 text-xs text-slate-400">
             <span>Risks: {hoveredCellData.topRiskCodes.join(', ')}</span>
             <span className="text-sky-400 font-semibold">Click to select cell</span>
           </div>

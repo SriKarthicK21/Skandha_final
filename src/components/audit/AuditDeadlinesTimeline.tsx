@@ -360,7 +360,7 @@ export const AuditDeadlinesTimeline: React.FC = () => {
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800/80 pb-5">
         <div className="space-y-1">
           <div className="flex items-center space-x-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-sky-400 px-2 py-0.5 rounded bg-sky-950/80 border border-sky-800/60">
+            <span className="text-xs font-bold uppercase tracking-wider text-sky-400 px-2 py-0.5 rounded bg-sky-950/80 border border-sky-800/60">
               Audit Operations & Certification Lifecycle
             </span>
             <span className="text-xs text-slate-400 flex items-center space-x-1 font-mono">
@@ -454,7 +454,7 @@ export const AuditDeadlinesTimeline: React.FC = () => {
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <span className="text-[10px] font-mono uppercase font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30">
+                <span className="text-xs font-mono uppercase font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30">
                   Next Imminent Milestone
                 </span>
                 <span className="text-xs text-slate-400">
@@ -479,7 +479,7 @@ export const AuditDeadlinesTimeline: React.FC = () => {
                   <div className="text-xl font-extrabold text-sky-400 tracking-tight">
                     {days > 0 ? `${days} Days` : days === 0 ? 'Today' : 'Passed'}
                   </div>
-                  <div className="text-[10px] text-slate-400">Remaining to Window</div>
+                  <div className="text-xs text-slate-400">Remaining to Window</div>
                 </div>
               );
             })()}
@@ -569,7 +569,7 @@ export const AuditDeadlinesTimeline: React.FC = () => {
                       {/* Date Badge */}
                       <div className="mt-2.5">
                         <span
-                          className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border ${
+                          className={`text-xs font-mono font-bold px-2 py-0.5 rounded-full border ${
                             isPast
                               ? 'bg-emerald-950/80 text-emerald-300 border-emerald-800'
                               : isCurrent
@@ -588,7 +588,7 @@ export const AuditDeadlinesTimeline: React.FC = () => {
 
                       {/* Type Pill */}
                       <span
-                        className={`text-[9px] font-bold uppercase tracking-wider mt-1 px-1.5 py-0.2 rounded border ${
+                        className={`text-xs font-bold uppercase tracking-wider mt-1 px-1.5 py-0.2 rounded border ${
                           item.type === 'EXTERNAL'
                             ? 'text-sky-400 bg-sky-950/60 border-sky-800/40'
                             : item.type === 'INTERNAL'
@@ -600,7 +600,7 @@ export const AuditDeadlinesTimeline: React.FC = () => {
                       </span>
 
                       {/* Days Count Tag */}
-                      <span className="text-[10px] text-slate-400 mt-1 font-mono">
+                      <span className="text-xs text-slate-400 mt-1 font-mono">
                         {isPast ? 'Closed' : days === 0 ? 'Today' : `${days}d away`}
                       </span>
                     </div>
@@ -653,7 +653,7 @@ export const AuditDeadlinesTimeline: React.FC = () => {
                           {item.title}
                         </span>
                         <span
-                          className={`text-[10px] font-bold px-2 py-0.5 rounded border ${
+                          className={`text-xs font-bold px-2 py-0.5 rounded border ${
                             item.type === 'EXTERNAL'
                               ? 'bg-sky-500/10 text-sky-300 border-sky-500/30'
                               : item.type === 'INTERNAL'
@@ -665,7 +665,7 @@ export const AuditDeadlinesTimeline: React.FC = () => {
                         </span>
 
                         <span
-                          className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
+                          className={`text-xs font-semibold px-2 py-0.5 rounded-full ${
                             item.status === 'Completed'
                               ? 'bg-emerald-950 text-emerald-300 border border-emerald-800'
                               : item.status === 'Next Up'
@@ -677,11 +677,11 @@ export const AuditDeadlinesTimeline: React.FC = () => {
                         </span>
                       </div>
 
-                      <p className="text-[11px] text-slate-400 max-w-2xl leading-relaxed">
+                      <p className="text-xs text-slate-400 max-w-2xl leading-relaxed">
                         {item.scopeSummary}
                       </p>
 
-                      <div className="flex flex-wrap items-center gap-3 pt-1 text-[11px] text-slate-400">
+                      <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-slate-400">
                         <span className="flex items-center space-x-1">
                           <UserCheck className="w-3 h-3 text-slate-400" />
                           <span>Auditor: <strong className="text-slate-300">{item.leadAuditor}</strong></span>
@@ -701,7 +701,7 @@ export const AuditDeadlinesTimeline: React.FC = () => {
                       <div className="text-xs font-bold text-white font-mono">
                         {formatDateDisplay(item.targetDate)}
                       </div>
-                      <div className="text-[10px] text-slate-400 font-mono">
+                      <div className="text-xs text-slate-400 font-mono">
                         {isPast ? (
                           <span className="text-emerald-400 font-semibold">Fieldwork Closed</span>
                         ) : days === 0 ? (
@@ -748,7 +748,7 @@ export const AuditDeadlinesTimeline: React.FC = () => {
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <span
-                      className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${
+                      className={`text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${
                         item.type === 'EXTERNAL'
                           ? 'bg-sky-500/10 text-sky-300 border-sky-500/30'
                           : item.type === 'INTERNAL'
@@ -760,7 +760,7 @@ export const AuditDeadlinesTimeline: React.FC = () => {
                     </span>
 
                     <span
-                      className={`text-[10px] font-mono px-2 py-0.5 rounded-full font-bold ${
+                      className={`text-xs font-mono px-2 py-0.5 rounded-full font-bold ${
                         isPast
                           ? 'bg-emerald-950 text-emerald-400 border border-emerald-800'
                           : days <= 14
@@ -774,10 +774,10 @@ export const AuditDeadlinesTimeline: React.FC = () => {
 
                   <div>
                     <h4 className="text-xs font-bold text-white">{item.title}</h4>
-                    <span className="text-[11px] text-sky-400 font-medium block mt-0.5">
+                    <span className="text-xs text-sky-400 font-medium block mt-0.5">
                       {item.stageName}
                     </span>
-                    <p className="text-[11px] text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                    <p className="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
                       {item.scopeSummary}
                     </p>
                   </div>
@@ -785,8 +785,8 @@ export const AuditDeadlinesTimeline: React.FC = () => {
 
                 <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
                   <div>
-                    <span className="text-[10px] text-slate-500 block">Target Date</span>
-                    <span className="font-mono text-[11px] font-bold text-white">
+                    <span className="text-xs text-slate-500 block">Target Date</span>
+                    <span className="font-mono text-xs font-bold text-white">
                       {formatDateDisplay(item.targetDate)}
                     </span>
                   </div>
@@ -824,7 +824,7 @@ export const AuditDeadlinesTimeline: React.FC = () => {
             <div className="space-y-1">
               <div className="flex items-center space-x-2">
                 <span
-                  className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${
+                  className={`text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${
                     selectedMilestone.type === 'EXTERNAL'
                       ? 'bg-sky-500/10 text-sky-300 border-sky-500/30'
                       : selectedMilestone.type === 'INTERNAL'
@@ -849,15 +849,15 @@ export const AuditDeadlinesTimeline: React.FC = () => {
             {/* Scope & Auditor Metadata */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-xs">
               <div>
-                <span className="text-[10px] text-slate-500 uppercase tracking-wider block">Lead Auditor</span>
+                <span className="text-xs text-slate-500 uppercase tracking-wider block">Lead Auditor</span>
                 <span className="font-semibold text-white mt-0.5 block">{selectedMilestone.leadAuditor}</span>
-                <span className="text-[11px] text-slate-400">{selectedMilestone.auditorRole}</span>
+                <span className="text-xs text-slate-400">{selectedMilestone.auditorRole}</span>
               </div>
               <div>
-                <span className="text-[10px] text-slate-500 uppercase tracking-wider block">Readiness Index</span>
+                <span className="text-xs text-slate-500 uppercase tracking-wider block">Readiness Index</span>
                 <div className="flex items-baseline space-x-2 mt-0.5">
                   <span className="text-lg font-extrabold text-emerald-400">{selectedMilestone.readinessPct}%</span>
-                  <span className="text-[10px] text-slate-400">ISMS Controls Satisfied</span>
+                  <span className="text-xs text-slate-400">ISMS Controls Satisfied</span>
                 </div>
               </div>
             </div>
@@ -891,7 +891,7 @@ export const AuditDeadlinesTimeline: React.FC = () => {
 
             {/* Action Footer */}
             <div className="pt-2 flex items-center justify-between border-t border-slate-800">
-              <span className="text-[11px] text-slate-400">
+              <span className="text-xs text-slate-400">
                 {getDaysRemaining(selectedMilestone.targetDate) > 0
                   ? `${getDaysRemaining(selectedMilestone.targetDate)} days remaining until evaluation window`
                   : 'Milestone target window reached'}

@@ -157,7 +157,7 @@ export const DPDPClauseAuditChecklist: React.FC = () => {
           <div className="flex items-center gap-6 bg-slate-950/80 p-4 rounded-xl border border-slate-800 shrink-0">
             <div className="text-center">
               <div className="text-3xl font-black text-amber-400 font-mono">{stats.readinessScore}%</div>
-              <div className="text-[11px] text-slate-400 uppercase tracking-wider font-semibold mt-0.5">Readiness Score</div>
+              <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold mt-0.5">Readiness Score</div>
             </div>
             <div className="h-10 w-px bg-slate-800" />
             <div className="space-y-1 text-xs">
@@ -282,14 +282,14 @@ export const DPDPClauseAuditChecklist: React.FC = () => {
                     <div className="min-w-0">
                       <div className="flex items-center space-x-2 flex-wrap">
                         <h4 className="text-sm font-semibold text-white truncate">{clause.title}</h4>
-                        <span className="text-[11px] text-slate-400 font-mono">({clause.chapter})</span>
+                        <span className="text-xs text-slate-400 font-mono">({clause.chapter})</span>
                         {clause.mandatoryForSdf && (
-                          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                          <span className="px-2 py-0.5 rounded text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
                             SDF Mandate
                           </span>
                         )}
                         {clause.penaltyMaxCrores > 0 && (
-                          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                          <span className="px-2 py-0.5 rounded text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
                             Max Fine: ₹{clause.penaltyMaxCrores} Cr
                           </span>
                         )}
@@ -327,21 +327,21 @@ export const DPDPClauseAuditChecklist: React.FC = () => {
                       {/* Left: Statutory Requirement & Checklist */}
                       <div className="space-y-3 p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80">
                         <div>
-                          <div className="text-[11px] font-bold uppercase tracking-wider text-amber-400 mb-1">
+                          <div className="text-xs font-bold uppercase tracking-wider text-amber-400 mb-1">
                             Statutory Legal Mandate
                           </div>
                           <p className="text-slate-200 leading-relaxed">{clause.statutoryRequirement}</p>
                         </div>
 
                         <div>
-                          <div className="text-[11px] font-bold uppercase tracking-wider text-sky-400 mb-1">
+                          <div className="text-xs font-bold uppercase tracking-wider text-sky-400 mb-1">
                             Auditor Verification Prompt
                           </div>
                           <p className="text-slate-300 italic">"{clause.auditChecklistQuestion}"</p>
                         </div>
 
                         <div>
-                          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+                          <div className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
                             Recommended Documentary Evidence
                           </div>
                           <ul className="list-disc list-inside space-y-1 text-slate-300">
@@ -357,7 +357,7 @@ export const DPDPClauseAuditChecklist: React.FC = () => {
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                           {/* Compliance Status Selector */}
                           <div>
-                            <label className="block text-[11px] font-semibold text-slate-400 mb-1">
+                            <label className="block text-xs font-semibold text-slate-400 mb-1">
                               Audit Conformance Status
                             </label>
                             <select
@@ -377,7 +377,7 @@ export const DPDPClauseAuditChecklist: React.FC = () => {
 
                           {/* Maturity Rating */}
                           <div>
-                            <label className="block text-[11px] font-semibold text-slate-400 mb-1">
+                            <label className="block text-xs font-semibold text-slate-400 mb-1">
                               Maturity Rating: {clause.maturityLevel} / 5
                             </label>
                             <input
@@ -393,7 +393,7 @@ export const DPDPClauseAuditChecklist: React.FC = () => {
 
                         {/* Evidence Reference */}
                         <div>
-                          <label className="block text-[11px] font-semibold text-slate-400 mb-1">
+                          <label className="block text-xs font-semibold text-slate-400 mb-1">
                             Linked Evidence Reference / Policy Code
                           </label>
                           <input
@@ -406,7 +406,7 @@ export const DPDPClauseAuditChecklist: React.FC = () => {
                         </div>
 
                         {/* Applicability & Penalty Info Box */}
-                        <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 text-[11px]">
+                        <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 text-xs">
                           <span className="text-slate-400">
                             Applicable Entity: <strong className="text-slate-200">{clause.applicability}</strong>
                           </span>

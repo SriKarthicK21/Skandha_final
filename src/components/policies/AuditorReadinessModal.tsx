@@ -247,7 +247,7 @@ export const AuditorReadinessModal: React.FC<AuditorReadinessModalProps> = ({ is
                           <div>
                             <div className="flex items-center gap-2">
                               <span className="text-sm font-bold text-slate-200">{criterion.title}</span>
-                              <span className="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-400 font-mono">
+                              <span className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-400 font-mono">
                                 {criterion.clause}
                               </span>
                             </div>
@@ -315,7 +315,7 @@ export const AuditorReadinessModal: React.FC<AuditorReadinessModalProps> = ({ is
                     <option value="Azure">Microsoft Azure (Azure Key Vault, Sentinel, NSGs)</option>
                     <option value="Multi-Cloud">Multi-Cloud Enterprise (AWS + GCP + Azure)</option>
                   </select>
-                  <p className="text-[11px] text-slate-500">Injected into BCP, Access Control, and Cryptography policies.</p>
+                  <p className="text-xs text-slate-500">Injected into BCP, Access Control, and Cryptography policies.</p>
                 </div>
 
                 {/* Identity Provider */}
@@ -334,7 +334,7 @@ export const AuditorReadinessModal: React.FC<AuditorReadinessModalProps> = ({ is
                     <option value="Google Workspace">Google Workspace Enterprise (Security Keys, Context-Aware)</option>
                     <option value="JumpCloud">JumpCloud Directory Platform</option>
                   </select>
-                  <p className="text-[11px] text-slate-500">Injected into Access Control and JML deprovisioning SOPs.</p>
+                  <p className="text-xs text-slate-500">Injected into Access Control and JML deprovisioning SOPs.</p>
                 </div>
 
                 {/* Mobile Device Management */}
@@ -353,7 +353,7 @@ export const AuditorReadinessModal: React.FC<AuditorReadinessModalProps> = ({ is
                     <option value="Kandji">Kandji Apple Enterprise MDM</option>
                     <option value="Automox">Automox Cross-Platform Endpoint Management</option>
                   </select>
-                  <p className="text-[11px] text-slate-500">Injected into Acceptable Use and Asset Management policies.</p>
+                  <p className="text-xs text-slate-500">Injected into Acceptable Use and Asset Management policies.</p>
                 </div>
 
                 {/* Vulnerability Scanning */}
@@ -372,7 +372,7 @@ export const AuditorReadinessModal: React.FC<AuditorReadinessModalProps> = ({ is
                     <option value="CrowdStrike Falcon">CrowdStrike Falcon Spotlight & Horizon</option>
                     <option value="Qualys">Qualys Cloud Platform Vulnerability Suite</option>
                   </select>
-                  <p className="text-[11px] text-slate-500">Injected into Vulnerability Management and SDLC procedures.</p>
+                  <p className="text-xs text-slate-500">Injected into Vulnerability Management and SDLC procedures.</p>
                 </div>
 
                 {/* Code Repository */}
@@ -390,7 +390,7 @@ export const AuditorReadinessModal: React.FC<AuditorReadinessModalProps> = ({ is
                     <option value="GitLab SaaS">GitLab SaaS (Merge Request Approvals, CI/CD Gates)</option>
                     <option value="Bitbucket Data Center">Bitbucket Data Center (Strict Merge Checks)</option>
                   </select>
-                  <p className="text-[11px] text-slate-500">Injected into Secure SDLC and Change Governance procedures.</p>
+                  <p className="text-xs text-slate-500">Injected into Secure SDLC and Change Governance procedures.</p>
                 </div>
 
                 {/* Document Owner */}
@@ -405,7 +405,7 @@ export const AuditorReadinessModal: React.FC<AuditorReadinessModalProps> = ({ is
                     className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-amber-500"
                     placeholder="Chief Information Security Officer (CISO)"
                   />
-                  <p className="text-[11px] text-slate-500">Appears on all document control and sign-off blocks.</p>
+                  <p className="text-xs text-slate-500">Appears on all document control and sign-off blocks.</p>
                 </div>
               </div>
 
@@ -413,7 +413,7 @@ export const AuditorReadinessModal: React.FC<AuditorReadinessModalProps> = ({ is
               <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
                 <div>
                   <h4 className="text-xs font-bold text-slate-200">Ready to Synthesize Auditor-Grade Documentation</h4>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-xs text-slate-400">
                     Will generate 7 comprehensive, multi-page ISO 27001:2022 policies and procedures bound to {currentTenant?.name}.
                   </p>
                 </div>

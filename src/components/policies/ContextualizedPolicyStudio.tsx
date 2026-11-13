@@ -137,7 +137,7 @@ export const ContextualizedPolicyStudio: React.FC = () => {
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-700 px-2 py-0.5 rounded bg-indigo-50 border border-indigo-200">
+                <span className="text-xs font-bold uppercase tracking-wider text-indigo-700 px-2 py-0.5 rounded bg-indigo-50 border border-indigo-200">
                   Pillar 1: ISO 27001:2022 Anti-Shelfware Engine
                 </span>
                 <span className="text-xs text-slate-500">Live Dynamic Metadata Injection</span>
@@ -189,12 +189,12 @@ export const ContextualizedPolicyStudio: React.FC = () => {
                 <Sliders className="w-3.5 h-3.5 text-indigo-600" />
                 <span>Live Metadata Variables</span>
               </h4>
-              <span className="text-[10px] text-slate-500 font-mono">11 Active Parameters</span>
+              <span className="text-xs text-slate-500 font-mono">11 Active Parameters</span>
             </div>
 
             <div className="space-y-2.5 max-h-[580px] overflow-y-auto pr-1 text-xs">
               <div>
-                <label className="text-[11px] font-semibold text-slate-700 flex items-center space-x-1 mb-1">
+                <label className="text-xs font-semibold text-slate-700 flex items-center space-x-1 mb-1">
                   <Building2 className="w-3 h-3 text-slate-500" />
                   <span>Company Entity Name</span>
                 </label>
@@ -208,7 +208,7 @@ export const ContextualizedPolicyStudio: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="text-[11px] font-semibold text-slate-700 mb-1 block">CISO Name & Title</label>
+                  <label className="text-xs font-semibold text-slate-700 mb-1 block">CISO Name & Title</label>
                   <input
                     type="text"
                     value={liveVars.cisoName}
@@ -217,7 +217,7 @@ export const ContextualizedPolicyStudio: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] font-semibold text-slate-700 mb-1 block">DPO / Legal Officer</label>
+                  <label className="text-xs font-semibold text-slate-700 mb-1 block">DPO / Legal Officer</label>
                   <input
                     type="text"
                     value={liveVars.dpoName}
@@ -228,7 +228,7 @@ export const ContextualizedPolicyStudio: React.FC = () => {
               </div>
 
               <div>
-                <label className="text-[11px] font-semibold text-slate-700 flex items-center space-x-1 mb-1">
+                <label className="text-xs font-semibold text-slate-700 flex items-center space-x-1 mb-1">
                   <Server className="w-3 h-3 text-sky-600" />
                   <span>Cloud Provider & Regions</span>
                 </label>
@@ -241,7 +241,7 @@ export const ContextualizedPolicyStudio: React.FC = () => {
               </div>
 
               <div>
-                <label className="text-[11px] font-semibold text-slate-700 flex items-center space-x-1 mb-1">
+                <label className="text-xs font-semibold text-slate-700 flex items-center space-x-1 mb-1">
                   <KeyRound className="w-3 h-3 text-amber-600" />
                   <span>Identity Provider (IdP) & MFA Standard</span>
                 </label>
@@ -254,7 +254,7 @@ export const ContextualizedPolicyStudio: React.FC = () => {
               </div>
 
               <div>
-                <label className="text-[11px] font-semibold text-slate-700 flex items-center space-x-1 mb-1">
+                <label className="text-xs font-semibold text-slate-700 flex items-center space-x-1 mb-1">
                   <Database className="w-3 h-3 text-emerald-600" />
                   <span>Production Database & Customer KMS Key ARN</span>
                 </label>
@@ -262,12 +262,12 @@ export const ContextualizedPolicyStudio: React.FC = () => {
                   type="text"
                   value={liveVars.kmsKeyArn}
                   onChange={e => setLiveVars({ ...liveVars, kmsKeyArn: e.target.value })}
-                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs bg-slate-50 font-mono text-[11px] focus:bg-white focus:outline-hidden"
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs bg-slate-50 font-mono text-xs focus:bg-white focus:outline-hidden"
                 />
               </div>
 
               <div>
-                <label className="text-[11px] font-semibold text-slate-700 flex items-center space-x-1 mb-1">
+                <label className="text-xs font-semibold text-slate-700 flex items-center space-x-1 mb-1">
                   <GitBranch className="w-3 h-3 text-purple-600" />
                   <span>Source Control & Protected GitHub Org</span>
                 </label>
@@ -281,7 +281,7 @@ export const ContextualizedPolicyStudio: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="text-[11px] font-semibold text-slate-700 mb-1 block">P1 Incident SLA</label>
+                  <label className="text-xs font-semibold text-slate-700 mb-1 block">P1 Incident SLA</label>
                   <input
                     type="text"
                     value={liveVars.escalationSlaP1}
@@ -290,7 +290,7 @@ export const ContextualizedPolicyStudio: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] font-semibold text-slate-700 mb-1 block">Password Baseline</label>
+                  <label className="text-xs font-semibold text-slate-700 mb-1 block">Password Baseline</label>
                   <input
                     type="text"
                     value={liveVars.minPasswordLength}
@@ -311,7 +311,7 @@ export const ContextualizedPolicyStudio: React.FC = () => {
                 <h4 className="text-xs font-bold text-slate-900">
                   Side-by-Side Transformation: Generic vs Grounded Policy
                 </h4>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-xs text-slate-500">
                   Select a domain to inspect how policy language converts from un-auditable boilerplate into testable, infrastructure-specific clauses.
                 </p>
               </div>
@@ -343,14 +343,14 @@ export const ContextualizedPolicyStudio: React.FC = () => {
                     <AlertTriangle className="w-3.5 h-3.5 text-rose-600" />
                     <span>Generic &ldquo;Shelfware&rdquo; Boilerplate</span>
                   </div>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-rose-200/80 text-rose-900 font-semibold">
+                  <span className="text-xs px-1.5 py-0.5 rounded bg-rose-200/80 text-rose-900 font-semibold">
                     Auditor Finding Risk
                   </span>
                 </div>
                 <p className="text-xs text-rose-950 font-sans leading-relaxed italic bg-white/70 p-2.5 rounded-lg border border-rose-100">
                   &ldquo;{comparisons[activeDomainIndex].shelfware}&rdquo;
                 </p>
-                <div className="text-[11px] text-rose-700 flex items-start space-x-1">
+                <div className="text-xs text-rose-700 flex items-start space-x-1">
                   <Info className="w-3 h-3 shrink-0 mt-0.5" />
                   <span>
                     <strong>Failure Mode:</strong> ISO Stage 2 auditors fail this policy during testing because &ldquo;need-to-know&rdquo; and &ldquo;periodically&rdquo; are unverifiable without technical metrics.
@@ -376,7 +376,7 @@ export const ContextualizedPolicyStudio: React.FC = () => {
                 <p className="text-xs text-emerald-950 font-mono leading-relaxed bg-white/80 p-2.5 rounded-lg border border-emerald-200">
                   {comparisons[activeDomainIndex].grounded}
                 </p>
-                <div className="text-[11px] text-emerald-800 flex items-start space-x-1">
+                <div className="text-xs text-emerald-800 flex items-start space-x-1">
                   <ShieldCheck className="w-3 h-3 shrink-0 mt-0.5 text-emerald-600" />
                   <span>
                     <strong>Audit Verification:</strong> Directly verifiable via continuous CSPM probes and IdP API logs without subjective interpretation.
@@ -393,7 +393,7 @@ export const ContextualizedPolicyStudio: React.FC = () => {
                   ISO 27001:2022 Clause 5.2 mandates that information security policy must be &ldquo;appropriate to the purpose of the organization&rdquo;.
                 </span>
               </div>
-              <span className="text-[11px] text-indigo-700 font-bold shrink-0">100% Traceable</span>
+              <span className="text-xs text-indigo-700 font-bold shrink-0">100% Traceable</span>
             </div>
           </div>
         </div>

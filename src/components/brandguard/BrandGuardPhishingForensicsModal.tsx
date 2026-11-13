@@ -68,7 +68,7 @@ export const BrandGuardPhishingForensicsModal: React.FC<Props> = ({ finding, onC
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-rose-500/20 text-rose-300">
+                <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-rose-500/20 text-rose-300">
                   CHIEF ANTIVIRUS ARCHITECT DEEP DIVE
                 </span>
                 <span className="text-xs text-slate-400 font-mono">Kit: {forensics.kitFamily}</span>
@@ -95,16 +95,16 @@ export const BrandGuardPhishingForensicsModal: React.FC<Props> = ({ finding, onC
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* mmh3 Favicon */}
           <div className="p-4 rounded-xl bg-slate-800/60 border border-slate-700/80 space-y-2">
-            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
               Favicon MurmurHash3
             </span>
             <div className="font-mono text-lg font-black text-amber-300">{forensics.faviconMurmurHash3}</div>
-            <div className="text-[11px] font-mono text-slate-400 truncate">
+            <div className="text-xs font-mono text-slate-400 truncate">
               {forensics.faviconShodanQuery}
             </div>
             <button
               onClick={handleCopyMmh3}
-              className="text-[11px] font-bold text-indigo-400 hover:text-indigo-300 flex items-center space-x-1 mt-1"
+              className="text-xs font-bold text-indigo-400 hover:text-indigo-300 flex items-center space-x-1 mt-1"
             >
               {copiedMmh3 ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
               <span>{copiedMmh3 ? 'Copied' : 'Copy Shodan Query'}</span>
@@ -113,7 +113,7 @@ export const BrandGuardPhishingForensicsModal: React.FC<Props> = ({ finding, onC
 
           {/* Exfiltration Channels */}
           <div className="p-4 rounded-xl bg-slate-800/60 border border-slate-700/80 space-y-2">
-            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
               Exfiltration Channels
             </span>
             <div className="text-lg font-black text-rose-400">
@@ -122,22 +122,22 @@ export const BrandGuardPhishingForensicsModal: React.FC<Props> = ({ finding, onC
                 forensics.exfiltrationChannels.phpCredentialGates.length}{' '}
               Endpoints
             </div>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-xs text-slate-400">
               Intercepted hardcoded Telegram bot drops, Discord webhooks, and PHP dump gates.
             </p>
           </div>
 
           {/* Anti-Cloaking Status */}
           <div className="p-4 rounded-xl bg-slate-800/60 border border-slate-700/80 space-y-2">
-            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
               Sandbox Anti-Cloaking
             </span>
             <div className="flex items-center space-x-2">
-              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300">
+              <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/20 text-emerald-300">
                 CLOAKING BYPASSED
               </span>
             </div>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-xs text-slate-400">
               Egress through US residential proxy mesh to evade adversary cloud datacenter IP blocks.
             </p>
           </div>
@@ -150,7 +150,7 @@ export const BrandGuardPhishingForensicsModal: React.FC<Props> = ({ finding, onC
             <span>Extracted Attacker Exfiltration Endpoints:</span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[11px]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div>
               <span className="text-slate-400 block mb-1">Telegram Exfiltration Bots:</span>
               <div className="p-2.5 rounded-lg bg-black/60 border border-slate-800 text-slate-300 space-y-1">
@@ -197,7 +197,7 @@ export const BrandGuardPhishingForensicsModal: React.FC<Props> = ({ finding, onC
               </button>
             </div>
           </div>
-          <div className="p-4 rounded-xl bg-black font-mono text-[11px] text-emerald-400 border border-slate-800 max-h-56 overflow-y-auto whitespace-pre">
+          <div className="p-4 rounded-xl bg-black font-mono text-xs text-emerald-400 border border-slate-800 max-h-56 overflow-y-auto whitespace-pre">
             {forensics.compiledYaraRule}
           </div>
         </div>
@@ -209,7 +209,7 @@ export const BrandGuardPhishingForensicsModal: React.FC<Props> = ({ finding, onC
               <AlertTriangle className="w-4 h-4" />
               <span>Secondary Malicious Payload & Android APK Detonation:</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-slate-300">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-300">
               <div>
                 <span className="text-slate-500">File: </span>
                 <span className="font-mono text-slate-200">{forensics.binaryDetonation.fileName}</span>

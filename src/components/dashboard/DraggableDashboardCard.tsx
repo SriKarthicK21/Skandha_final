@@ -128,7 +128,7 @@ export const DraggableDashboardCard: React.FC<DraggableDashboardCardProps> = ({
       {isDragOver && dropPosition === 'before' && (
         <div className="absolute top-0 left-0 right-0 z-30 flex items-center justify-center pointer-events-none">
           <div className="h-1.5 w-full bg-blue-500 rounded-t-2xl shadow-xs" />
-          <span className="absolute top-1 px-2.5 py-0.5 rounded-full bg-blue-600 text-white font-mono text-[10px] font-bold shadow-md whitespace-nowrap">
+          <span className="absolute top-1 px-2.5 py-0.5 rounded-full bg-blue-600 text-white font-mono text-xs font-bold shadow-md whitespace-nowrap">
             Drop here as Priority #{priorityIndex + 1}
           </span>
         </div>
@@ -169,7 +169,7 @@ export const DraggableDashboardCard: React.FC<DraggableDashboardCardProps> = ({
 
             {/* Priority Ranking Badge */}
             <span
-              className={`inline-flex items-center space-x-1 px-2 py-0.5 rounded text-[10px] font-bold border shrink-0 ${priorityStyle.bg}`}
+              className={`inline-flex items-center space-x-1 px-2 py-0.5 rounded text-xs font-bold border shrink-0 ${priorityStyle.bg}`}
             >
               {PriorityIcon && <PriorityIcon className={`w-3 h-3 ${priorityStyle.iconColor}`} />}
               <span>{priorityStyle.label}</span>
@@ -177,7 +177,7 @@ export const DraggableDashboardCard: React.FC<DraggableDashboardCardProps> = ({
 
             {/* Priority Tag */}
             {module.priorityTag && (
-              <span className={`hidden sm:inline-block text-[10px] uppercase font-semibold px-1.5 py-0.5 rounded border truncate ${
+              <span className={`hidden sm:inline-block text-xs uppercase font-semibold px-1.5 py-0.5 rounded border truncate ${
                 theme === 'light'
                   ? 'text-slate-600 bg-slate-100 border-slate-300'
                   : 'text-slate-400 bg-slate-800 border-slate-700'
@@ -252,7 +252,7 @@ export const DraggableDashboardCard: React.FC<DraggableDashboardCardProps> = ({
               title={module.colSpan === 12 ? 'Switch to Half Width (6 Cols)' : 'Switch to Full Width (12 Cols)'}
             >
               <Columns2 className="w-3.5 h-3.5" />
-              <span className="text-[10px] font-mono hidden xl:inline">
+              <span className="text-xs font-mono hidden xl:inline">
                 {module.colSpan === 12 ? '12-col' : '6-col'}
               </span>
             </button>
@@ -326,7 +326,7 @@ export const DraggableDashboardCard: React.FC<DraggableDashboardCardProps> = ({
       {isDragOver && dropPosition === 'after' && (
         <div className="absolute bottom-0 left-0 right-0 z-30 flex items-center justify-center pointer-events-none animate-pulse">
           <div className="h-1.5 w-full bg-gradient-to-r from-[#8B5CF6] via-sky-400 to-[#8B5CF6] rounded-full shadow-lg shadow-[#8B5CF6]/50" />
-          <span className="absolute px-2.5 py-0.5 rounded-full bg-[#7C3AED] text-white font-mono text-[10px] font-bold shadow-md border border-[#A78BFA] whitespace-nowrap">
+          <span className="absolute px-2.5 py-0.5 rounded-full bg-[#7C3AED] text-white font-mono text-xs font-bold shadow-md border border-[#A78BFA] whitespace-nowrap">
             Drop here as Priority #{priorityIndex + 2}
           </span>
         </div>

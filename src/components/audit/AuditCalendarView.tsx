@@ -752,7 +752,7 @@ export const AuditCalendarView: React.FC<AuditCalendarViewProps> = ({ onNavigate
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center space-x-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-sky-400 px-2.5 py-0.5 rounded-md bg-sky-950 border border-sky-800 flex items-center gap-1.5">
+              <span className="text-xs font-bold uppercase tracking-wider text-sky-400 px-2.5 py-0.5 rounded-md bg-sky-950 border border-sky-800 flex items-center gap-1.5">
                 <CalendarDays className="w-3.5 h-3.5" />
                 Live Compliance Schedule & Feed Sync
               </span>
@@ -1012,7 +1012,7 @@ export const AuditCalendarView: React.FC<AuditCalendarViewProps> = ({ onNavigate
                     </span>
 
                     {hasEvents && day.isCurrentMonth && (
-                      <span className="text-[10px] font-mono font-bold text-slate-200 bg-slate-900 px-1.5 py-0.5 rounded border border-slate-700">
+                      <span className="text-xs font-mono font-bold text-slate-200 bg-slate-900 px-1.5 py-0.5 rounded border border-slate-700">
                         {day.events.length}
                       </span>
                     )}
@@ -1026,7 +1026,7 @@ export const AuditCalendarView: React.FC<AuditCalendarViewProps> = ({ onNavigate
                         <button
                           key={evt.id}
                           onClick={() => setSelectedEvent(evt)}
-                          className={`w-full text-left px-1.5 py-1 rounded text-[11px] font-medium border truncate block transition-all ${style.pillBg}`}
+                          className={`w-full text-left px-1.5 py-1 rounded text-xs font-medium border truncate block transition-all ${style.pillBg}`}
                         >
                           <div className="flex items-center space-x-1 truncate">
                             <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${style.dotBg}`} />
@@ -1039,7 +1039,7 @@ export const AuditCalendarView: React.FC<AuditCalendarViewProps> = ({ onNavigate
                     {day.events.length > 3 && (
                       <button
                         onClick={() => setSelectedEvent(day.events[3])}
-                        className="text-[10px] font-semibold text-sky-400 hover:text-sky-300 block pl-1"
+                        className="text-xs font-semibold text-sky-400 hover:text-sky-300 block pl-1"
                       >
                         +{day.events.length - 3} more items
                       </button>
@@ -1054,7 +1054,7 @@ export const AuditCalendarView: React.FC<AuditCalendarViewProps> = ({ onNavigate
                         setNewEventEndDate(day.dateString);
                         setIsCreateModalOpen(true);
                       }}
-                      className="opacity-0 hover:opacity-100 text-[10px] text-slate-500 hover:text-sky-400 flex items-center justify-center gap-1 py-0.5 transition-opacity"
+                      className="opacity-0 hover:opacity-100 text-xs text-slate-500 hover:text-sky-400 flex items-center justify-center gap-1 py-0.5 transition-opacity"
                     >
                       <Plus className="w-2.5 h-2.5" />
                       <span>Add</span>
@@ -1109,11 +1109,11 @@ export const AuditCalendarView: React.FC<AuditCalendarViewProps> = ({ onNavigate
                     >
                       <div className="space-y-2 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className={`text-[11px] font-bold px-2 py-0.5 rounded-md border ${style.badgeBg}`}>
+                          <span className={`text-xs font-bold px-2 py-0.5 rounded-md border ${style.badgeBg}`}>
                             {style.label}
                           </span>
                           {evt.priority && (
-                            <span className={`text-[10px] font-semibold px-2 py-0.5 rounded ${
+                            <span className={`text-xs font-semibold px-2 py-0.5 rounded ${
                               evt.priority === 'Critical'
                                 ? 'bg-rose-950 text-rose-400 border border-rose-800'
                                 : evt.priority === 'High'
@@ -1124,12 +1124,12 @@ export const AuditCalendarView: React.FC<AuditCalendarViewProps> = ({ onNavigate
                             </span>
                           )}
                           {evt.linkedClause && (
-                            <span className="text-[11px] font-mono text-sky-400 bg-sky-950/60 px-2 py-0.5 rounded border border-sky-800/60">
+                            <span className="text-xs font-mono text-sky-400 bg-sky-950/60 px-2 py-0.5 rounded border border-sky-800/60">
                               {evt.linkedClause}
                             </span>
                           )}
                           {evt.externalFeedName && (
-                            <span className="text-[10px] text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-800/60">
+                            <span className="text-xs text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-800/60">
                               Feed: {evt.externalFeedName}
                             </span>
                           )}
@@ -1390,7 +1390,7 @@ export const AuditCalendarView: React.FC<AuditCalendarViewProps> = ({ onNavigate
 
             <div className="space-y-1">
               <div className="flex items-center space-x-2">
-                <span className="text-[11px] font-bold text-sky-400 bg-sky-950 px-2.5 py-0.5 rounded border border-sky-800">
+                <span className="text-xs font-bold text-sky-400 bg-sky-950 px-2.5 py-0.5 rounded border border-sky-800">
                   External ICS Feeds & Two-Way Sync
                 </span>
               </div>
@@ -1407,7 +1407,7 @@ export const AuditCalendarView: React.FC<AuditCalendarViewProps> = ({ onNavigate
                   <Share2 className="w-3.5 h-3.5 text-sky-400" />
                   Live Outgoing Feed (Subscribe from Apple / Google / Outlook)
                 </h4>
-                <span className="text-[10px] text-emerald-400 font-mono bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-800">
+                <span className="text-xs text-emerald-400 font-mono bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-800">
                   Status: Live & Synced
                 </span>
               </div>
@@ -1456,8 +1456,8 @@ export const AuditCalendarView: React.FC<AuditCalendarViewProps> = ({ onNavigate
                         <span className={`w-2 h-2 rounded-full ${feed.active ? 'bg-emerald-400' : 'bg-slate-600'}`} />
                         <h5 className="text-xs font-bold text-white truncate">{feed.name}</h5>
                       </div>
-                      <div className="text-[11px] text-slate-400 font-mono truncate">{feed.url}</div>
-                      <div className="text-[10px] text-slate-500">
+                      <div className="text-xs text-slate-400 font-mono truncate">{feed.url}</div>
+                      <div className="text-xs text-slate-500">
                         Last checked: {new Date(feed.lastSynced).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} • {feed.eventCount} events
                       </div>
                     </div>
@@ -1500,7 +1500,7 @@ export const AuditCalendarView: React.FC<AuditCalendarViewProps> = ({ onNavigate
                     >
                       <div>
                         <h5 className="text-xs font-bold text-white">{sample.name}</h5>
-                        <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">{sample.description}</p>
+                        <p className="text-xs text-slate-400 mt-1 leading-relaxed">{sample.description}</p>
                       </div>
                       <button
                         onClick={() => handleAddSampleFeed(sample)}
@@ -1523,7 +1523,7 @@ export const AuditCalendarView: React.FC<AuditCalendarViewProps> = ({ onNavigate
                 <UploadCloud className="w-6 h-6 text-slate-400 mx-auto" />
                 <div>
                   <div className="text-xs font-semibold text-white">Import Calendar from .ICS File</div>
-                  <div className="text-[11px] text-slate-400">Upload audit schedules exported from Outlook, Apple, or Google</div>
+                  <div className="text-xs text-slate-400">Upload audit schedules exported from Outlook, Apple, or Google</div>
                 </div>
                 <label className="inline-block px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs font-semibold cursor-pointer transition-colors">
                   <span>Browse .ICS File</span>
@@ -1552,7 +1552,7 @@ export const AuditCalendarView: React.FC<AuditCalendarViewProps> = ({ onNavigate
             </button>
 
             <div className="space-y-1">
-              <span className="text-[11px] font-bold text-sky-400 bg-sky-950 px-2 py-0.5 rounded border border-sky-800">
+              <span className="text-xs font-bold text-sky-400 bg-sky-950 px-2 py-0.5 rounded border border-sky-800">
                 New Milestone
               </span>
               <h3 className="text-lg font-bold text-white">Schedule Audit Session or Deadline</h3>
@@ -1605,7 +1605,7 @@ export const AuditCalendarView: React.FC<AuditCalendarViewProps> = ({ onNavigate
               {/* Date & Time Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 <div className="space-y-1 col-span-2 sm:col-span-1">
-                  <label className="text-[11px] font-bold text-slate-400">Start Date</label>
+                  <label className="text-xs font-bold text-slate-400">Start Date</label>
                   <input
                     type="date"
                     required
@@ -1615,7 +1615,7 @@ export const AuditCalendarView: React.FC<AuditCalendarViewProps> = ({ onNavigate
                   />
                 </div>
                 <div className="space-y-1 col-span-2 sm:col-span-1">
-                  <label className="text-[11px] font-bold text-slate-400">Start Time</label>
+                  <label className="text-xs font-bold text-slate-400">Start Time</label>
                   <input
                     type="time"
                     required
@@ -1625,7 +1625,7 @@ export const AuditCalendarView: React.FC<AuditCalendarViewProps> = ({ onNavigate
                   />
                 </div>
                 <div className="space-y-1 col-span-2 sm:col-span-1">
-                  <label className="text-[11px] font-bold text-slate-400">End Date</label>
+                  <label className="text-xs font-bold text-slate-400">End Date</label>
                   <input
                     type="date"
                     required
@@ -1635,7 +1635,7 @@ export const AuditCalendarView: React.FC<AuditCalendarViewProps> = ({ onNavigate
                   />
                 </div>
                 <div className="space-y-1 col-span-2 sm:col-span-1">
-                  <label className="text-[11px] font-bold text-slate-400">End Time</label>
+                  <label className="text-xs font-bold text-slate-400">End Time</label>
                   <input
                     type="time"
                     required

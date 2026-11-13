@@ -446,12 +446,12 @@ export const DepartmentAuditChecklistHub: React.FC<Props> = ({
                       </h3>
                       {getScrutinyBadge(dept.leadAuditorScrutinyLevel)}
                     </div>
-                    <p className="text-[11px] text-slate-400 truncate mt-0.5">
+                    <p className="text-xs text-slate-400 truncate mt-0.5">
                       {dept.headRole}
                     </p>
                     
                     {/* Progress Bar & Item count */}
-                    <div className="mt-2.5 flex items-center justify-between text-[10px] text-slate-400">
+                    <div className="mt-2.5 flex items-center justify-between text-xs text-slate-400">
                       <span>{dept.pbcItems.length} PBC Requirements</span>
                       <span className={pct >= 80 ? 'text-emerald-400 font-semibold' : 'text-amber-400 font-semibold'}>
                         {pct}% Ready
@@ -502,9 +502,9 @@ export const DepartmentAuditChecklistHub: React.FC<Props> = ({
 
               {/* Department Readiness Mini Card */}
               <div className="bg-slate-950/80 border border-slate-800 rounded-lg p-3 text-right shrink-0">
-                <div className="text-[11px] text-slate-400 uppercase tracking-wider font-semibold">Department Readiness</div>
+                <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold">Department Readiness</div>
                 <div className="text-2xl font-bold text-indigo-300 mt-0.5">{currentDeptMetrics.score}%</div>
-                <div className="text-[10px] text-slate-400">
+                <div className="text-xs text-slate-400">
                   {currentDeptMetrics.verified + currentDeptMetrics.prepared} of {currentDeptMetrics.total} Items Ready
                 </div>
               </div>
@@ -796,7 +796,7 @@ export const DepartmentAuditChecklistHub: React.FC<Props> = ({
                     <div className="text-emerald-400 font-bold flex items-center gap-1">
                       <CheckCircle2 className="w-3.5 h-3.5" /> Model Exemplary Response:
                     </div>
-                    <p className="text-slate-300 text-[11px] leading-relaxed">
+                    <p className="text-slate-300 text-xs leading-relaxed">
                       "{currentDept.sampleInterviewQA[0].modelAnswer}"
                     </p>
                   </div>
@@ -805,13 +805,13 @@ export const DepartmentAuditChecklistHub: React.FC<Props> = ({
                     <div className="text-rose-400 font-bold flex items-center gap-1">
                       <AlertOctagon className="w-3.5 h-3.5" /> Fatal Trap Answer (Never Say):
                     </div>
-                    <p className="text-slate-300 text-[11px] leading-relaxed">
+                    <p className="text-slate-300 text-xs leading-relaxed">
                       "{currentDept.sampleInterviewQA[0].fatalTrapAnswer}"
                     </p>
                   </div>
                 </div>
 
-                <div className="text-[11px] text-slate-400 flex items-center justify-between pt-1 border-t border-slate-800/60">
+                <div className="text-xs text-slate-400 flex items-center justify-between pt-1 border-t border-slate-800/60">
                   <span>Mandatory Backing Artifact:</span>
                   <span className="font-mono text-indigo-300 font-semibold">
                     {currentDept.sampleInterviewQA[0].backingArtifact}
@@ -902,7 +902,7 @@ export const DepartmentAuditChecklistHub: React.FC<Props> = ({
             <div className="p-4 bg-sky-950/30 border border-sky-500/30 rounded-lg text-center space-y-1">
               <div className="text-xs text-sky-300 font-semibold uppercase tracking-wider">Required Auditor Sample Size</div>
               <div className="text-3xl font-bold text-white">{calculatedSampleSize} Records</div>
-              <p className="text-[11px] text-slate-300 mt-1">
+              <p className="text-xs text-slate-300 mt-1">
                 The lead auditor will select <strong>{calculatedSampleSize} random samples</strong> across the 12-month period to test operating effectiveness without a single deviation.
               </p>
             </div>
@@ -1027,7 +1027,7 @@ export const DepartmentAuditChecklistHub: React.FC<Props> = ({
             </div>
 
             <div className="space-y-2">
-              <div className="font-bold text-white uppercase tracking-wider text-[11px]">
+              <div className="font-bold text-white uppercase tracking-wider text-xs">
                 1. Scrutiny Level & Mandated Standards:
               </div>
               <p className="text-slate-300">
@@ -1036,7 +1036,7 @@ export const DepartmentAuditChecklistHub: React.FC<Props> = ({
             </div>
 
             <div className="space-y-2">
-              <div className="font-bold text-white uppercase tracking-wider text-[11px]">
+              <div className="font-bold text-white uppercase tracking-wider text-xs">
                 2. Mandatory Screens to Have Ready (Live Walkthrough):
               </div>
               <ul className="list-disc pl-5 space-y-1 text-slate-300">
@@ -1047,7 +1047,7 @@ export const DepartmentAuditChecklistHub: React.FC<Props> = ({
             </div>
 
             <div className="space-y-2">
-              <div className="font-bold text-white uppercase tracking-wider text-[11px]">
+              <div className="font-bold text-white uppercase tracking-wider text-xs">
                 3. Provided-By-Client (PBC) Documents on File:
               </div>
               <div className="space-y-1.5">
@@ -1055,7 +1055,7 @@ export const DepartmentAuditChecklistHub: React.FC<Props> = ({
                   <div key={i} className="p-2 bg-slate-950 rounded border border-slate-800 flex justify-between items-center">
                     <div>
                       <strong className="text-white">{p.code}: {p.title}</strong>
-                      <div className="text-slate-400 text-[10px]">{p.requiredFormat} | Sample: {p.minimumSampleSize}</div>
+                      <div className="text-slate-400 text-xs">{p.requiredFormat} | Sample: {p.minimumSampleSize}</div>
                     </div>
                     {getStatusBadge(itemStatuses[p.id] || p.defaultStatus)}
                   </div>
@@ -1064,7 +1064,7 @@ export const DepartmentAuditChecklistHub: React.FC<Props> = ({
             </div>
 
             <div className="space-y-2">
-              <div className="font-bold text-rose-300 uppercase tracking-wider text-[11px]">
+              <div className="font-bold text-rose-300 uppercase tracking-wider text-xs">
                 4. Audit Traps & What NOT to Say:
               </div>
               <ul className="list-disc pl-5 space-y-1 text-rose-200">

@@ -43,7 +43,7 @@ export const EnterpriseRiskCommandCenter: React.FC<EnterpriseRiskCommandCenterPr
             <span className="text-2xl font-bold text-white font-mono">{summary.totalActiveRisks}</span>
             <span className="text-xs text-rose-400 font-medium">({summary.criticalRisksCount} Critical)</span>
           </div>
-          <div className="text-[11px] text-slate-500 mt-1">ISO 31000 & 27005 Grounded</div>
+          <div className="text-xs text-slate-500 mt-1">ISO 31000 & 27005 Grounded</div>
         </div>
 
         <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-4 flex flex-col justify-between">
@@ -59,7 +59,7 @@ export const EnterpriseRiskCommandCenter: React.FC<EnterpriseRiskCommandCenterPr
           </div>
           <button
             onClick={() => onNavigateTab('appetite')}
-            className="text-[11px] text-indigo-400 hover:text-indigo-300 flex items-center gap-1 mt-1 text-left"
+            className="text-xs text-indigo-400 hover:text-indigo-300 flex items-center gap-1 mt-1 text-left"
           >
             Review Appetite Queue <ChevronRight className="w-3 h-3" />
           </button>
@@ -74,7 +74,7 @@ export const EnterpriseRiskCommandCenter: React.FC<EnterpriseRiskCommandCenterPr
             <span className="text-2xl font-bold text-orange-400 font-mono">{summary.increasingVelocityCount}</span>
             <span className="text-xs text-slate-400">Increasing</span>
           </div>
-          <div className="text-[11px] text-slate-500 mt-1">Event-Driven Telemetry</div>
+          <div className="text-xs text-slate-500 mt-1">Event-Driven Telemetry</div>
         </div>
 
         <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-4 flex flex-col justify-between">
@@ -86,7 +86,7 @@ export const EnterpriseRiskCommandCenter: React.FC<EnterpriseRiskCommandCenterPr
             <span className="text-2xl font-bold text-emerald-400 font-mono">{summary.averageControlEffectivenessPercent}%</span>
             <span className="text-xs text-slate-400">Validated</span>
           </div>
-          <div className="text-[11px] text-slate-500 mt-1">Evidence & Automated Checks</div>
+          <div className="text-xs text-slate-500 mt-1">Evidence & Automated Checks</div>
         </div>
 
         <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-4 flex flex-col justify-between">
@@ -102,7 +102,7 @@ export const EnterpriseRiskCommandCenter: React.FC<EnterpriseRiskCommandCenterPr
           </div>
           <button
             onClick={() => onNavigateTab('quantitative')}
-            className="text-[11px] text-indigo-400 hover:text-indigo-300 flex items-center gap-1 mt-1 text-left"
+            className="text-xs text-indigo-400 hover:text-indigo-300 flex items-center gap-1 mt-1 text-left"
           >
             FAIR Loss Simulator <ChevronRight className="w-3 h-3" />
           </button>
@@ -119,7 +119,7 @@ export const EnterpriseRiskCommandCenter: React.FC<EnterpriseRiskCommandCenterPr
             </span>
             <span className="text-xs text-slate-400">USD (SLE)</span>
           </div>
-          <div className="text-[11px] text-slate-500 mt-1">90% Statistical Confidence</div>
+          <div className="text-xs text-slate-500 mt-1">90% Statistical Confidence</div>
         </div>
       </div>
 
@@ -172,7 +172,7 @@ export const EnterpriseRiskCommandCenter: React.FC<EnterpriseRiskCommandCenterPr
                           {risk.category}
                         </span>
                         {isBreach && (
-                          <span className="text-[11px] font-bold text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded border border-rose-500/30 flex items-center gap-1">
+                          <span className="text-xs font-bold text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded border border-rose-500/30 flex items-center gap-1">
                             <AlertTriangle className="w-3 h-3" /> APPETITE BREACH
                           </span>
                         )}
@@ -190,7 +190,7 @@ export const EnterpriseRiskCommandCenter: React.FC<EnterpriseRiskCommandCenterPr
                       <div className={`px-2.5 py-1 rounded-lg border font-mono font-bold text-xs ${severityColor}`}>
                         Residual: {risk.residualRiskScore}/25 ({risk.residualLevel})
                       </div>
-                      <span className="text-[11px] text-slate-500 mt-1">Inherent: {risk.inherentRiskScore}/25</span>
+                      <span className="text-xs text-slate-500 mt-1">Inherent: {risk.inherentRiskScore}/25</span>
                     </div>
                   </div>
 
@@ -255,7 +255,7 @@ export const EnterpriseRiskCommandCenter: React.FC<EnterpriseRiskCommandCenterPr
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-white line-clamp-1">{svc.serviceName}</span>
                     <span
-                      className={`text-[10px] font-bold px-2 py-0.5 rounded border font-mono ${
+                      className={`text-xs font-bold px-2 py-0.5 rounded border font-mono ${
                         svc.criticality === 'TIER_1_MISSION_CRITICAL'
                           ? 'bg-rose-500/10 border-rose-500/30 text-rose-400'
                           : 'bg-indigo-500/10 border-indigo-500/30 text-indigo-400'

@@ -1,0 +1,14 @@
+{
+ "control_library": {
+  "perf": 31,
+  "a11y": 84,
+  "bp": 0,
+  "FCP": "1.4 s",
+  "LCP": "29.1 s",
+  "TBT": "8,300 ms",
+  "CLS": "0.004",
+  "TTI": "29.1 s",
+  "unusedJS": "Est savings of 5,709 KiB",
+  "totalBytes": "Total size was 5,375 KiB"
+ }
+}

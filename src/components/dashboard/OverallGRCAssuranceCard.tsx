@@ -363,7 +363,7 @@ export const OverallGRCAssuranceCard: React.FC<OverallGRCAssuranceCardProps> = (
                   {overallScore.toFixed(1)}%
                 </div>
                 <span
-                  className={`inline-flex items-center space-x-0.5 px-1.5 py-0.5 rounded font-mono text-[11px] font-bold border leading-none shrink-0 ${
+                  className={`inline-flex items-center space-x-0.5 px-1.5 py-0.5 rounded font-mono text-xs font-bold border leading-none shrink-0 ${
                     isLight
                       ? 'text-emerald-800 bg-emerald-50 border-emerald-300 shadow-2xs'
                       : 'text-emerald-300 bg-emerald-950/70 border-emerald-500/40'
@@ -427,14 +427,14 @@ export const OverallGRCAssuranceCard: React.FC<OverallGRCAssuranceCardProps> = (
           <div className="mt-3.5 sm:mt-4 space-y-2.5">
             <div className="flex items-center justify-between">
               <span
-                className={`text-[10px] font-bold uppercase tracking-wider ${
+                className={`text-xs font-bold uppercase tracking-wider ${
                   isLight ? 'text-slate-700' : 'text-slate-400'
                 }`}
               >
                 Key Assurance Drivers & Operational Indicators (8 Metrics)
               </span>
               <span
-                className={`text-[10px] font-mono ${
+                className={`text-xs font-mono ${
                   isLight ? 'text-indigo-700 bg-indigo-50/80 border border-indigo-200/80 px-2 py-0.5 rounded-md font-bold shadow-2xs' : 'text-slate-400'
                 }`}
               >
@@ -507,7 +507,7 @@ export const OverallGRCAssuranceCard: React.FC<OverallGRCAssuranceCardProps> = (
                 </span>
               </div>
               <span
-                className={`text-[9.5px] font-mono px-2 py-0.5 rounded-md font-bold border ${
+                className={`text-xs font-mono px-2 py-0.5 rounded-md font-bold border ${
                   isLight
                     ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
                     : 'bg-emerald-950/80 text-emerald-300 border-emerald-500/50'
@@ -517,7 +517,7 @@ export const OverallGRCAssuranceCard: React.FC<OverallGRCAssuranceCardProps> = (
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-2 mt-1.5 font-mono text-[11px]">
+            <div className="grid grid-cols-2 gap-2 mt-1.5 font-mono text-xs">
               <div
                 className={`p-1.5 rounded-lg border ${
                   isLight
@@ -526,7 +526,7 @@ export const OverallGRCAssuranceCard: React.FC<OverallGRCAssuranceCardProps> = (
                 }`}
               >
                 <span
-                  className={`text-[9.5px] block font-sans ${
+                  className={`text-xs block font-sans ${
                     isLight ? 'text-slate-500' : 'text-slate-400'
                   }`}
                 >
@@ -549,7 +549,7 @@ export const OverallGRCAssuranceCard: React.FC<OverallGRCAssuranceCardProps> = (
                 }`}
               >
                 <span
-                  className={`text-[9.5px] block font-sans ${
+                  className={`text-xs block font-sans ${
                     isLight ? 'text-slate-500' : 'text-slate-400'
                   }`}
                 >
@@ -565,7 +565,7 @@ export const OverallGRCAssuranceCard: React.FC<OverallGRCAssuranceCardProps> = (
               </div>
             </div>
 
-            <div className="mt-1.5 text-[10.5px] leading-relaxed flex items-start space-x-1.5">
+            <div className="mt-1.5 text-xs leading-relaxed flex items-start space-x-1.5">
               <CheckCircle2
                 className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${
                   isLight ? 'text-emerald-600' : 'text-emerald-400'
@@ -580,7 +580,7 @@ export const OverallGRCAssuranceCard: React.FC<OverallGRCAssuranceCardProps> = (
 
         {/* Footer / Context Line */}
         <div
-          className={`pt-2.5 mt-2.5 border-t flex items-center justify-between text-[11px] ${
+          className={`pt-2.5 mt-2.5 border-t flex items-center justify-between text-xs ${
             isLight
               ? 'border-slate-200 text-slate-500'
               : 'border-slate-800 text-slate-400'
@@ -806,7 +806,7 @@ export const OverallGRCAssuranceCard: React.FC<OverallGRCAssuranceCardProps> = (
                       </td>
                       <td className="p-2.5 text-right">
                         <span
-                          className={`px-1.5 py-0.5 rounded text-[10px] font-bold border ${
+                          className={`px-1.5 py-0.5 rounded text-xs font-bold border ${
                             isLight
                               ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
                               : 'bg-emerald-950/80 text-emerald-300 border-emerald-500/50'
@@ -850,7 +850,7 @@ export const OverallGRCAssuranceCard: React.FC<OverallGRCAssuranceCardProps> = (
                       </td>
                       <td className="p-2.5 text-right">
                         <span
-                          className={`px-1.5 py-0.5 rounded text-[10px] font-bold border ${
+                          className={`px-1.5 py-0.5 rounded text-xs font-bold border ${
                             isLight
                               ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
                               : 'bg-emerald-950/80 text-emerald-300 border-emerald-500/50'
@@ -894,7 +894,7 @@ export const OverallGRCAssuranceCard: React.FC<OverallGRCAssuranceCardProps> = (
                       </td>
                       <td className="p-2.5 text-right">
                         <span
-                          className={`px-1.5 py-0.5 rounded text-[10px] font-bold border ${
+                          className={`px-1.5 py-0.5 rounded text-xs font-bold border ${
                             isLight
                               ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
                               : 'bg-emerald-950/80 text-emerald-300 border-emerald-500/50'
@@ -938,7 +938,7 @@ export const OverallGRCAssuranceCard: React.FC<OverallGRCAssuranceCardProps> = (
                       </td>
                       <td className="p-2.5 text-right">
                         <span
-                          className={`px-1.5 py-0.5 rounded text-[10px] font-bold border ${
+                          className={`px-1.5 py-0.5 rounded text-xs font-bold border ${
                             isLight
                               ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
                               : 'bg-emerald-950/80 text-emerald-300 border-emerald-500/50'
@@ -982,7 +982,7 @@ export const OverallGRCAssuranceCard: React.FC<OverallGRCAssuranceCardProps> = (
                       </td>
                       <td className="p-2.5 text-right">
                         <span
-                          className={`px-1.5 py-0.5 rounded text-[10px] font-bold border ${
+                          className={`px-1.5 py-0.5 rounded text-xs font-bold border ${
                             isLight
                               ? 'bg-amber-50 text-amber-900 border-amber-300'
                               : 'bg-amber-950/80 text-amber-300 border-amber-500/50'
@@ -1023,7 +1023,7 @@ export const OverallGRCAssuranceCard: React.FC<OverallGRCAssuranceCardProps> = (
                 >
                   The organization does not claim to be &quot;Auditor Ready&quot; simply because the high-level assurance score is 96.4%. Instead, <strong>Audit Readiness</strong> is evaluated as a distinct, measurable gatekeeper indicator.
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 font-mono text-[11px]">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 font-mono text-xs">
                   <div
                     className={`p-2.5 rounded-lg border shadow-2xs ${
                       isLight

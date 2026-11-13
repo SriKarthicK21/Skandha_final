@@ -122,12 +122,12 @@ export const ExecutiveComplianceHealthStrip: React.FC<ExecutiveComplianceHealthS
       {isDemoMode && (
         <div className="bg-amber-500/20 border-b border-amber-500/30 px-4 py-2 text-xs font-mono font-bold text-amber-300 flex items-center justify-between">
           <div className="flex items-center space-x-2">
-            <span className="px-2 py-0.5 rounded bg-amber-500 text-black text-[10px] font-black uppercase tracking-wider">
+            <span className="px-2 py-0.5 rounded bg-amber-500 text-black text-xs font-black uppercase tracking-wider">
               DEMO DATA MODE
             </span>
             <span>SIMULATED ENVIRONMENT FOR EVALUATION — NOT PRODUCTION TELEMETRY</span>
           </div>
-          <span className="text-[11px] underline cursor-pointer" onClick={() => onNavigateModule('super_admin_portfolio')}>
+          <span className="text-xs underline cursor-pointer" onClick={() => onNavigateModule('super_admin_portfolio')}>
             Switch to Active Production Tenant
           </span>
         </div>
@@ -145,10 +145,10 @@ export const ExecutiveComplianceHealthStrip: React.FC<ExecutiveComplianceHealthS
               <div className="flex items-center space-x-2">
                 <h2 className="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white flex items-center gap-1.5">
                   <span>Executive Compliance Health</span>
-                  <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-bold">
+                  <span className="text-xs font-mono uppercase px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-bold">
                     Primary Layer
                   </span>
-                  <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/20 font-bold">
+                  <span className="text-xs font-mono uppercase px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/20 font-bold">
                     [CALCULATED]
                   </span>
                 </h2>
@@ -170,7 +170,7 @@ export const ExecutiveComplianceHealthStrip: React.FC<ExecutiveComplianceHealthS
 
           {/* Quick Actions & Reporting Period */}
           <div className="flex items-center space-x-2 flex-wrap sm:flex-nowrap">
-            <span className="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-semibold">
+            <span className="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-semibold">
               Period: {timeRange}
             </span>
             <button
@@ -206,10 +206,10 @@ export const ExecutiveComplianceHealthStrip: React.FC<ExecutiveComplianceHealthS
             }`}
           >
             <div className="flex items-center justify-between pb-1">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold truncate">
+              <span className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold truncate">
                 ISO 27001 Compliance Health
               </span>
-              <span className="px-1.5 py-0.5 rounded text-[10px] font-bold font-mono bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
+              <span className="px-1.5 py-0.5 rounded text-xs font-bold font-mono bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
                 Grade A
               </span>
             </div>
@@ -224,7 +224,7 @@ export const ExecutiveComplianceHealthStrip: React.FC<ExecutiveComplianceHealthS
               </span>
             </div>
 
-            <div className="pt-1.5 border-t border-slate-200/80 dark:border-slate-800 text-[10px] font-mono text-slate-400">
+            <div className="pt-1.5 border-t border-slate-200/80 dark:border-slate-800 text-xs font-mono text-slate-400">
               <p className="truncate">
                 {totalControls} Controls: <strong className="text-emerald-400">{verifiedControls} Verified</strong>, <strong className="text-amber-400">{remediatingControls} Remediating</strong>, <strong className="text-rose-400">{failedControls} Failed</strong>
               </p>
@@ -246,10 +246,10 @@ export const ExecutiveComplianceHealthStrip: React.FC<ExecutiveComplianceHealthS
             }`}
           >
             <div className="flex items-center justify-between pb-1.5">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold">
+              <span className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold">
                 Controls Operating
               </span>
-              <span className="text-[10px] font-mono text-slate-400">
+              <span className="text-xs font-mono text-slate-400">
                 {verifiedControls}/{totalControls} tested
               </span>
             </div>
@@ -263,7 +263,7 @@ export const ExecutiveComplianceHealthStrip: React.FC<ExecutiveComplianceHealthS
               </span>
             </div>
 
-            <div className="flex items-center justify-between pt-1 border-t border-slate-200/80 dark:border-slate-800 text-[11px] font-mono">
+            <div className="flex items-center justify-between pt-1 border-t border-slate-200/80 dark:border-slate-800 text-xs font-mono">
               <span className="text-amber-500 font-semibold">{remediatingControls} In Remediation</span>
               <span className="text-slate-400 font-medium">{pendingEvidenceControls} Pending Evd</span>
             </div>
@@ -279,10 +279,10 @@ export const ExecutiveComplianceHealthStrip: React.FC<ExecutiveComplianceHealthS
             }`}
           >
             <div className="flex items-center justify-between pb-1.5">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold">
+              <span className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold">
                 Evidence Vault
               </span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/30 flex items-center space-x-1">
+              <span className="px-2 py-0.5 rounded text-xs font-bold font-mono bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/30 flex items-center space-x-1">
                 <Lock className="w-2.5 h-2.5" />
                 <span>SHA-256 Valid</span>
               </span>
@@ -297,7 +297,7 @@ export const ExecutiveComplianceHealthStrip: React.FC<ExecutiveComplianceHealthS
               </span>
             </div>
 
-            <div className="flex items-center justify-between pt-1 border-t border-slate-200/80 dark:border-slate-800 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+            <div className="flex items-center justify-between pt-1 border-t border-slate-200/80 dark:border-slate-800 text-xs font-mono text-slate-500 dark:text-slate-400">
               <span>1,284 Verified Files</span>
               <span className="text-emerald-500 font-semibold">100% Tamper Proof</span>
             </div>
@@ -313,10 +313,10 @@ export const ExecutiveComplianceHealthStrip: React.FC<ExecutiveComplianceHealthS
             }`}
           >
             <div className="flex items-center justify-between pb-1.5">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold">
+              <span className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold">
                 Residual Risk Posture
               </span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
+              <span className="px-2 py-0.5 rounded text-xs font-bold font-mono bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
                 In Appetite
               </span>
             </div>
@@ -330,7 +330,7 @@ export const ExecutiveComplianceHealthStrip: React.FC<ExecutiveComplianceHealthS
               </span>
             </div>
 
-            <div className="flex items-center justify-between pt-1 border-t border-slate-200/80 dark:border-slate-800 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+            <div className="flex items-center justify-between pt-1 border-t border-slate-200/80 dark:border-slate-800 text-xs font-mono text-slate-500 dark:text-slate-400">
               <span>58% Risk Reduction</span>
               <span className="text-indigo-600 dark:text-indigo-400 font-semibold">Board Ratified</span>
             </div>
@@ -346,7 +346,7 @@ export const ExecutiveComplianceHealthStrip: React.FC<ExecutiveComplianceHealthS
                 Management Attention Required (3 Pending Action Items)
               </h3>
             </div>
-            <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">
               Next scheduled external audit walkthrough: <strong className="text-slate-700 dark:text-slate-200">14 days</strong>
             </span>
           </div>
@@ -364,7 +364,7 @@ export const ExecutiveComplianceHealthStrip: React.FC<ExecutiveComplianceHealthS
               >
                 <div className="flex items-center space-x-2 min-w-0 pr-2">
                   <span
-                    className={`px-1.5 py-0.5 rounded text-[9px] font-mono font-black uppercase shrink-0 ${
+                    className={`px-1.5 py-0.5 rounded text-xs font-mono font-black uppercase shrink-0 ${
                       item.urgency === 'CRITICAL'
                         ? 'bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/30'
                         : item.urgency === 'HIGH'
@@ -374,9 +374,9 @@ export const ExecutiveComplianceHealthStrip: React.FC<ExecutiveComplianceHealthS
                   >
                     {item.urgency}
                   </span>
-                  <span className="truncate font-medium text-[11px]">{item.title}</span>
+                  <span className="truncate font-medium text-xs">{item.title}</span>
                 </div>
-                <span className="text-[10px] font-mono shrink-0 text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                <span className="text-xs font-mono shrink-0 text-slate-500 dark:text-slate-400 whitespace-nowrap">
                   Due {item.due}
                 </span>
               </div>

@@ -379,7 +379,7 @@ export const EvidenceChecklistModule: React.FC = () => {
           >
             <ShieldCheck className="w-4 h-4 text-emerald-300" />
             <span>External Auditor Checklist (All 20+ Depts)</span>
-            <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-emerald-400/20 text-emerald-200 font-mono">
+            <span className="px-1.5 py-0.5 rounded-full text-xs bg-emerald-400/20 text-emerald-200 font-mono">
               Big 4 Ready
             </span>
           </button>
@@ -395,7 +395,7 @@ export const EvidenceChecklistModule: React.FC = () => {
           >
             <Building2 className="w-4 h-4" />
             <span>Department Evidence Cards</span>
-            <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-sky-400/20 text-sky-200">
+            <span className="px-1.5 py-0.5 rounded-full text-xs bg-sky-400/20 text-sky-200">
               8 Core
             </span>
           </button>
@@ -411,7 +411,7 @@ export const EvidenceChecklistModule: React.FC = () => {
           >
             <Layers className="w-4 h-4" />
             <span>Framework Clauses</span>
-            <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-purple-400/20 text-purple-200">
+            <span className="px-1.5 py-0.5 rounded-full text-xs bg-purple-400/20 text-purple-200">
               ISO / MAS
             </span>
           </button>
@@ -430,7 +430,7 @@ export const EvidenceChecklistModule: React.FC = () => {
           >
             <FileText className="w-4 h-4" />
             <span>Chief Implementer Lens</span>
-            <span className="hidden sm:inline text-[10px] opacity-75 font-normal">(Prep & Packaging)</span>
+            <span className="hidden sm:inline text-xs opacity-75 font-normal">(Prep & Packaging)</span>
           </button>
 
           <button
@@ -444,7 +444,7 @@ export const EvidenceChecklistModule: React.FC = () => {
           >
             <ShieldCheck className="w-4 h-4" />
             <span>Chief Lead Auditor Lens</span>
-            <span className="hidden sm:inline text-[10px] opacity-75 font-normal">(Testing & Scrutiny)</span>
+            <span className="hidden sm:inline text-xs opacity-75 font-normal">(Testing & Scrutiny)</span>
           </button>
         </div>
       </div>
@@ -480,7 +480,7 @@ export const EvidenceChecklistModule: React.FC = () => {
                     <div className={`p-2.5 rounded-xl border ${dept.accentBg} ${dept.color}`}>
                       {renderDeptIcon(dept.iconName, 'w-5 h-5')}
                     </div>
-                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${dept.badgeColor}`}>
+                    <span className={`px-2 py-0.5 rounded-full text-xs font-bold border ${dept.badgeColor}`}>
                       {readiness}% Ready
                     </span>
                   </div>
@@ -503,7 +503,7 @@ export const EvidenceChecklistModule: React.FC = () => {
                         style={{ width: `${readiness}%` }}
                       />
                     </div>
-                    <div className="flex items-center justify-between text-[10px] text-slate-400">
+                    <div className="flex items-center justify-between text-xs text-slate-400">
                       <span>{stats.prepared + stats.verified}/{stats.total} Artifacts</span>
                       <span>{stats.missing > 0 ? `${stats.missing} Missing` : 'All Set'}</span>
                     </div>
@@ -511,10 +511,10 @@ export const EvidenceChecklistModule: React.FC = () => {
 
                   {/* Quick Action Button */}
                   <div className="mt-3 pt-3 border-t border-slate-800/60 flex items-center justify-between text-xs">
-                    <span className="text-[11px] font-medium text-slate-400">
+                    <span className="text-xs font-medium text-slate-400">
                       Est. {Math.round(stats.prepTimeHours)}h prep
                     </span>
-                    <span className={`text-[11px] font-semibold flex items-center gap-1 ${dept.color}`}>
+                    <span className={`text-xs font-semibold flex items-center gap-1 ${dept.color}`}>
                       {isSelected ? 'Viewing Package' : 'Open Package'}
                       <ChevronRight className="w-3 h-3" />
                     </span>
@@ -585,7 +585,7 @@ export const EvidenceChecklistModule: React.FC = () => {
               {/* Department Focus & Key Auditor Scrutiny Areas Banner */}
               <div className="mt-4 pt-4 border-t border-slate-800/80 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                 <div className="space-y-1.5">
-                  <span className="text-[11px] font-bold text-sky-400 uppercase tracking-wider flex items-center gap-1.5">
+                  <span className="text-xs font-bold text-sky-400 uppercase tracking-wider flex items-center gap-1.5">
                     <CheckSquare className="w-3.5 h-3.5" /> Core Implementation Deliverables
                   </span>
                   <ul className="space-y-1 text-slate-300">
@@ -599,7 +599,7 @@ export const EvidenceChecklistModule: React.FC = () => {
                 </div>
 
                 <div className="space-y-1.5">
-                  <span className="text-[11px] font-bold text-rose-400 uppercase tracking-wider flex items-center gap-1.5">
+                  <span className="text-xs font-bold text-rose-400 uppercase tracking-wider flex items-center gap-1.5">
                     <AlertTriangle className="w-3.5 h-3.5" /> Lead Auditor Live Demonstration Requests
                   </span>
                   <ul className="space-y-1 text-slate-300">
@@ -739,15 +739,15 @@ export const EvidenceChecklistModule: React.FC = () => {
                 {/* Header Row: Framework Badge + Clause + Priority + Status Dropdown */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800/60">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-slate-800 text-slate-200 border border-slate-700">
+                    <span className="px-2.5 py-0.5 rounded-md text-xs font-bold bg-slate-800 text-slate-200 border border-slate-700">
                       {item.framework}
                     </span>
-                    <span className="px-2 py-0.5 rounded-md text-[11px] font-mono text-sky-300 bg-sky-950/50 border border-sky-800/50">
+                    <span className="px-2 py-0.5 rounded-md text-xs font-mono text-sky-300 bg-sky-950/50 border border-sky-800/50">
                       {item.clauseOrControl}
                     </span>
                     <span className="text-xs text-slate-400">• {item.category}</span>
                     {dept && (
-                      <span className={`px-2 py-0.5 rounded-md text-[10px] font-medium border ${dept.badgeColor}`}>
+                      <span className={`px-2 py-0.5 rounded-md text-xs font-medium border ${dept.badgeColor}`}>
                         {dept.shortName}
                       </span>
                     )}
@@ -814,7 +814,7 @@ export const EvidenceChecklistModule: React.FC = () => {
                           <FileText className="w-4 h-4 text-sky-400" />
                           Implementer Packaging Directive
                         </span>
-                        <span className="text-[11px] text-slate-400 font-medium">
+                        <span className="text-xs text-slate-400 font-medium">
                           Cadence: <strong className="text-slate-300">{item.implementerGuide.collectionCadence}</strong> | Format: <strong className="text-slate-300">{item.implementerGuide.recommendedFormat}</strong>
                         </span>
                       </div>
@@ -826,19 +826,19 @@ export const EvidenceChecklistModule: React.FC = () => {
                       {/* Mandatory Sections & Packaging Tip */}
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-slate-900 text-xs">
                         <div>
-                          <span className="text-[11px] font-semibold text-slate-400 block mb-1">
+                          <span className="text-xs font-semibold text-slate-400 block mb-1">
                             Compulsory Clauses / Sections to Include:
                           </span>
                           <div className="flex flex-wrap gap-1.5">
                             {item.implementerGuide.mandatorySections.map((sec, sIdx) => (
-                              <span key={sIdx} className="px-2 py-0.5 rounded-md bg-slate-900 text-slate-300 text-[10px] border border-slate-800">
+                              <span key={sIdx} className="px-2 py-0.5 rounded-md bg-slate-900 text-slate-300 text-xs border border-slate-800">
                                 {sec}
                               </span>
                             ))}
                           </div>
                         </div>
 
-                        <div className="p-2.5 rounded-lg bg-sky-950/30 border border-sky-900/40 text-[11px] text-sky-300">
+                        <div className="p-2.5 rounded-lg bg-sky-950/30 border border-sky-900/40 text-xs text-sky-300">
                           <strong className="block text-sky-200 mb-0.5">Packaging Tip:</strong>
                           {item.implementerGuide.packagingTip}
                         </div>
@@ -852,7 +852,7 @@ export const EvidenceChecklistModule: React.FC = () => {
                           <ShieldCheck className="w-4 h-4 text-purple-400" />
                           Auditor Inspection Protocol ({item.auditorGuide.auditStage})
                         </span>
-                        <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-purple-950/60 text-purple-300 border border-purple-800/40">
+                        <span className="text-xs font-mono px-2 py-0.5 rounded bg-purple-950/60 text-purple-300 border border-purple-800/40">
                           Testing Method: {item.auditorGuide.testingMethod}
                         </span>
                       </div>
@@ -864,7 +864,7 @@ export const EvidenceChecklistModule: React.FC = () => {
                       {/* Sample Size & Non-Conformity Red Flags */}
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-slate-900 text-xs">
                         <div>
-                          <span className="text-[11px] font-semibold text-slate-400 block mb-1">
+                          <span className="text-xs font-semibold text-slate-400 block mb-1">
                             ISO 19011 Sample Size Expectation:
                           </span>
                           <span className="text-xs text-purple-300 font-medium">
@@ -872,7 +872,7 @@ export const EvidenceChecklistModule: React.FC = () => {
                           </span>
                         </div>
 
-                        <div className="p-2.5 rounded-lg bg-rose-950/30 border border-rose-900/40 text-[11px] text-rose-300">
+                        <div className="p-2.5 rounded-lg bg-rose-950/30 border border-rose-900/40 text-xs text-rose-300">
                           <strong className="block text-rose-200 mb-0.5">
                             Non-Conformity Trigger ({item.auditorGuide.classificationIfMissing}):
                           </strong>
@@ -940,14 +940,14 @@ export const EvidenceChecklistModule: React.FC = () => {
                   {selectedItem.implementerGuide.whatToPrepare}
                 </p>
                 <div className="space-y-1.5 text-xs">
-                  <strong className="text-sky-300 block text-[11px]">Compulsory Sections:</strong>
-                  <ul className="list-disc list-inside text-slate-300 space-y-0.5 text-[11px]">
+                  <strong className="text-sky-300 block text-xs">Compulsory Sections:</strong>
+                  <ul className="list-disc list-inside text-slate-300 space-y-0.5 text-xs">
                     {selectedItem.implementerGuide.mandatorySections.map((sec, i) => (
                       <li key={i}>{sec}</li>
                     ))}
                   </ul>
                 </div>
-                <div className="p-2.5 rounded-lg bg-sky-950/50 border border-sky-900/50 text-[11px] text-sky-300">
+                <div className="p-2.5 rounded-lg bg-sky-950/50 border border-sky-900/50 text-xs text-sky-300">
                   <strong>Common Trap to Avoid:</strong> {selectedItem.implementerGuide.commonMistakesToAvoid}
                 </div>
               </div>
@@ -961,8 +961,8 @@ export const EvidenceChecklistModule: React.FC = () => {
                   {selectedItem.auditorGuide.auditorExpectations}
                 </p>
                 <div className="space-y-1.5 text-xs">
-                  <strong className="text-purple-300 block text-[11px]">Mandatory Interview Questions:</strong>
-                  <ul className="space-y-1 text-slate-300 text-[11px]">
+                  <strong className="text-purple-300 block text-xs">Mandatory Interview Questions:</strong>
+                  <ul className="space-y-1 text-slate-300 text-xs">
                     {selectedItem.auditorGuide.auditInterviewQuestions.map((q, i) => (
                       <li key={i} className="flex items-start gap-1.5">
                         <span className="text-purple-400">?</span>
@@ -971,7 +971,7 @@ export const EvidenceChecklistModule: React.FC = () => {
                     ))}
                   </ul>
                 </div>
-                <div className="p-2.5 rounded-lg bg-rose-950/50 border border-rose-900/50 text-[11px] text-rose-300">
+                <div className="p-2.5 rounded-lg bg-rose-950/50 border border-rose-900/50 text-xs text-rose-300">
                   <strong>Non-Conformity Trigger:</strong> {selectedItem.auditorGuide.redFlagsAndNCReasons}
                 </div>
               </div>
@@ -1209,7 +1209,7 @@ export const EvidenceChecklistModule: React.FC = () => {
                     <p className="text-slate-300 leading-relaxed">
                       {currentQA.modelAnswer}
                     </p>
-                    <div className="pt-2 text-[11px] text-emerald-400">
+                    <div className="pt-2 text-xs text-emerald-400">
                       <strong>Required Supporting Artifact:</strong> {currentQA.requiredArtifacts}
                     </div>
                   </div>
@@ -1221,7 +1221,7 @@ export const EvidenceChecklistModule: React.FC = () => {
                     <p className="text-rose-200 leading-relaxed">
                       "{currentQA.auditTrapAnswer}"
                     </p>
-                    <div className="pt-2 text-[11px] text-rose-400">
+                    <div className="pt-2 text-xs text-rose-400">
                       <strong>Why It Fails:</strong> Demonstrates lack of automated enforcement or absence of segregation of duties.
                     </div>
                   </div>
@@ -1331,23 +1331,23 @@ export const EvidenceChecklistModule: React.FC = () => {
 
               {/* Result Box */}
               <div className="p-4 rounded-xl bg-sky-950/40 border border-sky-800/60 text-center space-y-1">
-                <span className="text-[11px] font-bold text-sky-400 uppercase tracking-wider">
+                <span className="text-xs font-bold text-sky-400 uppercase tracking-wider">
                   Mandatory Lead Auditor Sample Size:
                 </span>
                 <div className="text-2xl font-black text-white font-mono">
                   {calculatedSampleSize}
                 </div>
-                <p className="text-[11px] text-slate-300 pt-1">
+                <p className="text-xs text-slate-300 pt-1">
                   Based on ISO 19011:2018 sampling rules for population size of <strong>{populationCount}</strong>
                 </p>
               </div>
 
               {/* Reference Table */}
               <div className="space-y-2 pt-2 border-t border-slate-800">
-                <span className="font-semibold text-slate-400 block text-[11px]">
+                <span className="font-semibold text-slate-400 block text-xs">
                   Standard ISO 19011 Population Tier Matrix:
                 </span>
-                <div className="space-y-1 max-h-40 overflow-y-auto text-[11px]">
+                <div className="space-y-1 max-h-40 overflow-y-auto text-xs">
                   {ISO19011_SAMPLE_SIZE_GUIDELINES.map((guide, idx) => (
                     <div key={idx} className="flex items-center justify-between p-2 rounded-lg bg-slate-950 border border-slate-800/60">
                       <span className="text-slate-300">{guide.populationMin} - {guide.populationMax > 100000 ? '100,000+' : guide.populationMax} items</span>

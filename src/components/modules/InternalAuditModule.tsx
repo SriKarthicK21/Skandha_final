@@ -148,7 +148,7 @@ export const InternalAuditModule: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center space-x-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800">
+              <span className="text-xs font-bold uppercase tracking-wider text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800">
                 Internal Audit Program (Clause 9.2)
               </span>
               <span className="text-xs text-slate-400">Target Standard: ISO/IEC 27001:2022</span>
@@ -242,9 +242,9 @@ export const InternalAuditModule: React.FC = () => {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between">
               <div>
-                <div className="text-[11px] text-slate-400 font-medium">Audit Universe Scope</div>
+                <div className="text-xs text-slate-400 font-medium">Audit Universe Scope</div>
                 <div className="text-xl font-bold font-mono text-white mt-1">100% Covered</div>
-                <div className="text-[10px] text-emerald-400 mt-0.5">Clauses 4-10 & Annex A</div>
+                <div className="text-xs text-emerald-400 mt-0.5">Clauses 4-10 & Annex A</div>
               </div>
               <div className="w-10 h-10 rounded-xl bg-sky-950/60 border border-sky-800/60 flex items-center justify-center text-sky-400">
                 <ShieldCheck className="w-5 h-5" />
@@ -253,11 +253,11 @@ export const InternalAuditModule: React.FC = () => {
 
             <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between">
               <div>
-                <div className="text-[11px] text-slate-400 font-medium">Open Non-Conformities</div>
+                <div className="text-xs text-slate-400 font-medium">Open Non-Conformities</div>
                 <div className="text-xl font-bold font-mono text-rose-400 mt-1">
                   {openNCs.length} <span className="text-xs font-normal text-slate-400">active</span>
                 </div>
-                <div className="text-[10px] text-rose-400 mt-0.5">
+                <div className="text-xs text-rose-400 mt-0.5">
                   {majorNCs.filter(f => f.status !== 'Closed Verified').length} Major • {minorNCs.filter(f => f.status !== 'Closed Verified').length} Minor
                 </div>
               </div>
@@ -268,9 +268,9 @@ export const InternalAuditModule: React.FC = () => {
 
             <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between">
               <div>
-                <div className="text-[11px] text-slate-400 font-medium">Mean Turnaround (MTTR)</div>
+                <div className="text-xs text-slate-400 font-medium">Mean Turnaround (MTTR)</div>
                 <div className="text-xl font-bold font-mono text-sky-400 mt-1">11.2 Days</div>
-                <div className="text-[10px] text-emerald-400 mt-0.5">57% faster vs Q2 baseline</div>
+                <div className="text-xs text-emerald-400 mt-0.5">57% faster vs Q2 baseline</div>
               </div>
               <div className="w-10 h-10 rounded-xl bg-sky-950/60 border border-sky-800/60 flex items-center justify-center text-sky-400">
                 <Clock className="w-5 h-5" />
@@ -279,9 +279,9 @@ export const InternalAuditModule: React.FC = () => {
 
             <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between">
               <div>
-                <div className="text-[11px] text-slate-400 font-medium">Checklist Execution</div>
+                <div className="text-xs text-slate-400 font-medium">Checklist Execution</div>
                 <div className="text-xl font-bold font-mono text-emerald-400 mt-1">86% Pass</div>
-                <div className="text-[10px] text-slate-400 mt-0.5">18 of 21 controls compliant</div>
+                <div className="text-xs text-slate-400 mt-0.5">18 of 21 controls compliant</div>
               </div>
               <div className="w-10 h-10 rounded-xl bg-emerald-950/60 border border-emerald-800/60 flex items-center justify-center text-emerald-400">
                 <CheckCircle2 className="w-5 h-5" />
@@ -332,16 +332,16 @@ export const InternalAuditModule: React.FC = () => {
                   <div key={idx} className="py-3 flex items-center justify-between text-xs">
                     <div className="space-y-0.5">
                       <div className="font-semibold text-white">{item.dept}</div>
-                      <div className="text-[11px] text-slate-400">
+                      <div className="text-xs text-slate-400">
                         {item.open} open • {item.closed} resolved in 6-mo window
                       </div>
                     </div>
                     <div className="flex items-center space-x-4">
                       <div className="text-right">
                         <div className="font-mono font-bold text-sky-400">{item.avgDays}d avg</div>
-                        <div className="text-[10px] text-slate-400">Turnaround</div>
+                        <div className="text-xs text-slate-400">Turnaround</div>
                       </div>
-                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold font-mono border ${item.grade}`}>
+                      <span className={`px-2 py-0.5 rounded-full text-xs font-bold font-mono border ${item.grade}`}>
                         {item.sla}
                       </span>
                     </div>
@@ -372,7 +372,7 @@ export const InternalAuditModule: React.FC = () => {
                       </div>
                       <div>
                         <div className="text-xs font-bold text-white">Non-Conformity (NC) Log</div>
-                        <div className="text-[10px] text-slate-400">Raise or verify CAPA closures</div>
+                        <div className="text-xs text-slate-400">Raise or verify CAPA closures</div>
                       </div>
                     </div>
                     <ChevronRight className="w-4 h-4 text-slate-500" />
@@ -388,7 +388,7 @@ export const InternalAuditModule: React.FC = () => {
                       </div>
                       <div>
                         <div className="text-xs font-bold text-white">Audit Fieldwork Checklists</div>
-                        <div className="text-[10px] text-slate-400">Conduct sample tests & evidence</div>
+                        <div className="text-xs text-slate-400">Conduct sample tests & evidence</div>
                       </div>
                     </div>
                     <ChevronRight className="w-4 h-4 text-slate-500" />
@@ -404,7 +404,7 @@ export const InternalAuditModule: React.FC = () => {
                       </div>
                       <div>
                         <div className="text-xs font-bold text-white">Audit Calendar & Feeds</div>
-                        <div className="text-[10px] text-slate-400">Outlook / Apple Calendar ICS</div>
+                        <div className="text-xs text-slate-400">Outlook / Apple Calendar ICS</div>
                       </div>
                     </div>
                     <ChevronRight className="w-4 h-4 text-slate-500" />
@@ -412,7 +412,7 @@ export const InternalAuditModule: React.FC = () => {
                 </div>
               </div>
 
-              <div className="p-3 rounded-xl bg-sky-950/40 border border-sky-800/50 text-[11px] text-sky-300">
+              <div className="p-3 rounded-xl bg-sky-950/40 border border-sky-800/50 text-xs text-sky-300">
                 <span className="font-bold text-white">ISO 27001 Auditor Tip:</span> Keep resolution speed under the 14-day SLA threshold to ensure zero outstanding non-conformities before external Stage 2 surveillance.
               </div>
             </div>
@@ -477,7 +477,7 @@ export const InternalAuditModule: React.FC = () => {
                           <p className="text-xs font-semibold text-white leading-relaxed">
                             {item.question}
                           </p>
-                          <div className="text-[11px] text-slate-400 font-mono">
+                          <div className="text-xs text-slate-400 font-mono">
                             Sample Ref: <span className="text-sky-400">{item.sampleRef}</span>
                           </div>
                         </div>
@@ -564,7 +564,7 @@ export const InternalAuditModule: React.FC = () => {
                 <div>
                   <span className="text-xs font-mono font-bold text-sky-400">{audit.quarter}</span>
                   <h4 className="text-xs font-bold text-white mt-0.5">{audit.scope}</h4>
-                  <div className="text-[10px] text-slate-400 mt-0.5">Assigned: {audit.auditor}</div>
+                  <div className="text-xs text-slate-400 mt-0.5">Assigned: {audit.auditor}</div>
                 </div>
                 <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900 text-sky-300 border border-slate-700">
                   {audit.status}

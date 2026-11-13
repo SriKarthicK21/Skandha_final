@@ -233,7 +233,7 @@ export const NewRiskModal: React.FC<NewRiskModalProps> = ({
 
           {/* Footer Submit */}
           <div className="pt-3 border-t border-slate-800 flex items-center justify-between">
-            <span className="text-[11px] text-slate-400 font-mono">
+            <span className="text-xs text-slate-400 font-mono">
               Inherent Score: <strong className="text-white">{inherentScore}</strong>
             </span>
             <div className="flex items-center space-x-2">

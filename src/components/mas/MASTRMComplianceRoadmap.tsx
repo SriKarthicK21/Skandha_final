@@ -673,7 +673,7 @@ export const MASTRMComplianceRoadmap: React.FC = () => {
                 </span>
                 <span className="text-xs font-semibold text-slate-400 uppercase">Days</span>
               </div>
-              <span className="text-[10px] text-slate-400 block font-medium">
+              <span className="text-xs text-slate-400 block font-medium">
                 To Audit Fieldwork
               </span>
             </div>
@@ -713,16 +713,16 @@ export const MASTRMComplianceRoadmap: React.FC = () => {
           {/* Phase 1 */}
           <div className="p-3.5 bg-slate-950/60 rounded-lg border border-emerald-800/40 relative">
             <div className="flex items-center justify-between text-xs mb-1.5">
-              <span className="text-[11px] font-bold text-emerald-400 flex items-center gap-1.5">
+              <span className="text-xs font-bold text-emerald-400 flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 Phase 1 &bull; Q1-Q2
               </span>
-              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
+              <span className="text-xs font-mono px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
                 100% DONE
               </span>
             </div>
             <h4 className="text-xs font-semibold text-white">Gap Assessment & Policy Alignment</h4>
-            <p className="text-[11px] text-slate-400 mt-1 leading-normal">
+            <p className="text-xs text-slate-400 mt-1 leading-normal">
               Baseline evaluated across 86 controls. TRMF & board charters formalized.
             </p>
           </div>
@@ -730,16 +730,16 @@ export const MASTRMComplianceRoadmap: React.FC = () => {
           {/* Phase 2 */}
           <div className="p-3.5 bg-slate-950/60 rounded-lg border border-amber-800/40 relative">
             <div className="flex items-center justify-between text-xs mb-1.5">
-              <span className="text-[11px] font-bold text-amber-400 flex items-center gap-1.5">
+              <span className="text-xs font-bold text-amber-400 flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5 animate-pulse" />
                 Phase 2 &bull; Current (Q2-Q3)
               </span>
-              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-amber-950 text-amber-300 border border-amber-800">
+              <span className="text-xs font-mono px-1.5 py-0.2 rounded bg-amber-950 text-amber-300 border border-amber-800">
                 ACTIVE
               </span>
             </div>
             <h4 className="text-xs font-semibold text-white">Controls Engineering & Hardening</h4>
-            <p className="text-[11px] text-slate-400 mt-1 leading-normal">
+            <p className="text-xs text-slate-400 mt-1 leading-normal">
               EDR 100% rollout, FIDO2 MFA, HSM custody ceremonies, and DevSecOps gates.
             </p>
           </div>
@@ -747,16 +747,16 @@ export const MASTRMComplianceRoadmap: React.FC = () => {
           {/* Phase 3 */}
           <div className="p-3.5 bg-slate-950/60 rounded-lg border border-slate-800 relative">
             <div className="flex items-center justify-between text-xs mb-1.5">
-              <span className="text-[11px] font-bold text-sky-400 flex items-center gap-1.5">
+              <span className="text-xs font-bold text-sky-400 flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5" />
                 Phase 3 &bull; Q3-Q4
               </span>
-              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-800 text-slate-400">
+              <span className="text-xs font-mono px-1.5 py-0.2 rounded bg-slate-800 text-slate-400">
                 SCHEDULED
               </span>
             </div>
             <h4 className="text-xs font-semibold text-white">Tabletop Drills & Red Teaming</h4>
-            <p className="text-[11px] text-slate-400 mt-1 leading-normal">
+            <p className="text-xs text-slate-400 mt-1 leading-normal">
               1-Hour MAS notice simulation, unannounced DR failover drill & CREST VA/PT.
             </p>
           </div>
@@ -764,16 +764,16 @@ export const MASTRMComplianceRoadmap: React.FC = () => {
           {/* Phase 4 */}
           <div className="p-3.5 bg-slate-950/60 rounded-lg border border-slate-800 relative">
             <div className="flex items-center justify-between text-xs mb-1.5">
-              <span className="text-[11px] font-bold text-rose-400 flex items-center gap-1.5">
+              <span className="text-xs font-bold text-rose-400 flex items-center gap-1.5">
                 <Flag className="w-3.5 h-3.5" />
                 Phase 4 &bull; Nov 2026
               </span>
-              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-800 text-slate-400">
+              <span className="text-xs font-mono px-1.5 py-0.2 rounded bg-slate-800 text-slate-400">
                 FINAL AUDIT
               </span>
             </div>
             <h4 className="text-xs font-semibold text-white">Independent Audit & MAS Submission</h4>
-            <p className="text-[11px] text-slate-400 mt-1 leading-normal">
+            <p className="text-xs text-slate-400 mt-1 leading-normal">
               External auditor fieldwork, Board Risk Committee presentation & regulatory signoff.
             </p>
           </div>
@@ -890,16 +890,16 @@ export const MASTRMComplianceRoadmap: React.FC = () => {
 
             <div className="flex items-center gap-3 text-xs">
               <div className="flex items-center gap-2">
-                <span className="flex items-center gap-1 text-[11px] text-emerald-400">
+                <span className="flex items-center gap-1 text-xs text-emerald-400">
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block" /> Completed
                 </span>
-                <span className="flex items-center gap-1 text-[11px] text-amber-400">
+                <span className="flex items-center gap-1 text-xs text-amber-400">
                   <span className="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block" /> In Progress
                 </span>
-                <span className="flex items-center gap-1 text-[11px] text-sky-400">
+                <span className="flex items-center gap-1 text-xs text-sky-400">
                   <span className="w-2.5 h-2.5 rounded-full bg-sky-500 inline-block" /> Under Review
                 </span>
-                <span className="flex items-center gap-1 text-[11px] text-slate-400">
+                <span className="flex items-center gap-1 text-xs text-slate-400">
                   <span className="w-2.5 h-2.5 rounded-full bg-slate-600 inline-block" /> Planned
                 </span>
               </div>
@@ -907,13 +907,13 @@ export const MASTRMComplianceRoadmap: React.FC = () => {
               <div className="border-l border-slate-800 pl-3 flex items-center gap-1">
                 <button
                   onClick={() => handleExpandAll(true)}
-                  className="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300"
+                  className="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-300"
                 >
                   Expand All
                 </button>
                 <button
                   onClick={() => handleExpandAll(false)}
-                  className="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300"
+                  className="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-300"
                 >
                   Collapse All
                 </button>
@@ -925,7 +925,7 @@ export const MASTRMComplianceRoadmap: React.FC = () => {
           <div className="overflow-x-auto">
             <div className="min-w-[920px] space-y-3">
               {/* Month Columns Header */}
-              <div className="grid grid-cols-12 gap-1 border-b border-slate-800 pb-2 text-[11px] font-mono text-slate-400 text-center relative pl-72">
+              <div className="grid grid-cols-12 gap-1 border-b border-slate-800 pb-2 text-xs font-mono text-slate-400 text-center relative pl-72">
                 {TIMELINE_MONTHS.map((m, idx) => (
                   <div
                     key={m.key}
@@ -934,13 +934,13 @@ export const MASTRMComplianceRoadmap: React.FC = () => {
                     }`}
                   >
                     <span>{m.label}</span>
-                    <span className="text-[9px] text-slate-500 block">{m.q}</span>
+                    <span className="text-xs text-slate-500 block">{m.q}</span>
                   </div>
                 ))}
 
                 {/* Audit date label tag */}
                 <div
-                  className="absolute -top-1 font-sans text-[10px] font-bold text-rose-400 bg-rose-950 border border-rose-800 px-1.5 py-0.5 rounded shadow z-20 pointer-events-none"
+                  className="absolute -top-1 font-sans text-xs font-bold text-rose-400 bg-rose-950 border border-rose-800 px-1.5 py-0.5 rounded shadow z-20 pointer-events-none"
                   style={{ left: `calc(18rem + ${auditMarkerPercent}%)`, transform: 'translateX(-50%)' }}
                 >
                   AUDIT DATE
@@ -990,7 +990,7 @@ export const MASTRMComplianceRoadmap: React.FC = () => {
                               {group.domain?.name || `Domain ${group.domainNumber}`}
                             </span>
                             {isCritical && (
-                              <span className="px-1.5 py-0.2 rounded bg-rose-950 text-rose-400 text-[9px] font-bold border border-rose-900 shrink-0">
+                              <span className="px-1.5 py-0.2 rounded bg-rose-950 text-rose-400 text-xs font-bold border border-rose-900 shrink-0">
                                 CRITICAL
                               </span>
                             )}
@@ -999,10 +999,10 @@ export const MASTRMComplianceRoadmap: React.FC = () => {
                           {/* Domain Progress Overview */}
                           <div className="flex-1 flex items-center justify-between pl-4 pr-2">
                             <div className="flex items-center gap-3">
-                              <span className="text-[11px] text-slate-400">
+                              <span className="text-xs text-slate-400">
                                 {group.tasks.length} {group.tasks.length === 1 ? 'task' : 'tasks'}
                               </span>
-                              <span className="text-[11px] text-emerald-400 font-mono">
+                              <span className="text-xs text-emerald-400 font-mono">
                                 {group.completedCount} done
                               </span>
                             </div>
@@ -1039,7 +1039,7 @@ export const MASTRMComplianceRoadmap: React.FC = () => {
                                     setNewTaskDomain(group.domainNumber);
                                     setShowNewTaskModal(true);
                                   }}
-                                  className="text-[11px] text-rose-400 hover:text-rose-300 font-medium underline cursor-pointer"
+                                  className="text-xs text-rose-400 hover:text-rose-300 font-medium underline cursor-pointer"
                                 >
                                   + Add task
                                 </button>
@@ -1084,7 +1084,7 @@ export const MASTRMComplianceRoadmap: React.FC = () => {
                                             {task.title}
                                           </span>
                                         </div>
-                                        <div className="flex items-center gap-2 text-[10px] text-slate-400">
+                                        <div className="flex items-center gap-2 text-xs text-slate-400">
                                           <span className="font-mono text-rose-400">{task.linkedRequirementCode}</span>
                                           <span>&bull;</span>
                                           <span>{task.owner.split(' ')[0]}</span>
@@ -1095,7 +1095,7 @@ export const MASTRMComplianceRoadmap: React.FC = () => {
                                     {/* Gantt Timeline Bar Canvas (flex-1) */}
                                     <div className="flex-1 h-8 bg-slate-900/50 rounded-md relative flex items-center overflow-hidden border border-slate-900">
                                       <div
-                                        className={`absolute h-6 rounded-md px-2 flex items-center justify-between text-[10px] font-medium shadow transition-all duration-300 ${
+                                        className={`absolute h-6 rounded-md px-2 flex items-center justify-between text-xs font-medium shadow transition-all duration-300 ${
                                           task.status === 'COMPLETED'
                                             ? 'bg-emerald-600/30 border border-emerald-500/60 text-emerald-200'
                                             : task.status === 'UNDER_REVIEW'
@@ -1107,7 +1107,7 @@ export const MASTRMComplianceRoadmap: React.FC = () => {
                                         style={barStyles}
                                       >
                                         <span className="truncate pr-1 font-semibold">{task.startDate} &rarr; {task.dueDate}</span>
-                                        <span className="font-mono text-[9px] font-bold">
+                                        <span className="font-mono text-xs font-bold">
                                           {task.progressPercentage}%
                                         </span>
                                       </div>
@@ -1147,7 +1147,7 @@ export const MASTRMComplianceRoadmap: React.FC = () => {
                           {group.domainNumber}
                         </span>
                         {isCritical && (
-                          <span className="px-1.5 py-0.2 rounded bg-rose-950 text-rose-400 text-[10px] font-bold border border-rose-800/60">
+                          <span className="px-1.5 py-0.2 rounded bg-rose-950 text-rose-400 text-xs font-bold border border-rose-800/60">
                             CRITICAL
                           </span>
                         )}
@@ -1157,7 +1157,7 @@ export const MASTRMComplianceRoadmap: React.FC = () => {
                         <span className="font-mono text-base font-bold text-white">
                           {group.progress}%
                         </span>
-                        <span className="text-[10px] text-slate-500 block">Readiness</span>
+                        <span className="text-xs text-slate-500 block">Readiness</span>
                       </div>
                     </div>
 
@@ -1165,7 +1165,7 @@ export const MASTRMComplianceRoadmap: React.FC = () => {
                       <h3 className="text-sm font-bold text-white">
                         {group.domain?.name || `Domain ${group.domainNumber}`}
                       </h3>
-                      <p className="text-[11px] text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                      <p className="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
                         {group.domain?.objectivesSummary || group.domain?.description}
                       </p>
                     </div>
@@ -1186,7 +1186,7 @@ export const MASTRMComplianceRoadmap: React.FC = () => {
 
                     {/* Remediation Tasks for this Domain */}
                     <div className="space-y-2 pt-2 border-t border-slate-800/80">
-                      <span className="text-[11px] text-slate-400 font-semibold uppercase tracking-wider block">
+                      <span className="text-xs text-slate-400 font-semibold uppercase tracking-wider block">
                         Remediation Tasks ({group.tasks.length})
                       </span>
 
@@ -1205,7 +1205,7 @@ export const MASTRMComplianceRoadmap: React.FC = () => {
                                 {task.title}
                               </span>
                               <span
-                                className={`px-1.5 py-0.2 rounded text-[9px] font-bold font-mono ${
+                                className={`px-1.5 py-0.2 rounded text-xs font-bold font-mono ${
                                   task.status === 'COMPLETED'
                                     ? 'bg-emerald-950 text-emerald-400'
                                     : task.status === 'IN_PROGRESS'
@@ -1217,7 +1217,7 @@ export const MASTRMComplianceRoadmap: React.FC = () => {
                               </span>
                             </div>
 
-                            <div className="flex items-center justify-between text-[10px] text-slate-400">
+                            <div className="flex items-center justify-between text-xs text-slate-400">
                               <span>Due: {task.dueDate}</span>
                               <span className="font-mono text-rose-400">{task.linkedRequirementCode}</span>
                             </div>
@@ -1280,7 +1280,7 @@ export const MASTRMComplianceRoadmap: React.FC = () => {
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs text-slate-300">
-              <thead className="bg-slate-950 text-slate-400 font-semibold uppercase text-[10px] tracking-wider border-b border-slate-800">
+              <thead className="bg-slate-950 text-slate-400 font-semibold uppercase text-xs tracking-wider border-b border-slate-800">
                 <tr>
                   <th className="p-3 w-10">Done</th>
                   <th className="p-3">Domain & Control</th>
@@ -1331,10 +1331,10 @@ export const MASTRMComplianceRoadmap: React.FC = () => {
 
                         <td className="p-3 whitespace-nowrap">
                           <div className="flex items-center gap-1.5">
-                            <span className="px-1.5 py-0.5 rounded bg-rose-950 text-rose-300 font-mono text-[10px] font-bold">
+                            <span className="px-1.5 py-0.5 rounded bg-rose-950 text-rose-300 font-mono text-xs font-bold">
                               {task.domainNumber}
                             </span>
-                            <span className="font-mono text-slate-400 text-[11px]">
+                            <span className="font-mono text-slate-400 text-xs">
                               {task.linkedRequirementCode}
                             </span>
                           </div>
@@ -1344,14 +1344,14 @@ export const MASTRMComplianceRoadmap: React.FC = () => {
                           <div className="font-semibold text-white truncate" title={task.title}>
                             {task.title}
                           </div>
-                          <p className="text-[11px] text-slate-400 line-clamp-1 mt-0.5">
+                          <p className="text-xs text-slate-400 line-clamp-1 mt-0.5">
                             {task.description}
                           </p>
                         </td>
 
                         <td className="p-3 whitespace-nowrap">
                           <span
-                            className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                            className={`px-2 py-0.5 rounded text-xs font-bold ${
                               task.priority === 'CRITICAL'
                                 ? 'bg-rose-950 text-rose-400 border border-rose-800/60'
                                 : task.priority === 'HIGH'
@@ -1372,7 +1372,7 @@ export const MASTRMComplianceRoadmap: React.FC = () => {
                                 e.target.value as MASRemediationTask['status']
                               )
                             }
-                            className={`rounded px-2 py-1 text-[11px] font-semibold border cursor-pointer focus:outline-none ${
+                            className={`rounded px-2 py-1 text-xs font-semibold border cursor-pointer focus:outline-none ${
                               task.status === 'COMPLETED'
                                 ? 'bg-emerald-950 text-emerald-400 border-emerald-800'
                                 : task.status === 'UNDER_REVIEW'
@@ -1391,7 +1391,7 @@ export const MASTRMComplianceRoadmap: React.FC = () => {
 
                         <td className="p-3 whitespace-nowrap">
                           <div className="font-medium text-slate-300">{task.owner}</div>
-                          <div className="text-[10px] text-slate-500">{task.department}</div>
+                          <div className="text-xs text-slate-500">{task.department}</div>
                         </td>
 
                         <td className="p-3 whitespace-nowrap font-mono text-slate-300">
@@ -1399,7 +1399,7 @@ export const MASTRMComplianceRoadmap: React.FC = () => {
                         </td>
 
                         <td className="p-3 whitespace-nowrap">
-                          <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px] font-medium">
+                          <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-xs font-medium">
                             Phase {task.auditPhase}
                           </span>
                         </td>
@@ -1654,7 +1654,7 @@ export const MASTRMComplianceRoadmap: React.FC = () => {
                 />
               </div>
 
-              <div className="p-3 bg-rose-950/30 border border-rose-900/50 rounded-lg text-rose-300 text-[11px]">
+              <div className="p-3 bg-rose-950/30 border border-rose-900/50 rounded-lg text-rose-300 text-xs">
                 <strong>Regulatory Compliance Note:</strong> MAS TRM Guidelines recommend independent assurance audits be conducted on an annual or bi-annual basis depending on critical information infrastructure (CII) designation.
               </div>
             </div>

@@ -210,13 +210,13 @@ export const RegulatoryIntelligenceWidget: React.FC = () => {
             {/* Google Search Grounding Badge */}
             <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-950 border border-slate-700">
               <span className={`w-2 h-2 rounded-full ${isLiveGrounded ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`} />
-              <span className="text-slate-300 font-mono text-[11px] flex items-center gap-1">
+              <span className="text-slate-300 font-mono text-xs flex items-center gap-1">
                 <Sparkles className="w-3 h-3 text-sky-400" />
                 Google Search Grounded
               </span>
             </div>
 
-            <span className="text-[11px] text-slate-400 font-mono hidden sm:inline">
+            <span className="text-xs text-slate-400 font-mono hidden sm:inline">
               Model: {modelName.split(' ')[0]}
             </span>
           </div>
@@ -232,7 +232,7 @@ export const RegulatoryIntelligenceWidget: React.FC = () => {
         {/* Refresh & Controls */}
         <div className="flex items-center gap-2 self-start md:self-auto">
           {lastFetched && (
-            <span className="text-[11px] text-slate-400 font-mono hidden lg:inline">
+            <span className="text-xs text-slate-400 font-mono hidden lg:inline">
               Synced: {lastFetched}
             </span>
           )}
@@ -293,14 +293,14 @@ export const RegulatoryIntelligenceWidget: React.FC = () => {
       {/* Executive Horizon Synthesis Banner */}
       <div className="bg-gradient-to-r from-rose-950/30 via-slate-950 to-slate-950 border border-rose-900/30 rounded-xl p-4 space-y-2">
         <div className="flex items-center justify-between">
-          <span className="text-[11px] font-bold text-rose-300 uppercase tracking-wider flex items-center gap-1.5">
+          <span className="text-xs font-bold text-rose-300 uppercase tracking-wider flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5 text-rose-400" />
             MAS Regulatory Trajectory & Supervisory Focus
           </span>
           {sources.length > 0 && (
             <button
               onClick={() => setShowSources(!showSources)}
-              className="text-[11px] text-sky-400 hover:text-sky-300 flex items-center gap-1 cursor-pointer font-medium"
+              className="text-xs text-sky-400 hover:text-sky-300 flex items-center gap-1 cursor-pointer font-medium"
             >
               <span>{sources.length} Grounding Sources</span>
               {showSources ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
@@ -313,7 +313,7 @@ export const RegulatoryIntelligenceWidget: React.FC = () => {
         </p>
 
         {webSearchQueries.length > 0 && (
-          <div className="flex flex-wrap items-center gap-1.5 pt-1 text-[10px] text-slate-400">
+          <div className="flex flex-wrap items-center gap-1.5 pt-1 text-xs text-slate-400">
             <span className="text-slate-400 font-semibold">Web Queries Grounded:</span>
             {webSearchQueries.map((q, idx) => (
               <span key={idx} className="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300 font-mono">
@@ -326,7 +326,7 @@ export const RegulatoryIntelligenceWidget: React.FC = () => {
         {/* Collapsible Verified Sources Panel */}
         {showSources && sources.length > 0 && (
           <div className="pt-3 border-t border-slate-800/80 mt-2 space-y-2">
-            <span className="text-[10px] text-slate-400 font-semibold uppercase tracking-wider block">
+            <span className="text-xs text-slate-400 font-semibold uppercase tracking-wider block">
               Verified Web Citations & External Links (Google Search Grounded)
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
@@ -336,7 +336,7 @@ export const RegulatoryIntelligenceWidget: React.FC = () => {
                   href={src.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="p-2 bg-slate-900/90 hover:bg-slate-800/90 border border-slate-800 rounded-lg flex items-center justify-between gap-2 text-[11px] text-slate-300 hover:text-white transition-all group"
+                  className="p-2 bg-slate-900/90 hover:bg-slate-800/90 border border-slate-800 rounded-lg flex items-center justify-between gap-2 text-xs text-slate-300 hover:text-white transition-all group"
                 >
                   <span className="truncate font-medium">{src.title || src.url}</span>
                   <ExternalLink className="w-3 h-3 text-sky-400 flex-shrink-0 group-hover:translate-x-0.5 transition-transform" />
@@ -400,10 +400,10 @@ export const RegulatoryIntelligenceWidget: React.FC = () => {
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="px-2 py-0.5 rounded bg-rose-950/80 border border-rose-800/60 text-rose-300 font-mono text-[10px] font-bold">
+                      <span className="px-2 py-0.5 rounded bg-rose-950/80 border border-rose-800/60 text-rose-300 font-mono text-xs font-bold">
                         {item.referenceCode}
                       </span>
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold border ${
+                      <span className={`px-2 py-0.5 rounded text-xs font-bold border ${
                         item.type === 'NOTICE'
                           ? 'bg-red-950/70 text-red-300 border-red-800/60'
                           : item.type === 'CIRCULAR'
@@ -414,7 +414,7 @@ export const RegulatoryIntelligenceWidget: React.FC = () => {
                       }`}>
                         {item.type.replace(/_/g, ' ')}
                       </span>
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-semibold ${
+                      <span className={`px-2 py-0.5 rounded text-xs font-semibold ${
                         isCritical
                           ? 'bg-rose-500/20 text-rose-400 border border-rose-500/30'
                           : isHigh
@@ -423,7 +423,7 @@ export const RegulatoryIntelligenceWidget: React.FC = () => {
                       }`}>
                         {item.impactLevel} IMPACT
                       </span>
-                      <span className="text-[10px] text-slate-400 font-mono">
+                      <span className="text-xs text-slate-400 font-mono">
                         {item.publishedDate}
                       </span>
                     </div>
@@ -436,7 +436,7 @@ export const RegulatoryIntelligenceWidget: React.FC = () => {
                   {/* Associated MAS TRM Domain Action */}
                   <button
                     onClick={() => setActiveModule('mas_checklist')}
-                    className="self-start px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] text-slate-300 hover:text-white flex items-center gap-1.5 transition-all cursor-pointer"
+                    className="self-start px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs text-slate-300 hover:text-white flex items-center gap-1.5 transition-all cursor-pointer"
                     title="View related domain checklist"
                   >
                     <CheckSquare className="w-3.5 h-3.5 text-rose-400" />
@@ -452,7 +452,7 @@ export const RegulatoryIntelligenceWidget: React.FC = () => {
                 {/* Actionable FI Checklist */}
                 {item.keyActions && item.keyActions.length > 0 && (
                   <div className="bg-slate-900/90 border border-slate-800 rounded-lg p-3 space-y-2">
-                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+                    <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
                       Mandatory Supervisory Implementation Checklist:
                     </span>
                     <div className="space-y-1.5">
@@ -490,13 +490,13 @@ export const RegulatoryIntelligenceWidget: React.FC = () => {
                         href={item.sourceUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-[11px] text-sky-400 hover:text-sky-300 flex items-center gap-1 font-medium group"
+                        className="text-xs text-sky-400 hover:text-sky-300 flex items-center gap-1 font-medium group"
                       >
                         <span>View Official Notice / Source</span>
                         <ExternalLink className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                       </a>
                     ) : (
-                      <span className="text-[11px] text-slate-400 font-medium">
+                      <span className="text-xs text-slate-400 font-medium">
                         Source: {item.sourceTitle || 'Monetary Authority of Singapore'}
                       </span>
                     )}
@@ -526,7 +526,7 @@ export const RegulatoryIntelligenceWidget: React.FC = () => {
               <TrendingUp className="w-4 h-4 text-emerald-400" />
               Singapore Financial Sector Tech Risk Horizon & Trends
             </h3>
-            <span className="text-[11px] text-slate-400">
+            <span className="text-xs text-slate-400">
               Forward-Looking Supervisory & Threat Intel
             </span>
           </div>
@@ -538,19 +538,19 @@ export const RegulatoryIntelligenceWidget: React.FC = () => {
                 className="bg-slate-950/80 border border-slate-800/80 rounded-xl p-4 space-y-2 flex flex-col justify-between text-xs"
               >
                 <div className="space-y-1.5">
-                  <span className="px-2 py-0.5 rounded bg-emerald-950/70 border border-emerald-800/60 text-emerald-400 font-mono text-[10px] font-bold">
+                  <span className="px-2 py-0.5 rounded bg-emerald-950/70 border border-emerald-800/60 text-emerald-400 font-mono text-xs font-bold">
                     TREND 0{idx + 1}
                   </span>
                   <h4 className="font-bold text-white text-xs">
                     {tr.trend}
                   </h4>
-                  <p className="text-[11px] text-slate-400 leading-relaxed">
+                  <p className="text-xs text-slate-400 leading-relaxed">
                     {tr.impact}
                   </p>
                 </div>
 
-                <div className="p-2.5 bg-slate-900/90 rounded-lg border border-slate-800/80 text-[11px] text-slate-300 space-y-1 mt-2">
-                  <span className="font-bold text-rose-400 text-[10px] uppercase block">
+                <div className="p-2.5 bg-slate-900/90 rounded-lg border border-slate-800/80 text-xs text-slate-300 space-y-1 mt-2">
+                  <span className="font-bold text-rose-400 text-xs uppercase block">
                     Strategic Action:
                   </span>
                   <p>{tr.recommendation}</p>
@@ -582,13 +582,13 @@ export const RegulatoryIntelligenceWidget: React.FC = () => {
 
             <div className="space-y-3 text-xs">
               <div className="p-3 bg-slate-950 rounded-lg border border-slate-800 space-y-1">
-                <span className="font-mono text-rose-400 text-[10px] font-bold">
+                <span className="font-mono text-rose-400 text-xs font-bold">
                   {selectedItemForCapa.referenceCode}
                 </span>
                 <p className="font-semibold text-white">
                   {selectedItemForCapa.title}
                 </p>
-                <span className="text-slate-400 text-[11px]">
+                <span className="text-slate-400 text-xs">
                   Associated Domain: {selectedItemForCapa.masDomain}
                 </span>
               </div>
@@ -606,7 +606,7 @@ export const RegulatoryIntelligenceWidget: React.FC = () => {
                 />
               </div>
 
-              <div className="p-3 bg-rose-950/20 border border-rose-900/40 rounded-lg text-[11px] text-rose-300 leading-relaxed">
+              <div className="p-3 bg-rose-950/20 border border-rose-900/40 rounded-lg text-xs text-rose-300 leading-relaxed">
                 This ticket will be dispatched to the <strong>Findings & CAPA Remediation Hub</strong> and assigned to the Technology Risk & Compliance lead.
               </div>
             </div>

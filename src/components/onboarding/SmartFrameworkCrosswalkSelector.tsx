@@ -258,7 +258,7 @@ export const SmartFrameworkCrosswalkSelector: React.FC<Props> = ({
                     <Icon className="w-5 h-5" />
                   </div>
                   <div className="flex items-center space-x-1.5">
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                    <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                       {fw.totalControls} Controls
                     </span>
                     <div
@@ -273,7 +273,7 @@ export const SmartFrameworkCrosswalkSelector: React.FC<Props> = ({
                   </div>
                 </div>
 
-                <div className="text-[11px] font-bold text-blue-600 dark:text-blue-400">
+                <div className="text-xs font-bold text-blue-600 dark:text-blue-400">
                   {fw.badge}
                 </div>
                 <h3 className="text-sm font-bold text-[#0F172A] dark:text-white mt-0.5">
@@ -285,7 +285,7 @@ export const SmartFrameworkCrosswalkSelector: React.FC<Props> = ({
               </div>
 
               {isSelected && (
-                <div className="mt-3 pt-2.5 border-t border-blue-200 dark:border-blue-900/60 flex items-center justify-between text-[11px] font-semibold text-blue-700 dark:text-blue-300">
+                <div className="mt-3 pt-2.5 border-t border-blue-200 dark:border-blue-900/60 flex items-center justify-between text-xs font-semibold text-blue-700 dark:text-blue-300">
                   <span>Included in Active Scope</span>
                   <Sparkles className="w-3.5 h-3.5" />
                 </div>
@@ -306,7 +306,7 @@ export const SmartFrameworkCrosswalkSelector: React.FC<Props> = ({
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="space-y-1.5">
             <div className="flex items-center space-x-2">
-              <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-600 text-white">
+              <span className="px-2 py-0.5 rounded text-xs font-bold uppercase bg-emerald-600 text-white">
                 Skanda Crosswalk Engine
               </span>
               <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300">

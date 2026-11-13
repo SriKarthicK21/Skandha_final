@@ -78,28 +78,48 @@ interface ZtnaCommandCenterProps {
   initialTab?: string;
 }
 
+/** Session token issued by SKANDA login (same lookup as other modules). Never a placeholder. */
+function getAuthToken(): string {
+  try {
+    return localStorage.getItem('skanda_auth_token') || sessionStorage.getItem('skanda_auth_token') || '';
+  } catch {
+    return '';
+  }
+}
+
+/**
+ * Authorization headers. With a real token the tenant comes from its verified claims, so no
+ * tenant header is sent. Without a token, only the server's non-production dev bypass can
+ * authenticate the request; in production the API returns 401 and the UI shows the error state.
+ */
+function authHeaders(token: string, tenantId?: string): Record<string, string> {
+  if (token) return { Authorization: `Bearer ${token}` };
+  return { 'x-skanda-dev-test': 'true', ...(tenantId ? { 'x-tenant-id': tenantId } : {}) };
+}
+
 export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab = 'overview' }) => {
   const { currentTenant, currentUser } = useGRC();
   const [activeTab, setActiveTab] = useState<ZtnaTabId>((initialTab as ZtnaTabId) || 'overview');
   const [searchQuery, setSearchQuery] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [lastRefreshed, setLastRefreshed] = useState<string>(new Date().toLocaleTimeString());
+  const [moduleState, setModuleState] = useState<'UNKNOWN' | 'ENABLED' | 'DISABLED' | 'ERROR'>('UNKNOWN');
 
   // Data States
   const [kpis, setKpis] = useState<ZtnaOverviewKpis>({
-    protectedApplications: 3,
-    activeSessions: 1,
-    activeUsers: 1,
-    verifiedDevices: 1,
+    protectedApplications: 0,
+    activeSessions: 0,
+    activeUsers: 0,
+    verifiedDevices: 0,
     untrustedDevices: 0,
-    accessRequests24h: 1,
-    grantedRequests24h: 1,
+    accessRequests24h: 0,
+    grantedRequests24h: 0,
     deniedRequests24h: 0,
     highRiskAttempts24h: 0,
-    activeSecurityIncidents: 0,
-    connectedGateways: 2,
+    activeSecurityIncidents: null,
+    connectedGateways: 0,
     policyViolations24h: 0,
-    p95EvaluationLatencyMs: 0.8,
+    p95EvaluationLatencyMs: null,
   });
 
   const [applications, setApplications] = useState<ZtnaApplication[]>([]);
@@ -113,6 +133,7 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
   const [securityEvents, setSecurityEvents] = useState<ZtnaSecurityEvent[]>([]);
   const [manifests, setManifests] = useState<ZtnaProviderCapabilityManifest[]>([]);
   const [complianceSummary, setComplianceSummary] = useState<any[]>([]);
+  const [sloReport, setSloReport] = useState<{ computedAt: string; windowHours: number; metrics: Array<{ metric: string; providerType: string; samples: number; p50Ms: number | null; p95Ms: number | null; targetP95Ms: number; status: string }> } | null>(null);
 
   // Simulation & Modal States
   const [showSimModal, setShowSimModal] = useState(false);
@@ -123,11 +144,11 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
   const [actionMessage, setActionMessage] = useState<string | null>(null);
 
   // Simulation Form
-  const [simUserId, setSimUserId] = useState('usr-arjun-ciso');
+  const [simUserId, setSimUserId] = useState('');
   const [simAppId, setSimAppId] = useState('');
-  const [simDeviceId, setSimDeviceId] = useState('dev-mac-arjun-01');
-  const [simSourceIp, setSimSourceIp] = useState('118.200.12.98');
-  const [simCountry, setSimCountry] = useState('SG');
+  const [simDeviceId, setSimDeviceId] = useState('');
+  const [simSourceIp, setSimSourceIp] = useState('');
+  const [simCountry, setSimCountry] = useState('');
   const [simResult, setSimResult] = useState<any>(null);
 
   // JIT Form
@@ -138,19 +159,17 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
 
   // Connector Form
   const [connectorName, setConnectorName] = useState('');
-  const [connectorLocation, setConnectorLocation] = useState('AWS ap-southeast-1 VPC');
-  const [connectorIp, setConnectorIp] = useState('13.250.14.92');
+  const [connectorLocation, setConnectorLocation] = useState('');
+  const [connectorIp, setConnectorIp] = useState('');
 
   // Load All Data from API
   const fetchData = async () => {
     setIsLoading(true);
     try {
-      const token = localStorage.getItem('skanda_auth_token') || 'dev-token';
+      const token = getAuthToken();
       const headers = {
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`,
-        'x-tenant-id': currentTenant?.id || 'tenant-acme-corp',
-        'x-skanda-dev-test': 'true',
+        ...authHeaders(token, currentTenant?.id),
       };
 
       // Overview
@@ -158,6 +177,11 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
       if (ovRes.ok) {
         const json = await ovRes.json();
         if (json.data?.kpis) setKpis(json.data.kpis);
+        setModuleState('ENABLED');
+      } else {
+        let code = '';
+        try { code = (await ovRes.json())?.code || ''; } catch { /* ignore */ }
+        setModuleState(code === 'ZTNA_FEATURE_DISABLED' ? 'DISABLED' : 'ERROR');
       }
 
       // Apps
@@ -240,6 +264,10 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
         setComplianceSummary(json.data || []);
       }
 
+      // Measured SLOs (P0 item 5)
+      const sloRes = await fetch('/api/v1/ztna/slo', { headers });
+      setSloReport(sloRes.ok ? (await sloRes.json()).data || null : null);
+
       setLastRefreshed(new Date().toLocaleTimeString());
     } catch (err: any) {
       console.error('Failed to load ZTNA data:', err);
@@ -254,27 +282,57 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
 
   const showToast = (msg: string) => {
     setActionMessage(msg);
-    setTimeout(() => setActionMessage(null), 4000);
+    setTimeout(() => setActionMessage(null), 6000);
   };
+
+  /** Explains an API failure using the server's machine-readable code (never claims success). */
+  const toastApiFailure = async (res: Response, action: string) => {
+    let code = '';
+    let message = '';
+    try {
+      const json = await res.json();
+      code = json?.code || '';
+      message = json?.error || '';
+    } catch { /* non-JSON body */ }
+    const hints: Record<string, string> = {
+      STEP_UP_REQUIRED: 'recent MFA (step-up) is required — re-authenticate with MFA and retry',
+      PERMISSION_DENIED: 'you do not have the required ZTNA permission',
+      ZTNA_FEATURE_DISABLED: 'ZTNA is not enabled for this tenant',
+      SOD_VIOLATION: 'separation of duties prevents this action for your account',
+      INVALID_STATE: 'the record is not in a state that allows this action',
+      PERSISTENCE_UNAVAILABLE: 'durable storage is unavailable; nothing was changed',
+    };
+    showToast(`${action} failed: ${hints[code] || message || `HTTP ${res.status}`}`);
+  };
+
+  /** Human-readable, non-colour-only enforcement outcome. */
+  const enforcementLabel = (status?: string) => ({
+    ENFORCEMENT_CONFIRMED: 'CONFIRMED by provider',
+    ENFORCEMENT_REQUESTED: 'REQUESTED – awaiting provider confirmation',
+    ENFORCEMENT_FAILED: 'FAILED – session still active',
+    ENFORCEMENT_UNSUPPORTED: 'UNSUPPORTED – provider integration not available; session still active',
+    NOT_REQUESTED: 'NOT REQUESTED',
+  } as Record<string, string>)[status || ''] || (status || 'UNKNOWN');
 
   // ── Actions ──────────────────────────────────────────────────────────────
   const handleTerminateSession = async (sessionId: string) => {
     try {
-      const token = localStorage.getItem('skanda_auth_token') || 'dev-token';
+      const token = getAuthToken();
       const res = await fetch(`/api/v1/ztna/sessions/${sessionId}/terminate`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-          'x-tenant-id': currentTenant?.id || 'tenant-acme-corp',
-          'x-skanda-dev-test': 'true',
+          ...authHeaders(token, currentTenant?.id),
         },
         body: JSON.stringify({ reason: 'Terminated from ZTNA Command Center' }),
       });
       if (res.ok) {
-        showToast('Session terminated and PEP enforcement verified.');
+        const json = await res.json();
+        showToast(`Session termination: ${enforcementLabel(json.data?.enforcement?.status)}.`);
         fetchData();
         setSelectedSession(null);
+      } else {
+        await toastApiFailure(res, 'Session termination');
       }
     } catch {
       showToast('Error terminating session');
@@ -283,19 +341,20 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
 
   const handleChallengeMfa = async (sessionId: string) => {
     try {
-      const token = localStorage.getItem('skanda_auth_token') || 'dev-token';
+      const token = getAuthToken();
       const res = await fetch(`/api/v1/ztna/sessions/${sessionId}/challenge-mfa`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-          'x-tenant-id': currentTenant?.id || 'tenant-acme-corp',
-          'x-skanda-dev-test': 'true',
+          ...authHeaders(token, currentTenant?.id),
         },
       });
       if (res.ok) {
-        showToast('Step-up MFA challenge dispatched to endpoint session.');
+        const json = await res.json();
+        showToast(`Re-authentication challenge: ${enforcementLabel(json.data?.enforcement?.status)}.`);
         fetchData();
+      } else {
+        await toastApiFailure(res, 'Re-authentication challenge');
       }
     } catch {
       showToast('Error initiating MFA challenge');
@@ -304,14 +363,12 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
 
   const handleEmergencyKillSwitch = async () => {
     try {
-      const token = localStorage.getItem('skanda_auth_token') || 'dev-token';
+      const token = getAuthToken();
       const res = await fetch('/api/v1/ztna/sessions/emergency-disconnect', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-          'x-tenant-id': currentTenant?.id || 'tenant-acme-corp',
-          'x-skanda-dev-test': 'true',
+          ...authHeaders(token, currentTenant?.id),
         },
         body: JSON.stringify({
           allTenant: true,
@@ -320,9 +377,12 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
       });
       if (res.ok) {
         const json = await res.json();
-        showToast(`EMERGENCY KILL SWITCH: ${json.data?.terminatedCount || 0} active sessions terminated.`);
+        const d = json.data || {};
+        showToast(`Emergency disconnect: ${d.targetedSessions ?? 0} targeted — ${d.confirmed ?? 0} confirmed, ${d.requested ?? 0} pending, ${d.failed ?? 0} failed, ${d.unsupported ?? 0} unsupported.`);
         setShowKillSwitchModal(false);
         fetchData();
+      } else {
+        await toastApiFailure(res, 'Emergency disconnect');
       }
     } catch {
       showToast('Failed to trigger emergency kill switch');
@@ -331,14 +391,12 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
 
   const handleSimulate = async () => {
     try {
-      const token = localStorage.getItem('skanda_auth_token') || 'dev-token';
+      const token = getAuthToken();
       const res = await fetch('/api/v1/ztna/simulate', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-          'x-tenant-id': currentTenant?.id || 'tenant-acme-corp',
-          'x-skanda-dev-test': 'true',
+          ...authHeaders(token, currentTenant?.id),
         },
         body: JSON.stringify({
           userId: simUserId,
@@ -351,6 +409,8 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
       if (res.ok) {
         const json = await res.json();
         setSimResult(json.data);
+      } else {
+        await toastApiFailure(res, 'Simulation');
       }
     } catch {
       showToast('Simulation failed');
@@ -359,32 +419,30 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
 
   const handleJitSubmit = async () => {
     try {
-      const token = localStorage.getItem('skanda_auth_token') || 'dev-token';
+      const token = getAuthToken();
       const res = await fetch('/api/v1/ztna/access-requests', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-          'x-tenant-id': currentTenant?.id || 'tenant-acme-corp',
-          'x-skanda-dev-test': 'true',
+          ...authHeaders(token, currentTenant?.id),
         },
+        // The applicant is always the authenticated user (enforced server-side).
         body: JSON.stringify({
-          applicantUserId: `usr-vendor-${Date.now()}`,
-          applicantEmail: jitApplicantEmail,
           applicantType: 'VENDOR',
-          sponsorUserId: currentUser?.id || 'usr-arjun-ciso',
-          sponsorEmail: currentUser?.email || 'arjun.mehta@skanda-ops.com',
+          sponsorEmail: jitApplicantEmail || undefined,
           targetApplicationId: jitTargetAppId || applications[0]?.id,
           justification: jitJustification,
           requestedDurationHours: jitDuration,
         }),
       });
       if (res.ok) {
-        showToast('JIT Access Request submitted for sponsor approval.');
+        showToast('JIT access request submitted; awaiting sponsor approval.');
         setShowJitModal(false);
         setJitApplicantEmail('');
         setJitJustification('');
         fetchData();
+      } else {
+        await toastApiFailure(res, 'JIT request');
       }
     } catch {
       showToast('Failed to submit JIT request');
@@ -393,19 +451,19 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
 
   const handleApproveSponsor = async (reqId: string) => {
     try {
-      const token = localStorage.getItem('skanda_auth_token') || 'dev-token';
+      const token = getAuthToken();
       const res = await fetch(`/api/v1/ztna/access-requests/${reqId}/approve-sponsor`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-          'x-tenant-id': currentTenant?.id || 'tenant-acme-corp',
-          'x-skanda-dev-test': 'true',
+          ...authHeaders(token, currentTenant?.id),
         },
       });
       if (res.ok) {
-        showToast('Sponsor vouching approved; pending CISO final signoff.');
+        showToast('Sponsor approval recorded; awaiting independent security approval.');
         fetchData();
+      } else {
+        await toastApiFailure(res, 'Sponsor approval');
       }
     } catch {
       showToast('Error approving sponsor vouch');
@@ -414,19 +472,19 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
 
   const handleApproveSecurity = async (reqId: string) => {
     try {
-      const token = localStorage.getItem('skanda_auth_token') || 'dev-token';
+      const token = getAuthToken();
       const res = await fetch(`/api/v1/ztna/access-requests/${reqId}/approve-security`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-          'x-tenant-id': currentTenant?.id || 'tenant-acme-corp',
-          'x-skanda-dev-test': 'true',
+          ...authHeaders(token, currentTenant?.id),
         },
       });
       if (res.ok) {
-        showToast('JIT access approved and provisioned to PEP.');
+        showToast('JIT access approved in SKANDA. Provider provisioning is NOT available (no provider integration) — grant is not enforced at a PEP.');
         fetchData();
+      } else {
+        await toastApiFailure(res, 'Security approval');
       }
     } catch {
       showToast('Error approving security authorization');
@@ -435,27 +493,26 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
 
   const handleEnrollConnector = async () => {
     try {
-      const token = localStorage.getItem('skanda_auth_token') || 'dev-token';
+      const token = getAuthToken();
       const res = await fetch('/api/v1/ztna/connectors/enroll', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-          'x-tenant-id': currentTenant?.id || 'tenant-acme-corp',
-          'x-skanda-dev-test': 'true',
+          ...authHeaders(token, currentTenant?.id),
         },
         body: JSON.stringify({
-          name: connectorName || 'New Service Edge Connector',
+          name: connectorName,
           deploymentLocation: connectorLocation,
           hostPlatform: 'LINUX_CONTAINER',
-          outboundIpAddress: connectorIp,
         }),
       });
       if (res.ok) {
-        showToast('New ZTNA Service Edge Connector enrolled successfully.');
+        showToast('Enrollment token issued. Connector stays PENDING_ENROLLMENT until it reports a heartbeat.');
         setShowEnrollModal(false);
         setConnectorName('');
         fetchData();
+      } else {
+        await toastApiFailure(res, 'Connector enrollment');
       }
     } catch {
       showToast('Error enrolling connector');
@@ -464,20 +521,20 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
 
   const handleExportAuditPack = async (framework: string) => {
     try {
-      const token = localStorage.getItem('skanda_auth_token') || 'dev-token';
+      const token = getAuthToken();
       const res = await fetch('/api/v1/ztna/compliance/export-pack', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-          'x-tenant-id': currentTenant?.id || 'tenant-acme-corp',
-          'x-skanda-dev-test': 'true',
+          ...authHeaders(token, currentTenant?.id),
         },
         body: JSON.stringify({ framework }),
       });
       if (res.ok) {
         const json = await res.json();
-        showToast(`Audit pack generated with SHA-256 seal: ${json.data?.integritySha256?.substring(0, 16)}...`);
+        showToast(`Evidence snapshot generated (SHA-256 digest ${json.data?.integritySha256?.substring(0, 16)}…). Not a compliance attestation.`);
+      } else {
+        await toastApiFailure(res, 'Evidence export');
       }
     } catch {
       showToast('Export failed');
@@ -508,6 +565,18 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
 
   return (
     <div className="min-h-screen bg-[#080E1B] text-slate-100 p-4 md:p-6 space-y-6">
+      {/* Module state: not-enabled / error banners (no decorative data is shown in these states) */}
+      {moduleState === 'DISABLED' && (
+        <div role="status" className="p-4 rounded-xl border border-amber-700 bg-amber-950/40 text-amber-200 text-sm">
+          <strong>ZTNA is not enabled for this tenant.</strong> All ZTNA capabilities are off by default. An integration
+          administrator can enable them under feature flags (step-up MFA required). Figures below show no data until then.
+        </div>
+      )}
+      {moduleState === 'ERROR' && (
+        <div role="alert" className="p-4 rounded-xl border border-rose-700 bg-rose-950/40 text-rose-200 text-sm">
+          <strong>ZTNA data could not be loaded.</strong> Check your permissions and the API status; figures below are not current.
+        </div>
+      )}
       {/* Toast Notification */}
       {actionMessage && (
         <div className="fixed top-5 right-5 z-50 bg-violet-600/90 text-white px-4 py-3 rounded-lg shadow-2xl border border-violet-400 backdrop-blur-md flex items-center space-x-3 text-sm animate-fade-in">
@@ -530,15 +599,15 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
               </h1>
               <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                NIST SP 800-207 PDP ACTIVE
+                {moduleState === 'ENABLED' ? 'PDP ACTIVE (deny by default)' : moduleState === 'DISABLED' ? 'MODULE NOT ENABLED' : 'STATUS UNKNOWN'}
               </span>
             </div>
             <p className="text-xs text-slate-400 flex items-center gap-2">
               <span>Tenant: <strong className="text-slate-200">{currentTenant?.name || 'SKANDA Global Operations'}</strong></span>
               <span>•</span>
-              <span>p95 Evaluation Latency: <strong className="text-emerald-400">{kpis.p95EvaluationLatencyMs}ms</strong></span>
+              <span>p95 Evaluation Latency (24h): <strong className="text-emerald-400">{kpis.p95EvaluationLatencyMs === null ? 'No data' : `${kpis.p95EvaluationLatencyMs}ms`}</strong></span>
               <span>•</span>
-              <span>Combining Algorithm: <strong className="text-violet-400">DENY_OVERRIDES</strong></span>
+              <span>Decision model: <strong className="text-violet-400">deny by default · most restrictive wins</strong></span>
               <span>•</span>
               <span>Last Sync: {lastRefreshed}</span>
             </p>
@@ -581,8 +650,8 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
         </div>
 
         {/* Regulatory Scope Pill Badges */}
-        <div className="mt-4 pt-3 border-t border-[#1E2B40]/80 flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
-          <span className="font-semibold text-slate-300">Enforcement Architecture:</span>
+        <div className="mt-4 pt-3 border-t border-[#1E2B40]/80 flex flex-wrap items-center gap-2 text-xs text-slate-400">
+          <span className="font-semibold text-slate-300">Reference frameworks (design alignment, not a compliance claim):</span>
           <span className="px-2 py-0.5 rounded bg-slate-800/80 border border-slate-700 text-slate-300">NIST SP 800-207</span>
           <span className="px-2 py-0.5 rounded bg-slate-800/80 border border-slate-700 text-slate-300">CISA ZTMM v2.0</span>
           <span className="px-2 py-0.5 rounded bg-slate-800/80 border border-slate-700 text-slate-300">ISO 27001 (A.5.15, A.8.20, A.8.24)</span>
@@ -621,90 +690,124 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
       {/* ─────────────────────────────────────────────────────────────────── */}
       {activeTab === 'overview' && (
         <div className="space-y-6">
+          {/* Measured latency SLOs — computed from recorded timestamps only */}
+          <section aria-labelledby="ztna-slo-heading" className="bg-[#101827] border border-[#1E2B40] p-4 rounded-xl">
+            <div className="flex items-center justify-between mb-2">
+              <h2 id="ztna-slo-heading" className="text-sm font-semibold text-slate-200">Measured latency SLOs (last {sloReport?.windowHours ?? 24}h)</h2>
+              <span className="text-xs text-slate-400">{sloReport ? `Computed ${new Date(sloReport.computedAt).toLocaleString()}` : 'No data'}</span>
+            </div>
+            {!sloReport || sloReport.metrics.every(m => m.samples === 0) ? (
+              <p className="text-xs text-slate-400">No data: no decisions or event-driven enforcement recorded in this window. Targets are proposed and pending sign-off.</p>
+            ) : (
+              <table className="w-full text-xs">
+                <caption className="sr-only">Latency percentiles per metric and provider</caption>
+                <thead>
+                  <tr className="text-slate-400 text-left">
+                    <th scope="col" className="py-1 pr-2">Metric</th><th scope="col" className="py-1 pr-2">Provider</th>
+                    <th scope="col" className="py-1 pr-2 text-right">Samples</th><th scope="col" className="py-1 pr-2 text-right">p50</th>
+                    <th scope="col" className="py-1 pr-2 text-right">p95</th><th scope="col" className="py-1 pr-2 text-right">Target p95</th>
+                    <th scope="col" className="py-1">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {sloReport.metrics.map(m => (
+                    <tr key={`${m.metric}-${m.providerType}`} className="border-t border-slate-800 text-slate-200">
+                      <td className="py-1 pr-2">{m.metric}</td><td className="py-1 pr-2">{m.providerType}</td>
+                      <td className="py-1 pr-2 text-right">{m.samples}</td>
+                      <td className="py-1 pr-2 text-right">{m.p50Ms === null ? '—' : `${m.p50Ms} ms`}</td>
+                      <td className="py-1 pr-2 text-right">{m.p95Ms === null ? '—' : `${m.p95Ms} ms`}</td>
+                      <td className="py-1 pr-2 text-right">{m.targetP95Ms} ms</td>
+                      <td className="py-1">{m.status === 'MET' ? 'MET' : m.status === 'BREACHED' ? 'BREACHED' : 'NO DATA'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </section>
           {/* 12 Key Performance Indicator Cards */}
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3.5">
             <div className="bg-[#101827] border border-[#1E2B40] p-4 rounded-xl">
-              <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Protected Apps</span>
+              <span className="text-xs font-medium text-slate-400 uppercase tracking-wider">Protected Apps</span>
               <div className="text-2xl font-bold text-white mt-1">{kpis.protectedApplications}</div>
-              <span className="text-[10px] text-emerald-400 flex items-center gap-1 mt-1">
-                <CheckCircle2 className="w-3 h-3" /> 100% Micro-segmented
+              <span className="text-xs text-emerald-400 flex items-center gap-1 mt-1">
+                <CheckCircle2 className="w-3 h-3" /> {applications.filter(a => a.enforcementStatus === 'FULLY_PROTECTED').length} with verified enforcement
               </span>
             </div>
 
             <div className="bg-[#101827] border border-[#1E2B40] p-4 rounded-xl">
-              <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Active Sessions</span>
+              <span className="text-xs font-medium text-slate-400 uppercase tracking-wider">Active Sessions</span>
               <div className="text-2xl font-bold text-white mt-1">{kpis.activeSessions}</div>
-              <span className="text-[10px] text-violet-400 flex items-center gap-1 mt-1">
-                <Radio className="w-3 h-3" /> Continuous Eval Active
+              <span className="text-xs text-violet-400 flex items-center gap-1 mt-1">
+                <Radio className="w-3 h-3" /> CAE {moduleState === 'ENABLED' ? 'per tenant flag' : 'not enabled'}
               </span>
             </div>
 
             <div className="bg-[#101827] border border-[#1E2B40] p-4 rounded-xl">
-              <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Active Users</span>
+              <span className="text-xs font-medium text-slate-400 uppercase tracking-wider">Active Users</span>
               <div className="text-2xl font-bold text-white mt-1">{kpis.activeUsers}</div>
-              <span className="text-[10px] text-emerald-400 flex items-center gap-1 mt-1">
-                <ShieldCheck className="w-3 h-3" /> 100% MFA Attested
+              <span className="text-xs text-emerald-400 flex items-center gap-1 mt-1">
+                <ShieldCheck className="w-3 h-3" /> {identities.filter(i => i.mfaEnrolled).length}/{identities.length} identities MFA-enrolled
               </span>
             </div>
 
             <div className="bg-[#101827] border border-[#1E2B40] p-4 rounded-xl">
-              <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Verified Devices</span>
+              <span className="text-xs font-medium text-slate-400 uppercase tracking-wider">Verified Devices</span>
               <div className="text-2xl font-bold text-emerald-400 mt-1">{kpis.verifiedDevices}</div>
-              <span className="text-[10px] text-slate-400 flex items-center gap-1 mt-1">
-                <Laptop className="w-3 h-3" /> EDR + Disk Encryption
+              <span className="text-xs text-slate-400 flex items-center gap-1 mt-1">
+                <Laptop className="w-3 h-3" /> Compliant &amp; fresh telemetry
               </span>
             </div>
 
             <div className="bg-[#101827] border border-[#1E2B40] p-4 rounded-xl">
-              <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Untrusted Devices</span>
+              <span className="text-xs font-medium text-slate-400 uppercase tracking-wider">Untrusted Devices</span>
               <div className="text-2xl font-bold text-amber-400 mt-1">{kpis.untrustedDevices}</div>
-              <span className="text-[10px] text-amber-400 flex items-center gap-1 mt-1">
+              <span className="text-xs text-amber-400 flex items-center gap-1 mt-1">
                 <AlertCircle className="w-3 h-3" /> Access Blocked
               </span>
             </div>
 
             <div className="bg-[#101827] border border-[#1E2B40] p-4 rounded-xl">
-              <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Connected Edges</span>
+              <span className="text-xs font-medium text-slate-400 uppercase tracking-wider">Connected Edges</span>
               <div className="text-2xl font-bold text-white mt-1">{kpis.connectedGateways}</div>
-              <span className="text-[10px] text-emerald-400 flex items-center gap-1 mt-1">
-                <Network className="w-3 h-3" /> mTLS 1.3 Active
+              <span className="text-xs text-emerald-400 flex items-center gap-1 mt-1">
+                <Network className="w-3 h-3" /> Heartbeat in last 5 min
               </span>
             </div>
 
             <div className="bg-[#101827] border border-[#1E2B40] p-4 rounded-xl">
-              <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Requests (24h)</span>
+              <span className="text-xs font-medium text-slate-400 uppercase tracking-wider">Requests (24h)</span>
               <div className="text-2xl font-bold text-white mt-1">{kpis.accessRequests24h}</div>
-              <span className="text-[10px] text-slate-400 mt-1 block">PDP Invocations</span>
+              <span className="text-xs text-slate-400 mt-1 block">JIT requests submitted</span>
             </div>
 
             <div className="bg-[#101827] border border-[#1E2B40] p-4 rounded-xl">
-              <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Granted (24h)</span>
+              <span className="text-xs font-medium text-slate-400 uppercase tracking-wider">Granted (24h)</span>
               <div className="text-2xl font-bold text-emerald-400 mt-1">{kpis.grantedRequests24h}</div>
-              <span className="text-[10px] text-emerald-400 mt-1 block">Passed All Conditions</span>
+              <span className="text-xs text-emerald-400 mt-1 block">JIT approved in SKANDA</span>
             </div>
 
             <div className="bg-[#101827] border border-[#1E2B40] p-4 rounded-xl">
-              <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Denied (24h)</span>
+              <span className="text-xs font-medium text-slate-400 uppercase tracking-wider">Denied (24h)</span>
               <div className="text-2xl font-bold text-rose-400 mt-1">{kpis.deniedRequests24h}</div>
-              <span className="text-[10px] text-rose-400 mt-1 block">Zero Trust Enforced</span>
+              <span className="text-xs text-rose-400 mt-1 block">JIT requests rejected</span>
             </div>
 
             <div className="bg-[#101827] border border-[#1E2B40] p-4 rounded-xl">
-              <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">High Risk Attempts</span>
+              <span className="text-xs font-medium text-slate-400 uppercase tracking-wider">High Risk Attempts</span>
               <div className="text-2xl font-bold text-emerald-400 mt-1">{kpis.highRiskAttempts24h}</div>
-              <span className="text-[10px] text-slate-400 mt-1 block">0 Breaches</span>
+              <span className="text-xs text-slate-400 mt-1 block">HIGH/CRITICAL events (24h)</span>
             </div>
 
             <div className="bg-[#101827] border border-[#1E2B40] p-4 rounded-xl">
-              <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Policy Violations</span>
+              <span className="text-xs font-medium text-slate-400 uppercase tracking-wider">Policy Violations</span>
               <div className="text-2xl font-bold text-amber-400 mt-1">{kpis.policyViolations24h}</div>
-              <span className="text-[10px] text-amber-400 mt-1 block">Remediated via CAE</span>
+              <span className="text-xs text-amber-400 mt-1 block">Remediated via CAE</span>
             </div>
 
             <div className="bg-[#101827] border border-[#1E2B40] p-4 rounded-xl">
-              <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">p95 Latency</span>
-              <div className="text-2xl font-bold text-emerald-400 mt-1">{kpis.p95EvaluationLatencyMs}ms</div>
-              <span className="text-[10px] text-emerald-400 mt-1 block">&lt; 5ms SLA Target</span>
+              <span className="text-xs font-medium text-slate-400 uppercase tracking-wider">p95 Latency</span>
+              <div className="text-2xl font-bold text-emerald-400 mt-1">{kpis.p95EvaluationLatencyMs === null ? 'No data' : `${kpis.p95EvaluationLatencyMs}ms`}</div>
+              <span className="text-xs text-emerald-400 mt-1 block">&lt; 5ms SLA Target</span>
             </div>
           </div>
 
@@ -715,7 +818,7 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                 <Layers className="w-4 h-4 text-violet-400" />
                 NIST SP 800-207 Zero Trust Architecture (Control Plane vs Data Plane)
               </h2>
-              <span className="text-[11px] text-slate-400">Deterministic Policy Decision Point</span>
+              <span className="text-xs text-slate-400">Deterministic Policy Decision Point</span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
@@ -723,7 +826,7 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                 <div className="font-semibold text-violet-300 flex items-center gap-1.5 mb-1">
                   <Users className="w-3.5 h-3.5" /> 1. Subject Signals
                 </div>
-                <p className="text-slate-400 text-[11px]">
+                <p className="text-slate-400 text-xs">
                   Identity links (Entra/Okta), MFA attestation, continuous identity risk scoring, device health posture.
                 </p>
               </div>
@@ -732,17 +835,17 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                 <div className="font-semibold text-violet-400 flex items-center gap-1.5 mb-1">
                   <ShieldCheck className="w-3.5 h-3.5 text-violet-400" /> 2. SKANDA Policy Engine
                 </div>
-                <p className="text-slate-400 text-[11px]">
+                <p className="text-slate-400 text-xs">
                   NIST SP 800-207 PDP evaluates rules with DENY_OVERRIDES. Returns Allow, Deny, Step-Up MFA, or Remediation.
                 </p>
               </div>
 
               <div className="p-3 rounded-lg bg-[#080E1B] border border-slate-800">
                 <div className="font-semibold text-emerald-400 flex items-center gap-1.5 mb-1">
-                  <Network className="w-3.5 h-3.5" /> 3. Verified PEP Enforcers
+                  <Network className="w-3.5 h-3.5" /> 3. Policy Enforcement Points (provider integration required)
                 </div>
-                <p className="text-slate-400 text-[11px]">
-                  Outbound-only mTLS service edge connectors and supported third-party providers enforce network routing.
+                <p className="text-slate-400 text-xs">
+                  Enforcement happens only in a connected provider or hardened connector. No provider integration is connected yet, so SKANDA decisions are not enforced.
                 </p>
               </div>
 
@@ -750,8 +853,8 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                 <div className="font-semibold text-slate-300 flex items-center gap-1.5 mb-1">
                   <Server className="w-3.5 h-3.5" /> 4. Protected Workloads
                 </div>
-                <p className="text-slate-400 text-[11px]">
-                  Zero inbound firewall ports open. Internal web apps, SAP ERP, databases completely shielded from public internet.
+                <p className="text-slate-400 text-xs">
+                  Architecture target: applications reachable only through a ZTNA path. Exposure is not measured by SKANDA (no network scanning from core services).
                 </p>
               </div>
             </div>
@@ -764,7 +867,7 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-semibold text-white flex items-center gap-2">
                   <Radio className="w-4 h-4 text-emerald-400 animate-pulse" />
-                  Live Enforced Sessions ({sessions.filter(s => s.state === 'ACTIVE').length})
+                  Sessions reported ACTIVE ({sessions.filter(s => s.state === 'ACTIVE').length})
                 </h3>
                 <button
                   onClick={() => setActiveTab('sessions')}
@@ -785,7 +888,7 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                     >
                       <div className="space-y-0.5">
                         <div className="font-semibold text-slate-200">{s.subjectUserEmail}</div>
-                        <div className="text-[11px] text-slate-400 flex items-center gap-2">
+                        <div className="text-xs text-slate-400 flex items-center gap-2">
                           <span>App: <strong className="text-slate-300">{s.applicationName}</strong></span>
                           <span>•</span>
                           <span>IP: {s.sourceIp} ({s.sourceCountry})</span>
@@ -793,12 +896,12 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                       </div>
 
                       <div className="flex items-center gap-2">
-                        <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
-                          {s.enforcementStatus === 'ENFORCEMENT_CONFIRMED' ? 'ENFORCED' : s.enforcementStatus}
+                        <span className="px-2 py-0.5 rounded text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                          {enforcementLabel(s.enforcementStatus)}
                         </span>
                         <button
                           onClick={() => handleTerminateSession(s.id)}
-                          className="px-2 py-1 rounded bg-rose-950/60 hover:bg-rose-900/80 text-rose-300 text-[10px] font-medium border border-rose-800"
+                          className="px-2 py-1 rounded bg-rose-950/60 hover:bg-rose-900/80 text-rose-300 text-xs font-medium border border-rose-800"
                         >
                           Terminate
                         </button>
@@ -833,12 +936,12 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                           <span className="w-2 h-2 rounded-full bg-amber-400" />
                           {evt.eventType}
                         </div>
-                        <div className="text-[11px] text-slate-400">
+                        <div className="text-xs text-slate-400">
                           Subject: {evt.subjectUserId || 'Tenant Scope'} • Source: {evt.source}
                         </div>
                       </div>
 
-                      <span className="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-slate-300 border border-slate-700">
+                      <span className="px-2 py-0.5 rounded text-xs bg-slate-800 text-slate-300 border border-slate-700">
                         {new Date(evt.timestamp).toLocaleTimeString()}
                       </span>
                     </div>
@@ -862,7 +965,7 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                 Access Intelligence Matrix
               </h2>
               <p className="text-xs text-slate-400">
-                Real-time visibility into who is accessing which resource, through which gateway, and with what trust tier.
+                Recorded access decisions and sessions. Session data appears only once a provider integration reports it.
               </p>
             </div>
 
@@ -881,7 +984,7 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-[#1E2B40] text-slate-400 uppercase text-[10px] tracking-wider">
+                <tr className="border-b border-[#1E2B40] text-slate-400 uppercase text-xs tracking-wider">
                   <th className="py-2.5 px-3">Subject User</th>
                   <th className="py-2.5 px-3">Target Application</th>
                   <th className="py-2.5 px-3">Source IP &amp; Geo</th>
@@ -898,29 +1001,29 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                     <tr key={s.id} className="hover:bg-slate-800/30 transition">
                       <td className="py-3 px-3">
                         <div className="font-medium text-slate-200">{s.subjectUserEmail}</div>
-                        <div className="text-[10px] text-slate-400">{s.subjectUserId}</div>
+                        <div className="text-xs text-slate-400">{s.subjectUserId}</div>
                       </td>
                       <td className="py-3 px-3">
                         <div className="text-slate-200 font-medium">{s.applicationName}</div>
-                        <div className="text-[10px] text-violet-400">{s.providerType}</div>
+                        <div className="text-xs text-violet-400">{s.providerType}</div>
                       </td>
                       <td className="py-3 px-3">
                         <div className="text-slate-200">{s.sourceIp}</div>
-                        <div className="text-[10px] text-slate-400">{s.sourceCountry}</div>
+                        <div className="text-xs text-slate-400">{s.sourceCountry}</div>
                       </td>
                       <td className="py-3 px-3">
-                        <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                           {s.authMethod}
                         </span>
                       </td>
                       <td className="py-3 px-3">
-                        <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
-                          COMPLIANT
+                        <span className="px-2 py-0.5 rounded text-xs font-medium bg-slate-700/40 text-slate-200 border border-slate-600">
+                          {(s.deviceId && devices.find(d => d.deviceId === s.deviceId)?.postureStatus) || 'NO DEVICE RECORD'}
                         </span>
                       </td>
                       <td className="py-3 px-3">
                         <span
-                          className={`px-2 py-0.5 rounded text-[10px] font-semibold ${
+                          className={`px-2 py-0.5 rounded text-xs font-semibold ${
                             s.state === 'ACTIVE'
                               ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
                               : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
@@ -934,13 +1037,13 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                           <>
                             <button
                               onClick={() => handleChallengeMfa(s.id)}
-                              className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] border border-slate-700"
+                              className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs border border-slate-700"
                             >
                               Step-Up MFA
                             </button>
                             <button
                               onClick={() => handleTerminateSession(s.id)}
-                              className="px-2 py-1 rounded bg-rose-950/60 hover:bg-rose-900 text-rose-300 text-[10px] border border-rose-800"
+                              className="px-2 py-1 rounded bg-rose-950/60 hover:bg-rose-900 text-rose-300 text-xs border border-rose-800"
                             >
                               Terminate
                             </button>
@@ -982,7 +1085,7 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-[#1E2B40] text-slate-400 uppercase text-[10px] tracking-wider">
+                <tr className="border-b border-[#1E2B40] text-slate-400 uppercase text-xs tracking-wider">
                   <th className="py-2.5 px-3">Identity / Email</th>
                   <th className="py-2.5 px-3">IdP Provider</th>
                   <th className="py-2.5 px-3">MFA Status</th>
@@ -996,19 +1099,19 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                   <tr key={idLink.id} className="hover:bg-slate-800/30 transition">
                     <td className="py-3 px-3">
                       <div className="font-semibold text-slate-200">{idLink.userEmail}</div>
-                      <div className="text-[10px] text-slate-400">Roles: {idLink.assignedRoles.join(', ')}</div>
+                      <div className="text-xs text-slate-400">Roles: {idLink.assignedRoles.join(', ')}</div>
                     </td>
-                    <td className="py-3 px-3 font-mono text-[11px] text-violet-400">
+                    <td className="py-3 px-3 font-mono text-xs text-violet-400">
                       {idLink.idpProvider}
                     </td>
                     <td className="py-3 px-3">
-                      <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                      <span className="px-2 py-0.5 rounded text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                         {idLink.mfaEnrolled ? 'ENROLLED (FIDO2)' : 'PASSWORD ONLY'}
                       </span>
                     </td>
                     <td className="py-3 px-3">
                       <span
-                        className={`px-2 py-0.5 rounded text-[10px] font-semibold ${
+                        className={`px-2 py-0.5 rounded text-xs font-semibold ${
                           idLink.identityRiskLevel === 'LOW'
                             ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30'
                             : 'bg-rose-500/10 text-rose-400 border border-rose-500/30'
@@ -1019,7 +1122,7 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                     </td>
                     <td className="py-3 px-3">
                       <span
-                        className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                        className={`px-2 py-0.5 rounded text-xs font-bold ${
                           idLink.accountStatus === 'ACTIVE'
                             ? 'bg-emerald-500/20 text-emerald-300'
                             : 'bg-rose-500/20 text-rose-300'
@@ -1032,26 +1135,30 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                       {idLink.accountStatus === 'ACTIVE' ? (
                         <button
                           onClick={async () => {
-                            const token = localStorage.getItem('skanda_auth_token') || 'dev-token';
-                            await fetch(`/api/v1/ztna/identities/${idLink.userId}/lifecycle`, {
+                            const token = getAuthToken();
+                            const res = await fetch(`/api/v1/ztna/identities/${idLink.userId}/lifecycle`, {
                               method: 'POST',
                               headers: {
                                 'Content-Type': 'application/json',
-                                Authorization: `Bearer ${token}`,
-                                'x-tenant-id': currentTenant?.id || 'tenant-acme-corp',
-                                'x-skanda-dev-test': 'true',
+                                ...authHeaders(token, currentTenant?.id),
                               },
                               body: JSON.stringify({ action: 'SUSPEND' }),
                             });
-                            showToast(`User ${idLink.userEmail} suspended. All active sessions terminated.`);
+                            if (res.ok) {
+                              const json = await res.json();
+                              const e = json.data?.enforcement || {};
+                              showToast(`User ${idLink.userEmail} suspended in SKANDA. Sessions: ${e.confirmed ?? 0} confirmed terminated, ${(e.failed ?? 0) + (e.unsupported ?? 0) + (e.requested ?? 0)} NOT confirmed (still active).`);
+                            } else {
+                              await toastApiFailure(res, 'Suspension');
+                            }
                             fetchData();
                           }}
-                          className="px-2.5 py-1 rounded bg-amber-950/60 hover:bg-amber-900 text-amber-300 text-[10px] font-medium border border-amber-800"
+                          className="px-2.5 py-1 rounded bg-amber-950/60 hover:bg-amber-900 text-amber-300 text-xs font-medium border border-amber-800"
                         >
                           Suspend User
                         </button>
                       ) : (
-                        <span className="text-[11px] text-slate-500">Access Deprovisioned</span>
+                        <span className="text-xs text-slate-500">Access Deprovisioned</span>
                       )}
                     </td>
                   </tr>
@@ -1088,7 +1195,7 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-[#1E2B40] text-slate-400 uppercase text-[10px] tracking-wider">
+                <tr className="border-b border-[#1E2B40] text-slate-400 uppercase text-xs tracking-wider">
                   <th className="py-2.5 px-3">Device Hostname</th>
                   <th className="py-2.5 px-3">OS &amp; Platform</th>
                   <th className="py-2.5 px-3">Management Source</th>
@@ -1102,22 +1209,22 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                   <tr key={d.id} className="hover:bg-slate-800/30 transition">
                     <td className="py-3 px-3">
                       <div className="font-semibold text-slate-200">{d.deviceHostname}</div>
-                      <div className="text-[10px] text-slate-400">Serial: {d.hardwareSerial}</div>
+                      <div className="text-xs text-slate-400">Serial: {d.hardwareSerial}</div>
                     </td>
                     <td className="py-3 px-3">
                       <div className="text-slate-200">{d.osName} {d.osVersion}</div>
-                      <div className="text-[10px] text-slate-400">{d.deviceType}</div>
+                      <div className="text-xs text-slate-400">{d.deviceType}</div>
                     </td>
-                    <td className="py-3 px-3 font-mono text-[11px] text-violet-400">
+                    <td className="py-3 px-3 font-mono text-xs text-violet-400">
                       {d.telemetrySource}
                     </td>
                     <td className="py-3 px-3 space-y-0.5">
-                      <div className="flex items-center gap-1.5 text-[11px]">
+                      <div className="flex items-center gap-1.5 text-xs">
                         <span className={d.isEncrypted ? 'text-emerald-400' : 'text-rose-400'}>
                           {d.isEncrypted ? '✓ Encrypted (FileVault/BitLocker)' : '✗ Unencrypted'}
                         </span>
                       </div>
-                      <div className="flex items-center gap-1.5 text-[11px]">
+                      <div className="flex items-center gap-1.5 text-xs">
                         <span className={d.endpointProtectionActive ? 'text-emerald-400' : 'text-rose-400'}>
                           {d.endpointProtectionActive ? `✓ EDR Active (${d.edrAgentVersion})` : '✗ EDR Missing'}
                         </span>
@@ -1125,7 +1232,7 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                     </td>
                     <td className="py-3 px-3">
                       <span
-                        className={`px-2.5 py-0.5 rounded text-[10px] font-bold ${
+                        className={`px-2.5 py-0.5 rounded text-xs font-bold ${
                           d.postureStatus === 'COMPLIANT'
                             ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
                             : d.postureStatus === 'QUARANTINED'
@@ -1136,8 +1243,8 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                         {d.postureStatus}
                       </span>
                     </td>
-                    <td className="py-3 px-3 text-[11px] text-slate-400">
-                      TTL: {Math.floor(d.freshnessTtlSeconds / 60)}m (Active Fresh)
+                    <td className="py-3 px-3 text-xs text-slate-400">
+                      TTL {Math.floor(d.freshnessTtlSeconds / 60)}m · attested {new Date(d.sourceAttestationTimestamp).toLocaleString()} · {d.postureStatus === 'STALE_TELEMETRY' ? 'STALE' : 'within TTL at last load'}{d.recordSource ? ` · source ${d.recordSource}` : ''}
                     </td>
                   </tr>
                 ))}
@@ -1159,7 +1266,7 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                 Protected Private Applications Registry
               </h2>
               <p className="text-xs text-slate-400">
-                Zero inbound open firewall ports. Outbound-only tunnel proxies with explicit port definitions.
+                Registered private resources with explicit ports. Registration does not imply protection; enforcement status shows what is verified.
               </p>
             </div>
             <button
@@ -1177,10 +1284,10 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                 className="p-4 rounded-xl bg-[#080E1B] border border-slate-800 space-y-3 relative overflow-hidden"
               >
                 <div className="flex items-center justify-between">
-                  <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-violet-500/20 text-violet-300 border border-violet-500/30">
+                  <span className="px-2 py-0.5 rounded text-xs font-semibold bg-violet-500/20 text-violet-300 border border-violet-500/30">
                     {app.protocol}:{app.internalPort}
                   </span>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                  <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                     {app.enforcementStatus}
                   </span>
                 </div>
@@ -1190,7 +1297,7 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                   <p className="text-xs text-slate-400 mt-0.5">{app.description}</p>
                 </div>
 
-                <div className="pt-2 border-t border-slate-800 text-[11px] space-y-1 text-slate-400">
+                <div className="pt-2 border-t border-slate-800 text-xs space-y-1 text-slate-400">
                   <div className="flex justify-between">
                     <span>Internal IP:</span>
                     <strong className="text-slate-300 font-mono">{app.internalHostOrIp}</strong>
@@ -1205,30 +1312,30 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                   </div>
                   <div className="flex justify-between">
                     <span>Assigned Gateway:</span>
-                    <span className="text-slate-300 font-mono">Singapore Primary Edge</span>
+                    <span className="text-slate-300 font-mono">{app.assignedConnectorIds?.length ? app.assignedConnectorIds.join(', ') : 'None assigned'}</span>
                   </div>
                 </div>
 
                 <div className="pt-2 flex justify-between items-center">
-                  <span className="text-[10px] text-emerald-400 flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3" /> Tunnel Healthy (14ms)
+                  <span className="text-xs text-emerald-400 flex items-center gap-1">
+                    <CheckCircle2 className="w-3 h-3" /> Health: {app.healthCheckResult}{app.lastHealthCheckAt ? ` (${new Date(app.lastHealthCheckAt).toLocaleString()})` : ''}
                   </span>
                   <button
                     onClick={async () => {
-                      const token = localStorage.getItem('skanda_auth_token') || 'dev-token';
+                      const token = getAuthToken();
                       const res = await fetch(`/api/v1/ztna/applications/${app.id}/health`, {
                         headers: {
-                          Authorization: `Bearer ${token}`,
-                          'x-tenant-id': currentTenant?.id || 'tenant-acme-corp',
-                          'x-skanda-dev-test': 'true',
+                          ...authHeaders(token, currentTenant?.id),
                         },
                       });
                       if (res.ok) {
                         const json = await res.json();
-                        showToast(`Health Probe: ${app.name} is ${json.data?.healthStatus} (${json.data?.latencyMs}ms)`);
+                        showToast(`Health: ${app.name} is ${json.data?.healthStatus}${json.data?.latencyMs != null ? ` (${json.data.latencyMs}ms)` : ''}. ${json.data?.note || ''}`);
+                      } else {
+                        await toastApiFailure(res, 'Health check');
                       }
                     }}
-                    className="text-[11px] text-violet-400 hover:text-violet-300"
+                    className="text-xs text-violet-400 hover:text-violet-300"
                   >
                     Probe Health
                   </button>
@@ -1251,7 +1358,7 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                 NIST SP 800-207 Policy Engine &amp; Rule Builder
               </h2>
               <p className="text-xs text-slate-400">
-                Deterministic Policy Decision Point (PDP) using DENY_OVERRIDES. Policies enforce strict Zero Trust conditions.
+                Deterministic, deny-by-default Policy Decision Point. Only PUBLISHED policies are evaluated; legacy policies without stored rules are never evaluated.
               </p>
             </div>
             <button
@@ -1270,11 +1377,11 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-emerald-400" />
                     <h3 className="font-semibold text-slate-200 text-sm">{p.name}</h3>
-                    <span className="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-slate-300 border border-slate-700">
+                    <span className="px-2 py-0.5 rounded text-xs bg-slate-800 text-slate-300 border border-slate-700">
                       v{p.currentVersion} • {p.status}
                     </span>
                   </div>
-                  <span className="text-[11px] text-slate-400 font-mono">
+                  <span className="text-xs text-slate-400 font-mono">
                     Algorithm: <strong className="text-violet-400">{p.ruleCombiningAlgorithm}</strong>
                   </span>
                 </div>
@@ -1282,7 +1389,7 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                 <p className="text-xs text-slate-400">{p.description}</p>
 
                 <div className="space-y-2 pt-2">
-                  <h4 className="text-[11px] font-bold text-slate-300 uppercase tracking-wider">Configured Rules</h4>
+                  <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider">Configured Rules</h4>
                   {p.rules.map((rule) => (
                     <div
                       key={rule.ruleId}
@@ -1290,17 +1397,17 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                     >
                       <div className="space-y-1">
                         <div className="font-semibold text-slate-200 flex items-center gap-2">
-                          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300">
+                          <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/20 text-emerald-300">
                             EFFECT: {rule.effect}
                           </span>
                           <span>{rule.name}</span>
                         </div>
-                        <div className="text-[11px] text-slate-400">
+                        <div className="text-xs text-slate-400">
                           Mandates: Corporate Device: Yes • Disk Encryption: Yes • EDR Active: Yes • Max Risk Score: 30
                         </div>
                       </div>
 
-                      <div className="text-right text-[11px] text-slate-400">
+                      <div className="text-right text-xs text-slate-400">
                         <span>Obligations: MFA Step-Up • Continuous Recheck (15m)</span>
                       </div>
                     </div>
@@ -1324,7 +1431,7 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                 Active Sessions &amp; Dynamic Revocation
               </h2>
               <p className="text-xs text-slate-400">
-                Live sessions across all PEPs. Step-up challenge or terminate any session with verified audit confirmation.
+                Sessions reported by connected providers. Actions are recorded as REQUESTED / CONFIRMED / FAILED / UNSUPPORTED — a session is shown terminated only after provider confirmation.
               </p>
             </div>
             <button
@@ -1339,7 +1446,7 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-[#1E2B40] text-slate-400 uppercase text-[10px] tracking-wider">
+                <tr className="border-b border-[#1E2B40] text-slate-400 uppercase text-xs tracking-wider">
                   <th className="py-2.5 px-3">Subject</th>
                   <th className="py-2.5 px-3">Protected Application</th>
                   <th className="py-2.5 px-3">Client Endpoint</th>
@@ -1354,24 +1461,24 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                   <tr key={s.id} className="hover:bg-slate-800/30 transition">
                     <td className="py-3 px-3">
                       <div className="font-semibold text-slate-200">{s.subjectUserEmail}</div>
-                      <div className="text-[10px] text-slate-400">{s.subjectUserId}</div>
+                      <div className="text-xs text-slate-400">{s.subjectUserId}</div>
                     </td>
                     <td className="py-3 px-3">
                       <div className="text-slate-200 font-medium">{s.applicationName}</div>
-                      <div className="text-[10px] text-slate-400 font-mono">{s.providerType}</div>
+                      <div className="text-xs text-slate-400 font-mono">{s.providerType}</div>
                     </td>
                     <td className="py-3 px-3">
                       <div className="text-slate-200">{s.sourceIp} ({s.sourceCountry})</div>
-                      <div className="text-[10px] text-slate-400">{s.deviceHostname}</div>
+                      <div className="text-xs text-slate-400">{s.deviceHostname}</div>
                     </td>
                     <td className="py-3 px-3">
-                      <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                      <span className="px-2 py-0.5 rounded text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                         Score: {s.sessionRiskScore} (Low Risk)
                       </span>
                     </td>
                     <td className="py-3 px-3">
                       <span
-                        className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                        className={`px-2 py-0.5 rounded text-xs font-bold ${
                           s.state === 'ACTIVE'
                             ? 'bg-emerald-500/20 text-emerald-300'
                             : 'bg-rose-500/20 text-rose-300'
@@ -1381,7 +1488,7 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                       </span>
                     </td>
                     <td className="py-3 px-3">
-                      <span className="px-2 py-0.5 rounded text-[10px] font-mono text-emerald-400 bg-slate-800">
+                      <span className="px-2 py-0.5 rounded text-xs font-mono text-emerald-400 bg-slate-800">
                         {s.enforcementStatus}
                       </span>
                     </td>
@@ -1390,13 +1497,13 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                         <>
                           <button
                             onClick={() => handleChallengeMfa(s.id)}
-                            className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] border border-slate-700"
+                            className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs border border-slate-700"
                           >
                             Step-Up
                           </button>
                           <button
                             onClick={() => handleTerminateSession(s.id)}
-                            className="px-2.5 py-1 rounded bg-rose-950/60 hover:bg-rose-900 text-rose-300 text-[10px] border border-rose-800"
+                            className="px-2.5 py-1 rounded bg-rose-950/60 hover:bg-rose-900 text-rose-300 text-xs border border-rose-800"
                           >
                             Terminate
                           </button>
@@ -1423,7 +1530,7 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                 Service Edge Connectors &amp; Gateways
               </h2>
               <p className="text-xs text-slate-400">
-                Lightweight outbound-only reverse-tunnel agents. Zero open inbound firewall ports.
+                Connector enrollment records. A connector is PENDING_ENROLLMENT until it reports a heartbeat (connector agent not yet available).
               </p>
             </div>
             <button
@@ -1442,41 +1549,41 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
                     <h3 className="font-semibold text-slate-200 text-sm">{conn.name}</h3>
                   </div>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                  <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                     {conn.status}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2 text-xs text-slate-400 pt-2 border-t border-slate-800">
                   <div>
-                    <span className="text-[10px] text-slate-500 uppercase block">Deployment</span>
+                    <span className="text-xs text-slate-500 uppercase block">Deployment</span>
                     <strong className="text-slate-300">{conn.deploymentLocation}</strong>
                   </div>
                   <div>
-                    <span className="text-[10px] text-slate-500 uppercase block">Host Platform</span>
+                    <span className="text-xs text-slate-500 uppercase block">Host Platform</span>
                     <strong className="text-slate-300">{conn.hostPlatform}</strong>
                   </div>
                   <div>
-                    <span className="text-[10px] text-slate-500 uppercase block">Public Egress IP</span>
-                    <strong className="text-slate-300 font-mono">{conn.outboundIpAddress}</strong>
+                    <span className="text-xs text-slate-500 uppercase block">Public Egress IP</span>
+                    <strong className="text-slate-300 font-mono">{conn.outboundIpAddress || 'Not reported'}</strong>
                   </div>
                   <div>
-                    <span className="text-[10px] text-slate-500 uppercase block">mTLS Active</span>
-                    <strong className="text-emerald-400">Yes (TLS 1.3)</strong>
+                    <span className="text-xs text-slate-500 uppercase block">mTLS Active</span>
+                    <strong className="text-slate-300">{conn.isMutualTlsActive ? 'Yes (reported)' : 'Not established'}</strong>
                   </div>
                   <div>
-                    <span className="text-[10px] text-slate-500 uppercase block">CPU / RAM</span>
-                    <strong className="text-slate-300">{conn.cpuUtilizationPercent}% / {conn.memoryUtilizationPercent}%</strong>
+                    <span className="text-xs text-slate-500 uppercase block">CPU / RAM</span>
+                    <strong className="text-slate-300">{conn.cpuUtilizationPercent == null ? 'No data' : `${conn.cpuUtilizationPercent}% / ${conn.memoryUtilizationPercent}%`}</strong>
                   </div>
                   <div>
-                    <span className="text-[10px] text-slate-500 uppercase block">Certificate Expiry</span>
-                    <strong className="text-slate-300">{new Date(conn.certificateExpiresAt).toLocaleDateString()}</strong>
+                    <span className="text-xs text-slate-500 uppercase block">Certificate Expiry</span>
+                    <strong className="text-slate-300">{conn.certificateExpiresAt ? new Date(conn.certificateExpiresAt).toLocaleDateString() : 'No certificate'}</strong>
                   </div>
                 </div>
 
-                <div className="pt-2 flex justify-between items-center text-[11px] text-slate-400">
+                <div className="pt-2 flex justify-between items-center text-xs text-slate-400">
                   <span>Enrolled by: {conn.enrolledBy}</span>
-                  <span className="text-emerald-400">Heartbeat: Healthy (10s ago)</span>
+                  <span className="text-slate-300">Status: {conn.status} · Last heartbeat: {conn.lastHeartbeatAt ? new Date(conn.lastHeartbeatAt).toLocaleString() : 'never'}</span>
                 </div>
               </div>
             ))}
@@ -1510,7 +1617,7 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-[#1E2B40] text-slate-400 uppercase text-[10px] tracking-wider">
+                <tr className="border-b border-[#1E2B40] text-slate-400 uppercase text-xs tracking-wider">
                   <th className="py-2.5 px-3">Request Number</th>
                   <th className="py-2.5 px-3">Applicant &amp; Type</th>
                   <th className="py-2.5 px-3">Target Workload</th>
@@ -1527,19 +1634,19 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                     </td>
                     <td className="py-3 px-3">
                       <div className="font-semibold text-slate-200">{req.applicantEmail}</div>
-                      <div className="text-[10px] text-amber-400">{req.applicantType}</div>
+                      <div className="text-xs text-amber-400">{req.applicantType}</div>
                     </td>
                     <td className="py-3 px-3">
                       <div className="text-slate-200 font-medium">Production Security Audit Vault</div>
-                      <div className="text-[10px] text-slate-400 font-mono">{req.targetApplicationId}</div>
+                      <div className="text-xs text-slate-400 font-mono">{req.targetApplicationId}</div>
                     </td>
                     <td className="py-3 px-3">
                       <div className="text-slate-200">{req.requestedDurationHours} Hours (Time-Boxed)</div>
-                      <div className="text-[10px] text-slate-400 truncate max-w-xs">{req.justification}</div>
+                      <div className="text-xs text-slate-400 truncate max-w-xs">{req.justification}</div>
                     </td>
                     <td className="py-3 px-3">
                       <span
-                        className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                        className={`px-2 py-0.5 rounded text-xs font-bold ${
                           req.status === 'APPROVED' || req.status === 'PROVISIONED'
                             ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
                             : req.status === 'PENDING_SECURITY_APPROVAL'
@@ -1556,7 +1663,7 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                       {req.status === 'PENDING_SPONSOR_APPROVAL' && (
                         <button
                           onClick={() => handleApproveSponsor(req.id)}
-                          className="px-2.5 py-1 rounded bg-amber-600 hover:bg-amber-700 text-white text-[10px] font-semibold"
+                          className="px-2.5 py-1 rounded bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold"
                         >
                           Sponsor Vouch
                         </button>
@@ -1564,13 +1671,13 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                       {req.status === 'PENDING_SECURITY_APPROVAL' && (
                         <button
                           onClick={() => handleApproveSecurity(req.id)}
-                          className="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-semibold"
+                          className="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold"
                         >
                           CISO Approve
                         </button>
                       )}
                       {req.status === 'APPROVED' && (
-                        <span className="text-[10px] text-emerald-400 font-medium">Active JIT Grant</span>
+                        <span className="text-xs text-emerald-400 font-medium">Active JIT Grant</span>
                       )}
                     </td>
                   </tr>
@@ -1587,7 +1694,7 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
       {activeTab === 'network_intel' && (() => {
         const protectedCount = applications.filter(a => a.enforcementStatus === 'FULLY_PROTECTED').length;
         const totalApps = applications.length;
-        const totalProto = applications.length || 1;
+        const totalProto = applications.length || 1; // percentages shown only when applications exist
         const httpsPct = Math.round((applications.filter(a => a.protocol === 'HTTPS').length / totalProto) * 100);
         const tcpPct = Math.round((applications.filter(a => a.protocol === 'TCP').length / totalProto) * 100);
         const sshPct = Math.round((applications.filter(a => a.protocol === 'SSH').length / totalProto) * 100);
@@ -1609,24 +1716,24 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
               <div className="p-4 rounded-xl bg-[#080E1B] border border-slate-800 space-y-2">
                 <span className="text-xs text-slate-400 uppercase font-semibold">Protected Private Workloads</span>
                 <div className="text-2xl font-bold text-emerald-400">{protectedCount} Workloads</div>
-                <p className="text-[11px] text-slate-400">Enforced by Zero Trust micro-tunnels.</p>
+                <p className="text-xs text-slate-400">Applications whose enforcement is verified at a provider.</p>
               </div>
 
               <div className="p-4 rounded-xl bg-[#080E1B] border border-slate-800 space-y-2">
-                <span className="text-xs text-slate-400 uppercase font-semibold">Discovered Cloud Endpoints</span>
+                <span className="text-xs text-slate-400 uppercase font-semibold">Registered Applications</span>
                 <div className="text-2xl font-bold text-slate-200">{totalApps} Total</div>
-                <p className="text-[11px] text-slate-400">Registered in live ZTNA CMDB registry.</p>
+                <p className="text-xs text-slate-400">Registered in the ZTNA application registry.</p>
               </div>
 
               <div className="p-4 rounded-xl bg-[#080E1B] border border-slate-800 space-y-2">
                 <span className="text-xs text-slate-400 uppercase font-semibold">Shadow IT / Unmanaged Assets</span>
-                <div className="text-2xl font-bold text-emerald-400">0 Detected</div>
-                <p className="text-[11px] text-slate-400">Zero unmanaged ports exposed to WAN.</p>
+                <div className="text-2xl font-bold text-slate-400">Not connected</div>
+                <p className="text-xs text-slate-400">No discovery source is connected; SKANDA does not scan networks.</p>
               </div>
             </div>
 
             <div className="p-4 rounded-xl bg-[#080E1B] border border-slate-800 space-y-3">
-              <h3 className="text-xs font-bold text-slate-300 uppercase tracking-wider">Protocol Distribution (Live Dynamic)</h3>
+              <h3 className="text-xs font-bold text-slate-300 uppercase tracking-wider">Protocol Distribution of Registered Applications</h3>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
                 <div className="p-3 rounded-lg bg-[#101827] border border-slate-800">
                   <span className="text-slate-400">HTTPS (Web Apps)</span>
@@ -1656,7 +1763,7 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
       {activeTab === 'threat_risk' && (() => {
         const highRiskAccounts = identities.filter(i => i.identityRiskLevel === 'HIGH' || i.identityRiskLevel === 'CRITICAL').length;
         const nonCompliantDevices = devices.filter(d => d.postureStatus === 'QUARANTINED' || d.postureStatus === 'NON_COMPLIANT').length;
-        const revokedSessionsCount = sessions.filter(s => s.state === 'REVOKED').length;
+        const revokedSessionsCount = sessions.filter(s => (s.state === 'REVOKED' || s.state === 'TERMINATED') && s.enforcementStatus === 'ENFORCEMENT_CONFIRMED').length;
 
         return (
           <div className="bg-[#101827] border border-[#1E2B40] rounded-xl p-5 space-y-5">
@@ -1676,7 +1783,7 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                 <div className={`text-2xl font-bold ${highRiskAccounts > 0 ? 'text-amber-400' : 'text-emerald-400'}`}>
                   {highRiskAccounts} Accounts
                 </div>
-                <p className="text-[11px] text-slate-400">Derived from real-time IdP threat signals.</p>
+                <p className="text-xs text-slate-400">Identities with HIGH or CRITICAL risk level in SKANDA.</p>
               </div>
 
               <div className="p-4 rounded-xl bg-[#080E1B] border border-slate-800 space-y-2">
@@ -1684,13 +1791,13 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                 <div className={`text-2xl font-bold ${nonCompliantDevices > 0 ? 'text-rose-400' : 'text-emerald-400'}`}>
                   {nonCompliantDevices} Devices
                 </div>
-                <p className="text-[11px] text-slate-400">Zero Trust health telemetry violations.</p>
+                <p className="text-xs text-slate-400">Devices QUARANTINED or NON_COMPLIANT.</p>
               </div>
 
               <div className="p-4 rounded-xl bg-[#080E1B] border border-slate-800 space-y-2">
                 <span className="text-xs text-slate-400 uppercase font-semibold">CAE Auto-Revocations</span>
-                <div className="text-2xl font-bold text-violet-400">{revokedSessionsCount} Enforced</div>
-                <p className="text-[11px] text-slate-400">Real-time session terminations logged in outbox.</p>
+                <div className="text-2xl font-bold text-violet-400">{revokedSessionsCount} Confirmed</div>
+                <p className="text-xs text-slate-400">Sessions revoked/terminated with provider confirmation.</p>
               </div>
             </div>
           </div>
@@ -1717,7 +1824,7 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
               className="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5"
             >
               <Download className="w-3.5 h-3.5" />
-              Export Sealed Audit Pack (SHA-256)
+              Export Evidence Snapshot (SHA-256 digest)
             </button>
           </div>
 
@@ -1726,25 +1833,26 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
               <div key={fw.frameworkCode} className="p-4 rounded-xl bg-[#080E1B] border border-slate-800 space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
                     <h3 className="font-semibold text-slate-200 text-sm">{fw.frameworkName}</h3>
                   </div>
-                  <span className="px-2.5 py-0.5 rounded text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
-                    {fw.compliancePercentage}% Compliant
+                  <span className="px-2.5 py-0.5 rounded text-xs font-bold bg-slate-700/40 text-slate-300 border border-slate-600">
+                    Effectiveness: NOT ASSESSED
                   </span>
                 </div>
 
+                {(fw as any).disclaimer && <p className="text-xs text-amber-300/90">{(fw as any).disclaimer}</p>}
                 <div className="space-y-2 pt-2">
                   {fw.evidenceItems.map((ev: any) => (
                     <div
-                      key={ev.id}
+                      key={ev.controlCode}
                       className="p-3 rounded-lg bg-[#101827] border border-slate-800 text-xs space-y-1"
                     >
                       <div className="flex items-center justify-between">
-                        <strong className="text-violet-400 font-semibold">{ev.controlCode} • {ev.capability}</strong>
-                        <span className="text-[10px] text-slate-400 font-mono">AUTOMATED_ZTNA_LEDGER</span>
+                        <strong className="text-violet-400 font-semibold">{ev.controlCode} • {ev.controlTitle}</strong>
+                        <span className="text-xs text-slate-400 font-mono">{ev.mappingStatus}</span>
                       </div>
-                      <p className="text-slate-300 text-[11px]">{ev.auditEvidenceSummary}</p>
+                      <p className="text-slate-300 text-xs">{ev.observation}</p>
+                      <p className="text-slate-400 text-xs font-mono">{Object.entries(ev.dataPoints || {}).map(([k, v]) => `${k}=${v ?? 'no data'}`).join(' · ')}</p>
                     </div>
                   ))}
                 </div>
@@ -1762,10 +1870,10 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
           <div>
             <h2 className="text-base font-bold text-white flex items-center gap-2">
               <Zap className="w-4 h-4 text-violet-400" />
-              Verified PEP Provider Adapters &amp; Capability Manifests
+              Provider Adapters &amp; Capability Manifests
             </h2>
             <p className="text-xs text-slate-400">
-              No fabrication policy. Verified provider capabilities with documentation URLs and verification dates.
+              Capabilities are shown exactly as each adapter declares them. NOT_IMPLEMENTED adapters make no provider calls and enforce nothing.
             </p>
           </div>
 
@@ -1774,12 +1882,12 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
               <div key={man.provider} className="p-4 rounded-xl bg-[#080E1B] border border-slate-800 space-y-3">
                 <div className="flex items-center justify-between">
                   <h3 className="font-semibold text-slate-200 text-sm">{man.providerDisplayName}</h3>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                  <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                     {man.verificationStatus}
                   </span>
                 </div>
 
-                <div className="text-[11px] text-slate-400 space-y-1">
+                <div className="text-xs text-slate-400 space-y-1">
                   <div>
                     <span>Documentation: </span>
                     <a
@@ -1791,13 +1899,14 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                       {man.documentationUrl} <ExternalLink className="w-3 h-3" />
                     </a>
                   </div>
-                  <div>Verified Date: <strong className="text-slate-300">{man.verifiedAt}</strong></div>
-                  <div>Auth Methods: {man.supportedAuthMethods.join(', ')}</div>
+                  <div>Verification: <strong className="text-slate-300">{man.verificationStatus}{man.verifiedAt ? ` (${man.verifiedAt})` : ' — not verified'}</strong></div>
+                  {(man as any).verificationNotes && <div className="text-amber-300/90">{(man as any).verificationNotes}</div>}
+                  <div>Auth Methods: {man.supportedAuthMethods.length ? man.supportedAuthMethods.join(', ') : 'None declared'}</div>
                 </div>
 
                 <div className="pt-2 border-t border-slate-800">
-                  <h4 className="text-[10px] font-bold text-slate-300 uppercase tracking-wider mb-2">Supported Capabilities</h4>
-                  <div className="grid grid-cols-2 gap-1.5 text-[11px]">
+                  <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Supported Capabilities</h4>
+                  <div className="grid grid-cols-2 gap-1.5 text-xs">
                     <span className={man.capabilities.userGroupSync ? 'text-emerald-400' : 'text-slate-500'}>
                       {man.capabilities.userGroupSync ? '✓' : '✗'} User/Group Sync
                     </span>
@@ -1816,24 +1925,22 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                 <div className="pt-2 flex justify-end">
                   <button
                     onClick={async () => {
-                      const token = localStorage.getItem('skanda_auth_token') || 'dev-token';
+                      const token = getAuthToken();
                       const res = await fetch('/api/v1/ztna/providers/test', {
                         method: 'POST',
                         headers: {
                           'Content-Type': 'application/json',
-                          Authorization: `Bearer ${token}`,
-                          'x-tenant-id': currentTenant?.id || 'tenant-acme-corp',
-                          'x-skanda-dev-test': 'true',
+                          ...authHeaders(token, currentTenant?.id),
                         },
-                        body: JSON.stringify({
-                          providerType: man.provider,
-                          apiEndpoint: 'https://graph.microsoft.com/v1.0',
-                          externalIdentifier: 'test-external-tenant',
-                        }),
+                        body: JSON.stringify({ providerType: man.provider }),
                       });
                       if (res.ok) {
                         const json = await res.json();
-                        showToast(`Connection to ${man.providerDisplayName} verified (${json.data?.latencyMs}ms).`);
+                        showToast(json.data?.success
+                          ? `Connection to ${man.providerDisplayName} succeeded (${json.data?.latencyMs}ms).`
+                          : `Connection to ${man.providerDisplayName} NOT available: ${json.data?.errorMessage || 'unknown error'}`);
+                      } else {
+                        await toastApiFailure(res, 'Connection test');
                       }
                     }}
                     className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs border border-slate-700"
@@ -1855,17 +1962,17 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
           <div>
             <h2 className="text-base font-bold text-white flex items-center gap-2">
               <Terminal className="w-4 h-4 text-violet-400" />
-              Tamper-Evident PDP Decisions &amp; Audit Trail
+              PDP Decision Ledger
             </h2>
             <p className="text-xs text-slate-400">
-              NIST SP 800-207 decision audit records with SHA-256 integrity verification.
+              Recorded (non-simulated) access decisions with reasons and evaluation latency. Platform audit trail integrity is verified server-side.
             </p>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-[#1E2B40] text-slate-400 uppercase text-[10px] tracking-wider">
+                <tr className="border-b border-[#1E2B40] text-slate-400 uppercase text-xs tracking-wider">
                   <th className="py-2.5 px-3">Decision ID</th>
                   <th className="py-2.5 px-3">Subject</th>
                   <th className="py-2.5 px-3">Decision</th>
@@ -1881,7 +1988,7 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                     <td className="py-3 px-3 text-slate-200">{dec.subjectUserId}</td>
                     <td className="py-3 px-3">
                       <span
-                        className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                        className={`px-2 py-0.5 rounded text-xs font-bold ${
                           dec.decision === 'ALLOW'
                             ? 'bg-emerald-500/20 text-emerald-300'
                             : 'bg-rose-500/20 text-rose-300'
@@ -1890,7 +1997,7 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                         {dec.decision}
                       </span>
                     </td>
-                    <td className="py-3 px-3 text-slate-400 text-[11px] max-w-xs truncate">
+                    <td className="py-3 px-3 text-slate-400 text-xs max-w-xs truncate">
                       {dec.reasons.join('; ')}
                     </td>
                     <td className="py-3 px-3 text-emerald-400 font-mono">{dec.evaluationLatencyMs}ms</td>
@@ -1978,7 +2085,7 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-violet-400 text-xs">SIMULATION OUTCOME</span>
                     <span
-                      className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                      className={`px-2 py-0.5 rounded text-xs font-bold ${
                         simResult.decision?.decision === 'ALLOW'
                           ? 'bg-emerald-500/20 text-emerald-300'
                           : 'bg-rose-500/20 text-rose-300'
@@ -1988,7 +2095,7 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                     </span>
                   </div>
                   <p className="text-slate-300 text-xs">{simResult.policyImpactSummary}</p>
-                  <div className="text-[11px] text-slate-400">
+                  <div className="text-xs text-slate-400">
                     Reasons: {simResult.decision?.reasons?.join(', ') || 'Met all policy baseline conditions'}
                   </div>
                 </div>
@@ -2011,7 +2118,7 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
               This action immediately terminates <strong>ALL active ZTNA sessions</strong> across all PEP providers (Entra, Cloudflare, Zscaler, Prisma, Twingate) for tenant <strong>{currentTenant?.name}</strong>.
             </p>
 
-            <div className="p-3 rounded bg-rose-950/40 border border-rose-900/60 text-rose-300 text-[11px]">
+            <div className="p-3 rounded bg-rose-950/40 border border-rose-900/60 text-rose-300 text-xs">
               ⚠ This is an auditable incident command action. All active connections will be severed instantly.
             </div>
 
@@ -2152,16 +2259,16 @@ export const ZtnaCommandCenter: React.FC<ZtnaCommandCenterProps> = ({ initialTab
                 />
               </div>
 
-              <div className="p-3 rounded bg-slate-800 text-[11px] text-slate-300 space-y-1">
-                <p>• Connector requires zero inbound open firewall ports.</p>
-                <p>• Outbound mTLS 1.3 reverse tunnel to SKANDA Gateway Edge.</p>
+              <div className="p-3 rounded bg-slate-800 text-xs text-slate-300 space-y-1">
+                <p>• Issues a one-time enrollment token (shown once; only its hash is stored).</p>
+                <p>• The connector agent, mTLS issuance and heartbeat endpoint are not yet available; the connector stays PENDING_ENROLLMENT.</p>
               </div>
 
               <button
                 onClick={handleEnrollConnector}
                 className="w-full py-2.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-semibold transition"
               >
-                Enroll Connector &amp; Generate mTLS Token
+                Issue Enrollment Token
               </button>
             </div>
           </div>

@@ -1575,7 +1575,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
               >
                 <Minimize2 className="w-3.5 h-3.5" />
                 <span>Exit Fullscreen</span>
-                <kbd className="text-[10px] bg-rose-700 px-1.5 py-0.5 rounded font-mono ml-1">Esc</kbd>
+                <kbd className="text-xs bg-rose-700 px-1.5 py-0.5 rounded font-mono ml-1">Esc</kbd>
               </button>
             </div>
           </div>
@@ -1602,11 +1602,11 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                     <h2 className="text-sm sm:text-base font-bold tracking-tight">
                       Global Threat Origin Heatmap
                     </h2>
-                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
                       LIVE SECURITY BRIEFING MODE
                     </span>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">
+                    <span className="px-2 py-0.5 rounded text-xs font-mono font-semibold bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">
                       {WORLD_GEO_DATA.features.length} Sovereign Jurisdictions
                     </span>
                   </div>
@@ -1740,7 +1740,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                   <Clock className="w-3.5 h-3.5 text-indigo-400" />
                   <span>Show Threat Timeline</span>
                   {selectedCountryCode && (
-                    <span className="font-mono text-[10px] text-indigo-300">[{selectedCountryCode}]</span>
+                    <span className="font-mono text-xs text-indigo-300">[{selectedCountryCode}]</span>
                   )}
                 </button>
 
@@ -1754,7 +1754,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                 >
                   <Minimize2 className="w-3.5 h-3.5" />
                   <span>Exit Fullscreen</span>
-                  <kbd className="text-[10px] bg-rose-700 px-1 rounded font-mono">Esc</kbd>
+                  <kbd className="text-xs bg-rose-700 px-1 rounded font-mono">Esc</kbd>
                 </button>
               </div>
             </div>
@@ -1807,7 +1807,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                       <div className="flex items-center space-x-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">
                         <Boxes className="w-3.5 h-3.5" />
                         <span>Clustering Active</span>
-                        <span className="text-[10px] text-cyan-300 opacity-80">(Zoom in to unbundle)</span>
+                        <span className="text-xs text-cyan-300 opacity-80">(Zoom in to unbundle)</span>
                       </div>
                     )}
                   </div>
@@ -1831,12 +1831,12 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                     <button
                       id="threat-map-fullscreen-topbar-zoom-readout"
                       onClick={() => setZoomStepMode(prev => prev === 'NORMAL' ? 'FINE' : 'NORMAL')}
-                      className="px-1.5 py-0.5 text-[10px] font-mono font-bold text-slate-300 hover:text-indigo-400 cursor-pointer flex items-center gap-1 border border-transparent hover:border-slate-700 rounded transition"
+                      className="px-1.5 py-0.5 text-xs font-mono font-bold text-slate-300 hover:text-indigo-400 cursor-pointer flex items-center gap-1 border border-transparent hover:border-slate-700 rounded transition"
                       title={`Current zoom: ${Math.round(currentZoomScale * 100)}%. Click to switch between Standard (±35%) and Fine-Grained (±15%) mode.`}
                       aria-label="Toggle zoom step mode"
                     >
                       <span>{Math.round(currentZoomScale * 100)}%</span>
-                      <span className={`text-[8px] font-bold px-1 rounded ${zoomStepMode === 'FINE' ? 'bg-cyan-500/20 text-cyan-400 border border-cyan-500/30' : 'bg-slate-700 text-slate-400'}`}>
+                      <span className={`text-xs font-bold px-1 rounded ${zoomStepMode === 'FINE' ? 'bg-cyan-500/20 text-cyan-400 border border-cyan-500/30' : 'bg-slate-700 text-slate-400'}`}>
                         {zoomStepMode === 'FINE' ? 'FINE' : 'STD'}
                       </span>
                     </button>
@@ -1879,7 +1879,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                       aria-label="Exit full-screen mode"
                     >
                       <Minimize2 className="w-3.5 h-3.5" />
-                      <span className="text-[10px]">Exit</span>
+                      <span className="text-xs">Exit</span>
                     </button>
                   </div>
                 </div>
@@ -2013,12 +2013,12 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                       <button
                         id="threat-map-fullscreen-zoom-level-indicator"
                         onClick={() => setZoomStepMode(prev => prev === 'NORMAL' ? 'FINE' : 'NORMAL')}
-                        className="px-2 py-1 text-[10px] font-mono font-bold text-center border-y bg-slate-800/90 border-slate-700/80 text-slate-300 hover:text-indigo-400 cursor-pointer flex flex-col items-center justify-center transition"
+                        className="px-2 py-1 text-xs font-mono font-bold text-center border-y bg-slate-800/90 border-slate-700/80 text-slate-300 hover:text-indigo-400 cursor-pointer flex flex-col items-center justify-center transition"
                         title={`Current zoom: ${Math.round(currentZoomScale * 100)}%. Click to toggle ${zoomStepMode === 'FINE' ? 'Standard (±35%)' : 'Fine-Grained (±15%)'} mode.`}
                         aria-label="Zoom level percentage and step mode"
                       >
                         <span>{Math.round(currentZoomScale * 100)}%</span>
-                        <span className={`text-[8px] font-bold px-1 rounded ${zoomStepMode === 'FINE' ? 'bg-cyan-500/20 text-cyan-400' : 'bg-slate-700 text-slate-400'}`}>
+                        <span className={`text-xs font-bold px-1 rounded ${zoomStepMode === 'FINE' ? 'bg-cyan-500/20 text-cyan-400' : 'bg-slate-700 text-slate-400'}`}>
                           {zoomStepMode === 'FINE' ? 'FINE' : 'STD'}
                         </span>
                       </button>
@@ -2094,7 +2094,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                           setShowClusterMenu(false);
                           setShowZoomPrecisionPanel(false);
                         }}
-                        className={`px-2.5 py-1 rounded-lg text-[10px] font-bold border shadow-md backdrop-blur-md flex items-center space-x-1.5 transition cursor-pointer ${
+                        className={`px-2.5 py-1 rounded-lg text-xs font-bold border shadow-md backdrop-blur-md flex items-center space-x-1.5 transition cursor-pointer ${
                           showSensitiveAreasMenu
                             ? 'bg-amber-600 text-white border-amber-500 shadow-amber-500/20'
                             : 'bg-slate-900/90 border-slate-700 text-amber-400 hover:bg-slate-800'
@@ -2109,11 +2109,11 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                       {showSensitiveAreasMenu && (
                         <div className="absolute right-0 mt-1.5 w-64 rounded-xl border border-slate-700 bg-slate-950/98 text-slate-100 shadow-2xl p-2.5 z-30 space-y-1.5 backdrop-blur-md animate-in fade-in-50 zoom-in-95 duration-100">
                           <div className="flex items-center justify-between pb-1 border-b border-slate-800">
-                            <span className="text-[9px] uppercase font-bold tracking-wider text-amber-400 flex items-center gap-1">
+                            <span className="text-xs uppercase font-bold tracking-wider text-amber-400 flex items-center gap-1">
                               <LocateFixed className="w-3 h-3" />
                               Sensitive Geo Corridors:
                             </span>
-                            <span className="text-[9px] text-slate-400">Target Focus</span>
+                            <span className="text-xs text-slate-400">Target Focus</span>
                           </div>
                           {SENSITIVE_GEOGRAPHICAL_AREAS.map(area => (
                             <button
@@ -2126,12 +2126,12 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                               }`}
                             >
                               <div className="flex items-center justify-between">
-                                <span className="font-bold truncate text-[11px] text-white">{area.name}</span>
-                                <span className="text-[9px] font-mono font-bold text-amber-400 bg-amber-500/15 px-1.5 py-0.5 rounded border border-amber-500/30">
+                                <span className="font-bold truncate text-xs text-white">{area.name}</span>
+                                <span className="text-xs font-mono font-bold text-amber-400 bg-amber-500/15 px-1.5 py-0.5 rounded border border-amber-500/30">
                                   {area.recommendedZoom}x
                                 </span>
                               </div>
-                              <span className="text-[10px] text-slate-400 truncate">{area.description}</span>
+                              <span className="text-xs text-slate-400 truncate">{area.description}</span>
                             </button>
                           ))}
                         </div>
@@ -2146,7 +2146,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                           setShowSensitiveAreasMenu(false);
                           setShowZoomPrecisionPanel(false);
                         }}
-                        className={`px-2.5 py-1 rounded-lg text-[10px] font-bold border shadow-md backdrop-blur-md flex items-center space-x-1.5 transition cursor-pointer ${
+                        className={`px-2.5 py-1 rounded-lg text-xs font-bold border shadow-md backdrop-blur-md flex items-center space-x-1.5 transition cursor-pointer ${
                           showClusterMenu
                             ? 'bg-indigo-600 text-white border-indigo-500'
                             : 'bg-slate-900/90 border-slate-700 text-slate-300 hover:bg-slate-800'
@@ -2158,7 +2158,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
 
                       {showClusterMenu && (
                         <div className="absolute right-0 mt-1.5 w-52 rounded-xl border border-slate-700 bg-slate-950/98 text-slate-100 shadow-2xl p-2 z-30 space-y-1 backdrop-blur-md">
-                          <div className="text-[9px] uppercase font-bold tracking-wider text-slate-400 px-2 py-0.5">
+                          <div className="text-xs uppercase font-bold tracking-wider text-slate-400 px-2 py-0.5">
                             Focus Dense Cluster:
                           </div>
                           {rankedCountries.slice(0, 5).map(c => (
@@ -2172,7 +2172,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                               className="w-full text-left px-2 py-1.5 rounded-lg text-xs font-semibold flex items-center justify-between hover:bg-slate-800 text-slate-200 transition cursor-pointer"
                             >
                               <span className="truncate">{c.name}</span>
-                              <span className="text-[10px] font-mono font-bold text-rose-500 shrink-0 ml-1">
+                              <span className="text-xs font-mono font-bold text-rose-500 shrink-0 ml-1">
                                 {c.totalIncidents} {c.totalIncidents === 1 ? 'threat' : 'threats'}
                               </span>
                             </button>
@@ -2186,7 +2186,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                               className="w-full text-left px-2 py-1.5 rounded-lg text-xs font-semibold flex items-center justify-between hover:bg-indigo-950/60 text-indigo-400 cursor-pointer"
                             >
                               <span>Target HQ ({protectedHqLocation.name})</span>
-                              <span className="text-[10px] font-mono text-emerald-400 shrink-0">Target</span>
+                              <span className="text-xs font-mono text-emerald-400 shrink-0">Target</span>
                             </button>
                           </div>
                         </div>
@@ -2197,11 +2197,11 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                     {showZoomPrecisionPanel && (
                       <div className="rounded-xl border border-slate-700 bg-slate-950/98 text-slate-100 shadow-2xl p-3 z-30 space-y-2 backdrop-blur-md w-56 animate-in fade-in-50 zoom-in-95 duration-100">
                         <div className="flex items-center justify-between pb-1 border-b border-slate-800">
-                          <span className="text-[10px] font-bold text-slate-300 flex items-center gap-1">
+                          <span className="text-xs font-bold text-slate-300 flex items-center gap-1">
                             <Sliders className="w-3 h-3 text-indigo-400" />
                             Precision Stepper
                           </span>
-                          <span className="text-[10px] font-mono font-bold text-indigo-400">
+                          <span className="text-xs font-mono font-bold text-indigo-400">
                             {Math.round(currentZoomScale * 100)}%
                           </span>
                         </div>
@@ -2216,7 +2216,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                           className="w-full accent-indigo-500 cursor-pointer"
                           aria-label="Precision zoom scale slider"
                         />
-                        <div className="grid grid-cols-4 gap-1 text-[9px] font-mono">
+                        <div className="grid grid-cols-4 gap-1 text-xs font-mono">
                           {[1.0, 1.5, 2.5, 4.0].map(k => (
                             <button
                               key={k}
@@ -2231,7 +2231,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                             </button>
                           ))}
                         </div>
-                        <div className="flex items-center justify-between pt-1 border-t border-slate-800 text-[10px]">
+                        <div className="flex items-center justify-between pt-1 border-t border-slate-800 text-xs">
                           <span className="text-slate-400">Step Granularity:</span>
                           <button
                             onClick={() => setZoomStepMode(prev => prev === 'NORMAL' ? 'FINE' : 'NORMAL')}
@@ -2264,17 +2264,17 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                         <div className="flex items-center space-x-1.5 font-bold">
                           <Boxes className="w-4 h-4 text-rose-500" />
                           <span className="text-sm font-semibold truncate max-w-[170px]">Threat Cluster</span>
-                          <span className="font-mono text-[10px] text-slate-400">[{hoveredCluster.primaryCountryCode}]</span>
+                          <span className="font-mono text-xs text-slate-400">[{hoveredCluster.primaryCountryCode}]</span>
                         </div>
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30">
+                        <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30">
                           {hoveredCluster.totalThreats} Threats
                         </span>
                       </div>
                       <div className="space-y-1 max-h-36 overflow-y-auto pr-1">
                         {hoveredCluster.items.map((item, idx) => (
-                          <div key={item.id || idx} className="p-2 rounded-lg bg-slate-900/60 border border-slate-800 text-[11px] flex items-center justify-between">
+                          <div key={item.id || idx} className="p-2 rounded-lg bg-slate-900/60 border border-slate-800 text-xs flex items-center justify-between">
                             <span className="font-mono font-bold truncate max-w-[190px]">{item.title}</span>
-                            <span className="text-rose-400 font-mono text-[10px]">{item.riskScore}/100</span>
+                            <span className="text-rose-400 font-mono text-xs">{item.riskScore}/100</span>
                           </div>
                         ))}
                       </div>
@@ -2296,13 +2296,13 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                         <div className="flex items-center space-x-1.5 font-bold">
                           <MapPin className="w-4 h-4 text-rose-500" />
                           <span className="text-sm font-semibold truncate max-w-[170px]">{hoveredCountry.name}</span>
-                          <span className="font-mono text-[10px] text-slate-400">[{hoveredCountry.iso2}]</span>
+                          <span className="font-mono text-xs text-slate-400">[{hoveredCountry.iso2}]</span>
                         </div>
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30">
+                        <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30">
                           {hoveredCountry.totalIncidents} {hoveredCountry.totalIncidents === 1 ? 'Threat' : 'Threats'}
                         </span>
                       </div>
-                      <div className="text-[11px] space-y-1">
+                      <div className="text-xs space-y-1">
                         <div className="flex justify-between text-slate-400">
                           <span>Critical / High:</span>
                           <span className="font-mono font-bold text-rose-400">{hoveredCountry.criticalCount} / {hoveredCountry.highCount}</span>
@@ -2374,9 +2374,9 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                           >
                             <div className="flex items-center justify-between text-xs">
                               <div className="flex items-center space-x-2 min-w-0">
-                                <span className="font-mono text-[11px] font-bold text-slate-400 w-4">#{i + 1}</span>
+                                <span className="font-mono text-xs font-bold text-slate-400 w-4">#{i + 1}</span>
                                 <span className="font-bold text-slate-100 truncate">{c.name}</span>
-                                <span className="font-mono text-[10px] text-slate-500">[{c.iso2}]</span>
+                                <span className="font-mono text-xs text-slate-500">[{c.iso2}]</span>
                               </div>
                               <div className="flex items-center space-x-1.5 shrink-0">
                                 <span className="font-mono font-black text-rose-500">{c.totalIncidents}</span>
@@ -2407,9 +2407,9 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                     {/* If selected country, show active threat cards */}
                     {selectedCountryCode && displayFindings.length > 0 && (
                       <div className="mt-4 pt-3 border-t border-slate-800 space-y-2">
-                        <div className="text-[11px] font-bold text-indigo-400 uppercase tracking-wider flex items-center justify-between">
+                        <div className="text-xs font-bold text-indigo-400 uppercase tracking-wider flex items-center justify-between">
                           <span>Active Threat Dossiers</span>
-                          <span className="font-mono text-[10px]">({displayFindings.length})</span>
+                          <span className="font-mono text-xs">({displayFindings.length})</span>
                         </div>
                         <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
                           {displayFindings.map(item => (
@@ -2419,9 +2419,9 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                             >
                               <div className="flex items-center justify-between">
                                 <span className="font-mono font-bold text-rose-400 truncate max-w-[180px]">{item.targetDomain}</span>
-                                <span className="font-mono text-[10px] text-slate-400">{item.riskScore?.totalScore}/100</span>
+                                <span className="font-mono text-xs text-slate-400">{item.riskScore?.totalScore}/100</span>
                               </div>
-                              <div className="text-[10px] text-slate-400 flex items-center justify-between">
+                              <div className="text-xs text-slate-400 flex items-center justify-between">
                                 <span>{item.findingType}</span>
                                 <button
                                   onClick={() => {
@@ -2440,7 +2440,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                     )}
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-slate-800 text-[10px] text-slate-500 flex items-center justify-between">
+                  <div className="mt-4 pt-3 border-t border-slate-800 text-xs text-slate-500 flex items-center justify-between">
                     <span>Data: RFC 6962 CT & IP2Location</span>
                     <button
                       onClick={handleExitFullScreen}
@@ -2489,10 +2489,10 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                 <h3 className="text-sm sm:text-base font-bold tracking-tight">
                   Global Threat Origin Heatmap
                 </h3>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30">
+                <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30">
                   Natural Earth 110m
                 </span>
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">
+                <span className="px-2 py-0.5 rounded text-xs font-mono font-semibold bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">
                   {WORLD_GEO_DATA.features.length} Sovereign Jurisdictions
                 </span>
               </div>
@@ -2578,7 +2578,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
               <Clock className="w-3.5 h-3.5 text-indigo-400" />
               <span>Show Threat Timeline</span>
               {selectedCountryCode && (
-                <span className="font-mono text-[10px] px-1 rounded bg-indigo-500/20 text-indigo-300">
+                <span className="font-mono text-xs px-1 rounded bg-indigo-500/20 text-indigo-300">
                   [{selectedCountryCode}]
                 </span>
               )}
@@ -2606,7 +2606,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
         {/* Range-Based Threat Density Filter Control Bar */}
         <div className="pt-3.5 mt-3.5 border-t border-slate-200/70 dark:border-slate-800/80 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
           <div className="flex items-center space-x-2.5 flex-wrap gap-y-2">
-            <span className="font-bold text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5 shrink-0">
+            <span className="font-bold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5 shrink-0">
               <Sliders className="w-3.5 h-3.5 text-indigo-500" />
               <span>Threat Density:</span>
             </span>
@@ -2633,7 +2633,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
               >
                 <Layers className="w-3 h-3" />
                 <span>All Densities</span>
-                <span className="text-[10px] opacity-80 font-mono">({densityMetrics.totalActiveJurisdictions})</span>
+                <span className="text-xs opacity-80 font-mono">({densityMetrics.totalActiveJurisdictions})</span>
               </button>
 
               <button
@@ -2652,7 +2652,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
               >
                 <Zap className="w-3 h-3 text-rose-300" />
                 <span>High-Intensity</span>
-                <span className={`text-[10px] font-mono font-bold px-1 rounded ${
+                <span className={`text-xs font-mono font-bold px-1 rounded ${
                   densityMode === 'HIGH' ? 'bg-white/20 text-white' : 'bg-rose-500/15 text-rose-400'
                 }`}>
                   ≥2 ({densityMetrics.highIntensityJurisdictions})
@@ -2675,7 +2675,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
               >
                 <Compass className="w-3 h-3 text-amber-300" />
                 <span>Low-Intensity</span>
-                <span className={`text-[10px] font-mono font-bold px-1 rounded ${
+                <span className={`text-xs font-mono font-bold px-1 rounded ${
                   densityMode === 'LOW' ? 'bg-white/20 text-white' : 'bg-amber-500/15 text-amber-400'
                 }`}>
                   =1 ({densityMetrics.lowIntensityJurisdictions})
@@ -2698,7 +2698,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
               <Sliders className="w-3.5 h-3.5" />
               <span>Range Slider</span>
               {densityMode === 'CUSTOM' && (
-                <span className="text-[10px] font-mono font-bold bg-indigo-500/30 px-1 rounded">
+                <span className="text-xs font-mono font-bold bg-indigo-500/30 px-1 rounded">
                   {densityRange[0]}–{densityRange[1]}
                 </span>
               )}
@@ -2722,7 +2722,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
           </div>
 
           {/* Active Density Telemetry Summary */}
-          <div className="flex items-center space-x-2 text-[11px] text-slate-500 dark:text-slate-400 shrink-0">
+          <div className="flex items-center space-x-2 text-xs text-slate-500 dark:text-slate-400 shrink-0">
             <span>Filter Active:</span>
             <span className="font-mono font-bold text-slate-700 dark:text-slate-200">
               {densityMode === 'HIGH'
@@ -2740,12 +2740,12 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
         {showDensitySlider && (
           <div className="pt-3 mt-2 border-t border-dashed border-slate-200 dark:border-slate-800 p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs animate-in fade-in-50">
             <div className="flex items-center space-x-3 flex-wrap gap-y-2">
-              <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1">
+              <span className="text-xs font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1">
                 <Sliders className="w-3.5 h-3.5 text-indigo-400" />
                 Incident Volume Threshold Range:
               </span>
               <div className="flex items-center space-x-2">
-                <label className="text-[11px] text-slate-400">Min:</label>
+                <label className="text-xs text-slate-400">Min:</label>
                 <input
                   type="range"
                   min="1"
@@ -2766,7 +2766,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
               </div>
 
               <div className="flex items-center space-x-2">
-                <label className="text-[11px] text-slate-400">Max:</label>
+                <label className="text-xs text-slate-400">Max:</label>
                 <input
                   type="range"
                   min="1"
@@ -2787,7 +2787,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
               </div>
             </div>
 
-            <div className="flex items-center space-x-1.5 text-[10px]">
+            <div className="flex items-center space-x-1.5 text-xs">
               <span className="text-slate-400">Presets:</span>
               <button
                 onClick={() => {
@@ -2846,7 +2846,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                   <button
                     id="threat-map-badge-timeline-btn"
                     onClick={() => setShowThreatTimeline(true)}
-                    className="ml-1 px-1.5 py-0.5 rounded text-[10px] bg-rose-500/20 hover:bg-rose-500/40 text-rose-300 hover:text-white font-semibold cursor-pointer transition flex items-center gap-1"
+                    className="ml-1 px-1.5 py-0.5 rounded text-xs bg-rose-500/20 hover:bg-rose-500/40 text-rose-300 hover:text-white font-semibold cursor-pointer transition flex items-center gap-1"
                     title="View historical threat timeline for this region"
                   >
                     <Clock className="w-2.5 h-2.5" />
@@ -2899,7 +2899,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                 >
                   <Boxes className="w-3.5 h-3.5" />
                   <span>Clustering Active</span>
-                  <span className="text-[10px] text-cyan-300 opacity-80">(Zoom in to unbundle)</span>
+                  <span className="text-xs text-cyan-300 opacity-80">(Zoom in to unbundle)</span>
                 </div>
               )}
 
@@ -2963,7 +2963,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                 <Clock className="w-3.5 h-3.5 text-indigo-400" />
                 <span>Show Threat Timeline</span>
                 {selectedCountryCode && (
-                  <span className="font-mono text-[10px] text-rose-400 font-bold">[{selectedCountryCode}]</span>
+                  <span className="font-mono text-xs text-rose-400 font-bold">[{selectedCountryCode}]</span>
                 )}
               </button>
             </div>
@@ -2987,12 +2987,12 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
               <button
                 id="threat-map-topbar-zoom-readout"
                 onClick={() => setZoomStepMode(prev => prev === 'NORMAL' ? 'FINE' : 'NORMAL')}
-                className="px-1.5 py-0.5 text-[10px] font-mono font-bold text-slate-600 dark:text-slate-300 hover:text-indigo-500 cursor-pointer flex items-center gap-1 rounded border border-transparent hover:border-slate-300 dark:hover:border-slate-600 transition"
+                className="px-1.5 py-0.5 text-xs font-mono font-bold text-slate-600 dark:text-slate-300 hover:text-indigo-500 cursor-pointer flex items-center gap-1 rounded border border-transparent hover:border-slate-300 dark:hover:border-slate-600 transition"
                 title={`Current zoom scale: ${Math.round(currentZoomScale * 100)}%. Click to toggle ${zoomStepMode === 'FINE' ? 'Standard (±35%)' : 'Fine-Grained (±15%)'} mode.`}
                 aria-label="Zoom level and step mode toggle"
               >
                 <span>{Math.round(currentZoomScale * 100)}%</span>
-                <span className={`text-[8px] font-bold px-1 rounded ${
+                <span className={`text-xs font-bold px-1 rounded ${
                   zoomStepMode === 'FINE'
                     ? 'bg-cyan-500/20 text-cyan-500 dark:text-cyan-400 border border-cyan-500/30'
                     : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-400'
@@ -3040,7 +3040,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                 aria-label="Toggle full-screen briefing mode"
               >
                 <Maximize2 className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline text-[10px]">Full Screen</span>
+                <span className="hidden sm:inline text-xs">Full Screen</span>
               </button>
             </div>
           </div>
@@ -3195,7 +3195,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                   <button
                     id="threat-map-zoom-level-indicator"
                     onClick={() => setZoomStepMode(prev => prev === 'NORMAL' ? 'FINE' : 'NORMAL')}
-                    className={`px-2 py-1 text-[10px] font-mono font-bold text-center border-y cursor-pointer select-none transition flex flex-col items-center justify-center ${
+                    className={`px-2 py-1 text-xs font-mono font-bold text-center border-y cursor-pointer select-none transition flex flex-col items-center justify-center ${
                       isLight
                         ? 'bg-slate-100/90 border-slate-200 text-slate-700 hover:text-indigo-600 hover:bg-indigo-50/50'
                         : 'bg-slate-800/90 border-slate-700/80 text-slate-300 hover:text-indigo-400 hover:bg-indigo-950/40'
@@ -3204,7 +3204,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                     aria-label={`Current zoom level: ${Math.round(currentZoomScale * 100)}%. Click to switch mode.`}
                   >
                     <span>{Math.round(currentZoomScale * 100)}%</span>
-                    <span className={`text-[8px] font-bold px-1 rounded ${
+                    <span className={`text-xs font-bold px-1 rounded ${
                       zoomStepMode === 'FINE'
                         ? 'bg-cyan-500/20 text-cyan-600 dark:text-cyan-400'
                         : isLight ? 'bg-slate-200 text-slate-600' : 'bg-slate-700 text-slate-400'
@@ -3324,7 +3324,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                       setShowClusterMenu(false);
                       setShowZoomPrecisionPanel(false);
                     }}
-                    className={`px-2.5 py-1 rounded-lg text-[10px] font-bold border shadow-md backdrop-blur-md flex items-center space-x-1.5 transition cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-lg text-xs font-bold border shadow-md backdrop-blur-md flex items-center space-x-1.5 transition cursor-pointer ${
                       showSensitiveAreasMenu
                         ? 'bg-amber-600 text-white border-amber-500 shadow-amber-500/20'
                         : isLight
@@ -3346,11 +3346,11 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                         : 'bg-slate-950/98 border-slate-700 text-slate-100'
                     }`}>
                       <div className="flex items-center justify-between pb-1 border-b border-slate-200 dark:border-slate-800">
-                        <span className="text-[9px] uppercase font-bold tracking-wider text-amber-500 flex items-center gap-1">
+                        <span className="text-xs uppercase font-bold tracking-wider text-amber-500 flex items-center gap-1">
                           <LocateFixed className="w-3 h-3" />
                           Sensitive Geo Corridors:
                         </span>
-                        <span className="text-[9px] text-slate-400">Target Focus</span>
+                        <span className="text-xs text-slate-400">Target Focus</span>
                       </div>
                       {SENSITIVE_GEOGRAPHICAL_AREAS.map(area => (
                         <button
@@ -3363,12 +3363,12 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                           }`}
                         >
                           <div className="flex items-center justify-between">
-                            <span className="font-bold truncate text-[11px]">{area.name}</span>
-                            <span className="text-[9px] font-mono font-bold text-amber-500 bg-amber-500/15 px-1.5 py-0.5 rounded border border-amber-500/30">
+                            <span className="font-bold truncate text-xs">{area.name}</span>
+                            <span className="text-xs font-mono font-bold text-amber-500 bg-amber-500/15 px-1.5 py-0.5 rounded border border-amber-500/30">
                               {area.recommendedZoom}x
                             </span>
                           </div>
-                          <span className="text-[10px] text-slate-500 dark:text-slate-400 truncate">{area.description}</span>
+                          <span className="text-xs text-slate-500 dark:text-slate-400 truncate">{area.description}</span>
                         </button>
                       ))}
                     </div>
@@ -3384,7 +3384,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                       setShowSensitiveAreasMenu(false);
                       setShowZoomPrecisionPanel(false);
                     }}
-                    className={`px-2.5 py-1 rounded-lg text-[10px] font-bold border shadow-md backdrop-blur-md flex items-center space-x-1.5 transition cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-lg text-xs font-bold border shadow-md backdrop-blur-md flex items-center space-x-1.5 transition cursor-pointer ${
                       showClusterMenu
                         ? 'bg-indigo-600 text-white border-indigo-500 shadow-indigo-500/20'
                         : isLight
@@ -3405,7 +3405,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                         ? 'bg-white/98 border-slate-300 text-slate-800'
                         : 'bg-slate-950/98 border-slate-700 text-slate-100'
                     }`}>
-                      <div className="text-[9px] uppercase font-bold tracking-wider text-slate-400 px-2 py-0.5">
+                      <div className="text-xs uppercase font-bold tracking-wider text-slate-400 px-2 py-0.5">
                         Focus Dense Cluster:
                       </div>
                       {rankedCountries.slice(0, 5).map(c => (
@@ -3423,7 +3423,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                           }`}
                         >
                           <span className="truncate">{c.name}</span>
-                          <span className="text-[10px] font-mono font-bold text-rose-500 shrink-0 ml-1">
+                          <span className="text-xs font-mono font-bold text-rose-500 shrink-0 ml-1">
                             {c.totalIncidents} {c.totalIncidents === 1 ? 'threat' : 'threats'}
                           </span>
                         </button>
@@ -3441,7 +3441,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                           }`}
                         >
                           <span>Target HQ ({protectedHqLocation.name})</span>
-                          <span className="text-[10px] font-mono text-emerald-400 shrink-0">Target</span>
+                          <span className="text-xs font-mono text-emerald-400 shrink-0">Target</span>
                         </button>
                       </div>
                     </div>
@@ -3456,11 +3456,11 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                       : 'bg-slate-950/98 border-slate-700 text-slate-100'
                   }`}>
                     <div className="flex items-center justify-between pb-1 border-b border-slate-200 dark:border-slate-800">
-                      <span className="text-[10px] font-bold text-slate-600 dark:text-slate-300 flex items-center gap-1">
+                      <span className="text-xs font-bold text-slate-600 dark:text-slate-300 flex items-center gap-1">
                         <Sliders className="w-3 h-3 text-indigo-500" />
                         Precision Stepper
                       </span>
-                      <span className="text-[10px] font-mono font-bold text-indigo-500 dark:text-indigo-400">
+                      <span className="text-xs font-mono font-bold text-indigo-500 dark:text-indigo-400">
                         {Math.round(currentZoomScale * 100)}%
                       </span>
                     </div>
@@ -3475,7 +3475,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                       className="w-full accent-indigo-600 cursor-pointer"
                       aria-label="Precision zoom scale slider"
                     />
-                    <div className="grid grid-cols-4 gap-1 text-[9px] font-mono">
+                    <div className="grid grid-cols-4 gap-1 text-xs font-mono">
                       {[1.0, 1.5, 2.5, 4.0].map(k => (
                         <button
                           key={k}
@@ -3490,7 +3490,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                         </button>
                       ))}
                     </div>
-                    <div className="flex items-center justify-between pt-1 border-t border-slate-200 dark:border-slate-800 text-[10px]">
+                    <div className="flex items-center justify-between pt-1 border-t border-slate-200 dark:border-slate-800 text-xs">
                       <span className="text-slate-500 dark:text-slate-400">Step Granularity:</span>
                       <button
                         onClick={() => setZoomStepMode(prev => prev === 'NORMAL' ? 'FINE' : 'NORMAL')}
@@ -3543,11 +3543,11 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                       <span className="text-slate-900 dark:text-slate-100 text-sm font-semibold truncate max-w-[170px]">
                         Threat Cluster
                       </span>
-                      <span className="font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                      <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
                         [{hoveredCluster.primaryCountryCode}]
                       </span>
                     </div>
-                    <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-tight ${
+                    <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold tracking-tight ${
                       hoveredCluster.criticalCount > 0
                         ? 'bg-rose-500/20 text-rose-400 border border-rose-500/30'
                         : 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
@@ -3557,7 +3557,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                   </div>
 
                   {/* Cluster Jurisdictions & Breakdown */}
-                  <div className="space-y-1.5 bg-slate-100 dark:bg-slate-900/90 rounded-xl p-2.5 border border-slate-200 dark:border-slate-800 text-[11px]">
+                  <div className="space-y-1.5 bg-slate-100 dark:bg-slate-900/90 rounded-xl p-2.5 border border-slate-200 dark:border-slate-800 text-xs">
                     <div className="flex items-center justify-between">
                       <span className="text-slate-500 dark:text-slate-400">Jurisdictions:</span>
                       <span className="font-semibold text-slate-800 dark:text-slate-200">{hoveredCluster.countryNames.join(', ')}</span>
@@ -3579,23 +3579,23 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
 
                   {/* Grouped Threat Items Preview */}
                   <div className="space-y-1 max-h-36 overflow-y-auto pr-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Aggregated Nodes:</span>
+                    <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Aggregated Nodes:</span>
                     {hoveredCluster.items.map((item, idx) => (
                       <div
                         key={item.id || idx}
-                        className="p-2 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-[11px] space-y-0.5"
+                        className="p-2 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs space-y-0.5"
                       >
                         <div className="flex items-center justify-between">
                           <span className="font-mono font-bold text-slate-900 dark:text-slate-100 truncate max-w-[190px]">
                             {item.title}
                           </span>
-                          <span className={`px-1.5 py-0.2 rounded text-[9px] font-bold ${
+                          <span className={`px-1.5 py-0.2 rounded text-xs font-bold ${
                             item.severity === 'CRITICAL' ? 'bg-rose-500/20 text-rose-400' : 'bg-amber-500/20 text-amber-400'
                           }`}>
                             {item.severity}
                           </span>
                         </div>
-                        <div className="text-[10px] text-slate-500 dark:text-slate-400 flex items-center justify-between">
+                        <div className="text-xs text-slate-500 dark:text-slate-400 flex items-center justify-between">
                           <span>Risk: {item.riskScore}/100</span>
                           <span>{item.countryName}</span>
                         </div>
@@ -3604,7 +3604,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                   </div>
 
                   {/* Action Navigation Hint */}
-                  <div className="pt-2 border-t border-slate-200 dark:border-slate-800/80 flex items-center justify-between text-[10px] text-cyan-400 font-semibold">
+                  <div className="pt-2 border-t border-slate-200 dark:border-slate-800/80 flex items-center justify-between text-xs text-cyan-400 font-semibold">
                     <span>💡 Click cluster to zoom in & unbundle</span>
                   </div>
                 </div>
@@ -3645,11 +3645,11 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                       <span className="text-slate-900 dark:text-slate-100 text-sm font-semibold truncate max-w-[170px]">
                         {hoveredCountry.name}
                       </span>
-                      <span className="font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                      <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
                         [{hoveredCountry.iso2}]
                       </span>
                     </div>
-                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold tracking-tight ${
+                    <span className={`px-2 py-0.5 rounded-full text-xs font-bold tracking-tight ${
                       hoveredCountry.totalIncidents > 0
                         ? hoveredCountry.criticalCount > 0
                           ? 'bg-rose-500/20 text-rose-400 border border-rose-500/30'
@@ -3664,12 +3664,12 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
 
                   {/* Threat Density Level Classification */}
                   {hoveredCountry.totalIncidents > 0 && (
-                    <div className="flex items-center justify-between text-[11px] bg-slate-100 dark:bg-slate-900/90 rounded-xl p-2 border border-slate-200 dark:border-slate-800">
-                      <span className="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                    <div className="flex items-center justify-between text-xs bg-slate-100 dark:bg-slate-900/90 rounded-xl p-2 border border-slate-200 dark:border-slate-800">
+                      <span className="text-xs uppercase font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1">
                         <Sliders className="w-3 h-3 text-indigo-400" />
                         Density Tier
                       </span>
-                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded font-mono ${
+                      <span className={`text-xs font-bold px-2 py-0.5 rounded font-mono ${
                         hoveredCountry.totalIncidents >= 2
                           ? 'bg-rose-500/20 text-rose-400 border border-rose-500/30'
                           : 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
@@ -3692,11 +3692,11 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                           {/* 1. Threat Type & Finding Code */}
                           <div className="bg-slate-100 dark:bg-slate-900/90 rounded-xl p-2.5 border border-slate-200 dark:border-slate-800 space-y-1.5">
                             <div className="flex items-center justify-between">
-                              <span className="text-[10px] uppercase font-bold tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                              <span className="text-xs uppercase font-bold tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1">
                                 <ShieldAlert className="w-3 h-3 text-rose-500" />
                                 Threat Type
                               </span>
-                              <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold border border-slate-300 dark:border-slate-700">
+                              <span className="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold border border-slate-300 dark:border-slate-700">
                                 {activeFinding.findingCode}
                               </span>
                             </div>
@@ -3704,7 +3704,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                               <h5 className="font-bold text-xs text-rose-600 dark:text-rose-400 leading-snug">
                                 {formatThreatType(activeFinding.findingType)}
                               </h5>
-                              <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold uppercase font-mono ${
+                              <span className={`px-1.5 py-0.5 rounded text-xs font-bold uppercase font-mono ${
                                 activeFinding.severity === 'CRITICAL'
                                   ? 'bg-rose-500/20 text-rose-400 border border-rose-500/40'
                                   : 'bg-amber-500/20 text-amber-400 border border-amber-500/40'
@@ -3717,7 +3717,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                           {/* 2. Confidence Score with Visual Meter */}
                           <div className="bg-slate-100 dark:bg-slate-900/90 rounded-xl p-2.5 border border-slate-200 dark:border-slate-800 space-y-1.5">
                             <div className="flex items-center justify-between">
-                              <span className="text-[10px] uppercase font-bold tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                              <span className="text-xs uppercase font-bold tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1">
                                 <Gauge className="w-3 h-3 text-indigo-400" />
                                 Confidence Score
                               </span>
@@ -3725,7 +3725,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                                 <span className={`font-mono font-bold text-xs ${confColor}`}>
                                   {confidence}%
                                 </span>
-                                <span className="text-[10px] text-slate-400">({confLabel})</span>
+                                <span className="text-xs text-slate-400">({confLabel})</span>
                               </div>
                             </div>
                             {/* Confidence Progress Bar */}
@@ -3738,27 +3738,27 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                           </div>
 
                           {/* 3. Timestamps (First Observed & Last Active) */}
-                          <div className="bg-slate-100 dark:bg-slate-900/90 rounded-xl p-2.5 border border-slate-200 dark:border-slate-800 space-y-1.5 text-[11px]">
+                          <div className="bg-slate-100 dark:bg-slate-900/90 rounded-xl p-2.5 border border-slate-200 dark:border-slate-800 space-y-1.5 text-xs">
                             <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
-                              <span className="flex items-center gap-1 text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">
+                              <span className="flex items-center gap-1 text-xs uppercase font-bold text-slate-500 dark:text-slate-400">
                                 <Calendar className="w-3 h-3 text-slate-400" />
                                 First Detected
                               </span>
-                              <span className="font-mono text-[10px]">
+                              <span className="font-mono text-xs">
                                 {formatUtcTimestamp(activeFinding.firstSeen)}
                               </span>
                             </div>
                             <div className="flex items-center justify-between text-slate-600 dark:text-slate-300 pt-1 border-t border-slate-200 dark:border-slate-800">
-                              <span className="flex items-center gap-1 text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">
+                              <span className="flex items-center gap-1 text-xs uppercase font-bold text-slate-500 dark:text-slate-400">
                                 <Clock className="w-3 h-3 text-amber-400" />
                                 Last Active
                               </span>
-                              <div className="flex items-center space-x-1 font-mono text-[10px]">
+                              <div className="flex items-center space-x-1 font-mono text-xs">
                                 <span className="text-amber-500 dark:text-amber-300 font-semibold">
                                   {formatUtcTimestamp(activeFinding.lastSeen)}
                                 </span>
                                 {formatRelativeTime(activeFinding.lastSeen) && (
-                                  <span className="text-[9px] px-1 py-0.2 rounded bg-amber-500/15 text-amber-400 font-bold">
+                                  <span className="text-xs px-1 py-0.2 rounded bg-amber-500/15 text-amber-400 font-bold">
                                     {formatRelativeTime(activeFinding.lastSeen)}
                                   </span>
                                 )}
@@ -3767,9 +3767,9 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                           </div>
 
                           {/* 4. Target Asset & Infrastructure Edge */}
-                          <div className="space-y-1 text-[11px] px-1 text-slate-600 dark:text-slate-300">
+                          <div className="space-y-1 text-xs px-1 text-slate-600 dark:text-slate-300">
                             <div className="flex items-center justify-between gap-1">
-                              <span className="text-slate-400 flex items-center gap-1 text-[10px]">
+                              <span className="text-slate-400 flex items-center gap-1 text-xs">
                                 <Globe className="w-2.5 h-2.5 text-indigo-400" />
                                 Target Domain:
                               </span>
@@ -3778,15 +3778,15 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                               </span>
                             </div>
                             <div className="flex items-center justify-between gap-1">
-                              <span className="text-slate-400 flex items-center gap-1 text-[10px]">
+                              <span className="text-slate-400 flex items-center gap-1 text-xs">
                                 <Server className="w-2.5 h-2.5 text-slate-400" />
                                 Host Network:
                               </span>
-                              <span className="font-mono text-[10px] text-slate-400 truncate max-w-[160px]" title={hoveredCountry.topAsn}>
+                              <span className="font-mono text-xs text-slate-400 truncate max-w-[160px]" title={hoveredCountry.topAsn}>
                                 {hoveredCountry.topAsn}
                               </span>
                             </div>
-                            <div className="text-[10px] text-slate-400 flex items-center gap-1 italic pt-0.5">
+                            <div className="text-xs text-slate-400 flex items-center gap-1 italic pt-0.5">
                               <Compass className="w-2.5 h-2.5 text-slate-500" />
                               <span className="truncate">{hoveredCountry.attributionLabel}</span>
                             </div>
@@ -3795,7 +3795,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                           {/* 5. Multiple Threats in Cluster Navigator */}
                           {hoveredCountry.findings.length > 1 && (
                             <div className="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-1">
-                              <div className="flex items-center justify-between text-[10px] text-slate-400">
+                              <div className="flex items-center justify-between text-xs text-slate-400">
                                 <span>Threats in this cluster ({hoveredCountry.findings.length}):</span>
                                 <span className="font-mono">#{activeFindingIndex + 1} of {hoveredCountry.findings.length}</span>
                               </div>
@@ -3807,7 +3807,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                                       e.stopPropagation();
                                       setActiveFindingIndex(idx);
                                     }}
-                                    className={`px-2 py-0.5 rounded text-[10px] font-mono font-semibold transition cursor-pointer whitespace-nowrap ${
+                                    className={`px-2 py-0.5 rounded text-xs font-mono font-semibold transition cursor-pointer whitespace-nowrap ${
                                       activeFindingIndex === idx
                                         ? 'bg-rose-600 text-white shadow-xs'
                                         : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700'
@@ -3837,7 +3837,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                       );
                     })()
                   ) : hoveredCountry.totalIncidents > 0 ? (
-                    <div className="space-y-1.5 text-[11px]">
+                    <div className="space-y-1.5 text-xs">
                       <div className="flex justify-between">
                         <span className="text-slate-400">Critical / High:</span>
                         <span className="font-mono font-bold text-rose-400">
@@ -3852,7 +3852,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                       </div>
                     </div>
                   ) : (
-                    <div className="text-[11px] text-slate-400 italic py-1">
+                    <div className="text-xs text-slate-400 italic py-1">
                       Zero detected rogue hosting infrastructure or phishing vectors in this jurisdiction.
                     </div>
                   )}
@@ -3879,18 +3879,18 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                       <ShieldCheck className="w-4 h-4 text-indigo-500" />
                       <span>{protectedHqLocation.name}</span>
                     </div>
-                    <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                    <span className="px-1.5 py-0.5 rounded text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                       Target Protected
                     </span>
                   </div>
-                  <div className="space-y-1 text-[11px] text-slate-600 dark:text-slate-300">
+                  <div className="space-y-1 text-xs text-slate-600 dark:text-slate-300">
                     <div className="flex justify-between">
                       <span className="text-slate-400">Target Role:</span>
                       <span className="font-semibold text-slate-700 dark:text-slate-200">Corporate HQ & Ingress</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-slate-400">Coordinates:</span>
-                      <span className="font-mono text-[10px]">1.3521° N, 103.8198° E</span>
+                      <span className="font-mono text-xs">1.3521° N, 103.8198° E</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-slate-400">Perimeter Status:</span>
@@ -3899,7 +3899,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                         0 Ingress Breaches
                       </span>
                     </div>
-                    <div className="flex justify-between pt-1 border-t border-slate-200 dark:border-slate-800/80 text-[10px]">
+                    <div className="flex justify-between pt-1 border-t border-slate-200 dark:border-slate-800/80 text-xs">
                       <span className="text-slate-400">Monitored Ingress Routes:</span>
                       <span className="font-mono font-bold text-indigo-400">{rankedCountries.length} Foreign Arcs</span>
                     </div>
@@ -3940,14 +3940,14 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                   Top Origin Jurisdictions
                 </h4>
               </div>
-              <span className="text-[10px] font-mono text-slate-400">
+              <span className="text-xs font-mono text-slate-400">
                 {rankedCountries.length} Foreign Regions
               </span>
             </div>
 
             {/* Active Density Filter Status Banner */}
             {densityMode !== 'ALL' && (
-              <div className="mt-2.5 p-2 rounded-lg bg-indigo-500/10 border border-indigo-500/25 flex items-center justify-between text-[11px]">
+              <div className="mt-2.5 p-2 rounded-lg bg-indigo-500/10 border border-indigo-500/25 flex items-center justify-between text-xs">
                 <span className="text-indigo-400 font-semibold flex items-center gap-1.5">
                   <Filter className="w-3 h-3 text-indigo-400" />
                   <span>
@@ -3959,7 +3959,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                     setDensityMode('ALL');
                     setDensityRange([1, Math.max(maxIncidents, 10)]);
                   }}
-                  className="text-[10px] text-slate-400 hover:text-white cursor-pointer font-bold underline"
+                  className="text-xs text-slate-400 hover:text-white cursor-pointer font-bold underline"
                   title="Clear threat density filter"
                 >
                   Clear
@@ -3994,19 +3994,19 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                   >
                     <div className="flex items-center justify-between text-xs">
                       <div className="flex items-center space-x-2 min-w-0">
-                        <span className="font-mono text-[11px] font-bold text-slate-400 w-4">
+                        <span className="font-mono text-xs font-bold text-slate-400 w-4">
                           #{i + 1}
                         </span>
                         <span className="font-bold text-slate-800 dark:text-slate-100 truncate">
                           {c.name}
                         </span>
-                        <span className="font-mono text-[10px] text-slate-500">
+                        <span className="font-mono text-xs text-slate-500">
                           [{c.iso2}]
                         </span>
                       </div>
 
                       <div className="flex items-center space-x-1.5 shrink-0">
-                        <span className={`text-[9px] font-mono px-1 py-0.2 rounded font-semibold ${
+                        <span className={`text-xs font-mono px-1 py-0.2 rounded font-semibold ${
                           c.totalIncidents >= 2
                             ? 'bg-rose-500/15 text-rose-400 border border-rose-500/30'
                             : 'bg-amber-500/15 text-amber-400 border border-amber-500/30'
@@ -4016,7 +4016,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                         <span className="font-mono font-black text-rose-500">
                           {c.totalIncidents}
                         </span>
-                        <span className="text-[10px] text-slate-400">threats</span>
+                        <span className="text-xs text-slate-400">threats</span>
                         <button
                           onClick={(e) => {
                             e.stopPropagation();
@@ -4042,7 +4042,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                       />
                     </div>
 
-                    <div className="mt-1.5 flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400">
+                    <div className="mt-1.5 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                       <span className="truncate max-w-[150px]">ASN: {c.topAsn}</span>
                       <span>Avg Risk: <strong className="text-rose-400 font-mono">{c.averageRiskScore}</strong></span>
                     </div>
@@ -4057,7 +4057,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                 <ShieldAlert className="w-3.5 h-3.5" />
                 <span>Bulletproof Host Surveillance</span>
               </div>
-              <p className="text-[11px] text-amber-300/90 leading-relaxed">
+              <p className="text-xs text-amber-300/90 leading-relaxed">
                 Autonomous threat telemetry maps verified rogue registrar hubs and bulletproof hosting networks impersonating enterprise brand assets.
               </p>
             </div>
@@ -4120,17 +4120,17 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                       <span className="font-mono text-xs font-bold text-rose-400 truncate">
                         {item.targetDomain}
                       </span>
-                      <span className="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase bg-slate-800 text-slate-300 border border-slate-700">
+                      <span className="px-1.5 py-0.5 rounded text-xs font-bold uppercase bg-slate-800 text-slate-300 border border-slate-700">
                         {item.findingType}
                       </span>
                       {item.domainIntel?.emailSecurity?.hasMx && (
-                        <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30 flex items-center gap-1">
+                        <span className="px-1.5 py-0.5 rounded text-xs font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30 flex items-center gap-1">
                           <Mail className="w-2.5 h-2.5" />
                           Active MX Relay
                         </span>
                       )}
                     </div>
-                    <div className="text-[11px] text-slate-400 flex items-center space-x-3">
+                    <div className="text-xs text-slate-400 flex items-center space-x-3">
                       <span>Registrar: <strong className="text-slate-300 font-medium">{item.domainIntel?.registrar || 'Porkbun LLC'}</strong></span>
                       <span>ASN: <strong className="text-slate-300 font-medium">{item.domainIntel?.asn || 'AS13335'}</strong></span>
                       <span>Discovered: {new Date(item.firstSeen).toLocaleDateString()}</span>
@@ -4142,7 +4142,7 @@ export const BrandGuardThreatHeatmap: React.FC<ThreatHeatmapProps> = ({
                       <span className="text-xs font-mono font-bold text-rose-400">
                         {item.riskScore?.totalScore || 85}/100
                       </span>
-                      <span className="block text-[9px] text-slate-400 uppercase font-semibold">Risk Score</span>
+                      <span className="block text-xs text-slate-400 uppercase font-semibold">Risk Score</span>
                     </div>
                     <button
                       onClick={(e) => {

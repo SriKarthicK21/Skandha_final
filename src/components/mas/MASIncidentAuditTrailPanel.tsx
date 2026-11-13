@@ -269,11 +269,11 @@ export const MASIncidentAuditTrailPanel: React.FC<MASIncidentAuditTrailPanelProp
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center space-x-2">
-              <span className="px-2.5 py-0.5 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-mono flex items-center gap-1">
+              <span className="px-2.5 py-0.5 rounded text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-mono flex items-center gap-1">
                 <Lock className="w-3 h-3 text-indigo-400" />
                 <span>MAS TRM SEC 12 • NOTICE 644 PARA 4</span>
               </span>
-              <span className="text-[10px] text-emerald-400 font-mono flex items-center gap-1 font-bold">
+              <span className="text-xs text-emerald-400 font-mono flex items-center gap-1 font-bold">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
                 <span>SHA-256 IMMUTABLE AUDIT TRAIL</span>
               </span>
@@ -310,7 +310,7 @@ export const MASIncidentAuditTrailPanel: React.FC<MASIncidentAuditTrailPanelProp
             <div className="flex items-center space-x-1 bg-slate-800 p-1 rounded-xl border border-slate-700">
               <button
                 onClick={handleExportJSON}
-                className="px-2.5 py-1.5 rounded-lg text-slate-200 hover:text-white hover:bg-slate-700 text-[11px] font-bold transition flex items-center space-x-1"
+                className="px-2.5 py-1.5 rounded-lg text-slate-200 hover:text-white hover:bg-slate-700 text-xs font-bold transition flex items-center space-x-1"
                 title="Export Signed JSON Ledger"
               >
                 <FileCode className="w-3.5 h-3.5 text-emerald-400" />
@@ -318,7 +318,7 @@ export const MASIncidentAuditTrailPanel: React.FC<MASIncidentAuditTrailPanelProp
               </button>
               <button
                 onClick={handleExportCSV}
-                className="px-2.5 py-1.5 rounded-lg text-slate-200 hover:text-white hover:bg-slate-700 text-[11px] font-bold transition flex items-center space-x-1"
+                className="px-2.5 py-1.5 rounded-lg text-slate-200 hover:text-white hover:bg-slate-700 text-xs font-bold transition flex items-center space-x-1"
                 title="Export MAS Examiner CSV"
               >
                 <Download className="w-3.5 h-3.5 text-amber-400" />
@@ -326,7 +326,7 @@ export const MASIncidentAuditTrailPanel: React.FC<MASIncidentAuditTrailPanelProp
               </button>
               <button
                 onClick={handleExportMarkdown}
-                className="px-2.5 py-1.5 rounded-lg text-slate-200 hover:text-white hover:bg-slate-700 text-[11px] font-bold transition flex items-center space-x-1"
+                className="px-2.5 py-1.5 rounded-lg text-slate-200 hover:text-white hover:bg-slate-700 text-xs font-bold transition flex items-center space-x-1"
                 title="Export Court-Ready Markdown Workpaper"
               >
                 <FileText className="w-3.5 h-3.5 text-indigo-400" />
@@ -339,49 +339,49 @@ export const MASIncidentAuditTrailPanel: React.FC<MASIncidentAuditTrailPanelProp
         {/* 4 Stat Summary Cards */}
         <div className="mt-4 pt-3.5 border-t border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div className="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800">
-            <span className="text-[10px] text-slate-400 uppercase font-mono tracking-wider block">
+            <span className="text-xs text-slate-400 uppercase font-mono tracking-wider block">
               Total Logged Blocks
             </span>
             <div className="text-xl font-bold font-mono text-white mt-0.5">
               {blocks.length} Blocks
             </div>
-            <span className="text-[10px] text-emerald-400 font-mono">
+            <span className="text-xs text-emerald-400 font-mono">
               ● Genesis to Tip Linked
             </span>
           </div>
 
           <div className="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800">
-            <span className="text-[10px] text-slate-400 uppercase font-mono tracking-wider block">
+            <span className="text-xs text-slate-400 uppercase font-mono tracking-wider block">
               User State Changes
             </span>
             <div className="text-xl font-bold font-mono text-indigo-400 mt-0.5">
               {userChangeCount} Changes
             </div>
-            <span className="text-[10px] text-slate-400">
+            <span className="text-xs text-slate-400">
               Field deltas diff-tracked
             </span>
           </div>
 
           <div className="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800">
-            <span className="text-[10px] text-slate-400 uppercase font-mono tracking-wider block">
+            <span className="text-xs text-slate-400 uppercase font-mono tracking-wider block">
               Milestone Transitions
             </span>
             <div className="text-xl font-bold font-mono text-amber-400 mt-0.5">
               {milestoneCount} Milestones
             </div>
-            <span className="text-[10px] text-slate-400">
+            <span className="text-xs text-slate-400">
               Notice 644 statutory tracking
             </span>
           </div>
 
           <div className="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800">
-            <span className="text-[10px] text-slate-400 uppercase font-mono tracking-wider block">
+            <span className="text-xs text-slate-400 uppercase font-mono tracking-wider block">
               Regulatory Accountability
             </span>
             <div className="text-sm font-bold text-white mt-1">
               MAS Notice 644 Cl. 4
             </div>
-            <span className="text-[10px] text-emerald-400 font-mono">
+            <span className="text-xs text-emerald-400 font-mono">
               Singapore Evidence Act Cap. 97
             </span>
           </div>
@@ -410,7 +410,7 @@ export const MASIncidentAuditTrailPanel: React.FC<MASIncidentAuditTrailPanelProp
               }`}
             >
               <span>{tab.label}</span>
-              <span className={`px-1.5 py-0.2 rounded text-[10px] font-mono ${
+              <span className={`px-1.5 py-0.2 rounded text-xs font-mono ${
                 selectedCategory === tab.id ? 'bg-indigo-700 text-white' : 'bg-slate-900 text-slate-400'
               }`}>
                 {tab.count}
@@ -473,7 +473,7 @@ export const MASIncidentAuditTrailPanel: React.FC<MASIncidentAuditTrailPanelProp
                       {block.blockId}
                     </span>
                     <span
-                      className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider font-mono ${
+                      className={`px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider font-mono ${
                         isDispatch
                           ? 'bg-emerald-950 text-emerald-300 border border-emerald-800'
                           : isMilestone
@@ -489,7 +489,7 @@ export const MASIncidentAuditTrailPanel: React.FC<MASIncidentAuditTrailPanelProp
                     >
                       {block.category.replace('_', ' ')}
                     </span>
-                    <span className="px-2 py-0.5 rounded text-[9px] font-mono bg-slate-800/80 text-slate-400">
+                    <span className="px-2 py-0.5 rounded text-xs font-mono bg-slate-800/80 text-slate-400">
                       {block.incidentRef}
                     </span>
                   </div>
@@ -502,7 +502,7 @@ export const MASIncidentAuditTrailPanel: React.FC<MASIncidentAuditTrailPanelProp
 
                     <button
                       onClick={() => setInspectingBlock(block)}
-                      className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-[11px] font-bold transition flex items-center space-x-1 border border-slate-700"
+                      className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-bold transition flex items-center space-x-1 border border-slate-700"
                     >
                       <Eye className="w-3 h-3 text-indigo-400" />
                       <span>Inspect Hash</span>
@@ -523,7 +523,7 @@ export const MASIncidentAuditTrailPanel: React.FC<MASIncidentAuditTrailPanelProp
                 {/* Field-Level State Changes (Diffs) */}
                 {block.diffs && block.diffs.length > 0 && (
                   <div className="p-3 rounded-lg bg-slate-950 border border-purple-900/40 space-y-1.5">
-                    <div className="text-[10px] uppercase font-bold text-purple-300 tracking-wider flex items-center gap-1">
+                    <div className="text-xs uppercase font-bold text-purple-300 tracking-wider flex items-center gap-1">
                       <Sliders className="w-3 h-3 text-purple-400" />
                       <span>User State Parameter Modifications (Delta)</span>
                     </div>
@@ -531,7 +531,7 @@ export const MASIncidentAuditTrailPanel: React.FC<MASIncidentAuditTrailPanelProp
                       {block.diffs.map((diff, dIdx) => (
                         <div
                           key={dIdx}
-                          className="p-2 rounded bg-slate-900/80 border border-slate-800 text-[11px] space-y-0.5"
+                          className="p-2 rounded bg-slate-900/80 border border-slate-800 text-xs space-y-0.5"
                         >
                           <span className="text-slate-400 font-semibold block">{diff.fieldLabel}:</span>
                           <div className="flex items-center space-x-1.5 font-mono">
@@ -551,7 +551,7 @@ export const MASIncidentAuditTrailPanel: React.FC<MASIncidentAuditTrailPanelProp
 
                 {/* Forensic Metadata (if present) */}
                 {block.metadata && Object.keys(block.metadata).length > 0 && (
-                  <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
+                  <div className="flex flex-wrap items-center gap-1.5 text-xs">
                     <span className="text-slate-500 font-mono">Evidence Meta:</span>
                     {Object.entries(block.metadata).map(([k, v]) => (
                       <span
@@ -570,18 +570,18 @@ export const MASIncidentAuditTrailPanel: React.FC<MASIncidentAuditTrailPanelProp
                     <div className="flex items-center space-x-1.5 text-slate-300 font-medium">
                       <User className="w-3.5 h-3.5 text-indigo-400" />
                       <strong className="text-white">{block.actor.name}</strong>
-                      <span className="text-slate-400 text-[11px]">({block.actor.role})</span>
+                      <span className="text-slate-400 text-xs">({block.actor.role})</span>
                     </div>
 
                     <span className="text-slate-600">•</span>
 
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-indigo-300 border border-slate-700">
+                    <span className="px-2 py-0.5 rounded text-xs font-mono bg-slate-800 text-indigo-300 border border-slate-700">
                       {block.statutoryClause}
                     </span>
                   </div>
 
                   {/* Cryptographic Hash Pills */}
-                  <div className="flex items-center space-x-2 font-mono text-[10px]">
+                  <div className="flex items-center space-x-2 font-mono text-xs">
                     <div className="flex items-center space-x-1 bg-slate-950 px-2 py-0.5 rounded border border-slate-800">
                       <span className="text-slate-500">Hash:</span>
                       <span className="text-emerald-400 font-bold" title={block.blockHash}>
@@ -603,7 +603,7 @@ export const MASIncidentAuditTrailPanel: React.FC<MASIncidentAuditTrailPanelProp
                       </span>
                     </div>
 
-                    <span className="px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 text-[9px] font-bold">
+                    <span className="px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 text-xs font-bold">
                       VERIFIED
                     </span>
                   </div>
@@ -625,7 +625,7 @@ export const MASIncidentAuditTrailPanel: React.FC<MASIncidentAuditTrailPanelProp
                   <h3 className="text-sm font-bold text-white">
                     Cryptographic Block Inspection: #{inspectingBlock.sequenceNumber} [{inspectingBlock.blockId}]
                   </h3>
-                  <span className="text-[10px] text-slate-400 font-mono">
+                  <span className="text-xs text-slate-400 font-mono">
                     MAS TRM Section 12 Forensics & Electronic Chain of Custody
                   </span>
                 </div>
@@ -642,27 +642,27 @@ export const MASIncidentAuditTrailPanel: React.FC<MASIncidentAuditTrailPanelProp
             <div className="space-y-3 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-                  <span className="text-slate-500 text-[10px] uppercase font-mono">Incident Reference</span>
+                  <span className="text-slate-500 text-xs uppercase font-mono">Incident Reference</span>
                   <div className="font-bold text-white font-mono">{inspectingBlock.incidentRef}</div>
                 </div>
                 <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-                  <span className="text-slate-500 text-[10px] uppercase font-mono">Timestamp (SGT UTC+8)</span>
+                  <span className="text-slate-500 text-xs uppercase font-mono">Timestamp (SGT UTC+8)</span>
                   <div className="font-bold text-indigo-300 font-mono">{inspectingBlock.localTimestampSGT}</div>
                 </div>
               </div>
 
               {/* Actor Identity Credentials */}
               <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
-                <span className="text-slate-500 text-[10px] uppercase font-mono">Attesting Officer Identity</span>
+                <span className="text-slate-500 text-xs uppercase font-mono">Attesting Officer Identity</span>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-slate-300">
                   <div>
                     <strong className="text-white">{inspectingBlock.actor.name}</strong> • {inspectingBlock.actor.role}
                   </div>
-                  <div className="font-mono text-slate-400 text-[11px]">
+                  <div className="font-mono text-slate-400 text-xs">
                     {inspectingBlock.actor.email}
                   </div>
                 </div>
-                <div className="text-[10px] font-mono text-slate-500 pt-1 border-t border-slate-900 flex items-center justify-between">
+                <div className="text-xs font-mono text-slate-500 pt-1 border-t border-slate-900 flex items-center justify-between">
                   <span>Terminal ID: {inspectingBlock.actor.terminalId}</span>
                   <span>Originating IP: {inspectingBlock.actor.ipAddress}</span>
                 </div>
@@ -671,18 +671,18 @@ export const MASIncidentAuditTrailPanel: React.FC<MASIncidentAuditTrailPanelProp
               {/* Cryptographic Proofs */}
               <div className="p-3.5 rounded-xl bg-slate-950 border border-emerald-900/40 space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold text-emerald-400 flex items-center gap-1.5 uppercase tracking-wider font-mono">
+                  <span className="text-xs font-bold text-emerald-400 flex items-center gap-1.5 uppercase tracking-wider font-mono">
                     <ShieldCheck className="w-4 h-4 text-emerald-400" />
                     <span>Cryptographic SHA-256 Digest & Hash Chaining</span>
                   </span>
-                  <span className="px-2 py-0.5 rounded text-[9px] font-mono font-bold bg-emerald-950 text-emerald-300 border border-emerald-800">
+                  <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-emerald-950 text-emerald-300 border border-emerald-800">
                     STATUS: UNALTERED & VERIFIED
                   </span>
                 </div>
 
-                <div className="space-y-2 font-mono text-[11px]">
+                <div className="space-y-2 font-mono text-xs">
                   <div>
-                    <div className="text-[10px] text-slate-500 mb-0.5 flex items-center justify-between">
+                    <div className="text-xs text-slate-500 mb-0.5 flex items-center justify-between">
                       <span>PREVIOUS BLOCK HASH (LINKED PREDECESSOR):</span>
                       <button
                         onClick={() => handleCopy(inspectingBlock.previousHash, 'Previous Hash')}
@@ -697,7 +697,7 @@ export const MASIncidentAuditTrailPanel: React.FC<MASIncidentAuditTrailPanelProp
                   </div>
 
                   <div>
-                    <div className="text-[10px] text-slate-500 mb-0.5 flex items-center justify-between">
+                    <div className="text-xs text-slate-500 mb-0.5 flex items-center justify-between">
                       <span>PAYLOAD CANONICAL DIGEST:</span>
                       <button
                         onClick={() => handleCopy(inspectingBlock.payloadDigest, 'Payload Digest')}
@@ -712,7 +712,7 @@ export const MASIncidentAuditTrailPanel: React.FC<MASIncidentAuditTrailPanelProp
                   </div>
 
                   <div>
-                    <div className="text-[10px] text-slate-500 mb-0.5 flex items-center justify-between">
+                    <div className="text-xs text-slate-500 mb-0.5 flex items-center justify-between">
                       <span>BLOCK SHA-256 HASH (DIGITAL FINGERPRINT):</span>
                       <button
                         onClick={() => handleCopy(inspectingBlock.blockHash, 'Block SHA-256')}
@@ -727,7 +727,7 @@ export const MASIncidentAuditTrailPanel: React.FC<MASIncidentAuditTrailPanelProp
                   </div>
 
                   <div>
-                    <div className="text-[10px] text-slate-500 mb-0.5 flex items-center justify-between">
+                    <div className="text-xs text-slate-500 mb-0.5 flex items-center justify-between">
                       <span>DIGITAL SIGNATURE:</span>
                     </div>
                     <div className="p-2 rounded bg-slate-900 text-indigo-300 break-all border border-slate-800">
@@ -738,7 +738,7 @@ export const MASIncidentAuditTrailPanel: React.FC<MASIncidentAuditTrailPanelProp
               </div>
 
               {/* Legal Admissibility Notice */}
-              <div className="p-3 rounded-xl bg-slate-800/40 border border-slate-800 text-[11px] text-slate-400 leading-relaxed">
+              <div className="p-3 rounded-xl bg-slate-800/40 border border-slate-800 text-xs text-slate-400 leading-relaxed">
                 <strong className="text-slate-200 block mb-0.5">Singapore Evidence Act (Cap. 97) Admissibility Certification:</strong>
                 This record was automatically generated and cryptographically sealed at the time of the incident response event. The SHA-256 hash algorithm satisfies RFC 3161 timestamping and Federal Rules of Evidence FRE 902(13)/(14) requirements for self-authenticating electronic records.
               </div>
@@ -855,7 +855,7 @@ export const MASIncidentAuditTrailPanel: React.FC<MASIncidentAuditTrailPanelProp
                 </div>
               </div>
 
-              <div className="p-2.5 rounded-xl bg-indigo-950/40 border border-indigo-800/40 text-[11px] text-indigo-300 flex items-center gap-2">
+              <div className="p-2.5 rounded-xl bg-indigo-950/40 border border-indigo-800/40 text-xs text-indigo-300 flex items-center gap-2">
                 <Lock className="w-4 h-4 text-indigo-400 shrink-0" />
                 <span>
                   This entry will be permanently appended to the immutable SHA-256 audit ledger. Once sealed, it cannot be modified or purged.
@@ -931,7 +931,7 @@ export const MASIncidentAuditTrailPanel: React.FC<MASIncidentAuditTrailPanelProp
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2 font-mono text-[11px]">
+                <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2 font-mono text-xs">
                   <div className="flex items-center justify-between">
                     <span className="text-slate-400">Total Blocks Evaluated:</span>
                     <span className="font-bold text-white">{verificationResult.totalBlocks}</span>
@@ -945,14 +945,14 @@ export const MASIncidentAuditTrailPanel: React.FC<MASIncidentAuditTrailPanelProp
                     <span className="font-bold text-slate-200">{verificationResult.tamperedBlocks}</span>
                   </div>
                   <div className="pt-2 border-t border-slate-800 space-y-1">
-                    <span className="text-slate-500 text-[10px] block">MERKLE CHAIN ROOT DIGEST:</span>
+                    <span className="text-slate-500 text-xs block">MERKLE CHAIN ROOT DIGEST:</span>
                     <span className="text-indigo-400 break-all select-all block">
                       {verificationResult.merkleRoot}
                     </span>
                   </div>
                 </div>
 
-                <div className="p-3 rounded-xl bg-slate-800/40 border border-slate-800 text-[11px] text-slate-400">
+                <div className="p-3 rounded-xl bg-slate-800/40 border border-slate-800 text-xs text-slate-400">
                   <strong className="text-slate-200 block mb-0.5">MAS Examination Readiness:</strong>
                   Audit ledger satisfies all criteria under MAS Notice 644 Clause 4 and MAS TRM Guidelines (Nov 2021) Section 12. Suitable for regulatory inspection submission.
                 </div>

@@ -162,7 +162,7 @@ export const DynamicContentTranslator: React.FC<DynamicContentTranslatorProps> =
           <Languages className="w-5 h-5 text-indigo-500" />
           <div>
             <h4 className="font-bold text-sm">Dynamic Artefact Translator</h4>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-xs text-slate-400">
               Isolated multi-tenant translation for {entityType.replace('_', ' ')}
             </p>
           </div>
@@ -170,7 +170,7 @@ export const DynamicContentTranslator: React.FC<DynamicContentTranslatorProps> =
 
         {activeRecord && (
           <div className="flex items-center space-x-2">
-            <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase border ${
+            <span className={`px-2 py-0.5 rounded-full text-xs font-mono font-bold uppercase border ${
               activeRecord.status === 'APPROVED'
                 ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20'
                 : activeRecord.status === 'REJECTED'
@@ -194,7 +194,7 @@ export const DynamicContentTranslator: React.FC<DynamicContentTranslatorProps> =
       {/* Language Pickers */}
       <div className="flex items-center space-x-3 mb-4 text-xs">
         <div className="flex-1">
-          <label className="block text-[10px] uppercase font-bold text-slate-400 mb-1">
+          <label className="block text-xs uppercase font-bold text-slate-400 mb-1">
             Source Language
           </label>
           <select
@@ -213,7 +213,7 @@ export const DynamicContentTranslator: React.FC<DynamicContentTranslatorProps> =
         <ArrowRight className="w-4 h-4 text-slate-400 mt-4 shrink-0" />
 
         <div className="flex-1">
-          <label className="block text-[10px] uppercase font-bold text-slate-400 mb-1">
+          <label className="block text-xs uppercase font-bold text-slate-400 mb-1">
             Target Language
           </label>
           <select
@@ -234,9 +234,9 @@ export const DynamicContentTranslator: React.FC<DynamicContentTranslatorProps> =
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
         {/* Source Text (Protected, Read-Only) */}
         <div>
-          <div className="flex items-center justify-between text-[11px] font-bold text-slate-400 mb-1">
+          <div className="flex items-center justify-between text-xs font-bold text-slate-400 mb-1">
             <span>Canonical Original Text</span>
-            <span className="text-[10px] font-mono text-emerald-500">● Immutable</span>
+            <span className="text-xs font-mono text-emerald-500">● Immutable</span>
           </div>
           <div className={`p-3 rounded-xl border text-xs leading-relaxed max-h-48 overflow-y-auto ${
             isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-800/60 border-slate-700'
@@ -247,10 +247,10 @@ export const DynamicContentTranslator: React.FC<DynamicContentTranslatorProps> =
 
         {/* Target Translation */}
         <div>
-          <div className="flex items-center justify-between text-[11px] font-bold text-slate-400 mb-1">
+          <div className="flex items-center justify-between text-xs font-bold text-slate-400 mb-1">
             <span>Translated Version ({SUPPORTED_LOCALES[targetLocale]?.nativeName})</span>
             {activeRecord && (
-              <span className="text-[10px] font-mono opacity-80">
+              <span className="text-xs font-mono opacity-80">
                 Provider: {activeRecord.provider}
               </span>
             )}
@@ -308,7 +308,7 @@ export const DynamicContentTranslator: React.FC<DynamicContentTranslatorProps> =
           <div className="font-bold text-xs mb-2">Audit & Approval History</div>
           <div className="space-y-1.5 max-h-32 overflow-y-auto">
             {activeRecord.approvalHistory.map((item, idx) => (
-              <div key={idx} className="flex items-center justify-between text-[11px] text-slate-400">
+              <div key={idx} className="flex items-center justify-between text-xs text-slate-400">
                 <span>{item.comment}</span>
                 <span className="font-mono">{new Date(item.timestamp).toLocaleTimeString()}</span>
               </div>

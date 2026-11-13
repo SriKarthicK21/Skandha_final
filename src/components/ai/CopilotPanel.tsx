@@ -289,11 +289,11 @@ export const CopilotPanel: React.FC<CopilotPanelProps> = ({
               <h3 className="text-xs font-bold text-white tracking-tight flex items-center space-x-1.5">
                 <span>GRC AI Copilot</span>
               </h3>
-              <span className="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              <span className="text-xs font-mono font-bold px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                 Enterprise
               </span>
             </div>
-            <p className="text-[10px] text-slate-400 font-medium truncate max-w-[200px]">
+            <p className="text-xs text-slate-400 font-medium truncate max-w-[200px]">
               {currentFrameworkLabel}
             </p>
           </div>
@@ -343,7 +343,7 @@ export const CopilotPanel: React.FC<CopilotPanelProps> = ({
               <div
                 className="absolute right-0 mt-1 w-56 rounded-xl bg-slate-900/98 border border-slate-700 shadow-2xl py-1 z-50 text-xs backdrop-blur-lg animate-in fade-in zoom-in-95"
               >
-                <div className="px-3 py-1.5 border-b border-slate-800 text-[10px] font-mono text-slate-400 uppercase tracking-wider">
+                <div className="px-3 py-1.5 border-b border-slate-800 text-xs font-mono text-slate-400 uppercase tracking-wider">
                   Copilot Controls
                 </div>
                 <button
@@ -363,7 +363,7 @@ export const CopilotPanel: React.FC<CopilotPanelProps> = ({
                     <RotateCcw className="w-3.5 h-3.5 text-indigo-400 group-hover:rotate-[-45deg] transition-transform duration-200" />
                     <span className="font-medium text-slate-200 group-hover:text-white">Reset Position</span>
                   </div>
-                  <span className="text-[9px] text-indigo-400/80 font-mono bg-indigo-950/70 px-1.5 py-0.5 rounded border border-indigo-500/30">
+                  <span className="text-xs text-indigo-400/80 font-mono bg-indigo-950/70 px-1.5 py-0.5 rounded border border-indigo-500/30">
                     Default
                   </span>
                 </button>
@@ -431,7 +431,7 @@ export const CopilotPanel: React.FC<CopilotPanelProps> = ({
             <button
               type="button"
               onClick={onOpenMultiTurnChatbot}
-              className="px-2 py-1 rounded-lg bg-indigo-950/80 hover:bg-indigo-900 text-indigo-300 hover:text-white border border-indigo-700/60 text-[10px] font-semibold flex items-center space-x-1 transition shadow-sm cursor-pointer"
+              className="px-2 py-1 rounded-lg bg-indigo-950/80 hover:bg-indigo-900 text-indigo-300 hover:text-white border border-indigo-700/60 text-xs font-semibold flex items-center space-x-1 transition shadow-sm cursor-pointer"
               title="Open Gemini Multi-Turn Chatbot with Role Selection"
             >
               <Bot className="w-3 h-3 text-indigo-400" />
@@ -467,7 +467,7 @@ export const CopilotPanel: React.FC<CopilotPanelProps> = ({
       {showMoveModal && (
         <div className="p-3 bg-slate-900/98 border-b border-indigo-500/25 text-xs animate-in slide-in-from-top-2">
           <div className="flex items-center justify-between mb-2">
-            <span className="font-bold text-white flex items-center space-x-1.5 text-[11px]">
+            <span className="font-bold text-white flex items-center space-x-1.5 text-xs">
               <Compass className="w-3.5 h-3.5 text-indigo-400" />
               <span>Select Screen Edge Docking Preset</span>
             </span>
@@ -486,7 +486,7 @@ export const CopilotPanel: React.FC<CopilotPanelProps> = ({
                 onSnapToPreset('top-left');
                 setShowMoveModal(false);
               }}
-              className="p-1.5 rounded-lg bg-slate-800/90 hover:bg-indigo-950/80 text-slate-300 hover:text-white border border-slate-700/80 hover:border-indigo-500/50 text-[11px] font-medium transition"
+              className="p-1.5 rounded-lg bg-slate-800/90 hover:bg-indigo-950/80 text-slate-300 hover:text-white border border-slate-700/80 hover:border-indigo-500/50 text-xs font-medium transition"
             >
               ↖ Top-Left
             </button>
@@ -496,7 +496,7 @@ export const CopilotPanel: React.FC<CopilotPanelProps> = ({
                 onSnapToPreset('top-right');
                 setShowMoveModal(false);
               }}
-              className="p-1.5 rounded-lg bg-slate-800/90 hover:bg-indigo-950/80 text-slate-300 hover:text-white border border-slate-700/80 hover:border-indigo-500/50 text-[11px] font-medium transition"
+              className="p-1.5 rounded-lg bg-slate-800/90 hover:bg-indigo-950/80 text-slate-300 hover:text-white border border-slate-700/80 hover:border-indigo-500/50 text-xs font-medium transition"
             >
               ↗ Top-Right
             </button>
@@ -506,7 +506,7 @@ export const CopilotPanel: React.FC<CopilotPanelProps> = ({
                 onSnapToPreset('middle-left');
                 setShowMoveModal(false);
               }}
-              className="p-1.5 rounded-lg bg-slate-800/90 hover:bg-indigo-950/80 text-slate-300 hover:text-white border border-slate-700/80 hover:border-indigo-500/50 text-[11px] font-medium transition"
+              className="p-1.5 rounded-lg bg-slate-800/90 hover:bg-indigo-950/80 text-slate-300 hover:text-white border border-slate-700/80 hover:border-indigo-500/50 text-xs font-medium transition"
             >
               ← Middle-Left
             </button>
@@ -516,7 +516,7 @@ export const CopilotPanel: React.FC<CopilotPanelProps> = ({
                 onSnapToPreset('middle-right');
                 setShowMoveModal(false);
               }}
-              className="p-1.5 rounded-lg bg-slate-800/90 hover:bg-indigo-950/80 text-slate-300 hover:text-white border border-slate-700/80 hover:border-indigo-500/50 text-[11px] font-medium transition"
+              className="p-1.5 rounded-lg bg-slate-800/90 hover:bg-indigo-950/80 text-slate-300 hover:text-white border border-slate-700/80 hover:border-indigo-500/50 text-xs font-medium transition"
             >
               → Middle-Right
             </button>
@@ -526,7 +526,7 @@ export const CopilotPanel: React.FC<CopilotPanelProps> = ({
                 onSnapToPreset('bottom-left');
                 setShowMoveModal(false);
               }}
-              className="p-1.5 rounded-lg bg-slate-800/90 hover:bg-indigo-950/80 text-slate-300 hover:text-white border border-slate-700/80 hover:border-indigo-500/50 text-[11px] font-medium transition"
+              className="p-1.5 rounded-lg bg-slate-800/90 hover:bg-indigo-950/80 text-slate-300 hover:text-white border border-slate-700/80 hover:border-indigo-500/50 text-xs font-medium transition"
             >
               ↙ Bottom-Left
             </button>
@@ -536,13 +536,13 @@ export const CopilotPanel: React.FC<CopilotPanelProps> = ({
                 onSnapToPreset('bottom-right');
                 setShowMoveModal(false);
               }}
-              className="p-1.5 rounded-lg bg-slate-800/90 hover:bg-indigo-950/80 text-slate-300 hover:text-white border border-slate-700/80 hover:border-indigo-500/50 text-[11px] font-medium transition"
+              className="p-1.5 rounded-lg bg-slate-800/90 hover:bg-indigo-950/80 text-slate-300 hover:text-white border border-slate-700/80 hover:border-indigo-500/50 text-xs font-medium transition"
             >
               ↘ Bottom-Right
             </button>
           </div>
           <div className="mt-2.5 pt-2 border-t border-slate-800/80 flex items-center justify-between">
-            <span className="text-[10px] text-slate-400">Want default coordinates?</span>
+            <span className="text-xs text-slate-400">Want default coordinates?</span>
             <button
               type="button"
               onClick={() => {
@@ -551,7 +551,7 @@ export const CopilotPanel: React.FC<CopilotPanelProps> = ({
                 setResetFeedback(true);
                 setTimeout(() => setResetFeedback(false), 2400);
               }}
-              className="px-2.5 py-1 text-[10px] font-medium text-indigo-300 hover:text-white bg-indigo-950/70 hover:bg-indigo-900/90 rounded-md border border-indigo-500/40 flex items-center space-x-1.5 transition active:scale-95 shadow-sm"
+              className="px-2.5 py-1 text-xs font-medium text-indigo-300 hover:text-white bg-indigo-950/70 hover:bg-indigo-900/90 rounded-md border border-indigo-500/40 flex items-center space-x-1.5 transition active:scale-95 shadow-sm"
               title="Reset Position to Default (Bottom-Right)"
             >
               <RotateCcw className="w-3 h-3 text-indigo-400" />
@@ -577,10 +577,10 @@ export const CopilotPanel: React.FC<CopilotPanelProps> = ({
               <X className="w-3 h-3" />
             </button>
           </div>
-          <p className="text-[11px] text-slate-300 leading-relaxed mb-2.5">
+          <p className="text-xs text-slate-300 leading-relaxed mb-2.5">
             All AI queries are strictly bounded to your organization's tenant context with zero cross-tenant leakage. Audit hashes, evidence, and prompts are processed under enterprise confidentiality and never used to train public models.
           </p>
-          <div className="flex items-center space-x-2 text-[10px] text-slate-400 font-mono">
+          <div className="flex items-center space-x-2 text-xs text-slate-400 font-mono">
             <span className="text-emerald-400">● Strict RBAC</span>
             <span>•</span>
             <span className="text-indigo-400">Zero Retention</span>
@@ -591,7 +591,7 @@ export const CopilotPanel: React.FC<CopilotPanelProps> = ({
       )}
 
       {/* 2. Context-Aware Sub-header */}
-      <div className="px-3.5 py-1.5 bg-[#0B0F19]/90 border-b border-slate-800/80 flex items-center justify-between text-[10px] font-mono text-slate-400 select-none">
+      <div className="px-3.5 py-1.5 bg-[#0B0F19]/90 border-b border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400 select-none">
         <div className="flex items-center space-x-1.5 truncate">
           <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 shrink-0" />
           <span className="text-indigo-300 font-semibold truncate">Live Scope:</span>
@@ -602,7 +602,7 @@ export const CopilotPanel: React.FC<CopilotPanelProps> = ({
 
       {/* Position Reset Success Confirmation */}
       {resetFeedback && (
-        <div className="px-3 py-1.5 bg-emerald-950/90 border-b border-emerald-500/40 text-[11px] text-emerald-200 flex items-center justify-between animate-in slide-in-from-top-1 transition-all select-none">
+        <div className="px-3 py-1.5 bg-emerald-950/90 border-b border-emerald-500/40 text-xs text-emerald-200 flex items-center justify-between animate-in slide-in-from-top-1 transition-all select-none">
           <div className="flex items-center space-x-2">
             <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
             <span>Widget position reverted to default (Bottom-Right)</span>
@@ -626,7 +626,7 @@ export const CopilotPanel: React.FC<CopilotPanelProps> = ({
             className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'} group`}
           >
             {/* Sender Meta Tag */}
-            <div className="flex items-center space-x-1.5 mb-1 text-[10px] text-slate-400 select-none">
+            <div className="flex items-center space-x-1.5 mb-1 text-xs text-slate-400 select-none">
               {msg.sender === 'ai' ? (
                 <>
                   <SkandaGRCopilotIcon size={12} status="online" animate={false} />
@@ -658,11 +658,11 @@ export const CopilotPanel: React.FC<CopilotPanelProps> = ({
               {/* Citations / Regulatory References */}
               {msg.citations && msg.citations.length > 0 && (
                 <div className="mt-3 pt-2 border-t border-slate-800/80 flex flex-wrap items-center gap-1.5">
-                  <span className="text-[10px] text-slate-400 font-mono">Citations:</span>
+                  <span className="text-xs text-slate-400 font-mono">Citations:</span>
                   {msg.citations.map((cite, cIdx) => (
                     <span
                       key={cIdx}
-                      className="px-2 py-0.5 rounded bg-indigo-950/80 border border-indigo-700/50 text-[10px] text-indigo-300 font-mono"
+                      className="px-2 py-0.5 rounded bg-indigo-950/80 border border-indigo-700/50 text-xs text-indigo-300 font-mono"
                     >
                       {cite.label} ({cite.ref})
                     </span>
@@ -682,7 +682,7 @@ export const CopilotPanel: React.FC<CopilotPanelProps> = ({
                           onNavigateModule(act.moduleId);
                         }
                       }}
-                      className="flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-indigo-950/80 hover:bg-indigo-900 text-indigo-300 hover:text-white border border-indigo-600/50 text-[10px] font-semibold transition shadow-sm active:scale-95"
+                      className="flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-indigo-950/80 hover:bg-indigo-900 text-indigo-300 hover:text-white border border-indigo-600/50 text-xs font-semibold transition shadow-sm active:scale-95"
                     >
                       <span>{act.label}</span>
                       <ArrowRight className="w-2.5 h-2.5" />
@@ -730,7 +730,7 @@ export const CopilotPanel: React.FC<CopilotPanelProps> = ({
             <div className="w-2 h-2 rounded-full bg-indigo-400 animate-bounce" />
             <div className="w-2 h-2 rounded-full bg-sky-400 animate-bounce [animation-delay:0.2s]" />
             <div className="w-2 h-2 rounded-full bg-purple-400 animate-bounce [animation-delay:0.4s]" />
-            <span className="text-[11px] text-slate-400 font-mono">
+            <span className="text-xs text-slate-400 font-mono">
               Analyzing governance artifacts & policy controls...
             </span>
           </div>
@@ -746,7 +746,7 @@ export const CopilotPanel: React.FC<CopilotPanelProps> = ({
             key={i}
             type="button"
             onClick={() => onSendMessage(prompt)}
-            className="shrink-0 px-2.5 py-1 rounded-full bg-slate-900/90 hover:bg-indigo-950 text-slate-300 hover:text-indigo-200 border border-slate-800 hover:border-indigo-600/60 text-[10px] font-medium transition flex items-center space-x-1 active:scale-95"
+            className="shrink-0 px-2.5 py-1 rounded-full bg-slate-900/90 hover:bg-indigo-950 text-slate-300 hover:text-indigo-200 border border-slate-800 hover:border-indigo-600/60 text-xs font-medium transition flex items-center space-x-1 active:scale-95"
           >
             <Sparkles className="w-2.5 h-2.5 text-indigo-400" />
             <span className="truncate max-w-[200px]">{prompt}</span>
@@ -794,7 +794,7 @@ export const CopilotPanel: React.FC<CopilotPanelProps> = ({
           </button>
         </div>
 
-        <div className="mt-1.5 flex items-center justify-between text-[9px] text-slate-500 font-mono select-none">
+        <div className="mt-1.5 flex items-center justify-between text-xs text-slate-500 font-mono select-none">
           <span className="flex items-center space-x-1 truncate">
             <CornerDownLeft className="w-2.5 h-2.5 text-slate-400 inline" />
             <span>Enter to send • Shift+Enter for newline</span>

@@ -779,7 +779,7 @@ export const PolicyGovernanceWorkspace: React.FC<PolicyGovernanceWorkspaceProps>
                       <div className="font-semibold text-white flex items-center gap-2">
                         <span>{doc.code}</span>
                         {doc.status === 'PUBLISHED' && (
-                          <span className="p-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px]" title="SHA-256 WORM Sealed">
+                          <span className="p-0.5 rounded bg-emerald-500/20 text-emerald-400 text-xs" title="SHA-256 WORM Sealed">
                             <Lock className="w-3 h-3" />
                           </span>
                         )}
@@ -1016,7 +1016,7 @@ export const PolicyGovernanceWorkspace: React.FC<PolicyGovernanceWorkspaceProps>
                       <p className="text-xs font-mono text-slate-300 break-all bg-slate-900/80 p-2.5 rounded border border-slate-700">
                         {experience.policy.sha256Digest}
                       </p>
-                      <p className="text-[11px] text-slate-400">Immutable cryptographic publication seal.</p>
+                      <p className="text-xs text-slate-400">Immutable cryptographic publication seal.</p>
                     </div>
                   </div>
                 </div>
@@ -1230,7 +1230,7 @@ export const PolicyGovernanceWorkspace: React.FC<PolicyGovernanceWorkspaceProps>
                           <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
                             <div className={`h-full ${dim.passed ? 'bg-emerald-500' : 'bg-rose-500'}`} style={{ width: `${dim.score}%` }} />
                           </div>
-                          <p className="text-slate-400 text-[11px]">{dim.observations[0]}</p>
+                          <p className="text-slate-400 text-xs">{dim.observations[0]}</p>
                         </div>
                       ))}
                     </div>
@@ -1250,7 +1250,7 @@ export const PolicyGovernanceWorkspace: React.FC<PolicyGovernanceWorkspaceProps>
                           <span className="text-slate-400">{v.publishedAt ? new Date(v.publishedAt).toLocaleString() : 'Draft'}</span>
                         </div>
                         <p className="text-slate-300">{v.changeSummary}</p>
-                        <div className="text-slate-400 font-mono text-[11px] break-all bg-slate-800/60 p-2 rounded mt-1">
+                        <div className="text-slate-400 font-mono text-xs break-all bg-slate-800/60 p-2 rounded mt-1">
                           SHA-256: {v.sha256Digest}
                         </div>
                       </div>
@@ -1345,12 +1345,12 @@ export const PolicyGovernanceWorkspace: React.FC<PolicyGovernanceWorkspaceProps>
                     <div key={stmt.statementId} className="p-3 bg-slate-900/80 border border-slate-700 rounded-lg text-xs space-y-1">
                       <div className="flex items-center justify-between">
                         <span className="font-bold text-slate-200">{stmt.section}</span>
-                        <span className="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 text-[10px] font-mono">
+                        <span className="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 text-xs font-mono">
                           {stmt.sourceType}
                         </span>
                       </div>
                       <p className="text-slate-300">{stmt.text}</p>
-                      <div className="text-slate-400 text-[11px]">Source Reference: <strong className="text-slate-200">{stmt.sourceReference}</strong></div>
+                      <div className="text-slate-400 text-xs">Source Reference: <strong className="text-slate-200">{stmt.sourceReference}</strong></div>
                     </div>
                   ))}
                 </div>
@@ -1401,10 +1401,10 @@ export const PolicyGovernanceWorkspace: React.FC<PolicyGovernanceWorkspaceProps>
                     <div key={f.findingId} className="p-3 bg-slate-900/80 border border-amber-500/30 rounded-lg text-xs space-y-1">
                       <div className="flex items-center justify-between">
                         <span className="font-bold text-amber-300">{f.findingType}</span>
-                        <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px]">{f.severity}</span>
+                        <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 text-xs">{f.severity}</span>
                       </div>
                       <p className="text-slate-200">{f.description}</p>
-                      <p className="text-slate-400 text-[11px]">Suggested Resolution: {f.suggestedResolution}</p>
+                      <p className="text-slate-400 text-xs">Suggested Resolution: {f.suggestedResolution}</p>
                     </div>
                   ))}
                 </div>
@@ -1472,7 +1472,7 @@ export const PolicyGovernanceWorkspace: React.FC<PolicyGovernanceWorkspaceProps>
                 </div>
                 <div className="text-right">
                   <div className="font-semibold text-slate-200">{new Date(d.nextReviewDate).toLocaleDateString()}</div>
-                  <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px]">{d.reviewStatus}</span>
+                  <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-xs">{d.reviewStatus}</span>
                 </div>
               </div>
             ))}
@@ -1645,7 +1645,7 @@ export const PolicyGovernanceWorkspace: React.FC<PolicyGovernanceWorkspaceProps>
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-slate-200">{diff.section}</span>
                     <span
-                      className={`px-2 py-0.5 rounded text-[10px] font-mono ${
+                      className={`px-2 py-0.5 rounded text-xs font-mono ${
                         diff.status === 'UNCHANGED'
                           ? 'bg-slate-700 text-slate-300'
                           : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'

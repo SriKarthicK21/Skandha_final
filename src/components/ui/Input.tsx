@@ -60,9 +60,9 @@ export const Input: React.FC<InputProps> = ({
       </div>
 
       {error ? (
-        <p role="alert" className="text-[11px] text-bad font-medium leading-tight">{error}</p>
+        <p role="alert" className="text-xs text-bad font-medium leading-tight">{error}</p>
       ) : helperText ? (
-        <p className="text-[11px] text-ink-3 leading-tight">{helperText}</p>
+        <p className="text-xs text-ink-3 leading-tight">{helperText}</p>
       ) : null}
     </div>
   );

@@ -172,7 +172,7 @@ export const Vendor360Workspace: React.FC = () => {
               }`}
             >
               <span>{v.profile.tradingName || v.profile.legalName}</span>
-              <span className="text-[10px] opacity-75 font-mono">({v.latestRiskSnapshot.residualRiskScore}/25)</span>
+              <span className="text-xs opacity-75 font-mono">({v.latestRiskSnapshot.residualRiskScore}/25)</span>
             </button>
           ))}
 
@@ -202,10 +202,10 @@ export const Vendor360Workspace: React.FC = () => {
                 <h2 className={`text-xl font-black ${isLight ? 'text-slate-900' : 'text-white'}`}>
                   {selectedVendor.profile.legalName}
                 </h2>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded border bg-slate-500/15 text-slate-400 border-slate-500/30">
+                <span className="text-xs font-mono px-2 py-0.5 rounded border bg-slate-500/15 text-slate-400 border-slate-500/30">
                   {selectedVendor.vendorCode} • {selectedVendor.profile.industryCategory}
                 </span>
-                <span className="text-[10px] px-2.5 py-0.5 rounded-full font-bold border bg-emerald-500/15 text-emerald-400 border-emerald-500/30">
+                <span className="text-xs px-2.5 py-0.5 rounded-full font-bold border bg-emerald-500/15 text-emerald-400 border-emerald-500/30">
                   Lifecycle: {selectedVendor.lifecycleStatus}
                 </span>
               </div>
@@ -231,35 +231,35 @@ export const Vendor360Workspace: React.FC = () => {
         {/* 4 Score Summary Blocks */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-5 pt-4 border-t border-slate-200 dark:border-slate-800">
           <div className={`p-3 rounded-xl border ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-800/60 border-slate-700/60'}`}>
-            <span className="text-[10px] uppercase font-bold text-slate-400 block">Inherent Risk</span>
+            <span className="text-xs uppercase font-bold text-slate-400 block">Inherent Risk</span>
             <div className="text-lg font-black text-rose-500 mt-0.5">
               {selectedVendor.latestRiskSnapshot.inherentRiskScore} / 25
             </div>
-            <span className="text-[10px] text-slate-400">Likelihood {selectedVendor.latestRiskSnapshot.inherentLikelihood} &times; Impact {selectedVendor.latestRiskSnapshot.inherentImpact}</span>
+            <span className="text-xs text-slate-400">Likelihood {selectedVendor.latestRiskSnapshot.inherentLikelihood} &times; Impact {selectedVendor.latestRiskSnapshot.inherentImpact}</span>
           </div>
 
           <div className={`p-3 rounded-xl border ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-800/60 border-slate-700/60'}`}>
-            <span className="text-[10px] uppercase font-bold text-slate-400 block">Control Mitigating Score</span>
+            <span className="text-xs uppercase font-bold text-slate-400 block">Control Mitigating Score</span>
             <div className="text-lg font-black text-emerald-500 mt-0.5">
               {selectedVendor.latestRiskSnapshot.combinedControlEffectiveness}%
             </div>
-            <span className="text-[10px] text-slate-400">ISO/SOC2/Telemetry</span>
+            <span className="text-xs text-slate-400">ISO/SOC2/Telemetry</span>
           </div>
 
           <div className={`p-3 rounded-xl border ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-800/60 border-slate-700/60'}`}>
-            <span className="text-[10px] uppercase font-bold text-slate-400 block">Residual Risk</span>
+            <span className="text-xs uppercase font-bold text-slate-400 block">Residual Risk</span>
             <div className={`text-lg font-black mt-0.5 ${selectedVendor.latestRiskSnapshot.residualRiskScore > 8 ? 'text-amber-500' : 'text-emerald-500'}`}>
               {selectedVendor.latestRiskSnapshot.residualRiskScore} / 25
             </div>
-            <span className="text-[10px] text-slate-400">Appetite: {selectedVendor.latestRiskSnapshot.isOutsideAppetite ? 'OUTSIDE (>8)' : 'WITHIN (≤8)'}</span>
+            <span className="text-xs text-slate-400">Appetite: {selectedVendor.latestRiskSnapshot.isOutsideAppetite ? 'OUTSIDE (>8)' : 'WITHIN (≤8)'}</span>
           </div>
 
           <div className={`p-3 rounded-xl border ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-800/60 border-slate-700/60'}`}>
-            <span className="text-[10px] uppercase font-bold text-slate-400 block">Assurance Confidence</span>
+            <span className="text-xs uppercase font-bold text-slate-400 block">Assurance Confidence</span>
             <div className="text-lg font-black text-indigo-400 mt-0.5">
               {selectedVendor.latestRiskSnapshot.confidenceScorePercent}%
             </div>
-            <span className="text-[10px] text-slate-400">{selectedVendor.latestRiskSnapshot.evidenceCompletenessPercent}% Evidence Completeness</span>
+            <span className="text-xs text-slate-400">{selectedVendor.latestRiskSnapshot.evidenceCompletenessPercent}% Evidence Completeness</span>
           </div>
         </div>
       </div>
@@ -367,27 +367,27 @@ export const Vendor360Workspace: React.FC = () => {
               </h3>
               <div className="grid grid-cols-2 gap-3">
                 <div className={`p-3 rounded-xl border ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-800/60 border-slate-700'}`}>
-                  <span className="text-[10px] text-slate-400 uppercase font-bold block">Relationship Owner</span>
+                  <span className="text-xs text-slate-400 uppercase font-bold block">Relationship Owner</span>
                   <div className="font-bold text-slate-900 dark:text-white mt-0.5">{selectedVendor.profile.keyContacts.relationshipOwner.name}</div>
-                  <span className="text-[10px] text-slate-400 font-mono">{selectedVendor.profile.keyContacts.relationshipOwner.email}</span>
+                  <span className="text-xs text-slate-400 font-mono">{selectedVendor.profile.keyContacts.relationshipOwner.email}</span>
                 </div>
 
                 <div className={`p-3 rounded-xl border ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-800/60 border-slate-700'}`}>
-                  <span className="text-[10px] text-slate-400 uppercase font-bold block">Business Sponsor</span>
+                  <span className="text-xs text-slate-400 uppercase font-bold block">Business Sponsor</span>
                   <div className="font-bold text-slate-900 dark:text-white mt-0.5">{selectedVendor.profile.keyContacts.businessSponsor.name}</div>
-                  <span className="text-[10px] text-slate-400 font-mono">{selectedVendor.profile.keyContacts.businessSponsor.department}</span>
+                  <span className="text-xs text-slate-400 font-mono">{selectedVendor.profile.keyContacts.businessSponsor.department}</span>
                 </div>
 
                 <div className={`p-3 rounded-xl border ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-800/60 border-slate-700'}`}>
-                  <span className="text-[10px] text-slate-400 uppercase font-bold block">Security Contact</span>
+                  <span className="text-xs text-slate-400 uppercase font-bold block">Security Contact</span>
                   <div className="font-bold text-slate-900 dark:text-white mt-0.5">{selectedVendor.profile.keyContacts.securityContact.name}</div>
-                  <span className="text-[10px] text-slate-400 font-mono">{selectedVendor.profile.keyContacts.securityContact.email}</span>
+                  <span className="text-xs text-slate-400 font-mono">{selectedVendor.profile.keyContacts.securityContact.email}</span>
                 </div>
 
                 <div className={`p-3 rounded-xl border ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-800/60 border-slate-700'}`}>
-                  <span className="text-[10px] text-slate-400 uppercase font-bold block">Privacy / DPO Contact</span>
+                  <span className="text-xs text-slate-400 uppercase font-bold block">Privacy / DPO Contact</span>
                   <div className="font-bold text-slate-900 dark:text-white mt-0.5">{selectedVendor.profile.keyContacts.privacyOfficer.name}</div>
-                  <span className="text-[10px] text-slate-400 font-mono">{selectedVendor.profile.keyContacts.privacyOfficer.email}</span>
+                  <span className="text-xs text-slate-400 font-mono">{selectedVendor.profile.keyContacts.privacyOfficer.email}</span>
                 </div>
               </div>
             </div>
@@ -412,7 +412,7 @@ export const Vendor360Workspace: React.FC = () => {
                 <div className="flex flex-wrap gap-1.5 mt-1">
                   {selectedVendor.relationship.criticalBusinessServicesAffected.length > 0 ? (
                     selectedVendor.relationship.criticalBusinessServicesAffected.map(cbs => (
-                      <span key={cbs} className="px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30 font-mono text-[10px]">
+                      <span key={cbs} className="px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30 font-mono text-xs">
                         {cbs}
                       </span>
                     ))
@@ -425,7 +425,7 @@ export const Vendor360Workspace: React.FC = () => {
                 <span className="text-slate-400 block">Supported Business Functions:</span>
                 <div className="flex flex-wrap gap-1.5 mt-1">
                   {selectedVendor.relationship.businessFunctionsSupported.map(fn => (
-                    <span key={fn} className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 text-[10px]">
+                    <span key={fn} className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 text-xs">
                       {fn}
                     </span>
                   ))}
@@ -445,7 +445,7 @@ export const Vendor360Workspace: React.FC = () => {
                 <span className="text-slate-400 block">Alternative Suppliers Identified:</span>
                 <div className="flex flex-wrap gap-1.5 mt-1">
                   {selectedVendor.relationship.alternativeSupplierNames.map(alt => (
-                    <span key={alt} className="px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30 text-[10px]">
+                    <span key={alt} className="px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30 text-xs">
                       {alt}
                     </span>
                   ))}
@@ -472,7 +472,7 @@ export const Vendor360Workspace: React.FC = () => {
                 <span className="text-slate-400 block">Data Classifications Ingested:</span>
                 <div className="flex flex-wrap gap-1.5 mt-1">
                   {selectedVendor.technologyAndData.dataClassificationsProcessed.map(dc => (
-                    <span key={dc} className="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 font-mono text-[10px]">
+                    <span key={dc} className="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 font-mono text-xs">
                       {dc}
                     </span>
                   ))}
@@ -514,7 +514,7 @@ export const Vendor360Workspace: React.FC = () => {
                 <span className="text-slate-400 block">Direct Fourth-Party Subprocessors:</span>
                 <div className="flex flex-wrap gap-1.5 mt-1">
                   {selectedVendor.technologyAndData.directSubprocessors.map(sp => (
-                    <span key={sp} className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 text-[10px]">
+                    <span key={sp} className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 text-xs">
                       {sp}
                     </span>
                   ))}
@@ -545,14 +545,14 @@ export const Vendor360Workspace: React.FC = () => {
                   <div className="flex items-start justify-between">
                     <div>
                       <span className="text-xs font-bold text-sky-400">{cert.standard}</span>
-                      <div className="text-[11px] text-slate-400 font-mono">Cert: {cert.certificateNumber} • {cert.accreditationBody}</div>
+                      <div className="text-xs text-slate-400 font-mono">Cert: {cert.certificateNumber} • {cert.accreditationBody}</div>
                     </div>
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-bold">
+                    <span className="text-xs px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-bold">
                       {cert.assuranceTier}
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-300">{cert.scopeSummary}</p>
-                  <div className="text-[10px] font-mono text-slate-400 pt-1 border-t border-slate-700/60 flex items-center justify-between">
+                  <p className="text-xs text-slate-300">{cert.scopeSummary}</p>
+                  <div className="text-xs font-mono text-slate-400 pt-1 border-t border-slate-700/60 flex items-center justify-between">
                     <span>Valid: {cert.validFrom} to {cert.validTo}</span>
                     <span title={cert.sha256Seal}>Seal: {cert.sha256Seal.slice(0, 12)}...</span>
                   </div>
@@ -570,16 +570,16 @@ export const Vendor360Workspace: React.FC = () => {
                   <div className="flex items-start justify-between">
                     <div>
                       <span className="text-xs font-bold text-indigo-400">{soc.reportType}</span>
-                      <div className="text-[11px] text-slate-400 font-mono">Auditor: {soc.auditingFirm}</div>
+                      <div className="text-xs text-slate-400 font-mono">Auditor: {soc.auditingFirm}</div>
                     </div>
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-bold">
+                    <span className="text-xs px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-bold">
                       {soc.auditorOpinion}
                     </span>
                   </div>
-                  <div className="text-[11px] text-slate-300">
+                  <div className="text-xs text-slate-300">
                     Criteria: {soc.trustServicesCriteria.join(', ')}
                   </div>
-                  <div className="text-[10px] font-mono text-slate-400 pt-1 border-t border-slate-700/60 flex items-center justify-between">
+                  <div className="text-xs font-mono text-slate-400 pt-1 border-t border-slate-700/60 flex items-center justify-between">
                     <span>Period: {soc.reportingPeriodStart} to {soc.reportingPeriodEnd}</span>
                     <span title={soc.sha256Seal}>Seal: {soc.sha256Seal.slice(0, 12)}...</span>
                   </div>

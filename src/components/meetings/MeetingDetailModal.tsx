@@ -234,7 +234,7 @@ export const MeetingDetailModal: React.FC<MeetingDetailModalProps> = ({
                   {currentMeeting.meetingCode}
                 </span>
                 <span
-                  className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider ${
+                  className={`text-xs font-bold px-2 py-0.5 rounded uppercase tracking-wider ${
                     status === 'Completed & Mapped'
                       ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
                       : status === 'In Progress'
@@ -246,7 +246,7 @@ export const MeetingDetailModal: React.FC<MeetingDetailModalProps> = ({
                 >
                   {status}
                 </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                <span className="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
                   {currentMeeting.primaryFramework}
                 </span>
               </div>
@@ -295,7 +295,7 @@ export const MeetingDetailModal: React.FC<MeetingDetailModalProps> = ({
             >
               <FileDown className="w-3.5 h-3.5 text-emerald-100" />
               <span>Export Meeting Report</span>
-              <span className="text-[10px] font-mono px-1 py-0.2 rounded bg-white/20 text-white font-bold">PDF</span>
+              <span className="text-xs font-mono px-1 py-0.2 rounded bg-white/20 text-white font-bold">PDF</span>
             </button>
 
             {/* Archive / Restore Button */}
@@ -409,11 +409,11 @@ export const MeetingDetailModal: React.FC<MeetingDetailModalProps> = ({
                 <div>
                   <div className="flex items-center space-x-2">
                     <span className="font-bold text-amber-200">Archived Audit Record</span>
-                    <span className="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded bg-amber-900/50 text-amber-300 border border-amber-700/50">
+                    <span className="text-xs font-mono font-bold px-1.5 py-0.2 rounded bg-amber-900/50 text-amber-300 border border-amber-700/50">
                       ISO 19011 Vault
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-300 mt-0.5">
+                  <p className="text-xs text-slate-300 mt-0.5">
                     Archived on {currentMeeting.archivedAt ? new Date(currentMeeting.archivedAt).toLocaleDateString() : 'recently'} by <strong className="text-amber-300">{currentMeeting.archivedBy || 'Lead Auditor'}</strong> • Retention until <strong className="text-emerald-400 font-mono">{currentMeeting.retentionExpiryDate || 'Scheduled Duration'}</strong> • Reason: <em>{currentMeeting.archiveReason || 'Audit cycle closed'}</em>
                   </p>
                 </div>
@@ -436,30 +436,30 @@ export const MeetingDetailModal: React.FC<MeetingDetailModalProps> = ({
               {/* Meta strip */}
               <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-slate-500 block">Scheduled Date & Time</span>
+                  <span className="text-xs uppercase font-bold text-slate-500 block">Scheduled Date & Time</span>
                   <span className="font-bold text-white mt-0.5 block">
                     {currentMeeting.scheduledDate} at {currentMeeting.scheduledTime}
                   </span>
-                  <span className="text-[10px] text-slate-400 font-mono">({currentMeeting.durationMinutes} mins)</span>
+                  <span className="text-xs text-slate-400 font-mono">({currentMeeting.durationMinutes} mins)</span>
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-slate-500 block">Meeting Location / Link</span>
+                  <span className="text-xs uppercase font-bold text-slate-500 block">Meeting Location / Link</span>
                   <span className="font-bold text-sky-400 mt-0.5 truncate block">
                     {currentMeeting.locationOrLink}
                   </span>
-                  <span className="text-[10px] text-slate-400">Encrypted Transport</span>
+                  <span className="text-xs text-slate-400">Encrypted Transport</span>
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-slate-500 block">Target ISO Project</span>
+                  <span className="text-xs uppercase font-bold text-slate-500 block">Target ISO Project</span>
                   <span className="font-bold text-indigo-300 mt-0.5 truncate block">
                     {currentMeeting.projectName}
                   </span>
-                  <span className="text-[10px] text-slate-400">{currentMeeting.isoProjectMapping.projectPhase}</span>
+                  <span className="text-xs text-slate-400">{currentMeeting.isoProjectMapping.projectPhase}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-slate-500 block">Lead Interviewer</span>
+                  <span className="text-xs uppercase font-bold text-slate-500 block">Lead Interviewer</span>
                   <span className="font-bold text-white mt-0.5 block">{currentMeeting.interviewer.name}</span>
-                  <span className="text-[10px] text-emerald-400 font-medium">{currentMeeting.interviewer.role}</span>
+                  <span className="text-xs text-emerald-400 font-medium">{currentMeeting.interviewer.role}</span>
                 </div>
               </div>
 
@@ -472,7 +472,7 @@ export const MeetingDetailModal: React.FC<MeetingDetailModalProps> = ({
                       <User className="w-4 h-4 text-sky-400" />
                       <span>Stakeholder Profile</span>
                     </span>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800">
+                    <span className="text-xs font-bold px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800">
                       {roleLabel}
                     </span>
                   </div>
@@ -505,7 +505,7 @@ export const MeetingDetailModal: React.FC<MeetingDetailModalProps> = ({
                       <Building className="w-4 h-4 text-sky-400" />
                       <span>Department & Objective</span>
                     </span>
-                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-sky-950 text-sky-400 border border-sky-800">
+                    <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-sky-950 text-sky-400 border border-sky-800">
                       {objectiveDef?.isoClause}
                     </span>
                   </div>
@@ -513,13 +513,13 @@ export const MeetingDetailModal: React.FC<MeetingDetailModalProps> = ({
                   <div className="space-y-1">
                     <div className="text-sm font-bold text-white">{currentMeeting.department}</div>
                     <div className="text-xs font-medium text-sky-300">{objectiveDef?.title}</div>
-                    <p className="text-[11px] text-slate-400 leading-relaxed">
+                    <p className="text-xs text-slate-400 leading-relaxed">
                       {currentMeeting.objectiveDescription || objectiveDef?.description}
                     </p>
                   </div>
 
                   <div className="pt-2 border-t border-slate-900">
-                    <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider block mb-1">
+                    <span className="text-xs text-slate-500 font-bold uppercase tracking-wider block mb-1">
                       Scattered Compliance Frameworks (Click to Preview):
                     </span>
                     <div className="flex flex-wrap gap-1.5">
@@ -528,7 +528,7 @@ export const MeetingDetailModal: React.FC<MeetingDetailModalProps> = ({
                           key={fw}
                           type="button"
                           onClick={() => setPreviewFramework(fw)}
-                          className="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-950/70 hover:bg-indigo-900 border border-indigo-800 text-indigo-300 transition cursor-pointer flex items-center space-x-1"
+                          className="text-xs font-bold px-2 py-0.5 rounded bg-indigo-950/70 hover:bg-indigo-900 border border-indigo-800 text-indigo-300 transition cursor-pointer flex items-center space-x-1"
                           title={`Preview ${fw} Scope & Key Focus Areas`}
                         >
                           <span>{fw}</span>
@@ -561,7 +561,7 @@ export const MeetingDetailModal: React.FC<MeetingDetailModalProps> = ({
                           AI-Suggested Scope Checklist (3 Critical Discussion Areas)
                         </span>
                       </div>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-900/60 text-indigo-300 border border-indigo-700/50">
+                      <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-indigo-900/60 text-indigo-300 border border-indigo-700/50">
                         {currentMeeting.primaryFramework}
                       </span>
                     </div>
@@ -574,21 +574,21 @@ export const MeetingDetailModal: React.FC<MeetingDetailModalProps> = ({
                         >
                           <div className="space-y-1.5">
                             <div className="flex items-center justify-between gap-1">
-                              <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-800 text-indigo-300 border border-slate-700">
+                              <span className="text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-slate-800 text-indigo-300 border border-slate-700">
                                 Priority #{idx + 1}
                               </span>
-                              <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800 truncate">
+                              <span className="text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800 truncate">
                                 {area.mappedControlOrClause}
                               </span>
                             </div>
                             <h4 className="text-xs font-bold text-white leading-snug">{area.topic}</h4>
-                            <p className="text-[11px] text-slate-300 leading-relaxed">
+                            <p className="text-xs text-slate-300 leading-relaxed">
                               {area.rationale}
                             </p>
                           </div>
 
                           {area.suggestedQuestions && area.suggestedQuestions.length > 0 && (
-                            <div className="pt-2 border-t border-slate-800/80 text-[10px] text-slate-400 space-y-1">
+                            <div className="pt-2 border-t border-slate-800/80 text-xs text-slate-400 space-y-1">
                               <span className="font-semibold text-indigo-300 block">Core Probe:</span>
                               <p className="italic text-slate-300">"{area.suggestedQuestions[0]}"</p>
                             </div>
@@ -604,7 +604,7 @@ export const MeetingDetailModal: React.FC<MeetingDetailModalProps> = ({
               <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <span className="text-xs font-bold text-white block">Interview Execution Status</span>
-                  <span className="text-[11px] text-slate-400">
+                  <span className="text-xs text-slate-400">
                     Marking completed binds all collected evidence into the active ISO audit dossier.
                   </span>
                 </div>
@@ -637,21 +637,21 @@ export const MeetingDetailModal: React.FC<MeetingDetailModalProps> = ({
                     <Layers className="w-4 h-4 text-indigo-400" />
                     <span>Active ISO Implementation Project Crosswalk</span>
                   </span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800">
+                  <span className="text-xs font-mono px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800">
                     {currentMeeting.isoProjectMapping.projectPhase}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                   <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
-                    <span className="text-[10px] uppercase font-bold text-slate-500 block">Project Identification</span>
+                    <span className="text-xs uppercase font-bold text-slate-500 block">Project Identification</span>
                     <div className="font-bold text-white text-sm">{currentMeeting.projectName}</div>
                     <div className="text-slate-400 text-xs">Project Code: {currentMeeting.projectId}</div>
                     <div className="text-sky-300 font-medium pt-1">Milestone: {currentMeeting.isoProjectMapping.targetMilestone}</div>
                   </div>
 
                   <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
-                    <span className="text-[10px] uppercase font-bold text-slate-500 block">Expected Deliverable Output</span>
+                    <span className="text-xs uppercase font-bold text-slate-500 block">Expected Deliverable Output</span>
                     <div className="font-bold text-emerald-300 text-sm">{currentMeeting.isoProjectMapping.deliverableOutput}</div>
                     <div className="text-slate-400 text-xs">
                       Formal working paper signed by {currentMeeting.stakeholder.name} and archived in Clause 7.5 document register.
@@ -662,7 +662,7 @@ export const MeetingDetailModal: React.FC<MeetingDetailModalProps> = ({
                 {/* Mapped Clauses & Controls */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs pt-2">
                   <div className="space-y-1.5">
-                    <span className="text-[10px] uppercase font-bold text-slate-400 block">
+                    <span className="text-xs uppercase font-bold text-slate-400 block">
                       Mapped Standard Clauses
                     </span>
                     <div className="flex flex-wrap gap-1.5">
@@ -675,7 +675,7 @@ export const MeetingDetailModal: React.FC<MeetingDetailModalProps> = ({
                   </div>
 
                   <div className="space-y-1.5">
-                    <span className="text-[10px] uppercase font-bold text-slate-400 block">
+                    <span className="text-xs uppercase font-bold text-slate-400 block">
                       Mapped Annex A Security Controls
                     </span>
                     <div className="flex flex-wrap gap-1.5">
@@ -690,14 +690,14 @@ export const MeetingDetailModal: React.FC<MeetingDetailModalProps> = ({
 
                 {/* Evidence Artifacts */}
                 <div className="space-y-2 pt-2 border-t border-slate-800 text-xs">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">
+                  <span className="text-xs uppercase font-bold text-slate-400 block">
                     Target Evidence Artifacts Requested from {currentMeeting.department}
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     {currentMeeting.isoProjectMapping.expectedEvidenceArtifacts.map((art, idx) => (
                       <div key={idx} className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center space-x-2">
                         <CheckCircle2 className="w-3.5 h-3.5 text-sky-400 shrink-0" />
-                        <span className="text-[11px] text-slate-300 font-medium truncate">{art}</span>
+                        <span className="text-xs text-slate-300 font-medium truncate">{art}</span>
                       </div>
                     ))}
                   </div>
@@ -736,7 +736,7 @@ export const MeetingDetailModal: React.FC<MeetingDetailModalProps> = ({
                 <span className="text-xs font-bold text-white uppercase tracking-wider">
                   Audit Protocol Questions & Working Paper Evidence
                 </span>
-                <span className="text-[11px] text-slate-400">
+                <span className="text-xs text-slate-400">
                   {currentMeeting.interviewQuestions.filter(q => q.complianceFinding === 'Conforming').length} of{' '}
                   {currentMeeting.interviewQuestions.length} Conforming
                 </span>
@@ -748,7 +748,7 @@ export const MeetingDetailModal: React.FC<MeetingDetailModalProps> = ({
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
                       <div className="space-y-1">
                         <div className="flex items-center space-x-2">
-                          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-slate-900 text-sky-400 border border-slate-800">
+                          <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-slate-900 text-sky-400 border border-slate-800">
                             {q.mappedClauseOrControl}
                           </span>
                           <span className="text-xs font-bold text-white">{idx + 1}. {q.question}</span>
@@ -761,7 +761,7 @@ export const MeetingDetailModal: React.FC<MeetingDetailModalProps> = ({
                           <button
                             key={finding}
                             onClick={() => handleUpdateQuestionFinding(q.id, finding)}
-                            className={`px-2 py-1 rounded-lg text-[10px] font-bold border transition cursor-pointer ${
+                            className={`px-2 py-1 rounded-lg text-xs font-bold border transition cursor-pointer ${
                               q.complianceFinding === finding
                                 ? finding === 'Conforming'
                                   ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50'
@@ -779,7 +779,7 @@ export const MeetingDetailModal: React.FC<MeetingDetailModalProps> = ({
 
                     {/* Response notes textarea */}
                     <div className="space-y-1">
-                      <label className="text-[10px] uppercase font-bold text-slate-500 flex items-center space-x-1">
+                      <label className="text-xs uppercase font-bold text-slate-500 flex items-center space-x-1">
                         <Edit3 className="w-3 h-3" />
                         <span>Stakeholder Response & Lead Auditor Notes:</span>
                       </label>
@@ -821,7 +821,7 @@ export const MeetingDetailModal: React.FC<MeetingDetailModalProps> = ({
                     <Lock className="w-4 h-4 text-amber-400" />
                     <span>Clause 7.5 Documented Information & Stakeholder Consents</span>
                   </span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
+                  <span className="text-xs font-mono px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
                     100% Attestation Verified
                   </span>
                 </div>
@@ -831,11 +831,11 @@ export const MeetingDetailModal: React.FC<MeetingDetailModalProps> = ({
                     <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                     <div className="space-y-0.5">
                       <span className="font-bold text-white block">A/V Session Recording Authorization</span>
-                      <span className="text-[11px] text-slate-400 block">
+                      <span className="text-xs text-slate-400 block">
                         Status: <strong className="text-emerald-400">Granted</strong>
                       </span>
                       {currentMeeting.consents.recordingConsentTimestamp && (
-                        <span className="text-[10px] font-mono text-emerald-300/90 block">
+                        <span className="text-xs font-mono text-emerald-300/90 block">
                           Timestamp: {currentMeeting.consents.recordingConsentTimestamp}
                         </span>
                       )}
@@ -846,11 +846,11 @@ export const MeetingDetailModal: React.FC<MeetingDetailModalProps> = ({
                     <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                     <div className="space-y-0.5">
                       <span className="font-bold text-white block">AI Transcription Authorization</span>
-                      <span className="text-[11px] text-slate-400 block">
+                      <span className="text-xs text-slate-400 block">
                         Status: <strong className="text-emerald-400">Authorized</strong> for NLP synthesis
                       </span>
                       {currentMeeting.consents.transcriptConsentTimestamp && (
-                        <span className="text-[10px] font-mono text-emerald-300/90 block">
+                        <span className="text-xs font-mono text-emerald-300/90 block">
                           Timestamp: {currentMeeting.consents.transcriptConsentTimestamp}
                         </span>
                       )}
@@ -861,11 +861,11 @@ export const MeetingDetailModal: React.FC<MeetingDetailModalProps> = ({
                     <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                     <div className="space-y-0.5">
                       <span className="font-bold text-white block">ISO Clause 7.5 Non-Disclosure Protocol</span>
-                      <span className="text-[11px] text-slate-400 block">
+                      <span className="text-xs text-slate-400 block">
                         Status: <strong className="text-emerald-400">Legally Bound & Ratified</strong>
                       </span>
                       {currentMeeting.consents.confidentialityConsentTimestamp && (
-                        <span className="text-[10px] font-mono text-emerald-300/90 block">
+                        <span className="text-xs font-mono text-emerald-300/90 block">
                           Timestamp: {currentMeeting.consents.confidentialityConsentTimestamp}
                         </span>
                       )}
@@ -876,11 +876,11 @@ export const MeetingDetailModal: React.FC<MeetingDetailModalProps> = ({
                     <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                     <div className="space-y-0.5">
                       <span className="font-bold text-white block">External Auditor Access & Sampling</span>
-                      <span className="text-[11px] text-slate-400 block">
+                      <span className="text-xs text-slate-400 block">
                         Retention: <strong className="text-sky-400">{currentMeeting.consents.dataRetentionMonths} Months</strong>
                       </span>
                       {currentMeeting.consents.auditorAccessConsentTimestamp && (
-                        <span className="text-[10px] font-mono text-emerald-300/90 block">
+                        <span className="text-xs font-mono text-emerald-300/90 block">
                           Timestamp: {currentMeeting.consents.auditorAccessConsentTimestamp}
                         </span>
                       )}
@@ -890,11 +890,11 @@ export const MeetingDetailModal: React.FC<MeetingDetailModalProps> = ({
 
                 {/* Cryptographic hash ledger */}
                 <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2 font-mono text-xs">
-                  <div className="text-slate-400 text-[11px] flex items-center justify-between">
+                  <div className="text-slate-400 text-xs flex items-center justify-between">
                     <span>Signer: <strong className="text-white">{currentMeeting.consents.consentSignerName}</strong> ({currentMeeting.consents.consentSignerEmail})</span>
                     <span>IP: {currentMeeting.consents.consentIpAddress}</span>
                   </div>
-                  <div className="text-[10px] text-slate-500 break-all">
+                  <div className="text-xs text-slate-500 break-all">
                     SHA-256 Signature Verification Hash:{' '}
                     <span className="text-emerald-400 font-bold">{currentMeeting.consents.consentIntegrityHash}</span>
                   </div>

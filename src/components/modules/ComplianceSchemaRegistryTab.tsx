@@ -170,10 +170,10 @@ export const ComplianceSchemaRegistryTab: React.FC<ComplianceSchemaRegistryTabPr
             </div>
             <div>
               <div className="flex items-center gap-2 mb-1.5">
-                <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-950/80 border border-indigo-700/60 text-indigo-300">
+                <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-950/80 border border-indigo-700/60 text-indigo-300">
                   SCHEMA CONTRACT & ARCHITECTURE
                 </span>
-                <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 border border-slate-700">
+                <span className="text-xs font-mono px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 border border-slate-700">
                   v2.4 Production Specification
                 </span>
               </div>
@@ -248,7 +248,7 @@ export const ComplianceSchemaRegistryTab: React.FC<ComplianceSchemaRegistryTabPr
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-800 text-indigo-300 border border-slate-700">
+                    <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-800 text-indigo-300 border border-slate-700">
                       {entity.category}
                     </span>
                     <span className="text-xs font-mono text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-800/40">
@@ -256,11 +256,11 @@ export const ComplianceSchemaRegistryTab: React.FC<ComplianceSchemaRegistryTabPr
                     </span>
                   </div>
                   <h3 className="text-sm font-bold text-white mb-1">{entity.name}</h3>
-                  <code className="text-[11px] font-mono text-indigo-400 block mb-2">{entity.tableName}</code>
+                  <code className="text-xs font-mono text-indigo-400 block mb-2">{entity.tableName}</code>
                   <p className="text-xs text-slate-400 leading-relaxed line-clamp-3">{entity.desc}</p>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-slate-800/80 text-[11px] space-y-1">
+                <div className="mt-4 pt-3 border-t border-slate-800/80 text-xs space-y-1">
                   <div className="flex items-center justify-between text-slate-400">
                     <span className="text-slate-500">PK:</span>
                     <span className="font-mono text-slate-300">{entity.primaryKey}</span>
@@ -297,7 +297,7 @@ export const ComplianceSchemaRegistryTab: React.FC<ComplianceSchemaRegistryTabPr
               >
                 <div className="flex items-start justify-between gap-3 mb-2">
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800/50">
+                    <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800/50">
                       {fw.category}
                     </span>
                     <h3 className="text-base font-bold text-white mt-1.5">{fw.code}</h3>
@@ -312,30 +312,30 @@ export const ComplianceSchemaRegistryTab: React.FC<ComplianceSchemaRegistryTabPr
 
                 <div className="grid grid-cols-2 gap-2 my-3 p-3 rounded-lg bg-slate-950/60 border border-slate-800/80 text-xs">
                   <div>
-                    <span className="text-slate-500 block text-[10px] uppercase font-semibold">Authority</span>
+                    <span className="text-slate-500 block text-xs uppercase font-semibold">Authority</span>
                     <span className="text-slate-200 font-medium">{fw.authority}</span>
                   </div>
                   <div>
-                    <span className="text-slate-500 block text-[10px] uppercase font-semibold">Total Controls</span>
+                    <span className="text-slate-500 block text-xs uppercase font-semibold">Total Controls</span>
                     <span className="text-slate-200 font-semibold">{fw.totalControlsCount} controls</span>
                   </div>
                   <div>
-                    <span className="text-slate-500 block text-[10px] uppercase font-semibold">Surveillance Cycle</span>
+                    <span className="text-slate-500 block text-xs uppercase font-semibold">Surveillance Cycle</span>
                     <span className="text-slate-200">{fw.surveillanceCycleMonths} Months</span>
                   </div>
                   <div>
-                    <span className="text-slate-500 block text-[10px] uppercase font-semibold">SoA Required</span>
+                    <span className="text-slate-500 block text-xs uppercase font-semibold">SoA Required</span>
                     <span className="text-slate-200">{fw.statementOfApplicabilityMandatory ? 'Yes (Mandatory)' : 'No'}</span>
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <span className="text-[11px] font-semibold text-slate-400 block">Covered Domains:</span>
+                  <span className="text-xs font-semibold text-slate-400 block">Covered Domains:</span>
                   <div className="flex flex-wrap gap-1.5">
                     {fw.domains?.map(dom => (
                       <span
                         key={dom.id}
-                        className="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700"
+                        className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700"
                         title={dom.description}
                       >
                         {dom.code} • {dom.title} ({dom.controlCount})
@@ -384,10 +384,10 @@ export const ComplianceSchemaRegistryTab: React.FC<ComplianceSchemaRegistryTabPr
                       <h4 className="text-sm font-bold text-white">{req.title}</h4>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                      <span className="text-xs font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
                         {req.frameworkCode}
                       </span>
-                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded border ${
+                      <span className={`text-xs font-bold px-2 py-0.5 rounded border ${
                         req.riskSignificance === 'CRITICAL'
                           ? 'bg-rose-950/70 border-rose-800/60 text-rose-300'
                           : 'bg-amber-950/70 border-amber-800/60 text-amber-300'
@@ -413,7 +413,7 @@ export const ComplianceSchemaRegistryTab: React.FC<ComplianceSchemaRegistryTabPr
                     <div>
                       <span className="font-semibold text-slate-400 block mb-1">Evidence Guidance & SLA:</span>
                       <p className="text-slate-300 mb-1">{req.evidenceGuidance}</p>
-                      <span className="text-[11px] font-mono text-emerald-400 bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-800/30">
+                      <span className="text-xs font-mono text-emerald-400 bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-800/30">
                         Decay SLA: {req.freshnessSlaDays} days ({req.defaultMonitoringFrequency})
                       </span>
                     </div>
@@ -440,7 +440,7 @@ export const ComplianceSchemaRegistryTab: React.FC<ComplianceSchemaRegistryTabPr
                     </span>
                     <h4 className="text-sm font-bold text-white mt-1.5">{ctrl.title}</h4>
                   </div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                  <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
                     {ctrl.category}
                   </span>
                 </div>
@@ -450,14 +450,14 @@ export const ComplianceSchemaRegistryTab: React.FC<ComplianceSchemaRegistryTabPr
                 <div className="p-3 rounded-lg bg-slate-950/60 border border-slate-800/80 mb-3 text-xs space-y-1.5">
                   <span className="font-semibold text-slate-300 block">Cross-Framework Crosswalk:</span>
                   {ctrl.crossFrameworkMappings?.map((map, mIdx) => (
-                    <div key={mIdx} className="flex items-center justify-between text-[11px]">
+                    <div key={mIdx} className="flex items-center justify-between text-xs">
                       <span className="text-slate-400">{map.frameworkCode}:</span>
                       <span className="font-mono text-indigo-300">{map.mappedControlCode} ({map.relationshipType})</span>
                     </div>
                   ))}
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2 text-[10px] font-semibold text-slate-400">
+                <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-400">
                   <span className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300">
                     Owner: {ctrl.controlOwner}
                   </span>
@@ -503,24 +503,24 @@ export const ComplianceSchemaRegistryTab: React.FC<ComplianceSchemaRegistryTabPr
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2 p-3 rounded-lg bg-slate-950/60 border border-slate-800/80 text-xs mb-3">
                   <div>
-                    <span className="text-slate-500 block text-[10px]">File Name:</span>
+                    <span className="text-slate-500 block text-xs">File Name:</span>
                     <span className="font-mono text-slate-300">{evd.fileName}</span>
                   </div>
                   <div>
-                    <span className="text-slate-500 block text-[10px]">Size & Type:</span>
+                    <span className="text-slate-500 block text-xs">Size & Type:</span>
                     <span className="text-slate-300">{(evd.fileSizeBytes / 1024).toFixed(0)} KB • {evd.mimeType}</span>
                   </div>
                   <div>
-                    <span className="text-slate-500 block text-[10px]">Age / SLA:</span>
+                    <span className="text-slate-500 block text-xs">Age / SLA:</span>
                     <span className="text-slate-300">{evd.ageInDays}d / {evd.slaMaxDays}d limit</span>
                   </div>
                   <div>
-                    <span className="text-slate-500 block text-[10px]">Verified By:</span>
+                    <span className="text-slate-500 block text-xs">Verified By:</span>
                     <span className="text-slate-300">{evd.verifiedBy || 'Pending verification'}</span>
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 font-mono">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 font-mono">
                   <div className="truncate max-w-md">
                     <span className="text-slate-500">SHA-256: </span>
                     <span className="text-indigo-400">{evd.sha256Hash}</span>
@@ -569,7 +569,7 @@ export const ComplianceSchemaRegistryTab: React.FC<ComplianceSchemaRegistryTabPr
           <div className="flex items-center justify-between">
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-950/80 border border-emerald-700/60 text-emerald-300">
+                <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-950/80 border border-emerald-700/60 text-emerald-300">
                   TYPESCRIPT ORM / DRIZZLE COMPATIBLE
                 </span>
                 <span className="text-xs font-mono text-slate-400">
@@ -599,47 +599,47 @@ export const ComplianceSchemaRegistryTab: React.FC<ComplianceSchemaRegistryTabPr
                     <span className="text-xs font-bold text-indigo-400 font-mono">
                       {table.tableName}
                     </span>
-                    <span className="text-[11px] text-slate-400">
+                    <span className="text-xs text-slate-400">
                       ({Object.keys(table.columns).length} columns, {table.indexes.length} indexes)
                     </span>
                   </div>
-                  <span className="text-[11px] font-mono text-slate-500">{key}</span>
+                  <span className="text-xs font-mono text-slate-500">{key}</span>
                 </div>
                 <p className="text-xs text-slate-400 mb-3">{table.description}</p>
 
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead>
-                      <tr className="border-b border-slate-800 text-[11px] text-slate-400">
+                      <tr className="border-b border-slate-800 text-xs text-slate-400">
                         <th className="pb-2 font-medium">Column</th>
                         <th className="pb-2 font-medium">SQL Type</th>
                         <th className="pb-2 font-medium">Attributes</th>
                         <th className="pb-2 font-medium">Description</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-800/60 font-mono text-[11px]">
+                    <tbody className="divide-y divide-slate-800/60 font-mono text-xs">
                       {Object.entries(table.columns).slice(0, 8).map(([colName, col]) => (
                         <tr key={colName} className="hover:bg-slate-800/40">
                           <td className="py-1.5 text-indigo-300 font-semibold">{col.name}</td>
                           <td className="py-1.5 text-emerald-400">{col.type}</td>
                           <td className="py-1.5">
                             {col.primaryKey && (
-                              <span className="px-1.5 py-0.5 rounded text-[9px] bg-indigo-950 text-indigo-300 border border-indigo-700/60 mr-1">
+                              <span className="px-1.5 py-0.5 rounded text-xs bg-indigo-950 text-indigo-300 border border-indigo-700/60 mr-1">
                                 PK
                               </span>
                             )}
                             {col.unique && (
-                              <span className="px-1.5 py-0.5 rounded text-[9px] bg-amber-950 text-amber-300 border border-amber-700/60 mr-1">
+                              <span className="px-1.5 py-0.5 rounded text-xs bg-amber-950 text-amber-300 border border-amber-700/60 mr-1">
                                 UNIQUE
                               </span>
                             )}
                             {col.references && (
-                              <span className="px-1.5 py-0.5 rounded text-[9px] bg-purple-950 text-purple-300 border border-purple-700/60 mr-1">
+                              <span className="px-1.5 py-0.5 rounded text-xs bg-purple-950 text-purple-300 border border-purple-700/60 mr-1">
                                 FK &rarr; {col.references.table}
                               </span>
                             )}
                             {col.nullable === false && !col.primaryKey && (
-                              <span className="text-slate-500 text-[10px]">NOT NULL</span>
+                              <span className="text-slate-500 text-xs">NOT NULL</span>
                             )}
                           </td>
                           <td className="py-1.5 text-slate-400 font-sans text-xs">{col.description}</td>
@@ -647,7 +647,7 @@ export const ComplianceSchemaRegistryTab: React.FC<ComplianceSchemaRegistryTabPr
                       ))}
                       {Object.entries(table.columns).length > 8 && (
                         <tr>
-                          <td colSpan={4} className="py-1 text-center text-slate-500 text-[10px] font-sans">
+                          <td colSpan={4} className="py-1 text-center text-slate-500 text-xs font-sans">
                             + {Object.entries(table.columns).length - 8} more columns defined in src/db/schema.ts
                           </td>
                         </tr>

@@ -177,7 +177,7 @@ export const FormIT01CryptographicDispatcher: React.FC = () => {
                 <Send className="w-3.5 h-3.5 text-rose-400" />
                 MAS Notice 644 §5 & Notice 655 §7 E-Filing Dispatcher
               </span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40 animate-pulse">
+              <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40 animate-pulse">
                 60-MIN STATUTORY DEADLINE WATCHDOG
               </span>
             </div>
@@ -193,7 +193,7 @@ export const FormIT01CryptographicDispatcher: React.FC = () => {
           {/* Active 60-Minute Countdown Gauge */}
           <div className="flex items-center gap-3 shrink-0">
             <div className="bg-slate-950/90 border border-rose-500/50 rounded-xl p-3.5 text-right shadow-lg">
-              <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider block">
+              <span className="text-xs uppercase font-bold text-slate-400 tracking-wider block">
                 Statutory 1-Hour Window Remaining
               </span>
               <div
@@ -212,7 +212,7 @@ export const FormIT01CryptographicDispatcher: React.FC = () => {
                     : formatTimer(activeRecord.timeRemainingSec)}
                 </span>
               </div>
-              <span className="text-[10px] text-slate-400 block mt-0.5">
+              <span className="text-xs text-slate-400 block mt-0.5">
                 {activeRecord.formStatus === 'DISPATCHED_TO_MAS'
                   ? 'Official Receipt Docketed'
                   : 'Mandatory Initial Notification'}
@@ -230,11 +230,11 @@ export const FormIT01CryptographicDispatcher: React.FC = () => {
                 : 'bg-slate-950/40 border-slate-800 text-slate-500'
             }`}
           >
-            <div className="flex items-center justify-between font-bold text-[11px] mb-1">
+            <div className="flex items-center justify-between font-bold text-xs mb-1">
               <span>Tier 0: Engineering Triage</span>
               <span className="font-mono">T+0 to T+35m</span>
             </div>
-            <p className="text-[10px] text-slate-400">Incident Commander drafts Form IT-01 Template A</p>
+            <p className="text-xs text-slate-400">Incident Commander drafts Form IT-01 Template A</p>
           </div>
 
           <div
@@ -244,11 +244,11 @@ export const FormIT01CryptographicDispatcher: React.FC = () => {
                 : 'bg-slate-950/40 border-slate-800 text-slate-500'
             }`}
           >
-            <div className="flex items-center justify-between font-bold text-[11px] mb-1">
+            <div className="flex items-center justify-between font-bold text-xs mb-1">
               <span>Tier 1: CRO & CISO Auto-Page</span>
               <span className="font-mono">T-25m Warning</span>
             </div>
-            <p className="text-[10px]">Automated Signal alert if pending 2LoD sign-off</p>
+            <p className="text-xs">Automated Signal alert if pending 2LoD sign-off</p>
           </div>
 
           <div
@@ -260,11 +260,11 @@ export const FormIT01CryptographicDispatcher: React.FC = () => {
                 : 'bg-slate-950/40 border-slate-800 text-slate-500'
             }`}
           >
-            <div className="flex items-center justify-between font-bold text-[11px] mb-1">
+            <div className="flex items-center justify-between font-bold text-xs mb-1">
               <span>Tier 2: General Counsel Hard Trigger</span>
               <span className="font-mono">{activeRecord.escalationTier === 'DISPATCHED' ? 'Resolved' : 'T-15m Breach Risk'}</span>
             </div>
-            <p className="text-[10px]">Direct executive bypass to prevent Notice 644 non-compliance fine</p>
+            <p className="text-xs">Direct executive bypass to prevent Notice 644 non-compliance fine</p>
           </div>
         </div>
       </div>
@@ -310,7 +310,7 @@ export const FormIT01CryptographicDispatcher: React.FC = () => {
                   <div className="flex items-center justify-between text-xs mb-1">
                     <span className="font-mono font-bold text-rose-400">{r.incidentRef}</span>
                     <span
-                      className={`px-2 py-0.2 rounded text-[10px] font-mono font-bold ${
+                      className={`px-2 py-0.2 rounded text-xs font-mono font-bold ${
                         r.formStatus === 'DISPATCHED_TO_MAS'
                           ? 'bg-emerald-500/20 text-emerald-300'
                           : 'bg-rose-500/20 text-rose-300'
@@ -320,7 +320,7 @@ export const FormIT01CryptographicDispatcher: React.FC = () => {
                     </span>
                   </div>
                   <h4 className="text-xs font-bold text-white line-clamp-1">{r.systemName}</h4>
-                  <div className="flex items-center justify-between text-[11px] text-slate-400 mt-2 pt-2 border-t border-slate-800/80">
+                  <div className="flex items-center justify-between text-xs text-slate-400 mt-2 pt-2 border-t border-slate-800/80">
                     <span>Deadline:</span>
                     <span className="font-mono text-slate-300">{r.initialNotificationDeadline.substring(11, 23)}</span>
                   </div>
@@ -330,19 +330,19 @@ export const FormIT01CryptographicDispatcher: React.FC = () => {
 
             {/* Manual Escalation Dispatch Button */}
             <div className="pt-2 border-t border-slate-800 space-y-2">
-              <span className="text-[11px] text-slate-400 font-semibold block">Test Emergency Escalation:</span>
+              <span className="text-xs text-slate-400 font-semibold block">Test Emergency Escalation:</span>
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={() => handleTriggerSimulatedEscalation('Chief Risk Officer (CRO)')}
-                  className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold cursor-pointer"
+                  className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold cursor-pointer"
                 >
                   Page CRO
                 </button>
                 <button
                   type="button"
                   onClick={() => handleTriggerSimulatedEscalation('General Counsel')}
-                  className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold cursor-pointer"
+                  className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold cursor-pointer"
                 >
                   Page Counsel
                 </button>
@@ -360,10 +360,10 @@ export const FormIT01CryptographicDispatcher: React.FC = () => {
               <div className="font-mono text-xs font-bold text-emerald-300 bg-slate-950 p-2.5 rounded-lg border border-emerald-500/30 break-all select-all">
                 {activeRecord.masReceiptDocketNumber}
               </div>
-              <p className="text-[11px] text-slate-300">
+              <p className="text-xs text-slate-300">
                 Timestamp: <strong className="text-emerald-300 font-mono">{activeRecord.masSubmissionTimestamp}</strong>
               </p>
-              <span className="text-[10px] text-slate-400 block pt-1 border-t border-emerald-500/20">
+              <span className="text-xs text-slate-400 block pt-1 border-t border-emerald-500/20">
                 Guarantees non-repudiation proof for subsequent Big 4 / MAS supervisory inspections.
               </span>
             </div>
@@ -385,7 +385,7 @@ export const FormIT01CryptographicDispatcher: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
-                <span className="text-[11px] font-mono text-slate-400">Ref: {activeRecord.incidentRef}</span>
+                <span className="text-xs font-mono text-slate-400">Ref: {activeRecord.incidentRef}</span>
               </div>
             </div>
 
@@ -393,29 +393,29 @@ export const FormIT01CryptographicDispatcher: React.FC = () => {
             <div className="space-y-3 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                  <span className="text-slate-400 text-[10px] uppercase font-bold block">1. Disrupted Critical System</span>
+                  <span className="text-slate-400 text-xs uppercase font-bold block">1. Disrupted Critical System</span>
                   <span className="font-semibold text-white mt-1 block">{activeRecord.systemName}</span>
                 </div>
                 <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                  <span className="text-slate-400 text-[10px] uppercase font-bold block">2. Discovery Timestamp</span>
+                  <span className="text-slate-400 text-xs uppercase font-bold block">2. Discovery Timestamp</span>
                   <span className="font-semibold text-white mt-1 block font-mono">{activeRecord.discoveryTime}</span>
                 </div>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-                <span className="text-slate-400 text-[10px] uppercase font-bold block">3. Nature & Impact Assessment</span>
-                <p className="text-slate-300 leading-relaxed text-[11.5px]">
+                <span className="text-slate-400 text-xs uppercase font-bold block">3. Nature & Impact Assessment</span>
+                <p className="text-slate-300 leading-relaxed text-xs">
                   Unscheduled disruption to primary transaction switch. Customer FAST/PayNow outbound transfers queueing with latency exceeding 45 seconds. Failover to Secondary Jurong Data Center initiated.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                  <span className="text-slate-400 text-[10px] uppercase font-bold block">1st Line Engineering Signer</span>
+                  <span className="text-slate-400 text-xs uppercase font-bold block">1st Line Engineering Signer</span>
                   <span className="font-semibold text-emerald-400 mt-1 block">{activeRecord.firstLineApprovedBy}</span>
                 </div>
                 <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                  <span className="text-slate-400 text-[10px] uppercase font-bold block">2nd Line CISO Approval</span>
+                  <span className="text-slate-400 text-xs uppercase font-bold block">2nd Line CISO Approval</span>
                   <span
                     className={`font-semibold mt-1 block ${
                       activeRecord.secondLineApprovedBy.includes('Pending') ? 'text-rose-400 animate-pulse' : 'text-emerald-400'
@@ -429,13 +429,13 @@ export const FormIT01CryptographicDispatcher: React.FC = () => {
               {/* PGP Encryption Envelope Preview */}
               <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-400 text-[10px] uppercase font-bold flex items-center gap-1.5">
+                  <span className="text-slate-400 text-xs uppercase font-bold flex items-center gap-1.5">
                     <Lock className="w-3 h-3 text-cyan-400" />
                     <span>MAS PGP 4096-bit Public Key Envelope Seal</span>
                   </span>
-                  <span className="text-[10px] font-mono text-cyan-400">KEYID: 0x7F82A41B</span>
+                  <span className="text-xs font-mono text-cyan-400">KEYID: 0x7F82A41B</span>
                 </div>
-                <pre className="font-mono text-[10.5px] text-slate-400 bg-slate-900/80 p-2.5 rounded-lg border border-slate-800 overflow-x-auto">
+                <pre className="font-mono text-xs text-slate-400 bg-slate-900/80 p-2.5 rounded-lg border border-slate-800 overflow-x-auto">
                   {activeRecord.pgpEncryptedPayloadSnippet}
                 </pre>
               </div>

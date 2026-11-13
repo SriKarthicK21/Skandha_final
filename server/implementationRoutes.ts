@@ -4,6 +4,7 @@
 // ============================================================================
 
 import { Router, Request, Response } from 'express';
+import { resolveTenantId, resolveActor } from './lib/requestIdentity.js';
 import { implementationOrchestrationService, StageCode } from './services/ImplementationOrchestrationService.js';
 import { secureEvidencePipelineService } from './services/SecureEvidencePipelineService.js';
 
@@ -11,11 +12,16 @@ export const implementationRouter = Router();
 
 // Helper to extract tenant ID
 function getTenantId(req: Request): string {
-  return (req as any).tenantId || (req.headers['x-tenant-id'] as string) || (req.query.tenantId as string) || 'tenant_skanda';
+  // Verified token first; header/query fallback only when running without sign-in (local dev).
+  return (
+    resolveTenantId(req, () => (req.headers['x-tenant-id'] as string) || (req.query.tenantId as string) || 'tenant_skanda') ||
+    'tenant_skanda'
+  );
 }
 
 function getUserName(req: Request): string {
-  return (req as any).user?.name || (req.headers['x-user-name'] as string) || 'Arjun Mehta (CISO)';
+  // Approvals are attributed to the signed-in user; the x-user-name header is only honoured without sign-in.
+  return resolveActor(req, () => (req.headers['x-user-name'] as string) || 'Unauthenticated (local development)');
 }
 
 // ----------------------------------------------------------------------------

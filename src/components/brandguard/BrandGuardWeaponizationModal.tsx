@@ -108,7 +108,7 @@ export const BrandGuardWeaponizationModal: React.FC<BrandGuardWeaponizationModal
                 <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-800 text-indigo-300 border border-slate-700">
                   WEAPONIZATION SCORE: {weaponization.weaponizationScore}/100
                 </span>
-                <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${
+                <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full border ${
                   weaponization.escalationPriority === 'P1_CRITICAL_IMMOBILIZE'
                     ? 'bg-rose-500/20 text-rose-300 border-rose-500/30'
                     : 'bg-amber-500/20 text-amber-300 border-amber-500/30'
@@ -187,20 +187,20 @@ export const BrandGuardWeaponizationModal: React.FC<BrandGuardWeaponizationModal
                           <div className="flex items-center justify-between">
                             <span className="font-mono text-xs font-bold">Stage {s.number}</span>
                             {isCurrent && (
-                              <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-500/30 text-rose-300">
+                              <span className="px-1.5 py-0.5 rounded text-xs font-bold bg-rose-500/30 text-rose-300">
                                 ACTIVE
                               </span>
                             )}
                             {isPassed && <CheckCircle2 className="w-4 h-4 text-emerald-400" />}
                           </div>
                           <span className="text-xs font-bold block mt-1.5">{s.label}</span>
-                          <p className="text-[10px] text-slate-400 mt-1 leading-snug">{s.desc}</p>
+                          <p className="text-xs text-slate-400 mt-1 leading-snug">{s.desc}</p>
                         </div>
 
                         {!isCurrent && (
                           <button
                             onClick={() => handlePromoteStage(s.id)}
-                            className="mt-3 w-full py-1 text-[11px] rounded bg-slate-800 hover:bg-slate-700 text-indigo-300 border border-slate-700 font-semibold"
+                            className="mt-3 w-full py-1 text-xs rounded bg-slate-800 hover:bg-slate-700 text-indigo-300 border border-slate-700 font-semibold"
                           >
                             Set Stage {s.number}
                           </button>
@@ -228,14 +228,14 @@ export const BrandGuardWeaponizationModal: React.FC<BrandGuardWeaponizationModal
                           <ArrowRight className="w-3.5 h-3.5 text-slate-500" />
                           <span className="font-mono font-bold text-rose-400">{ev.toStage}</span>
                           {ev.alertEscalated && (
-                            <span className="px-2 py-0.2 rounded text-[10px] bg-rose-500/20 text-rose-300 font-bold">
+                            <span className="px-2 py-0.2 rounded text-xs bg-rose-500/20 text-rose-300 font-bold">
                               ALERT ESCALATED
                             </span>
                           )}
                         </div>
-                        <p className="text-slate-300 text-[11px] leading-relaxed">{ev.triggerDescription}</p>
+                        <p className="text-slate-300 text-xs leading-relaxed">{ev.triggerDescription}</p>
                       </div>
-                      <span className="text-[10px] font-mono text-slate-500 shrink-0">
+                      <span className="text-xs font-mono text-slate-500 shrink-0">
                         {new Date(ev.timestamp).toLocaleTimeString()}
                       </span>
                     </div>
@@ -252,7 +252,7 @@ export const BrandGuardWeaponizationModal: React.FC<BrandGuardWeaponizationModal
                   <h4 className="text-xs font-bold uppercase tracking-wider text-slate-300">
                     Autonomous System Number (ASN) & Hosting Provider Threat Index
                   </h4>
-                  <span className={`px-2.5 py-0.5 rounded-full font-bold border text-[11px] ${
+                  <span className={`px-2.5 py-0.5 rounded-full font-bold border text-xs ${
                     dnsIntel.asnScorecard.isBulletproofSuspect
                       ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
                       : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
@@ -263,31 +263,31 @@ export const BrandGuardWeaponizationModal: React.FC<BrandGuardWeaponizationModal
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
                   <div className="p-3 rounded-lg bg-slate-900 border border-slate-800">
-                    <span className="text-slate-500 block text-[11px]">ASN & Organization:</span>
+                    <span className="text-slate-500 block text-xs">ASN & Organization:</span>
                     <span className="text-slate-200 font-bold block mt-0.5">
                       {dnsIntel.asnScorecard.asn} — {dnsIntel.asnScorecard.asnOrg}
                     </span>
-                    <span className="text-[10px] text-slate-500">{dnsIntel.asnScorecard.asnCountry}</span>
+                    <span className="text-xs text-slate-500">{dnsIntel.asnScorecard.asnCountry}</span>
                   </div>
                   <div className="p-3 rounded-lg bg-slate-900 border border-slate-800">
-                    <span className="text-slate-500 block text-[11px]">Hosting Abuse Responsiveness:</span>
+                    <span className="text-slate-500 block text-xs">Hosting Abuse Responsiveness:</span>
                     <span className="text-amber-400 font-bold text-base block mt-0.5">
                       {dnsIntel.asnScorecard.hostingAbuseResponsivenessScore}/100
                     </span>
-                    <span className="text-[10px] text-slate-400">
+                    <span className="text-xs text-slate-400">
                       Avg Takedown MTTR: ~{dnsIntel.asnScorecard.averageTakedownTurnaroundHours}h
                     </span>
                   </div>
                   <div className="p-3 rounded-lg bg-slate-900 border border-slate-800">
-                    <span className="text-slate-500 block text-[11px]">Threat Index Score:</span>
+                    <span className="text-slate-500 block text-xs">Threat Index Score:</span>
                     <span className="text-rose-400 font-bold text-base block mt-0.5">
                       {dnsIntel.asnScorecard.threatIndex}/100
                     </span>
-                    <span className="text-[10px] text-slate-400">Bulletproof Network Host</span>
+                    <span className="text-xs text-slate-400">Bulletproof Network Host</span>
                   </div>
                 </div>
 
-                <div className="pt-2 flex items-center justify-between text-[11px] text-slate-400 border-t border-slate-800">
+                <div className="pt-2 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800">
                   <span>Designated Abuse Contact: <span className="font-mono text-indigo-300">{dnsIntel.asnScorecard.abuseContactEmail}</span></span>
                   <span>Subnet Prefix: <span className="font-mono text-slate-300">{dnsIntel.asnScorecard.networkPrefix}</span></span>
                 </div>
@@ -311,7 +311,7 @@ export const BrandGuardWeaponizationModal: React.FC<BrandGuardWeaponizationModal
                       <th className="pb-2 text-right">Last Seen</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/60 font-mono text-[11px]">
+                  <tbody className="divide-y divide-slate-800/60 font-mono text-xs">
                     {dnsIntel.passiveDnsHistory.map((rec, i) => (
                       <tr key={i}>
                         <td className="py-2 text-indigo-400 font-bold">{rec.recordType}</td>
@@ -337,7 +337,7 @@ export const BrandGuardWeaponizationModal: React.FC<BrandGuardWeaponizationModal
                       className="p-2.5 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between"
                     >
                       <span className="font-bold text-slate-300">{feed.source.replace(/_/g, ' ')}</span>
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                      <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                         feed.listed
                           ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
                           : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'

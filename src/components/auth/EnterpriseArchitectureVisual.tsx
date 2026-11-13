@@ -244,17 +244,17 @@ export const EnterpriseArchitectureVisual: React.FC<EnterpriseArchitectureVisual
               }}
               aria-hidden="true"
             />
-            <span className="text-[11px] font-mono uppercase tracking-wider font-bold text-slate-900 dark:text-white">
+            <span className="text-xs font-mono uppercase tracking-wider font-bold text-slate-900 dark:text-white">
               Security Architecture
             </span>
             <span className="text-slate-300 dark:text-slate-700 text-xs">·</span>
-            <span className="text-[11.5px] font-medium text-slate-600 dark:text-slate-300">
+            <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
               Sovereign Control Plane
             </span>
           </div>
 
           <div
-            className="flex items-center space-x-1.5 px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 text-[10px] font-mono text-slate-600 dark:text-slate-400 font-semibold"
+            className="flex items-center space-x-1.5 px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 text-xs font-mono text-slate-600 dark:text-slate-400 font-semibold"
             title={isPillarHovered ? 'Hovering - Auto-cycle paused' : 'Live pulse - Auto-cycling every 4s'}
           >
             <span className={`w-1.5 h-1.5 rounded-full ${isPillarHovered ? 'bg-amber-500' : 'bg-emerald-500 animate-pulse'}`}></span>
@@ -414,7 +414,7 @@ export const EnterpriseArchitectureVisual: React.FC<EnterpriseArchitectureVisual
               <text
                 y="7"
                 textAnchor="middle"
-                className="font-extrabold tracking-wider text-[11px]"
+                className="font-extrabold tracking-wider text-xs"
                 style={{
                   fill: isLight ? '#0F172A' : '#FFFFFF',
                   fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
@@ -427,7 +427,7 @@ export const EnterpriseArchitectureVisual: React.FC<EnterpriseArchitectureVisual
               <text
                 y="19"
                 textAnchor="middle"
-                className="font-mono text-[6.5px] uppercase font-bold tracking-widest"
+                className="font-mono text-xs uppercase font-bold tracking-widest"
                 style={{
                   fill: isLight ? '#475569' : '#94A3B8'
                 }}
@@ -514,7 +514,7 @@ export const EnterpriseArchitectureVisual: React.FC<EnterpriseArchitectureVisual
                           : 38
                     }
                     textAnchor="middle"
-                    className="text-[10px] font-bold tracking-tight transition-colors pointer-events-none"
+                    className="text-xs font-bold tracking-tight transition-colors pointer-events-none"
                     style={{
                       fill: isSelected
                         ? isLight
@@ -563,7 +563,7 @@ export const EnterpriseArchitectureVisual: React.FC<EnterpriseArchitectureVisual
                 {activePillar.name}
               </h3>
               <span className="text-slate-400 text-xs">·</span>
-              <span className="text-[11px] font-medium text-slate-600 dark:text-slate-300">
+              <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
                 {activePillar.subtitle}
               </span>
             </motion.div>
@@ -573,7 +573,7 @@ export const EnterpriseArchitectureVisual: React.FC<EnterpriseArchitectureVisual
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.25, ease: 'easeOut' }}
-              className="flex items-center space-x-1.5 px-2 py-0.5 rounded-full bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/70 text-[10px] font-mono font-semibold text-indigo-700 dark:text-indigo-300 shadow-2xs"
+              className="flex items-center space-x-1.5 px-2 py-0.5 rounded-full bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/70 text-xs font-mono font-semibold text-indigo-700 dark:text-indigo-300 shadow-2xs"
             >
               <ShieldCheck className="w-3 h-3 text-indigo-600 dark:text-indigo-400 shrink-0" />
               <span>{activePillar.executiveRole}</span>
@@ -586,16 +586,16 @@ export const EnterpriseArchitectureVisual: React.FC<EnterpriseArchitectureVisual
             initial={{ opacity: 0, y: 5 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-            className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px] leading-relaxed"
+            className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs leading-relaxed"
           >
             <div className={`p-2.5 rounded-lg border transition-colors ${
               isLight ? 'bg-white border-slate-200/80 text-slate-700 shadow-2xs' : 'bg-[#0E1728] border-slate-800 text-slate-300'
             }`}>
-              <div className="flex items-center space-x-1.5 text-[11px] font-bold text-slate-900 dark:text-white mb-0.5">
+              <div className="flex items-center space-x-1.5 text-xs font-bold text-slate-900 dark:text-white mb-0.5">
                 <SlidersHorizontal className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
                 <span>Architecture Mechanism</span>
               </div>
-              <p className="text-[10.5px] leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                 {activePillar.architectureMechanism}
               </p>
             </div>
@@ -603,11 +603,11 @@ export const EnterpriseArchitectureVisual: React.FC<EnterpriseArchitectureVisual
             <div className={`p-2.5 rounded-lg border transition-colors ${
               isLight ? 'bg-white border-slate-200/80 text-slate-700 shadow-2xs' : 'bg-[#0E1728] border-slate-800 text-slate-300'
             }`}>
-              <div className="flex items-center space-x-1.5 text-[11px] font-bold text-slate-900 dark:text-white mb-0.5">
+              <div className="flex items-center space-x-1.5 text-xs font-bold text-slate-900 dark:text-white mb-0.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                 <span>Executive Assurance Outcome</span>
               </div>
-              <p className="text-[10.5px] leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                 {activePillar.assuranceOutcome}
               </p>
             </div>
@@ -632,17 +632,17 @@ export const EnterpriseArchitectureVisual: React.FC<EnterpriseArchitectureVisual
         <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-slate-100 dark:border-slate-800">
           <div className="flex items-center space-x-2.5">
             <span className="w-2.5 h-2.5 rounded-full bg-[#1E3A8A] dark:bg-blue-400 ring-2 ring-white dark:ring-slate-900 shadow-xs" />
-            <span className="text-[11px] font-mono uppercase tracking-wider font-bold text-slate-900 dark:text-white">
+            <span className="text-xs font-mono uppercase tracking-wider font-bold text-slate-900 dark:text-white">
               Assurance Lifecycle
             </span>
             <span className="text-slate-300 dark:text-slate-700 text-xs">·</span>
-            <span className="text-[11px] font-medium text-slate-600 dark:text-slate-300">
+            <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
               Continuous Assurance Pipeline
             </span>
           </div>
 
           <div
-            className="flex items-center space-x-1.5 px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 text-[10px] font-mono text-slate-600 dark:text-slate-400 font-semibold"
+            className="flex items-center space-x-1.5 px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 text-xs font-mono text-slate-600 dark:text-slate-400 font-semibold"
             title={isLifecycleHovered ? 'Hovering - Auto-cycle paused' : 'Sequential Pipeline - Auto-cycling every 4s'}
           >
             <Activity className="w-3 h-3 text-[#1E3A8A] dark:text-blue-400" />
@@ -688,7 +688,7 @@ export const EnterpriseArchitectureVisual: React.FC<EnterpriseArchitectureVisual
                 {/* Top: Step Index & Icon */}
                 <div className="flex items-center justify-between w-full mb-1">
                   <span
-                    className={`text-[9.5px] font-mono font-extrabold ${
+                    className={`text-xs font-mono font-extrabold ${
                       isSelected
                         ? isLight
                           ? 'text-[#1E3A8A]'
@@ -716,7 +716,7 @@ export const EnterpriseArchitectureVisual: React.FC<EnterpriseArchitectureVisual
                 {/* Bottom: Stage Name & Deliverable */}
                 <div className="w-full">
                   <span
-                    className={`text-[11px] font-bold block truncate leading-tight ${
+                    className={`text-xs font-bold block truncate leading-tight ${
                       isSelected
                         ? isLight
                           ? 'text-slate-900'
@@ -728,7 +728,7 @@ export const EnterpriseArchitectureVisual: React.FC<EnterpriseArchitectureVisual
                   >
                     {stage.name}
                   </span>
-                  <span className={`text-[9px] hidden sm:block truncate mt-0.5 ${
+                  <span className={`text-xs hidden sm:block truncate mt-0.5 ${
                     isSelected
                       ? isLight
                         ? 'text-slate-600 font-medium'
@@ -758,19 +758,19 @@ export const EnterpriseArchitectureVisual: React.FC<EnterpriseArchitectureVisual
             transition={{ duration: 0.3, ease: 'easeOut' }}
             className="flex items-center space-x-2"
           >
-            <span className="flex items-center space-x-1.5 px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800/60 text-[10px] font-mono font-bold text-emerald-700 dark:text-emerald-400">
+            <span className="flex items-center space-x-1.5 px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800/60 text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               <span>Stage {activeLifecycleStage.step}</span>
             </span>
-            <span className="font-bold text-slate-900 dark:text-white text-[11px]">
+            <span className="font-bold text-slate-900 dark:text-white text-xs">
               {activeLifecycleStage.name}:
             </span>
-            <span className="text-slate-600 dark:text-slate-300 text-[11px]">
+            <span className="text-slate-600 dark:text-slate-300 text-xs">
               {activeLifecycleStage.summary}
             </span>
           </motion.div>
 
-          <div className="flex items-center space-x-1.5 text-[10px] font-mono font-semibold text-slate-500 dark:text-slate-400 shrink-0">
+          <div className="flex items-center space-x-1.5 text-xs font-mono font-semibold text-slate-500 dark:text-slate-400 shrink-0">
             <ShieldCheck className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
             <span>Workflow Assurance · FIPS 140-3</span>
           </div>
@@ -790,11 +790,11 @@ export const EnterpriseArchitectureVisual: React.FC<EnterpriseArchitectureVisual
             <div className="w-5 h-5 rounded-md bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/60 dark:border-indigo-800/60 text-indigo-700 dark:text-indigo-400 flex items-center justify-center shrink-0">
               <Scale size={11} strokeWidth={2.4} />
             </div>
-            <span className="text-[11.5px] font-bold text-slate-900 dark:text-white">
+            <span className="text-xs font-bold text-slate-900 dark:text-white">
               Framework Harmonization
             </span>
           </div>
-          <p className="text-[10.5px] leading-relaxed text-slate-600 dark:text-slate-300">
+          <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
             Unified cross-mapping across ISO 27001, SOC 2, MAS TRM, and GDPR into one single master control baseline.
           </p>
         </div>
@@ -810,11 +810,11 @@ export const EnterpriseArchitectureVisual: React.FC<EnterpriseArchitectureVisual
             <div className="w-5 h-5 rounded-md bg-teal-50 dark:bg-teal-950/60 border border-teal-200/60 dark:border-teal-800/60 text-teal-700 dark:text-teal-400 flex items-center justify-center shrink-0">
               <Activity size={11} strokeWidth={2.4} />
             </div>
-            <span className="text-[11.5px] font-bold text-slate-900 dark:text-white">
+            <span className="text-xs font-bold text-slate-900 dark:text-white">
               Continuous Assurance
             </span>
           </div>
-          <p className="text-[10.5px] leading-relaxed text-slate-600 dark:text-slate-300">
+          <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
             Tamper-evident SHA-256 evidence collection with automated telemetry and real-time drift detection.
           </p>
         </div>
@@ -830,11 +830,11 @@ export const EnterpriseArchitectureVisual: React.FC<EnterpriseArchitectureVisual
             <div className="w-5 h-5 rounded-md bg-blue-50 dark:bg-blue-950/60 border border-blue-200/60 dark:border-blue-800/60 text-blue-700 dark:text-blue-400 flex items-center justify-center shrink-0">
               <CheckCircle2 size={11} strokeWidth={2.4} />
             </div>
-            <span className="text-[11.5px] font-bold text-slate-900 dark:text-white">
+            <span className="text-xs font-bold text-slate-900 dark:text-white">
               Executive & Audit Clarity
             </span>
           </div>
-          <p className="text-[10.5px] leading-relaxed text-slate-600 dark:text-slate-300">
+          <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
             Independent auditor clean rooms and board reporting with zero manual spreadsheet reconciliation.
           </p>
         </div>

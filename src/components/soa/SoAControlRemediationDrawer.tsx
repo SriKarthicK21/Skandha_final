@@ -277,11 +277,11 @@ export const SoAControlRemediationDrawer: React.FC<SoAControlRemediationDrawerPr
                 <span className="font-mono text-xs font-black text-indigo-400 bg-indigo-950/80 border border-indigo-800 px-2.5 py-1 rounded-lg">
                   {control.controlCode}
                 </span>
-                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider bg-slate-800 px-2 py-0.5 rounded">
+                <span className="text-xs font-bold text-slate-400 uppercase tracking-wider bg-slate-800 px-2 py-0.5 rounded">
                   {control.category}
                 </span>
                 {meta?.isNewIn2022 && (
-                  <span className="text-[10px] font-bold text-purple-300 bg-purple-950/80 border border-purple-800 px-2 py-0.5 rounded flex items-center gap-1">
+                  <span className="text-xs font-bold text-purple-300 bg-purple-950/80 border border-purple-800 px-2 py-0.5 rounded flex items-center gap-1">
                     <Sparkles className="w-3 h-3 text-purple-400" />
                     NEW 2022
                   </span>
@@ -347,7 +347,7 @@ export const SoAControlRemediationDrawer: React.FC<SoAControlRemediationDrawerPr
                     Remediation Ownership & Accountability
                   </h3>
                 </div>
-                <span className="text-[10px] text-slate-400 font-mono">Cl. 5.3 Org Roles</span>
+                <span className="text-xs text-slate-400 font-mono">Cl. 5.3 Org Roles</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -388,7 +388,7 @@ export const SoAControlRemediationDrawer: React.FC<SoAControlRemediationDrawerPr
 
               {/* Quick Role Suggestions */}
               <div>
-                <span className="text-[10px] text-slate-400 font-semibold uppercase tracking-wider block mb-1.5">
+                <span className="text-xs text-slate-400 font-semibold uppercase tracking-wider block mb-1.5">
                   Quick Assign Role Presets:
                 </span>
                 <div className="flex flex-wrap gap-1.5">
@@ -397,7 +397,7 @@ export const SoAControlRemediationDrawer: React.FC<SoAControlRemediationDrawerPr
                       key={role}
                       type="button"
                       onClick={() => setRemediationOwner(role)}
-                      className="px-2 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-[11px] text-slate-300 hover:text-white border border-slate-700/80 transition"
+                      className="px-2 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs text-slate-300 hover:text-white border border-slate-700/80 transition"
                     >
                       {role}
                     </button>
@@ -415,7 +415,7 @@ export const SoAControlRemediationDrawer: React.FC<SoAControlRemediationDrawerPr
                     Remediation Deadline & Priority
                   </h3>
                 </div>
-                <span className="text-[10px] text-slate-400 font-mono">Cl. 6.1.3 Roadmap</span>
+                <span className="text-xs text-slate-400 font-mono">Cl. 6.1.3 Roadmap</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -464,41 +464,41 @@ export const SoAControlRemediationDrawer: React.FC<SoAControlRemediationDrawerPr
 
               {/* Quick Deadline Presets */}
               <div className="pt-2 border-t border-slate-800/80 flex flex-wrap items-center gap-1.5">
-                <span className="text-[10px] text-slate-400 font-semibold uppercase tracking-wider mr-1">
+                <span className="text-xs text-slate-400 font-semibold uppercase tracking-wider mr-1">
                   Preset Deadlines:
                 </span>
                 <button
                   type="button"
                   onClick={() => setDeadlinePreset(30)}
-                  className="px-2 py-0.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-[10px] font-mono text-slate-300 border border-slate-800 hover:border-slate-700"
+                  className="px-2 py-0.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs font-mono text-slate-300 border border-slate-800 hover:border-slate-700"
                 >
                   +30 Days
                 </button>
                 <button
                   type="button"
                   onClick={() => setDeadlinePreset(60)}
-                  className="px-2 py-0.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-[10px] font-mono text-slate-300 border border-slate-800 hover:border-slate-700"
+                  className="px-2 py-0.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs font-mono text-slate-300 border border-slate-800 hover:border-slate-700"
                 >
                   +60 Days
                 </button>
                 <button
                   type="button"
                   onClick={() => setDeadlinePreset(90)}
-                  className="px-2 py-0.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-[10px] font-mono text-slate-300 border border-slate-800 hover:border-slate-700"
+                  className="px-2 py-0.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs font-mono text-slate-300 border border-slate-800 hover:border-slate-700"
                 >
                   +90 Days
                 </button>
                 <button
                   type="button"
                   onClick={() => setQuarterPreset('Q3')}
-                  className="px-2 py-0.5 rounded-lg bg-indigo-950/80 hover:bg-indigo-900 text-[10px] font-mono text-indigo-300 border border-indigo-850"
+                  className="px-2 py-0.5 rounded-lg bg-indigo-950/80 hover:bg-indigo-900 text-xs font-mono text-indigo-300 border border-indigo-850"
                 >
                   End of Q3
                 </button>
                 <button
                   type="button"
                   onClick={() => setQuarterPreset('Q4')}
-                  className="px-2 py-0.5 rounded-lg bg-indigo-950/80 hover:bg-indigo-900 text-[10px] font-mono text-indigo-300 border border-indigo-850"
+                  className="px-2 py-0.5 rounded-lg bg-indigo-950/80 hover:bg-indigo-900 text-xs font-mono text-indigo-300 border border-indigo-850"
                 >
                   End of Q4
                 </button>
@@ -514,7 +514,7 @@ export const SoAControlRemediationDrawer: React.FC<SoAControlRemediationDrawerPr
                     Specific Implementation Notes & Safeguard Architecture
                   </h3>
                 </div>
-                <span className="text-[10px] text-slate-400 font-mono">
+                <span className="text-xs text-slate-400 font-mono">
                   {implementationNotes.length} characters
                 </span>
               </div>
@@ -525,34 +525,34 @@ export const SoAControlRemediationDrawer: React.FC<SoAControlRemediationDrawerPr
 
               {/* Template Inserter Chips */}
               <div className="flex flex-wrap items-center gap-1.5 pb-1">
-                <span className="text-[10px] text-slate-400 font-semibold uppercase tracking-wider mr-1">
+                <span className="text-xs text-slate-400 font-semibold uppercase tracking-wider mr-1">
                   Insert Template:
                 </span>
                 <button
                   type="button"
                   onClick={() => handleInsertTemplate('TECHNICAL')}
-                  className="px-2 py-0.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-[10px] text-emerald-300 border border-emerald-900/60 transition"
+                  className="px-2 py-0.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs text-emerald-300 border border-emerald-900/60 transition"
                 >
                   + Technical Safeguards
                 </button>
                 <button
                   type="button"
                   onClick={() => handleInsertTemplate('POLICY')}
-                  className="px-2 py-0.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-[10px] text-sky-300 border border-sky-900/60 transition"
+                  className="px-2 py-0.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs text-sky-300 border border-sky-900/60 transition"
                 >
                   + Policy & Governance
                 </button>
                 <button
                   type="button"
                   onClick={() => handleInsertTemplate('GAP')}
-                  className="px-2 py-0.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-[10px] text-amber-300 border border-amber-900/60 transition"
+                  className="px-2 py-0.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs text-amber-300 border border-amber-900/60 transition"
                 >
                   + Gap Analysis
                 </button>
                 <button
                   type="button"
                   onClick={() => handleInsertTemplate('VERIFICATION')}
-                  className="px-2 py-0.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-[10px] text-purple-300 border border-purple-900/60 transition"
+                  className="px-2 py-0.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs text-purple-300 border border-purple-900/60 transition"
                 >
                   + Verification Drill
                 </button>
@@ -578,7 +578,7 @@ export const SoAControlRemediationDrawer: React.FC<SoAControlRemediationDrawerPr
                   </h3>
                 </div>
 
-                <span className="text-[11px] font-mono font-bold text-indigo-400">
+                <span className="text-xs font-mono font-bold text-indigo-400">
                   {milestonePercent}% Complete
                 </span>
               </div>
@@ -693,7 +693,7 @@ export const SoAControlRemediationDrawer: React.FC<SoAControlRemediationDrawerPr
                   {meta?.auditorVerificationProcedure && (
                     <div>
                       <h4 className="font-bold text-slate-300 mb-1">Auditor Verification Procedure:</h4>
-                      <p className="text-slate-400 leading-relaxed bg-slate-900/60 p-2.5 rounded-xl border border-slate-800 font-mono text-[11px]">
+                      <p className="text-slate-400 leading-relaxed bg-slate-900/60 p-2.5 rounded-xl border border-slate-800 font-mono text-xs">
                         {meta.auditorVerificationProcedure}
                       </p>
                     </div>
@@ -707,7 +707,7 @@ export const SoAControlRemediationDrawer: React.FC<SoAControlRemediationDrawerPr
                         {control.mappedRiskCodes.map(rCode => (
                           <span
                             key={rCode}
-                            className="px-2 py-0.5 rounded bg-indigo-950/80 text-indigo-300 border border-indigo-800 font-mono text-[10px] font-bold"
+                            className="px-2 py-0.5 rounded bg-indigo-950/80 text-indigo-300 border border-indigo-800 font-mono text-xs font-bold"
                           >
                             {rCode}
                           </span>

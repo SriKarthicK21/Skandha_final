@@ -16,18 +16,54 @@ import path from 'path';
 import crypto from 'crypto';
 import { createRequire } from 'module';
 
-// Dynamically resolve node:sqlite if available in the runtime environment (Node 22+).
-// Works in both CommonJS and ECMAScript Module environments (tsx/Vite).
+// SQLite driver selection (ADR-007).
+//   SKANDA_SQLITE_DRIVER = auto (default) | better-sqlite3 | node-sqlite
+//   auto: prefer better-sqlite3 (stable, widely deployed native driver, works on
+//   Electron/Node 20), then Node's built-in node:sqlite (Stability 1.x — still
+//   under active development), then the non-persistent fallback below.
+// Both drivers expose the same synchronous API used here (exec / prepare().all|get|run).
 let DatabaseSync: any;
-try {
+export type SqliteDriverName = 'better-sqlite3' | 'node:sqlite' | 'none';
+let SQLITE_DRIVER: SqliteDriverName = 'none';
+{
   const req = typeof require !== 'undefined' ? require : createRequire(import.meta.url);
-  const sqlite = req('node:sqlite');
-  DatabaseSync = sqlite?.DatabaseSync || null;
-} catch {
-  // Not available in older Node/Electron runtimes
+  const preference = (process.env.SKANDA_SQLITE_DRIVER || 'auto').toLowerCase();
+  const tryBetter = () => {
+    try {
+      const Better = req('better-sqlite3');
+      if (typeof Better === 'function') { DatabaseSync = Better; SQLITE_DRIVER = 'better-sqlite3'; }
+    } catch { /* optional dependency not installed / not built for this runtime */ }
+  };
+  const tryNode = () => {
+    try {
+      const sqlite = req('node:sqlite');
+      if (sqlite?.DatabaseSync) { DatabaseSync = sqlite.DatabaseSync; SQLITE_DRIVER = 'node:sqlite'; }
+    } catch { /* Not available in older Node/Electron runtimes */ }
+  };
+  if (preference === 'node-sqlite') { tryNode(); if (!DatabaseSync) tryBetter(); }
+  else { tryBetter(); if (!DatabaseSync) tryNode(); }
+}
+
+/** Active driver and its support classification (used by readiness checks). */
+export function getSqliteDriverInfo(): { driver: SqliteDriverName; supportLevel: 'STABLE' | 'EXPERIMENTAL' | 'NONE' } {
+  return {
+    driver: SQLITE_DRIVER,
+    supportLevel: SQLITE_DRIVER === 'better-sqlite3' ? 'STABLE' : SQLITE_DRIVER === 'node:sqlite' ? 'EXPERIMENTAL' : 'NONE',
+  };
+}
+
+// Tracks whether a real SQLite backend is available. When the fallback below is
+// active, reads return nothing and writes are silently discarded. Modules that must
+// not report success without durable persistence (e.g. ZTNA) check this flag and
+// fail closed. See docs/ztna/04-defect-register.md (ZTNA-013).
+let SQLITE_BACKEND_AVAILABLE = !!DatabaseSync;
+export function isSqliteBackendAvailable(): boolean {
+  return SQLITE_BACKEND_AVAILABLE;
 }
 
 if (!DatabaseSync) {
+  console.error('[SqliteManager] No SQLite driver available (better-sqlite3 not installed, node:sqlite requires Node.js >= 22.5). ' +
+    'Running NON-PERSISTENT fallback: writes are discarded. ZTNA write operations will fail closed.');
   DatabaseSync = class FallbackDatabaseSync {
     constructor(private dbPath: string) {
       console.log(`[SqliteManager] Running resilient database fallback for: ${dbPath}`);

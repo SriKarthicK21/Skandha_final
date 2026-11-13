@@ -83,10 +83,10 @@ export const CustomerAccountPortal: React.FC<CustomerAccountPortalProps> = ({
       <div className="p-6 bg-gradient-to-r from-slate-900 via-blue-950/40 to-slate-900 border border-blue-500/30 rounded-2xl shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30 uppercase tracking-wider flex items-center gap-1">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30 uppercase tracking-wider flex items-center gap-1">
               <Building2 className="w-3 h-3" /> Account & Subscription
             </span>
-            <span className="px-2 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+            <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
               {tenant.tier} Tier Active
             </span>
           </div>
@@ -275,8 +275,8 @@ export const CustomerAccountPortal: React.FC<CustomerAccountPortalProps> = ({
                   <span className="font-medium text-slate-200">{m.title}</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="text-slate-400 font-mono text-[11px]">Due: {m.targetDate}</span>
-                  <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                  <span className="text-slate-400 font-mono text-xs">Due: {m.targetDate}</span>
+                  <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                     m.status === 'COMPLETED' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-blue-500/20 text-blue-400'
                   }`}>
                     {m.status}

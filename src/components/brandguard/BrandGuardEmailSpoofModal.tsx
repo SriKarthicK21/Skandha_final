@@ -118,7 +118,7 @@ Timestamp: ${new Date().toISOString()}
               <div className="flex items-center space-x-2 flex-wrap">
                 <h3 className="text-base font-bold truncate">Active Mail Server & Email Spoofability Inspector</h3>
                 <span
-                  className={`px-2 py-0.5 rounded text-[11px] font-mono font-bold border ${
+                  className={`px-2 py-0.5 rounded text-xs font-mono font-bold border ${
                     isCritical
                       ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
                       : analysis.spoofabilityRating === 'HIGH_EXPOSURE'
@@ -176,13 +176,13 @@ Timestamp: ${new Date().toISOString()}
                   ? 'CRITICAL THREAT: Active Mail Server Confirmed with Zero Anti-Spoofing'
                   : 'Email Infrastructure Analysis & Exposure Assessment'}
               </span>
-              <p className="text-[11px] leading-relaxed opacity-90">{analysis.summaryReason}</p>
+              <p className="text-xs leading-relaxed opacity-90">{analysis.summaryReason}</p>
             </div>
           </div>
 
           {/* Live Probing Terminal when running */}
           {isProbing && (
-            <div className="p-3 rounded-xl bg-black border border-indigo-500/30 font-mono text-[11px] text-indigo-300 space-y-1">
+            <div className="p-3 rounded-xl bg-black border border-indigo-500/30 font-mono text-xs text-indigo-300 space-y-1">
               {probeLog.map((log, i) => (
                 <div key={i}>{log}</div>
               ))}
@@ -198,7 +198,7 @@ Timestamp: ${new Date().toISOString()}
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="font-bold text-[11px] uppercase tracking-wider text-slate-400">
+                <span className="font-bold text-xs uppercase tracking-wider text-slate-400">
                   MX Records (Mail Exchange)
                 </span>
                 <Server className="w-4 h-4 text-indigo-400" />
@@ -215,7 +215,7 @@ Timestamp: ${new Date().toISOString()}
                     : 'No MX Detected'}
                 </span>
               </div>
-              <p className="text-[10px] text-slate-400 mt-1">
+              <p className="text-xs text-slate-400 mt-1">
                 {analysis.activeMailServerConfirmed
                   ? 'Domain can receive/send mail via configured MTA.'
                   : 'Domain cannot accept inbound SMTP routing.'}
@@ -229,14 +229,14 @@ Timestamp: ${new Date().toISOString()}
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="font-bold text-[11px] uppercase tracking-wider text-slate-400">
+                <span className="font-bold text-xs uppercase tracking-wider text-slate-400">
                   SPF Policy (RFC 7208)
                 </span>
                 <Lock className="w-4 h-4 text-indigo-400" />
               </div>
               <div className="mt-2 flex items-center space-x-2">
                 <span
-                  className={`font-mono px-2 py-0.5 rounded text-[11px] font-bold ${
+                  className={`font-mono px-2 py-0.5 rounded text-xs font-bold ${
                     analysis.spf.allowsSpoofing
                       ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
                       : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
@@ -244,11 +244,11 @@ Timestamp: ${new Date().toISOString()}
                 >
                   {analysis.spf.mechanism}
                 </span>
-                <span className="text-[10px] text-slate-400">
+                <span className="text-xs text-slate-400">
                   {analysis.spf.allowsSpoofing ? 'Permits Spoofing' : 'Enforces Rejection'}
                 </span>
               </div>
-              <p className="text-[10px] text-slate-400 mt-1">{analysis.spf.explanation}</p>
+              <p className="text-xs text-slate-400 mt-1">{analysis.spf.explanation}</p>
             </div>
 
             {/* DMARC Card */}
@@ -258,14 +258,14 @@ Timestamp: ${new Date().toISOString()}
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="font-bold text-[11px] uppercase tracking-wider text-slate-400">
+                <span className="font-bold text-xs uppercase tracking-wider text-slate-400">
                   DMARC Policy (RFC 7489)
                 </span>
                 <ShieldAlert className="w-4 h-4 text-indigo-400" />
               </div>
               <div className="mt-2 flex items-center space-x-2">
                 <span
-                  className={`font-mono px-2 py-0.5 rounded text-[11px] font-bold ${
+                  className={`font-mono px-2 py-0.5 rounded text-xs font-bold ${
                     analysis.dmarc.policy === 'reject'
                       ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
                       : 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
@@ -273,11 +273,11 @@ Timestamp: ${new Date().toISOString()}
                 >
                   p={analysis.dmarc.policy}
                 </span>
-                <span className="text-[10px] text-slate-400">
+                <span className="text-xs text-slate-400">
                   {analysis.dmarc.isSpoofable ? 'No In-box Protection' : 'Hard Rejection'}
                 </span>
               </div>
-              <p className="text-[10px] text-slate-400 mt-1">{analysis.dmarc.explanation}</p>
+              <p className="text-xs text-slate-400 mt-1">{analysis.dmarc.explanation}</p>
             </div>
           </div>
 
@@ -296,7 +296,7 @@ Timestamp: ${new Date().toISOString()}
                 {analysis.mxRecords.map((m, idx) => (
                   <div
                     key={idx}
-                    className={`p-3 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-[11px] ${
+                    className={`p-3 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-xs ${
                       theme === 'light' ? 'bg-white border-slate-200' : 'bg-slate-950/60 border-slate-800'
                     }`}
                   >
@@ -307,7 +307,7 @@ Timestamp: ${new Date().toISOString()}
                       <span className="font-bold text-slate-200">{m.host}</span>
                       {m.ip && <span className="text-slate-500">({m.ip})</span>}
                     </div>
-                    <div className="flex items-center space-x-2 text-[10px]">
+                    <div className="flex items-center space-x-2 text-xs">
                       {m.banner && <span className="text-slate-400 truncate max-w-xs">{m.banner}</span>}
                       <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">
                         {m.status}
@@ -329,7 +329,7 @@ Timestamp: ${new Date().toISOString()}
               {analysis.attackVectorScenarios.map((scenario, i) => (
                 <div
                   key={i}
-                  className="p-2.5 rounded-lg bg-slate-800/30 border border-slate-700/60 flex items-start space-x-2 text-[11px]"
+                  className="p-2.5 rounded-lg bg-slate-800/30 border border-slate-700/60 flex items-start space-x-2 text-xs"
                 >
                   <ArrowRight className="w-3.5 h-3.5 text-indigo-400 shrink-0 mt-0.5" />
                   <span className="text-slate-300 leading-relaxed">{scenario}</span>
@@ -347,7 +347,7 @@ Timestamp: ${new Date().toISOString()}
             <Info className="w-4 h-4 text-indigo-400 shrink-0 mt-0.5" />
             <div className="space-y-0.5">
               <span className="font-bold text-xs text-indigo-300">Recommended Operational Action:</span>
-              <p className="text-[11px] text-slate-300">{analysis.recommendedAction}</p>
+              <p className="text-xs text-slate-300">{analysis.recommendedAction}</p>
             </div>
           </div>
         </div>

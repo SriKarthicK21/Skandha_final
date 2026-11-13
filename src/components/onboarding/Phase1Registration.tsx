@@ -201,47 +201,16 @@ export const Phase1Registration: React.FC<Props> = ({ onComplete }) => {
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
-      {/* Welcome to Skanda Hero (Section 1 Requirement) */}
-      <div className="p-6 rounded-2xl bg-white dark:bg-gradient-to-r dark:from-blue-900 dark:via-indigo-950 dark:to-slate-900 text-slate-900 dark:text-white border border-slate-200 dark:border-blue-900 shadow-xs relative overflow-hidden">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 relative z-10">
-          <div className="space-y-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blue-50 dark:bg-blue-500/20 text-blue-700 dark:text-blue-200 border border-blue-200 dark:border-blue-400/30">
-              Welcome to Skanda GRC
-            </span>
-            <h1 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">
-              Compliance Made Simple, Guided & Automatic
-            </h1>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-blue-200/90 max-w-2xl leading-relaxed">
-              You do <strong>not</strong> need to be an auditor or compliance specialist to achieve certification. Skanda operates like an experienced Big 4 consultant sitting beside you — guiding your team step-by-step from onboarding to accredited audit readiness.
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 text-xs">
-              <div className="flex items-center space-x-2 bg-slate-50 dark:bg-white/10 px-3 py-2 rounded-xl border border-slate-200/80 dark:border-transparent text-slate-800 dark:text-white">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                <span className="font-medium text-slate-700 dark:text-slate-200">Plain business questions</span>
-              </div>
-              <div className="flex items-center space-x-2 bg-slate-50 dark:bg-white/10 px-3 py-2 rounded-xl border border-slate-200/80 dark:border-transparent text-slate-800 dark:text-white">
-                <Sparkles className="w-4 h-4 text-blue-600 dark:text-blue-300 shrink-0" />
-                <span className="font-medium text-slate-700 dark:text-slate-200">Auto-generated policies & SoA</span>
-              </div>
-              <div className="flex items-center space-x-2 bg-slate-50 dark:bg-white/10 px-3 py-2 rounded-xl border border-slate-200/80 dark:border-transparent text-slate-800 dark:text-white">
-                <Shield className="w-4 h-4 text-amber-600 dark:text-amber-300 shrink-0" />
-                <span className="font-medium text-slate-700 dark:text-slate-200">One control → Multiple standards</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
       {/* Phase Intro Banner */}
       <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs transition-colors duration-200">
         <div className="flex items-start justify-between">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300 px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/70 border border-blue-200 dark:border-blue-800/60">
-              Phase 1 of 4 • Stage 1 & 2 ISO Implementation
+            <span className="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300 px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/70 border border-blue-200 dark:border-blue-800/60">
+              Step 1 of 4
             </span>
-            <h2 className="text-xl font-bold text-[#0F172A] dark:text-white mt-2">Company Registration & Scoping Parameters</h2>
-            <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 max-w-2xl leading-relaxed">
-              Establish the legal tenant boundary, corporate registry records, cloud architecture, and data sensitivities. These parameters auto-calibrate your ISO 27001:2022 implementation roadmap and Annex A control requirements.
+            <h2 className="text-xl font-bold text-[#0F172A] dark:text-white mt-2">Your company details</h2>
+            <p className="text-sm text-slate-700 dark:text-slate-300 mt-1 max-w-2xl leading-relaxed">
+              Your legal name, address, the systems you use and the kind of data you hold. SKANDA uses these answers to suggest your plan and which security controls apply.
             </p>
             <div className="mt-3 flex items-center space-x-2">
               <button
@@ -251,7 +220,7 @@ export const Phase1Registration: React.FC<Props> = ({ onComplete }) => {
                 title="Fill with standard FinTech corporate registration data"
               >
                 <Sparkles className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
-                <span>Auto-Fill Sample FinTech Entity</span>
+                <span>Fill with sample answers (for trying it out)</span>
               </button>
             </div>
           </div>
@@ -287,7 +256,7 @@ export const Phase1Registration: React.FC<Props> = ({ onComplete }) => {
                 className="w-full pl-12 pr-3.5 py-2.5 text-xs rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[#0F172A] dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-600 dark:focus:border-blue-500 focus:ring-1 focus:ring-blue-600 transition-colors"
               />
             </div>
-            <p className="text-[10px] text-slate-500 dark:text-slate-400">Legal name as recorded in official corporate registry.</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">Legal name as recorded in official corporate registry.</p>
           </div>
 
           {/* Contact Email */}
@@ -306,7 +275,7 @@ export const Phase1Registration: React.FC<Props> = ({ onComplete }) => {
                 className="w-full pl-12 pr-3.5 py-2.5 text-xs rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[#0F172A] dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-600 dark:focus:border-blue-500 focus:ring-1 focus:ring-blue-600 transition-colors"
               />
             </div>
-            <p className="text-[10px] text-slate-500 dark:text-slate-400">Primary mailbox for audit notifications and report issuance.</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">Primary mailbox for audit notifications and report issuance.</p>
           </div>
 
           {/* Registered Category */}
@@ -328,7 +297,7 @@ export const Phase1Registration: React.FC<Props> = ({ onComplete }) => {
               </select>
               <ChevronDown className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none shrink-0" />
             </div>
-            <p className="text-[10px] text-slate-500 dark:text-slate-400">Maintained centrally by Super Admin tier.</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">Maintained centrally by Super Admin tier.</p>
           </div>
 
           {/* Industry Type */}
@@ -382,7 +351,7 @@ export const Phase1Registration: React.FC<Props> = ({ onComplete }) => {
 
           <div className="space-y-3">
             <div>
-              <label className="block text-[11px] font-medium text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
                 Street Address & Suite / Floor <span className="text-rose-600 dark:text-rose-400">*</span>
               </label>
               <input
@@ -397,7 +366,7 @@ export const Phase1Registration: React.FC<Props> = ({ onComplete }) => {
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               <div>
-                <label className="block text-[11px] font-medium text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
                   City <span className="text-rose-600 dark:text-rose-400">*</span>
                 </label>
                 <input
@@ -411,7 +380,7 @@ export const Phase1Registration: React.FC<Props> = ({ onComplete }) => {
               </div>
 
               <div>
-                <label className="block text-[11px] font-medium text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
                   State / Region
                 </label>
                 <input
@@ -424,7 +393,7 @@ export const Phase1Registration: React.FC<Props> = ({ onComplete }) => {
               </div>
 
               <div>
-                <label className="block text-[11px] font-medium text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
                   Postal Code <span className="text-rose-600 dark:text-rose-400">*</span>
                 </label>
                 <input
@@ -438,7 +407,7 @@ export const Phase1Registration: React.FC<Props> = ({ onComplete }) => {
               </div>
 
               <div>
-                <label className="block text-[11px] font-medium text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
                   Country <span className="text-rose-600 dark:text-rose-400">*</span>
                 </label>
                 <input
@@ -468,7 +437,7 @@ export const Phase1Registration: React.FC<Props> = ({ onComplete }) => {
                 <h4 className="text-xs font-bold text-[#0F172A] dark:text-white">
                   Technical Architecture & Data Sensitivity (ISO Profile Calibration)
                 </h4>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-normal">
+                <p className="text-xs text-slate-500 dark:text-slate-400 leading-normal">
                   Defines cloud hosting, headcount, and data classes to calibrate your 24-stage plan.
                 </p>
               </div>
@@ -491,7 +460,7 @@ export const Phase1Registration: React.FC<Props> = ({ onComplete }) => {
                     onChange={e => setHeadcount(parseInt(e.target.value) || 1)}
                     className="w-full px-3 py-1.5 text-xs rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[#0F172A] dark:text-white focus:outline-none focus:border-blue-600"
                   />
-                  <p className="text-[10px] text-slate-500 dark:text-slate-400">Triggers Annex A 6.x HR security controls.</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Triggers Annex A 6.x HR security controls.</p>
                 </div>
 
                 {/* Cloud Stack */}
@@ -506,7 +475,7 @@ export const Phase1Registration: React.FC<Props> = ({ onComplete }) => {
                     placeholder="e.g. AWS (ECS, RDS, S3) / Azure / GCP"
                     className="w-full px-3 py-1.5 text-xs rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[#0F172A] dark:text-white focus:outline-none focus:border-blue-600"
                   />
-                  <p className="text-[10px] text-slate-500 dark:text-slate-400">Triggers Annex A 8.23 & 8.24 Cloud & Network controls.</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Triggers Annex A 8.23 & 8.24 Cloud & Network controls.</p>
                 </div>
               </div>
 
@@ -563,7 +532,7 @@ export const Phase1Registration: React.FC<Props> = ({ onComplete }) => {
 
         {/* Action Button */}
         <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
-          <div className="text-[11px] text-slate-600 dark:text-slate-400 flex items-center space-x-1.5">
+          <div className="text-xs text-slate-600 dark:text-slate-400 flex items-center space-x-1.5">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
             <span>Automatically initializes the 24-Stage Workflow & Compliance Profile.</span>
           </div>

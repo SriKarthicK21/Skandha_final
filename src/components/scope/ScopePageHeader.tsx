@@ -126,7 +126,7 @@ export const ScopePageHeader: React.FC<ScopePageHeaderProps> = ({
         <div className="flex items-center space-x-2.5 text-slate-300">
           <Building2 className="w-4 h-4 text-sky-400 shrink-0" />
           <div>
-            <span className="text-slate-400 block text-[11px] uppercase tracking-wider">Entity</span>
+            <span className="text-slate-400 block text-xs uppercase tracking-wider">Entity</span>
             <span className="font-semibold text-white truncate max-w-[200px] block">{companyName}</span>
           </div>
         </div>
@@ -134,7 +134,7 @@ export const ScopePageHeader: React.FC<ScopePageHeaderProps> = ({
         <div className="flex items-center space-x-2.5 text-slate-300">
           <Globe className="w-4 h-4 text-sky-400 shrink-0" />
           <div>
-            <span className="text-slate-400 block text-[11px] uppercase tracking-wider">Industry & Location</span>
+            <span className="text-slate-400 block text-xs uppercase tracking-wider">Industry & Location</span>
             <span className="font-semibold text-white truncate max-w-[220px] block">{industry} • {address}</span>
           </div>
         </div>
@@ -142,7 +142,7 @@ export const ScopePageHeader: React.FC<ScopePageHeaderProps> = ({
         <div className="flex items-center space-x-2.5 text-slate-300">
           <Hash className="w-4 h-4 text-sky-400 shrink-0" />
           <div>
-            <span className="text-slate-400 block text-[11px] uppercase tracking-wider">Baseline Integrity Hash</span>
+            <span className="text-slate-400 block text-xs uppercase tracking-wider">Baseline Integrity Hash</span>
             <span className="font-mono text-slate-200">{baselineHash.slice(0, 14)}...</span>
           </div>
         </div>
@@ -150,7 +150,7 @@ export const ScopePageHeader: React.FC<ScopePageHeaderProps> = ({
         <div className="flex items-center space-x-2.5 text-slate-300">
           <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
           <div>
-            <span className="text-slate-400 block text-[11px] uppercase tracking-wider">Auditor Status</span>
+            <span className="text-slate-400 block text-xs uppercase tracking-wider">Auditor Status</span>
             <span className="font-semibold text-emerald-300">Stage 1 External Ready</span>
           </div>
         </div>

@@ -99,7 +99,7 @@ export const CrossFrameworkCrosswalkModule: React.FC = () => {
           >
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
             <span>Inherited Compliance Engine</span>
-            <span className="px-1.5 py-0.2 rounded bg-indigo-950 text-indigo-200 text-[10px] font-mono border border-indigo-800">
+            <span className="px-1.5 py-0.2 rounded bg-indigo-950 text-indigo-200 text-xs font-mono border border-indigo-800">
               ISO • SOC 2 • MAS
             </span>
           </button>
@@ -114,7 +114,7 @@ export const CrossFrameworkCrosswalkModule: React.FC = () => {
           >
             <ArrowRightLeft className="w-4 h-4 text-sky-300" />
             <span>Side-by-Side Crosswalk</span>
-            <span className="px-1.5 py-0.2 rounded bg-sky-950 text-sky-200 text-[10px] font-mono border border-sky-800">
+            <span className="px-1.5 py-0.2 rounded bg-sky-950 text-sky-200 text-xs font-mono border border-sky-800">
               ISO 27001 ↔ MAS TRM
             </span>
           </button>
@@ -129,7 +129,7 @@ export const CrossFrameworkCrosswalkModule: React.FC = () => {
           >
             <Layers className="w-4 h-4 text-emerald-400" />
             <span>Multi-Standard Rule Crosswalk</span>
-            <span className="px-1.5 py-0.2 rounded bg-slate-950 text-slate-400 text-[10px] font-mono">
+            <span className="px-1.5 py-0.2 rounded bg-slate-950 text-slate-400 text-xs font-mono">
               {crossFrameworkMappings.length} Rules
             </span>
           </button>
@@ -203,26 +203,26 @@ export const CrossFrameworkCrosswalkModule: React.FC = () => {
             {/* Efficiency Value Metrics */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6 pt-5 border-t border-slate-800 text-xs">
               <div className="bg-slate-950/60 p-3.5 rounded-xl border border-slate-800/80">
-                <span className="text-slate-400 block text-[11px]">Audit Overhead Reduction</span>
+                <span className="text-slate-400 block text-xs">Audit Overhead Reduction</span>
                 <div className="flex items-baseline gap-2 mt-1">
                   <span className="text-2xl font-bold text-emerald-400">68%</span>
-                  <span className="text-[11px] text-slate-400">fewer duplicated audits</span>
+                  <span className="text-xs text-slate-400">fewer duplicated audits</span>
                 </div>
               </div>
 
               <div className="bg-slate-950/60 p-3.5 rounded-xl border border-slate-800/80">
-                <span className="text-slate-400 block text-[11px]">Evidence Reusability Ratio</span>
+                <span className="text-slate-400 block text-xs">Evidence Reusability Ratio</span>
                 <div className="flex items-baseline gap-2 mt-1">
                   <span className="text-2xl font-bold text-sky-400">82.4%</span>
-                  <span className="text-[11px] text-slate-400">cross-standard coverage</span>
+                  <span className="text-xs text-slate-400">cross-standard coverage</span>
                 </div>
               </div>
 
               <div className="bg-slate-950/60 p-3.5 rounded-xl border border-slate-800/80">
-                <span className="text-slate-400 block text-[11px]">Estimated Hours Saved / Cycle</span>
+                <span className="text-slate-400 block text-xs">Estimated Hours Saved / Cycle</span>
                 <div className="flex items-baseline gap-2 mt-1">
                   <span className="text-2xl font-bold text-amber-400">340+ Hours</span>
-                  <span className="text-[11px] text-slate-400">per tenant audit window</span>
+                  <span className="text-xs text-slate-400">per tenant audit window</span>
                 </div>
               </div>
             </div>
@@ -232,7 +232,7 @@ export const CrossFrameworkCrosswalkModule: React.FC = () => {
           <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
             {/* Source Framework Selector */}
             <div className="flex flex-wrap items-center gap-2 text-xs border-b border-slate-800/80 pb-3">
-              <span className="text-slate-400 font-semibold uppercase text-[11px] mr-1 flex items-center gap-1.5">
+              <span className="text-slate-400 font-semibold uppercase text-xs mr-1 flex items-center gap-1.5">
                 <Building2 className="w-3.5 h-3.5 text-rose-400" />
                 Source Standard:
               </span>
@@ -257,7 +257,7 @@ export const CrossFrameworkCrosswalkModule: React.FC = () => {
                 >
                   <span>{tab.label}</span>
                   {tab.badge && (
-                    <span className={`px-1.5 py-0.2 rounded text-[10px] ${
+                    <span className={`px-1.5 py-0.2 rounded text-xs ${
                       sourceFramework === tab.id ? 'bg-white/20 text-white' : 'bg-rose-900/60 text-rose-300'
                     }`}>
                       {tab.badge}
@@ -270,7 +270,7 @@ export const CrossFrameworkCrosswalkModule: React.FC = () => {
             {/* Target Standard and Search Row */}
             <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
               <div className="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0">
-                <span className="text-slate-400 font-semibold uppercase text-[11px] mr-1 flex items-center gap-1.5">
+                <span className="text-slate-400 font-semibold uppercase text-xs mr-1 flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5 text-sky-400" />
                   Target Standard:
                 </span>
@@ -324,10 +324,10 @@ export const CrossFrameworkCrosswalkModule: React.FC = () => {
                     {/* Header Strip */}
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="px-2 py-0.5 bg-slate-950 text-slate-300 font-mono text-[10px] rounded border border-slate-800">
+                        <span className="px-2 py-0.5 bg-slate-950 text-slate-300 font-mono text-xs rounded border border-slate-800">
                           Rule ID: {map.id}
                         </span>
-                        <span className={`px-2 py-0.5 text-[10px] font-bold rounded border ${
+                        <span className={`px-2 py-0.5 text-xs font-bold rounded border ${
                           map.mappingType === 'EXACT_EQUIVALENT'
                             ? 'bg-emerald-950/80 text-emerald-300 border-emerald-800/60'
                             : map.mappingType === 'SUPERSET'
@@ -336,7 +336,7 @@ export const CrossFrameworkCrosswalkModule: React.FC = () => {
                         }`}>
                           {map.mappingType}
                         </span>
-                        <span className="px-2 py-0.5 bg-slate-950 text-emerald-400 font-mono text-[10px] font-semibold rounded border border-slate-800">
+                        <span className="px-2 py-0.5 bg-slate-950 text-emerald-400 font-mono text-xs font-semibold rounded border border-slate-800">
                           {map.confidenceScore}% Confidence
                         </span>
                       </div>
@@ -358,7 +358,7 @@ export const CrossFrameworkCrosswalkModule: React.FC = () => {
                             <Building2 className="w-3.5 h-3.5" />
                             Source: {map.sourceFramework}
                           </span>
-                          <span className="px-2 py-0.5 rounded bg-rose-950 text-rose-300 font-mono font-bold text-[10px]">
+                          <span className="px-2 py-0.5 rounded bg-rose-950 text-rose-300 font-mono font-bold text-xs">
                             {map.sourceRequirementCode}
                           </span>
                         </div>
@@ -374,7 +374,7 @@ export const CrossFrameworkCrosswalkModule: React.FC = () => {
                             <ShieldCheck className="w-3.5 h-3.5" />
                             Target: {map.targetFramework}
                           </span>
-                          <span className="px-2 py-0.5 rounded bg-sky-950 text-sky-300 font-mono font-bold text-[10px]">
+                          <span className="px-2 py-0.5 rounded bg-sky-950 text-sky-300 font-mono font-bold text-xs">
                             {map.targetControlOrClauseCode}
                           </span>
                         </div>
@@ -391,7 +391,7 @@ export const CrossFrameworkCrosswalkModule: React.FC = () => {
                           <Info className="w-3.5 h-3.5 text-sky-400" />
                           Semantic Harmonization Rationale:
                         </span>
-                        <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300 text-[10px] font-mono">
+                        <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300 text-xs font-mono">
                           Evidence Reusability: <strong className="text-emerald-400">{map.evidenceReusability}</strong>
                         </span>
                       </div>

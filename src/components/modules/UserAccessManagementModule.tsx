@@ -105,7 +105,9 @@ async function apiCall(path: string, options: RequestInit = {}) {
 
 export const UserAccessManagementModule: React.FC = () => {
   const { sessionContext, currentRole } = useGRC();
-  const { addToast } = useToast();
+  const { showToast } = useToast();
+  // Toast API is showToast({ title, type }); addToast did not exist and threw at runtime.
+  const addToast = (t: { type: 'success' | 'error' | 'warning' | 'info'; message: string }) => showToast({ title: t.message, type: t.type });
 
   // Effective permissions for the current user
   const permissions = getEffectivePermissions(
@@ -387,16 +389,16 @@ export const UserAccessManagementModule: React.FC = () => {
                         <tr key={user.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
                           <td className="px-4 py-3">
                             <div className="font-medium text-slate-800 dark:text-slate-200">{user.email}</div>
-                            <div className="text-slate-400 font-mono text-[10px]">{user.id}</div>
+                            <div className="text-slate-400 font-mono text-xs">{user.id}</div>
                           </td>
                           <td className="px-4 py-3">
-                            <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border ${roleStyle.bg} ${roleStyle.text} ${roleStyle.border}`}>
+                            <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold border ${roleStyle.bg} ${roleStyle.text} ${roleStyle.border}`}>
                               {user.canonicalRole?.replace(/_/g, ' ')}
                             </span>
                           </td>
                           <td className="px-4 py-3 text-slate-500 dark:text-slate-400">{user.tenantId}</td>
                           <td className="px-4 py-3">
-                            <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium ${
+                            <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium ${
                               user.status === 'active' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400' : 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'
                             }`}>
                               {user.status === 'active' ? <CheckCircle2 className="w-3 h-3" /> : <Lock className="w-3 h-3" />}
@@ -517,11 +519,11 @@ export const UserAccessManagementModule: React.FC = () => {
                       </td>
                       <td className="px-4 py-2.5">
                         <div className="font-medium text-slate-800 dark:text-slate-200">{entry.actor.email}</div>
-                        <div className="text-slate-400 text-[10px]">{entry.actor.role} • {entry.actor.tenantId}</div>
+                        <div className="text-slate-400 text-xs">{entry.actor.role} • {entry.actor.tenantId}</div>
                       </td>
                       <td className="px-4 py-2.5 font-mono text-slate-600 dark:text-slate-400">{entry.action}</td>
                       <td className="px-4 py-2.5">
-                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium ${
+                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium ${
                           entry.result === 'ALLOW'
                             ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400'
                             : 'bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-400'
@@ -700,7 +702,7 @@ export const UserAccessManagementModule: React.FC = () => {
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-2">
                             <span className="font-mono text-xs text-slate-600 dark:text-slate-400">{entry.action}</span>
-                            <span className="text-[10px] text-slate-400">{new Date(entry.timestamp).toLocaleString()}</span>
+                            <span className="text-xs text-slate-400">{new Date(entry.timestamp).toLocaleString()}</span>
                           </div>
                           {entry.reason && <p className="text-xs text-slate-400 mt-0.5 truncate">{entry.reason}</p>}
                         </div>

@@ -108,21 +108,21 @@ export const DPDPAuditorWorkbenchWorkspace: React.FC<DPDPAuditorWorkbenchWorkspa
         <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
           <div className="text-xs font-semibold text-slate-400">Total Statutory Clauses</div>
           <div className="text-2xl font-bold text-white mt-1 font-mono">{requirements.length}</div>
-          <div className="text-[11px] text-slate-500 mt-1">DPDP Act & Rules 2025 scope</div>
+          <div className="text-xs text-slate-500 mt-1">DPDP Act & Rules 2025 scope</div>
         </div>
         <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
           <div className="text-xs font-semibold text-slate-400">Fully Verified Clauses</div>
           <div className="text-2xl font-bold text-emerald-400 mt-1 font-mono">
             {requirements.filter((r) => r.assuranceStatus === 'FULLY_VERIFIED').length}
           </div>
-          <div className="text-[11px] text-emerald-400/80 mt-1">Supported by continuous tests</div>
+          <div className="text-xs text-emerald-400/80 mt-1">Supported by continuous tests</div>
         </div>
         <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
           <div className="text-xs font-semibold text-slate-400">Substantially Verified</div>
           <div className="text-2xl font-bold text-indigo-400 mt-1 font-mono">
             {requirements.filter((r) => r.assuranceStatus === 'SUBSTANTIALLY_VERIFIED').length}
           </div>
-          <div className="text-[11px] text-indigo-400/80 mt-1">Minor evidence delta</div>
+          <div className="text-xs text-indigo-400/80 mt-1">Minor evidence delta</div>
         </div>
         <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
           <div className="text-xs font-semibold text-slate-400">Audit Assurance Index</div>
@@ -134,7 +134,7 @@ export const DPDPAuditorWorkbenchWorkspace: React.FC<DPDPAuditorWorkbenchWorkspa
             )}
             %
           </div>
-          <div className="text-[11px] text-slate-500 mt-1">Statutory readiness grade</div>
+          <div className="text-xs text-slate-500 mt-1">Statutory readiness grade</div>
         </div>
       </div>
 
@@ -172,7 +172,7 @@ export const DPDPAuditorWorkbenchWorkspace: React.FC<DPDPAuditorWorkbenchWorkspa
       {/* Auditor Clauses Table */}
       <div className="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900/90 shadow-xl">
         <table className="w-full text-left text-xs text-slate-300">
-          <thead className="bg-slate-950 text-slate-400 font-semibold border-b border-slate-800 uppercase tracking-wider text-[10px]">
+          <thead className="bg-slate-950 text-slate-400 font-semibold border-b border-slate-800 uppercase tracking-wider text-xs">
             <tr>
               <th className="py-3 px-4">Statutory Clause & Section</th>
               <th className="py-3 px-4">Applicability & Effective Date</th>
@@ -193,19 +193,19 @@ export const DPDPAuditorWorkbenchWorkspace: React.FC<DPDPAuditorWorkbenchWorkspa
                 <td className="py-3.5 px-4">
                   <div className="font-bold text-white text-sm">{req.title}</div>
                   <div className="flex items-center gap-2 mt-0.5">
-                    <span className="text-[11px] text-indigo-400 font-mono font-semibold">
+                    <span className="text-xs text-indigo-400 font-mono font-semibold">
                       {req.id}
                     </span>
-                    <span className="text-[11px] text-slate-400 font-mono">
+                    <span className="text-xs text-slate-400 font-mono">
                       {req.sectionReference}
                     </span>
                   </div>
                 </td>
                 <td className="py-3.5 px-4">
-                  <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                  <span className="inline-block px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
                     {req.applicabilityStatus.replace(/_/g, ' ')}
                   </span>
-                  <div className="text-[10px] text-slate-500 mt-1 font-mono">
+                  <div className="text-xs text-slate-500 mt-1 font-mono">
                     Eff: {req.officialCommencementDate}
                   </div>
                 </td>
@@ -214,7 +214,7 @@ export const DPDPAuditorWorkbenchWorkspace: React.FC<DPDPAuditorWorkbenchWorkspa
                     {req.mappedControlIds.map((cId) => (
                       <span
                         key={cId}
-                        className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-indigo-300 border border-slate-700"
+                        className="px-1.5 py-0.5 rounded text-xs font-mono bg-slate-800 text-indigo-300 border border-slate-700"
                       >
                         {cId}
                       </span>
@@ -230,7 +230,7 @@ export const DPDPAuditorWorkbenchWorkspace: React.FC<DPDPAuditorWorkbenchWorkspa
                           e.stopPropagation();
                           setEvidenceInspectionId(evId);
                         }}
-                        className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-slate-700 cursor-pointer"
+                        className="px-1.5 py-0.5 rounded text-xs font-mono bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-slate-700 cursor-pointer"
                       >
                         {evId}
                       </button>
@@ -238,22 +238,22 @@ export const DPDPAuditorWorkbenchWorkspace: React.FC<DPDPAuditorWorkbenchWorkspa
                   </div>
                 </td>
                 <td className="py-3.5 px-4">
-                  <div className="text-[11px] text-slate-300 font-mono truncate max-w-[160px]">
+                  <div className="text-xs text-slate-300 font-mono truncate max-w-[160px]">
                     {req.testProcedureId}
                   </div>
-                  <div className="text-[10px] text-slate-500">
+                  <div className="text-xs text-slate-500">
                     Assigned: {req.ownerRole}
                   </div>
                 </td>
                 <td className="py-3.5 px-4">
                   <span
-                    className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-bold border ${getStatusBadge(
+                    className={`inline-block px-2 py-0.5 rounded-full text-xs font-bold border ${getStatusBadge(
                       req.assuranceStatus
                     )}`}
                   >
                     {req.assuranceStatus.replace(/_/g, ' ')}
                   </span>
-                  <div className="text-[10px] text-slate-500 mt-0.5">
+                  <div className="text-xs text-slate-500 mt-0.5">
                     Score: {req.assuranceScore}/100
                   </div>
                 </td>
@@ -263,7 +263,7 @@ export const DPDPAuditorWorkbenchWorkspace: React.FC<DPDPAuditorWorkbenchWorkspa
                       e.stopPropagation();
                       if (onOpenShowMeWhy) onOpenShowMeWhy(req.id);
                     }}
-                    className="px-2.5 py-1 rounded-lg bg-indigo-600/20 text-indigo-300 hover:bg-indigo-600/40 border border-indigo-500/30 text-[11px] font-semibold transition-all cursor-pointer inline-flex items-center gap-1"
+                    className="px-2.5 py-1 rounded-lg bg-indigo-600/20 text-indigo-300 hover:bg-indigo-600/40 border border-indigo-500/30 text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-1"
                   >
                     <HelpCircle className="w-3.5 h-3.5" />
                     <span>Show Me Why</span>
@@ -336,7 +336,7 @@ export const DPDPAuditorWorkbenchWorkspace: React.FC<DPDPAuditorWorkbenchWorkspa
                       className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-mono text-indigo-300 flex items-center justify-between"
                     >
                       <span>{cId}</span>
-                      <span className="text-[10px] text-emerald-400 font-semibold">Active & Monitored</span>
+                      <span className="text-xs text-emerald-400 font-semibold">Active & Monitored</span>
                     </div>
                   ))}
                 </div>
@@ -353,7 +353,7 @@ export const DPDPAuditorWorkbenchWorkspace: React.FC<DPDPAuditorWorkbenchWorkspa
                       className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-mono text-emerald-400 flex items-center justify-between"
                     >
                       <span>{evId}</span>
-                      <span className="text-[10px] text-slate-400">Cryptographically Hash Verified</span>
+                      <span className="text-xs text-slate-400">Cryptographically Hash Verified</span>
                     </div>
                   ))}
                 </div>

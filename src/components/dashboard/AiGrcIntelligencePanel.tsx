@@ -191,7 +191,7 @@ export const AiGrcIntelligencePanel: React.FC<AiGrcIntelligencePanelProps> = ({
               <h2 className="text-sm sm:text-base font-bold tracking-tight text-[var(--skanda-text-heading)]">
                 AI GRC INTELLIGENCE & RECOMMENDATIONS
               </h2>
-              <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border ${
+              <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded-full border ${
                 isLight ? 'bg-indigo-50 text-indigo-700 border-indigo-200' : 'bg-[#8B5CF6]/20 text-[#C4B5FD] border-[#8B5CF6]/30'
               }`}>
                 ISO 42001 AUDITED
@@ -262,7 +262,7 @@ export const AiGrcIntelligencePanel: React.FC<AiGrcIntelligencePanelProps> = ({
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
                   <div className="space-y-1.5 flex-1 min-w-0">
                     <div className="flex items-center space-x-2 flex-wrap gap-y-1">
-                      <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border uppercase ${
+                      <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded border uppercase ${
                         insight.severity === 'CRITICAL'
                           ? isLight ? 'bg-rose-100 text-rose-800 border-rose-300' : 'bg-rose-500/20 text-rose-400 border-rose-500/40'
                           : insight.severity === 'HIGH'
@@ -296,9 +296,9 @@ export const AiGrcIntelligencePanel: React.FC<AiGrcIntelligencePanelProps> = ({
                   {/* Actions & Metrics */}
                   <div className="flex sm:flex-col items-center sm:items-end justify-between shrink-0 gap-2">
                     <div className="text-right">
-                      <span className="text-[10px] text-[var(--skanda-text-muted)] block uppercase">Impact Score</span>
+                      <span className="text-xs text-[var(--skanda-text-muted)] block uppercase">Impact Score</span>
                       <span className="text-base font-black font-mono text-[var(--skanda-text-heading)]">{insight.impactScore}</span>
-                      <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-mono block">Confidence {insight.confidence}</span>
+                      <span className="text-xs text-emerald-600 dark:text-emerald-400 font-mono block">Confidence {insight.confidence}</span>
                     </div>
                     <button
                       type="button"
@@ -333,7 +333,7 @@ export const AiGrcIntelligencePanel: React.FC<AiGrcIntelligencePanelProps> = ({
                 >
                   <div className="space-y-1 flex-1 min-w-0">
                     <div className="flex items-center space-x-2 flex-wrap gap-y-1">
-                      <span className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded border ${
+                      <span className={`text-xs font-mono font-bold px-1.5 py-0.5 rounded border ${
                         action.priority === 'P1'
                           ? isLight ? 'bg-rose-100 text-rose-800 border-rose-300' : 'bg-rose-500/20 text-rose-400 border-rose-500/40'
                           : isLight ? 'bg-indigo-100 text-indigo-800 border-indigo-300' : 'bg-indigo-500/20 text-indigo-400 border-indigo-500/40'
@@ -358,8 +358,8 @@ export const AiGrcIntelligencePanel: React.FC<AiGrcIntelligencePanelProps> = ({
 
                   <div className="flex items-center justify-between md:justify-end space-x-3 shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-slate-200 dark:border-slate-800">
                     <div className="text-left md:text-right text-xs">
-                      <span className="text-[11px] text-[var(--skanda-text-secondary)] block">Owner: {action.owner}</span>
-                      <span className="text-[10.5px] font-mono text-[var(--skanda-text-muted)] block">Due: {action.deadline}</span>
+                      <span className="text-xs text-[var(--skanda-text-secondary)] block">Owner: {action.owner}</span>
+                      <span className="text-xs font-mono text-[var(--skanda-text-muted)] block">Due: {action.deadline}</span>
                     </div>
                     <button
                       type="button"
@@ -404,10 +404,10 @@ export const AiGrcIntelligencePanel: React.FC<AiGrcIntelligencePanelProps> = ({
               >
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded border bg-purple-500/10 text-purple-400 border-purple-500/20">
+                    <span className="text-xs font-mono font-bold px-2 py-0.5 rounded border bg-purple-500/10 text-purple-400 border-purple-500/20">
                       {pred.probability}
                     </span>
-                    <span className="text-[11px] font-mono text-[var(--skanda-text-muted)]">
+                    <span className="text-xs font-mono text-[var(--skanda-text-muted)]">
                       {pred.horizon}
                     </span>
                   </div>
@@ -419,7 +419,7 @@ export const AiGrcIntelligencePanel: React.FC<AiGrcIntelligencePanelProps> = ({
                   </p>
                 </div>
 
-                <div className={`p-2 rounded-lg border text-[11px] space-y-1 ${
+                <div className={`p-2 rounded-lg border text-xs space-y-1 ${
                   isLight ? 'bg-white border-slate-200 text-slate-700' : 'bg-[#0B101E] border-[#1B2639] text-[#A7B0C0]'
                 }`}>
                   <span className="font-semibold block text-[var(--skanda-text-heading)]">Preemptive Countermeasure:</span>

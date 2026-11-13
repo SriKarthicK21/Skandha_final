@@ -149,12 +149,12 @@ export const DPDPChildrenDataModule: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-rose-950 text-rose-300 border border-rose-800 flex items-center gap-1">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-950 text-rose-300 border border-rose-800 flex items-center gap-1">
                 <Baby className="w-3 h-3 text-rose-400" />
                 Section 9 DPDP Act 2023
               </span>
               <span className="text-xs text-slate-400">Processing of Personal Data of Children (Age &lt; 18)</span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-950/60 text-rose-400 border border-rose-900/60">
+              <span className="px-2 py-0.5 rounded text-xs font-bold bg-rose-950/60 text-rose-400 border border-rose-900/60">
                 Statutory Max Penalty: ₹200 Crores
               </span>
             </div>
@@ -181,27 +181,27 @@ export const DPDPChildrenDataModule: React.FC = () => {
         {/* Safeguard Metrics */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
           <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
-            <span className="text-[10px] font-bold uppercase text-slate-400 tracking-wider">Active Child Accounts</span>
+            <span className="text-xs font-bold uppercase text-slate-400 tracking-wider">Active Child Accounts</span>
             <div className="text-2xl font-bold text-white mt-1">{childConsents.length}</div>
-            <span className="text-[10px] text-slate-500">Under 18 Years</span>
+            <span className="text-xs text-slate-500">Under 18 Years</span>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
-            <span className="text-[10px] font-bold uppercase text-emerald-400 tracking-wider">Verified Guardians</span>
+            <span className="text-xs font-bold uppercase text-emerald-400 tracking-wider">Verified Guardians</span>
             <div className="text-2xl font-bold text-emerald-400 mt-1">{totalVerified} / {childConsents.length}</div>
-            <span className="text-[10px] text-emerald-500/80">DigiLocker / Aadhaar KYC</span>
+            <span className="text-xs text-emerald-500/80">DigiLocker / Aadhaar KYC</span>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
-            <span className="text-[10px] font-bold uppercase text-indigo-400 tracking-wider">Behavioral Tracking Blocked</span>
+            <span className="text-xs font-bold uppercase text-indigo-400 tracking-wider">Behavioral Tracking Blocked</span>
             <div className="text-2xl font-bold text-indigo-400 mt-1">100% Enforced</div>
-            <span className="text-[10px] text-indigo-400/80">Zero Ad Profiling (Sec 9.2)</span>
+            <span className="text-xs text-indigo-400/80">Zero Ad Profiling (Sec 9.2)</span>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
-            <span className="text-[10px] font-bold uppercase text-amber-400 tracking-wider">Pending KYC Audits</span>
+            <span className="text-xs font-bold uppercase text-amber-400 tracking-wider">Pending KYC Audits</span>
             <div className="text-2xl font-bold text-amber-400 mt-1">{pendingKycCount}</div>
-            <span className="text-[10px] text-amber-500/80">Requires DPO Action</span>
+            <span className="text-xs text-amber-500/80">Requires DPO Action</span>
           </div>
         </div>
       </div>
@@ -214,7 +214,7 @@ export const DPDPChildrenDataModule: React.FC = () => {
           </div>
           <div>
             <div className="text-xs font-bold text-white">Sec 9(2): Targeted Ads Blocked</div>
-            <p className="text-[11px] text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-400 mt-0.5">
               Marketing telemetry and third-party ad attribution SDKs are automatically suppressed on all child accounts.
             </p>
           </div>
@@ -226,7 +226,7 @@ export const DPDPChildrenDataModule: React.FC = () => {
           </div>
           <div>
             <div className="text-xs font-bold text-white">Sec 9(2): Behavioral Tracking Banned</div>
-            <p className="text-[11px] text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-400 mt-0.5">
               No profiling, clickstream analysis, or algorithmic psychographic classification permitted on minors.
             </p>
           </div>
@@ -238,7 +238,7 @@ export const DPDPChildrenDataModule: React.FC = () => {
           </div>
           <div>
             <div className="text-xs font-bold text-white">Sec 9(1): Detrimental Processing Shield</div>
-            <p className="text-[11px] text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-400 mt-0.5">
               Automated audit flags halt any processing activity posing risk of harm, addiction, or distress to a minor.
             </p>
           </div>
@@ -277,7 +277,7 @@ export const DPDPChildrenDataModule: React.FC = () => {
       <div className="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden shadow-xl">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs text-slate-300">
-            <thead className="bg-slate-950/80 text-slate-400 uppercase tracking-wider text-[10px] border-b border-slate-800">
+            <thead className="bg-slate-950/80 text-slate-400 uppercase tracking-wider text-xs border-b border-slate-800">
               <tr>
                 <th className="p-3.5 font-bold">Child Principal</th>
                 <th className="p-3.5 font-bold">Age / DOB</th>
@@ -296,48 +296,48 @@ export const DPDPChildrenDataModule: React.FC = () => {
                       <Baby className="w-3.5 h-3.5 text-rose-400 shrink-0" />
                       <span>{item.childName}</span>
                     </div>
-                    <div className="font-mono text-[10px] text-slate-400 mt-0.5">{item.childPrincipalId}</div>
-                    <div className="text-[10px] text-slate-500 mt-0.5 line-clamp-1">{item.purpose}</div>
+                    <div className="font-mono text-xs text-slate-400 mt-0.5">{item.childPrincipalId}</div>
+                    <div className="text-xs text-slate-500 mt-0.5 line-clamp-1">{item.purpose}</div>
                   </td>
 
                   <td className="p-3.5">
-                    <span className="px-2 py-0.5 rounded bg-rose-950/60 text-rose-300 font-bold text-[11px] border border-rose-900/60">
+                    <span className="px-2 py-0.5 rounded bg-rose-950/60 text-rose-300 font-bold text-xs border border-rose-900/60">
                       {item.childAge} Years Old
                     </span>
-                    <div className="text-[10px] text-slate-400 mt-1 font-mono">DOB: {item.dateOfBirth}</div>
+                    <div className="text-xs text-slate-400 mt-1 font-mono">DOB: {item.dateOfBirth}</div>
                   </td>
 
                   <td className="p-3.5">
                     <div className="font-semibold text-white">{item.guardianName}</div>
-                    <div className="text-[10px] text-slate-400">{item.guardianRelationship}</div>
-                    <div className="text-[10px] text-slate-500 mt-0.5">{item.guardianEmail}</div>
+                    <div className="text-xs text-slate-400">{item.guardianRelationship}</div>
+                    <div className="text-xs text-slate-500 mt-0.5">{item.guardianEmail}</div>
                   </td>
 
                   <td className="p-3.5">
                     <div className="flex items-center space-x-1.5">
                       {item.guardianKycStatus === 'VERIFIED' ? (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-800 flex items-center gap-1">
+                        <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-950 text-emerald-300 border border-emerald-800 flex items-center gap-1">
                           <CheckCircle2 className="w-3 h-3 text-emerald-400" />
                           Verified
                         </span>
                       ) : (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-950 text-amber-300 border border-amber-800 flex items-center gap-1">
+                        <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-950 text-amber-300 border border-amber-800 flex items-center gap-1">
                           <AlertTriangle className="w-3 h-3 text-amber-400" />
                           Pending KYC
                         </span>
                       )}
                     </div>
-                    <div className="text-[10px] text-slate-400 mt-1 font-mono">{item.guardianKycRef}</div>
-                    <div className="text-[10px] text-slate-500">{item.guardianKycMethod}</div>
+                    <div className="text-xs text-slate-400 mt-1 font-mono">{item.guardianKycRef}</div>
+                    <div className="text-xs text-slate-500">{item.guardianKycMethod}</div>
                   </td>
 
                   <td className="p-3.5">
                     <div className="space-y-1">
-                      <div className="flex items-center space-x-1 text-[10px] text-emerald-400 font-medium">
+                      <div className="flex items-center space-x-1 text-xs text-emerald-400 font-medium">
                         <Lock className="w-3 h-3" />
                         <span>Tracking Banned</span>
                       </div>
-                      <div className="flex items-center space-x-1 text-[10px] text-emerald-400 font-medium">
+                      <div className="flex items-center space-x-1 text-xs text-emerald-400 font-medium">
                         <Ban className="w-3 h-3" />
                         <span>Ads Blocked</span>
                       </div>
@@ -346,11 +346,11 @@ export const DPDPChildrenDataModule: React.FC = () => {
 
                   <td className="p-3.5">
                     {item.status === 'ACTIVE_AUTHORIZED' ? (
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-800">
+                      <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-950 text-emerald-300 border border-emerald-800">
                         Active Authorized
                       </span>
                     ) : (
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-950 text-rose-300 border border-rose-800">
+                      <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-rose-950 text-rose-300 border border-rose-800">
                         Revoked
                       </span>
                     )}
@@ -360,7 +360,7 @@ export const DPDPChildrenDataModule: React.FC = () => {
                     {item.guardianKycStatus === 'PENDING_VERIFICATION' && (
                       <button
                         onClick={() => handleVerifyKyc(item.id)}
-                        className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition"
+                        className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition"
                       >
                         Verify KYC
                       </button>
@@ -369,7 +369,7 @@ export const DPDPChildrenDataModule: React.FC = () => {
                     {item.status === 'ACTIVE_AUTHORIZED' && (
                       <button
                         onClick={() => handleRevokeByGuardian(item.id)}
-                        className="px-2.5 py-1 rounded-lg bg-rose-950 hover:bg-rose-900 text-rose-300 border border-rose-800 text-[11px] font-semibold transition"
+                        className="px-2.5 py-1 rounded-lg bg-rose-950 hover:bg-rose-900 text-rose-300 border border-rose-800 text-xs font-semibold transition"
                       >
                         Guardian Revoke
                       </button>
@@ -433,7 +433,7 @@ export const DPDPChildrenDataModule: React.FC = () => {
               </div>
 
               <div className="pt-2 border-t border-slate-800">
-                <div className="text-[11px] font-bold text-rose-400 uppercase tracking-wider mb-2">Guardian Information</div>
+                <div className="text-xs font-bold text-rose-400 uppercase tracking-wider mb-2">Guardian Information</div>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1">
                     <label className="text-slate-400 font-medium">Parent / Guardian Name *</label>
@@ -515,7 +515,7 @@ export const DPDPChildrenDataModule: React.FC = () => {
                   <ShieldAlert className="w-3.5 h-3.5" />
                   <span>Mandatory Section 9 Safeguards Auto-Bound</span>
                 </div>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-xs text-slate-400">
                   By enrolling this minor, our platform guarantees that behavioral tracking, targeted advertising, and marketing telemetry will be permanently disabled for this account.
                 </p>
               </div>

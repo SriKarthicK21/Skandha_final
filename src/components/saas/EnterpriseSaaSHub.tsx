@@ -222,7 +222,7 @@ export const EnterpriseSaaSHub: React.FC<EnterpriseSaaSHubProps> = ({
             <span className="text-base">{activeRegion.flag}</span>
             <div>
               <div className="font-semibold text-white">{activeRegion.name}</div>
-              <div className="text-[10px] text-slate-400">{activeRegion.latencyMs}ms Latency · {activeRegion.provider}</div>
+              <div className="text-xs text-slate-400">{activeRegion.latencyMs}ms Latency · {activeRegion.provider}</div>
             </div>
           </div>
           <button
@@ -338,7 +338,7 @@ export const EnterpriseSaaSHub: React.FC<EnterpriseSaaSHubProps> = ({
                   style={{ width: `${(profile.usageMeters.storageUsedGb / profile.entitlements.storageQuotaGb) * 100}%` }}
                 />
               </div>
-              <div className="text-[11px] text-slate-400 flex items-center justify-between">
+              <div className="text-xs text-slate-400 flex items-center justify-between">
                 <span>{Math.round((profile.usageMeters.storageUsedGb / profile.entitlements.storageQuotaGb) * 100)}% Utilized</span>
                 <span className="text-emerald-400 font-medium">8.58 TB Free</span>
               </div>
@@ -364,7 +364,7 @@ export const EnterpriseSaaSHub: React.FC<EnterpriseSaaSHubProps> = ({
                   style={{ width: `${(profile.usageMeters.telemetryEventsThisMonth / profile.entitlements.monthlyTelemetryEventsQuota) * 100}%` }}
                 />
               </div>
-              <div className="text-[11px] text-slate-400 flex items-center justify-between">
+              <div className="text-xs text-slate-400 flex items-center justify-between">
                 <span>Rate: ~165 events/sec</span>
                 <span className="text-emerald-400 font-medium">Within Limit</span>
               </div>
@@ -390,7 +390,7 @@ export const EnterpriseSaaSHub: React.FC<EnterpriseSaaSHubProps> = ({
                   style={{ width: `${(profile.usageMeters.aiTokensUsedThisMonth / profile.entitlements.aiStudioMonthlyTokens) * 100}%` }}
                 />
               </div>
-              <div className="text-[11px] text-slate-400 flex items-center justify-between">
+              <div className="text-xs text-slate-400 flex items-center justify-between">
                 <span>SME Interviews + Drafting</span>
                 <span className="text-emerald-400 font-medium">81.55M Available</span>
               </div>
@@ -413,7 +413,7 @@ export const EnterpriseSaaSHub: React.FC<EnterpriseSaaSHubProps> = ({
               <div className="w-full bg-slate-700 h-2 rounded-full overflow-hidden">
                 <div className="bg-emerald-500 h-full rounded-full w-full" />
               </div>
-              <div className="text-[11px] text-slate-400 flex items-center justify-between">
+              <div className="text-xs text-slate-400 flex items-center justify-between">
                 <span>ISO 27001, MAS TRM, SOC 2</span>
                 <span className="text-slate-300">Continuous Evaluation</span>
               </div>
@@ -436,7 +436,7 @@ export const EnterpriseSaaSHub: React.FC<EnterpriseSaaSHubProps> = ({
               <div className="w-full bg-slate-700 h-2 rounded-full overflow-hidden">
                 <div className="bg-amber-500 h-full rounded-full w-full" />
               </div>
-              <div className="text-[11px] text-slate-400 flex items-center justify-between">
+              <div className="text-xs text-slate-400 flex items-center justify-between">
                 <span>SCIM 2.0 Synced with Okta</span>
                 <span className="text-slate-300">12 Auditor Cleanroom Seats</span>
               </div>
@@ -459,7 +459,7 @@ export const EnterpriseSaaSHub: React.FC<EnterpriseSaaSHubProps> = ({
               <div className="w-full bg-slate-700 h-2 rounded-full overflow-hidden">
                 <div className="bg-sky-500 h-full rounded-full w-3/4" />
               </div>
-              <div className="text-[11px] text-slate-400 flex items-center justify-between">
+              <div className="text-xs text-slate-400 flex items-center justify-between">
                 <span>Avg Latency: 18ms</span>
                 <span className="text-emerald-400 font-medium">99.99% Success</span>
               </div>
@@ -530,7 +530,7 @@ export const EnterpriseSaaSHub: React.FC<EnterpriseSaaSHubProps> = ({
                   }`}
                 >
                   {card.popular && (
-                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 text-[10px] font-black uppercase tracking-wider rounded-full bg-indigo-500 text-white shadow-md">
+                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 text-xs font-black uppercase tracking-wider rounded-full bg-indigo-500 text-white shadow-md">
                       Most Selected Enterprise
                     </span>
                   )}
@@ -539,7 +539,7 @@ export const EnterpriseSaaSHub: React.FC<EnterpriseSaaSHubProps> = ({
                     <div className="text-xs font-bold uppercase tracking-wider text-indigo-400">{card.name}</div>
                     <div className="flex items-baseline gap-1 mt-2">
                       <span className="text-3xl font-black text-white">{card.price}</span>
-                      <span className="text-[11px] text-slate-400">{card.period}</span>
+                      <span className="text-xs text-slate-400">{card.period}</span>
                     </div>
                     <p className="text-xs text-slate-400 mt-2 min-h-[36px]">{card.desc}</p>
 
@@ -605,7 +605,7 @@ export const EnterpriseSaaSHub: React.FC<EnterpriseSaaSHubProps> = ({
                     <div className="flex items-center gap-2">
                       <span className="text-xs font-mono font-bold text-indigo-400">{addon.code}</span>
                       {addon.badge && (
-                        <span className="px-2 py-0.5 text-[10px] font-bold rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                        <span className="px-2 py-0.5 text-xs font-bold rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">
                           {addon.badge}
                         </span>
                       )}
@@ -746,7 +746,7 @@ export const EnterpriseSaaSHub: React.FC<EnterpriseSaaSHubProps> = ({
                 />
               </div>
 
-              <div className="p-3 bg-slate-950 rounded-lg border border-slate-800 text-[11px] text-slate-400 space-y-1">
+              <div className="p-3 bg-slate-950 rounded-lg border border-slate-800 text-xs text-slate-400 space-y-1">
                 <div className="font-semibold text-slate-300">SKANDA Assertion Consumer Service (ACS) URL:</div>
                 <div className="font-mono text-indigo-400">https://api.skanda.enterprise.com/saml/v2/SKANDA-DEMO-ENTERPRISE/acs</div>
                 <div className="font-semibold text-slate-300 pt-1">Entity ID (Audience URI):</div>
@@ -841,7 +841,7 @@ export const EnterpriseSaaSHub: React.FC<EnterpriseSaaSHubProps> = ({
                     <td className="p-3.5">
                       <div className="flex flex-wrap gap-1">
                         {k.scopes.map(s => (
-                          <span key={s} className="px-1.5 py-0.5 text-[10px] font-mono rounded bg-slate-700 text-slate-300">
+                          <span key={s} className="px-1.5 py-0.5 text-xs font-mono rounded bg-slate-700 text-slate-300">
                             {s}
                           </span>
                         ))}
@@ -897,7 +897,7 @@ export const EnterpriseSaaSHub: React.FC<EnterpriseSaaSHubProps> = ({
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-lg bg-slate-950 border border-slate-800 text-[11px] text-slate-400 space-y-1 font-mono">
+              <div className="p-3.5 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-400 space-y-1 font-mono">
                 <div className="text-slate-300 font-semibold">DNS CNAME Record Target:</div>
                 <div className="text-indigo-400 font-bold">{profile.customBranding.cnameTarget}</div>
               </div>
@@ -954,10 +954,10 @@ export const EnterpriseSaaSHub: React.FC<EnterpriseSaaSHubProps> = ({
                         <span className="text-2xl">{reg.flag}</span>
                         <div>
                           <h4 className="text-sm font-bold text-white">{reg.name}</h4>
-                          <span className="text-[10px] text-slate-400 font-mono">{reg.id}</span>
+                          <span className="text-xs text-slate-400 font-mono">{reg.id}</span>
                         </div>
                       </div>
-                      <span className="px-2 py-0.5 text-[10px] font-bold rounded bg-emerald-500/20 text-emerald-300">
+                      <span className="px-2 py-0.5 text-xs font-bold rounded bg-emerald-500/20 text-emerald-300">
                         {reg.status}
                       </span>
                     </div>
@@ -966,7 +966,7 @@ export const EnterpriseSaaSHub: React.FC<EnterpriseSaaSHubProps> = ({
 
                     <div className="flex flex-wrap gap-1 pt-1">
                       {reg.complianceBadges.map(b => (
-                        <span key={b} className="px-1.5 py-0.5 text-[10px] rounded bg-slate-900 text-slate-400 border border-slate-800">
+                        <span key={b} className="px-1.5 py-0.5 text-xs rounded bg-slate-900 text-slate-400 border border-slate-800">
                           {b}
                         </span>
                       ))}
@@ -1031,7 +1031,7 @@ export const EnterpriseSaaSHub: React.FC<EnterpriseSaaSHubProps> = ({
                       }}
                       className="rounded border-slate-700 bg-slate-950 text-blue-600"
                     />
-                    <span className="font-mono text-[11px]">{scope}</span>
+                    <span className="font-mono text-xs">{scope}</span>
                   </label>
                 ))}
               </div>

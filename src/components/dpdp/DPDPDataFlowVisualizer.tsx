@@ -345,7 +345,7 @@ export const DPDPDataFlowVisualizer: React.FC = () => {
                 <span>Section 6, 8, 9 & 16 Visual Architecture</span>
               </span>
               <span className="text-xs text-slate-400">Record of Processing Activities (RoPA) & Statutory Lineage</span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-slate-800 text-slate-300 border border-slate-700">
+              <span className="px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-slate-800 text-slate-300 border border-slate-700">
                 Live Interactive Visualizer
               </span>
             </div>
@@ -381,30 +381,30 @@ export const DPDPDataFlowVisualizer: React.FC = () => {
         {/* Executive Metrics Bar */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-5 border-t border-slate-800/80">
           <div className="p-3 rounded-2xl bg-slate-950/70 border border-slate-800">
-            <div className="text-[11px] text-slate-400 font-medium">Mapped Data Flows</div>
+            <div className="text-xs text-slate-400 font-medium">Mapped Data Flows</div>
             <div className="text-xl font-bold font-mono text-white mt-0.5 flex items-baseline gap-2">
               <span>{flows.length} Flows</span>
-              <span className="text-[10px] font-sans text-indigo-400 font-semibold">100% Traced</span>
+              <span className="text-xs font-sans text-indigo-400 font-semibold">100% Traced</span>
             </div>
           </div>
 
           <div className="p-3 rounded-2xl bg-slate-950/70 border border-slate-800">
-            <div className="text-[11px] text-slate-400 font-medium">Statutory Compliance</div>
+            <div className="text-xs text-slate-400 font-medium">Statutory Compliance</div>
             <div className="text-xl font-bold font-mono text-emerald-400 mt-0.5 flex items-baseline gap-2">
               <span>{compliantCount} Approved</span>
-              <span className="text-[10px] font-sans text-slate-400">({Math.round((compliantCount / flows.length) * 100)}%)</span>
+              <span className="text-xs font-sans text-slate-400">({Math.round((compliantCount / flows.length) * 100)}%)</span>
             </div>
           </div>
 
           <div className="p-3 rounded-2xl bg-slate-950/70 border border-slate-800">
-            <div className="text-[11px] text-slate-400 font-medium">Review & High-Risk Gaps</div>
+            <div className="text-xs text-slate-400 font-medium">Review & High-Risk Gaps</div>
             <div className="text-xl font-bold font-mono text-rose-400 mt-0.5 flex items-baseline gap-2">
               <span>{gapCount} Gap • {reviewCount} Review</span>
             </div>
           </div>
 
           <div className="p-3 rounded-2xl bg-slate-950/70 border border-slate-800">
-            <div className="text-[11px] text-slate-400 font-medium">Principals in Data Pipeline</div>
+            <div className="text-xs text-slate-400 font-medium">Principals in Data Pipeline</div>
             <div className="text-xl font-bold font-mono text-indigo-300 mt-0.5 flex items-baseline gap-2">
               <span>11.2M+ Principals</span>
             </div>
@@ -452,7 +452,7 @@ export const DPDPDataFlowVisualizer: React.FC = () => {
               <AlertTriangle className="w-3.5 h-3.5" />
               <span>Statutory Gap Inspector</span>
               {gapCount > 0 && (
-                <span className="px-1.5 py-0.2 rounded-full text-[9px] font-mono bg-rose-900 text-white">
+                <span className="px-1.5 py-0.2 rounded-full text-xs font-mono bg-rose-900 text-white">
                   {gapCount}
                 </span>
               )}
@@ -522,7 +522,7 @@ export const DPDPDataFlowVisualizer: React.FC = () => {
               </span>
             </div>
             {hasActiveHighlights && (
-              <span className="text-[11px] font-mono text-indigo-300 font-bold">
+              <span className="text-xs font-mono text-indigo-300 font-bold">
                 Filtered: {filteredFlows.length} active matching flows
               </span>
             )}
@@ -539,7 +539,7 @@ export const DPDPDataFlowVisualizer: React.FC = () => {
                     1. Consent Ingestion Channels
                   </h4>
                 </div>
-                <span className="text-[10px] font-mono text-slate-400">{pipelineSources.length} Channels</span>
+                <span className="text-xs font-mono text-slate-400">{pipelineSources.length} Channels</span>
               </div>
 
               <div className="space-y-2.5">
@@ -581,15 +581,15 @@ export const DPDPDataFlowVisualizer: React.FC = () => {
                           </div>
                           <div>
                             <span className="text-xs font-bold text-white block leading-snug">{src.name}</span>
-                            <span className="text-[10px] font-mono text-blue-300">{src.type.replace(/_/g, ' ')}</span>
+                            <span className="text-xs font-mono text-blue-300">{src.type.replace(/_/g, ' ')}</span>
                           </div>
                         </div>
-                        <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-950 text-slate-300 border border-slate-800">
+                        <span className="px-1.5 py-0.5 rounded text-xs font-mono bg-slate-950 text-slate-300 border border-slate-800">
                           {src.count} {src.count === 1 ? 'Flow' : 'Flows'}
                         </span>
                       </div>
 
-                      <div className="mt-2.5 pt-2 border-t border-slate-800/60 flex items-center justify-between text-[10px] text-slate-400">
+                      <div className="mt-2.5 pt-2 border-t border-slate-800/60 flex items-center justify-between text-xs text-slate-400">
                         <span>Multilingual Verification</span>
                         <ArrowRight className="w-3 h-3 text-blue-400" />
                       </div>
@@ -608,7 +608,7 @@ export const DPDPDataFlowVisualizer: React.FC = () => {
                     2. Data Categories & Sensitivity
                   </h4>
                 </div>
-                <span className="text-[10px] font-mono text-slate-400">{pipelineCategories.length} Categories</span>
+                <span className="text-xs font-mono text-slate-400">{pipelineCategories.length} Categories</span>
               </div>
 
               <div className="space-y-2.5">
@@ -649,12 +649,12 @@ export const DPDPDataFlowVisualizer: React.FC = () => {
                           </div>
                           <div>
                             <span className="text-xs font-bold text-white block leading-snug">{cat.name}</span>
-                            <span className="text-[10px] text-slate-400">{cat.classification}</span>
+                            <span className="text-xs text-slate-400">{cat.classification}</span>
                           </div>
                         </div>
                       </div>
 
-                      <div className="mt-2.5 pt-2 border-t border-slate-800/60 flex items-center justify-between text-[10px]">
+                      <div className="mt-2.5 pt-2 border-t border-slate-800/60 flex items-center justify-between text-xs">
                         <span className={`px-1.5 py-0.5 rounded font-bold border ${sensColor}`}>
                           {cat.sensitivity.replace(/_/g, ' ')}
                         </span>
@@ -677,7 +677,7 @@ export const DPDPDataFlowVisualizer: React.FC = () => {
                     3. Processing Activities & System
                   </h4>
                 </div>
-                <span className="text-[10px] font-mono text-slate-400">{pipelineActivities.length} Operations</span>
+                <span className="text-xs font-mono text-slate-400">{pipelineActivities.length} Operations</span>
               </div>
 
               <div className="space-y-2.5">
@@ -711,12 +711,12 @@ export const DPDPDataFlowVisualizer: React.FC = () => {
                           </div>
                           <div>
                             <span className="text-xs font-bold text-white block leading-snug">{act.name}</span>
-                            <span className="text-[10px] text-slate-400 truncate max-w-[150px] block">{act.department}</span>
+                            <span className="text-xs text-slate-400 truncate max-w-[150px] block">{act.department}</span>
                           </div>
                         </div>
                       </div>
 
-                      <div className="mt-2.5 pt-2 border-t border-slate-800/60 flex items-center justify-between text-[10px]">
+                      <div className="mt-2.5 pt-2 border-t border-slate-800/60 flex items-center justify-between text-xs">
                         <span className="text-slate-400 truncate max-w-[160px] font-mono" title={act.infrastructure}>
                           {act.infrastructure.slice(0, 22)}...
                         </span>
@@ -744,7 +744,7 @@ export const DPDPDataFlowVisualizer: React.FC = () => {
                     4. DPDP Statutory Clause
                   </h4>
                 </div>
-                <span className="text-[10px] font-mono text-slate-400">{pipelineClauses.length} Clauses</span>
+                <span className="text-xs font-mono text-slate-400">{pipelineClauses.length} Clauses</span>
               </div>
 
               <div className="space-y-2.5">
@@ -789,12 +789,12 @@ export const DPDPDataFlowVisualizer: React.FC = () => {
                           </div>
                           <div>
                             <span className="text-xs font-bold text-white block leading-snug">{cls.title}</span>
-                            <span className="text-[10px] font-mono text-emerald-300">{cls.code}</span>
+                            <span className="text-xs font-mono text-emerald-300">{cls.code}</span>
                           </div>
                         </div>
                       </div>
 
-                      <div className="mt-2.5 pt-2 border-t border-slate-800/60 flex items-center justify-between text-[10px]">
+                      <div className="mt-2.5 pt-2 border-t border-slate-800/60 flex items-center justify-between text-xs">
                         <span className={`px-1.5 py-0.5 rounded font-bold border ${statusBadge}`}>
                           {cls.health.replace(/_/g, ' ')}
                         </span>
@@ -851,41 +851,41 @@ export const DPDPDataFlowVisualizer: React.FC = () => {
               {/* Connected Path Breadcrumbs */}
               <div className="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
                 <div className="space-y-1">
-                  <div className="text-[10px] text-blue-400 font-bold uppercase tracking-wider flex items-center gap-1">
+                  <div className="text-xs text-blue-400 font-bold uppercase tracking-wider flex items-center gap-1">
                     <Globe className="w-3 h-3" />
                     <span>Consent Source</span>
                   </div>
                   <div className="font-bold text-white">{selectedFlow.consentSourceName}</div>
-                  <div className="text-[10px] text-slate-400">{selectedFlow.consentNoticeLanguage}</div>
+                  <div className="text-xs text-slate-400">{selectedFlow.consentNoticeLanguage}</div>
                 </div>
 
                 <div className="space-y-1 border-t sm:border-t-0 sm:border-l border-slate-800 sm:pl-3 pt-2 sm:pt-0">
-                  <div className="text-[10px] text-purple-400 font-bold uppercase tracking-wider flex items-center gap-1">
+                  <div className="text-xs text-purple-400 font-bold uppercase tracking-wider flex items-center gap-1">
                     <Database className="w-3 h-3" />
                     <span>Data Category</span>
                   </div>
                   <div className="font-bold text-white">{selectedFlow.dataCategoryName}</div>
-                  <div className="text-[10px] text-slate-400 font-mono">{selectedFlow.volumeEstimate}</div>
+                  <div className="text-xs text-slate-400 font-mono">{selectedFlow.volumeEstimate}</div>
                 </div>
 
                 <div className="space-y-1 border-t sm:border-t-0 sm:border-l border-slate-800 sm:pl-3 pt-2 sm:pt-0">
-                  <div className="text-[10px] text-amber-400 font-bold uppercase tracking-wider flex items-center gap-1">
+                  <div className="text-xs text-amber-400 font-bold uppercase tracking-wider flex items-center gap-1">
                     <Cpu className="w-3 h-3" />
                     <span>Processing Operation</span>
                   </div>
                   <div className="font-bold text-white">{selectedFlow.processingActivityName}</div>
-                  <div className="text-[10px] text-slate-400 truncate" title={selectedFlow.storageInfrastructure}>
+                  <div className="text-xs text-slate-400 truncate" title={selectedFlow.storageInfrastructure}>
                     {selectedFlow.storageInfrastructure}
                   </div>
                 </div>
 
                 <div className="space-y-1 border-t sm:border-t-0 sm:border-l border-slate-800 sm:pl-3 pt-2 sm:pt-0">
-                  <div className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider flex items-center gap-1">
+                  <div className="text-xs text-emerald-400 font-bold uppercase tracking-wider flex items-center gap-1">
                     <Scale className="w-3 h-3" />
                     <span>Statutory Clause</span>
                   </div>
                   <div className="font-bold text-white">{selectedFlow.primaryStatutoryClause}</div>
-                  <div className="text-[10px] text-emerald-300 font-mono font-bold">{selectedFlow.statutoryClauseCode}</div>
+                  <div className="text-xs text-emerald-300 font-mono font-bold">{selectedFlow.statutoryClauseCode}</div>
                 </div>
               </div>
 
@@ -893,7 +893,7 @@ export const DPDPDataFlowVisualizer: React.FC = () => {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
                 {/* Statutory Basis & Penalties */}
                 <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2.5">
-                  <span className="text-[11px] font-bold text-white flex items-center gap-1.5 uppercase tracking-wider">
+                  <span className="text-xs font-bold text-white flex items-center gap-1.5 uppercase tracking-wider">
                     <Scale className="w-3.5 h-3.5 text-indigo-400" />
                     <span>Statutory Basis & Schedule</span>
                   </span>
@@ -915,7 +915,7 @@ export const DPDPDataFlowVisualizer: React.FC = () => {
 
                 {/* Storage & Processors */}
                 <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2.5">
-                  <span className="text-[11px] font-bold text-white flex items-center gap-1.5 uppercase tracking-wider">
+                  <span className="text-xs font-bold text-white flex items-center gap-1.5 uppercase tracking-wider">
                     <Server className="w-3.5 h-3.5 text-amber-400" />
                     <span>Infrastructure & Retention</span>
                   </span>
@@ -939,19 +939,19 @@ export const DPDPDataFlowVisualizer: React.FC = () => {
 
                 {/* Technical Safeguards & Cryptographic Seal */}
                 <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2.5">
-                  <span className="text-[11px] font-bold text-white flex items-center gap-1.5 uppercase tracking-wider">
+                  <span className="text-xs font-bold text-white flex items-center gap-1.5 uppercase tracking-wider">
                     <Lock className="w-3.5 h-3.5 text-emerald-400" />
                     <span>Technical Safeguards & Proof</span>
                   </span>
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap gap-1">
                       {selectedFlow.technicalSafeguards.map((sg, idx) => (
-                        <span key={idx} className="px-1.5 py-0.5 rounded text-[10px] bg-slate-900 border border-slate-800 text-slate-300">
+                        <span key={idx} className="px-1.5 py-0.5 rounded text-xs bg-slate-900 border border-slate-800 text-slate-300">
                           {sg}
                         </span>
                       ))}
                     </div>
-                    <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[10px] text-slate-400">
+                    <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
                       <span className="flex items-center gap-1">
                         <Hash className="w-3 h-3 text-indigo-400" />
                         <span>Audit Seal:</span>
@@ -960,7 +960,7 @@ export const DPDPDataFlowVisualizer: React.FC = () => {
                         {selectedFlow.auditEvidenceProof.slice(0, 20)}...
                       </span>
                     </div>
-                    <div className="flex justify-between text-[10px]">
+                    <div className="flex justify-between text-xs">
                       <span className="text-slate-400">DPO Sign-Off:</span>
                       <span className={selectedFlow.dpoSignOff ? 'text-emerald-400 font-bold' : 'text-rose-400 font-bold'}>
                         {selectedFlow.dpoSignOff ? `Attested (${selectedFlow.dpoSignOffOfficer})` : 'Pending DPO Verification'}
@@ -1025,17 +1025,17 @@ export const DPDPDataFlowVisualizer: React.FC = () => {
                   >
                     <td className="py-3 pr-4">
                       <div className="font-bold text-white">{flow.name}</div>
-                      <div className="text-[10px] font-mono text-indigo-400">{flow.flowCode} • {flow.department}</div>
+                      <div className="text-xs font-mono text-indigo-400">{flow.flowCode} • {flow.department}</div>
                     </td>
 
                     <td className="py-3 pr-4">
                       <div className="text-slate-200 font-medium">{flow.consentSourceName}</div>
-                      <div className="text-[10px] text-slate-400">{flow.consentSourceType.replace(/_/g, ' ')}</div>
+                      <div className="text-xs text-slate-400">{flow.consentSourceType.replace(/_/g, ' ')}</div>
                     </td>
 
                     <td className="py-3 pr-4">
                       <div className="text-slate-200">{flow.dataCategoryName}</div>
-                      <span className={`inline-block mt-0.5 px-1.5 py-0.2 text-[9px] rounded font-bold border ${
+                      <span className={`inline-block mt-0.5 px-1.5 py-0.2 text-xs rounded font-bold border ${
                         flow.sensitivity === 'CRITICAL_SENSITIVE'
                           ? 'bg-rose-500/20 text-rose-300 border-rose-500/30'
                           : flow.sensitivity === 'HIGH'
@@ -1050,7 +1050,7 @@ export const DPDPDataFlowVisualizer: React.FC = () => {
                       <div className="text-slate-300 font-medium truncate" title={flow.processingPurpose}>
                         {flow.processingPurpose}
                       </div>
-                      <div className="text-[10px] text-slate-400 font-mono truncate">{flow.storageInfrastructure}</div>
+                      <div className="text-xs text-slate-400 font-mono truncate">{flow.storageInfrastructure}</div>
                     </td>
 
                     <td className="py-3 pr-4 text-slate-300 font-medium">
@@ -1059,11 +1059,11 @@ export const DPDPDataFlowVisualizer: React.FC = () => {
 
                     <td className="py-3 pr-4">
                       <div className="font-bold text-emerald-400 font-mono">{flow.statutoryClauseCode}</div>
-                      <div className="text-[10px] text-slate-400 truncate max-w-[140px]">{flow.primaryStatutoryClause}</div>
+                      <div className="text-xs text-slate-400 truncate max-w-[140px]">{flow.primaryStatutoryClause}</div>
                     </td>
 
                     <td className="py-3 pr-4">
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold border ${
+                      <span className={`px-2 py-0.5 rounded text-xs font-bold border ${
                         flow.complianceHealth === 'COMPLIANT'
                           ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
                           : flow.complianceHealth === 'NEEDS_REVIEW'
@@ -1273,13 +1273,13 @@ export const DPDPDataFlowVisualizer: React.FC = () => {
 
               {/* Column 1: Consent Source */}
               <div className="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
-                <span className="text-[11px] font-bold text-blue-400 uppercase tracking-wider flex items-center gap-1.5">
+                <span className="text-xs font-bold text-blue-400 uppercase tracking-wider flex items-center gap-1.5">
                   <Globe className="w-3.5 h-3.5" />
                   <span>1. Consent Ingestion Channel</span>
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div>
-                    <label className="block text-slate-400 text-[10px] mb-1 font-semibold">Ingestion Type:</label>
+                    <label className="block text-slate-400 text-xs mb-1 font-semibold">Ingestion Type:</label>
                     <select
                       value={newConsentType}
                       onChange={e => setNewConsentType(e.target.value as any)}
@@ -1295,7 +1295,7 @@ export const DPDPDataFlowVisualizer: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-slate-400 text-[10px] mb-1 font-semibold">Consent Channel Descriptor:</label>
+                    <label className="block text-slate-400 text-xs mb-1 font-semibold">Consent Channel Descriptor:</label>
                     <input
                       type="text"
                       value={newConsentSource}
@@ -1309,13 +1309,13 @@ export const DPDPDataFlowVisualizer: React.FC = () => {
 
               {/* Column 2: Data Category */}
               <div className="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
-                <span className="text-[11px] font-bold text-purple-400 uppercase tracking-wider flex items-center gap-1.5">
+                <span className="text-xs font-bold text-purple-400 uppercase tracking-wider flex items-center gap-1.5">
                   <Database className="w-3.5 h-3.5" />
                   <span>2. Data Category & Sensitivity</span>
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div>
-                    <label className="block text-slate-400 text-[10px] mb-1 font-semibold">Data Category Name:</label>
+                    <label className="block text-slate-400 text-xs mb-1 font-semibold">Data Category Name:</label>
                     <input
                       type="text"
                       value={newDataCategory}
@@ -1326,7 +1326,7 @@ export const DPDPDataFlowVisualizer: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-slate-400 text-[10px] mb-1 font-semibold">Sensitivity Tier:</label>
+                    <label className="block text-slate-400 text-xs mb-1 font-semibold">Sensitivity Tier:</label>
                     <select
                       value={newSensitivity}
                       onChange={e => setNewSensitivity(e.target.value as DPDPDataSensitivity)}
@@ -1343,13 +1343,13 @@ export const DPDPDataFlowVisualizer: React.FC = () => {
 
               {/* Column 3: Processing Activity */}
               <div className="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
-                <span className="text-[11px] font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
+                <span className="text-xs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
                   <Cpu className="w-3.5 h-3.5" />
                   <span>3. Processing Activity & Systems</span>
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div>
-                    <label className="block text-slate-400 text-[10px] mb-1 font-semibold">Processing Operation:</label>
+                    <label className="block text-slate-400 text-xs mb-1 font-semibold">Processing Operation:</label>
                     <input
                       type="text"
                       required
@@ -1361,7 +1361,7 @@ export const DPDPDataFlowVisualizer: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-slate-400 text-[10px] mb-1 font-semibold">Storage Infrastructure:</label>
+                    <label className="block text-slate-400 text-xs mb-1 font-semibold">Storage Infrastructure:</label>
                     <input
                       type="text"
                       value={newInfrastructure}
@@ -1373,7 +1373,7 @@ export const DPDPDataFlowVisualizer: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-slate-400 text-[10px] mb-1 font-semibold">Processing Purpose & Justification:</label>
+                  <label className="block text-slate-400 text-xs mb-1 font-semibold">Processing Purpose & Justification:</label>
                   <textarea
                     rows={2}
                     value={newProcessingPurpose}
@@ -1386,13 +1386,13 @@ export const DPDPDataFlowVisualizer: React.FC = () => {
 
               {/* Column 4: Statutory Clause */}
               <div className="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
-                <span className="text-[11px] font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
+                <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
                   <Scale className="w-3.5 h-3.5" />
                   <span>4. Statutory DPDP Clause Mapping</span>
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div>
-                    <label className="block text-slate-400 text-[10px] mb-1 font-semibold">Primary Statutory Clause:</label>
+                    <label className="block text-slate-400 text-xs mb-1 font-semibold">Primary Statutory Clause:</label>
                     <select
                       value={newStatutoryClauseCode}
                       onChange={e => {
@@ -1421,7 +1421,7 @@ export const DPDPDataFlowVisualizer: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-slate-400 text-[10px] mb-1 font-semibold">Legal Basis Authority:</label>
+                    <label className="block text-slate-400 text-xs mb-1 font-semibold">Legal Basis Authority:</label>
                     <select
                       value={newStatutoryBasis}
                       onChange={e => setNewStatutoryBasis(e.target.value as any)}

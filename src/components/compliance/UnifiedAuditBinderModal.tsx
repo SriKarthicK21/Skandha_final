@@ -646,10 +646,10 @@ the SHA-256 checksum of each file against the table above.
             <div>
               <div className="flex items-center space-x-2 flex-wrap gap-y-1">
                 <h2 className="text-base sm:text-lg font-bold">Consolidated Audit Binder & Policy Verification</h2>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 font-bold">
+                <span className="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 font-bold">
                   BSI / TÜV / MAS Ready
                 </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/30 font-bold">
+                <span className="text-xs font-mono px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/30 font-bold">
                   {activePolicyItems.length} Policies Sealed
                 </span>
               </div>
@@ -697,7 +697,7 @@ the SHA-256 checksum of each file against the table above.
           >
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
             <span>Policy Verification (Stage 2 Hashes)</span>
-            <span className="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-800/60">
+            <span className="px-1.5 py-0.2 rounded-full text-xs font-bold bg-emerald-950 text-emerald-300 border border-emerald-800/60">
               {activePolicyItems.length}
             </span>
           </button>
@@ -809,11 +809,11 @@ the SHA-256 checksum of each file against the table above.
                   <div>
                     <div className="flex items-center space-x-2">
                       <span className="text-xs font-bold">Stage 2 Policy Verification Preview</span>
-                      <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-mono font-bold">
+                      <span className="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-mono font-bold">
                         100% SHA-256 Verified
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-400 mt-0.5">
+                    <p className="text-xs text-slate-400 mt-0.5">
                       {activePolicyItems.length} active policies ingested from PolicyGenerator with immutable cryptographic digest seals.
                     </p>
                   </div>
@@ -850,7 +850,7 @@ the SHA-256 checksum of each file against the table above.
                     <FileSpreadsheet className="w-4 h-4 text-emerald-400 shrink-0" />
                     <div className="min-w-0">
                       <div className="font-semibold text-slate-200">Signed SoA Matrix (CSV)</div>
-                      <div className="text-[10px] text-slate-400">93 controls with justifications</div>
+                      <div className="text-xs text-slate-400">93 controls with justifications</div>
                     </div>
                   </label>
 
@@ -870,7 +870,7 @@ the SHA-256 checksum of each file against the table above.
                     <FileText className="w-4 h-4 text-sky-400 shrink-0" />
                     <div className="min-w-0">
                       <div className="font-semibold text-slate-200">ISMS Policies Suite (Markdown)</div>
-                      <div className="text-[10px] text-slate-400">Auditor-grade security policies</div>
+                      <div className="text-xs text-slate-400">Auditor-grade security policies</div>
                     </div>
                   </label>
 
@@ -892,11 +892,11 @@ the SHA-256 checksum of each file against the table above.
                     <div className="min-w-0">
                       <div className="font-semibold text-slate-200 flex items-center space-x-1.5">
                         <span>Policy Verification Ledger (MD & CSV)</span>
-                        <span className="text-[9px] px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 font-bold">
+                        <span className="text-xs px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 font-bold">
                           SHA-256
                         </span>
                       </div>
-                      <div className="text-[10px] text-slate-400">
+                      <div className="text-xs text-slate-400">
                         {activePolicyItems.length} active policy hashes from PolicyGenerator
                       </div>
                     </div>
@@ -918,7 +918,7 @@ the SHA-256 checksum of each file against the table above.
                     <ShieldCheck className="w-4 h-4 text-purple-400 shrink-0" />
                     <div className="min-w-0">
                       <div className="font-semibold text-slate-200">Evidence Registry (CSV)</div>
-                      <div className="text-[10px] text-slate-400">Linked artifacts & freshness SLAs</div>
+                      <div className="text-xs text-slate-400">Linked artifacts & freshness SLAs</div>
                     </div>
                   </label>
 
@@ -938,7 +938,7 @@ the SHA-256 checksum of each file against the table above.
                     <Award className="w-4 h-4 text-amber-400 shrink-0" />
                     <div className="min-w-0">
                       <div className="font-semibold text-slate-200">CAPA & Findings Ledger (CSV)</div>
-                      <div className="text-[10px] text-slate-400">Corrective actions & closure SLAs</div>
+                      <div className="text-xs text-slate-400">Corrective actions & closure SLAs</div>
                     </div>
                   </label>
 
@@ -958,7 +958,7 @@ the SHA-256 checksum of each file against the table above.
                     <Lock className="w-4 h-4 text-rose-400 shrink-0" />
                     <div className="min-w-0">
                       <div className="font-semibold text-slate-200">Cryptographic Audit Trail (JSON)</div>
-                      <div className="text-[10px] text-slate-400">Immutable chronological events</div>
+                      <div className="text-xs text-slate-400">Immutable chronological events</div>
                     </div>
                   </label>
 
@@ -978,7 +978,7 @@ the SHA-256 checksum of each file against the table above.
                     <Hash className="w-4 h-4 text-teal-400 shrink-0" />
                     <div className="min-w-0">
                       <div className="font-semibold text-slate-200">Risk Assessment Matrix (CSV)</div>
-                      <div className="text-[10px] text-slate-400">Inherent vs residual risk scores</div>
+                      <div className="text-xs text-slate-400">Inherent vs residual risk scores</div>
                     </div>
                   </label>
                 </div>
@@ -1011,9 +1011,9 @@ the SHA-256 checksum of each file against the table above.
                       <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                       <span>Package Generated: {generatedManifest.fileName}</span>
                     </span>
-                    <span className="text-[10px] font-mono text-emerald-300">{generatedManifest.timestamp}</span>
+                    <span className="text-xs font-mono text-emerald-300">{generatedManifest.timestamp}</span>
                   </div>
-                  <div className="text-[11px] font-mono text-slate-400 truncate">
+                  <div className="text-xs font-mono text-slate-400 truncate">
                     SHA-256 Bundle Fingerprint: {generatedManifest.bundleHash}
                   </div>
                 </div>
@@ -1029,9 +1029,9 @@ the SHA-256 checksum of each file against the table above.
                     theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/80 border-slate-800'
                   }`}
                 >
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Active In-Scope Policies</span>
+                  <span className="text-xs uppercase font-bold text-slate-400 block">Active In-Scope Policies</span>
                   <div className="text-base font-bold text-indigo-400 mt-0.5">{activePolicyItems.length} Policies</div>
-                  <span className="text-[10px] text-slate-400">All 4 ISMS Levels Mapped</span>
+                  <span className="text-xs text-slate-400">All 4 ISMS Levels Mapped</span>
                 </div>
 
                 <div
@@ -1039,9 +1039,9 @@ the SHA-256 checksum of each file against the table above.
                     theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/80 border-slate-800'
                   }`}
                 >
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">SHA-256 Integrity</span>
+                  <span className="text-xs uppercase font-bold text-slate-400 block">SHA-256 Integrity</span>
                   <div className="text-base font-bold text-emerald-400 mt-0.5">100% Sealed</div>
-                  <span className="text-[10px] text-slate-400">PolicyGenerator Engine</span>
+                  <span className="text-xs text-slate-400">PolicyGenerator Engine</span>
                 </div>
 
                 <div
@@ -1049,9 +1049,9 @@ the SHA-256 checksum of each file against the table above.
                     theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/80 border-slate-800'
                   }`}
                 >
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Sampling Standard</span>
+                  <span className="text-xs uppercase font-bold text-slate-400 block">Sampling Standard</span>
                   <div className="text-base font-bold text-sky-400 mt-0.5">ISO 19011 §B.3</div>
-                  <span className="text-[10px] text-slate-400">Statistical Attribute Testing</span>
+                  <span className="text-xs text-slate-400">Statistical Attribute Testing</span>
                 </div>
 
                 <div
@@ -1059,9 +1059,9 @@ the SHA-256 checksum of each file against the table above.
                     theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/80 border-slate-800'
                   }`}
                 >
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Stage 2 Fieldwork</span>
+                  <span className="text-xs uppercase font-bold text-slate-400 block">Stage 2 Fieldwork</span>
                   <div className="text-base font-bold text-purple-400 mt-0.5">Audit-Ready</div>
-                  <span className="text-[10px] text-slate-400">Instant Auditor Verification</span>
+                  <span className="text-xs text-slate-400">Instant Auditor Verification</span>
                 </div>
               </div>
 
@@ -1163,16 +1163,16 @@ the SHA-256 checksum of each file against the table above.
                                 {policy.docCode}
                               </span>
                               <h4 className="text-xs sm:text-sm font-bold text-slate-200">{policy.title}</h4>
-                              <span className="text-[10px] px-2 py-0.2 rounded-full bg-slate-800 text-slate-300 font-medium">
+                              <span className="text-xs px-2 py-0.2 rounded-full bg-slate-800 text-slate-300 font-medium">
                                 {policy.level}
                               </span>
-                              <span className="text-[10px] px-1.5 py-0.2 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold">
+                              <span className="text-xs px-1.5 py-0.2 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold">
                                 {policy.status} ({policy.version})
                               </span>
                             </div>
 
                             <div className="flex items-center space-x-2 shrink-0">
-                              <span className="text-[10px] font-mono text-slate-400 bg-slate-900 px-2 py-0.5 rounded border border-slate-800">
+                              <span className="text-xs font-mono text-slate-400 bg-slate-900 px-2 py-0.5 rounded border border-slate-800">
                                 {policy.normativeClause}
                               </span>
                               <button
@@ -1195,21 +1195,21 @@ the SHA-256 checksum of each file against the table above.
                           >
                             <div className="flex items-center space-x-2 min-w-0">
                               <Hash className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
-                              <span className="text-[11px] font-mono text-slate-300 truncate select-all">
+                              <span className="text-xs font-mono text-slate-300 truncate select-all">
                                 {policy.sha256Seal}
                               </span>
                             </div>
 
                             <div className="flex items-center space-x-2 shrink-0">
                               {isVerified && (
-                                <span className="text-[10px] font-bold text-emerald-400 flex items-center space-x-1">
+                                <span className="text-xs font-bold text-emerald-400 flex items-center space-x-1">
                                   <CheckCircle2 className="w-3 h-3" />
                                   <span>Verified Live</span>
                                 </span>
                               )}
                               <button
                                 onClick={() => handleCopyHash(policy.sha256Seal, policy.id)}
-                                className="px-2.5 py-1 rounded bg-indigo-600/20 hover:bg-indigo-600/40 text-indigo-300 border border-indigo-500/30 text-[10px] font-semibold flex items-center space-x-1 transition cursor-pointer"
+                                className="px-2.5 py-1 rounded bg-indigo-600/20 hover:bg-indigo-600/40 text-indigo-300 border border-indigo-500/30 text-xs font-semibold flex items-center space-x-1 transition cursor-pointer"
                               >
                                 {isCopied ? (
                                   <>
@@ -1227,23 +1227,23 @@ the SHA-256 checksum of each file against the table above.
                           </div>
 
                           {/* Stage 2 Verifiable Evidence Artifact Metadata Grid */}
-                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] pt-1">
+                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs pt-1">
                             <div className="p-2 rounded-lg bg-slate-900/50 border border-slate-800/60">
-                              <span className="text-[9px] uppercase font-bold text-slate-400 block">Primary Stage 2 Artifact</span>
+                              <span className="text-xs uppercase font-bold text-slate-400 block">Primary Stage 2 Artifact</span>
                               <span className="font-medium text-slate-200 line-clamp-1" title={policy.primaryArtifact}>
                                 {policy.primaryArtifact}
                               </span>
                             </div>
 
                             <div className="p-2 rounded-lg bg-slate-900/50 border border-slate-800/60">
-                              <span className="text-[9px] uppercase font-bold text-slate-400 block">Sampling Protocol</span>
+                              <span className="text-xs uppercase font-bold text-slate-400 block">Sampling Protocol</span>
                               <span className="font-medium text-sky-300 line-clamp-1" title={policy.samplingProtocol}>
                                 {policy.samplingProtocol}
                               </span>
                             </div>
 
                             <div className="p-2 rounded-lg bg-slate-900/50 border border-slate-800/60">
-                              <span className="text-[9px] uppercase font-bold text-slate-400 block">Storage & Retention</span>
+                              <span className="text-xs uppercase font-bold text-slate-400 block">Storage & Retention</span>
                               <span className="font-medium text-purple-300 line-clamp-1" title={`${policy.storageLocation} | ${policy.retentionSla}`}>
                                 {policy.storageLocation}
                               </span>
@@ -1259,9 +1259,9 @@ the SHA-256 checksum of each file against the table above.
                                 exit={{ opacity: 0, height: 0 }}
                                 className="pt-2 border-t border-slate-800/80 space-y-2 overflow-hidden"
                               >
-                                <div className="text-[11px] font-bold text-slate-300 flex items-center justify-between">
+                                <div className="text-xs font-bold text-slate-300 flex items-center justify-between">
                                   <span>Auditor Fieldwork Sampling Checklist (ISO 19011:2018 §B.3):</span>
-                                  <span className="text-[10px] text-slate-400 font-normal">
+                                  <span className="text-xs text-slate-400 font-normal">
                                     Target Storage: {policy.storageLocation}
                                   </span>
                                 </div>
@@ -1271,23 +1271,23 @@ the SHA-256 checksum of each file against the table above.
                                     {policy.samplingChecklist.map((item, idx) => (
                                       <div
                                         key={idx}
-                                        className="p-2 rounded-lg bg-slate-900/80 border border-slate-800 text-[11px] space-y-0.5"
+                                        className="p-2 rounded-lg bg-slate-900/80 border border-slate-800 text-xs space-y-0.5"
                                       >
                                         <div className="flex items-center justify-between font-semibold text-slate-200">
                                           <span>• {item.artifactName}</span>
-                                          <span className="text-[10px] text-indigo-400 font-mono">
+                                          <span className="text-xs text-indigo-400 font-mono">
                                             {item.retentionSla}
                                           </span>
                                         </div>
-                                        <p className="text-slate-400 text-[10px]">{item.evidenceDescription}</p>
-                                        <div className="text-[10px] text-emerald-400/90 font-mono">
+                                        <p className="text-slate-400 text-xs">{item.evidenceDescription}</p>
+                                        <div className="text-xs text-emerald-400/90 font-mono">
                                           Methodology: {item.samplingMethodology}
                                         </div>
                                       </div>
                                     ))}
                                   </div>
                                 ) : (
-                                  <div className="p-2 rounded-lg bg-slate-900/50 text-[10px] text-slate-400">
+                                  <div className="p-2 rounded-lg bg-slate-900/50 text-xs text-slate-400">
                                     Verified pursuant to ISO/IEC 27001:2022 Clause 7.5.3 (Control of Documented Information) with standard retention SLA of 36 months.
                                   </div>
                                 )}

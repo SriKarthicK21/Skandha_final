@@ -296,7 +296,7 @@ export const BrandGuardThreatTimelinePanel: React.FC<ThreatTimelinePanelProps> =
 
           {/* Region Switcher Pills */}
           <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
-            <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 shrink-0 mr-1">
+            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0 mr-1">
               Jurisdiction:
             </span>
             <button
@@ -322,7 +322,7 @@ export const BrandGuardThreatTimelinePanel: React.FC<ThreatTimelinePanelProps> =
                 }`}
               >
                 <span>{reg.name}</span>
-                <span className="opacity-75 font-mono text-[10px]">({reg.count})</span>
+                <span className="opacity-75 font-mono text-xs">({reg.count})</span>
               </button>
             ))}
           </div>
@@ -332,7 +332,7 @@ export const BrandGuardThreatTimelinePanel: React.FC<ThreatTimelinePanelProps> =
             <div className={`p-2.5 rounded-xl border ${
               isLight ? 'bg-white border-slate-200' : 'bg-slate-900/80 border-slate-800'
             }`}>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold">Total Detections</span>
+              <span className="text-xs text-slate-500 dark:text-slate-400 uppercase font-semibold">Total Detections</span>
               <div className="text-base font-bold font-mono text-slate-900 dark:text-white mt-0.5">
                 {summaryMetrics.total} Events
               </div>
@@ -340,7 +340,7 @@ export const BrandGuardThreatTimelinePanel: React.FC<ThreatTimelinePanelProps> =
             <div className={`p-2.5 rounded-xl border ${
               isLight ? 'bg-white border-slate-200' : 'bg-slate-900/80 border-slate-800'
             }`}>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold">Critical Threats</span>
+              <span className="text-xs text-slate-500 dark:text-slate-400 uppercase font-semibold">Critical Threats</span>
               <div className="text-base font-bold font-mono text-rose-500 mt-0.5">
                 {summaryMetrics.critical} Critical
               </div>
@@ -348,7 +348,7 @@ export const BrandGuardThreatTimelinePanel: React.FC<ThreatTimelinePanelProps> =
             <div className={`p-2.5 rounded-xl border ${
               isLight ? 'bg-white border-slate-200' : 'bg-slate-900/80 border-slate-800'
             }`}>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold">Active Exfiltration</span>
+              <span className="text-xs text-slate-500 dark:text-slate-400 uppercase font-semibold">Active Exfiltration</span>
               <div className="text-base font-bold font-mono text-amber-500 mt-0.5 flex items-center gap-1">
                 <Zap className="w-3.5 h-3.5" />
                 {summaryMetrics.activeExfil} Streams
@@ -357,7 +357,7 @@ export const BrandGuardThreatTimelinePanel: React.FC<ThreatTimelinePanelProps> =
             <div className={`p-2.5 rounded-xl border ${
               isLight ? 'bg-white border-slate-200' : 'bg-slate-900/80 border-slate-800'
             }`}>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold">Time Horizon</span>
+              <span className="text-xs text-slate-500 dark:text-slate-400 uppercase font-semibold">Time Horizon</span>
               <div className="text-xs font-semibold text-slate-700 dark:text-slate-300 mt-1 truncate">
                 {summaryMetrics.earliestTime
                   ? `${new Date(summaryMetrics.earliestTime).toLocaleDateString()} — Today`
@@ -488,7 +488,7 @@ export const BrandGuardThreatTimelinePanel: React.FC<ThreatTimelinePanelProps> =
                     >
                       {/* Top Header Row: Date & Severity */}
                       <div className="flex items-center justify-between text-xs pb-2 border-b border-slate-200/60 dark:border-slate-800/60 flex-wrap gap-2">
-                        <div className="flex items-center space-x-2 text-slate-500 dark:text-slate-400 font-mono text-[11px]">
+                        <div className="flex items-center space-x-2 text-slate-500 dark:text-slate-400 font-mono text-xs">
                           <Calendar className="w-3.5 h-3.5 text-indigo-400" />
                           <span>{eventDate.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })}</span>
                           <span aria-hidden="true">·</span>
@@ -518,7 +518,7 @@ export const BrandGuardThreatTimelinePanel: React.FC<ThreatTimelinePanelProps> =
                         <div className="flex items-center justify-between">
                           <h3 className="font-mono text-sm font-bold text-slate-900 dark:text-white break-all flex items-center gap-1.5">
                             <span>{finding.targetDomain}</span>
-                            <span className="text-[10px] font-sans font-normal text-slate-400">
+                            <span className="text-xs font-sans font-normal text-slate-400">
                               ({countryName})
                             </span>
                           </h3>
@@ -557,7 +557,7 @@ export const BrandGuardThreatTimelinePanel: React.FC<ThreatTimelinePanelProps> =
                       </div>
 
                       {/* Forensic Network Telemetry Strip */}
-                      <div className="mt-3 p-2.5 rounded-xl bg-slate-100/80 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800/80 text-[11px] space-y-1 font-mono text-slate-600 dark:text-slate-300">
+                      <div className="mt-3 p-2.5 rounded-xl bg-slate-100/80 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800/80 text-xs space-y-1 font-mono text-slate-600 dark:text-slate-300">
                         <div className="flex justify-between">
                           <span className="text-slate-400 font-sans">Origin ASN:</span>
                           <span className="font-semibold truncate max-w-[260px]">
@@ -580,7 +580,7 @@ export const BrandGuardThreatTimelinePanel: React.FC<ThreatTimelinePanelProps> =
 
                       {/* Action Footer: Open Dossier */}
                       <div className="mt-3.5 pt-2.5 border-t border-slate-200/60 dark:border-slate-800/60 flex items-center justify-between text-xs">
-                        <span className="text-slate-400 text-[11px]">
+                        <span className="text-slate-400 text-xs">
                           Status: <strong className="text-slate-600 dark:text-slate-300">{finding.status}</strong>
                         </span>
                         {onSelectFinding && (

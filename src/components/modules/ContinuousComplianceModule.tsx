@@ -579,17 +579,17 @@ export const ContinuousComplianceModule: React.FC = () => {
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-400 px-2.5 py-0.5 rounded-full bg-indigo-950/80 border border-indigo-700/50">
+                <span className="text-xs font-bold uppercase tracking-wider text-indigo-400 px-2.5 py-0.5 rounded-full bg-indigo-950/80 border border-indigo-700/50">
                   Continuous ISO Compliance Monitoring Engine
                 </span>
                 {certLifecycle && (
-                  <span className="text-[11px] font-mono text-emerald-400 px-2.5 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-700/50 flex items-center space-x-1">
+                  <span className="text-xs font-mono text-emerald-400 px-2.5 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-700/50 flex items-center space-x-1">
                     <ShieldCheck className="w-3.5 h-3.5" />
                     <span>{certLifecycle.certificateNumber}</span>
                   </span>
                 )}
                 {certLifecycle && (
-                  <span className="text-[11px] font-bold text-amber-300 px-2.5 py-0.5 rounded-full bg-amber-950/80 border border-amber-700/50 flex items-center space-x-1">
+                  <span className="text-xs font-bold text-amber-300 px-2.5 py-0.5 rounded-full bg-amber-950/80 border border-amber-700/50 flex items-center space-x-1">
                     <Clock className="w-3.5 h-3.5" />
                     <span>Surveillance in {certLifecycle.calculatedMetrics.daysUntilSurveillance1}d</span>
                   </span>
@@ -672,7 +672,7 @@ export const ContinuousComplianceModule: React.FC = () => {
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-rose-300">
                   Authentication Failed
                 </span>
-                <span className="text-[10px] bg-rose-900/80 text-rose-300 px-2 py-0.5 rounded-full border border-rose-700">
+                <span className="text-xs bg-rose-900/80 text-rose-300 px-2 py-0.5 rounded-full border border-rose-700">
                   Sensor Credentials Invalid
                 </span>
               </div>
@@ -712,7 +712,7 @@ export const ContinuousComplianceModule: React.FC = () => {
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-300">
                   Telemetry Stale
                 </span>
-                <span className="text-[10px] bg-amber-900/80 text-amber-300 px-2 py-0.5 rounded-full border border-amber-700">
+                <span className="text-xs bg-amber-900/80 text-amber-300 px-2 py-0.5 rounded-full border border-amber-700">
                   Cadence SLA Exceeded
                 </span>
               </div>
@@ -745,7 +745,7 @@ export const ContinuousComplianceModule: React.FC = () => {
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-rose-300">
                   Telemetry Unavailable
                 </span>
-                <span className="text-[10px] bg-rose-900/80 text-rose-300 px-2 py-0.5 rounded-full border border-rose-700">
+                <span className="text-xs bg-rose-900/80 text-rose-300 px-2 py-0.5 rounded-full border border-rose-700">
                   Daemon Unreachable
                 </span>
               </div>
@@ -778,10 +778,10 @@ export const ContinuousComplianceModule: React.FC = () => {
                 <span className={`w-2.5 h-2.5 rounded-full ${telemetryState === 'live' ? 'bg-emerald-400 animate-ping' : telemetryState === 'degraded' ? 'bg-amber-400' : 'bg-rose-400'}`} />
                 <span className={`absolute w-2 h-2 rounded-full ${telemetryState === 'live' ? 'bg-emerald-400' : telemetryState === 'degraded' ? 'bg-amber-400' : 'bg-rose-400'}`} />
               </div>
-              <span className="text-[11px] font-black font-mono tracking-wider text-slate-200">
+              <span className="text-xs font-black font-mono tracking-wider text-slate-200">
                 COMPLIANCE CORE
               </span>
-              <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md uppercase ${
+              <span className={`text-xs font-bold px-2 py-0.5 rounded-md uppercase ${
                 telemetryState === 'live'
                   ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
                   : telemetryState === 'degraded'
@@ -871,7 +871,7 @@ export const ContinuousComplianceModule: React.FC = () => {
               </button>
             )}
 
-            <div className="flex items-center space-x-2 text-[11px] text-slate-400 bg-slate-950 px-3 py-1.5 rounded-xl border border-slate-800 font-mono">
+            <div className="flex items-center space-x-2 text-xs text-slate-400 bg-slate-950 px-3 py-1.5 rounded-xl border border-slate-800 font-mono">
               <Clock className="w-3 h-3 text-slate-500" />
               <span>Last telemetry: <strong className="text-slate-200">{formatTimeAgo(lastTelemetrySecondsAgo)}</strong></span>
               <span className="text-slate-600">•</span>
@@ -919,7 +919,7 @@ export const ContinuousComplianceModule: React.FC = () => {
               <span className={`text-2xl font-black font-mono ${summary.overallComplianceScore >= 85 ? 'text-emerald-400' : summary.overallComplianceScore >= 70 ? 'text-amber-400' : 'text-rose-400'}`}>
                 {summary.overallComplianceScore}%
               </span>
-              <span className="text-[10px] text-slate-400 font-medium">calculated</span>
+              <span className="text-xs text-slate-400 font-medium">calculated</span>
             </div>
             <div className="w-full bg-slate-800 h-1.5 rounded-full mt-2 overflow-hidden">
               <div
@@ -927,7 +927,7 @@ export const ContinuousComplianceModule: React.FC = () => {
                 style={{ width: `${summary.overallComplianceScore}%` }}
               />
             </div>
-            <span className="text-[10px] text-slate-500 mt-1">Real-time formula score</span>
+            <span className="text-xs text-slate-500 mt-1">Real-time formula score</span>
           </div>
 
           {/* 2. Surveillance Readiness */}
@@ -940,7 +940,7 @@ export const ContinuousComplianceModule: React.FC = () => {
               <span className={`text-2xl font-black font-mono ${summary.surveillanceReadinessScore >= 80 ? 'text-emerald-400' : 'text-amber-400'}`}>
                 {summary.surveillanceReadinessScore}%
               </span>
-              <span className="text-[10px] text-slate-400 font-medium">weighted</span>
+              <span className="text-xs text-slate-400 font-medium">weighted</span>
             </div>
             <div className="w-full bg-slate-800 h-1.5 rounded-full mt-2 overflow-hidden">
               <div
@@ -948,7 +948,7 @@ export const ContinuousComplianceModule: React.FC = () => {
                 style={{ width: `${summary.surveillanceReadinessScore}%` }}
               />
             </div>
-            <span className="text-[10px] text-slate-500 mt-1">Due in {certLifecycle.calculatedMetrics.daysUntilSurveillance1} days</span>
+            <span className="text-xs text-slate-500 mt-1">Due in {certLifecycle.calculatedMetrics.daysUntilSurveillance1} days</span>
           </div>
 
           {/* 3. Control Effectiveness */}
@@ -963,7 +963,7 @@ export const ContinuousComplianceModule: React.FC = () => {
               </span>
               <span className="text-xs text-slate-400 font-medium">/ {summary.totalApplicableControls}</span>
             </div>
-            <div className="flex items-center space-x-1 text-[10px] text-rose-400 font-semibold mt-2">
+            <div className="flex items-center space-x-1 text-xs text-rose-400 font-semibold mt-2">
               <span>{summary.ineffectiveControlsCount} requiring action</span>
             </div>
           </div>
@@ -978,9 +978,9 @@ export const ContinuousComplianceModule: React.FC = () => {
               <span className={`text-2xl font-black font-mono ${summary.activeDriftEventsCount > 0 ? 'text-amber-400' : 'text-emerald-400'}`}>
                 {summary.activeDriftEventsCount}
               </span>
-              <span className="text-[10px] text-rose-400 font-bold">({summary.criticalDriftCount} High)</span>
+              <span className="text-xs text-rose-400 font-bold">({summary.criticalDriftCount} High)</span>
             </div>
-            <span className="text-[10px] text-slate-500 mt-2">Post-certification regressions</span>
+            <span className="text-xs text-slate-500 mt-2">Post-certification regressions</span>
           </div>
 
           {/* 5. Automated Tests */}
@@ -995,7 +995,7 @@ export const ContinuousComplianceModule: React.FC = () => {
               </span>
               <span className="text-xs text-slate-400">/ {automatedTests.length} pass</span>
             </div>
-            <div className="flex items-center space-x-1 text-[10px] text-rose-400 font-semibold mt-2">
+            <div className="flex items-center space-x-1 text-xs text-rose-400 font-semibold mt-2">
               <span>{summary.failedAutomatedTestsCount} failed test(s)</span>
             </div>
           </div>
@@ -1011,7 +1011,7 @@ export const ContinuousComplianceModule: React.FC = () => {
                 {certLifecycle.certificationStatus.split(' ')[0]}
               </span>
             </div>
-            <div className="flex items-center justify-between text-[10px] text-slate-400 mt-2">
+            <div className="flex items-center justify-between text-xs text-slate-400 mt-2">
               <span>Risk:</span>
               <span className={`font-bold ${certLifecycle.calculatedMetrics.certificationRiskLevel === 'LOW' ? 'text-emerald-400' : 'text-amber-400'}`}>
                 {certLifecycle.calculatedMetrics.certificationRiskLevel}
@@ -1139,7 +1139,7 @@ export const ContinuousComplianceModule: React.FC = () => {
           <div className="p-6 rounded-2xl bg-[var(--skanda-bg-card)] border border-[var(--skanda-border)] shadow-md">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
                   Accredited Certification Master Record
                 </span>
                 <h2 className="text-lg font-bold text-white mt-0.5 flex items-center space-x-2">
@@ -1157,7 +1157,7 @@ export const ContinuousComplianceModule: React.FC = () => {
                 <div className="text-right">
                   <div className="text-xs text-slate-400">Certificate Expiry</div>
                   <div className="text-sm font-bold font-mono text-white">{certLifecycle.expiryDate}</div>
-                  <div className="text-[10px] text-emerald-400 font-semibold">{certLifecycle.calculatedMetrics.daysUntilCertificateExpiry} days remaining</div>
+                  <div className="text-xs text-emerald-400 font-semibold">{certLifecycle.calculatedMetrics.daysUntilCertificateExpiry} days remaining</div>
                 </div>
               </div>
             </div>
@@ -1181,7 +1181,7 @@ export const ContinuousComplianceModule: React.FC = () => {
                     <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   </div>
                   <div className="text-xs font-mono text-white">{certLifecycle.issueDate}</div>
-                  <p className="text-[11px] text-slate-400 mt-1">Stage 1 & Stage 2 certification successfully concluded with 0 Major NCs.</p>
+                  <p className="text-xs text-slate-400 mt-1">Stage 1 & Stage 2 certification successfully concluded with 0 Major NCs.</p>
                 </div>
 
                 {/* Year 1: Surveillance Audit */}
@@ -1191,8 +1191,8 @@ export const ContinuousComplianceModule: React.FC = () => {
                     <Clock className="w-4 h-4 text-amber-400" />
                   </div>
                   <div className="text-xs font-mono text-white">{certLifecycle.surveillanceYear1Date}</div>
-                  <div className="text-[11px] font-bold text-amber-400 mt-1">In {certLifecycle.calculatedMetrics.daysUntilSurveillance1} days</div>
-                  <p className="text-[11px] text-slate-400 mt-1">Verifies ongoing ISMS operation, internal audit closure, and management review.</p>
+                  <div className="text-xs font-bold text-amber-400 mt-1">In {certLifecycle.calculatedMetrics.daysUntilSurveillance1} days</div>
+                  <p className="text-xs text-slate-400 mt-1">Verifies ongoing ISMS operation, internal audit closure, and management review.</p>
                 </div>
 
                 {/* Year 2: Surveillance Audit */}
@@ -1202,8 +1202,8 @@ export const ContinuousComplianceModule: React.FC = () => {
                     <Calendar className="w-4 h-4 text-slate-500" />
                   </div>
                   <div className="text-xs font-mono text-slate-300">{certLifecycle.surveillanceYear2Date}</div>
-                  <div className="text-[11px] text-slate-500 mt-1">In {certLifecycle.calculatedMetrics.daysUntilSurveillance2} days</div>
-                  <p className="text-[11px] text-slate-500 mt-1">Second annual CB surveillance check before formal 3-year recertification.</p>
+                  <div className="text-xs text-slate-500 mt-1">In {certLifecycle.calculatedMetrics.daysUntilSurveillance2} days</div>
+                  <p className="text-xs text-slate-500 mt-1">Second annual CB surveillance check before formal 3-year recertification.</p>
                 </div>
 
                 {/* Year 3: Recertification */}
@@ -1213,8 +1213,8 @@ export const ContinuousComplianceModule: React.FC = () => {
                     <Award className="w-4 h-4 text-purple-400" />
                   </div>
                   <div className="text-xs font-mono text-slate-300">{certLifecycle.recertificationDate}</div>
-                  <div className="text-[11px] text-slate-500 mt-1">In {certLifecycle.calculatedMetrics.daysUntilRecertification} days</div>
-                  <p className="text-[11px] text-slate-500 mt-1">Full re-audit of all 93 Annex A controls and Clauses 4-10 for renewal.</p>
+                  <div className="text-xs text-slate-500 mt-1">In {certLifecycle.calculatedMetrics.daysUntilRecertification} days</div>
+                  <p className="text-xs text-slate-500 mt-1">Full re-audit of all 93 Annex A controls and Clauses 4-10 for renewal.</p>
                 </div>
               </div>
             </div>
@@ -1230,7 +1230,7 @@ export const ContinuousComplianceModule: React.FC = () => {
                   <div className="space-y-1">
                     <div className="flex items-center space-x-2">
                       <span className="text-xs font-bold text-white">Clause 9.2: Internal Audit Cadence</span>
-                      <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Conforming</span>
+                      <span className="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Conforming</span>
                     </div>
                     <p className="text-xs text-slate-400">
                       Last Internal Audit executed: <strong className="text-white">{certLifecycle.lastInternalAuditDate}</strong> ({certLifecycle.calculatedMetrics.daysSinceInternalAudit} days ago)
@@ -1253,7 +1253,7 @@ export const ContinuousComplianceModule: React.FC = () => {
                   <div className="space-y-1">
                     <div className="flex items-center space-x-2">
                       <span className="text-xs font-bold text-white">Clause 9.3: Top Management Review Cadence</span>
-                      <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Conforming</span>
+                      <span className="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Conforming</span>
                     </div>
                     <p className="text-xs text-slate-400">
                       Last Review executed: <strong className="text-white">{certLifecycle.lastManagementReviewDate}</strong> ({certLifecycle.calculatedMetrics.daysSinceManagementReview} days ago)
@@ -1362,7 +1362,7 @@ export const ContinuousComplianceModule: React.FC = () => {
           <div className="rounded-xl bg-[var(--skanda-bg-card)] border border-[var(--skanda-border)] overflow-hidden shadow-md">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs text-slate-300">
-                <thead className="bg-slate-950/80 border-b border-slate-800 text-slate-400 font-bold uppercase tracking-wider text-[10px]">
+                <thead className="bg-slate-950/80 border-b border-slate-800 text-slate-400 font-bold uppercase tracking-wider text-xs">
                   <tr>
                     <th className="px-4 py-3">Control Code & Title</th>
                     <th className="px-3 py-3">Category</th>
@@ -1382,23 +1382,23 @@ export const ContinuousComplianceModule: React.FC = () => {
                           <span className="font-mono font-bold text-indigo-400 shrink-0">{ctrl.controlCode}</span>
                           <div>
                             <div className="font-semibold text-white truncate">{ctrl.title}</div>
-                            <div className="text-[10px] text-slate-500 truncate">{ctrl.responsibleDepartment}</div>
+                            <div className="text-xs text-slate-500 truncate">{ctrl.responsibleDepartment}</div>
                           </div>
                         </div>
                       </td>
 
                       <td className="px-3 py-3.5">
-                        <span className="px-2 py-0.5 rounded text-[10px] bg-slate-800 border border-slate-700 text-slate-300">
+                        <span className="px-2 py-0.5 rounded text-xs bg-slate-800 border border-slate-700 text-slate-300">
                           {ctrl.category}
                         </span>
                       </td>
 
                       <td className="px-3 py-3.5">
-                        <span className={`px-2 py-0.5 rounded text-[10px] border whitespace-nowrap ${getStatusBadge(ctrl.overallStatus)}`}>
+                        <span className={`px-2 py-0.5 rounded text-xs border whitespace-nowrap ${getStatusBadge(ctrl.overallStatus)}`}>
                           {ctrl.overallStatus}
                         </span>
                         {ctrl.driftDetected && (
-                          <div className="text-[9.5px] text-rose-400 font-bold mt-0.5 flex items-center space-x-0.5">
+                          <div className="text-xs text-rose-400 font-bold mt-0.5 flex items-center space-x-0.5">
                             <AlertTriangle className="w-2.5 h-2.5" />
                             <span>Drift detected</span>
                           </div>
@@ -1406,26 +1406,26 @@ export const ContinuousComplianceModule: React.FC = () => {
                       </td>
 
                       <td className="px-3 py-3.5">
-                        <span className={`px-2 py-0.5 rounded text-[10px] border ${getFreshnessBadge(ctrl.evidenceFreshnessStatus)}`}>
+                        <span className={`px-2 py-0.5 rounded text-xs border ${getFreshnessBadge(ctrl.evidenceFreshnessStatus)}`}>
                           {ctrl.evidenceFreshnessStatus}
                         </span>
                       </td>
 
                       <td className="px-3 py-3.5">
                         {ctrl.automatedTestIds.length > 0 ? (
-                          <span className="text-[10px] font-mono text-purple-300 px-2 py-0.5 rounded bg-purple-950/60 border border-purple-800">
+                          <span className="text-xs font-mono text-purple-300 px-2 py-0.5 rounded bg-purple-950/60 border border-purple-800">
                             {ctrl.automatedTestIds[0]}
                           </span>
                         ) : (
-                          <span className="text-[10px] text-slate-500">Manual Assessment</span>
+                          <span className="text-xs text-slate-500">Manual Assessment</span>
                         )}
                       </td>
 
-                      <td className="px-3 py-3.5 text-slate-400 text-[11px]">
+                      <td className="px-3 py-3.5 text-slate-400 text-xs">
                         {ctrl.monitoringFrequency}
                       </td>
 
-                      <td className="px-3 py-3.5 text-[11px] text-slate-400 font-mono">
+                      <td className="px-3 py-3.5 text-xs text-slate-400 font-mono">
                         {ctrl.lastEvaluated.split('T')[0]}
                       </td>
 
@@ -1482,7 +1482,7 @@ export const ContinuousComplianceModule: React.FC = () => {
                   <div className="flex items-center justify-between mb-2">
                     <span className="font-mono text-xs font-bold text-indigo-400">{test.id}</span>
                     <span
-                      className={`text-[10px] font-bold px-2 py-0.5 rounded border ${
+                      className={`text-xs font-bold px-2 py-0.5 rounded border ${
                         test.status === 'PASS'
                           ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
                           : test.status === 'WARNING'
@@ -1495,22 +1495,22 @@ export const ContinuousComplianceModule: React.FC = () => {
                   </div>
 
                   <h3 className="text-xs font-bold text-white line-clamp-1">{test.testName}</h3>
-                  <div className="text-[10px] text-slate-400 font-mono mt-0.5">Maps to: <strong>{test.controlCode}</strong></div>
-                  <p className="text-[11px] text-slate-400 mt-2 line-clamp-2 leading-snug">{test.description}</p>
+                  <div className="text-xs text-slate-400 font-mono mt-0.5">Maps to: <strong>{test.controlCode}</strong></div>
+                  <p className="text-xs text-slate-400 mt-2 line-clamp-2 leading-snug">{test.description}</p>
 
-                  <div className="mt-3 p-2 rounded bg-slate-950/70 border border-slate-800 text-[11px]">
-                    <div className="text-slate-400 text-[10px]">Latest Metric:</div>
+                  <div className="mt-3 p-2 rounded bg-slate-950/70 border border-slate-800 text-xs">
+                    <div className="text-slate-400 text-xs">Latest Metric:</div>
                     <div className="font-mono font-semibold text-slate-200 truncate">{test.metricValue}</div>
                   </div>
 
                   {test.failureReason && (
-                    <div className="mt-2 p-2 rounded bg-rose-950/30 border border-rose-800/50 text-[10px] text-rose-300">
+                    <div className="mt-2 p-2 rounded bg-rose-950/30 border border-rose-800/50 text-xs text-rose-300">
                       <strong>Failure Root Cause:</strong> {test.failureReason}
                     </div>
                   )}
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[10px]">
+                <div className="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
                   <div className="text-slate-500">
                     Source: <span className="text-slate-400">{test.sourceSystem.split(' ')[0]}</span>
                   </div>
@@ -1564,7 +1564,7 @@ export const ContinuousComplianceModule: React.FC = () => {
                       <span className="font-mono text-xs font-bold text-slate-300">{drift.id}</span>
                       <span className="font-mono font-bold text-xs text-indigo-400">{drift.controlCode}</span>
                       <span
-                        className={`text-[10px] font-bold px-2 py-0.5 rounded border uppercase ${
+                        className={`text-xs font-bold px-2 py-0.5 rounded border uppercase ${
                           drift.severity === 'CRITICAL'
                             ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
                             : drift.severity === 'HIGH'
@@ -1574,11 +1574,11 @@ export const ContinuousComplianceModule: React.FC = () => {
                       >
                         {drift.severity} Drift
                       </span>
-                      <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                      <span className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
                         {drift.driftType.replace('_', ' ')}
                       </span>
                       <span
-                        className={`text-[10px] font-bold px-2 py-0.5 rounded ${
+                        className={`text-xs font-bold px-2 py-0.5 rounded ${
                           drift.status === 'RESOLVED'
                             ? 'bg-emerald-500/20 text-emerald-400'
                             : drift.status === 'IN_REMEDIATION'
@@ -1602,7 +1602,7 @@ export const ContinuousComplianceModule: React.FC = () => {
                       {drift.recommendedAction}
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-4 text-[11px] text-slate-400 pt-1">
+                    <div className="flex flex-wrap items-center gap-4 text-xs text-slate-400 pt-1">
                       <span>Owner: <strong className="text-slate-200">{drift.assignedOwner}</strong></span>
                       <span>Target Due: <strong className="text-amber-300">{drift.dueDate.split('T')[0]}</strong></span>
                       {drift.capaId && (
@@ -1668,10 +1668,10 @@ export const ContinuousComplianceModule: React.FC = () => {
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800">
               <div>
                 <div className="flex items-center space-x-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+                  <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">
                     Live Infrastructure Telemetry & Sensing Grid
                   </span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                  <span className="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                     SLA: Sub-minute Evaluation
                   </span>
                 </div>
@@ -1739,11 +1739,11 @@ export const ContinuousComplianceModule: React.FC = () => {
                   <span className="text-xl font-bold font-mono text-white">
                     {monitoringTelemetry?.coreIntake.currentValue || '314 pkt/min'}
                   </span>
-                  <span className="text-[11px] font-mono text-emerald-400">
+                  <span className="text-xs font-mono text-emerald-400">
                     {monitoringTelemetry?.coreIntake.pingFormatted || '13ms ping'}
                   </span>
                 </div>
-                <div className="text-[10px] text-slate-400 mt-2 flex items-center justify-between">
+                <div className="text-xs text-slate-400 mt-2 flex items-center justify-between">
                   <span>Source: Ingestion Daemon</span>
                   <span className="text-indigo-400 font-semibold group-hover:underline">Drill down »</span>
                 </div>
@@ -1777,11 +1777,11 @@ export const ContinuousComplianceModule: React.FC = () => {
                   <span className="text-xl font-bold font-mono text-white">
                     {monitoringThroughput?.throughput.currentValue || '2.85M packets'}
                   </span>
-                  <span className="text-[11px] font-mono text-sky-400">
+                  <span className="text-xs font-mono text-sky-400">
                     {monitoringThroughput?.throughput.rateFormatted || '+5.2/sec'}
                   </span>
                 </div>
-                <div className="text-[10px] text-slate-400 mt-2 flex items-center justify-between">
+                <div className="text-xs text-slate-400 mt-2 flex items-center justify-between">
                   <span>Pipeline: TLS 1.3 stream</span>
                   <span className="text-sky-400 font-semibold group-hover:underline">Drill down »</span>
                 </div>
@@ -1815,11 +1815,11 @@ export const ContinuousComplianceModule: React.FC = () => {
                   <span className="text-xl font-bold font-mono text-white">
                     {monitoringTelemetry?.jitter.currentValue || '±1.5ms'}
                   </span>
-                  <span className="text-[11px] font-mono text-emerald-400">
+                  <span className="text-xs font-mono text-emerald-400">
                     {monitoringTelemetry?.jitter.rttFormatted || 'RTT 28.2ms'}
                   </span>
                 </div>
-                <div className="text-[10px] text-slate-400 mt-2 flex items-center justify-between">
+                <div className="text-xs text-slate-400 mt-2 flex items-center justify-between">
                   <span>Status: Nominal Variance</span>
                   <span className="text-emerald-400 font-semibold group-hover:underline">Drill down »</span>
                 </div>
@@ -1838,11 +1838,11 @@ export const ContinuousComplianceModule: React.FC = () => {
                   <span className="text-xl font-bold font-mono text-emerald-400">
                     100% Sealed
                   </span>
-                  <span className="text-[11px] font-mono text-slate-400">
+                  <span className="text-xs font-mono text-slate-400">
                     {monitoringIntegrity?.lastVerifiedBlock || 2841} blocks
                   </span>
                 </div>
-                <div className="text-[10px] text-slate-400 mt-2 flex items-center justify-between">
+                <div className="text-xs text-slate-400 mt-2 flex items-center justify-between">
                   <span className="font-mono truncate max-w-[150px]">
                     Merkle: {monitoringIntegrity?.currentMerkleRoot?.slice(0, 10) || 'e3b0c44298'}...
                   </span>
@@ -1877,7 +1877,7 @@ export const ContinuousComplianceModule: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-800 text-slate-400 font-semibold uppercase text-[10px] tracking-wider">
+                  <tr className="border-b border-slate-800 text-slate-400 font-semibold uppercase text-xs tracking-wider">
                     <th className="py-3 px-3">Sensor / Source</th>
                     <th className="py-3 px-3">Category</th>
                     <th className="py-3 px-3">Protocol / Transport</th>
@@ -1912,12 +1912,12 @@ export const ContinuousComplianceModule: React.FC = () => {
                               <div className="font-bold text-white flex items-center space-x-1.5">
                                 <span>{sensor.name}</span>
                                 {sensor.warningReason && (
-                                  <span className="text-[9px] px-1.5 py-0.2 rounded bg-amber-950 text-amber-300 border border-amber-800 font-mono">
+                                  <span className="text-xs px-1.5 py-0.2 rounded bg-amber-950 text-amber-300 border border-amber-800 font-mono">
                                     DRIFT
                                   </span>
                                 )}
                               </div>
-                              <span className="text-[11px] text-slate-400 font-mono">
+                              <span className="text-xs text-slate-400 font-mono">
                                 {sensor.source} • {sensor.type}
                               </span>
                             </div>
@@ -1925,36 +1925,36 @@ export const ContinuousComplianceModule: React.FC = () => {
                         </td>
 
                         <td className="py-3 px-3">
-                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                          <span className="text-xs font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
                             {sensor.category}
                           </span>
                         </td>
 
-                        <td className="py-3 px-3 font-mono text-[11px] text-slate-300">
+                        <td className="py-3 px-3 font-mono text-xs text-slate-300">
                           {sensor.protocol}
                         </td>
 
                         <td className="py-3 px-3">
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-950/60 text-indigo-300 border border-indigo-800/50">
+                          <span className="text-xs font-mono px-2 py-0.5 rounded bg-indigo-950/60 text-indigo-300 border border-indigo-800/50">
                             {sensor.standardMapping}
                           </span>
                         </td>
 
-                        <td className="py-3 px-3 font-mono text-[11px]">
+                        <td className="py-3 px-3 font-mono text-xs">
                           <div className="text-slate-200">
                             {sensor.lastHeartbeatSecondsAgo === 0 ? 'Just now' : `${sensor.lastHeartbeatSecondsAgo}s ago`}
                           </div>
-                          <span className="text-[10px] text-slate-500">
+                          <span className="text-xs text-slate-500">
                             Latency: {sensor.latencyMs ?? 0}ms
                           </span>
                         </td>
 
-                        <td className="py-3 px-3 font-mono text-[11px] text-slate-200">
+                        <td className="py-3 px-3 font-mono text-xs text-slate-200">
                           {sensor.packetsPerMin ?? 0} pkt/min
                         </td>
 
                         <td className="py-3 px-3">
-                          <span className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded ${
+                          <span className={`text-xs font-mono font-semibold px-2 py-0.5 rounded ${
                             sensor.authStatus === 'AUTHENTICATED'
                               ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
                               : sensor.authStatus === 'LEASE_EXPIRED'
@@ -1967,7 +1967,7 @@ export const ContinuousComplianceModule: React.FC = () => {
                           </span>
                         </td>
 
-                        <td className="py-3 px-3 font-mono text-[10px] text-slate-400">
+                        <td className="py-3 px-3 font-mono text-xs text-slate-400">
                           {sensor.auditSeal ? (
                             <span title={sensor.auditSeal} className="hover:text-indigo-400 cursor-pointer">
                               {sensor.auditSeal.slice(0, 12)}...
@@ -1994,7 +1994,7 @@ export const ContinuousComplianceModule: React.FC = () => {
                                 showNotification(`Failed to reconnect ${sensor.name}`);
                               }
                             }}
-                            className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold border border-slate-700 transition cursor-pointer"
+                            className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition cursor-pointer"
                           >
                             Re-probe
                           </button>
@@ -2019,14 +2019,14 @@ export const ContinuousComplianceModule: React.FC = () => {
                     <h4 className="text-sm font-bold text-white">
                       Immutable Write-Once-Read-Many (WORM) Compliance Evidence Ledger
                     </h4>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                    <span className="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
                       RFC 6962 Merkle Tree
                     </span>
                   </div>
                   <p className="text-xs text-slate-300 mt-1 max-w-2xl">
                     Every incoming telemetry packet is cryptographically hashed with SHA-256 and committed to the immutable WORM journal. Tampering, modification, or retroactive history alteration mathematically breaks the Merkle root.
                   </p>
-                  <div className="flex flex-wrap items-center gap-4 text-[11px] text-slate-400 mt-3 font-mono">
+                  <div className="flex flex-wrap items-center gap-4 text-xs text-slate-400 mt-3 font-mono">
                     <span>Ledger Root: <strong className="text-emerald-300">{monitoringIntegrity?.currentMerkleRoot || 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}</strong></span>
                     <span>Verified Blocks: <strong className="text-white">{monitoringIntegrity?.evidenceRecordsProcessed || 2841}</strong></span>
                     <span>Tamper Events: <strong className="text-emerald-400">0 (Zero Detected)</strong></span>
@@ -2054,7 +2054,7 @@ export const ContinuousComplianceModule: React.FC = () => {
           <div className="p-6 rounded-2xl bg-[var(--skanda-bg-card)] border border-[var(--skanda-border)] shadow-md">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-800">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-400">
+                <span className="text-xs font-bold uppercase tracking-wider text-indigo-400">
                   Lead Auditor Certified Evidence Manifest
                 </span>
                 <h2 className="text-lg font-bold text-white mt-1">Surveillance Audit Inspection Package</h2>
@@ -2093,7 +2093,7 @@ export const ContinuousComplianceModule: React.FC = () => {
                   <CheckCircle2 className="w-4 h-4" />
                   <span>100% Clauses Audited</span>
                 </div>
-                <p className="text-[11px] text-slate-500 mt-1">Audit report filed with zero outstanding Major NCs.</p>
+                <p className="text-xs text-slate-500 mt-1">Audit report filed with zero outstanding Major NCs.</p>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800">
@@ -2102,7 +2102,7 @@ export const ContinuousComplianceModule: React.FC = () => {
                   <CheckCircle2 className="w-4 h-4" />
                   <span>{summary?.evidenceVerificationRate}% Conforming</span>
                 </div>
-                <p className="text-[11px] text-slate-500 mt-1">Evidence files refreshed within SLA cycles.</p>
+                <p className="text-xs text-slate-500 mt-1">Evidence files refreshed within SLA cycles.</p>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800">
@@ -2111,7 +2111,7 @@ export const ContinuousComplianceModule: React.FC = () => {
                   <Lock className="w-4 h-4" />
                   <span>SHA-256 Merkle Provenance</span>
                 </div>
-                <p className="text-[11px] text-slate-500 mt-1">WORM immutable audit trails verified.</p>
+                <p className="text-xs text-slate-500 mt-1">WORM immutable audit trails verified.</p>
               </div>
             </div>
           </div>
@@ -2173,7 +2173,7 @@ export const ContinuousComplianceModule: React.FC = () => {
                 />
               </div>
 
-              <div className="p-3 rounded-lg bg-slate-950/70 border border-slate-800 text-[11px] text-slate-400">
+              <div className="p-3 rounded-lg bg-slate-950/70 border border-slate-800 text-xs text-slate-400">
                 <span className="font-bold text-amber-400 block mb-0.5">Audit Trail Notice:</span>
                 Transitioning status will record an immutable entry in the certification audit log with your digital signature.
               </div>
@@ -2286,35 +2286,35 @@ export const ContinuousComplianceModule: React.FC = () => {
             <div className="my-5 space-y-4 text-xs">
               <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
                 <div className="p-3 rounded-lg bg-slate-950 border border-slate-800">
-                  <span className="text-[10px] text-slate-500 uppercase font-bold">Audit Scope</span>
+                  <span className="text-xs text-slate-500 uppercase font-bold">Audit Scope</span>
                   <div className="font-bold text-white mt-0.5">{readinessPackage.auditType.replace('_', ' ')}</div>
                 </div>
 
                 <div className="p-3 rounded-lg bg-slate-950 border border-slate-800">
-                  <span className="text-[10px] text-slate-500 uppercase font-bold">Readiness Score</span>
+                  <span className="text-xs text-slate-500 uppercase font-bold">Readiness Score</span>
                   <div className="font-bold text-emerald-400 font-mono text-base mt-0.5">{readinessPackage.readinessScore}%</div>
                 </div>
 
                 <div className="p-3 rounded-lg bg-slate-950 border border-slate-800">
-                  <span className="text-[10px] text-slate-500 uppercase font-bold">Total Controls</span>
+                  <span className="text-xs text-slate-500 uppercase font-bold">Total Controls</span>
                   <div className="font-bold text-white font-mono text-base mt-0.5">{readinessPackage.totalControls}</div>
                 </div>
 
                 <div className="p-3 rounded-lg bg-slate-950 border border-slate-800">
-                  <span className="text-[10px] text-slate-500 uppercase font-bold">Auditor Access Token</span>
+                  <span className="text-xs text-slate-500 uppercase font-bold">Auditor Access Token</span>
                   <div className="font-mono font-bold text-indigo-400 text-xs mt-0.5 truncate">{readinessPackage.auditorAccessToken}</div>
                 </div>
               </div>
 
-              <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 font-mono text-[11px] text-slate-300">
-                <span className="text-slate-500 block text-[10px]">SHA-256 Bundle Seal:</span>
+              <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 font-mono text-xs text-slate-300">
+                <span className="text-slate-500 block text-xs">SHA-256 Bundle Seal:</span>
                 <span className="text-emerald-400">{readinessPackage.manifestHash}</span>
               </div>
 
               {/* Manifest Table */}
               <div className="rounded-xl border border-slate-800 overflow-hidden max-h-60 overflow-y-auto">
-                <table className="w-full text-left text-[11px]">
-                  <thead className="bg-slate-950 text-slate-400 uppercase font-bold text-[10px] sticky top-0">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-slate-950 text-slate-400 uppercase font-bold text-xs sticky top-0">
                     <tr>
                       <th className="p-2.5">Control</th>
                       <th className="p-2.5">Title</th>
@@ -2329,11 +2329,11 @@ export const ContinuousComplianceModule: React.FC = () => {
                         <td className="p-2.5 text-indigo-400 font-bold">{m.controlCode}</td>
                         <td className="p-2.5 text-slate-200 font-sans truncate max-w-xs">{m.controlTitle}</td>
                         <td className="p-2.5">
-                          <span className="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-slate-300">
+                          <span className="px-2 py-0.5 rounded text-xs bg-slate-800 text-slate-300">
                             {m.freshness}
                           </span>
                         </td>
-                        <td className="p-2.5 text-slate-400 text-[10px]">{m.sha256.slice(0, 16)}...</td>
+                        <td className="p-2.5 text-slate-400 text-xs">{m.sha256.slice(0, 16)}...</td>
                         <td className="p-2.5">
                           {m.verified ? (
                             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />

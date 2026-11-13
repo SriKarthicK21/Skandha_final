@@ -215,9 +215,9 @@ export const RiskCategoryDrilldown: React.FC<RiskCategoryDrilldownProps> = ({
 
       {/* D3 Distribution Bar Chart */}
       <div>
-        <div className="text-[11px] font-semibold text-slate-400 mb-2 flex items-center justify-between">
+        <div className="text-xs font-semibold text-slate-400 mb-2 flex items-center justify-between">
           <span>Risks per Category Distribution (D3.js)</span>
-          <span className="text-[10px] text-sky-400">Click bar to drill down</span>
+          <span className="text-xs text-sky-400">Click bar to drill down</span>
         </div>
         <div className="bg-slate-950/60 p-3 rounded-xl border border-slate-800/80">
           <svg ref={chartRef} className="w-full" />
@@ -226,7 +226,7 @@ export const RiskCategoryDrilldown: React.FC<RiskCategoryDrilldownProps> = ({
 
       {/* Category Filter Cards Grid */}
       <div className="space-y-2 pt-1">
-        <span className="text-[11px] font-semibold text-slate-400 block">Quick Category Select</span>
+        <span className="text-xs font-semibold text-slate-400 block">Quick Category Select</span>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
           {categoryStats.map(stat => {
             const Icon = stat.icon;
@@ -255,7 +255,7 @@ export const RiskCategoryDrilldown: React.FC<RiskCategoryDrilldownProps> = ({
                 </div>
                 <div className="mt-2 text-xs font-bold text-white truncate">{stat.category}</div>
                 
-                <div className="mt-1 flex items-center space-x-1 text-[10px] text-emerald-400">
+                <div className="mt-1 flex items-center space-x-1 text-xs text-emerald-400">
                   <TrendingDown className="w-3 h-3" />
                   <span>-{stat.reductionPct}% post-treatment</span>
                 </div>
@@ -268,7 +268,7 @@ export const RiskCategoryDrilldown: React.FC<RiskCategoryDrilldownProps> = ({
       {/* Department Secondary Selector */}
       {departments.length > 0 && (
         <div className="pt-2 border-t border-slate-800">
-          <label className="text-[11px] font-semibold text-slate-400 mb-1.5 block">
+          <label className="text-xs font-semibold text-slate-400 mb-1.5 block">
             Filter by In-Scope Department
           </label>
           <select

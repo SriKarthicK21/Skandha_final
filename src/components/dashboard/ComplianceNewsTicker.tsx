@@ -313,7 +313,7 @@ export const ComplianceNewsTicker: React.FC<ComplianceNewsTickerProps> = ({
               <span className="w-2 h-2 rounded-full bg-emerald-500" />
             </div>
             <span
-              className={`text-[11px] font-black uppercase tracking-wider flex items-center gap-1.5 shrink-0 ${
+              className={`text-xs font-black uppercase tracking-wider flex items-center gap-1.5 shrink-0 ${
                 theme === 'light' ? 'text-slate-800' : 'text-slate-200'
               }`}
             >
@@ -328,7 +328,7 @@ export const ComplianceNewsTicker: React.FC<ComplianceNewsTickerProps> = ({
         <div className="feed-controls">
           {/* Search Grounded Badge */}
           <div
-            className={`flex items-center space-x-1.5 px-2 py-1 rounded-lg border text-[10px] font-mono shrink-0 ${
+            className={`flex items-center space-x-1.5 px-2 py-1 rounded-lg border text-xs font-mono shrink-0 ${
               theme === 'light'
                 ? 'bg-sky-50/90 border-sky-200 text-sky-800'
                 : 'bg-sky-950/70 border-sky-800/50 text-sky-300'
@@ -340,7 +340,7 @@ export const ComplianceNewsTicker: React.FC<ComplianceNewsTickerProps> = ({
             <span className="search-grounded-badge-compact hidden font-medium">Grounded</span>
             <span className="w-1 h-1 rounded-full bg-sky-400 search-grounded-badge-full" />
             <span
-              className={`text-[9px] search-grounded-badge-full ${
+              className={`text-xs search-grounded-badge-full ${
                 theme === 'light' ? 'text-slate-500' : 'text-slate-400'
               }`}
             >
@@ -362,7 +362,7 @@ export const ComplianceNewsTicker: React.FC<ComplianceNewsTickerProps> = ({
                     setActiveTopic(channel.id);
                     fetchBulletins(channel.id);
                   }}
-                  className={`px-2.5 py-1 rounded-lg text-[10px] font-medium transition flex items-center space-x-1 cursor-pointer shrink-0 ${
+                  className={`px-2.5 py-1 rounded-lg text-xs font-medium transition flex items-center space-x-1 cursor-pointer shrink-0 ${
                     isActive
                       ? theme === 'light'
                         ? 'bg-sky-50 text-sky-800 border border-sky-300 font-bold shadow-2xs'
@@ -391,7 +391,7 @@ export const ComplianceNewsTicker: React.FC<ComplianceNewsTickerProps> = ({
                     setActiveTopic(channel.id);
                     fetchBulletins(channel.id);
                   }}
-                  className={`radar-feed-pill-secondary px-2.5 py-1 rounded-lg text-[10px] font-medium transition flex items-center space-x-1 cursor-pointer shrink-0 ${
+                  className={`radar-feed-pill-secondary px-2.5 py-1 rounded-lg text-xs font-medium transition flex items-center space-x-1 cursor-pointer shrink-0 ${
                     isActive
                       ? theme === 'light'
                         ? 'bg-sky-50 text-sky-800 border border-sky-300 font-bold shadow-2xs'
@@ -420,7 +420,7 @@ export const ComplianceNewsTicker: React.FC<ComplianceNewsTickerProps> = ({
                     setActiveTopic(channel.id);
                     fetchBulletins(channel.id);
                   }}
-                  className={`radar-feed-pill-tertiary px-2.5 py-1 rounded-lg text-[10px] font-medium transition flex items-center space-x-1 cursor-pointer shrink-0 ${
+                  className={`radar-feed-pill-tertiary px-2.5 py-1 rounded-lg text-xs font-medium transition flex items-center space-x-1 cursor-pointer shrink-0 ${
                     isActive
                       ? theme === 'light'
                         ? 'bg-sky-50 text-sky-800 border border-sky-300 font-bold shadow-2xs'
@@ -442,7 +442,7 @@ export const ComplianceNewsTicker: React.FC<ComplianceNewsTickerProps> = ({
               <button
                 type="button"
                 onClick={() => setIsMoreChannelsOpen(prev => !prev)}
-                className={`px-2 py-1 rounded-lg text-[10px] font-medium transition flex items-center space-x-1 cursor-pointer shrink-0 border ${
+                className={`px-2 py-1 rounded-lg text-xs font-medium transition flex items-center space-x-1 cursor-pointer shrink-0 border ${
                   TOPIC_CHANNELS.slice(3).some(c => c.id === activeTopic)
                     ? theme === 'light'
                       ? 'bg-sky-50 text-sky-800 border-sky-300 font-bold'
@@ -476,12 +476,12 @@ export const ComplianceNewsTicker: React.FC<ComplianceNewsTickerProps> = ({
                     }`}
                   >
                     <div
-                      className={`px-3 py-1.5 text-[9px] font-mono uppercase tracking-wider border-b flex items-center justify-between ${
+                      className={`px-3 py-1.5 text-xs font-mono uppercase tracking-wider border-b flex items-center justify-between ${
                         theme === 'light' ? 'text-slate-500 border-slate-200' : 'text-slate-400 border-slate-800'
                       }`}
                     >
                       <span>Regulatory Channels</span>
-                      <span className="text-[8px] text-sky-500 font-bold">Search Grounded</span>
+                      <span className="text-xs text-sky-500 font-bold">Search Grounded</span>
                     </div>
                     {TOPIC_CHANNELS.map(channel => {
                       const Icon = channel.icon;
@@ -494,7 +494,7 @@ export const ComplianceNewsTicker: React.FC<ComplianceNewsTickerProps> = ({
                             fetchBulletins(channel.id);
                             setIsMoreChannelsOpen(false);
                           }}
-                          className={`w-full px-3 py-1.5 text-[11px] font-medium transition flex items-center space-x-2 text-left cursor-pointer ${
+                          className={`w-full px-3 py-1.5 text-xs font-medium transition flex items-center space-x-2 text-left cursor-pointer ${
                             isActive
                               ? theme === 'light'
                                 ? 'bg-sky-50 text-sky-800 font-bold'
@@ -521,7 +521,7 @@ export const ComplianceNewsTicker: React.FC<ComplianceNewsTickerProps> = ({
             <button
               type="button"
               onClick={() => setIsMoreChannelsOpen(prev => !prev)}
-              className={`px-2.5 py-1 rounded-lg text-[10px] font-medium transition flex items-center space-x-1.5 cursor-pointer shrink-0 border ${
+              className={`px-2.5 py-1 rounded-lg text-xs font-medium transition flex items-center space-x-1.5 cursor-pointer shrink-0 border ${
                 theme === 'light'
                   ? 'bg-sky-50 text-sky-800 border-sky-300 font-bold'
                   : 'bg-sky-500/20 text-sky-300 border-sky-500/40 font-bold'
@@ -543,7 +543,7 @@ export const ComplianceNewsTicker: React.FC<ComplianceNewsTickerProps> = ({
           {/* Critical / Urgency Status Badge */}
           {activeItem && (
             <span
-              className={`shrink-0 px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider border select-none ${
+              className={`shrink-0 px-2 py-0.5 rounded-md text-xs font-black uppercase tracking-wider border select-none ${
                 activeItem.urgency === 'CRITICAL'
                   ? theme === 'light'
                     ? 'bg-rose-50 text-rose-800 border-rose-300 shadow-2xs'
@@ -565,7 +565,7 @@ export const ComplianceNewsTicker: React.FC<ComplianceNewsTickerProps> = ({
           {/* System Status / Index Indicator */}
           {items.length > 0 && (
             <span
-              className={`radar-index-counter text-[10px] font-mono px-2 py-1 rounded-lg border shrink-0 select-none ${
+              className={`radar-index-counter text-xs font-mono px-2 py-1 rounded-lg border shrink-0 select-none ${
                 theme === 'light'
                   ? 'bg-slate-100 text-slate-700 border-slate-200'
                   : 'bg-slate-900/80 text-slate-400 border-slate-800'
@@ -641,7 +641,7 @@ export const ComplianceNewsTicker: React.FC<ComplianceNewsTickerProps> = ({
           >
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
             <Terminal className="w-3.5 h-3.5 shrink-0" />
-            <span className="radar-live-stream-label text-[10px] font-bold">Live Stream</span>
+            <span className="radar-live-stream-label text-xs font-bold">Live Stream</span>
           </button>
 
           {/* Manual Force Sync / Refresh Button */}
@@ -695,7 +695,7 @@ export const ComplianceNewsTicker: React.FC<ComplianceNewsTickerProps> = ({
             >
               {/* Jurisdiction Flag */}
               <span
-                className={`shrink-0 px-1.5 py-0.5 rounded text-[10px] font-mono border font-semibold ${
+                className={`shrink-0 px-1.5 py-0.5 rounded text-xs font-mono border font-semibold ${
                   theme === 'light'
                     ? 'bg-slate-100 text-slate-700 border-slate-300'
                     : 'bg-slate-800 text-slate-300 border-slate-700'
@@ -733,13 +733,13 @@ export const ComplianceNewsTicker: React.FC<ComplianceNewsTickerProps> = ({
 
               {/* Published Time Ago & Dossier Prompt */}
               <div
-                className={`shrink-0 flex items-center space-x-1.5 text-[11px] font-mono ${
+                className={`shrink-0 flex items-center space-x-1.5 text-xs font-mono ${
                   theme === 'light' ? 'text-slate-500' : 'text-slate-400'
                 }`}
               >
                 <Clock className="w-3 h-3 text-slate-400 shrink-0" />
                 <span className="hidden md:inline">{activeItem.publishedTimeAgo}</span>
-                <span className="text-[10px] text-sky-500 font-sans font-semibold group-hover:translate-x-0.5 transition-transform flex items-center gap-0.5 ml-1">
+                <span className="text-xs text-sky-500 font-sans font-semibold group-hover:translate-x-0.5 transition-transform flex items-center gap-0.5 ml-1">
                   <span className="hidden lg:inline">Dossier</span>
                   <ArrowUpRight className="w-3 h-3" />
                 </span>
@@ -831,7 +831,7 @@ export const ComplianceNewsTicker: React.FC<ComplianceNewsTickerProps> = ({
                     ? 'bg-slate-50 border-slate-200 text-slate-800'
                     : 'bg-slate-950/70 border-slate-800/80 text-slate-300'
                 }`}>
-                  <div className={`text-[11px] font-bold uppercase tracking-wider mb-1.5 flex items-center gap-1.5 ${
+                  <div className={`text-xs font-bold uppercase tracking-wider mb-1.5 flex items-center gap-1.5 ${
                     theme === 'light' ? 'text-slate-600' : 'text-slate-400'
                   }`}>
                     <Info className="w-3.5 h-3.5 text-sky-500" />
@@ -846,7 +846,7 @@ export const ComplianceNewsTicker: React.FC<ComplianceNewsTickerProps> = ({
                     ? 'bg-amber-50 border-amber-200 text-amber-900'
                     : 'bg-amber-950/20 border-amber-800/40 text-amber-200/90'
                 }`}>
-                  <div className={`text-[11px] font-bold uppercase tracking-wider mb-1.5 flex items-center gap-1.5 ${
+                  <div className={`text-xs font-bold uppercase tracking-wider mb-1.5 flex items-center gap-1.5 ${
                     theme === 'light' ? 'text-amber-800' : 'text-amber-400'
                   }`}>
                     <ShieldAlert className="w-3.5 h-3.5 text-amber-500" />
@@ -857,7 +857,7 @@ export const ComplianceNewsTicker: React.FC<ComplianceNewsTickerProps> = ({
 
                 {/* Affected Frameworks */}
                 <div>
-                  <div className={`text-[11px] font-bold uppercase tracking-wider mb-2 flex items-center gap-1.5 ${
+                  <div className={`text-xs font-bold uppercase tracking-wider mb-2 flex items-center gap-1.5 ${
                     theme === 'light' ? 'text-slate-600' : 'text-slate-400'
                   }`}>
                     <Layers className="w-3.5 h-3.5 text-purple-500" />
@@ -881,7 +881,7 @@ export const ComplianceNewsTicker: React.FC<ComplianceNewsTickerProps> = ({
 
                 {/* Actionable Implementation Steps */}
                 <div>
-                  <div className={`text-[11px] font-bold uppercase tracking-wider mb-2 flex items-center gap-1.5 ${
+                  <div className={`text-xs font-bold uppercase tracking-wider mb-2 flex items-center gap-1.5 ${
                     theme === 'light' ? 'text-slate-600' : 'text-slate-400'
                   }`}>
                     <CheckSquare className="w-3.5 h-3.5 text-emerald-500" />
@@ -924,7 +924,7 @@ export const ComplianceNewsTicker: React.FC<ComplianceNewsTickerProps> = ({
                   theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/60 border-slate-800'
                 }`}>
                   <div className="truncate pr-3">
-                    <div className={`text-[10px] uppercase font-mono ${theme === 'light' ? 'text-slate-500' : 'text-slate-500'}`}>Official Authority Source</div>
+                    <div className={`text-xs uppercase font-mono ${theme === 'light' ? 'text-slate-500' : 'text-slate-500'}`}>Official Authority Source</div>
                     <div className={`text-xs font-semibold truncate ${theme === 'light' ? 'text-slate-800' : 'text-slate-300'}`}>{selectedItem.sourceTitle}</div>
                   </div>
                   <a
@@ -1005,7 +1005,7 @@ export const ComplianceNewsTicker: React.FC<ComplianceNewsTickerProps> = ({
                     Live Teleprinter • Search Grounded Feed
                   </span>
                   {isStreaming && (
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-950 border border-emerald-700/60 text-emerald-400 text-[10px] animate-pulse">
+                    <span className="px-2 py-0.5 rounded-full bg-emerald-950 border border-emerald-700/60 text-emerald-400 text-xs animate-pulse">
                       STREAMING
                     </span>
                   )}
@@ -1020,7 +1020,7 @@ export const ComplianceNewsTicker: React.FC<ComplianceNewsTickerProps> = ({
 
               {/* Terminal Window */}
               <div className="p-4 overflow-y-auto max-h-[60vh] text-xs leading-relaxed text-emerald-400/90 space-y-2 bg-black/90">
-                <div className="text-slate-500 text-[11px]">
+                <div className="text-slate-500 text-xs">
                   [SKANDA-SSE-FEED] Connected to /api/v1/compliance-news-ticker/stream
                   <br />
                   [MODEL] Gemini 3.8 Flash • Search Grounding Active
@@ -1037,7 +1037,7 @@ export const ComplianceNewsTicker: React.FC<ComplianceNewsTickerProps> = ({
 
               {/* Terminal Footer */}
               <div className="p-3 border-t border-slate-800 bg-slate-900 flex items-center justify-between text-xs">
-                <div className="text-slate-400 text-[11px]">
+                <div className="text-slate-400 text-xs">
                   Real-time regulatory intelligence powered by Google GenAI Search Grounding.
                 </div>
                 <button

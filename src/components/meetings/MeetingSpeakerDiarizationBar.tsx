@@ -54,15 +54,15 @@ export const MeetingSpeakerDiarizationBar: React.FC<MeetingSpeakerDiarizationBar
               <span className="text-xs font-bold text-slate-200 uppercase tracking-wider">
                 Speaker Diarization
               </span>
-              <span className="text-[10px] px-1.5 py-0.2 rounded font-mono font-bold bg-emerald-950 text-emerald-300 border border-emerald-800/50 flex items-center gap-1">
+              <span className="text-xs px-1.5 py-0.2 rounded font-mono font-bold bg-emerald-950 text-emerald-300 border border-emerald-800/50 flex items-center gap-1">
                 <CheckCircle2 className="w-2.5 h-2.5 text-emerald-400" />
                 {diarizationCoveragePercent}% Diarized
               </span>
-              <span className="text-[10px] text-slate-400 font-mono hidden sm:inline">
+              <span className="text-xs text-slate-400 font-mono hidden sm:inline">
                 ({diarizationSource === 'gemini-ai' ? 'Gemini AI Diarized' : 'Autonomous Engine'})
               </span>
             </div>
-            <p className="text-[11px] text-slate-400 flex items-center gap-2 mt-0.5">
+            <p className="text-xs text-slate-400 flex items-center gap-2 mt-0.5">
               <span>{detectedSpeakers.length} participants identified</span>
               <span>•</span>
               <span>{totalTurns} dialogue turns</span>
@@ -113,12 +113,12 @@ export const MeetingSpeakerDiarizationBar: React.FC<MeetingSpeakerDiarizationBar
         <div className="mt-3 pt-3 border-t border-slate-800/80 space-y-3">
           {/* Continuous Speaking Share Bar */}
           <div>
-            <div className="flex items-center justify-between text-[11px] text-slate-400 mb-1">
+            <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
               <span className="flex items-center gap-1">
                 <Layers className="w-3 h-3 text-slate-500" />
                 Dialogue Share by Word Count:
               </span>
-              <span className="font-mono text-[10px] text-slate-500">
+              <span className="font-mono text-xs text-slate-500">
                 Click any participant below to isolate their statements
               </span>
             </div>
@@ -183,16 +183,16 @@ export const MeetingSpeakerDiarizationBar: React.FC<MeetingSpeakerDiarizationBar
                           {speaker.speakerName}
                         </span>
                         {isSelected && (
-                          <span className="text-[9px] px-1 rounded bg-sky-500 text-white font-bold shrink-0">
+                          <span className="text-xs px-1 rounded bg-sky-500 text-white font-bold shrink-0">
                             Active
                           </span>
                         )}
                       </div>
-                      <p className="text-[10px] text-slate-400 truncate">
+                      <p className="text-xs text-slate-400 truncate">
                         {speaker.role}
                       </p>
                       <span
-                        className={`text-[9px] inline-block mt-0.5 px-1.5 py-0.2 rounded font-mono border ${theme.tagClass}`}
+                        className={`text-xs inline-block mt-0.5 px-1.5 py-0.2 rounded font-mono border ${theme.tagClass}`}
                       >
                         {speaker.affiliation === 'AUDIT_TEAM'
                           ? 'Audit Team'
@@ -207,9 +207,9 @@ export const MeetingSpeakerDiarizationBar: React.FC<MeetingSpeakerDiarizationBar
                   <div className="text-right shrink-0">
                     <span className="text-xs font-bold text-slate-200">
                       {speaker.utteranceCount}{' '}
-                      <span className="text-[10px] font-normal text-slate-400">turns</span>
+                      <span className="text-xs font-normal text-slate-400">turns</span>
                     </span>
-                    <p className="text-[10px] font-mono text-slate-400">
+                    <p className="text-xs font-mono text-slate-400">
                       {speaker.percentageShare}% share
                     </p>
                   </div>

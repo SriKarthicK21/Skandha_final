@@ -218,7 +218,7 @@ export const IAMPrivilegeCreepGhostSweeper: React.FC = () => {
                 <UserX className="w-3.5 h-3.5 text-purple-400" />
                 MAS Notice 655 §4.3 Real-Time IAM Reconciler
               </span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+              <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                 ZERO STANDING PRIVILEGES
               </span>
             </div>
@@ -233,7 +233,7 @@ export const IAMPrivilegeCreepGhostSweeper: React.FC = () => {
 
           <div className="flex items-center gap-3 shrink-0">
             <div className="bg-slate-950/80 border border-purple-500/30 rounded-xl p-3 text-right">
-              <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider block">
+              <span className="text-xs uppercase font-bold text-slate-400 tracking-wider block">
                 Dormant Accounts Flagged
               </span>
               <div className="text-2xl font-bold font-mono text-purple-300">
@@ -260,7 +260,7 @@ export const IAMPrivilegeCreepGhostSweeper: React.FC = () => {
             <UserX className="w-4 h-4 text-purple-300" />
             <span>1. 30-Day Dormant Account Sweeper</span>
             {dormantAccounts.filter(a => a.status === 'DORMANT_FLAGGED').length > 0 && (
-              <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-rose-500/30 text-rose-200">
+              <span className="px-1.5 py-0.2 rounded text-xs font-mono bg-rose-500/30 text-rose-200">
                 {dormantAccounts.filter(a => a.status === 'DORMANT_FLAGGED').length}
               </span>
             )}
@@ -319,10 +319,10 @@ export const IAMPrivilegeCreepGhostSweeper: React.FC = () => {
                         <span className="font-mono font-bold text-purple-400">{account.id}</span>
                         <span className="text-slate-500">•</span>
                         <span className="font-bold text-white">{account.username}</span>
-                        <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300">
+                        <span className="px-2 py-0.5 rounded text-xs font-mono bg-slate-800 text-slate-300">
                           {account.sourceSystem}
                         </span>
-                        <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-rose-500/10 text-rose-300 border border-rose-500/20">
+                        <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-rose-500/10 text-rose-300 border border-rose-500/20">
                           {account.standingPrivilegeLevel.replace(/_/g, ' ')}
                         </span>
                       </div>
@@ -390,7 +390,7 @@ export const IAMPrivilegeCreepGhostSweeper: React.FC = () => {
                   Active Just-In-Time (JIT) Ephemeral Elevation Sessions
                 </h3>
               </div>
-              <span className="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              <span className="px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                 MAXIMUM 4-HOUR TIME-BOUND CAP
               </span>
             </div>
@@ -406,14 +406,14 @@ export const IAMPrivilegeCreepGhostSweeper: React.FC = () => {
                       <span className="font-mono text-xs font-bold text-purple-400">{session.id}</span>
                       <span className="text-xs text-slate-500">•</span>
                       <span className="text-xs font-bold text-white">{session.engineerName}</span>
-                      <span className="px-2 py-0.2 rounded text-[10px] font-mono bg-slate-900 text-sky-300 border border-slate-700">
+                      <span className="px-2 py-0.2 rounded text-xs font-mono bg-slate-900 text-sky-300 border border-slate-700">
                         {session.jiraTicketId}
                       </span>
                     </div>
 
                     <div className="flex items-center gap-2">
                       <span
-                        className={`px-2.5 py-1 rounded-full text-[11px] font-bold border flex items-center gap-1.5 ${
+                        className={`px-2.5 py-1 rounded-full text-xs font-bold border flex items-center gap-1.5 ${
                           session.elevationStatus === 'ACTIVE_ELEVATED'
                             ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                             : 'bg-slate-800 text-slate-400 border-slate-700'
@@ -434,11 +434,11 @@ export const IAMPrivilegeCreepGhostSweeper: React.FC = () => {
                   <p className="text-xs text-slate-300">
                     Target Resource: <strong className="text-white font-mono">{session.targetResource}</strong>
                   </p>
-                  <p className="text-[11px] text-slate-400 italic">
+                  <p className="text-xs text-slate-400 italic">
                     Reason: "{session.justification}"
                   </p>
 
-                  <div className="flex items-center gap-3 text-[11px] text-slate-400 pt-2 border-t border-slate-800/80">
+                  <div className="flex items-center gap-3 text-xs text-slate-400 pt-2 border-t border-slate-800/80">
                     <span>1st Line Approver: <strong className="text-slate-300">{session.firstLineApprover}</strong></span>
                     <span>•</span>
                     <span>2nd Line CISO Approver: <strong className="text-emerald-400">{session.secondLineApprover}</strong></span>
@@ -474,27 +474,27 @@ export const IAMPrivilegeCreepGhostSweeper: React.FC = () => {
                       <span className="font-mono text-xs font-bold text-rose-400">{log.id}</span>
                       <span className="text-xs font-bold text-white">{log.safeName}</span>
                     </div>
-                    <span className="text-[11px] font-mono text-slate-400">{log.timestamp}</span>
+                    <span className="text-xs font-mono text-slate-400">{log.timestamp}</span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                     <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-800">
-                      <span className="text-slate-500 text-[10px] uppercase font-bold block">Credential Checked Out:</span>
+                      <span className="text-slate-500 text-xs uppercase font-bold block">Credential Checked Out:</span>
                       <span className="font-mono text-rose-300 font-bold">{log.credentialCheckedOut}</span>
-                      <span className="text-slate-400 text-[11px] block mt-0.5">By {log.checkedOutBy}</span>
+                      <span className="text-slate-400 text-xs block mt-0.5">By {log.checkedOutBy}</span>
                     </div>
 
                     <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-800">
-                      <span className="text-slate-500 text-[10px] uppercase font-bold block">Four-Eyes Co-Validator:</span>
+                      <span className="text-slate-500 text-xs uppercase font-bold block">Four-Eyes Co-Validator:</span>
                       <span className="text-slate-200 font-semibold">{log.fourEyesValidator}</span>
-                      <span className="text-slate-500 text-[10px] font-mono block mt-0.5 truncate">{log.cryptographicSignature}</span>
+                      <span className="text-slate-500 text-xs font-mono block mt-0.5 truncate">{log.cryptographicSignature}</span>
                     </div>
                   </div>
 
                   <div className="flex items-center justify-between pt-1">
                     <div className="flex items-center gap-2">
                       <span
-                        className={`px-2.5 py-0.5 rounded text-[10px] font-bold border ${
+                        className={`px-2.5 py-0.5 rounded text-xs font-bold border ${
                           log.postAccessReviewStatus === 'REVIEWED_AND_CERTIFIED'
                             ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                             : 'bg-amber-500/20 text-amber-300 border-amber-500/40 animate-pulse'
@@ -502,7 +502,7 @@ export const IAMPrivilegeCreepGhostSweeper: React.FC = () => {
                       >
                         {log.postAccessReviewStatus.replace(/_/g, ' ')}
                       </span>
-                      <span className="text-[11px] text-slate-400 font-mono">Linked: {log.incidentReference}</span>
+                      <span className="text-xs text-slate-400 font-mono">Linked: {log.incidentReference}</span>
                     </div>
 
                     {log.postAccessReviewStatus === 'PENDING_REVIEW' && (

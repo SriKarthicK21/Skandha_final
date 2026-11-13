@@ -149,7 +149,7 @@ export const FrameworkIngestionView: React.FC<FrameworkIngestionViewProps> = ({
               <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Drag & Drop Official Standard PDF or Catalog File
               </p>
-              <p className="text-[11px] text-slate-400">Supported formats: PDF, XML, JSON, CSV (Max 50MB)</p>
+              <p className="text-xs text-slate-400">Supported formats: PDF, XML, JSON, CSV (Max 50MB)</p>
             </div>
 
             <button
@@ -188,7 +188,7 @@ export const FrameworkIngestionView: React.FC<FrameworkIngestionViewProps> = ({
                     </span>
                   </div>
 
-                  <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                  <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
                     job.status === 'COMPLETED'
                       ? 'bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300'
                       : 'bg-amber-100 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300 animate-pulse'
@@ -199,7 +199,7 @@ export const FrameworkIngestionView: React.FC<FrameworkIngestionViewProps> = ({
 
                 {/* 12-Stage Visual Progress Line */}
                 <div className="space-y-1.5 pt-1">
-                  <div className="grid grid-cols-12 gap-1 text-[9px] font-mono text-center">
+                  <div className="grid grid-cols-12 gap-1 text-xs font-mono text-center">
                     {pipelineStages.map((stage, idx) => {
                       const currentStageIdx = pipelineStages.indexOf(job.stage);
                       const isCompleted = idx <= currentStageIdx;
@@ -219,7 +219,7 @@ export const FrameworkIngestionView: React.FC<FrameworkIngestionViewProps> = ({
                       );
                     })}
                   </div>
-                  <div className="flex items-center justify-between text-[10px] text-slate-400 pt-0.5">
+                  <div className="flex items-center justify-between text-xs text-slate-400 pt-0.5">
                     <span>Stage 1: SOURCE</span>
                     <span className="font-semibold text-indigo-600 dark:text-indigo-400">Current: {job.stage}</span>
                     <span>Stage 12: ASSURE</span>
@@ -228,13 +228,13 @@ export const FrameworkIngestionView: React.FC<FrameworkIngestionViewProps> = ({
 
                 {/* Reviewer Note & Extraction Metrics */}
                 <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 text-xs text-slate-600 dark:text-slate-300 space-y-1">
-                  <div className="flex items-center justify-between text-[11px]">
+                  <div className="flex items-center justify-between text-xs">
                     <span>Extracted Sections: <strong>{job.extractedSectionsCount}</strong></span>
                     <span>Requirements Parsed: <strong>{job.extractedRequirementsCount}</strong></span>
                     <span>Format: <strong>{job.sourceFormat}</strong></span>
                   </div>
                   {job.reviewerNotes && (
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 pt-1 border-t border-slate-200/60 dark:border-slate-700/60">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 pt-1 border-t border-slate-200/60 dark:border-slate-700/60">
                       <strong>Audit Note:</strong> {job.reviewerNotes}
                     </p>
                   )}

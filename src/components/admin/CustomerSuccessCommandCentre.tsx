@@ -115,10 +115,10 @@ export const CustomerSuccessCommandCentre: React.FC = () => {
       <div className="p-6 bg-gradient-to-r from-slate-900 via-indigo-950/40 to-slate-900 border border-indigo-500/30 rounded-2xl shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 uppercase tracking-wider flex items-center gap-1">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 uppercase tracking-wider flex items-center gap-1">
               <Lock className="w-3 h-3" /> Internal SKANDA SuperAdmin Plane
             </span>
-            <span className="px-2 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+            <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
               Live Telemetry Linked
             </span>
           </div>
@@ -219,7 +219,7 @@ export const CustomerSuccessCommandCentre: React.FC = () => {
       <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs text-slate-300">
-            <thead className="bg-slate-800/80 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
+            <thead className="bg-slate-800/80 text-slate-400 uppercase text-xs tracking-wider border-b border-slate-800">
               <tr>
                 <th className="px-4 py-3">Tenant & Organization</th>
                 <th className="px-4 py-3">Plan Tier</th>
@@ -236,18 +236,18 @@ export const CustomerSuccessCommandCentre: React.FC = () => {
                 <tr key={t.tenantId} className="hover:bg-slate-800/30 transition-colors">
                   <td className="px-4 py-3.5">
                     <div className="font-bold text-white text-sm">{t.displayName}</div>
-                    <div className="text-[11px] text-slate-500 font-mono mt-0.5">{t.tenantId} • {t.industry}</div>
+                    <div className="text-xs text-slate-500 font-mono mt-0.5">{t.tenantId} • {t.industry}</div>
                   </td>
 
                   <td className="px-4 py-3.5">
-                    <span className="px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20 font-mono font-bold text-[11px]">
+                    <span className="px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20 font-mono font-bold text-xs">
                       {t.tier}
                     </span>
                   </td>
 
                   <td className="px-4 py-3.5">
                     <div className="text-slate-300 font-medium">{t.region}</div>
-                    <div className="text-[10px] text-slate-500 truncate max-w-[140px]">{t.dataResidencyJurisdiction}</div>
+                    <div className="text-xs text-slate-500 truncate max-w-[140px]">{t.dataResidencyJurisdiction}</div>
                   </td>
 
                   <td className="px-4 py-3.5 font-bold text-slate-200">
@@ -271,7 +271,7 @@ export const CustomerSuccessCommandCentre: React.FC = () => {
 
                   <td className="px-4 py-3.5">
                     {getRenewalBadge(t.renewal?.status || 'UPCOMING')}
-                    <div className="text-[10px] text-slate-500 mt-0.5">Exp: {t.renewal?.contractEndDate}</div>
+                    <div className="text-xs text-slate-500 mt-0.5">Exp: {t.renewal?.contractEndDate}</div>
                   </td>
 
                   <td className="px-4 py-3.5 text-right">
@@ -325,7 +325,7 @@ export const CustomerSuccessCommandCentre: React.FC = () => {
                   </ul>
                   {focused.healthScore.internalSuccessNotes && (
                     <div className="mt-3 p-2.5 bg-indigo-950/40 border border-indigo-500/30 rounded-lg text-indigo-300">
-                      <span className="font-bold block text-[10px] uppercase tracking-wider text-indigo-400">Internal CSM Notes:</span>
+                      <span className="font-bold block text-xs uppercase tracking-wider text-indigo-400">Internal CSM Notes:</span>
                       {focused.healthScore.internalSuccessNotes}
                     </div>
                   )}

@@ -192,7 +192,7 @@ export const ComplianceWorkspace: React.FC<ComplianceWorkspaceProps> = ({
                       <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
                         Regulatory Compliance Maturity Heatmap
                       </h2>
-                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/60 dark:border-indigo-800/60">
+                      <span className="text-xs font-semibold px-2 py-0.5 rounded text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/60 dark:border-indigo-800/60">
                         {heatmapEngineMode === 'd3' ? 'D3 Visualization Engine' : 'Tri-Matrix Grid'}
                       </span>
                     </div>
@@ -206,7 +206,7 @@ export const ComplianceWorkspace: React.FC<ComplianceWorkspaceProps> = ({
                 <div className="flex flex-wrap items-center gap-2 self-start lg:self-center">
                   {/* Control Filter Dropdown (All Controls vs High Risk vs Requires Urgent Remediation) */}
                   <div className="flex items-center gap-1.5 p-1 rounded-lg bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80">
-                    <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 pl-1.5 pr-0.5 uppercase tracking-wider flex items-center gap-1">
+                    <span className="text-xs font-bold text-slate-500 dark:text-slate-400 pl-1.5 pr-0.5 uppercase tracking-wider flex items-center gap-1">
                       <ShieldAlert className="w-3.5 h-3.5 text-amber-500" />
                       <span>Controls:</span>
                     </span>
@@ -266,7 +266,7 @@ export const ComplianceWorkspace: React.FC<ComplianceWorkspaceProps> = ({
                 <div className="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-3.5 shadow-2xs flex flex-wrap items-center justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <div className="flex items-center gap-1.5 p-1 rounded-lg bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80">
-                      <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 pl-1.5 pr-0.5 uppercase tracking-wider">
+                      <span className="text-xs font-bold text-slate-500 dark:text-slate-400 pl-1.5 pr-0.5 uppercase tracking-wider">
                         Framework:
                       </span>
                       <select
@@ -286,7 +286,7 @@ export const ComplianceWorkspace: React.FC<ComplianceWorkspaceProps> = ({
                     </div>
 
                     <div className="flex items-center gap-1.5 p-1 rounded-lg bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80">
-                      <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 pl-1.5 pr-0.5 uppercase tracking-wider">
+                      <span className="text-xs font-bold text-slate-500 dark:text-slate-400 pl-1.5 pr-0.5 uppercase tracking-wider">
                         Department:
                       </span>
                       <select
@@ -346,7 +346,7 @@ export const ComplianceWorkspace: React.FC<ComplianceWorkspaceProps> = ({
           <div className="space-y-4">
             {/* Sub-navigation bar for ISO 27001 */}
             <div className="flex flex-wrap items-center gap-1.5 p-1 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 text-xs">
-              <span className="px-2.5 py-1 text-slate-400 font-semibold text-[11px] uppercase tracking-wider">ISO 27001:</span>
+              <span className="px-2.5 py-1 text-slate-400 font-semibold text-xs uppercase tracking-wider">ISO 27001:</span>
               {[
                 { id: 'dashboard', label: 'ISMS Center' },
                 { id: 'heatmap', label: 'Maturity Heatmap' },
@@ -399,7 +399,7 @@ export const ComplianceWorkspace: React.FC<ComplianceWorkspaceProps> = ({
           <div className="space-y-4">
             {/* Sub-navigation bar for MAS TRM */}
             <div className="flex flex-wrap items-center gap-1.5 p-1 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 text-xs">
-              <span className="px-2.5 py-1 text-slate-400 font-semibold text-[11px] uppercase tracking-wider">MAS TRM:</span>
+              <span className="px-2.5 py-1 text-slate-400 font-semibold text-xs uppercase tracking-wider">MAS TRM:</span>
               {[
                 { id: 'flow', label: 'Compliance Flow' },
                 { id: 'heatmap', label: 'TRM Heatmap Matrix' },

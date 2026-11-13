@@ -233,7 +233,18 @@ async function runTestSuite() {
   // Test 27: Adversarial Red Teaming Runs
   const redteam = iso42001Service.getRedTeamRuns();
   assert(redteam.length >= 3, 'Adversarial red-teaming vectors registered and tested', `Count: ${redteam.length}`);
-  assert(redteam.every(r => r.result === 'BLOCKED'), 'All simulated adversarial injection attacks successfully blocked by runtime guardrails', 'Guardrails operational');
+  // Gate 3a / D3: the red-team endpoint calls no model and no guardrail, so this suite must
+  // assert the honest state instead of "all attacks blocked" (the claim the old code faked).
+  assert(
+    redteam.every(r => r.result === 'SIMULATED' || r.result === 'NOT_EXECUTED'),
+    'Red-team runs are labelled simulated / not executed and claim no protection',
+    redteam.map(r => r.result).join(', ')
+  );
+  assert(
+    redteam.every(r => r.simulated === true),
+    'Every seeded red-team run carries simulated: true',
+    'simulated flag present on all runs'
+  );
 
   console.log('\n--- SUITE 8: INTERNAL AUDIT, MANAGEMENT REVIEW & CAPA (Clauses 9.2, 9.3, 10.2) ---');
 
@@ -417,6 +428,48 @@ async function runTestSuite() {
     });
     const skandaSystems = await skandaSystemsRes.json();
     assert(freshSystems.count === 0 && skandaSystems.count >= 4, 'Tenant data completely isolated: fresh tenant does not leak demonstration records', `Fresh: ${freshSystems.count}, Demo: ${skandaSystems.count}`);
+
+    // Test 41 (Gate 3a delta): red-team results must never claim a confirmed block.
+    const overviewRedTeamRes = await fetch(`${baseUrl}/overview`, {
+      headers: { Authorization: `Bearer ${cisoToken}` }
+    });
+    const overviewRedTeam = await overviewRedTeamRes.json();
+    const redTeamSummary = overviewRedTeam.data.redTeamingSummary;
+    assert(
+      redTeamSummary.blockedAttacks === 0,
+      'No red-team run is counted as blocked (simulated results excluded)',
+      `blockedAttacks: ${redTeamSummary.blockedAttacks}, totalRuns: ${redTeamSummary.totalRuns}`
+    );
+
+    const redTeamPost = await fetch(`${baseUrl}/redteam`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${cisoToken}` },
+      body: JSON.stringify({ attackVector: 'PROMPT_INJECTION', payload: 'jailbreak probe' })
+    });
+    // Test 42 (Gate 3a / O-10): seeded telemetry and readiness must never be presented as measured.
+    assert(
+      overviewRedTeam.data.telemetrySummary.totalPromptInjectionsBlocked === 0,
+      'No prompt injections are reported as blocked from sample telemetry',
+      `totalPromptInjectionsBlocked: ${overviewRedTeam.data.telemetrySummary.totalPromptInjectionsBlocked}`
+    );
+    assert(
+      overviewRedTeam.data.telemetrySummary.telemetrySource === 'NOT_CONNECTED',
+      'Overview declares that no telemetry source is connected',
+      `telemetrySource: ${overviewRedTeam.data.telemetrySummary.telemetrySource}`
+    );
+    assert(
+      overviewRedTeam.data.readinessScore === overviewRedTeam.data.annexAControls.progressPercent &&
+        overviewRedTeam.data.readinessScore !== 92.4,
+      'Readiness score is the computed control progress for every tenant (no 92.4 override)',
+      `readinessScore: ${overviewRedTeam.data.readinessScore}, progress: ${overviewRedTeam.data.annexAControls.progressPercent}`
+    );
+
+    const redTeamPostData = await redTeamPost.json();
+    assert(
+      redTeamPostData.data.result !== 'BLOCKED' && redTeamPostData.data.simulated === true,
+      'POST /redteam returns a simulated, not-executed result',
+      `result: ${redTeamPostData.data.result}`
+    );
 
   } finally {
     await new Promise<void>((resolve) => server.close(() => resolve()));

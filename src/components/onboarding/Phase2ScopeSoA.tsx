@@ -236,7 +236,7 @@ export const Phase2ScopeSoA: React.FC<Props> = ({ onComplete, onBack }) => {
       <div className="p-6 rounded-2xl bg-white dark:bg-gradient-to-r dark:from-slate-800 dark:to-slate-900 border border-slate-200 dark:border-slate-700 shadow-xs">
         <div className="flex items-start justify-between">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400 px-2 py-0.5 rounded bg-sky-50 dark:bg-sky-950/80 border border-sky-200 dark:border-sky-800">
+            <span className="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400 px-2 py-0.5 rounded bg-sky-50 dark:bg-sky-950/80 border border-sky-200 dark:border-sky-800">
               Phase 2 of 4
             </span>
             <h2 className="text-xl font-bold text-slate-900 dark:text-white mt-2">Scope Definition & Statement of Applicability</h2>
@@ -302,7 +302,7 @@ export const Phase2ScopeSoA: React.FC<Props> = ({ onComplete, onBack }) => {
               placeholder="Detail the services, infrastructure platforms, locations, and data flows included..."
               className="w-full p-3 text-xs rounded-xl bg-slate-800/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-sky-500"
             />
-            <p className="text-[10px] text-slate-400">
+            <p className="text-xs text-slate-400">
               Defines the official reference point for all subsequent risk assessments, policies, and audits.
             </p>
           </div>
@@ -312,7 +312,7 @@ export const Phase2ScopeSoA: React.FC<Props> = ({ onComplete, onBack }) => {
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-xs font-bold text-slate-200">Explicit Scope Exclusions</h3>
-                <p className="text-[11px] text-slate-400">Any excluded standard control or operational facility must carry documented justification.</p>
+                <p className="text-xs text-slate-400">Any excluded standard control or operational facility must carry documented justification.</p>
               </div>
               <button
                 type="button"
@@ -369,7 +369,7 @@ export const Phase2ScopeSoA: React.FC<Props> = ({ onComplete, onBack }) => {
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-xs font-bold text-slate-200">Interested Parties & Regulatory Obligations</h3>
-                <p className="text-[11px] text-slate-400">Stakeholders whose requirements form mandatory compliance obligations.</p>
+                <p className="text-xs text-slate-400">Stakeholders whose requirements form mandatory compliance obligations.</p>
               </div>
               <button
                 type="button"
@@ -455,7 +455,7 @@ export const Phase2ScopeSoA: React.FC<Props> = ({ onComplete, onBack }) => {
               <div>
                 <h3 className="text-sm font-bold text-white flex items-center space-x-2">
                   <span>Departmental Scope & ISO Implementation Compliance</span>
-                  <span className="text-[11px] font-normal px-2 py-0.5 rounded-full bg-sky-950 text-sky-400 border border-sky-800">
+                  <span className="text-xs font-normal px-2 py-0.5 rounded-full bg-sky-950 text-sky-400 border border-sky-800">
                     ISO 27001 Clauses 4.3 & 5.3
                   </span>
                 </h3>
@@ -528,7 +528,7 @@ export const Phase2ScopeSoA: React.FC<Props> = ({ onComplete, onBack }) => {
                         key={cat}
                         type="button"
                         onClick={() => setDeptCategoryFilter(cat)}
-                        className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors whitespace-nowrap ${
+                        className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-colors whitespace-nowrap ${
                           deptCategoryFilter === cat
                             ? 'bg-sky-600 text-white'
                             : 'bg-slate-800 text-slate-400 hover:text-slate-200'
@@ -587,7 +587,7 @@ export const Phase2ScopeSoA: React.FC<Props> = ({ onComplete, onBack }) => {
                                 <span className={`w-2 h-2 rounded-full ${dept.isInScope ? 'bg-emerald-400' : 'bg-slate-600'}`} />
                                 <h4 className="text-xs font-bold text-white">{dept.name}</h4>
                               </div>
-                              <div className="flex items-center space-x-2 text-[10px] text-slate-400">
+                              <div className="flex items-center space-x-2 text-xs text-slate-400">
                                 <span className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-medium">
                                   {dept.category}
                                 </span>
@@ -599,7 +599,7 @@ export const Phase2ScopeSoA: React.FC<Props> = ({ onComplete, onBack }) => {
                             <button
                               type="button"
                               onClick={() => toggleDepartmentInScope(dept.id)}
-                              className={`px-2 py-0.5 rounded-full text-[10px] font-semibold transition-colors border ${
+                              className={`px-2 py-0.5 rounded-full text-xs font-semibold transition-colors border ${
                                 dept.isInScope
                                   ? 'bg-emerald-950 text-emerald-300 border-emerald-800'
                                   : 'bg-slate-800 text-slate-400 border-slate-700'
@@ -610,12 +610,12 @@ export const Phase2ScopeSoA: React.FC<Props> = ({ onComplete, onBack }) => {
                           </div>
 
                           {/* Owner & Boundary Preview */}
-                          <div className="space-y-1.5 text-[11px] text-slate-300 pt-1">
-                            <div className="flex items-center justify-between text-slate-400 text-[10px]">
+                          <div className="space-y-1.5 text-xs text-slate-300 pt-1">
+                            <div className="flex items-center justify-between text-slate-400 text-xs">
                               <span>Lead Owner:</span>
                               <span className="text-slate-200 font-medium truncate max-w-[150px]">{dept.leadOwner}</span>
                             </div>
-                            <p className="text-[11px] text-slate-400 line-clamp-2 italic bg-slate-950/40 p-2 rounded-lg border border-slate-800/60">
+                            <p className="text-xs text-slate-400 line-clamp-2 italic bg-slate-950/40 p-2 rounded-lg border border-slate-800/60">
                               "{dept.scopeBoundary || 'No scope boundary defined yet. Click below to configure.'}"
                             </p>
                           </div>
@@ -623,22 +623,22 @@ export const Phase2ScopeSoA: React.FC<Props> = ({ onComplete, onBack }) => {
                           {/* Stats Row */}
                           <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-800/80 text-center">
                             <div className="p-1.5 rounded-lg bg-slate-800/50">
-                              <div className="text-[10px] text-slate-400">Processes</div>
+                              <div className="text-xs text-slate-400">Processes</div>
                               <div className="text-xs font-bold text-sky-400">{dept.coreProcesses.length}</div>
                             </div>
                             <div className="p-1.5 rounded-lg bg-slate-800/50">
-                              <div className="text-[10px] text-slate-400">Systems</div>
+                              <div className="text-xs text-slate-400">Systems</div>
                               <div className="text-xs font-bold text-indigo-400">{dept.criticalAssetsAndSystems.length}</div>
                             </div>
                             <div className="p-1.5 rounded-lg bg-slate-800/50">
-                              <div className="text-[10px] text-slate-400">Policies</div>
+                              <div className="text-xs text-slate-400">Policies</div>
                               <div className="text-xs font-bold text-emerald-400">{compliantCount}/{totalReqs}</div>
                             </div>
                           </div>
 
                           {/* Compliance Bar */}
                           <div className="space-y-1 pt-1">
-                            <div className="flex items-center justify-between text-[10px] text-slate-400">
+                            <div className="flex items-center justify-between text-xs text-slate-400">
                               <span>ISO Compliance Rate</span>
                               <span className="font-semibold text-slate-200">{compRate}%</span>
                             </div>
@@ -800,13 +800,13 @@ export const Phase2ScopeSoA: React.FC<Props> = ({ onComplete, onBack }) => {
                     ? 'Statement of Applicability Baseline Locked'
                     : 'Statement of Applicability Pending Baseline Lock'}
                 </h4>
-                <p className="text-[11px] opacity-85 mt-0.5">
+                <p className="text-xs opacity-85 mt-0.5">
                   {currentTenant?.soaBaselineLocked
                     ? `Locked on ${new Date(currentTenant.soaBaselineTimestamp || '').toLocaleString()} by ${currentTenant.soaBaselineUser}`
                     : 'Review each control below, verify applicability and justification, then lock the baseline to enable document generation.'}
                 </p>
                 {currentTenant?.soaBaselineHash && (
-                  <div className="mt-1 flex items-center space-x-1 font-mono text-[10px] text-emerald-400">
+                  <div className="mt-1 flex items-center space-x-1 font-mono text-xs text-emerald-400">
                     <Hash className="w-3 h-3" />
                     <span>SHA-256: {currentTenant.soaBaselineHash}</span>
                   </div>
@@ -887,7 +887,7 @@ export const Phase2ScopeSoA: React.FC<Props> = ({ onComplete, onBack }) => {
                       {ctrl.controlCode}
                     </span>
                     <h4 className="text-xs font-bold text-white">{ctrl.title}</h4>
-                    <span className="text-[10px] px-1.5 py-0.2 rounded bg-slate-800 text-slate-400">
+                    <span className="text-xs px-1.5 py-0.2 rounded bg-slate-800 text-slate-400">
                       {ctrl.category}
                     </span>
                   </div>
@@ -921,12 +921,12 @@ export const Phase2ScopeSoA: React.FC<Props> = ({ onComplete, onBack }) => {
                   </div>
                 </div>
 
-                <p className="text-[11px] text-slate-300 mt-2 leading-relaxed">{ctrl.description}</p>
+                <p className="text-xs text-slate-300 mt-2 leading-relaxed">{ctrl.description}</p>
 
                 {/* Justification and Comments */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
                   <div>
-                    <label className="block text-[10px] font-semibold text-slate-400 mb-1">
+                    <label className="block text-xs font-semibold text-slate-400 mb-1">
                       Applicability Justification
                     </label>
                     <input
@@ -938,7 +938,7 @@ export const Phase2ScopeSoA: React.FC<Props> = ({ onComplete, onBack }) => {
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-semibold text-slate-400 mb-1">
+                    <label className="block text-xs font-semibold text-slate-400 mb-1">
                       Client Review Notes / Comments
                     </label>
                     <input

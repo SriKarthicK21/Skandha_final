@@ -178,7 +178,7 @@ export const PQCCryptoMigrationLedger: React.FC = () => {
                 <Lock className="w-3.5 h-3.5 text-emerald-400" />
                 MAS Post-Quantum Cryptography (PQC) Readiness
               </span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-rose-500/10 text-rose-400 border border-rose-500/30">
+              <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-rose-500/10 text-rose-400 border border-rose-500/30">
                 Q-DAY AGILITY MANDATE
               </span>
             </div>
@@ -193,7 +193,7 @@ export const PQCCryptoMigrationLedger: React.FC = () => {
 
           <div className="flex items-center gap-2 shrink-0">
             <div className="bg-slate-950/80 border border-emerald-500/30 rounded-xl p-3 text-right">
-              <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider block">
+              <span className="text-xs uppercase font-bold text-slate-400 tracking-wider block">
                 PQC Readiness Index
               </span>
               <div className="text-2xl font-bold font-mono text-emerald-300">
@@ -213,7 +213,7 @@ export const PQCCryptoMigrationLedger: React.FC = () => {
               <span className="text-rose-400 font-bold uppercase tracking-wider">Quantum Vulnerable</span>
               <span className="font-mono font-bold text-rose-300">{vulnerableCount} Assets</span>
             </div>
-            <p className="text-[11px] text-slate-400 mt-1">
+            <p className="text-xs text-slate-400 mt-1">
               RSA-2048 & ECDSA vulnerable to Shor's algorithm (Urgent Migration)
             </p>
           </div>
@@ -223,7 +223,7 @@ export const PQCCryptoMigrationLedger: React.FC = () => {
               <span className="text-amber-400 font-bold uppercase tracking-wider">Quantum Resilient</span>
               <span className="font-mono font-bold text-amber-300">{resilientCount} Assets</span>
             </div>
-            <p className="text-[11px] text-slate-400 mt-1">
+            <p className="text-xs text-slate-400 mt-1">
               AES-256 symmetric cipher suites resilient against Grover's algorithm
             </p>
           </div>
@@ -233,7 +233,7 @@ export const PQCCryptoMigrationLedger: React.FC = () => {
               <span className="text-emerald-400 font-bold uppercase tracking-wider">NIST PQC Standardized</span>
               <span className="font-mono font-bold text-emerald-300">{pqcReadyCount} Assets</span>
             </div>
-            <p className="text-[11px] text-slate-400 mt-1">
+            <p className="text-xs text-slate-400 mt-1">
               FIPS 203 (ML-KEM/Kyber) & FIPS 204 (ML-DSA/Dilithium) active
             </p>
           </div>
@@ -304,7 +304,7 @@ export const PQCCryptoMigrationLedger: React.FC = () => {
                     {asset.id}
                   </span>
                   <h3 className="text-sm font-bold text-white">{asset.assetName}</h3>
-                  <span className="text-[10px] px-2 py-0.5 rounded font-mono bg-slate-800 text-slate-300">
+                  <span className="text-xs px-2 py-0.5 rounded font-mono bg-slate-800 text-slate-300">
                     {asset.systemCategory.replace(/_/g, ' ')}
                   </span>
                 </div>
@@ -321,7 +321,7 @@ export const PQCCryptoMigrationLedger: React.FC = () => {
               {/* Badges & Upgrade Button */}
               <div className="flex items-center gap-3 shrink-0">
                 <div className="text-right">
-                  <span className="text-[10px] text-slate-400 uppercase tracking-wider block">HNDL Risk</span>
+                  <span className="text-xs text-slate-400 uppercase tracking-wider block">HNDL Risk</span>
                   <span
                     className={`text-xs font-bold font-mono px-2 py-0.5 rounded ${
                       asset.hndlExposureRisk === 'CRITICAL'

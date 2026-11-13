@@ -101,10 +101,10 @@ export const DepartmentScopeHub: React.FC<Props> = ({ initialTab = 'overview' })
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center space-x-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-sky-400 px-2.5 py-0.5 rounded-full bg-sky-950 border border-sky-800">
+              <span className="text-xs font-bold uppercase tracking-wider text-sky-400 px-2.5 py-0.5 rounded-full bg-sky-950 border border-sky-800">
                 ISO/IEC 27001:2022 • Clause 4.3 & 5.3 ISMS Scope
               </span>
-              <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+              <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
                 {inScopeDepts.length} of {totalDepts} Units in Scope
               </span>
             </div>
@@ -149,35 +149,35 @@ export const DepartmentScopeHub: React.FC<Props> = ({ initialTab = 'overview' })
         {/* KPI Row */}
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-2">
           <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-1">
-            <span className="text-[10px] uppercase font-bold text-slate-400">In-Scope Units</span>
+            <span className="text-xs uppercase font-bold text-slate-400">In-Scope Units</span>
             <div className="text-xl font-bold text-white">
               {inScopeDepts.length} <span className="text-xs font-normal text-slate-500">/ {totalDepts}</span>
             </div>
-            <span className="text-[10px] text-emerald-400">100% boundary defined</span>
+            <span className="text-xs text-emerald-400">100% boundary defined</span>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-1">
-            <span className="text-[10px] uppercase font-bold text-slate-400">Staff Covered</span>
+            <span className="text-xs uppercase font-bold text-slate-400">Staff Covered</span>
             <div className="text-xl font-bold text-sky-400">{totalHeadcountInScope}</div>
-            <span className="text-[10px] text-slate-400">Clause 7.2 Personnel</span>
+            <span className="text-xs text-slate-400">Clause 7.2 Personnel</span>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-1">
-            <span className="text-[10px] uppercase font-bold text-slate-400">Critical Systems</span>
+            <span className="text-xs uppercase font-bold text-slate-400">Critical Systems</span>
             <div className="text-xl font-bold text-indigo-400">{totalAssetsCount}</div>
-            <span className="text-[10px] text-slate-400">VPC, DB, SSO, Repos</span>
+            <span className="text-xs text-slate-400">VPC, DB, SSO, Repos</span>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-1">
-            <span className="text-[10px] uppercase font-bold text-slate-400">Policy Compliance</span>
+            <span className="text-xs uppercase font-bold text-slate-400">Policy Compliance</span>
             <div className="text-xl font-bold text-emerald-400">{compliancePercentage}%</div>
-            <span className="text-[10px] text-slate-400">{compliantPolicies} of {allPolicyReqs.length} Approved</span>
+            <span className="text-xs text-slate-400">{compliantPolicies} of {allPolicyReqs.length} Approved</span>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-1 col-span-2 sm:col-span-1">
-            <span className="text-[10px] uppercase font-bold text-slate-400">Actionable Gaps</span>
+            <span className="text-xs uppercase font-bold text-slate-400">Actionable Gaps</span>
             <div className="text-xl font-bold text-rose-400">{gapPolicies}</div>
-            <span className="text-[10px] text-slate-400">{inReviewPolicies} SOPs in review</span>
+            <span className="text-xs text-slate-400">{inReviewPolicies} SOPs in review</span>
           </div>
         </div>
       </div>
@@ -337,7 +337,7 @@ export const DepartmentScopeHub: React.FC<Props> = ({ initialTab = 'overview' })
                     {/* Top Row: Category & In-Scope Toggle */}
                     <div className="flex items-start justify-between">
                       <div className="space-y-1">
-                        <span className="text-[10px] font-mono uppercase font-bold text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800">
+                        <span className="text-xs font-mono uppercase font-bold text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800">
                           {dept.category}
                         </span>
                         <h3 className="text-base font-bold text-white">{dept.name}</h3>
@@ -349,7 +349,7 @@ export const DepartmentScopeHub: React.FC<Props> = ({ initialTab = 'overview' })
                       <div className="flex items-center space-x-1.5">
                         <button
                           onClick={() => toggleDepartmentInScope(dept.id)}
-                          className={`px-2.5 py-1 rounded-full text-[10px] font-bold border transition flex items-center space-x-1 cursor-pointer ${
+                          className={`px-2.5 py-1 rounded-full text-xs font-bold border transition flex items-center space-x-1 cursor-pointer ${
                             dept.isInScope
                               ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/30'
                               : 'bg-slate-800 text-slate-400 border-slate-700 hover:bg-slate-700'
@@ -370,17 +370,17 @@ export const DepartmentScopeHub: React.FC<Props> = ({ initialTab = 'overview' })
                     {/* Core Processes */}
                     {dept.coreProcesses && dept.coreProcesses.length > 0 && (
                       <div className="space-y-1">
-                        <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                        <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">
                           Core Operational Processes (Clause 8.1)
                         </div>
                         <div className="flex flex-wrap gap-1">
                           {dept.coreProcesses.slice(0, 3).map((proc, i) => (
-                            <span key={i} className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700/80 truncate max-w-[200px]">
+                            <span key={i} className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700/80 truncate max-w-[200px]">
                               {proc}
                             </span>
                           ))}
                           {dept.coreProcesses.length > 3 && (
-                            <span className="text-[10px] px-1.5 py-0.5 text-slate-400 font-semibold">
+                            <span className="text-xs px-1.5 py-0.5 text-slate-400 font-semibold">
                               +{dept.coreProcesses.length - 3} more
                             </span>
                           )}
@@ -391,17 +391,17 @@ export const DepartmentScopeHub: React.FC<Props> = ({ initialTab = 'overview' })
                     {/* Critical Systems & Assets */}
                     {dept.criticalAssetsAndSystems && dept.criticalAssetsAndSystems.length > 0 && (
                       <div className="space-y-1">
-                        <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                        <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">
                           Critical Assets & Systems (Annex A.5.9)
                         </div>
                         <div className="flex flex-wrap gap-1">
                           {dept.criticalAssetsAndSystems.slice(0, 3).map((ast, i) => (
-                            <span key={i} className="text-[10px] px-2 py-0.5 rounded bg-emerald-950/40 text-emerald-300 border border-emerald-800/60 truncate max-w-[180px]">
+                            <span key={i} className="text-xs px-2 py-0.5 rounded bg-emerald-950/40 text-emerald-300 border border-emerald-800/60 truncate max-w-[180px]">
                               {ast}
                             </span>
                           ))}
                           {dept.criticalAssetsAndSystems.length > 3 && (
-                            <span className="text-[10px] px-1.5 py-0.5 text-slate-400 font-semibold">
+                            <span className="text-xs px-1.5 py-0.5 text-slate-400 font-semibold">
                               +{dept.criticalAssetsAndSystems.length - 3} more
                             </span>
                           )}
@@ -411,11 +411,11 @@ export const DepartmentScopeHub: React.FC<Props> = ({ initialTab = 'overview' })
 
                     {/* Policy Implementation Compliance Progress Bar */}
                     <div className="space-y-1.5 pt-1">
-                      <div className="flex items-center justify-between text-[11px]">
+                      <div className="flex items-center justify-between text-xs">
                         <span className="text-slate-400 font-medium">ISO Policy Implementation</span>
                         <div className="flex items-center space-x-2">
                           <span className="font-bold text-emerald-400">{rate}% Compliant</span>
-                          <span className="text-slate-500 text-[10px]">({compliant}/{reqs.length})</span>
+                          <span className="text-slate-500 text-xs">({compliant}/{reqs.length})</span>
                         </div>
                       </div>
                       <div className="h-1.5 w-full bg-slate-950 rounded-full overflow-hidden flex border border-slate-800">
@@ -424,7 +424,7 @@ export const DepartmentScopeHub: React.FC<Props> = ({ initialTab = 'overview' })
                         <div style={{ width: `${(gaps / (reqs.length || 1)) * 100}%` }} className="bg-rose-500 h-full" />
                       </div>
                       {gaps > 0 && (
-                        <div className="text-[10px] text-rose-400 flex items-center space-x-1">
+                        <div className="text-xs text-rose-400 flex items-center space-x-1">
                           <AlertTriangle className="w-3 h-3" />
                           <span>{gaps} mandatory policy/SOP gap(s) require creation</span>
                         </div>
@@ -434,7 +434,7 @@ export const DepartmentScopeHub: React.FC<Props> = ({ initialTab = 'overview' })
 
                   {/* Card Bottom Actions */}
                   <div className="pt-3 border-t border-slate-800 flex items-center justify-between">
-                    <div className="text-[11px] text-slate-400">
+                    <div className="text-xs text-slate-400">
                       Readiness: <strong className="text-sky-400">{dept.readinessScore || 85}%</strong> (CMMI L{dept.maturityLevel || 4})
                     </div>
 
@@ -527,7 +527,7 @@ export const DepartmentScopeHub: React.FC<Props> = ({ initialTab = 'overview' })
 
           <div className="space-y-4">
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-              <span className="text-[10px] font-mono uppercase font-bold text-sky-400">Formal Scope Definition</span>
+              <span className="text-xs font-mono uppercase font-bold text-sky-400">Formal Scope Definition</span>
               <p className="text-xs text-slate-200 leading-relaxed italic">
                 &quot;{currentTenant?.businessScope?.statement || 'The Information Security Management System (ISMS) applies to the design, development, cloud infrastructure operations, customer support, and continuous maintenance of our SaaS platform hosted across AWS/GCP regions, encompassing all employees and contracted staff.'}&quot;
               </p>
@@ -545,9 +545,9 @@ export const DepartmentScopeHub: React.FC<Props> = ({ initialTab = 'overview' })
                     <div key={d.id} className="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-xs flex items-center justify-between">
                       <div>
                         <div className="font-bold text-white">{d.name}</div>
-                        <div className="text-[10px] text-slate-400">{d.leadOwner} • {d.headcount} staff</div>
+                        <div className="text-xs text-slate-400">{d.leadOwner} • {d.headcount} staff</div>
                       </div>
-                      <span className="text-[10px] font-bold text-emerald-400 px-2 py-0.5 rounded bg-emerald-950 border border-emerald-800">
+                      <span className="text-xs font-bold text-emerald-400 px-2 py-0.5 rounded bg-emerald-950 border border-emerald-800">
                         In Scope
                       </span>
                     </div>
@@ -565,9 +565,9 @@ export const DepartmentScopeHub: React.FC<Props> = ({ initialTab = 'overview' })
                     <div key={d.id} className="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-xs flex items-center justify-between">
                       <div>
                         <div className="font-bold text-slate-300">{d.name}</div>
-                        <div className="text-[10px] text-slate-500">Excluded: Non-technical corporate entity</div>
+                        <div className="text-xs text-slate-500">Excluded: Non-technical corporate entity</div>
                       </div>
-                      <span className="text-[10px] font-bold text-slate-400 px-2 py-0.5 rounded bg-slate-800 border border-slate-700">
+                      <span className="text-xs font-bold text-slate-400 px-2 py-0.5 rounded bg-slate-800 border border-slate-700">
                         Excluded
                       </span>
                     </div>

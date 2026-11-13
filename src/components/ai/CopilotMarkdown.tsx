@@ -55,7 +55,7 @@ export const CopilotMarkdown: React.FC<CopilotMarkdownProps> = ({ content, onNav
 
         elements.push(
           <div key={`table-${i}`} className="my-2.5 overflow-x-auto rounded-lg border border-slate-700/80 bg-slate-950/60">
-            <table className="w-full text-left text-[11px] border-collapse">
+            <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-slate-900/90 border-b border-slate-700/80">
                   {headers.map((h, hIdx) => (
@@ -108,7 +108,7 @@ export const CopilotMarkdown: React.FC<CopilotMarkdownProps> = ({ content, onNav
     // 3. Blockquote
     if (line.startsWith('> ')) {
       elements.push(
-        <div key={`quote-${i}`} className="my-1.5 pl-3 border-l-2 border-indigo-400 text-[11px] italic text-indigo-200/90 bg-indigo-950/20 py-1 rounded-r">
+        <div key={`quote-${i}`} className="my-1.5 pl-3 border-l-2 border-indigo-400 text-xs italic text-indigo-200/90 bg-indigo-950/20 py-1 rounded-r">
           {formatInlineText(line.replace(/^>\s+/, ''), onNavigateModule)}
         </div>
       );
@@ -121,7 +121,7 @@ export const CopilotMarkdown: React.FC<CopilotMarkdownProps> = ({ content, onNav
       const bulletContent = line.trim().replace(/^[-*]\s+/, '');
       elements.push(
         <div key={`li-${i}`} className="flex items-start space-x-2 my-1 text-xs">
-          <span className="text-indigo-400 font-bold shrink-0 mt-0.5 text-[10px]">◇</span>
+          <span className="text-indigo-400 font-bold shrink-0 mt-0.5 text-xs">◇</span>
           <span className="text-slate-200 leading-relaxed flex-1">
             {formatInlineText(bulletContent, onNavigateModule)}
           </span>
@@ -138,7 +138,7 @@ export const CopilotMarkdown: React.FC<CopilotMarkdownProps> = ({ content, onNav
       const rest = numberedMatch[2];
       elements.push(
         <div key={`ol-${i}`} className="flex items-start space-x-2 my-1 text-xs">
-          <span className="shrink-0 text-[10px] font-mono font-bold text-sky-400 bg-sky-950/80 border border-sky-800/60 rounded px-1.5 py-0.2 mt-0.5">
+          <span className="shrink-0 text-xs font-mono font-bold text-sky-400 bg-sky-950/80 border border-sky-800/60 rounded px-1.5 py-0.2 mt-0.5">
             {num}
           </span>
           <span className="text-slate-200 leading-relaxed flex-1">
@@ -189,7 +189,7 @@ function formatInlineText(text: string, onNavigateModule?: (moduleId: string) =>
       return (
         <code
           key={idx}
-          className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-indigo-950/90 text-indigo-300 border border-indigo-700/40"
+          className="font-mono text-xs px-1.5 py-0.5 rounded bg-indigo-950/90 text-indigo-300 border border-indigo-700/40"
         >
           {code}
         </code>
@@ -223,7 +223,7 @@ function highlightControlRefs(text: string, onNavigateModule?: (moduleId: string
       return (
         <span
           key={pIdx}
-          className="inline-flex items-center space-x-1 font-mono text-[10px] font-bold px-1.5 py-0.2 rounded bg-indigo-950/80 text-sky-300 border border-indigo-800/60 cursor-pointer hover:border-sky-400 hover:text-white transition"
+          className="inline-flex items-center space-x-1 font-mono text-xs font-bold px-1.5 py-0.2 rounded bg-indigo-950/80 text-sky-300 border border-indigo-800/60 cursor-pointer hover:border-sky-400 hover:text-white transition"
           title={`Click to view ISO 27001 Control ${part}`}
           onClick={() => onNavigateModule?.('requirements')}
         >
@@ -235,7 +235,7 @@ function highlightControlRefs(text: string, onNavigateModule?: (moduleId: string
       return (
         <span
           key={pIdx}
-          className="font-semibold text-indigo-300 font-mono text-[11px]"
+          className="font-semibold text-indigo-300 font-mono text-xs"
         >
           {part}
         </span>

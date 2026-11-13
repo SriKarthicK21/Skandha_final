@@ -115,13 +115,13 @@ export const SamplingRationaleModal: React.FC<SamplingRationaleModalProps> = ({
             </div>
             <div>
               <div className="flex items-center space-x-2 flex-wrap gap-y-1">
-                <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-indigo-300 border border-slate-700">
+                <span className="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-indigo-300 border border-slate-700">
                   {data.documentId}
                 </span>
-                <span className={`text-[11px] font-bold px-2 py-0.5 rounded border ${riskBadgeColor}`}>
+                <span className={`text-xs font-bold px-2 py-0.5 rounded border ${riskBadgeColor}`}>
                   {data.riskAssessment.overallRiskScore}/100 • {data.riskAssessment.riskTier} RISK
                 </span>
-                <span className="text-[11px] font-mono text-slate-400">
+                <span className="text-xs font-mono text-slate-400">
                   ISO 19011:2018 §B.3
                 </span>
               </div>
@@ -230,41 +230,41 @@ export const SamplingRationaleModal: React.FC<SamplingRationaleModalProps> = ({
               {/* Context Meta Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
-                  <span className="text-[11px] text-slate-400">Target Control</span>
+                  <span className="text-xs text-slate-400">Target Control</span>
                   <div className="text-sm font-bold text-white mt-0.5">
                     {data.targetControl.code}
                   </div>
-                  <span className="text-[10px] text-slate-500 block truncate">
+                  <span className="text-xs text-slate-500 block truncate">
                     {data.targetControl.name}
                   </span>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
-                  <span className="text-[11px] text-slate-400">Total Population (N)</span>
+                  <span className="text-xs text-slate-400">Total Population (N)</span>
                   <div className="text-sm font-bold text-white font-mono mt-0.5">
                     {data.population.populationSize} items
                   </div>
-                  <span className="text-[10px] text-indigo-400 block">
+                  <span className="text-xs text-indigo-400 block">
                     {data.population.artifactType}
                   </span>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
-                  <span className="text-[11px] text-slate-400">Sample Drawn (n)</span>
+                  <span className="text-xs text-slate-400">Sample Drawn (n)</span>
                   <div className="text-sm font-bold text-emerald-400 font-mono mt-0.5">
                     {data.statisticalParameters.calculatedSampleSize} items ({data.statisticalParameters.sampleFractionPercentage.toFixed(1)}%)
                   </div>
-                  <span className="text-[10px] text-slate-500 block">
+                  <span className="text-xs text-slate-500 block">
                     {data.statisticalParameters.confidenceLevel}% Conf. / ±{data.statisticalParameters.marginOfError}% Error
                   </span>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
-                  <span className="text-[11px] text-slate-400">Control Audit Verdict</span>
+                  <span className="text-xs text-slate-400">Control Audit Verdict</span>
                   <div className="text-sm font-bold text-indigo-400 font-mono mt-0.5">
                     {data.fieldworkResults.auditVerdict}
                   </div>
-                  <span className="text-[10px] text-slate-500 block">
+                  <span className="text-xs text-slate-500 block">
                     {data.fieldworkResults.passedCount} Pass / {data.fieldworkResults.failedCount} Fail
                   </span>
                 </div>
@@ -292,31 +292,31 @@ export const SamplingRationaleModal: React.FC<SamplingRationaleModalProps> = ({
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                   <div className="p-2.5 rounded bg-slate-900 border border-slate-800">
-                    <span className="text-slate-400 block text-[11px]">Observed Sample Error Rate</span>
+                    <span className="text-slate-400 block text-xs">Observed Sample Error Rate</span>
                     <span className="text-lg font-bold font-mono text-white mt-1 block">
                       {data.fieldworkResults.sampleErrorRatePct.toFixed(1)}%
                     </span>
-                    <span className="text-[10px] text-slate-500">
+                    <span className="text-xs text-slate-500">
                       Tolerable ceiling: {data.fieldworkResults.tolerableErrorRatePct}%
                     </span>
                   </div>
 
                   <div className="p-2.5 rounded bg-slate-900 border border-slate-800">
-                    <span className="text-slate-400 block text-[11px]">Estimated Upper Error Limit (UEL)</span>
+                    <span className="text-slate-400 block text-xs">Estimated Upper Error Limit (UEL)</span>
                     <span className="text-lg font-bold font-mono text-indigo-400 mt-1 block">
                       {data.fieldworkResults.upperErrorLimitEstimatePct.toFixed(1)}%
                     </span>
-                    <span className="text-[10px] text-slate-500">
+                    <span className="text-xs text-slate-500">
                       At {data.statisticalParameters.confidenceLevel}% confidence boundary
                     </span>
                   </div>
 
                   <div className="p-2.5 rounded bg-slate-900 border border-slate-800">
-                    <span className="text-slate-400 block text-[11px]">Tamper-Evident SHA-256 Seal</span>
-                    <span className="text-[11px] font-mono text-emerald-400 mt-1 block truncate">
+                    <span className="text-slate-400 block text-xs">Tamper-Evident SHA-256 Seal</span>
+                    <span className="text-xs font-mono text-emerald-400 mt-1 block truncate">
                       {data.sha256IntegritySeal}
                     </span>
-                    <span className="text-[10px] text-slate-500">
+                    <span className="text-xs text-slate-500">
                       Immutable working paper hash
                     </span>
                   </div>
@@ -375,7 +375,7 @@ export const SamplingRationaleModal: React.FC<SamplingRationaleModalProps> = ({
                       <tr key={f.id} className="hover:bg-slate-950/40 transition">
                         <td className="py-3 px-4">
                           <div className="font-bold text-white">{f.name}</div>
-                          <div className="text-[11px] text-slate-400">{f.description}</div>
+                          <div className="text-xs text-slate-400">{f.description}</div>
                         </td>
                         <td className="py-3 px-3 font-mono font-semibold text-slate-300">
                           {(f.weight * 100).toFixed(0)}%
@@ -442,7 +442,7 @@ export const SamplingRationaleModal: React.FC<SamplingRationaleModalProps> = ({
                     <p className="text-slate-300 leading-relaxed">
                       {data.samplingRiskAnalysis.betaRiskDescription}
                     </p>
-                    <span className="text-[11px] text-slate-400 block pt-1">
+                    <span className="text-xs text-slate-400 block pt-1">
                       Acceptable Beta Ceiling: <strong>{data.samplingRiskAnalysis.acceptableBetaRiskLevel}</strong>
                     </span>
                   </div>
@@ -487,7 +487,7 @@ export const SamplingRationaleModal: React.FC<SamplingRationaleModalProps> = ({
             <div className="space-y-4">
               <div className="flex items-center justify-between text-xs text-slate-400">
                 <span>Working Paper Ledger: <strong>{data.samples.length} Samples</strong></span>
-                <span className="font-mono text-[11px]">Audit Subject: {data.population.artifactType}</span>
+                <span className="font-mono text-xs">Audit Subject: {data.population.artifactType}</span>
               </div>
 
               <div className="border border-slate-800 rounded-xl overflow-hidden">
@@ -509,7 +509,7 @@ export const SamplingRationaleModal: React.FC<SamplingRationaleModalProps> = ({
                         <td className="py-2.5 px-3 font-mono font-semibold text-indigo-300">{s.itemRef}</td>
                         <td className="py-2.5 px-3 text-slate-300">{s.department}</td>
                         <td className="py-2.5 px-3">
-                          <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                          <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                             s.riskTier === 'High' ? 'bg-rose-950 text-rose-300 border border-rose-800' :
                             s.riskTier === 'Medium' ? 'bg-amber-950 text-amber-300 border border-amber-800' :
                             'bg-slate-900 text-slate-400 border border-slate-800'
@@ -518,7 +518,7 @@ export const SamplingRationaleModal: React.FC<SamplingRationaleModalProps> = ({
                           </span>
                         </td>
                         <td className="py-2.5 px-3">
-                          <span className={`px-2 py-0.5 rounded text-[10px] font-bold border ${
+                          <span className={`px-2 py-0.5 rounded text-xs font-bold border ${
                             s.status === 'Pass' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' :
                             s.status === 'Fail' ? 'bg-rose-500/20 text-rose-300 border-rose-500/30' :
                             'bg-amber-500/20 text-amber-300 border-amber-500/30'

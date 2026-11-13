@@ -35,7 +35,7 @@ export const TprmMethodologyStudio: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div className="flex items-center space-x-2 mb-1.5">
-              <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded border bg-sky-500/15 text-sky-400 border-sky-500/30">
+              <span className="text-xs uppercase font-bold tracking-wider px-2 py-0.5 rounded border bg-sky-500/15 text-sky-400 border-sky-500/30">
                 Transparent & Versioned Risk Science
               </span>
               <span className="text-xs text-slate-400 font-mono">
@@ -83,7 +83,7 @@ export const TprmMethodologyStudio: React.FC = () => {
               >
                 <div>
                   <span className="font-bold text-slate-900 dark:text-white">{cat.replace(/_/g, ' ')}</span>
-                  <span className="text-[10px] text-slate-400 block">Category factor contribution</span>
+                  <span className="text-xs text-slate-400 block">Category factor contribution</span>
                 </div>
                 <div className="flex items-center space-x-2">
                   <div className="w-24 h-2 rounded-full bg-slate-700 overflow-hidden">
@@ -111,10 +111,10 @@ export const TprmMethodologyStudio: React.FC = () => {
                 5x5 Risk Matrix & Severity Bands
               </h3>
             </div>
-            <span className="text-[11px] font-mono text-slate-400">Likelihood &times; Impact</span>
+            <span className="text-xs font-mono text-slate-400">Likelihood &times; Impact</span>
           </div>
 
-          <div className="grid grid-cols-5 gap-1.5 p-3 rounded-xl bg-slate-950 border border-slate-800 text-center text-[10px] font-mono font-bold">
+          <div className="grid grid-cols-5 gap-1.5 p-3 rounded-xl bg-slate-950 border border-slate-800 text-center text-xs font-mono font-bold">
             {[5, 4, 3, 2, 1].map(l =>
               [1, 2, 3, 4, 5].map(i => {
                 const score = l * i;
@@ -135,7 +135,7 @@ export const TprmMethodologyStudio: React.FC = () => {
                     }`}
                   >
                     <div>{score}</div>
-                    <span className="text-[8px] opacity-75 font-normal">L{l}&bull;I{i}</span>
+                    <span className="text-xs opacity-75 font-normal">L{l}&bull;I{i}</span>
                   </div>
                 );
               })
@@ -144,7 +144,7 @@ export const TprmMethodologyStudio: React.FC = () => {
 
           <div className="p-3 rounded-xl border border-sky-500/30 bg-sky-500/10 text-xs space-y-1">
             <div className="font-bold text-sky-300">Appetite Policy Rule:</div>
-            <p className="text-slate-300 leading-relaxed text-[11px]">
+            <p className="text-slate-300 leading-relaxed text-xs">
               {activeMethodology.appetitePolicy}
             </p>
           </div>

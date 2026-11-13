@@ -18,7 +18,7 @@ export const AIActivityIndicator: React.FC<AIActivityIndicatorProps> = ({
   const shouldReduceMotion = useReducedMotion();
 
   const sizeDimensions = {
-    sm: { box: 'w-6 h-6', icon: 'w-3.5 h-3.5', text: 'text-[11px]' },
+    sm: { box: 'w-6 h-6', icon: 'w-3.5 h-3.5', text: 'text-xs' },
     md: { box: 'w-8 h-8', icon: 'w-4 h-4', text: 'text-xs' },
     lg: { box: 'w-10 h-10', icon: 'w-5 h-5', text: 'text-sm' },
   }[size];

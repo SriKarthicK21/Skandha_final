@@ -88,7 +88,7 @@ export const ComplianceMaturityProgressChartsPanel: React.FC<ComplianceMaturityP
             <h3 className="text-sm sm:text-base font-bold text-white tracking-tight">
               Maturity Progress Trajectory & Velocity Trends
             </h3>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+            <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
               6-Month Audited Cohort
             </span>
           </div>
@@ -129,7 +129,7 @@ export const ComplianceMaturityProgressChartsPanel: React.FC<ComplianceMaturityP
               <Calendar className="w-3.5 h-3.5 text-sky-400" />
               6-Month Multi-Framework Trajectory
             </span>
-            <div className="flex items-center space-x-3 text-[11px] font-mono">
+            <div className="flex items-center space-x-3 text-xs font-mono">
               <span className="text-emerald-400 flex items-center gap-1">
                 <span className="w-2 h-2 rounded-full bg-emerald-400" />
                 ISO 27001
@@ -213,21 +213,21 @@ export const ComplianceMaturityProgressChartsPanel: React.FC<ComplianceMaturityP
 
           <div className="grid grid-cols-3 gap-2 text-center text-xs">
             <div className="p-2.5 rounded-xl bg-[var(--skanda-bg-primary)] border border-[var(--skanda-border)] shadow-xs transition-all duration-300 ease-out transform hover:scale-[1.02] hover:-translate-y-0.5 hover:shadow-lg hover:shadow-slate-300/30 dark:hover:shadow-black/60 hover:border-slate-400 dark:hover:border-slate-600 cursor-default">
-              <span className="text-[10px] text-slate-400 block">6-Mo Growth Velocity</span>
+              <span className="text-xs text-slate-400 block">6-Mo Growth Velocity</span>
               <div className="flex items-center justify-center gap-1.5 mt-0.5">
                 <span className="text-sm font-bold text-emerald-400 font-mono">93.0%</span>
                 <TrendIndicator delta={16.7} size="xs" variant="pill" />
               </div>
             </div>
             <div className="p-2.5 rounded-xl bg-[var(--skanda-bg-primary)] border border-[var(--skanda-border)] shadow-xs transition-all duration-300 ease-out transform hover:scale-[1.02] hover:-translate-y-0.5 hover:shadow-lg hover:shadow-slate-300/30 dark:hover:shadow-black/60 hover:border-slate-400 dark:hover:border-slate-600 cursor-default">
-              <span className="text-[10px] text-slate-400 block">Evidence Verification</span>
+              <span className="text-xs text-slate-400 block">Evidence Verification</span>
               <div className="flex items-center justify-center gap-1.5 mt-0.5">
                 <span className="text-sm font-bold text-sky-400 font-mono">96%</span>
                 <TrendIndicator delta={2.4} size="xs" variant="pill" />
               </div>
             </div>
             <div className="p-2.5 rounded-xl bg-[var(--skanda-bg-primary)] border border-[var(--skanda-border)] shadow-xs transition-all duration-300 ease-out transform hover:scale-[1.02] hover:-translate-y-0.5 hover:shadow-lg hover:shadow-slate-300/30 dark:hover:shadow-black/60 hover:border-slate-400 dark:hover:border-slate-600 cursor-default">
-              <span className="text-[10px] text-slate-400 block">Open CAPAs / Gaps</span>
+              <span className="text-xs text-slate-400 block">Open CAPAs / Gaps</span>
               <div className="flex items-center justify-center gap-1.5 mt-0.5">
                 <span className="text-sm font-bold text-amber-400 font-mono">1 Active</span>
                 <TrendIndicator delta={-2.0} size="xs" variant="pill" label="closed" />
@@ -243,7 +243,7 @@ export const ComplianceMaturityProgressChartsPanel: React.FC<ComplianceMaturityP
               <Target className="w-3.5 h-3.5 text-emerald-400" />
               Dimension Progress vs 85% Benchmark
             </span>
-            <span className="text-[10px] text-slate-400 font-mono">Target: 85%</span>
+            <span className="text-xs text-slate-400 font-mono">Target: 85%</span>
           </div>
 
           <div className="p-3.5 rounded-xl bg-[var(--skanda-bg-primary)] border border-[var(--skanda-border)] space-y-3.5 max-h-[345px] overflow-y-auto">
@@ -260,7 +260,7 @@ export const ComplianceMaturityProgressChartsPanel: React.FC<ComplianceMaturityP
                       </span>
                     </div>
 
-                    <div className="flex items-center space-x-2 font-mono text-[11px]">
+                    <div className="flex items-center space-x-2 font-mono text-xs">
                       <span className="text-emerald-400">{dim.iso27001Score}%</span>
                       <span className="text-slate-500">/</span>
                       <span className="text-purple-400">{dim.iso42001Score}%</span>

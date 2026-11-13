@@ -107,7 +107,7 @@ export const DPDPProcessorDpaModule: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blue-950 text-blue-300 border border-blue-800 flex items-center gap-1">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-950 text-blue-300 border border-blue-800 flex items-center gap-1">
                 <Server className="w-3 h-3 text-blue-400" />
                 Section 8(1) & 8(2) DPDP Act
               </span>
@@ -135,27 +135,27 @@ export const DPDPProcessorDpaModule: React.FC = () => {
         {/* Oversight Metrics */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
           <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
-            <span className="text-[10px] font-bold uppercase text-slate-400 tracking-wider">Active Data Processors</span>
+            <span className="text-xs font-bold uppercase text-slate-400 tracking-wider">Active Data Processors</span>
             <div className="text-2xl font-bold text-white mt-1">{processors.length}</div>
-            <span className="text-[10px] text-slate-500">Contracted Vendors</span>
+            <span className="text-xs text-slate-500">Contracted Vendors</span>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
-            <span className="text-[10px] font-bold uppercase text-emerald-400 tracking-wider">Executed DPAs</span>
+            <span className="text-xs font-bold uppercase text-emerald-400 tracking-wider">Executed DPAs</span>
             <div className="text-2xl font-bold text-emerald-400 mt-1">{activeDpaCount} / {processors.length}</div>
-            <span className="text-[10px] text-emerald-500/80">100% Contracted</span>
+            <span className="text-xs text-emerald-500/80">100% Contracted</span>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
-            <span className="text-[10px] font-bold uppercase text-indigo-400 tracking-wider">2-Hour Breach Escalation SLA</span>
+            <span className="text-xs font-bold uppercase text-indigo-400 tracking-wider">2-Hour Breach Escalation SLA</span>
             <div className="text-2xl font-bold text-indigo-400 mt-1">{compliantSlaCount} / {processors.length}</div>
-            <span className="text-[10px] text-indigo-400/80">Meets CERT-In / DPBI SLA</span>
+            <span className="text-xs text-indigo-400/80">Meets CERT-In / DPBI SLA</span>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
-            <span className="text-[10px] font-bold uppercase text-amber-400 tracking-wider">Avg Due Diligence Score</span>
+            <span className="text-xs font-bold uppercase text-amber-400 tracking-wider">Avg Due Diligence Score</span>
             <div className="text-2xl font-bold text-amber-400 mt-1">{avgDueDiligence}%</div>
-            <span className="text-[10px] text-amber-500/80">Audit Readiness</span>
+            <span className="text-xs text-amber-500/80">Audit Readiness</span>
           </div>
         </div>
       </div>
@@ -194,7 +194,7 @@ export const DPDPProcessorDpaModule: React.FC = () => {
       <div className="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden shadow-xl">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs text-slate-300">
-            <thead className="bg-slate-950/80 text-slate-400 uppercase tracking-wider text-[10px] border-b border-slate-800">
+            <thead className="bg-slate-950/80 text-slate-400 uppercase tracking-wider text-xs border-b border-slate-800">
               <tr>
                 <th className="p-3.5 font-bold">Data Processor</th>
                 <th className="p-3.5 font-bold">Category & Jurisdiction</th>
@@ -213,31 +213,31 @@ export const DPDPProcessorDpaModule: React.FC = () => {
                       <Building2 className="w-3.5 h-3.5 text-blue-400 shrink-0" />
                       <span>{p.companyName}</span>
                     </div>
-                    <div className="font-mono text-[10px] text-slate-400 mt-0.5">{p.processorCode}</div>
-                    <div className="text-[10px] text-slate-500">{p.contactEmail}</div>
+                    <div className="font-mono text-xs text-slate-400 mt-0.5">{p.processorCode}</div>
+                    <div className="text-xs text-slate-500">{p.contactEmail}</div>
                   </td>
 
                   <td className="p-3.5">
-                    <span className="px-2 py-0.5 rounded bg-blue-950/60 text-blue-300 font-semibold text-[10px] border border-blue-900/60">
+                    <span className="px-2 py-0.5 rounded bg-blue-950/60 text-blue-300 font-semibold text-xs border border-blue-900/60">
                       {p.serviceCategory}
                     </span>
-                    <div className="text-[10px] text-slate-400 mt-1">{p.registeredJurisdiction}</div>
+                    <div className="text-xs text-slate-400 mt-1">{p.registeredJurisdiction}</div>
                   </td>
 
                   <td className="p-3.5">
                     <div className="flex items-center space-x-1.5">
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-800 flex items-center gap-1">
+                      <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-950 text-emerald-300 border border-emerald-800 flex items-center gap-1">
                         <CheckCircle2 className="w-3 h-3 text-emerald-400" />
                         Active Contract
                       </span>
                     </div>
-                    <div className="text-[10px] text-slate-400 font-mono mt-1">{p.dpaDocumentRef}</div>
-                    <div className="text-[10px] text-slate-500">Valid until: {p.dpaValidUntil}</div>
+                    <div className="text-xs text-slate-400 font-mono mt-1">{p.dpaDocumentRef}</div>
+                    <div className="text-xs text-slate-500">Valid until: {p.dpaValidUntil}</div>
                   </td>
 
                   <td className="p-3.5">
                     <div className="font-medium text-white">{p.subprocessorsCount} Authorized</div>
-                    <div className="text-[10px] text-emerald-400 flex items-center gap-1 mt-0.5">
+                    <div className="text-xs text-emerald-400 flex items-center gap-1 mt-0.5">
                       <CheckCircle2 className="w-3 h-3" />
                       Prior Consent Clause
                     </div>
@@ -250,13 +250,13 @@ export const DPDPProcessorDpaModule: React.FC = () => {
                         {p.breachEscalationSlaHours} Hours Max
                       </span>
                     </div>
-                    <span className="text-[10px] text-slate-500">Internal Fiduciary SLA</span>
+                    <span className="text-xs text-slate-500">Internal Fiduciary SLA</span>
                   </td>
 
                   <td className="p-3.5">
                     <div className="flex flex-wrap gap-1">
                       {p.securityCertifications.map((cert, idx) => (
-                        <span key={idx} className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 text-[9px] font-mono">
+                        <span key={idx} className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 text-xs font-mono">
                           {cert}
                         </span>
                       ))}
@@ -265,7 +265,7 @@ export const DPDPProcessorDpaModule: React.FC = () => {
 
                   <td className="p-3.5 text-right">
                     <div className="text-sm font-bold font-mono text-emerald-400">{p.dueDiligenceScore}%</div>
-                    <span className="px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-400 text-[10px] font-semibold border border-emerald-900">
+                    <span className="px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-400 text-xs font-semibold border border-emerald-900">
                       {p.overallRiskLevel} Risk
                     </span>
                   </td>
@@ -356,7 +356,7 @@ export const DPDPProcessorDpaModule: React.FC = () => {
                 </div>
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-[11px] text-slate-400 space-y-1">
+              <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-400 space-y-1">
                 <div className="font-bold text-white flex items-center gap-1">
                   <ShieldCheck className="w-3.5 h-3.5 text-blue-400" />
                   <span>Mandatory Statutory Clauses Enforced</span>

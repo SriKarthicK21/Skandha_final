@@ -855,11 +855,11 @@ ${sections.raci.matrix
                 <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-400">
                   Stage 2 Auditor Verification Checklist (Operational Evidence Sampling)
                 </h4>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 font-semibold">
+                <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 font-semibold">
                   ISO 19011:2018 §B.3
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400 mt-0.5">
+              <p className="text-xs text-slate-400 mt-0.5">
                 Pre-populated table specifying exactly what operational evidence logs (e.g. Jira tickets, AWS CloudTrail, IdP authentication trails) a lead auditor will sample for{' '}
                 <strong className="text-indigo-300">{currentTemplate.code}</strong>.
               </p>
@@ -888,7 +888,7 @@ ${sections.raci.matrix
               </div>
               <span>Stage 2 Table:</span>
               <span
-                className={`font-mono text-[10px] px-1.5 py-0.5 rounded font-bold ${
+                className={`font-mono text-xs px-1.5 py-0.5 rounded font-bold ${
                   includeStage2Checklist
                     ? 'bg-emerald-800 text-emerald-100'
                     : 'bg-slate-800 text-slate-400'
@@ -906,7 +906,7 @@ ${sections.raci.matrix
             {/* Sampling Metrics Bar */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               <div className="p-3 rounded-lg bg-slate-950/70 border border-slate-800">
-                <span className="block text-[10px] uppercase font-bold text-slate-400 mb-0.5">
+                <span className="block text-xs uppercase font-bold text-slate-400 mb-0.5">
                   Sampled Operational Records
                 </span>
                 <span className="font-mono text-sm font-bold text-emerald-400">
@@ -914,7 +914,7 @@ ${sections.raci.matrix
                 </span>
               </div>
               <div className="p-3 rounded-lg bg-slate-950/70 border border-slate-800">
-                <span className="block text-[10px] uppercase font-bold text-slate-400 mb-0.5">
+                <span className="block text-xs uppercase font-bold text-slate-400 mb-0.5">
                   Fieldwork Sampling Methodology
                 </span>
                 <span className="text-xs text-slate-200 truncate block">
@@ -922,7 +922,7 @@ ${sections.raci.matrix
                 </span>
               </div>
               <div className="p-3 rounded-lg bg-slate-950/70 border border-slate-800">
-                <span className="block text-[10px] uppercase font-bold text-slate-400 mb-0.5">
+                <span className="block text-xs uppercase font-bold text-slate-400 mb-0.5">
                   Storage & Integrity Target
                 </span>
                 <span className="font-mono text-xs text-indigo-300 truncate block">
@@ -930,7 +930,7 @@ ${sections.raci.matrix
                 </span>
               </div>
               <div className="p-3 rounded-lg bg-slate-950/70 border border-slate-800">
-                <span className="block text-[10px] uppercase font-bold text-slate-400 mb-0.5">
+                <span className="block text-xs uppercase font-bold text-slate-400 mb-0.5">
                   Fieldwork Sampling Window
                 </span>
                 <span className="font-mono text-xs text-amber-300 truncate block">
@@ -942,7 +942,7 @@ ${sections.raci.matrix
             {/* Filter Pills & Search Box */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[10px] uppercase font-bold text-slate-400 mr-1 flex items-center space-x-1">
+                <span className="text-xs uppercase font-bold text-slate-400 mr-1 flex items-center space-x-1">
                   <Filter className="w-3 h-3" />
                   <span>Category:</span>
                 </span>
@@ -951,7 +951,7 @@ ${sections.raci.matrix
                     <button
                       key={cat}
                       onClick={() => setStage2CategoryFilter(cat)}
-                      className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition cursor-pointer ${
+                      className={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition cursor-pointer ${
                         stage2CategoryFilter === cat
                           ? 'bg-indigo-600 text-white border-indigo-500'
                           : theme === 'light'
@@ -1003,7 +1003,7 @@ ${sections.raci.matrix
             {/* PRE-POPULATED STAGE 2 AUDITOR EVIDENCE LOGS TABLE */}
             <div className="overflow-x-auto rounded-xl border border-slate-800 shadow-sm">
               <table className="w-full text-left text-xs border-collapse">
-                <thead className="bg-slate-950/90 text-slate-400 uppercase text-[10px] font-bold border-b border-slate-800 tracking-wider">
+                <thead className="bg-slate-950/90 text-slate-400 uppercase text-xs font-bold border-b border-slate-800 tracking-wider">
                   <tr>
                     <th className="p-3 w-44">Evidence Category & System</th>
                     <th className="p-3 w-56">Sampled Event / Ticket Identifier</th>
@@ -1030,7 +1030,7 @@ ${sections.raci.matrix
                             {/* 1. Category & System */}
                             <td className="p-3 align-top">
                               <span
-                                className={`inline-block text-[10px] font-semibold px-2 py-0.5 rounded border mb-1 ${getCategoryBadgeClass(
+                                className={`inline-block text-xs font-semibold px-2 py-0.5 rounded border mb-1 ${getCategoryBadgeClass(
                                   log.category
                                 )}`}
                               >
@@ -1048,7 +1048,7 @@ ${sections.raci.matrix
                               </div>
                               <button
                                 onClick={() => setExpandedLogId(isExpanded ? null : log.id)}
-                                className="mt-1 text-[11px] text-slate-400 hover:text-indigo-400 flex items-center space-x-1 cursor-pointer"
+                                className="mt-1 text-xs text-slate-400 hover:text-indigo-400 flex items-center space-x-1 cursor-pointer"
                               >
                                 <span>{isExpanded ? 'Hide Payload Sample' : 'View Payload Sample'}</span>
                                 {isExpanded ? (
@@ -1061,7 +1061,7 @@ ${sections.raci.matrix
 
                             {/* 3. Auditor Sampling Protocol */}
                             <td className="p-3 align-top text-slate-300">
-                              <div className="text-[11px] leading-relaxed">
+                              <div className="text-xs leading-relaxed">
                                 {log.samplingProtocol}
                               </div>
                             </td>
@@ -1071,7 +1071,7 @@ ${sections.raci.matrix
                               <div className="text-xs leading-relaxed text-slate-300 mb-1">
                                 {log.verificationCriteria}
                               </div>
-                              <div className="text-[11px] text-slate-400 bg-slate-950/60 p-1.5 rounded border border-slate-800/80">
+                              <div className="text-xs text-slate-400 bg-slate-950/60 p-1.5 rounded border border-slate-800/80">
                                 <span className="font-semibold text-slate-300">Expected Value: </span>
                                 {log.evidenceOutputSample}
                               </div>
@@ -1079,15 +1079,15 @@ ${sections.raci.matrix
 
                             {/* 5. Extraction Query / Command with 1-click Copy */}
                             <td className="p-3 align-top">
-                              <div className="relative group/query bg-slate-950/90 rounded-lg p-2 border border-slate-800 font-mono text-[11px] text-indigo-200 break-all leading-tight">
+                              <div className="relative group/query bg-slate-950/90 rounded-lg p-2 border border-slate-800 font-mono text-xs text-indigo-200 break-all leading-tight">
                                 <code>{log.extractionQueryOrPath}</code>
                                 <div className="mt-1.5 flex items-center justify-between pt-1 border-t border-slate-800/80">
-                                  <span className="text-[10px] text-slate-500 font-sans">
+                                  <span className="text-xs text-slate-500 font-sans">
                                     CLI / JQL Extraction Query
                                   </span>
                                   <button
                                     onClick={() => handleCopyQuery(log.extractionQueryOrPath, log.id)}
-                                    className={`px-2 py-0.5 rounded text-[10px] font-bold flex items-center space-x-1 transition cursor-pointer ${
+                                    className={`px-2 py-0.5 rounded text-xs font-bold flex items-center space-x-1 transition cursor-pointer ${
                                       copiedQueryId === log.id
                                         ? 'bg-emerald-600 text-white'
                                         : 'bg-indigo-600/30 hover:bg-indigo-600 text-indigo-300 hover:text-white'
@@ -1111,17 +1111,17 @@ ${sections.raci.matrix
 
                             {/* 6. Storage Target & Retention SLA */}
                             <td className="p-3 align-top">
-                              <div className="font-mono text-[11px] text-indigo-300 font-semibold truncate">
+                              <div className="font-mono text-xs text-indigo-300 font-semibold truncate">
                                 {log.storageTarget}
                               </div>
-                              <div className="font-mono text-[10px] text-emerald-400 mt-0.5">
+                              <div className="font-mono text-xs text-emerald-400 mt-0.5">
                                 {log.retentionSla}
                               </div>
                             </td>
 
                             {/* 7. Conformity Status */}
                             <td className="p-3 align-top text-center">
-                              <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-bold font-mono">
+                              <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-bold font-mono">
                                 <ShieldCheck className="w-3 h-3 shrink-0" />
                                 <span>VERIFIED</span>
                               </span>
@@ -1140,11 +1140,11 @@ ${sections.raci.matrix
                                         Sample Auditor Fieldwork Inspection Output ({log.eventNameOrTicket})
                                       </span>
                                     </div>
-                                    <span className="text-[11px] font-mono text-slate-400">
+                                    <span className="text-xs font-mono text-slate-400">
                                       Source: {log.logSystem} | Hash Verified
                                     </span>
                                   </div>
-                                  <div className="p-3 rounded-lg bg-[#050811] border border-slate-800 font-mono text-[11px] text-emerald-300 overflow-x-auto whitespace-pre leading-relaxed">
+                                  <div className="p-3 rounded-lg bg-[#050811] border border-slate-800 font-mono text-xs text-emerald-300 overflow-x-auto whitespace-pre leading-relaxed">
 {JSON.stringify(
   {
     auditEvent: log.eventNameOrTicket,
@@ -1244,7 +1244,7 @@ ${sections.raci.matrix
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
             <span
-              className={`text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border flex items-center space-x-1.5 ${
+              className={`text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border flex items-center space-x-1.5 ${
                 theme === 'light'
                   ? 'text-indigo-700 bg-indigo-50 border-indigo-200'
                   : 'text-indigo-300 bg-indigo-950/70 border-indigo-700/50'
@@ -1254,7 +1254,7 @@ ${sections.raci.matrix
               <span>ISO 27001:2022 Policy Generator</span>
             </span>
             <span
-              className={`text-[11px] font-mono px-2 py-0.5 rounded-full border font-semibold ${
+              className={`text-xs font-mono px-2 py-0.5 rounded-full border font-semibold ${
                 theme === 'light'
                   ? 'text-emerald-700 bg-emerald-50 border-emerald-200'
                   : 'text-emerald-300 bg-emerald-950/60 border-emerald-700/40'
@@ -1301,7 +1301,7 @@ ${sections.raci.matrix
             </div>
             <span>Stage 2 Auditor Checklist</span>
             <span
-              className={`text-[10px] px-1.5 py-0.5 rounded font-mono font-bold ${
+              className={`text-xs px-1.5 py-0.5 rounded font-mono font-bold ${
                 includeStage2Checklist
                   ? 'bg-emerald-800 text-emerald-100'
                   : theme === 'light'
@@ -1410,7 +1410,7 @@ ${sections.raci.matrix
                 12-Step ISMS Structural Standard Reference Matrix (ISO 19011:2018 & ISO/IEC 27001:2022)
               </h3>
             </div>
-            <span className="text-[11px] text-slate-400">Click any step to inspect</span>
+            <span className="text-xs text-slate-400">Click any step to inspect</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
@@ -1437,17 +1437,17 @@ ${sections.raci.matrix
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-[10px] font-mono font-bold text-indigo-400">
+                    <span className="text-xs font-mono font-bold text-indigo-400">
                       STEP {step.stepNumber < 10 ? `0${step.stepNumber}` : step.stepNumber}
                     </span>
-                    <span className="text-[9px] px-1.5 py-0.2 rounded font-mono bg-slate-800 text-slate-300">
+                    <span className="text-xs px-1.5 py-0.2 rounded font-mono bg-slate-800 text-slate-300">
                       {step.isoClause}
                     </span>
                   </div>
-                  <div className="font-bold text-[11px] text-slate-200 mb-1 leading-snug">
+                  <div className="font-bold text-xs text-slate-200 mb-1 leading-snug">
                     {step.title}
                   </div>
-                  <p className="text-[10px] text-slate-400 line-clamp-2 leading-relaxed">
+                  <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed">
                     {step.description}
                   </p>
                 </div>
@@ -1471,12 +1471,12 @@ ${sections.raci.matrix
                 Tenant Environmental Context (Auto-interpolated into all 12 Architectural Sections)
               </h3>
             </div>
-            <span className="text-[11px] text-slate-400">Updates live in Purpose, Scope, RACI & Auditor Checklist</span>
+            <span className="text-xs text-slate-400">Updates live in Purpose, Scope, RACI & Auditor Checklist</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-xs">
             <div>
-              <label className="block text-[11px] font-semibold text-slate-400 mb-1">Company / Tenant Name</label>
+              <label className="block text-xs font-semibold text-slate-400 mb-1">Company / Tenant Name</label>
               <input
                 type="text"
                 value={companyName}
@@ -1487,7 +1487,7 @@ ${sections.raci.matrix
               />
             </div>
             <div>
-              <label className="block text-[11px] font-semibold text-slate-400 mb-1">Primary Cloud Provider</label>
+              <label className="block text-xs font-semibold text-slate-400 mb-1">Primary Cloud Provider</label>
               <select
                 value={cloudProvider}
                 onChange={e => setCloudProvider(e.target.value as any)}
@@ -1502,7 +1502,7 @@ ${sections.raci.matrix
               </select>
             </div>
             <div>
-              <label className="block text-[11px] font-semibold text-slate-400 mb-1">Identity Provider (IdP)</label>
+              <label className="block text-xs font-semibold text-slate-400 mb-1">Identity Provider (IdP)</label>
               <select
                 value={identityProvider}
                 onChange={e => setIdentityProvider(e.target.value)}
@@ -1517,7 +1517,7 @@ ${sections.raci.matrix
               </select>
             </div>
             <div>
-              <label className="block text-[11px] font-semibold text-slate-400 mb-1">Endpoint MDM</label>
+              <label className="block text-xs font-semibold text-slate-400 mb-1">Endpoint MDM</label>
               <select
                 value={mdmProvider}
                 onChange={e => setMdmProvider(e.target.value)}
@@ -1532,7 +1532,7 @@ ${sections.raci.matrix
               </select>
             </div>
             <div>
-              <label className="block text-[11px] font-semibold text-slate-400 mb-1">Vulnerability Scanner</label>
+              <label className="block text-xs font-semibold text-slate-400 mb-1">Vulnerability Scanner</label>
               <input
                 type="text"
                 value={vulnerabilityTool}
@@ -1543,7 +1543,7 @@ ${sections.raci.matrix
               />
             </div>
             <div>
-              <label className="block text-[11px] font-semibold text-slate-400 mb-1">Source Code Management</label>
+              <label className="block text-xs font-semibold text-slate-400 mb-1">Source Code Management</label>
               <input
                 type="text"
                 value={scmProvider}
@@ -1554,7 +1554,7 @@ ${sections.raci.matrix
               />
             </div>
             <div>
-              <label className="block text-[11px] font-semibold text-slate-400 mb-1">CISO / ISMS Owner</label>
+              <label className="block text-xs font-semibold text-slate-400 mb-1">CISO / ISMS Owner</label>
               <input
                 type="text"
                 value={cisoName}
@@ -1565,7 +1565,7 @@ ${sections.raci.matrix
               />
             </div>
             <div>
-              <label className="block text-[11px] font-semibold text-slate-400 mb-1">Effective Date</label>
+              <label className="block text-xs font-semibold text-slate-400 mb-1">Effective Date</label>
               <input
                 type="text"
                 value={effectiveDate}
@@ -1685,7 +1685,7 @@ ${sections.raci.matrix
           >
             <Layers className="w-3.5 h-3.5 text-indigo-300" />
             <span>ISMS Blueprint (DOC-MAN-00)</span>
-            <span className="text-[9px] px-1 py-0.2 rounded bg-indigo-800 text-white font-mono">15P</span>
+            <span className="text-xs px-1 py-0.2 rounded bg-indigo-800 text-white font-mono">15P</span>
           </button>
 
           {/* Search Input */}
@@ -1735,7 +1735,7 @@ ${sections.raci.matrix
                   <span className="font-mono text-xs font-bold">{t.code}</span>
                   {t.isMandatory && (
                     <span
-                      className={`text-[9px] px-1.5 py-0.2 rounded-full font-bold uppercase ${
+                      className={`text-xs px-1.5 py-0.2 rounded-full font-bold uppercase ${
                         isSelected ? 'bg-indigo-800 text-white' : 'bg-amber-500/20 text-amber-400'
                       }`}
                     >
@@ -1743,7 +1743,7 @@ ${sections.raci.matrix
                     </span>
                   )}
                 </div>
-                <span className="text-[11px] truncate max-w-[190px] opacity-90">{t.title}</span>
+                <span className="text-xs truncate max-w-[190px] opacity-90">{t.title}</span>
               </div>
             </button>
           );
@@ -1767,7 +1767,7 @@ ${sections.raci.matrix
           >
             <Layers className="w-3.5 h-3.5" />
             <span>12-Step Architectural Standard & Sections</span>
-            <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+            <span className="px-1.5 py-0.2 rounded-full text-xs font-mono bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
               12/12 Verified
             </span>
           </button>
@@ -1783,7 +1783,7 @@ ${sections.raci.matrix
             <Workflow className="w-3.5 h-3.5 text-amber-400" />
             <span>TÜV Formal SOP Engine (Runbook & Gates)</span>
             {(currentTemplate.level.includes('Level 3') || selectedCode.includes('SOP')) && (
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-amber-500/20 text-amber-300 border border-amber-500/30">
+              <span className="px-1.5 py-0.2 rounded-full text-xs font-mono bg-amber-500/20 text-amber-300 border border-amber-500/30">
                 SOP MANDATE
               </span>
             )}
@@ -1800,7 +1800,7 @@ ${sections.raci.matrix
             <FileSpreadsheet className="w-3.5 h-3.5 text-purple-400" />
             <span>TÜV Lead Auditor SoA Matrix (93 Controls)</span>
             {selectedCode === 'DOC-SOA-03' && (
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-purple-500/20 text-purple-300 border border-purple-500/30">
+              <span className="px-1.5 py-0.2 rounded-full text-xs font-mono bg-purple-500/20 text-purple-300 border border-purple-500/30">
                 ACTIVE SOA
               </span>
             )}
@@ -1867,17 +1867,17 @@ ${sections.raci.matrix
                 <ShieldCheck className="w-4 h-4 text-emerald-400" />
                 <span>UKAS / BSI Lead Auditor In-Depth Synthesis Engine</span>
               </span>
-              <span className="text-[10px] px-2 py-0.5 rounded-full font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold">
+              <span className="text-xs px-2 py-0.5 rounded-full font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold">
                 {docMetrics.pageCount} Pages Full-Text
               </span>
-              <span className="text-[10px] px-2 py-0.5 rounded-full font-mono bg-sky-500/10 text-sky-400 border border-sky-500/20 font-bold">
+              <span className="text-xs px-2 py-0.5 rounded-full font-mono bg-sky-500/10 text-sky-400 border border-sky-500/20 font-bold">
                 {docMetrics.wordCount.toLocaleString()} Words
               </span>
-              <span className="text-[10px] px-2 py-0.5 rounded-full font-mono bg-purple-500/10 text-purple-400 border border-purple-500/20 font-bold">
+              <span className="text-xs px-2 py-0.5 rounded-full font-mono bg-purple-500/10 text-purple-400 border border-purple-500/20 font-bold">
                 ~{docMetrics.readingTime} min Audit Review
               </span>
               {docMetrics.isAiSynthesized && (
-                <span className="text-[10px] px-2 py-0.5 rounded-full font-mono bg-amber-500/10 text-amber-400 border border-amber-500/20 font-bold flex items-center space-x-1">
+                <span className="text-xs px-2 py-0.5 rounded-full font-mono bg-amber-500/10 text-amber-400 border border-amber-500/20 font-bold flex items-center space-x-1">
                   <Sparkles className="w-3 h-3 text-amber-400" />
                   <span>Gemini 3.8 Flash Active</span>
                 </span>
@@ -1946,13 +1946,13 @@ ${sections.raci.matrix
                   <span className="text-xs font-bold uppercase tracking-wider text-indigo-400">
                     Modern ISMS Governance Architecture Blueprint (15-Page Interaction Model)
                   </span>
-                  <span className="text-[10px] px-2 py-0.2 rounded-full font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold">
+                  <span className="text-xs px-2 py-0.2 rounded-full font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold">
                     Clause 4.4 Verified
                   </span>
-                  <span className="text-[10px] px-2 py-0.2 rounded-full font-mono bg-purple-500/20 text-purple-300 border border-purple-500/30 font-bold">
+                  <span className="text-xs px-2 py-0.2 rounded-full font-mono bg-purple-500/20 text-purple-300 border border-purple-500/30 font-bold">
                     Supersedes 2013 Manual
                   </span>
-                  <span className="text-[10px] px-2 py-0.2 rounded-full font-mono bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-bold">
+                  <span className="text-xs px-2 py-0.2 rounded-full font-mono bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-bold">
                     Clauses 4–10 Harmonized
                   </span>
                 </div>
@@ -1991,13 +1991,13 @@ ${sections.raci.matrix
                   <span className="text-xs font-bold uppercase tracking-wider text-purple-400">
                     TÜV Lead Auditor Statement of Applicability (SoA) Matrix
                   </span>
-                  <span className="text-[10px] px-2 py-0.2 rounded-full font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold">
+                  <span className="text-xs px-2 py-0.2 rounded-full font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold">
                     Clause 6.1.3 d) Certified
                   </span>
-                  <span className="text-[10px] px-2 py-0.2 rounded-full font-mono bg-purple-500/20 text-purple-300 border border-purple-500/30 font-bold">
+                  <span className="text-xs px-2 py-0.2 rounded-full font-mono bg-purple-500/20 text-purple-300 border border-purple-500/30 font-bold">
                     6-Column Lead Auditor Matrix
                   </span>
-                  <span className="text-[10px] px-2 py-0.2 rounded-full font-mono bg-sky-500/20 text-sky-300 border border-sky-500/30 font-bold">
+                  <span className="text-xs px-2 py-0.2 rounded-full font-mono bg-sky-500/20 text-sky-300 border border-sky-500/30 font-bold">
                     All 93 Annex A Controls
                   </span>
                 </div>
@@ -2036,13 +2036,13 @@ ${sections.raci.matrix
                   <span className="text-xs font-bold uppercase tracking-wider text-amber-400">
                     Formal TÜV Standard Operating Procedure (SOP) Specification
                   </span>
-                  <span className="text-[10px] px-2 py-0.2 rounded-full font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold">
+                  <span className="text-xs px-2 py-0.2 rounded-full font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold">
                     Clause 8.1 Compliant
                   </span>
-                  <span className="text-[10px] px-2 py-0.2 rounded-full font-mono bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold">
+                  <span className="text-xs px-2 py-0.2 rounded-full font-mono bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold">
                     Four-Eyes Principle Enforced
                   </span>
-                  <span className="text-[10px] px-2 py-0.2 rounded-full font-mono bg-sky-500/20 text-sky-300 border border-sky-500/30 font-bold">
+                  <span className="text-xs px-2 py-0.2 rounded-full font-mono bg-sky-500/20 text-sky-300 border border-sky-500/30 font-bold">
                     WORM Evidence Output
                   </span>
                 </div>
@@ -2082,7 +2082,7 @@ ${sections.raci.matrix
                   <h4 className="text-xs font-bold uppercase tracking-wider">
                     Senior GRC Consultant 12-Step Architectural Standard
                   </h4>
-                  <p className="text-[11px] opacity-90 mt-0.5">
+                  <p className="text-xs opacity-90 mt-0.5">
                     Pre-defined with enforceable sections for <strong>Purpose</strong>, <strong>Scope</strong>,{' '}
                     <strong>RACI Matrix</strong>, and <strong>Auditor Evidence Checklists</strong> mapped to ISO 19011:2018 §B.3 sampling.
                   </p>
@@ -2117,14 +2117,14 @@ ${sections.raci.matrix
                       Pre-defined Purpose & Executive Mandate (Clause 5.1/5.2)
                     </h4>
                   </div>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                  <span className="text-xs px-2 py-0.5 rounded-full font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                     Enforceable
                   </span>
                 </div>
 
                 <div className="space-y-3 text-xs">
                   <div>
-                    <label className="block text-[11px] font-semibold text-slate-400 mb-1">Executive Board Mandate</label>
+                    <label className="block text-xs font-semibold text-slate-400 mb-1">Executive Board Mandate</label>
                     <textarea
                       rows={3}
                       value={sections.purpose.executiveMandate}
@@ -2138,7 +2138,7 @@ ${sections.raci.matrix
                   </div>
 
                   <div>
-                    <span className="block text-[11px] font-semibold text-slate-400 mb-1.5">Core Objective Standards</span>
+                    <span className="block text-xs font-semibold text-slate-400 mb-1.5">Core Objective Standards</span>
                     <ul className="space-y-1 pl-1">
                       {sections.purpose.coreObjectives.map((obj, i) => (
                         <li key={i} className="flex items-start space-x-1.5 text-slate-300">
@@ -2149,7 +2149,7 @@ ${sections.raci.matrix
                     </ul>
                   </div>
 
-                  <div className="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-300 text-[11px] flex items-start space-x-2">
+                  <div className="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs flex items-start space-x-2">
                     <ShieldAlert className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
                     <div>
                       <strong className="font-semibold text-rose-200">Zero-Tolerance Mandate:</strong>{' '}
@@ -2174,14 +2174,14 @@ ${sections.raci.matrix
                       Pre-defined Scope & Technological Boundaries (Clause 4.3)
                     </h4>
                   </div>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                  <span className="text-xs px-2 py-0.5 rounded-full font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
                     Boundary Defined
                   </span>
                 </div>
 
                 <div className="space-y-3 text-xs">
                   <div>
-                    <label className="block text-[11px] font-semibold text-slate-400 mb-1">Scope Assertion Summary</label>
+                    <label className="block text-xs font-semibold text-slate-400 mb-1">Scope Assertion Summary</label>
                     <textarea
                       rows={2}
                       value={sections.scope.summary}
@@ -2195,12 +2195,12 @@ ${sections.raci.matrix
                   </div>
 
                   <div>
-                    <span className="block text-[11px] font-semibold text-slate-400 mb-1.5">Logical & Cloud Boundaries</span>
+                    <span className="block text-xs font-semibold text-slate-400 mb-1.5">Logical & Cloud Boundaries</span>
                     <div className="flex flex-wrap gap-1.5">
                       {sections.scope.logicalCloudBoundaries.map((b, i) => (
                         <span
                           key={i}
-                          className="px-2 py-1 rounded-md text-[11px] bg-slate-800 border border-slate-700 text-slate-300 flex items-center space-x-1"
+                          className="px-2 py-1 rounded-md text-xs bg-slate-800 border border-slate-700 text-slate-300 flex items-center space-x-1"
                         >
                           <Server className="w-3 h-3 text-sky-400" />
                           <span>{b}</span>
@@ -2210,12 +2210,12 @@ ${sections.raci.matrix
                   </div>
 
                   <div>
-                    <span className="block text-[11px] font-semibold text-slate-400 mb-1.5">In-Scope Data Classifications</span>
+                    <span className="block text-xs font-semibold text-slate-400 mb-1.5">In-Scope Data Classifications</span>
                     <div className="flex flex-wrap gap-1.5">
                       {sections.scope.dataClassifications.map((dc, i) => (
                         <span
                           key={i}
-                          className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-950 text-indigo-300 border border-indigo-800"
+                          className="px-2 py-0.5 rounded-full text-xs font-semibold bg-indigo-950 text-indigo-300 border border-indigo-800"
                         >
                           {dc}
                         </span>
@@ -2223,7 +2223,7 @@ ${sections.raci.matrix
                     </div>
                   </div>
 
-                  <div className="text-[11px] text-slate-400 border-t border-slate-800 pt-2">
+                  <div className="text-xs text-slate-400 border-t border-slate-800 pt-2">
                     <strong className="text-slate-300">Defensible Exclusions:</strong> {sections.scope.defensibleExclusions}
                   </div>
                 </div>
@@ -2245,15 +2245,15 @@ ${sections.raci.matrix
                     <h4 className="text-xs font-bold uppercase tracking-wider text-indigo-400">
                       Pre-defined Tabular RACI Governance & Accountability Matrix (Clause 5.3)
                     </h4>
-                    <p className="text-[11px] text-slate-400">{sections.raci.summary}</p>
+                    <p className="text-xs text-slate-400">{sections.raci.summary}</p>
                   </div>
                 </div>
-                <span className="text-[10px] text-slate-400">Click any pill to toggle R / A / C / I assignment</span>
+                <span className="text-xs text-slate-400">Click any pill to toggle R / A / C / I assignment</span>
               </div>
 
               <div className="overflow-x-auto rounded-xl border border-slate-800">
                 <table className="w-full text-left text-xs border-collapse">
-                  <thead className="bg-slate-950/80 text-slate-400 uppercase text-[10px] font-bold border-b border-slate-800">
+                  <thead className="bg-slate-950/80 text-slate-400 uppercase text-xs font-bold border-b border-slate-800">
                     <tr>
                       <th className="p-3">Organizational Role</th>
                       <th className="p-3">Designated Personnel</th>
@@ -2264,13 +2264,13 @@ ${sections.raci.matrix
                       <th className="p-2 text-center w-12 text-emerald-400">I</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/60 font-mono text-[11px]">
+                  <tbody className="divide-y divide-slate-800/60 font-mono text-xs">
                     {sections.raci.matrix.map((row, idx) => (
                       <tr key={idx} className="hover:bg-slate-900/40 transition">
                         <td className="p-3 font-semibold text-slate-200 font-sans">
                           <div>{row.role}</div>
                           {row.department && (
-                            <span className="text-[10px] text-slate-400 font-normal block mt-0.5">
+                            <span className="text-xs text-slate-400 font-normal block mt-0.5">
                               {row.department}
                             </span>
                           )}
@@ -2281,7 +2281,7 @@ ${sections.raci.matrix
                               {row.assignedUsers.map((user, uIdx) => (
                                 <span
                                   key={uIdx}
-                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-[11px] font-medium"
+                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-medium"
                                 >
                                   <UserCheck className="w-3 h-3 text-indigo-400 shrink-0" />
                                   <span>{user}</span>
@@ -2289,7 +2289,7 @@ ${sections.raci.matrix
                               ))}
                             </div>
                           ) : (
-                            <span className="text-slate-500 text-[11px] italic">Designated Role Holder</span>
+                            <span className="text-slate-500 text-xs italic">Designated Role Holder</span>
                           )}
                         </td>
                         <td className="p-3 text-slate-400 font-sans leading-relaxed">{row.mandate}</td>
@@ -2365,7 +2365,7 @@ ${sections.raci.matrix
                         <Workflow className="w-3.5 h-3.5 text-amber-400" />
                         <span>TÜV Formal SOP Specification: Triggers, Steps, Gates & Artifacts (Clause 8.1)</span>
                       </h4>
-                      <p className="text-[11px] text-slate-400">
+                      <p className="text-xs text-slate-400">
                         Level 3 operational execution standard with Four-Eyes principle verification gates and immutable output artifacts.
                       </p>
                     </div>
@@ -2382,45 +2382,45 @@ ${sections.raci.matrix
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs mb-3">
                   <div className="p-3 rounded-lg bg-slate-900/80 border border-slate-800">
-                    <span className="text-[10px] uppercase font-bold text-rose-400 block mb-0.5">Process Triggers</span>
+                    <span className="text-xs uppercase font-bold text-rose-400 block mb-0.5">Process Triggers</span>
                     <span className="font-mono text-base font-bold text-slate-100">{effectiveSopStructure.processTriggers?.length || 0}</span>
-                    <span className="text-[10px] text-slate-400 block">Configured entry thresholds</span>
+                    <span className="text-xs text-slate-400 block">Configured entry thresholds</span>
                   </div>
 
                   <div className="p-3 rounded-lg bg-slate-900/80 border border-slate-800">
-                    <span className="text-[10px] uppercase font-bold text-sky-400 block mb-0.5">Execution Steps</span>
+                    <span className="text-xs uppercase font-bold text-sky-400 block mb-0.5">Execution Steps</span>
                     <span className="font-mono text-base font-bold text-slate-100">{effectiveSopStructure.numberedExecutionSteps?.length || 0}</span>
-                    <span className="text-[10px] text-slate-400 block">Numbered sequential runbook</span>
+                    <span className="text-xs text-slate-400 block">Numbered sequential runbook</span>
                   </div>
 
                   <div className="p-3 rounded-lg bg-slate-900/80 border border-slate-800">
-                    <span className="text-[10px] uppercase font-bold text-amber-400 block mb-0.5">Four-Eyes Gates</span>
+                    <span className="text-xs uppercase font-bold text-amber-400 block mb-0.5">Four-Eyes Gates</span>
                     <span className="font-mono text-base font-bold text-slate-100">{effectiveSopStructure.dualControlVerificationGates?.length || 0}</span>
-                    <span className="text-[10px] text-slate-400 block">Zero self-approval verification</span>
+                    <span className="text-xs text-slate-400 block">Zero self-approval verification</span>
                   </div>
 
                   <div className="p-3 rounded-lg bg-slate-900/80 border border-slate-800">
-                    <span className="text-[10px] uppercase font-bold text-emerald-400 block mb-0.5">Output Artifacts</span>
+                    <span className="text-xs uppercase font-bold text-emerald-400 block mb-0.5">Output Artifacts</span>
                     <span className="font-mono text-base font-bold text-slate-100">{effectiveSopStructure.outputArtifacts?.length || 0}</span>
-                    <span className="text-[10px] text-slate-400 block">WORM compliance evidence</span>
+                    <span className="text-xs text-slate-400 block">WORM compliance evidence</span>
                   </div>
                 </div>
 
                 {/* Quick Step Preview snippet */}
                 {effectiveSopStructure.numberedExecutionSteps && effectiveSopStructure.numberedExecutionSteps.length > 0 && (
                   <div className="p-3 rounded-lg bg-slate-950/70 border border-slate-800 text-xs space-y-2">
-                    <div className="flex items-center justify-between text-[11px]">
+                    <div className="flex items-center justify-between text-xs">
                       <span className="font-mono text-indigo-300 font-bold">
                         Primary Initial Step: {effectiveSopStructure.numberedExecutionSteps[0].stepNumber} - {effectiveSopStructure.numberedExecutionSteps[0].stepTitle}
                       </span>
-                      <span className="font-mono text-amber-400 text-[10px]">
+                      <span className="font-mono text-amber-400 text-xs">
                         SLA: {effectiveSopStructure.numberedExecutionSteps[0].timeframeSla}
                       </span>
                     </div>
-                    <p className="text-slate-400 text-[11px] line-clamp-1">
+                    <p className="text-slate-400 text-xs line-clamp-1">
                       {effectiveSopStructure.numberedExecutionSteps[0].actionSummary}
                     </p>
-                    <div className="flex items-center justify-between pt-1 border-t border-slate-800/80 text-[10px] font-mono text-slate-400">
+                    <div className="flex items-center justify-between pt-1 border-t border-slate-800/80 text-xs font-mono text-slate-400">
                       <span>Console: {effectiveSopStructure.numberedExecutionSteps[0].toolchainOrConsole}</span>
                       <span>Responsible: {effectiveSopStructure.numberedExecutionSteps[0].responsibleRole}</span>
                     </div>
@@ -2444,14 +2444,14 @@ ${sections.raci.matrix
                     <h4 className="text-xs font-bold uppercase tracking-wider text-indigo-400">
                       Pre-defined Lead Auditor Evidence Checklist & Sampling Protocol (Clause 9.2, ISO 19011:2018 §B.3)
                     </h4>
-                    <p className="text-[11px] text-slate-400">
+                    <p className="text-xs text-slate-400">
                       Standardized fieldwork sampling dossier with tamper-evident cryptographic hash seal.
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-center space-x-2">
-                  <span className="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold">
+                  <span className="text-xs font-mono px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold">
                     VERDICT: {sections.auditorChecklist.auditorVerdict}
                   </span>
                 </div>
@@ -2460,20 +2460,20 @@ ${sections.raci.matrix
               {/* Primary Evidence Artifact Bar */}
               <div className="p-3 rounded-lg bg-slate-950/70 border border-slate-800 mb-4 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
                 <div>
-                  <span className="block text-[10px] uppercase font-bold text-slate-400">Primary Artifact File</span>
+                  <span className="block text-xs uppercase font-bold text-slate-400">Primary Artifact File</span>
                   <span className="font-mono text-indigo-300 font-semibold truncate block">
                     {sections.auditorChecklist.primaryArtifact}
                   </span>
                 </div>
                 <div>
-                  <span className="block text-[10px] uppercase font-bold text-slate-400">Sampling Methodology</span>
+                  <span className="block text-xs uppercase font-bold text-slate-400">Sampling Methodology</span>
                   <span className="text-slate-300 truncate block">
                     {sections.auditorChecklist.samplingProtocol}
                   </span>
                 </div>
                 <div>
-                  <span className="block text-[10px] uppercase font-bold text-slate-400">Immutable SHA-256 Digest Seal</span>
-                  <span className="font-mono text-emerald-400 text-[11px] truncate block">
+                  <span className="block text-xs uppercase font-bold text-slate-400">Immutable SHA-256 Digest Seal</span>
+                  <span className="font-mono text-emerald-400 text-xs truncate block">
                     {sections.auditorChecklist.sha256DigestSeal}
                   </span>
                 </div>
@@ -2482,7 +2482,7 @@ ${sections.raci.matrix
               {/* Detailed Checklist Table */}
               <div className="overflow-x-auto rounded-xl border border-slate-800">
                 <table className="w-full text-left text-xs border-collapse">
-                  <thead className="bg-slate-950/80 text-slate-400 uppercase text-[10px] font-bold border-b border-slate-800">
+                  <thead className="bg-slate-950/80 text-slate-400 uppercase text-xs font-bold border-b border-slate-800">
                     <tr>
                       <th className="p-3">Required Evidence Artifact</th>
                       <th className="p-3">Auditor Verification Criteria</th>
@@ -2499,9 +2499,9 @@ ${sections.raci.matrix
                           <span>{item.artifactName}</span>
                         </td>
                         <td className="p-3 text-slate-400">{item.evidenceDescription}</td>
-                        <td className="p-3 font-mono text-[11px] text-slate-300">{item.samplingMethodology}</td>
-                        <td className="p-3 font-mono text-[11px] text-indigo-300">{item.retentionSla}</td>
-                        <td className="p-3 font-mono text-[11px] text-slate-400">{item.storageTarget}</td>
+                        <td className="p-3 font-mono text-xs text-slate-300">{item.samplingMethodology}</td>
+                        <td className="p-3 font-mono text-xs text-indigo-300">{item.retentionSla}</td>
+                        <td className="p-3 font-mono text-xs text-slate-400">{item.storageTarget}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -2525,7 +2525,7 @@ ${sections.raci.matrix
                     Complete 12-Step Architectural Standard Breakdown ({currentTemplate.code})
                   </h4>
                 </div>
-                <span className="text-[11px] text-slate-400">100% Clauses & Annex A Mapped</span>
+                <span className="text-xs text-slate-400">100% Clauses & Annex A Mapped</span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -2543,15 +2543,15 @@ ${sections.raci.matrix
                   >
                     <div className="flex items-center justify-between mb-1.5">
                       <div className="flex items-center space-x-1.5">
-                        <span className="w-5 h-5 rounded-md bg-indigo-600/30 text-indigo-300 text-[10px] font-bold flex items-center justify-center font-mono">
+                        <span className="w-5 h-5 rounded-md bg-indigo-600/30 text-indigo-300 text-xs font-bold flex items-center justify-center font-mono">
                           {step.step}
                         </span>
                         <span className="font-semibold text-xs text-slate-200 line-clamp-1">{step.sectionTitle}</span>
                       </div>
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                     </div>
-                    <span className="block text-[10px] font-mono text-indigo-400 mb-1">{step.isoRequirement}</span>
-                    <p className="text-[11px] text-slate-400 line-clamp-2 leading-relaxed">{step.complianceCriterion}</p>
+                    <span className="block text-xs font-mono text-indigo-400 mb-1">{step.isoRequirement}</span>
+                    <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed">{step.complianceCriterion}</p>
                   </div>
                 ))}
               </div>
@@ -2618,19 +2618,19 @@ ${sections.raci.matrix
               {/* Dossier Meta Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs mb-6">
                 <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block mb-1">Audit Body Recognition</span>
+                  <span className="text-xs uppercase font-bold text-slate-400 block mb-1">Audit Body Recognition</span>
                   <span className="font-semibold text-slate-200">{sections.auditorChecklist.leadAuditorOrg}</span>
                 </div>
                 <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block mb-1">Normative Standard</span>
+                  <span className="text-xs uppercase font-bold text-slate-400 block mb-1">Normative Standard</span>
                   <span className="font-mono text-indigo-300 font-semibold">{sections.auditorChecklist.normativeClause}</span>
                 </div>
                 <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block mb-1">Mandatory Retention SLA</span>
+                  <span className="text-xs uppercase font-bold text-slate-400 block mb-1">Mandatory Retention SLA</span>
                   <span className="font-mono text-emerald-400 font-semibold">{sections.auditorChecklist.retentionSla}</span>
                 </div>
                 <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block mb-1">Master Risk ID</span>
+                  <span className="text-xs uppercase font-bold text-slate-400 block mb-1">Master Risk ID</span>
                   <span className="font-mono text-amber-300 font-semibold">{sections.auditorChecklist.masterRiskId}</span>
                 </div>
               </div>
@@ -2688,7 +2688,7 @@ ${sections.raci.matrix
                 <span>•</span>
                 <span className="text-purple-400 font-mono">{docMetrics.sectionCount} Structured Sections</span>
               </div>
-              <span className="text-[11px] font-mono text-slate-500">ISO 19011:2018 §B.3 Sampling Embedded</span>
+              <span className="text-xs font-mono text-slate-500">ISO 19011:2018 §B.3 Sampling Embedded</span>
             </div>
 
             <div className="p-5 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-slate-300 overflow-x-auto whitespace-pre-wrap leading-relaxed max-h-[750px] overflow-y-auto select-text">

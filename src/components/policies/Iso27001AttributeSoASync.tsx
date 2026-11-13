@@ -107,7 +107,7 @@ export const Iso27001AttributeSoASync: React.FC = () => {
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-purple-700 px-2 py-0.5 rounded bg-purple-50 border border-purple-200">
+                <span className="text-xs font-bold uppercase tracking-wider text-purple-700 px-2 py-0.5 rounded bg-purple-50 border border-purple-200">
                   Pillar 3: ISO/IEC 27001:2022 Taxonomies
                 </span>
                 <span className="text-xs text-slate-500">5 Control Attributes &amp; Dynamic SoA</span>
@@ -146,24 +146,24 @@ export const Iso27001AttributeSoASync: React.FC = () => {
         {/* The 5 Attributes Explainer */}
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-2 text-xs">
           <div className="p-2.5 rounded-xl bg-purple-50/60 border border-purple-200">
-            <span className="text-[10px] font-bold text-purple-800 uppercase block">1. Control Type</span>
-            <span className="text-[11px] font-semibold text-slate-900 mt-0.5 block">Preventive • Detective • Corrective</span>
+            <span className="text-xs font-bold text-purple-800 uppercase block">1. Control Type</span>
+            <span className="text-xs font-semibold text-slate-900 mt-0.5 block">Preventive • Detective • Corrective</span>
           </div>
           <div className="p-2.5 rounded-xl bg-blue-50/60 border border-blue-200">
-            <span className="text-[10px] font-bold text-blue-800 uppercase block">2. InfoSec Properties</span>
-            <span className="text-[11px] font-semibold text-slate-900 mt-0.5 block">Confidentiality • Integrity • Availability</span>
+            <span className="text-xs font-bold text-blue-800 uppercase block">2. InfoSec Properties</span>
+            <span className="text-xs font-semibold text-slate-900 mt-0.5 block">Confidentiality • Integrity • Availability</span>
           </div>
           <div className="p-2.5 rounded-xl bg-emerald-50/60 border border-emerald-200">
-            <span className="text-[10px] font-bold text-emerald-800 uppercase block">3. Cyber Concepts</span>
-            <span className="text-[11px] font-semibold text-slate-900 mt-0.5 block">Identify • Protect • Detect • Respond • Recover</span>
+            <span className="text-xs font-bold text-emerald-800 uppercase block">3. Cyber Concepts</span>
+            <span className="text-xs font-semibold text-slate-900 mt-0.5 block">Identify • Protect • Detect • Respond • Recover</span>
           </div>
           <div className="p-2.5 rounded-xl bg-amber-50/60 border border-amber-200">
-            <span className="text-[10px] font-bold text-amber-800 uppercase block">4. Operational Caps</span>
-            <span className="text-[11px] font-semibold text-slate-900 mt-0.5 block">15 Standard Capabilities</span>
+            <span className="text-xs font-bold text-amber-800 uppercase block">4. Operational Caps</span>
+            <span className="text-xs font-semibold text-slate-900 mt-0.5 block">15 Standard Capabilities</span>
           </div>
           <div className="p-2.5 rounded-xl bg-rose-50/60 border border-rose-200">
-            <span className="text-[10px] font-bold text-rose-800 uppercase block">5. Security Domains</span>
-            <span className="text-[11px] font-semibold text-slate-900 mt-0.5 block">Governance • Protection • Defense • Resilience</span>
+            <span className="text-xs font-bold text-rose-800 uppercase block">5. Security Domains</span>
+            <span className="text-xs font-semibold text-slate-900 mt-0.5 block">Governance • Protection • Defense • Resilience</span>
           </div>
         </div>
       </div>
@@ -221,7 +221,7 @@ export const Iso27001AttributeSoASync: React.FC = () => {
           </div>
         </div>
 
-        <div className="text-[11px] text-slate-500 font-medium">
+        <div className="text-xs text-slate-500 font-medium">
           Showing <strong>{filteredControls.length}</strong> of {enrichedControls.length} Annex A controls with dynamic SoA synchronization
         </div>
       </div>
@@ -246,7 +246,7 @@ export const Iso27001AttributeSoASync: React.FC = () => {
                 </td>
                 <td className="py-3 px-3">
                   <div className="font-bold text-slate-900">{c.title}</div>
-                  <span className="text-[10px] px-1.5 py-0.2 rounded bg-slate-100 text-slate-600 font-semibold mt-0.5 inline-block">
+                  <span className="text-xs px-1.5 py-0.2 rounded bg-slate-100 text-slate-600 font-semibold mt-0.5 inline-block">
                     {c.category}
                   </span>
                 </td>
@@ -254,25 +254,25 @@ export const Iso27001AttributeSoASync: React.FC = () => {
                   <div className="flex flex-wrap gap-1 max-w-sm">
                     {/* Control Type tag */}
                     {c.attributes.controlType.map((t, i) => (
-                      <span key={i} className="text-[10px] font-semibold px-1.5 py-0.2 rounded bg-purple-50 text-purple-700 border border-purple-200">
+                      <span key={i} className="text-xs font-semibold px-1.5 py-0.2 rounded bg-purple-50 text-purple-700 border border-purple-200">
                         {t}
                       </span>
                     ))}
                     {/* CIA tag */}
                     {c.attributes.informationSecurityProperties.map((p, i) => (
-                      <span key={i} className="text-[10px] font-semibold px-1.5 py-0.2 rounded bg-blue-50 text-blue-700 border border-blue-200">
+                      <span key={i} className="text-xs font-semibold px-1.5 py-0.2 rounded bg-blue-50 text-blue-700 border border-blue-200">
                         {p}
                       </span>
                     ))}
                     {/* Concept tag */}
                     {c.attributes.cybersecurityConcepts.map((cp, i) => (
-                      <span key={i} className="text-[10px] font-semibold px-1.5 py-0.2 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      <span key={i} className="text-xs font-semibold px-1.5 py-0.2 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
                         {cp}
                       </span>
                     ))}
                     {/* Domain tag */}
                     {c.attributes.securityDomains.map((d, i) => (
-                      <span key={i} className="text-[10px] font-semibold px-1.5 py-0.2 rounded bg-amber-50 text-amber-800 border border-amber-200">
+                      <span key={i} className="text-xs font-semibold px-1.5 py-0.2 rounded bg-amber-50 text-amber-800 border border-amber-200">
                         {d.replace('_', ' ')}
                       </span>
                     ))}
@@ -283,15 +283,15 @@ export const Iso27001AttributeSoASync: React.FC = () => {
                     <span className={`w-2 h-2 rounded-full ${c.applicable ? 'bg-emerald-500' : 'bg-slate-400'}`} />
                     <span className="font-bold text-slate-800">{c.applicable ? 'Applicable' : 'Excluded'}</span>
                   </div>
-                  <div className="text-[10px] text-slate-500 mt-0.5 truncate max-w-[160px]" title={c.justification}>
+                  <div className="text-xs text-slate-500 mt-0.5 truncate max-w-[160px]" title={c.justification}>
                     {c.justification || 'Mandatory baseline requirement'}
                   </div>
                 </td>
                 <td className="py-3 px-3">
-                  <div className="text-[11px] font-semibold text-slate-800">
+                  <div className="text-xs font-semibold text-slate-800">
                     ARP_ISMS_{c.controlCode.replace('.', '_')}
                   </div>
-                  <span className="text-[10px] text-emerald-700 font-bold bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200">
+                  <span className="text-xs text-emerald-700 font-bold bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200">
                     Auto-Synced SoA
                   </span>
                 </td>

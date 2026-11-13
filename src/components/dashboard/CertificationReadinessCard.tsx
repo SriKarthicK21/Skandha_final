@@ -125,7 +125,7 @@ export const CertificationReadinessCard: React.FC<CertificationReadinessCardProp
                 <Award className="w-4 h-4 text-amber-500" />
                 <span>Certification Readiness</span>
               </h3>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+              <span className="text-xs font-mono px-2 py-0.5 rounded-full font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
                 Auditor Gate
               </span>
               <MetricInfoTooltip
@@ -181,7 +181,7 @@ export const CertificationReadinessCard: React.FC<CertificationReadinessCardProp
               <span className="text-xs font-extrabold text-slate-900 dark:text-white block">
                 {activeItem.name}
               </span>
-              <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">
+              <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">
                 Target Audit Window: {activeItem.targetDate} ({activeItem.daysRemaining} days left)
               </span>
             </div>
@@ -191,7 +191,7 @@ export const CertificationReadinessCard: React.FC<CertificationReadinessCardProp
                 {activeItem.readinessScore}%
               </span>
               <span
-                className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border ${
+                className={`text-xs font-mono font-bold px-2 py-0.5 rounded-full border ${
                   activeItem.status === 'QUALIFIED'
                     ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30'
                     : 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30'
@@ -203,9 +203,9 @@ export const CertificationReadinessCard: React.FC<CertificationReadinessCardProp
           </div>
 
           {/* Gate Verification Stepper */}
-          <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-200 dark:border-slate-800/80 text-[11px] font-mono">
+          <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-200 dark:border-slate-800/80 text-xs font-mono">
             <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-              <span className="text-[10px] uppercase text-slate-400 block font-bold">Stage 1 (Docs)</span>
+              <span className="text-xs uppercase text-slate-400 block font-bold">Stage 1 (Docs)</span>
               <span className="text-emerald-600 dark:text-emerald-400 font-bold flex items-center space-x-1 mt-0.5">
                 <CheckCircle2 className="w-3 h-3" />
                 <span>Verified Passed</span>
@@ -213,7 +213,7 @@ export const CertificationReadinessCard: React.FC<CertificationReadinessCardProp
             </div>
 
             <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-              <span className="text-[10px] uppercase text-slate-400 block font-bold">Stage 2 (Ops)</span>
+              <span className="text-xs uppercase text-slate-400 block font-bold">Stage 2 (Ops)</span>
               <span className={`font-bold flex items-center space-x-1 mt-0.5 ${
                 activeItem.stage2Ready ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-500'
               }`}>
@@ -223,7 +223,7 @@ export const CertificationReadinessCard: React.FC<CertificationReadinessCardProp
             </div>
 
             <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-              <span className="text-[10px] uppercase text-slate-400 block font-bold">Evidence Vault</span>
+              <span className="text-xs uppercase text-slate-400 block font-bold">Evidence Vault</span>
               <span className="text-indigo-600 dark:text-indigo-400 font-bold block mt-0.5">
                 {activeItem.verifiedEvidence}/{activeItem.totalEvidenceRequired} files
               </span>
@@ -234,7 +234,7 @@ export const CertificationReadinessCard: React.FC<CertificationReadinessCardProp
 
       {/* Footer Action */}
       <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
-        <span className="text-slate-500 dark:text-slate-400 font-mono text-[11px]">
+        <span className="text-slate-500 dark:text-slate-400 font-mono text-xs">
           Lead Certification Body: <strong>BSI Group Americas</strong>
         </span>
         <button

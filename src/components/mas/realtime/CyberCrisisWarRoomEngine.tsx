@@ -144,7 +144,7 @@ export const CyberCrisisWarRoomEngine: React.FC = () => {
                 <Flame className="w-3.5 h-3.5 text-rose-400 animate-pulse" />
                 MAS TRM §13 Cyber Crisis War Room
               </span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-rose-500/20 text-rose-300 border border-rose-500/30 font-bold">
+              <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-rose-500/20 text-rose-300 border border-rose-500/30 font-bold">
                 NOTICE 644 / 655 LIVE DRILL
               </span>
             </div>
@@ -160,14 +160,14 @@ export const CyberCrisisWarRoomEngine: React.FC = () => {
           <div className="flex items-center gap-3 shrink-0">
             {/* Countdown to MAS 1-Hour Notification */}
             <div className="bg-slate-950/90 border border-rose-500/50 rounded-xl p-3 text-right">
-              <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider block">
+              <span className="text-xs uppercase font-bold text-slate-400 tracking-wider block">
                 Statutory 1-Hour MAS SLA
               </span>
               <div className="text-2xl font-bold font-mono text-rose-400 flex items-center justify-end gap-1.5">
                 <Clock className="w-4 h-4 animate-spin" />
                 <span>{formatTimer(oneHourNotificationSecondsRemaining)}</span>
               </div>
-              <span className="text-[9.5px] text-slate-400 block mt-0.5">Mandatory Initial Notification</span>
+              <span className="text-xs text-slate-400 block mt-0.5">Mandatory Initial Notification</span>
             </div>
 
             <button
@@ -196,7 +196,7 @@ export const CyberCrisisWarRoomEngine: React.FC = () => {
 
         {/* Commander Role Switcher */}
         <div className="flex items-center gap-2 mt-6 pt-4 border-t border-slate-800/80 overflow-x-auto pb-1">
-          <span className="text-slate-500 text-[11px] font-semibold uppercase tracking-wider mr-1">Commander Lens:</span>
+          <span className="text-slate-500 text-xs font-semibold uppercase tracking-wider mr-1">Commander Lens:</span>
           {(
             [
               { id: 'INCIDENT_COMMANDER', label: 'Incident Commander (CIO/CISO)' },
@@ -232,7 +232,7 @@ export const CyberCrisisWarRoomEngine: React.FC = () => {
                 Extortion & Ransomware Legal Decision Matrix
               </h3>
             </div>
-            <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-rose-500/20 text-rose-300 border border-rose-500/30">
+            <span className="px-2 py-0.5 rounded text-xs font-mono bg-rose-500/20 text-rose-300 border border-rose-500/30">
               STRICTLY PROHIBITED
             </span>
           </div>
@@ -256,9 +256,9 @@ export const CyberCrisisWarRoomEngine: React.FC = () => {
             <div className="bg-slate-950 p-3 rounded-xl border border-slate-800 flex items-center justify-between">
               <div className="space-y-0.5">
                 <span className="text-xs font-bold text-white">1. Ransom Negotiation Demand Protocol</span>
-                <p className="text-[11px] text-slate-400">Ransomware gang demand: 45 BTC (~S$ 4.8M) for decryption key</p>
+                <p className="text-xs text-slate-400">Ransomware gang demand: 45 BTC (~S$ 4.8M) for decryption key</p>
               </div>
-              <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">
+              <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">
                 BLOCKED BY LEGAL
               </span>
             </div>
@@ -266,9 +266,9 @@ export const CyberCrisisWarRoomEngine: React.FC = () => {
             <div className="bg-slate-950 p-3 rounded-xl border border-slate-800 flex items-center justify-between">
               <div className="space-y-0.5">
                 <span className="text-xs font-bold text-white">2. Immutable Air-Gapped Backup Viability</span>
-                <p className="text-[11px] text-slate-400">AWS S3 Object Lock (WORM) + Veeam Hardened Linux Repository</p>
+                <p className="text-xs text-slate-400">AWS S3 Object Lock (WORM) + Veeam Hardened Linux Repository</p>
               </div>
-              <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center gap-1">
+              <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>100% UNCOMPROMISED</span>
               </span>
@@ -277,9 +277,9 @@ export const CyberCrisisWarRoomEngine: React.FC = () => {
             <div className="bg-slate-950 p-3 rounded-xl border border-slate-800 flex items-center justify-between">
               <div className="space-y-0.5">
                 <span className="text-xs font-bold text-white">3. Clean Metal Active Directory Rebuild</span>
-                <p className="text-[11px] text-slate-400">Zero Trust Forest recovery from offline cryptographic seed</p>
+                <p className="text-xs text-slate-400">Zero Trust Forest recovery from offline cryptographic seed</p>
               </div>
-              <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/40">
+              <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-500/40">
                 ACTIVE REBUILD
               </span>
             </div>
@@ -304,7 +304,7 @@ export const CyberCrisisWarRoomEngine: React.FC = () => {
           {/* RTO / RPO Live Metrics */}
           <div className="grid grid-cols-2 gap-3">
             <div className="bg-slate-950 p-3 rounded-xl border border-slate-800">
-              <span className="text-[10px] text-slate-400 uppercase font-bold tracking-wider block">Recovery Time Objective (RTO)</span>
+              <span className="text-xs text-slate-400 uppercase font-bold tracking-wider block">Recovery Time Objective (RTO)</span>
               <div className="flex items-baseline gap-1 mt-1">
                 <span className="text-xl font-bold font-mono text-emerald-400">23m 40s</span>
                 <span className="text-xs text-slate-400">vs &le; 4.0 hrs (Notice 644)</span>
@@ -315,12 +315,12 @@ export const CyberCrisisWarRoomEngine: React.FC = () => {
             </div>
 
             <div className="bg-slate-950 p-3 rounded-xl border border-slate-800">
-              <span className="text-[10px] text-slate-400 uppercase font-bold tracking-wider block">Recovery Point Objective (RPO)</span>
+              <span className="text-xs text-slate-400 uppercase font-bold tracking-wider block">Recovery Point Objective (RPO)</span>
               <div className="flex items-baseline gap-1 mt-1">
                 <span className="text-xl font-bold font-mono text-cyan-400">12 seconds</span>
                 <span className="text-xs text-slate-400">vs &le; 15 mins</span>
               </div>
-              <span className="text-[10px] text-emerald-400 block mt-1">Zero data loss on settlement transactions</span>
+              <span className="text-xs text-emerald-400 block mt-1">Zero data loss on settlement transactions</span>
             </div>
           </div>
 
@@ -333,15 +333,15 @@ export const CyberCrisisWarRoomEngine: React.FC = () => {
               >
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-[10px] font-bold text-slate-500">#{step.stepNumber}</span>
+                    <span className="font-mono text-xs font-bold text-slate-500">#{step.stepNumber}</span>
                     <span className="text-xs font-bold text-white">{step.title}</span>
                   </div>
-                  <p className="text-[11px] text-slate-400">{step.description}</p>
+                  <p className="text-xs text-slate-400">{step.description}</p>
                 </div>
 
                 <div className="shrink-0 flex items-center gap-2">
                   <span
-                    className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border flex items-center gap-1 ${
+                    className={`px-2.5 py-0.5 rounded-full text-xs font-bold border flex items-center gap-1 ${
                       step.status === 'COMPLETED'
                         ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                         : step.status === 'IN_PROGRESS'
@@ -358,7 +358,7 @@ export const CyberCrisisWarRoomEngine: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleSimulateStepCompletion(step.id)}
-                      className="px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold cursor-pointer"
+                      className="px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer"
                     >
                       Complete
                     </button>

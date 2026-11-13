@@ -394,7 +394,7 @@ export const RemediationPriorityQueue: React.FC<RemediationPriorityQueueProps> =
               }`}
             >
               <span>All Controls</span>
-              <span className="ml-1 text-[10px] font-mono px-1 rounded bg-black/20 text-white">
+              <span className="ml-1 text-xs font-mono px-1 rounded bg-black/20 text-white">
                 {metrics.urgentCount + metrics.highRiskCount}
               </span>
             </button>
@@ -408,7 +408,7 @@ export const RemediationPriorityQueue: React.FC<RemediationPriorityQueueProps> =
             >
               <AlertTriangle className="w-3 h-3" />
               <span>Requires Urgent Remediation</span>
-              <span className="ml-1 text-[10px] font-mono px-1 rounded bg-black/20 text-white">
+              <span className="ml-1 text-xs font-mono px-1 rounded bg-black/20 text-white">
                 {metrics.urgentCount}
               </span>
             </button>
@@ -422,7 +422,7 @@ export const RemediationPriorityQueue: React.FC<RemediationPriorityQueueProps> =
             >
               <ShieldAlert className="w-3 h-3" />
               <span>High Risk Only</span>
-              <span className="ml-1 text-[10px] font-mono px-1 rounded bg-black/20 text-white">
+              <span className="ml-1 text-xs font-mono px-1 rounded bg-black/20 text-white">
                 {metrics.highRiskCount}
               </span>
             </button>
@@ -569,11 +569,11 @@ export const RemediationPriorityQueue: React.FC<RemediationPriorityQueueProps> =
                             <span className="font-mono text-xs font-extrabold text-indigo-600 dark:text-indigo-400">
                               {item.controlCode}
                             </span>
-                            <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                            <span className="text-xs font-mono px-1.5 py-0.2 rounded bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                               {item.framework}
                             </span>
                             <span
-                              className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border ${
+                              className={`text-xs font-mono font-bold px-2 py-0.5 rounded-full border ${
                                 isUrgent
                                   ? 'bg-rose-500/15 text-rose-600 dark:text-rose-300 border-rose-500/30'
                                   : 'bg-amber-500/15 text-amber-600 dark:text-amber-300 border-amber-500/30'
@@ -582,7 +582,7 @@ export const RemediationPriorityQueue: React.FC<RemediationPriorityQueueProps> =
                               {isUrgent ? 'Requires Urgent Remediation' : 'High Risk'}
                             </span>
                             {item.mandatory && (
-                              <span className="text-[9px] font-semibold text-rose-500 uppercase tracking-wider">
+                              <span className="text-xs font-semibold text-rose-500 uppercase tracking-wider">
                                 Mandatory Clause
                               </span>
                             )}
@@ -614,7 +614,7 @@ export const RemediationPriorityQueue: React.FC<RemediationPriorityQueueProps> =
                       <div className="flex items-center justify-between lg:justify-end space-x-3 sm:space-x-4 shrink-0 border-t lg:border-t-0 pt-2 lg:pt-0 border-slate-200/60 dark:border-slate-800/60">
                         {/* Adherence Score Badge */}
                         <div className="text-left lg:text-right">
-                          <span className="text-[10px] text-slate-400 block">Adherence</span>
+                          <span className="text-xs text-slate-400 block">Adherence</span>
                           <span className={`text-sm font-mono font-black ${
                             item.adherenceScore < 45 ? 'text-rose-600 dark:text-rose-400' : 'text-amber-600 dark:text-amber-400'
                           }`}>
@@ -624,7 +624,7 @@ export const RemediationPriorityQueue: React.FC<RemediationPriorityQueueProps> =
 
                         {/* SLA Status Badge */}
                         <div className="text-left lg:text-right">
-                          <span className="text-[10px] text-slate-400 block">SLA Target</span>
+                          <span className="text-xs text-slate-400 block">SLA Target</span>
                           <span className={`inline-flex items-center text-xs font-mono font-bold px-2 py-0.5 rounded ${
                             item.slaStatus === 'OVERDUE'
                               ? 'bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/30'
@@ -693,7 +693,7 @@ export const RemediationPriorityQueue: React.FC<RemediationPriorityQueueProps> =
                               <AlertTriangle className="w-3.5 h-3.5" />
                               <span>Observed Audit Gap &amp; Non-Compliance Root Cause</span>
                             </div>
-                            <p className="text-slate-700 dark:text-slate-300 leading-relaxed text-[11px]">
+                            <p className="text-slate-700 dark:text-slate-300 leading-relaxed text-xs">
                               {item.gapDescription}
                             </p>
                           </div>
@@ -706,7 +706,7 @@ export const RemediationPriorityQueue: React.FC<RemediationPriorityQueueProps> =
                               <Sparkles className="w-3.5 h-3.5" />
                               <span>Recommended Immediate Action Plan</span>
                             </div>
-                            <p className="text-slate-700 dark:text-slate-300 leading-relaxed text-[11px]">
+                            <p className="text-slate-700 dark:text-slate-300 leading-relaxed text-xs">
                               {item.recommendedAction}
                             </p>
                           </div>
@@ -714,7 +714,7 @@ export const RemediationPriorityQueue: React.FC<RemediationPriorityQueueProps> =
 
                         {/* Quick Action Plan Footer */}
                         <div className="mt-3 pt-2.5 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
-                          <div className="flex items-center space-x-2 text-[11px] text-slate-500">
+                          <div className="flex items-center space-x-2 text-xs text-slate-500">
                             <span>Assigned: <strong>{item.departmentLead}</strong></span>
                             <span>&bull;</span>
                             <span>Open Findings: <strong>{item.openFindingsCount}</strong></span>
@@ -725,7 +725,7 @@ export const RemediationPriorityQueue: React.FC<RemediationPriorityQueueProps> =
                           <div className="flex items-center space-x-2">
                             <button
                               onClick={e => handleGenerateCapa(item, e)}
-                              className="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-200/50 dark:hover:bg-slate-800 font-semibold cursor-pointer text-[11px]"
+                              className="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-200/50 dark:hover:bg-slate-800 font-semibold cursor-pointer text-xs"
                             >
                               Dispatch CAPA Ticket
                             </button>
@@ -736,7 +736,7 @@ export const RemediationPriorityQueue: React.FC<RemediationPriorityQueueProps> =
                                   onSelectCell(item.cellRef);
                                 }
                               }}
-                              className="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold cursor-pointer text-[11px] flex items-center space-x-1"
+                              className="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold cursor-pointer text-xs flex items-center space-x-1"
                             >
                               <span>Open Full Forensic Modal</span>
                               <ExternalLink className="w-3 h-3" />

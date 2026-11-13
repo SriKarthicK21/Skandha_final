@@ -10,6 +10,10 @@ import { ztnaRepository } from '../../repositories/ZtnaRepository.js';
 import { ZtnaIdentityLink } from '../../../src/types/ztnaTypes.js';
 import { enterpriseAuditService } from '../EnterpriseAuditService.js';
 import { outboxBrokerService } from '../OutboxBrokerService.js';
+import crypto from 'crypto';
+import { ZtnaError, ZtnaActor, sameActor } from './ZtnaErrors.js';
+import { reqString, reqEnum, reqBool, stringArray } from './ZtnaValidation.js';
+import { ztnaSessionService, BulkEnforcementSummary } from './ZtnaSessionService.js';
 
 export interface IdentityRiskSignalInput {
   userId: string;
@@ -39,38 +43,51 @@ export class ZtnaIdentityService {
     return ztnaRepository.getIdentityLinkByUserId(tenantId, userId);
   }
 
-  public syncUserFromIdp(tenantId: string, userData: {
-    userId: string;
-    email: string;
-    idpProvider: 'ENTRA_ID' | 'OKTA' | 'GOOGLE_WORKSPACE';
-    externalSubjectId: string;
-    mfaEnrolled: boolean;
-    assignedRoles: string[];
-    groups: string[];
-    isPrivileged?: boolean;
-  }): ZtnaIdentityLink {
-    const existing = ztnaRepository.getIdentityLinkByUserId(tenantId, userData.userId);
+  /**
+   * Records an identity received from an IdP sync. Through the admin API this is a
+   * MANUAL_API submission and is labelled as such; it is not an IdP attestation.
+   */
+  public syncUserFromIdp(tenantId: string, body: any, actor: ZtnaActor, recordSource: 'IDP_SYNC' | 'MANUAL_API' = 'MANUAL_API'): ZtnaIdentityLink {
+    const userId = reqString(body, 'userId', { max: 200 });
+    const email = reqString(body, 'email', { max: 320 });
+    if (!/^[^@\s]+@[^@\s]+$/.test(email)) throw new ZtnaError('VALIDATION_ERROR', "'email' is not a valid address");
+    const idpProvider = reqEnum(body, 'idpProvider', ['ENTRA_ID', 'OKTA', 'GOOGLE_WORKSPACE', 'GENERIC_OIDC'] as const);
+    const externalSubjectId = reqString(body, 'externalSubjectId', { max: 200 });
+    const mfaEnrolled = reqBool(body, 'mfaEnrolled');
+    const existing = ztnaRepository.getIdentityLinkByUserId(tenantId, userId);
+    const now = new Date().toISOString();
     const link = ztnaRepository.upsertIdentityLink(tenantId, {
-      ...existing,
-      ...userData,
-      userEmail: userData.email,
+      id: existing?.id || `idp-link-${crypto.randomUUID()}`,
+      tenantId,
+      userId,
+      userEmail: email,
+      idpProvider,
+      externalSubjectId,
+      // Lifecycle status is never reset by a sync; a new identity starts ACTIVE.
       accountStatus: existing?.accountStatus || 'ACTIVE',
-      lastAuthenticationAt: new Date().toISOString(),
+      mfaEnrolled,
+      mfaMethods: stringArray(body, 'mfaMethods', 20),
+      lastAuthenticationAt: existing?.lastAuthenticationAt ?? null,
+      currentRiskScore: existing?.currentRiskScore ?? 0,
+      identityRiskLevel: existing?.identityRiskLevel || 'LOW',
+      identityRiskReasons: existing?.identityRiskReasons || [],
+      assignedRoles: stringArray(body, 'assignedRoles'),
+      groups: stringArray(body, 'groups'),
+      isPrivileged: body?.isPrivileged === true,
+      recordSource,
+      updatedAt: now,
     });
 
     enterpriseAuditService.recordAuditLog({
       tenantId,
-      action: 'IDENTITY_SYNCED_FROM_IDP',
-      entityType: 'ZTNA_IDENTITY',
+      action: 'ZTNA_IDENTITY_SYNCED',
+      entity: 'ZTNA_IDENTITY',
       entityId: link.id,
-      actor: 'system:idp_sync',
-      details: {
-        userId: userData.userId,
-        idpProvider: userData.idpProvider,
-        mfaEnrolled: userData.mfaEnrolled,
-      },
+      actor: actor.email,
+      actorRole: 'ZTNA_POLICY_ADMIN',
+      previousState: existing || undefined,
+      newState: { userId, idpProvider, mfaEnrolled, recordSource },
     });
-
     return link;
   }
 
@@ -128,52 +145,37 @@ export class ZtnaIdentityService {
     };
   }
 
-  public suspendOrDeprovisionUser(tenantId: string, userId: string, action: 'SUSPEND' | 'DEPROVISION', actorEmail: string): {
+  /**
+   * Suspends or deprovisions a user in SKANDA (decision state) and requests
+   * termination of their live sessions at the provider. Sessions are only marked
+   * TERMINATED once the provider confirms (ZTNA-007).
+   */
+  public async suspendOrDeprovisionUser(tenantId: string, userId: string, action: 'SUSPEND' | 'DEPROVISION' | 'TERMINATE', actor: ZtnaActor): Promise<{
     identity: ZtnaIdentityLink;
-    revokedSessionCount: number;
-  } {
+    enforcement: BulkEnforcementSummary;
+  }> {
     const identity = ztnaRepository.getIdentityLinkByUserId(tenantId, userId);
-    if (!identity) {
-      throw new Error(`User ${userId} not found in tenant ${tenantId}`);
+    if (!identity) throw new ZtnaError('NOT_FOUND', 'Identity not found');
+    if (sameActor({ userId: identity.userId, email: identity.userEmail }, actor)) {
+      throw new ZtnaError('SOD_VIOLATION', 'Administrators cannot change their own lifecycle state');
     }
-
-    const updatedStatus = action === 'SUSPEND' ? 'SUSPENDED' : 'TERMINATED';
-    const updated = ztnaRepository.upsertIdentityLink(tenantId, {
-      ...identity,
-      accountStatus: updatedStatus,
-    });
-
-    // Immediately locate and terminate all active sessions for this user
-    const activeSessions = ztnaRepository.getSessions(tenantId, { userId, state: 'ACTIVE' });
-    let count = 0;
-    for (const session of activeSessions) {
-      ztnaRepository.updateSessionState(
-        tenantId,
-        session.id,
-        'REVOKED',
-        'ENFORCEMENT_INITIATED',
-        `User ${action.toLowerCase()}ed by ${actorEmail}`
-      );
-      count++;
-    }
+    const updatedStatus: ZtnaIdentityLink['accountStatus'] = action === 'SUSPEND' ? 'SUSPENDED' : 'TERMINATED';
+    const updated = ztnaRepository.upsertIdentityLink(tenantId, { ...identity, accountStatus: updatedStatus });
+    const sessions = ztnaRepository.getSessions(tenantId, { userId });
+    const enforcement = await ztnaSessionService.enforceOnSessions(tenantId, sessions, 'TERMINATE_SESSION', `User ${action} by ${actor.email}`, actor.email);
 
     enterpriseAuditService.recordAuditLog({
       tenantId,
-      action: `USER_${action}ED_ZTNA_REVOCATION`,
-      entityType: 'ZTNA_USER_LIFECYCLE',
+      action: `ZTNA_USER_${action}`,
+      entity: 'ZTNA_IDENTITY',
       entityId: userId,
-      actor: actorEmail,
-      details: {
-        userId,
-        action,
-        revokedSessionCount: count,
-      },
+      actor: actor.email,
+      actorRole: 'ZTNA_POLICY_ADMIN',
+      previousState: { accountStatus: identity.accountStatus },
+      newState: { accountStatus: updatedStatus, ...enforcement, results: undefined },
+      result: enforcement.overallStatus === 'ENFORCEMENT_CONFIRMED' || enforcement.overallStatus === 'NO_SESSIONS' ? 'SUCCESS' : 'FAILURE',
     });
-
-    return {
-      identity: updated,
-      revokedSessionCount: count,
-    };
+    return { identity: updated, enforcement };
   }
 }
 

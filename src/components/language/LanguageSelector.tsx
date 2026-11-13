@@ -164,10 +164,10 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
             {/* Header info & Search box */}
             <div className="p-2 border-b border-slate-100 dark:border-slate-800 mb-1">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[10px] font-mono uppercase font-bold tracking-wider text-slate-400">
+                <span className="text-xs font-mono uppercase font-bold tracking-wider text-slate-400">
                   Select Language • சர்வதேச மொழி
                 </span>
-                <span className="text-[9.5px] font-mono px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-500 font-bold">
+                <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-500 font-bold">
                   {allLocales.length} Locales
                 </span>
               </div>
@@ -226,14 +226,14 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
                           <span className="font-bold text-xs truncate">
                             {locale.nativeName}
                           </span>
-                          <span className="text-[10px] text-slate-400 truncate">
+                          <span className="text-xs text-slate-400 truncate">
                             {locale.name} • {locale.countryName}
                           </span>
                         </div>
                       </div>
 
                       <div className="flex items-center space-x-1.5 shrink-0">
-                        <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-semibold">
+                        <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-semibold">
                           {locale.code}
                         </span>
                         {isSelected && (
@@ -247,7 +247,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
             </div>
 
             {/* Footer status notice */}
-            <div className="p-2 border-t border-slate-100 dark:border-slate-800 mt-1 flex items-center justify-between text-[10px] text-slate-400">
+            <div className="p-2 border-t border-slate-100 dark:border-slate-800 mt-1 flex items-center justify-between text-xs text-slate-400">
               <span>Dynamic Language Switching</span>
               <span className="font-mono text-emerald-500 font-semibold">● No Page Reload</span>
             </div>

@@ -3,6 +3,7 @@
 // Path: src/components/compliance/InteractiveStageWorkspaceModal.tsx
 // ============================================================================
 
+import { useToast } from '../common/ToastContainer';
 import React, { useState, useEffect } from 'react';
 import { useGRC } from '../../context/GRCContext';
 import {
@@ -67,7 +68,9 @@ export const InteractiveStageWorkspaceModal: React.FC<InteractiveStageWorkspaceM
   initialStageCode = 'EVIDENCE',
   onStageChange
 }) => {
-  const { theme, showToast } = useGRC();
+  const {theme } = useGRC();
+  const { showToast: pushToast } = useToast();
+  const showToast = (message: string, type: 'success' | 'error' | 'warning' | 'info' = 'info') => pushToast({ title: message, type });
   const isLight = theme === 'light';
 
   const [activeStageCode, setActiveStageCode] = useState<StageCode>(initialStageCode);
@@ -243,11 +246,11 @@ export const InteractiveStageWorkspaceModal: React.FC<InteractiveStageWorkspaceM
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-500 border border-blue-500/20">
+                <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-500 border border-blue-500/20">
                   STAGE 0{currentMeta.number} OF 06
                 </span>
                 <span
-                  className={`text-[10px] font-mono px-2 py-0.5 rounded-full font-bold uppercase tracking-wider ${
+                  className={`text-xs font-mono px-2 py-0.5 rounded-full font-bold uppercase tracking-wider ${
                     stageDetails?.status === 'COMPLETED'
                       ? 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/30'
                       : stageDetails?.status === 'IN_PROGRESS'
@@ -314,7 +317,7 @@ export const InteractiveStageWorkspaceModal: React.FC<InteractiveStageWorkspaceM
         >
           <div className="flex items-center space-x-6">
             <div>
-              <span className="text-slate-400 block text-[10px] uppercase font-mono">Stage Progress</span>
+              <span className="text-slate-400 block text-xs uppercase font-mono">Stage Progress</span>
               <div className="flex items-center space-x-2 mt-0.5">
                 <div className="w-32 bg-slate-200 dark:bg-slate-800 rounded-full h-2 overflow-hidden">
                   <div
@@ -329,19 +332,19 @@ export const InteractiveStageWorkspaceModal: React.FC<InteractiveStageWorkspaceM
             </div>
 
             <div>
-              <span className="text-slate-400 block text-[10px] uppercase font-mono">Stage Lead</span>
+              <span className="text-slate-400 block text-xs uppercase font-mono">Stage Lead</span>
               <span className="font-semibold text-slate-800 dark:text-slate-200 mt-0.5 block">
                 {stageDetails?.ownerName || 'Arjun Mehta'} <span className="text-slate-400 font-normal">({stageDetails?.ownerTitle || 'CISO'})</span>
               </span>
             </div>
 
             <div className="hidden sm:block">
-              <span className="text-slate-400 block text-[10px] uppercase font-mono">Target Frameworks</span>
+              <span className="text-slate-400 block text-xs uppercase font-mono">Target Frameworks</span>
               <div className="flex items-center space-x-1.5 mt-0.5">
-                <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-blue-500/10 text-blue-400 border border-blue-500/20">ISO 27001</span>
-                <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">SOC 2</span>
-                <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-purple-500/10 text-purple-400 border border-purple-500/20">MAS TRM</span>
-                <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">ISO 42001</span>
+                <span className="px-1.5 py-0.5 rounded text-xs font-mono bg-blue-500/10 text-blue-400 border border-blue-500/20">ISO 27001</span>
+                <span className="px-1.5 py-0.5 rounded text-xs font-mono bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">SOC 2</span>
+                <span className="px-1.5 py-0.5 rounded text-xs font-mono bg-purple-500/10 text-purple-400 border border-purple-500/20">MAS TRM</span>
+                <span className="px-1.5 py-0.5 rounded text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">ISO 42001</span>
               </div>
             </div>
           </div>
@@ -500,14 +503,14 @@ export const InteractiveStageWorkspaceModal: React.FC<InteractiveStageWorkspaceM
                               {activity.title}
                             </span>
                             {activity.mandatory && (
-                              <span className="text-[10px] font-mono px-1.5 py-0.2 bg-rose-500/10 text-rose-400 border border-rose-500/20 rounded">
+                              <span className="text-xs font-mono px-1.5 py-0.2 bg-rose-500/10 text-rose-400 border border-rose-500/20 rounded">
                                 MANDATORY
                               </span>
                             )}
                           </div>
                           <p className="text-xs text-slate-400 mt-1">{activity.description}</p>
 
-                          <div className="flex items-center space-x-3 mt-2 text-[11px] text-slate-400">
+                          <div className="flex items-center space-x-3 mt-2 text-xs text-slate-400">
                             <span className="flex items-center space-x-1">
                               <Building2 className="w-3 h-3 text-slate-500" />
                               <span className="font-medium text-slate-300">{activity.department}</span>
@@ -528,7 +531,7 @@ export const InteractiveStageWorkspaceModal: React.FC<InteractiveStageWorkspaceM
 
                       <div className="shrink-0 flex items-center space-x-2">
                         <span
-                          className={`text-[10px] font-mono px-2 py-0.5 rounded font-bold ${
+                          className={`text-xs font-mono px-2 py-0.5 rounded font-bold ${
                             isDone
                               ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
                               : 'bg-blue-500/10 text-blue-400 border border-blue-500/20'
@@ -559,12 +562,12 @@ export const InteractiveStageWorkspaceModal: React.FC<InteractiveStageWorkspaceM
                       <div className="flex items-center justify-between mb-2">
                         <div className="flex items-center space-x-2">
                           <FileText className="w-4 h-4 text-blue-400" />
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                          <span className="text-xs font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">
                             {deliv.type}
                           </span>
                         </div>
                         <span
-                          className={`text-[10px] font-mono px-2 py-0.5 rounded font-bold ${
+                          className={`text-xs font-mono px-2 py-0.5 rounded font-bold ${
                             deliv.status === 'APPROVED'
                               ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
                               : 'bg-amber-500/10 text-amber-400 border border-amber-500/20'
@@ -581,7 +584,7 @@ export const InteractiveStageWorkspaceModal: React.FC<InteractiveStageWorkspaceM
                     </div>
 
                     <div className="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs">
-                      <div className="text-slate-400 font-mono text-[11px]">
+                      <div className="text-slate-400 font-mono text-xs">
                         {deliv.version} • {deliv.fileSize || '1.8 MB'}
                       </div>
                       <div className="flex items-center space-x-2">

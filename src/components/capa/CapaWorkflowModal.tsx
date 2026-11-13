@@ -474,7 +474,7 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
                 <span className="font-mono text-xs font-bold text-sky-400">{currentFinding.findingCode}</span>
                 <span className="text-slate-500">•</span>
                 <span
-                  className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                  className={`px-2 py-0.5 rounded text-xs font-bold ${
                     currentFinding.severity === 'Major Non-Conformity'
                       ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
                       : currentFinding.severity === 'Minor Non-Conformity'
@@ -486,7 +486,7 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
                 </span>
                 <span className="text-slate-500">•</span>
                 <span
-                  className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold flex items-center space-x-1 ${
+                  className={`px-2 py-0.5 rounded text-xs font-mono font-bold flex items-center space-x-1 ${
                     currentFinding.status === 'Closed Verified'
                       ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
                       : currentFinding.status === 'Verification Pending'
@@ -568,7 +568,7 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-[11px] truncate">{stage.label}</span>
+                    <span className="font-bold text-xs truncate">{stage.label}</span>
                     {isPast && stage.num !== 5 && <CheckCircle2 className="w-3 h-3 text-emerald-400" />}
                     {stage.num === 5 && currentFinding.status === 'Closed Verified' && (
                       <CheckCircle2 className="w-3 h-3 text-emerald-400" />
@@ -577,7 +577,7 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
                       <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
                     )}
                   </div>
-                  <span className="text-[10px] text-slate-400 font-mono mt-0.5 truncate">{stage.desc}</span>
+                  <span className="text-xs text-slate-400 font-mono mt-0.5 truncate">{stage.desc}</span>
                 </button>
               );
             })}
@@ -597,11 +597,11 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
                     <Building className="w-4 h-4 text-sky-400" />
                     <span>Audit Finding Identification & Traceability Linkage</span>
                   </h3>
-                  <p className="text-slate-400 text-[11px] mt-0.5">
+                  <p className="text-slate-400 text-xs mt-0.5">
                     Original non-conformity raised during internal/external audit fieldwork pursuant to ISO 19011.
                   </p>
                 </div>
-                <div className="flex items-center space-x-2 font-mono text-[11px] text-slate-400">
+                <div className="flex items-center space-x-2 font-mono text-xs text-slate-400">
                   <span>Raised By: <strong className="text-slate-200">{currentFinding.raisedBy}</strong></span>
                   <span>•</span>
                   <span>Date: <strong className="text-slate-200">{new Date(currentFinding.raisedDate).toLocaleDateString()}</strong></span>
@@ -610,24 +610,24 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 space-y-1">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Audit Source</span>
+                  <span className="text-xs uppercase font-bold text-slate-400 block">Audit Source</span>
                   <span className="text-slate-200 font-semibold text-xs">{currentFinding.source.replace(/_/g, ' ')}</span>
-                  <p className="text-[10px] text-slate-500">Formal engagement origin</p>
+                  <p className="text-xs text-slate-500">Formal engagement origin</p>
                 </div>
                 <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 space-y-1">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Clause / Control Reference</span>
+                  <span className="text-xs uppercase font-bold text-slate-400 block">Clause / Control Reference</span>
                   <span className="text-sky-400 font-mono font-semibold text-xs">{currentFinding.clauseOrControl}</span>
-                  <p className="text-[10px] text-slate-500">ISO/IEC 27001 / MAS TRM requirement</p>
+                  <p className="text-xs text-slate-500">ISO/IEC 27001 / MAS TRM requirement</p>
                 </div>
                 <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 space-y-1">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Responsible Department</span>
+                  <span className="text-xs uppercase font-bold text-slate-400 block">Responsible Department</span>
                   <span className="text-slate-200 font-semibold text-xs">{currentFinding.department}</span>
-                  <p className="text-[10px] text-slate-500">Action Owner: {currentFinding.capaPlan.owner}</p>
+                  <p className="text-xs text-slate-500">Action Owner: {currentFinding.capaPlan.owner}</p>
                 </div>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 space-y-2">
-                <span className="text-[10px] uppercase font-bold text-slate-400 block">
+                <span className="text-xs uppercase font-bold text-slate-400 block">
                   Deficiency Statement & Objective Audit Evidence Observed
                 </span>
                 <p className="text-slate-200 text-xs leading-relaxed">
@@ -658,7 +658,7 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
                     <Hash className="w-4 h-4 text-amber-400" />
                     <span>Recursive 5-Whys Root Cause Analysis Engine</span>
                   </h3>
-                  <p className="text-slate-400 text-[11px] mt-0.5">
+                  <p className="text-slate-400 text-xs mt-0.5">
                     Drill down past operational symptoms into the fundamental management, architectural, or procedural root cause.
                   </p>
                 </div>
@@ -674,33 +674,33 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
               {/* Ishikawa Systemic Failure Category Breakdown */}
               <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400">
+                  <span className="text-xs uppercase font-bold tracking-wider text-slate-400">
                     Systemic Failure Categorization (Ishikawa 4-Pillars)
                   </span>
-                  <span className="text-[10px] text-amber-400 font-mono">
+                  <span className="text-xs text-amber-400 font-mono">
                     Clause 10.2 Requirement
                   </span>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   <div className={`p-2.5 rounded-lg border text-center ${categoryCounts.People > 0 ? 'bg-indigo-500/10 border-indigo-500/30 text-indigo-300' : 'bg-slate-900/40 border-slate-800 text-slate-500'}`}>
-                    <span className="text-[10px] uppercase block font-bold">People</span>
+                    <span className="text-xs uppercase block font-bold">People</span>
                     <span className="text-xs font-mono font-bold">{categoryCounts.People} Nodes</span>
-                    <span className="text-[9px] block text-slate-400">Training / Competency</span>
+                    <span className="text-xs block text-slate-400">Training / Competency</span>
                   </div>
                   <div className={`p-2.5 rounded-lg border text-center ${categoryCounts.Process > 0 ? 'bg-amber-500/10 border-amber-500/30 text-amber-300' : 'bg-slate-900/40 border-slate-800 text-slate-500'}`}>
-                    <span className="text-[10px] uppercase block font-bold">Process</span>
+                    <span className="text-xs uppercase block font-bold">Process</span>
                     <span className="text-xs font-mono font-bold">{categoryCounts.Process} Nodes</span>
-                    <span className="text-[9px] block text-slate-400">SOP / Procedure Deficit</span>
+                    <span className="text-xs block text-slate-400">SOP / Procedure Deficit</span>
                   </div>
                   <div className={`p-2.5 rounded-lg border text-center ${categoryCounts.Technology > 0 ? 'bg-sky-500/10 border-sky-500/30 text-sky-300' : 'bg-slate-900/40 border-slate-800 text-slate-500'}`}>
-                    <span className="text-[10px] uppercase block font-bold">Technology</span>
+                    <span className="text-xs uppercase block font-bold">Technology</span>
                     <span className="text-xs font-mono font-bold">{categoryCounts.Technology} Nodes</span>
-                    <span className="text-[9px] block text-slate-400">Tooling / Automation</span>
+                    <span className="text-xs block text-slate-400">Tooling / Automation</span>
                   </div>
                   <div className={`p-2.5 rounded-lg border text-center ${categoryCounts.Governance > 0 ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300' : 'bg-slate-900/40 border-slate-800 text-slate-500'}`}>
-                    <span className="text-[10px] uppercase block font-bold">Governance</span>
+                    <span className="text-xs uppercase block font-bold">Governance</span>
                     <span className="text-xs font-mono font-bold">{categoryCounts.Governance} Nodes</span>
-                    <span className="text-[9px] block text-slate-400">Policy / Oversight</span>
+                    <span className="text-xs block text-slate-400">Policy / Oversight</span>
                   </div>
                 </div>
               </div>
@@ -711,7 +711,7 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
                   <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
                   <div>
                     <strong className="font-bold text-rose-200 block mb-0.5">Lead Auditor Warning: Superficial Root Cause Detected</strong>
-                    <p className="text-[11px] text-rose-300 leading-relaxed">
+                    <p className="text-xs text-rose-300 leading-relaxed">
                       Phrases like "user error", "human error", or "employee forgot" trigger automatic major non-conformities under ISO/IEC 27001:2022 Clause 10.2. Lead auditors expect you to identify <em>why</em> the management system or technical safeguard permitted human error to occur without automated prevention or detection.
                     </p>
                   </div>
@@ -743,7 +743,7 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
                         <select
                           value={step.category || 'Process'}
                           onChange={e => handleUpdateWhy(step.whyNumber, 'category', e.target.value)}
-                          className="px-2 py-1 rounded-lg text-[10px] font-mono bg-slate-900 border border-slate-700 text-slate-300 focus:outline-none focus:border-amber-400 cursor-pointer"
+                          className="px-2 py-1 rounded-lg text-xs font-mono bg-slate-900 border border-slate-700 text-slate-300 focus:outline-none focus:border-amber-400 cursor-pointer"
                         >
                           <option value="Process">Process</option>
                           <option value="Technology">Technology</option>
@@ -794,7 +794,7 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
               {/* Synthesized Root Cause Statement */}
               <div className="p-4 rounded-xl bg-amber-950/20 border border-amber-500/30 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-amber-400 block">
+                  <span className="text-xs font-bold uppercase tracking-wider text-amber-400 block">
                     Final Synthesized Root Cause Statement
                   </span>
                   <button
@@ -802,7 +802,7 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
                       const lastAnswer = fiveWhys[fiveWhys.length - 1]?.answer;
                       if (lastAnswer) setRootCauseStatement(lastAnswer);
                     }}
-                    className="text-[10px] text-amber-300 hover:underline cursor-pointer"
+                    className="text-xs text-amber-300 hover:underline cursor-pointer"
                   >
                     Use Answer from Why #{fiveWhys.length}
                   </button>
@@ -818,14 +818,14 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
 
               {/* Contributing Factors */}
               <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 space-y-2">
-                <span className="text-[10px] font-bold uppercase text-slate-400 block">
+                <span className="text-xs font-bold uppercase text-slate-400 block">
                   Contributing Factors & Latent Vulnerabilities
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {contributingFactors.map((factor, idx) => (
                     <span
                       key={idx}
-                      className="px-2.5 py-1 rounded-lg text-[10px] font-mono bg-slate-900 border border-slate-700 text-slate-300 flex items-center space-x-1.5"
+                      className="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-900 border border-slate-700 text-slate-300 flex items-center space-x-1.5"
                     >
                       <span>{factor}</span>
                       <button
@@ -897,11 +897,11 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
                     <FileText className="w-4 h-4 text-emerald-400" />
                     <span>Dual-Track Corrective & Preventive Action Plan (CAPA)</span>
                   </h3>
-                  <p className="text-slate-400 text-[11px] mt-0.5">
+                  <p className="text-slate-400 text-xs mt-0.5">
                     ISO/IEC 27001 Clause 10.2 requires both immediate containment of the nonconformity AND systemic preventive action.
                   </p>
                 </div>
-                <div className="text-right font-mono text-[10px] text-slate-400">
+                <div className="text-right font-mono text-xs text-slate-400">
                   <span>Root Cause: <strong className="text-amber-400">{currentFinding.rootCauseAnalysis.rootCauseStatement || 'Defined'}</strong></span>
                 </div>
               </div>
@@ -915,7 +915,7 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
                     </span>
                     <div>
                       <h4 className="font-bold text-sky-300 text-xs">Corrective Action (Immediate Containment)</h4>
-                      <p className="text-[10px] text-slate-400">Remediate this specific detected nonconformity.</p>
+                      <p className="text-xs text-slate-400">Remediate this specific detected nonconformity.</p>
                     </div>
                   </div>
                   <textarea
@@ -935,7 +935,7 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
                     </span>
                     <div>
                       <h4 className="font-bold text-emerald-300 text-xs">Preventive Action (Systemic Recurrence Prevention)</h4>
-                      <p className="text-[10px] text-slate-400">Eliminate the root cause so it can never recur company-wide.</p>
+                      <p className="text-xs text-slate-400">Eliminate the root cause so it can never recur company-wide.</p>
                     </div>
                   </div>
                   <textarea
@@ -951,7 +951,7 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
               {/* Assignment & Governance */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 rounded-xl bg-slate-950/60 border border-slate-800">
                 <div className="space-y-1.5">
-                  <label className="text-[10px] uppercase font-bold text-slate-400">Assigned Action Owner</label>
+                  <label className="text-xs uppercase font-bold text-slate-400">Assigned Action Owner</label>
                   <input
                     type="text"
                     value={actionOwner}
@@ -961,7 +961,7 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-[10px] uppercase font-bold text-slate-400">Target Implementation Due Date</label>
+                  <label className="text-xs uppercase font-bold text-slate-400">Target Implementation Due Date</label>
                   <input
                     type="date"
                     value={targetDate}
@@ -970,7 +970,7 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
                   />
                 </div>
                 <div className="col-span-2 space-y-1.5">
-                  <label className="text-[10px] uppercase font-bold text-slate-400">
+                  <label className="text-xs uppercase font-bold text-slate-400">
                     Mandatory Objective Evidence Required for Audit Verification
                   </label>
                   <input
@@ -1014,18 +1014,18 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
                     <FileCheck2 className="w-4 h-4 text-sky-400" />
                     <span>Implementation Execution & Objective Evidence Center</span>
                   </h3>
-                  <p className="text-slate-400 text-[11px] mt-0.5">
+                  <p className="text-slate-400 text-xs mt-0.5">
                     Action owners log execution progress and attach verifiable evidence artifacts before requesting independent audit inspection.
                   </p>
                 </div>
-                <div className="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 font-mono text-[10px] text-slate-300">
+                <div className="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 font-mono text-xs text-slate-300">
                   Required: {currentFinding.capaPlan.evidenceRequired || 'Documented Artifacts'}
                 </div>
               </div>
 
               {/* Implementation Log Notes */}
               <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 space-y-2">
-                <label className="text-[10px] uppercase font-bold text-slate-400 block">
+                <label className="text-xs uppercase font-bold text-slate-400 block">
                   Action Owner Implementation Execution Notes
                 </label>
                 <textarea
@@ -1040,10 +1040,10 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
               {/* Attached Evidence Artifacts List */}
               <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">
+                  <span className="text-xs uppercase font-bold text-slate-400 block">
                     Attached Objective Evidence Artifacts ({attachedArtifacts.length})
                   </span>
-                  <span className="text-[10px] text-slate-500 font-mono">SHA-256 Verifiable Hashes</span>
+                  <span className="text-xs text-slate-500 font-mono">SHA-256 Verifiable Hashes</span>
                 </div>
 
                 {attachedArtifacts.length > 0 ? (
@@ -1057,16 +1057,16 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
                           <FileText className="w-4 h-4 text-indigo-400 shrink-0" />
                           <div>
                             <span className="font-bold text-slate-200 block text-xs">{art.title}</span>
-                            <span className="text-[10px] text-slate-400 font-mono">
+                            <span className="text-xs text-slate-400 font-mono">
                               Ref: {art.fileRef} • Uploaded by {art.uploadedBy} on {new Date(art.uploadedAt).toLocaleDateString()}
                             </span>
                           </div>
                         </div>
                         <div className="flex items-center space-x-3 text-right">
-                          <span className="text-[10px] font-mono text-slate-500 hidden md:inline">
+                          <span className="text-xs font-mono text-slate-500 hidden md:inline">
                             {art.hash ? `SHA256:${art.hash.substring(0, 16)}...` : 'HASH-VERIFIED'}
                           </span>
-                          <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[9px] font-bold">
+                          <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold">
                             ATTACHED
                           </span>
                         </div>
@@ -1077,7 +1077,7 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
                   <div className="text-center py-6 border border-dashed border-slate-800 rounded-xl text-slate-500">
                     <UploadCloud className="w-6 h-6 mx-auto mb-1 text-slate-600" />
                     <p className="text-xs">No evidence artifacts attached yet.</p>
-                    <p className="text-[10px] text-slate-600">Attach files or logs below to enable independent validation.</p>
+                    <p className="text-xs text-slate-600">Attach files or logs below to enable independent validation.</p>
                   </div>
                 )}
 
@@ -1140,11 +1140,11 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
                     <ShieldCheck className="w-4 h-4" />
                     <span>ISO/IEC 27001 Clause 10.2 & ISO 19011:2018 INDEPENDENT AUDIT VERIFICATION GATE</span>
                   </div>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                  <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
                     ZERO SELF-APPROVAL ENFORCED
                   </span>
                 </div>
-                <p className="text-slate-300 text-[11px] leading-relaxed">
+                <p className="text-slate-300 text-xs leading-relaxed">
                   <strong>Regulatory Invariant:</strong> Under ISO 19011:2018 §4(e) (Independence) and ISO 27001 Clause 10.2, the auditee or action owner is strictly prohibited from signing off or closing their own nonconformity. Formal closure requires an independent auditor to inspect operating evidence, execute a test of operating effectiveness (TOE), and sign off with a verifiable digital signature.
                 </p>
               </div>
@@ -1160,7 +1160,7 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
                   </div>
                   <button
                     onClick={() => setSimulateAuditorRole(true)}
-                    className="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-white cursor-pointer shrink-0 ml-2"
+                    className="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-white cursor-pointer shrink-0 ml-2"
                   >
                     Switch to Independent Lead Auditor Role
                   </button>
@@ -1177,44 +1177,44 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
                         THIS FINDING IS FORMALLY CLOSED & INDEPENDENTLY VERIFIED
                       </span>
                     </div>
-                    <span className="text-emerald-400 font-mono text-[10px]">
+                    <span className="text-emerald-400 font-mono text-xs">
                       Validated: {new Date(existingVal.validatedAt).toLocaleString()}
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-[11px] pt-1">
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs pt-1">
                     <div>
-                      <span className="text-[10px] text-slate-400 block uppercase font-bold">Independent Auditor</span>
+                      <span className="text-xs text-slate-400 block uppercase font-bold">Independent Auditor</span>
                       <span className="text-slate-200 font-semibold">{existingVal.auditorName}</span>
-                      <span className="text-[10px] text-slate-400 block">{existingVal.auditorRole}</span>
+                      <span className="text-xs text-slate-400 block">{existingVal.auditorRole}</span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-slate-400 block uppercase font-bold">Audit Retest Ref</span>
+                      <span className="text-xs text-slate-400 block uppercase font-bold">Audit Retest Ref</span>
                       <span className="text-sky-400 font-mono font-bold">{existingVal.auditProgramRef}</span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-slate-400 block uppercase font-bold">TOE Conclusion</span>
+                      <span className="text-xs text-slate-400 block uppercase font-bold">TOE Conclusion</span>
                       <span className="text-emerald-300 font-bold">{existingVal.testOfOperatingEffectiveness}</span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-slate-400 block uppercase font-bold">Sample Inspected</span>
+                      <span className="text-xs text-slate-400 block uppercase font-bold">Sample Inspected</span>
                       <span className="text-slate-200 font-mono">{existingVal.sampleSizeInspected} units</span>
                     </div>
                   </div>
 
-                  <div className="p-3 rounded-lg bg-slate-950/80 border border-slate-800 text-[11px] space-y-1">
-                    <span className="text-[10px] text-slate-400 uppercase font-bold block">Auditor Observations:</span>
+                  <div className="p-3 rounded-lg bg-slate-950/80 border border-slate-800 text-xs space-y-1">
+                    <span className="text-xs text-slate-400 uppercase font-bold block">Auditor Observations:</span>
                     <p className="text-slate-300 italic">"{existingVal.auditorObservations}"</p>
                   </div>
 
-                  <div className="flex items-center justify-between p-2 rounded-lg bg-slate-950 border border-slate-800 font-mono text-[10px]">
+                  <div className="flex items-center justify-between p-2 rounded-lg bg-slate-950 border border-slate-800 font-mono text-xs">
                     <div className="truncate mr-2">
                       <span className="text-slate-500">Digital Seal: </span>
                       <span className="text-emerald-400 font-bold truncate">{existingVal.digitalSignatureHash}</span>
                     </div>
                     <button
                       onClick={() => setShowCertModal(true)}
-                      className="px-2.5 py-1 rounded bg-emerald-600/30 hover:bg-emerald-600/40 text-emerald-200 text-[10px] font-bold shrink-0 cursor-pointer"
+                      className="px-2.5 py-1 rounded bg-emerald-600/30 hover:bg-emerald-600/40 text-emerald-200 text-xs font-bold shrink-0 cursor-pointer"
                     >
                       Open Certificate
                     </button>
@@ -1241,15 +1241,15 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
                           ISO 27001 Clause 10.2 Mandatory 60-Day Effectiveness Verification Window
                         </span>
                       </div>
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold ${isEffectivenessWindowSatisfied ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'}`}>
+                      <span className={`px-2 py-0.5 rounded text-xs font-mono font-bold ${isEffectivenessWindowSatisfied ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'}`}>
                         {isEffectivenessWindowSatisfied ? 'MATURATION SATISFIED' : `${daysRemainingInWindow} DAYS REMAINING`}
                       </span>
                     </div>
 
-                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 text-[11px] text-slate-300">
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs text-slate-300">
                       <div>
                         <span>Observed Lapsed Time: <strong className="text-white font-mono">{daysSinceCompletion} days</strong> since remediation milestone.</span>
-                        <p className="text-[10px] text-slate-400 mt-0.5">
+                        <p className="text-xs text-slate-400 mt-0.5">
                           Lead auditor accreditation rules require demonstrable non-recurrence over a sustained operating cycle before sign-off.
                         </p>
                       </div>
@@ -1260,7 +1260,7 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
                           onChange={e => setAccelerateEffectivenessWindow(e.target.checked)}
                           className="w-3.5 h-3.5 rounded text-amber-500 focus:ring-amber-400 bg-slate-800 border-slate-600"
                         />
-                        <span className="text-[10px] text-slate-300 font-medium">
+                        <span className="text-xs text-slate-300 font-medium">
                           Auditor Accelerated Certification (Simulate 60-Day Maturation)
                         </span>
                       </label>
@@ -1275,7 +1275,7 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
                     </h4>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                       <div className="space-y-1">
-                        <label className="text-[10px] uppercase font-bold text-slate-400">Auditor Name</label>
+                        <label className="text-xs uppercase font-bold text-slate-400">Auditor Name</label>
                         <input
                           type="text"
                           value={auditorName}
@@ -1284,7 +1284,7 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
                         />
                       </div>
                       <div className="space-y-1">
-                        <label className="text-[10px] uppercase font-bold text-slate-400">Auditor Professional Title</label>
+                        <label className="text-xs uppercase font-bold text-slate-400">Auditor Professional Title</label>
                         <input
                           type="text"
                           value={auditorRole}
@@ -1293,7 +1293,7 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
                         />
                       </div>
                       <div className="space-y-1">
-                        <label className="text-[10px] uppercase font-bold text-slate-400">Audit Program / Retest Ref</label>
+                        <label className="text-xs uppercase font-bold text-slate-400">Audit Program / Retest Ref</label>
                         <input
                           type="text"
                           value={auditProgramRef}
@@ -1312,7 +1312,7 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
                     </h4>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                       <div className="space-y-1 col-span-2">
-                        <label className="text-[10px] uppercase font-bold text-slate-400">Sampling & Testing Methodology</label>
+                        <label className="text-xs uppercase font-bold text-slate-400">Sampling & Testing Methodology</label>
                         <input
                           type="text"
                           value={samplingMethodology}
@@ -1322,7 +1322,7 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
                         />
                       </div>
                       <div className="space-y-1">
-                        <label className="text-[10px] uppercase font-bold text-slate-400">Sample Population Size</label>
+                        <label className="text-xs uppercase font-bold text-slate-400">Sample Population Size</label>
                         <input
                           type="number"
                           value={sampleSizeInspected}
@@ -1331,7 +1331,7 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
                         />
                       </div>
                       <div className="col-span-3 space-y-1">
-                        <label className="text-[10px] uppercase font-bold text-slate-400">
+                        <label className="text-xs uppercase font-bold text-slate-400">
                           Auditor Retest Observations & Evaluation of Evidence
                         </label>
                         <textarea
@@ -1345,7 +1345,7 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
                     </div>
 
                     <div className="pt-2 border-t border-slate-800">
-                      <label className="text-[10px] uppercase font-bold text-slate-400 block mb-1.5">
+                      <label className="text-xs uppercase font-bold text-slate-400 block mb-1.5">
                         Operating Effectiveness Test Result Conclusion
                       </label>
                       <div className="grid grid-cols-3 gap-2">
@@ -1369,7 +1369,7 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
                             }`}
                           >
                             <span className="block text-xs">{opt.label}</span>
-                            <span className="text-[10px] opacity-75 font-normal block mt-0.5">{opt.desc}</span>
+                            <span className="text-xs opacity-75 font-normal block mt-0.5">{opt.desc}</span>
                           </button>
                         ))}
                       </div>
@@ -1423,7 +1423,7 @@ export const CapaWorkflowModal: React.FC<CapaWorkflowModalProps> = ({
         </div>
 
         {/* Modal Bottom Status Summary Bar */}
-        <div className="px-6 py-3 border-t border-slate-800 bg-slate-950/40 flex items-center justify-between text-slate-500 font-mono text-[11px] shrink-0">
+        <div className="px-6 py-3 border-t border-slate-800 bg-slate-950/40 flex items-center justify-between text-slate-500 font-mono text-xs shrink-0">
           <div className="flex items-center space-x-2">
             <span>Finding: <strong className="text-slate-300">{currentFinding.findingCode}</strong></span>
             <span>•</span>

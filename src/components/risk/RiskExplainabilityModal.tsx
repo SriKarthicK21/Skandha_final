@@ -102,31 +102,31 @@ export const RiskExplainabilityModal: React.FC<RiskExplainabilityModalProps> = (
               <div className="bg-slate-800/60 border border-slate-700/60 rounded-xl p-4 space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="font-semibold text-slate-300">Deterministic Scoring Formula</span>
-                  <span className="font-mono text-[11px] text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-500/20">
+                  <span className="font-mono text-xs text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-500/20">
                     Methodology: {risk.methodologyVersion}
                   </span>
                 </div>
                 <div className="grid grid-cols-3 gap-3 text-center">
                   <div className="bg-slate-900/60 border border-slate-700/40 rounded-lg p-3">
-                    <div className="text-slate-400 text-[11px]">Inherent Risk</div>
+                    <div className="text-slate-400 text-xs">Inherent Risk</div>
                     <div className="text-lg font-bold text-rose-400 font-mono mt-1">
                       {risk.inherentLikelihood} × {risk.inherentImpact} = {risk.inherentRiskScore}/25
                     </div>
-                    <div className="text-[10px] text-slate-500 mt-0.5">({risk.inherentLevel} Severity)</div>
+                    <div className="text-xs text-slate-500 mt-0.5">({risk.inherentLevel} Severity)</div>
                   </div>
                   <div className="bg-slate-900/60 border border-slate-700/40 rounded-lg p-3">
-                    <div className="text-slate-400 text-[11px]">Control Effectiveness</div>
+                    <div className="text-slate-400 text-xs">Control Effectiveness</div>
                     <div className="text-lg font-bold text-emerald-400 font-mono mt-1">
                       {risk.currentControlEffectivenessPercent}%
                     </div>
-                    <div className="text-[10px] text-slate-500 mt-0.5">({risk.controlOperatingRating})</div>
+                    <div className="text-xs text-slate-500 mt-0.5">({risk.controlOperatingRating})</div>
                   </div>
                   <div className="bg-slate-900/60 border border-slate-700/40 rounded-lg p-3">
-                    <div className="text-slate-400 text-[11px]">Residual Risk</div>
+                    <div className="text-slate-400 text-xs">Residual Risk</div>
                     <div className="text-lg font-bold text-amber-400 font-mono mt-1">
                       {risk.residualLikelihood} × {risk.residualImpact} = {risk.residualRiskScore}/25
                     </div>
-                    <div className="text-[10px] text-slate-500 mt-0.5">({risk.residualLevel} Severity)</div>
+                    <div className="text-xs text-slate-500 mt-0.5">({risk.residualLevel} Severity)</div>
                   </div>
                 </div>
               </div>
@@ -170,7 +170,7 @@ export const RiskExplainabilityModal: React.FC<RiskExplainabilityModalProps> = (
                           <span className="text-slate-400 ml-2">Operating Effectiveness: {risk.currentControlEffectivenessPercent}%</span>
                         </div>
                       </div>
-                      <span className="text-[11px] font-semibold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                      <span className="text-xs font-semibold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
                         {risk.assuranceStatus}
                       </span>
                     </div>
@@ -194,7 +194,7 @@ export const RiskExplainabilityModal: React.FC<RiskExplainabilityModalProps> = (
                   </div>
                 </div>
                 <span
-                  className={`px-2.5 py-1 rounded font-bold font-mono text-[11px] ${
+                  className={`px-2.5 py-1 rounded font-bold font-mono text-xs ${
                     risk.isOutsideAppetite
                       ? 'bg-rose-500/10 border border-rose-500/30 text-rose-400'
                       : 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-400'
@@ -212,27 +212,27 @@ export const RiskExplainabilityModal: React.FC<RiskExplainabilityModalProps> = (
                 <h4 className="font-bold text-white text-xs">Assessment Score Trajectory</h4>
                 <div className="flex items-center justify-around text-center py-2">
                   <div>
-                    <span className="text-slate-400 text-[11px]">Last Assessed At</span>
+                    <span className="text-slate-400 text-xs">Last Assessed At</span>
                     <div className="text-sm font-semibold text-white mt-1">
                       {new Date(risk.lastAssessmentAt).toLocaleDateString()}
                     </div>
-                    <div className="text-[10px] text-slate-500">By {risk.lastAssessedBy}</div>
+                    <div className="text-xs text-slate-500">By {risk.lastAssessedBy}</div>
                   </div>
                   <ArrowRight className="w-5 h-5 text-slate-600" />
                   <div>
-                    <span className="text-slate-400 text-[11px]">Current Residual Score</span>
+                    <span className="text-slate-400 text-xs">Current Residual Score</span>
                     <div className="text-base font-bold text-amber-400 font-mono mt-1">
                       {risk.residualRiskScore}/25
                     </div>
-                    <div className="text-[10px] text-slate-500">Trend: {risk.riskTrend}</div>
+                    <div className="text-xs text-slate-500">Trend: {risk.riskTrend}</div>
                   </div>
                   <ArrowRight className="w-5 h-5 text-slate-600" />
                   <div>
-                    <span className="text-slate-400 text-[11px]">Target Post-Treatment</span>
+                    <span className="text-slate-400 text-xs">Target Post-Treatment</span>
                     <div className="text-base font-bold text-emerald-400 font-mono mt-1">
                       {risk.targetRiskScore}/25
                     </div>
-                    <div className="text-[10px] text-slate-500">Target Date: {risk.treatmentTargetDate}</div>
+                    <div className="text-xs text-slate-500">Target Date: {risk.treatmentTargetDate}</div>
                   </div>
                 </div>
               </div>
@@ -246,7 +246,7 @@ export const RiskExplainabilityModal: React.FC<RiskExplainabilityModalProps> = (
                     <Clock className="w-4 h-4 text-indigo-400 mt-0.5 shrink-0" />
                     <div>
                       <span className="font-semibold text-white">Continuous Assurance Recalculation:</span>
-                      <p className="text-slate-400 text-[11px] mt-0.5">
+                      <p className="text-slate-400 text-xs mt-0.5">
                         Mitigating controls evaluated against integration telemetry and automated check packs. Control effectiveness verified at {risk.currentControlEffectivenessPercent}%.
                       </p>
                     </div>
@@ -268,7 +268,7 @@ export const RiskExplainabilityModal: React.FC<RiskExplainabilityModalProps> = (
                 <p className="text-slate-300 text-xs leading-relaxed">
                   {risk.treatmentPlanDescription}
                 </p>
-                <div className="pt-2 flex items-center justify-between border-t border-slate-700/40 text-[11px] text-slate-400">
+                <div className="pt-2 flex items-center justify-between border-t border-slate-700/40 text-xs text-slate-400">
                   <span className="flex items-center gap-1.5">
                     <UserCheck className="w-3.5 h-3.5 text-slate-400" />
                     Accountable: <strong className="text-white">{risk.riskOwner}</strong>

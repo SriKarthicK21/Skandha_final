@@ -71,10 +71,10 @@ export const ScoringMethodologyModal: React.FC<ScoringMethodologyModalProps> = (
                   Weight: {w.weight}
                 </span>
               </div>
-              <div className="flex items-center justify-between text-[11px] text-slate-300 mt-1">
+              <div className="flex items-center justify-between text-xs text-slate-300 mt-1">
                 <span>Current Performance: <strong className="text-emerald-400 font-mono">{w.score}</strong></span>
               </div>
-              <p className="text-[10px] text-slate-400 mt-1">{w.desc}</p>
+              <p className="text-xs text-slate-400 mt-1">{w.desc}</p>
             </div>
           ))}
         </div>
@@ -227,7 +227,7 @@ export const ExportReportModal: React.FC<ExportReportModalProps> = ({
                 >
                   <Icon className="w-5 h-5 mb-1" />
                   <span className="text-xs">{fmt.label}</span>
-                  <span className="text-[10px] text-slate-500 mt-0.5">{fmt.desc}</span>
+                  <span className="text-xs text-slate-500 mt-0.5">{fmt.desc}</span>
                 </button>
               );
             })}

@@ -249,7 +249,7 @@ export const SkandaIntelligenceCore: React.FC<SkandaIntelligenceCoreProps> = ({
             <text
               y="4"
               textAnchor="middle"
-              className="font-bold tracking-tight text-[11px] fill-[#101828] dark:fill-[#F8FAFC]"
+              className="font-bold tracking-tight text-xs fill-[#101828] dark:fill-[#F8FAFC]"
               style={{ fontFamily: 'Inter, sans-serif' }}
             >
               SKANDA
@@ -257,7 +257,7 @@ export const SkandaIntelligenceCore: React.FC<SkandaIntelligenceCoreProps> = ({
             <text
               y="16"
               textAnchor="middle"
-              className="font-mono text-[7px] tracking-wider uppercase fill-[#64748B] dark:fill-[#94A3B8]"
+              className="font-mono text-xs tracking-wider uppercase fill-[#64748B] dark:fill-[#94A3B8]"
             >
               Control Core
             </text>
@@ -303,7 +303,7 @@ export const SkandaIntelligenceCore: React.FC<SkandaIntelligenceCoreProps> = ({
                 <text
                   y={domain.cy < centerY ? -24 : 30}
                   textAnchor="middle"
-                  className="text-[9.5px] font-semibold pointer-events-none fill-[#101828] dark:fill-[#F8FAFC]"
+                  className="text-xs font-semibold pointer-events-none fill-[#101828] dark:fill-[#F8FAFC]"
                 >
                   {domain.name}
                 </text>
@@ -326,11 +326,11 @@ export const SkandaIntelligenceCore: React.FC<SkandaIntelligenceCoreProps> = ({
             {selectedDomain.name}
           </span>
           <span className="text-[#64748B] dark:text-[#94A3B8]">·</span>
-          <span className="text-[11px] text-[#475569] dark:text-[#CBD5E1]">
+          <span className="text-xs text-[#475569] dark:text-[#CBD5E1]">
             {selectedDomain.description}
           </span>
         </div>
-        <span className="text-[10px] font-mono font-medium text-[#3157D5] dark:text-[#4F7DFF] hidden sm:inline">
+        <span className="text-xs font-mono font-medium text-[#3157D5] dark:text-[#4F7DFF] hidden sm:inline">
           {selectedDomain.category}
         </span>
       </div>

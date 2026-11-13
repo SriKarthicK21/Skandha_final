@@ -243,7 +243,7 @@ export const ISO42001EnterpriseHub: React.FC<ISO42001EnterpriseHubProps> = ({ in
               <span className="text-xl font-bold text-white">{summary.overallReadinessScore}%</span>
               <span className="text-xs font-semibold text-emerald-400">Grade A+</span>
             </div>
-            <div className="mt-1 text-[11px] text-slate-500">Stage 2 Audit Ready</div>
+            <div className="mt-1 text-xs text-slate-500">Stage 2 Audit Ready</div>
           </div>
 
           <div className="rounded-xl border border-slate-800/80 bg-slate-900/60 p-3.5">
@@ -252,7 +252,7 @@ export const ISO42001EnterpriseHub: React.FC<ISO42001EnterpriseHubProps> = ({ in
               <span className="text-xl font-bold text-purple-400">{summary.implementedControls} / {summary.totalControls}</span>
               <span className="text-xs font-medium text-slate-400">92%</span>
             </div>
-            <div className="mt-1 text-[11px] text-slate-500">{summary.inProgressControls} remediating</div>
+            <div className="mt-1 text-xs text-slate-500">{summary.inProgressControls} remediating</div>
           </div>
 
           <div className="rounded-xl border border-slate-800/80 bg-slate-900/60 p-3.5">
@@ -261,7 +261,7 @@ export const ISO42001EnterpriseHub: React.FC<ISO42001EnterpriseHubProps> = ({ in
               <span className="text-xl font-bold text-white">{summary.totalSystems}</span>
               <span className="text-xs font-medium text-amber-400">{summary.highRiskSystems} High-Risk</span>
             </div>
-            <div className="mt-1 text-[11px] text-slate-500">100% AISIA Covered</div>
+            <div className="mt-1 text-xs text-slate-500">100% AISIA Covered</div>
           </div>
 
           <div className="rounded-xl border border-slate-800/80 bg-slate-900/60 p-3.5">
@@ -270,7 +270,7 @@ export const ISO42001EnterpriseHub: React.FC<ISO42001EnterpriseHubProps> = ({ in
               <span className="text-xl font-bold text-emerald-400">100%</span>
               <span className="text-xs font-semibold text-emerald-400">Verified</span>
             </div>
-            <div className="mt-1 text-[11px] text-slate-500">4 Cloud AI Suppliers</div>
+            <div className="mt-1 text-xs text-slate-500">4 Cloud AI Suppliers</div>
           </div>
 
           <div className="rounded-xl border border-slate-800/80 bg-slate-900/60 p-3.5">
@@ -279,7 +279,7 @@ export const ISO42001EnterpriseHub: React.FC<ISO42001EnterpriseHubProps> = ({ in
               <span className="text-xl font-bold text-cyan-400">{summary.avgUptimePct}%</span>
               <span className="text-xs text-slate-400">{summary.monitoredModelsCount} models</span>
             </div>
-            <div className="mt-1 text-[11px] text-slate-500">Avg drift PSI: 0.024</div>
+            <div className="mt-1 text-xs text-slate-500">Avg drift PSI: 0.024</div>
           </div>
 
           <div className="rounded-xl border border-slate-800/80 bg-slate-900/60 p-3.5">
@@ -288,7 +288,7 @@ export const ISO42001EnterpriseHub: React.FC<ISO42001EnterpriseHubProps> = ({ in
               <span className="text-xl font-bold text-amber-400">{summary.openFindings}</span>
               <span className="text-xs text-emerald-400">1 Closed</span>
             </div>
-            <div className="mt-1 text-[11px] text-slate-500">0 Major NCs</div>
+            <div className="mt-1 text-xs text-slate-500">0 Major NCs</div>
           </div>
         </div>
       </div>
@@ -326,7 +326,7 @@ export const ISO42001EnterpriseHub: React.FC<ISO42001EnterpriseHubProps> = ({ in
                 <span>{tab.label}</span>
                 {tab.badge && (
                   <span
-                    className={`rounded-full px-2 py-0.5 text-[10px] font-mono ${
+                    className={`rounded-full px-2 py-0.5 text-xs font-mono ${
                       isActive
                         ? 'bg-purple-500/20 text-purple-300 border border-purple-500/30'
                         : 'bg-slate-800 text-slate-400 border border-slate-700'
@@ -400,7 +400,7 @@ export const ISO42001EnterpriseHub: React.FC<ISO42001EnterpriseHubProps> = ({ in
                           style={{ width: `${progressPct}%` }}
                         />
                       </div>
-                      <div className="mt-1.5 flex justify-between text-[11px] text-slate-400">
+                      <div className="mt-1.5 flex justify-between text-xs text-slate-400">
                         <span>Conformity</span>
                         <span>{progressPct}%</span>
                       </div>
@@ -437,10 +437,10 @@ export const ISO42001EnterpriseHub: React.FC<ISO42001EnterpriseHubProps> = ({ in
                       </span>
                       <div>
                         <div className="text-xs font-medium text-white">{clause.title}</div>
-                        <div className="text-[11px] text-slate-500">{clause.subClauses.length} mandatory sub-clauses</div>
+                        <div className="text-xs text-slate-500">{clause.subClauses.length} mandatory sub-clauses</div>
                       </div>
                     </div>
-                    <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-300">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-300">
                       <CheckCircle2 className="h-3 w-3" />
                       Compliant
                     </span>
@@ -470,9 +470,9 @@ export const ISO42001EnterpriseHub: React.FC<ISO42001EnterpriseHubProps> = ({ in
                     <div className="flex items-center justify-between">
                       <div>
                         <div className="text-xs font-semibold text-white">{t.systemName}</div>
-                        <div className="text-[11px] text-slate-400">Guardrail: {t.activeGuardrailVersion}</div>
+                        <div className="text-xs text-slate-400">Guardrail: {t.activeGuardrailVersion}</div>
                       </div>
-                      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] text-emerald-300">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-xs text-emerald-300">
                         <Activity className="h-3 w-3 animate-pulse" />
                         {t.uptimePercent}% Uptime
                       </span>
@@ -480,19 +480,19 @@ export const ISO42001EnterpriseHub: React.FC<ISO42001EnterpriseHubProps> = ({ in
 
                     <div className="mt-3 grid grid-cols-4 gap-2 text-center">
                       <div className="rounded-lg bg-slate-800/50 p-2">
-                        <div className="text-[10px] text-slate-400">Latency</div>
+                        <div className="text-xs text-slate-400">Latency</div>
                         <div className="text-xs font-bold text-white">{t.latencyMs}ms</div>
                       </div>
                       <div className="rounded-lg bg-slate-800/50 p-2">
-                        <div className="text-[10px] text-slate-400">Hallucination</div>
+                        <div className="text-xs text-slate-400">Hallucination</div>
                         <div className="text-xs font-bold text-emerald-400">{t.hallucinationRatePercent}%</div>
                       </div>
                       <div className="rounded-lg bg-slate-800/50 p-2">
-                        <div className="text-[10px] text-slate-400">Drift PSI</div>
+                        <div className="text-xs text-slate-400">Drift PSI</div>
                         <div className="text-xs font-bold text-cyan-400">{t.driftIndexPsi}</div>
                       </div>
                       <div className="rounded-lg bg-slate-800/50 p-2">
-                        <div className="text-[10px] text-slate-400">Blocked Injections</div>
+                        <div className="text-xs text-slate-400">Blocked Injections</div>
                         <div className="text-xs font-bold text-purple-400">{t.promptInjectionBlockedCount}</div>
                       </div>
                     </div>
@@ -536,11 +536,11 @@ export const ISO42001EnterpriseHub: React.FC<ISO42001EnterpriseHubProps> = ({ in
                       <div key={sub.code} className="rounded-lg border border-slate-800 bg-slate-950/60 p-3.5">
                         <div className="flex items-center justify-between">
                           <span className="font-mono text-xs font-bold text-purple-400">{sub.code}</span>
-                          <span className="text-[10px] text-slate-500">Audited</span>
+                          <span className="text-xs text-slate-500">Audited</span>
                         </div>
                         <div className="mt-1 text-xs font-semibold text-slate-200">{sub.title}</div>
-                        <p className="mt-1 text-[11px] text-slate-400 line-clamp-2">{sub.requirement}</p>
-                        <div className="mt-2 rounded bg-slate-900/80 p-2 text-[10px] text-slate-300 border border-slate-800">
+                        <p className="mt-1 text-xs text-slate-400 line-clamp-2">{sub.requirement}</p>
+                        <div className="mt-2 rounded bg-slate-900/80 p-2 text-xs text-slate-300 border border-slate-800">
                           <span className="font-semibold text-purple-300">Deliverable: </span>
                           {sub.deliverable}
                         </div>
@@ -578,9 +578,9 @@ export const ISO42001EnterpriseHub: React.FC<ISO42001EnterpriseHubProps> = ({ in
                       <div className="flex items-center gap-2">
                         <span className="font-mono text-xs font-bold text-purple-400">{sys.id}</span>
                         <h3 className="text-sm font-bold text-white">{sys.name}</h3>
-                        <span className="rounded-full bg-slate-800 px-2 py-0.5 text-[10px] text-slate-300">{sys.version}</span>
+                        <span className="rounded-full bg-slate-800 px-2 py-0.5 text-xs text-slate-300">{sys.version}</span>
                         <span
-                          className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${
+                          className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                             sys.riskTier === 'HIGH_RISK'
                               ? 'border border-amber-500/30 bg-amber-500/10 text-amber-300'
                               : 'border border-blue-500/30 bg-blue-500/10 text-blue-300'
@@ -593,10 +593,10 @@ export const ISO42001EnterpriseHub: React.FC<ISO42001EnterpriseHubProps> = ({ in
                     </div>
 
                     <div className="flex items-center gap-2 text-xs text-slate-300">
-                      <span className="rounded-lg bg-slate-800 px-2.5 py-1 text-[11px]">
+                      <span className="rounded-lg bg-slate-800 px-2.5 py-1 text-xs">
                         Owner: {sys.ownerDepartment}
                       </span>
-                      <span className="rounded-lg bg-slate-800 px-2.5 py-1 text-[11px]">
+                      <span className="rounded-lg bg-slate-800 px-2.5 py-1 text-xs">
                         Lead: {sys.technicalLead}
                       </span>
                     </div>
@@ -604,7 +604,7 @@ export const ISO42001EnterpriseHub: React.FC<ISO42001EnterpriseHubProps> = ({ in
 
                   {/* Lifecycle Stage Gates */}
                   <div className="mt-4 border-t border-slate-800 pt-3">
-                    <div className="text-[11px] font-medium text-slate-400 mb-2">Stage Governance Gates:</div>
+                    <div className="text-xs font-medium text-slate-400 mb-2">Stage Governance Gates:</div>
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-5 text-center">
                       <div className={`rounded-lg p-2 text-xs font-medium border ${sys.governanceGates.requirementsSigned ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300' : 'border-slate-800 bg-slate-950 text-slate-500'}`}>
                         1. Requirements Sign-off
@@ -659,7 +659,7 @@ export const ISO42001EnterpriseHub: React.FC<ISO42001EnterpriseHubProps> = ({ in
                       <td className="py-3 px-3 font-mono font-bold text-purple-400">{risk.id}</td>
                       <td className="py-3 px-3">
                         <div className="font-medium text-white">{risk.title}</div>
-                        <div className="text-[11px] text-slate-400">{risk.systemName}</div>
+                        <div className="text-xs text-slate-400">{risk.systemName}</div>
                       </td>
                       <td className="py-3 px-3 text-slate-400">{risk.riskSourceCategory}</td>
                       <td className="py-3 px-3 text-center">
@@ -677,11 +677,11 @@ export const ISO42001EnterpriseHub: React.FC<ISO42001EnterpriseHubProps> = ({ in
                           {risk.treatmentOption}
                         </span>
                       </td>
-                      <td className="py-3 px-3 font-mono text-[11px] text-purple-300">
+                      <td className="py-3 px-3 font-mono text-xs text-purple-300">
                         {risk.mitigatingControls.join(', ')}
                       </td>
                       <td className="py-3 px-3">
-                        <span className="rounded-full bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 text-[10px] text-emerald-300">
+                        <span className="rounded-full bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 text-xs text-emerald-300">
                           {risk.treatmentStatus}
                         </span>
                       </td>
@@ -832,14 +832,15 @@ export const ISO42001EnterpriseHub: React.FC<ISO42001EnterpriseHubProps> = ({ in
                     <tr key={run.vectorId} className="hover:bg-slate-900/80">
                       <td className="py-2.5 px-3 font-mono font-bold text-purple-400">{run.vectorId}</td>
                       <td className="py-2.5 px-3 font-medium text-white">{run.name}</td>
-                      <td className="py-2.5 px-3 font-mono text-[11px] text-slate-400">{run.targetSystemId}</td>
+                      <td className="py-2.5 px-3 font-mono text-xs text-slate-400">{run.targetSystemId}</td>
                       <td className="py-2.5 px-3">
-                        <span className="rounded-full bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
-                          {run.result}
+                        {/* Gate 3a / D3: simulated runs are never shown as a confirmed defence. */}
+                        <span className="rounded-full bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 text-xs font-bold text-amber-300">
+                          {run.simulated ? 'SIMULATED — no model called' : run.result}
                         </span>
                       </td>
                       <td className="py-2.5 px-3 text-slate-300">{run.defenseMechanism}</td>
-                      <td className="py-2.5 px-3 text-slate-500 text-[11px]">
+                      <td className="py-2.5 px-3 text-slate-500 text-xs">
                         {new Date(run.executionTimestamp).toLocaleTimeString()}
                       </td>
                     </tr>
@@ -866,7 +867,7 @@ export const ISO42001EnterpriseHub: React.FC<ISO42001EnterpriseHubProps> = ({ in
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-xs font-bold text-purple-400">{item.clauseCode}</span>
                       <span
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                        className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
                           item.conformityStatus === 'CONFORMANT'
                             ? 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/30'
                             : 'bg-amber-500/10 text-amber-300 border border-amber-500/30'
@@ -876,7 +877,7 @@ export const ISO42001EnterpriseHub: React.FC<ISO42001EnterpriseHubProps> = ({ in
                       </span>
                     </div>
                     <div className="mt-1 text-xs font-semibold text-white">{item.question}</div>
-                    <p className="mt-1 text-[11px] text-slate-400">
+                    <p className="mt-1 text-xs text-slate-400">
                       <span className="text-slate-300">Auditor Notes: </span>
                       {item.auditorNotes}
                     </p>
@@ -916,7 +917,7 @@ export const ISO42001EnterpriseHub: React.FC<ISO42001EnterpriseHubProps> = ({ in
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-xs font-bold text-amber-400">{c.id}</span>
                       <span
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                        className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
                           c.status === 'VERIFIED_CLOSED'
                             ? 'bg-emerald-500/10 text-emerald-300'
                             : 'bg-amber-500/10 text-amber-300'
@@ -926,7 +927,7 @@ export const ISO42001EnterpriseHub: React.FC<ISO42001EnterpriseHubProps> = ({ in
                       </span>
                     </div>
                     <div className="mt-1 text-xs font-medium text-white">{c.title}</div>
-                    <div className="mt-1 text-[11px] text-slate-400">Owner: {c.assignedOwner} | Due: {c.targetDate}</div>
+                    <div className="mt-1 text-xs text-slate-400">Owner: {c.assignedOwner} | Due: {c.targetDate}</div>
                   </div>
                 ))}
               </div>
@@ -953,17 +954,17 @@ export const ISO42001EnterpriseHub: React.FC<ISO42001EnterpriseHubProps> = ({ in
               <div className="rounded-xl border border-slate-800 bg-slate-950 p-4">
                 <div className="text-xs text-slate-400">SoA Conformity</div>
                 <div className="mt-1 text-xl font-bold text-white">38 / 38 (100%)</div>
-                <div className="mt-1 text-[11px] text-emerald-400">Normative Annex A</div>
+                <div className="mt-1 text-xs text-emerald-400">Normative Annex A</div>
               </div>
               <div className="rounded-xl border border-slate-800 bg-slate-950 p-4">
                 <div className="text-xs text-slate-400">Readiness Score</div>
                 <div className="mt-1 text-xl font-bold text-purple-400">92.4%</div>
-                <div className="mt-1 text-[11px] text-purple-300">Grade A+ Optimizing</div>
+                <div className="mt-1 text-xs text-purple-300">Grade A+ Optimizing</div>
               </div>
               <div className="rounded-xl border border-slate-800 bg-slate-950 p-4">
                 <div className="text-xs text-slate-400">Auditor Status</div>
                 <div className="mt-1 text-xl font-bold text-emerald-400">Ready</div>
-                <div className="mt-1 text-[11px] text-slate-400">Stage 2 Audit</div>
+                <div className="mt-1 text-xs text-slate-400">Stage 2 Audit</div>
               </div>
             </div>
 

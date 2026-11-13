@@ -100,7 +100,7 @@ export const AuditReadinessCard: React.FC<AuditReadinessCardProps> = ({
                 benchmark="Auditor threshold: Stage 1 = 100% doc review, Stage 2 ≥ 95% operational test passing."
                 position="bottom"
               >
-                <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full font-bold cursor-help transition ${
+                <span className={`text-xs font-mono px-2 py-0.5 rounded-full font-bold cursor-help transition ${
                   isLight ? 'bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100' : 'bg-purple-500/20 text-purple-300 hover:bg-purple-500/30'
                 }`}>
                   External Audit
@@ -140,7 +140,7 @@ export const AuditReadinessCard: React.FC<AuditReadinessCardProps> = ({
         }`}>
           <div>
             <div className="flex items-center space-x-1.5">
-              <span className="text-[10px] font-bold uppercase tracking-wider block text-[var(--skanda-text-secondary)]">
+              <span className="text-xs font-bold uppercase tracking-wider block text-[var(--skanda-text-secondary)]">
                 Overall Audit Readiness
               </span>
               <MetricInfoTooltip
@@ -179,7 +179,7 @@ export const AuditReadinessCard: React.FC<AuditReadinessCardProps> = ({
 
           <div className="text-right">
             <div className="flex items-center justify-end space-x-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider block text-[var(--skanda-text-secondary)]">
+              <span className="text-xs font-bold uppercase tracking-wider block text-[var(--skanda-text-secondary)]">
                 Next Surveillance Audit
               </span>
               <MetricInfoTooltip
@@ -206,7 +206,7 @@ export const AuditReadinessCard: React.FC<AuditReadinessCardProps> = ({
                     {daysRemaining} Days
                   </span>
                 </div>
-                <span className="text-[10px] font-mono text-[var(--skanda-text-secondary)]">{targetDateStr}</span>
+                <span className="text-xs font-mono text-[var(--skanda-text-secondary)]">{targetDateStr}</span>
               </div>
             </Tooltip>
           </div>
@@ -229,7 +229,7 @@ export const AuditReadinessCard: React.FC<AuditReadinessCardProps> = ({
             }`}>
               <div>
                 <div className="flex items-center space-x-1">
-                  <span className="text-[10px] block font-medium text-[var(--skanda-text-secondary)]">Stage 1 Audit</span>
+                  <span className="text-xs block font-medium text-[var(--skanda-text-secondary)]">Stage 1 Audit</span>
                   <Info className="w-2.5 h-2.5 text-slate-400" />
                 </div>
                 <span className={`text-xs font-bold font-mono ${isLight ? 'text-emerald-700' : 'text-emerald-400'}`}>
@@ -255,7 +255,7 @@ export const AuditReadinessCard: React.FC<AuditReadinessCardProps> = ({
             }`}>
               <div>
                 <div className="flex items-center space-x-1">
-                  <span className="text-[10px] block font-medium text-[var(--skanda-text-secondary)]">Stage 2 Audit</span>
+                  <span className="text-xs block font-medium text-[var(--skanda-text-secondary)]">Stage 2 Audit</span>
                   <Info className="w-2.5 h-2.5 text-slate-400" />
                 </div>
                 <span className={`text-xs font-bold font-mono ${isLight ? 'text-emerald-700' : 'text-emerald-400'}`}>
@@ -281,7 +281,7 @@ export const AuditReadinessCard: React.FC<AuditReadinessCardProps> = ({
             }`}>
               <div>
                 <div className="flex items-center space-x-1">
-                  <span className="text-[10px] block font-medium text-[var(--skanda-text-secondary)]">Evidence Verification</span>
+                  <span className="text-xs block font-medium text-[var(--skanda-text-secondary)]">Evidence Verification</span>
                   <Info className="w-2.5 h-2.5 text-slate-400" />
                 </div>
                 <span className="text-xs font-bold font-mono text-[var(--skanda-text-primary)]">
@@ -306,7 +306,7 @@ export const AuditReadinessCard: React.FC<AuditReadinessCardProps> = ({
             }`}>
               <div>
                 <div className="flex items-center space-x-1">
-                  <span className="text-[10px] block font-medium text-[var(--skanda-text-secondary)]">Open Observations</span>
+                  <span className="text-xs block font-medium text-[var(--skanda-text-secondary)]">Open Observations</span>
                   <Info className="w-2.5 h-2.5 text-slate-400" />
                 </div>
                 <span className={`text-xs font-bold font-mono ${
@@ -315,7 +315,7 @@ export const AuditReadinessCard: React.FC<AuditReadinessCardProps> = ({
                   {majorNCs.length > 0 ? `${majorNCs.length} Major NC` : (minorNCs.length > 0 ? `${minorNCs.length} Minor NC` : `${ofis.length} OFIs`)}
                 </span>
               </div>
-              <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded border ${
+              <span className={`text-xs font-mono px-1.5 py-0.5 rounded border ${
                 majorNCs.length > 0
                   ? 'bg-rose-50 text-rose-800 border-rose-200'
                   : (minorNCs.length > 0

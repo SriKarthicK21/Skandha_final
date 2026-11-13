@@ -7,69 +7,19 @@ import { Sidebar } from './components/layout/Sidebar';
 import { SessionSecurityManager } from './components/security/SessionSecurityManager';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { ToastProvider } from './components/common/ToastContainer';
-import { CommandPalette } from './components/navigation/CommandPalette';
-import { AICopilotWidget } from './components/ai/AICopilotWidget';
-import { CommandCenterDashboard } from './components/dashboard/CommandCenterDashboard';
 import { GrcNavigationService, GrcNavigationOptions } from './services/grc/grcNavigationService';
-import { KeyboardShortcutsDialog } from './components/common/KeyboardShortcutsDialog';
 import { registerGlobalShortcuts } from './utils/keyboardShortcuts';
+import { LandingPage } from './components/landing/LandingPage';
+import { ProductTour, hasCompletedTour, markTourCompleted } from './components/guidance/ProductTour';
+import { ModuleErrorBoundary } from './components/common/ModuleErrorBoundary';
+import { StateView } from './components/ui/premium/PageLayout';
+import { moduleFromLocation, pathForModule, isKnownModule, SIGN_IN_PATH } from './navigation/navConfig';
 
 // Core & Onboarding Modules
-import { GuidedImplementationEngine } from './components/journey/GuidedImplementationEngine';
 import { SlideOverDrawer } from './components/common/SlideOverDrawer';
-import { BusinessDiscovery } from './components/modules/BusinessDiscovery';
-import { OnboardingWizard } from './components/onboarding/OnboardingWizard';
-import { EnterpriseOnboardingWizard } from './components/onboarding/EnterpriseOnboardingWizard';
-import { RiskMapModule } from './components/modules/RiskMapModule';
-import { RiskAssessmentModule } from './components/modules/RiskAssessmentModule';
-import { RiskTreatmentSimulatorModule } from './components/modules/RiskTreatmentSimulatorModule';
-import { EvidenceUploadModule } from './components/modules/EvidenceUploadModule';
-import { EvidenceCentreModule } from './components/modules/EvidenceCentreModule';
-import { PoliciesModule } from './components/modules/PoliciesModule';
-import { FindingsCAPAModule } from './components/modules/FindingsCAPAModule';
-import { InternalAuditModule } from './components/modules/InternalAuditModule';
-import { AuditReportingModule } from './components/modules/AuditReportingModule';
-import { ExternalAuditModule } from './components/modules/ExternalAuditModule';
-import { SuperAdminPortfolio } from './components/modules/SuperAdminPortfolio';
-import { AuditTrailModule } from './components/modules/AuditTrailModule';
-import { ReadinessCertModule } from './components/modules/ReadinessCertModule';
-import { ControlLibraryModule } from './components/modules/ControlLibraryModule';
-import { AssetsModule } from './components/modules/AssetsModule';
-import { VendorsModule } from './components/modules/VendorsModule';
-import { DataInfoModule } from './components/modules/DataInfoModule';
-import { TasksModule } from './components/modules/TasksModule';
-import { SettingsUsersModule } from './components/modules/SettingsUsersModule';
-import { StatementOfApplicabilityModule } from './components/modules/StatementOfApplicabilityModule';
-import { ManagementReviewModule } from './components/modules/ManagementReviewModule';
-import { GlobalAccreditationRegistryModule } from './components/modules/GlobalAccreditationRegistryModule';
-import { ReportsAnalyticsModule } from './components/modules/ReportsAnalyticsModule';
-import { EvidenceChecklistModule } from './components/modules/EvidenceChecklistModule';
-import { ContinuousComplianceModule } from './components/modules/ContinuousComplianceModule';
-import { ZtnaCommandCenter } from './components/ztna/ZtnaCommandCenter';
 
 // MAS TRM Regulatory Engine Modules
-import { MASTRMOverviewModule } from './components/modules/MASTRMOverviewModule';
-import { MASApplicabilitySurveyModule } from './components/modules/MASApplicabilitySurveyModule';
-import { MASTRMAssessmentWorkbenchModule } from './components/modules/MASTRMAssessmentWorkbenchModule';
-import { CrossFrameworkCrosswalkModule } from './components/modules/CrossFrameworkCrosswalkModule';
-import { RegulatoryChangeSourceRegistryModule } from './components/modules/RegulatoryChangeSourceRegistryModule';
-import { MASTRMDashboardModule } from './components/modules/MASTRMDashboardModule';
-import { MASTRMComplianceFlowDashboard } from './components/mas/MASTRMComplianceFlowDashboard';
-import { MASTRMImplementationJourney } from './components/mas/MASTRMImplementationJourney';
-import { MASRegulatoryDiscoveryWizard } from './components/mas/MASRegulatoryDiscoveryWizard';
-import { MASTRMReportingModule } from './components/modules/MASTRMReportingModule';
-import { MASTRMComplianceChecklistModule } from './components/modules/MASTRMComplianceChecklistModule';
-import { MASAutomatedPolicyGeneratorModule } from './components/mas/MASAutomatedPolicyGeneratorModule';
-import { MASComplianceWorkflowModule } from './components/mas/workflow/MASComplianceWorkflowModule';
-import { MASIncidentNotificationModule } from './components/modules/MASIncidentNotificationModule';
-import { MASNotice644IncidentSimulator } from './components/mas/MASNotice644IncidentSimulator';
-import { MASNotice655CyberHygieneDashboard } from './components/mas/MASNotice655CyberHygieneDashboard';
-import { MASCriticalSystemsRegister } from './components/mas/MASCriticalSystemsRegister';
 import { MASModuleInapplicableView } from './components/mas/MASModuleInapplicableView';
-import { ComplianceGapVisualization } from './components/mas/ComplianceGapVisualization';
-import { MASSupervisoryDossierModule } from './components/mas/MASSupervisoryDossierModule';
-import { MASStatisticalAuditSamplingEngine } from './components/mas/MASStatisticalAuditSamplingEngine';
-import { MASBoardRiskCommitteeDeck } from './components/mas/MASBoardRiskCommitteeDeck';
 const FEATGenAIRiskSentinel = React.lazy(() => import('./components/mas/realtime/FEATGenAIRiskSentinel').then(m => ({ default: m.FEATGenAIRiskSentinel })));
 const CrossRegulatoryHarmonizationEngine = React.lazy(() => import('./components/mas/realtime/CrossRegulatoryHarmonizationEngine').then(m => ({ default: m.CrossRegulatoryHarmonizationEngine })));
 const PQCCryptoMigrationLedger = React.lazy(() => import('./components/mas/realtime/PQCCryptoMigrationLedger').then(m => ({ default: m.PQCCryptoMigrationLedger })));
@@ -78,67 +28,18 @@ const BoardRiskAppetiteDashboard = React.lazy(() => import('./components/mas/rea
 const Auditor3LoDPortal = React.lazy(() => import('./components/mas/realtime/Auditor3LoDPortal').then(m => ({ default: m.Auditor3LoDPortal })));
 
 // ISO 42001:2023 AIMS Modules
-import { ISO42001DashboardModule } from './components/modules/ISO42001DashboardModule';
-import { ISO42001WorkbenchModule } from './components/modules/ISO42001WorkbenchModule';
-import { ISO42001ScopingModule } from './components/modules/ISO42001ScopingModule';
-import { ISO42001ReportingModule } from './components/modules/ISO42001ReportingModule';
-import { ISO42001SoAGenerator } from './components/iso42001/ISO42001SoAGenerator';
 
 // ISO 27001:2022 ISMS Modules
-import { ISO27001DashboardModule } from './components/modules/ISO27001DashboardModule';
-import { ISO27001WorkbenchModule } from './components/modules/ISO27001WorkbenchModule';
-import { ISO27001ClausesModule } from './components/modules/ISO27001ClausesModule';
-import { ISOMASImprovementHubModule } from './components/compliance/ISOMASImprovementHubModule';
-import { ISO27701SoAWorkbench } from './components/iso27701/ISO27701SoAWorkbench';
 
-import {
-  GapAssessmentModule,
-  OrgScopeModule,
-  DepartmentsModule,
-  ProcessesModule,
-  FrameworksModule,
-  RequirementsModule,
-  ImplementationModule
-} from './components/modules/SupportingModules';
 
 // Real-Time Live Modules
-import { LiveSecurityScannerModule } from './components/modules/LiveSecurityScannerModule';
-import { LiveIntegrationsHubModule } from './components/modules/LiveIntegrationsHubModule';
-import { LiveTelemetryStreamModule } from './components/modules/LiveTelemetryStreamModule';
-import { DepartmentAuditChecklistHub } from './components/audit/DepartmentAuditChecklistHub';
-import { StandardsTrainingHubModule } from './components/modules/StandardsTrainingHubModule';
 const DPDPActComplianceModule = React.lazy(() => import('./components/dpdp/DPDPActComplianceModule').then(m => ({ default: m.DPDPActComplianceModule })));
-import { BrandGuardModule } from './components/brandguard/BrandGuardModule';
-import { ComplianceHeatmap } from './components/compliance/ComplianceHeatmap';
-import { LoginPage } from './components/auth/LoginPage';
 import { RolePreviewBanner } from './components/layout/RolePreviewBanner';
 import { AccessRestrictedView } from './components/common/AccessRestrictedView';
-import { ExecutivePresentationModal } from './components/presentation/ExecutivePresentationModal';
-import { UnifiedAuditBinderModal } from './components/compliance/UnifiedAuditBinderModal';
 
 // Senior Lead Auditor & Chief ISO Implementer Suite
-import { AuditorInspectionPortal } from './components/audit/AuditorInspectionPortal';
-import { StageGatesReadinessVerifier } from './components/audit/StageGatesReadinessVerifier';
-import { ISO19011SamplingCalculator } from './components/audit/ISO19011SamplingCalculator';
-import { Clause42StakeholderObligations } from './components/governance/Clause42StakeholderObligations';
-import { CISOExecutiveOnePager } from './components/executive/CISOExecutiveOnePager';
-import { RemediationDeskModule } from './components/modules/RemediationDeskModule';
-import { MeetingSchedulerModule } from './components/meetings/MeetingSchedulerModule';
-import { EnterpriseRealTimeControlGraph } from './components/compliance/EnterpriseRealTimeControlGraph';
-import { ComplianceMaturityScorecard } from './components/analytics/ComplianceMaturityScorecard';
-import { PageContainer } from './components/layout/PageContainer';
-import { ISOImplementationJourneyModule } from './components/iso/ISOImplementationJourneyModule';
-import { DiscoveryQuestionnaireModule } from './components/iso/DiscoveryQuestionnaireModule';
-import { UserAccessManagementModule } from './components/modules/UserAccessManagementModule';
-import { AIPolicyGeneratorModule } from './components/modules/AIPolicyGeneratorModule';
-import { DepartmentSurveysModule } from './components/iso/DepartmentSurveysModule';
-import { CompanyComplianceProfileView } from './components/iso/CompanyComplianceProfileView';
-import { ImplementationPlanModule } from './components/iso/ImplementationPlanModule';
-import { SecurityExceptionsModule } from './components/modules/SecurityExceptionsModule';
-import { WorkflowsModule } from './components/modules/WorkflowsModule';
 
 // Skanda Consolidated Intelligent Workspaces
-import { MyWorkWorkspace } from './components/workspaces/MyWorkWorkspace';
 // Code-Split Enterprise Workspaces (React.lazy dynamic chunks)
 const LiveMonitoringWorkspace = React.lazy(() => import('./components/live-monitoring/LiveMonitoringWorkspace').then(m => ({ default: m.LiveMonitoringWorkspace })));
 const GovernanceWorkspace = React.lazy(() => import('./components/workspaces/GovernanceWorkspace').then(m => ({ default: m.GovernanceWorkspace })));
@@ -159,42 +60,57 @@ const ContinuousEvidenceWorkspace = React.lazy(() => import('./components/teleme
 
 // Big 4 Consultant Guidance & Journey Suite
 import { ConsultantGuidanceBar } from './components/guidance/ConsultantGuidanceBar';
-import { ConsultantJourneyNavigator } from './components/journey/ConsultantJourneyNavigator';
-import { SmartEvidenceAnalyzerModal } from './components/evidence/SmartEvidenceAnalyzerModal';
-import { SmartControlDetailModal } from './components/compliance/SmartControlDetailModal';
 import { GlobalFooter } from './components/layout/GlobalFooter';
 import { GlobalTaskActionBar } from './components/layout/GlobalTaskActionBar';
-import { WelcomeGuideModal } from './components/dashboard/WelcomeGuideModal';
+const CommandCenterDashboard = React.lazy(() => import('./components/dashboard/CommandCenterDashboard').then(m => ({ default: m.CommandCenterDashboard })));
+const CanonicalMyWorkWorkspace = React.lazy(() => import('./components/grc').then(m => ({ default: m.MyWorkWorkspace })));
 
 // SKANDA GRC Core Interconnected Capabilities Suite
-import {
-  MappingExplorer,
-  SmartEvidenceHub,
-  AuditorCleanRoom,
-  ConfigurableRiskMatrix,
-  NextBestActionCockpit,
-  Entity360Drawer,
-  GlobalCommandPalette,
-  MyWorkWorkspace as CanonicalMyWorkWorkspace,
-  ComplianceProgramCockpit,
-  ControlTestingWorkspace,
-  ExceptionManagementWorkspace,
-  OrganizationalDiscoveryWorkspace,
-  PolicyGovernanceWorkspace
-} from './components/grc';
+
+// Screens are loaded on demand so the first page stays small (design audit D-31).
+const CommandPalette = React.lazy(() => import('./components/navigation/CommandPalette').then(m => ({ default: m.CommandPalette })));
+const AICopilotWidget = React.lazy(() => import('./components/ai/AICopilotWidget').then(m => ({ default: m.AICopilotWidget })));
+const KeyboardShortcutsDialog = React.lazy(() => import('./components/common/KeyboardShortcutsDialog').then(m => ({ default: m.KeyboardShortcutsDialog })));
+const GuidedImplementationEngine = React.lazy(() => import('./components/journey/GuidedImplementationEngine').then(m => ({ default: m.GuidedImplementationEngine })));
+const OnboardingWizard = React.lazy(() => import('./components/onboarding/OnboardingWizard').then(m => ({ default: m.OnboardingWizard })));
+const EnterpriseOnboardingWizard = React.lazy(() => import('./components/onboarding/EnterpriseOnboardingWizard').then(m => ({ default: m.EnterpriseOnboardingWizard })));
+const SuperAdminPortfolio = React.lazy(() => import('./components/modules/SuperAdminPortfolio').then(m => ({ default: m.SuperAdminPortfolio })));
+const GlobalAccreditationRegistryModule = React.lazy(() => import('./components/modules/GlobalAccreditationRegistryModule').then(m => ({ default: m.GlobalAccreditationRegistryModule })));
+const ZtnaCommandCenter = React.lazy(() => import('./components/ztna/ZtnaCommandCenter').then(m => ({ default: m.ZtnaCommandCenter })));
+const RequirementsModule = React.lazy(() => import('./components/modules/SupportingModules').then(m => ({ default: m.RequirementsModule })));
+const ImplementationModule = React.lazy(() => import('./components/modules/SupportingModules').then(m => ({ default: m.ImplementationModule })));
+const LoginPage = React.lazy(() => import('./components/auth/LoginPage').then(m => ({ default: m.LoginPage })));
+const ExecutivePresentationModal = React.lazy(() => import('./components/presentation/ExecutivePresentationModal').then(m => ({ default: m.ExecutivePresentationModal })));
+const UnifiedAuditBinderModal = React.lazy(() => import('./components/compliance/UnifiedAuditBinderModal').then(m => ({ default: m.UnifiedAuditBinderModal })));
+const MeetingSchedulerModule = React.lazy(() => import('./components/meetings/MeetingSchedulerModule').then(m => ({ default: m.MeetingSchedulerModule })));
+const UserAccessManagementModule = React.lazy(() => import('./components/modules/UserAccessManagementModule').then(m => ({ default: m.UserAccessManagementModule })));
+const AIPolicyGeneratorModule = React.lazy(() => import('./components/modules/AIPolicyGeneratorModule').then(m => ({ default: m.AIPolicyGeneratorModule })));
+const ConsultantJourneyNavigator = React.lazy(() => import('./components/journey/ConsultantJourneyNavigator').then(m => ({ default: m.ConsultantJourneyNavigator })));
+const SmartEvidenceAnalyzerModal = React.lazy(() => import('./components/evidence/SmartEvidenceAnalyzerModal').then(m => ({ default: m.SmartEvidenceAnalyzerModal })));
+const SmartControlDetailModal = React.lazy(() => import('./components/compliance/SmartControlDetailModal').then(m => ({ default: m.SmartControlDetailModal })));
+const MappingExplorer = React.lazy(() => import('./components/grc').then(m => ({ default: m.MappingExplorer })));
+const SmartEvidenceHub = React.lazy(() => import('./components/grc').then(m => ({ default: m.SmartEvidenceHub })));
+const AuditorCleanRoom = React.lazy(() => import('./components/grc').then(m => ({ default: m.AuditorCleanRoom })));
+const ConfigurableRiskMatrix = React.lazy(() => import('./components/grc').then(m => ({ default: m.ConfigurableRiskMatrix })));
+const NextBestActionCockpit = React.lazy(() => import('./components/grc').then(m => ({ default: m.NextBestActionCockpit })));
+const Entity360Drawer = React.lazy(() => import('./components/grc').then(m => ({ default: m.Entity360Drawer })));
+const GlobalCommandPalette = React.lazy(() => import('./components/grc').then(m => ({ default: m.GlobalCommandPalette })));
+const ComplianceProgramCockpit = React.lazy(() => import('./components/grc').then(m => ({ default: m.ComplianceProgramCockpit })));
+const ControlTestingWorkspace = React.lazy(() => import('./components/grc').then(m => ({ default: m.ControlTestingWorkspace })));
+const ExceptionManagementWorkspace = React.lazy(() => import('./components/grc').then(m => ({ default: m.ExceptionManagementWorkspace })));
+const OrganizationalDiscoveryWorkspace = React.lazy(() => import('./components/grc').then(m => ({ default: m.OrganizationalDiscoveryWorkspace })));
+const PolicyGovernanceWorkspace = React.lazy(() => import('./components/grc').then(m => ({ default: m.PolicyGovernanceWorkspace })));
+const EnterpriseTenantAdminWorkspace = React.lazy(() => import('./components/admin').then(m => ({ default: m.EnterpriseTenantAdminWorkspace })));
+const CustomerSuccessCommandCentre = React.lazy(() => import('./components/admin').then(m => ({ default: m.CustomerSuccessCommandCentre })));
+const PlatformOperationsCommandCentre = React.lazy(() => import('./components/admin').then(m => ({ default: m.PlatformOperationsCommandCentre })));
+const CustomerAccountPortal = React.lazy(() => import('./components/admin').then(m => ({ default: m.CustomerAccountPortal })));
+const CustomerSupportWorkspace = React.lazy(() => import('./components/support').then(m => ({ default: m.CustomerSupportWorkspace })));
+const CustomerTrustCenterModal = React.lazy(() => import('./components/trust/CustomerTrustCenterModal').then(m => ({ default: m.CustomerTrustCenterModal })));
+const CustomerTrustCenterWorkspace = React.lazy(() => import('./components/trust/CustomerTrustCenterWorkspace').then(m => ({ default: m.CustomerTrustCenterWorkspace })));
 const EnterpriseSaaSHub = React.lazy(() => import('./components/saas/EnterpriseSaaSHub').then(m => ({ default: m.EnterpriseSaaSHub })));
 const SecurityQuestionnaireWorkspace = React.lazy(() =>
   import('./components/questionnaire/SecurityQuestionnaireWorkspace').then(m => ({ default: m.SecurityQuestionnaireWorkspace }))
 );
-import {
-  EnterpriseTenantAdminWorkspace,
-  CustomerSuccessCommandCentre,
-  PlatformOperationsCommandCentre,
-  CustomerAccountPortal
-} from './components/admin';
-import { CustomerSupportWorkspace } from './components/support';
-import { CustomerTrustCenterModal } from './components/trust/CustomerTrustCenterModal';
-import { CustomerTrustCenterWorkspace } from './components/trust/CustomerTrustCenterWorkspace';
 
 const MainAppLayout: React.FC = () => {
   const {
@@ -206,9 +122,29 @@ const MainAppLayout: React.FC = () => {
     isSurveyComplete,
     currentRole,
     isMASModuleApplicable,
-    toggleTheme
+    toggleTheme,
+    startNewEntityOnboarding
   } = useGRC();
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsedState] = useState<boolean>(() => {
+    try {
+      const saved = localStorage.getItem('skanda_sidebar_collapsed');
+      if (saved === 'true' || saved === 'false') return saved === 'true';
+    } catch { /* ignore */ }
+    return typeof window !== 'undefined' ? window.innerWidth < 1280 : false;
+  });
+  const setSidebarCollapsed = (value: boolean | ((prev: boolean) => boolean)) => {
+    setSidebarCollapsedState(prev => {
+      const next = typeof value === 'function' ? (value as (p: boolean) => boolean)(prev) : value;
+      try { localStorage.setItem('skanda_sidebar_collapsed', String(next)); } catch { /* ignore */ }
+      return next;
+    });
+  };
+  // Public pages shown before sign-in: the product landing page or the sign-in screen
+  const [publicView, setPublicView] = useState<'landing' | 'signin'>(() =>
+    typeof window !== 'undefined' && window.location.pathname.startsWith(SIGN_IN_PATH) ? 'signin' : 'landing'
+  );
+  const [tourOpen, setTourOpen] = useState(false);
+  const [objectSearchOpen, setObjectSearchOpen] = useState(false);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth < 1024 : false
@@ -267,6 +203,79 @@ const MainAppLayout: React.FC = () => {
     }
   }, [isAuthenticated, isSurveyCompleted, activeModule, setActiveModule, currentRole]);
 
+  // ── Simple, predictable flow ────────────────────────────────────────────
+  // Landing → Sign in / Get started → Onboarding (4 steps) → Home + tour.
+  // 1) When onboarding finishes, leave the onboarding screen and go Home.
+  useEffect(() => {
+    if (isAuthenticated && isSurveyCompleted && activeModule === 'onboarding_survey') {
+      setActiveModule('command_center');
+    }
+  }, [isAuthenticated, isSurveyCompleted, activeModule, setActiveModule]);
+
+  // 2) First time on Home after onboarding: start the guided tour once.
+  useEffect(() => {
+    if (!isAuthenticated || !isSurveyCompleted || activeModule === 'onboarding_survey' || hasCompletedTour()) return;
+    const t = window.setTimeout(() => setTourOpen(true), 700);
+    return () => window.clearTimeout(t);
+  }, [isAuthenticated, isSurveyCompleted, activeModule]);
+
+  // 3) Real URLs: every screen is /app/<routeKey>; old ?module= links still work.
+  useEffect(() => {
+    const fromUrl = moduleFromLocation(window.location);
+    if (fromUrl && isKnownModule(fromUrl) && isAuthenticated && fromUrl !== activeModule) {
+      setActiveModule(fromUrl);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (!isAuthenticated || !activeModule || activeModule === 'login') return;
+    const target = pathForModule(activeModule);
+    const current = window.location.pathname;
+    const params = new URLSearchParams(window.location.search);
+    const queryModule = params.get('module');
+    if (current === target && !queryModule) return;
+    if (queryModule && queryModule === activeModule) {
+      // Keep tab / filter parameters, drop the redundant module parameter
+      params.delete('module');
+      const qs = params.toString();
+      window.history.replaceState(window.history.state, '', target + (qs ? `?${qs}` : ''));
+      return;
+    }
+    window.history.pushState({ module: activeModule }, '', target);
+  }, [activeModule, isAuthenticated]);
+
+  useEffect(() => {
+    const onPop = () => {
+      const m = moduleFromLocation(window.location);
+      if (m && isAuthenticated) setActiveModule(m);
+      if (!isAuthenticated) setPublicView(window.location.pathname.startsWith(SIGN_IN_PATH) ? 'signin' : 'landing');
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, [isAuthenticated, setActiveModule]);
+
+  // After sign-out, do not leave an /app/... address in the browser bar
+  useEffect(() => {
+    if (!isAuthenticated && window.location.pathname.startsWith('/app/')) {
+      window.history.replaceState({}, '', activeModule === 'login' ? SIGN_IN_PATH : '/');
+    }
+  }, [isAuthenticated, activeModule]);
+
+  // 4) Tour can be replayed from the menu or Help ("open-skanda-welcome-guide" kept for older buttons)
+  useEffect(() => {
+    const open = () => setTourOpen(true);
+    const openObjects = () => setObjectSearchOpen(true);
+    window.addEventListener('skanda:start-tour', open);
+    window.addEventListener('open-skanda-welcome-guide', open);
+    window.addEventListener('skanda:open-object-search', openObjects);
+    return () => {
+      window.removeEventListener('skanda:start-tour', open);
+      window.removeEventListener('open-skanda-welcome-guide', open);
+      window.removeEventListener('skanda:open-object-search', openObjects);
+    };
+  }, []);
+
   // Responsive sidebar width tracking (0px on mobile drawer, 72px collapsed, 280px expanded on desktop)
   useEffect(() => {
     const handleResize = () => {
@@ -300,6 +309,15 @@ const MainAppLayout: React.FC = () => {
         description: 'Open Command Palette & Omni-Search',
         category: 'Search & Command',
         action: () => setCommandPaletteOpen((prev) => !prev)
+      },
+      {
+        id: 'open-object-search',
+        keys: ['alt', 'f'],
+        formattedKeys: 'Alt+F',
+        keyBadges: ['Alt/Option', 'F'],
+        description: 'Search records by ID (controls, risks, programmes)',
+        category: 'Search & Command',
+        action: () => setObjectSearchOpen((prev) => !prev)
       },
       {
         id: 'toggle-keyboard-shortcuts',
@@ -502,7 +520,7 @@ const MainAppLayout: React.FC = () => {
     const handleOpenJourney = () => setJourneyModalOpen(true);
     const handleOpenEvidence = () => setSmartEvidenceModalOpen(true);
     const handleOpenControl = () => setSmartControlModalOpen(true);
-    const handleOpenWelcomeGuide = () => setWelcomeGuideOpen(true);
+    const handleOpenWelcomeGuide = () => setTourOpen(true);
 
     window.addEventListener('open-skanda-presentation', handleOpenPresentation);
     window.addEventListener('skanda:navigate-module', handleNavigateModule);
@@ -531,8 +549,25 @@ const MainAppLayout: React.FC = () => {
   }, [isSurveyCompleted, setActiveModule]);
 
   // If user is locked out or has requested the login screen
+  if (!isAuthenticated && publicView === 'landing' && activeModule !== 'login') {
+    return (
+      <LandingPage
+        onGetStarted={() => {
+          startNewEntityOnboarding();
+          window.history.pushState({}, '', pathForModule('onboarding_survey'));
+        }}
+        onSignIn={() => {
+          setPublicView('signin');
+          window.history.pushState({}, '', SIGN_IN_PATH);
+        }}
+      />
+    );
+  }
+
   if (!isAuthenticated || activeModule === 'login') {
     return (
+      <React.Suspense fallback={<div className="p-10"><StateView state={{ kind: 'loading', label: 'Loading sign-in…' }} /></div>}>
+      <React.Suspense fallback={null}>
       <LoginPage
         onLoginSuccess={() => {
           if (activeModule === 'login') {
@@ -540,6 +575,8 @@ const MainAppLayout: React.FC = () => {
           }
         }}
       />
+      </React.Suspense>
+      </React.Suspense>
     );
   }
 
@@ -1235,14 +1272,20 @@ const MainAppLayout: React.FC = () => {
       style={{ '--sidebar-width': sidebarWidth } as React.CSSProperties}
       className="page-wrapper flex flex-col h-screen h-[100dvh] w-full max-w-full overflow-hidden overflow-x-hidden font-sans transition-colors duration-200 bg-[var(--skanda-bg-primary)] text-[var(--skanda-text-primary)]"
     >
+      <a href="#main-module-viewport" className="skip-link">Skip to main content</a>
+
       {/* ISO 27001 A.8.5 Inactivity Session Security Manager */}
       <SessionSecurityManager />
 
       {/* Universal Command Palette */}
-      <CommandPalette
+      {commandPaletteOpen && (
+        <React.Suspense fallback={null}>
+        <CommandPalette
         isOpen={commandPaletteOpen}
         onClose={() => setCommandPaletteOpen(false)}
       />
+        </React.Suspense>
+      )}
 
       {/* Role Preview Impersonation Sticky Banner */}
       <RolePreviewBanner />
@@ -1283,17 +1326,20 @@ const MainAppLayout: React.FC = () => {
         >
           {/* Big 4 Consultant Guidance Bar (You Are Here, Completed, Next Step, Why This Matters, Output) */}
           {isAuthenticated && activeModule !== 'login' && activeModule !== 'onboarding_survey' && (
+            <div className="hidden md:block">
             <ConsultantGuidanceBar
               onOpenJourneyModal={() => setJourneyModalOpen(true)}
               onOpenAiCopilot={(prompt) => {
                 setAiCopilotOpen(true);
               }}
             />
+            </div>
           )}
 
           {/* Dynamic Module Content Viewport */}
           <main
             id="main-module-viewport"
+            tabIndex={-1}
             className="flex-1 min-w-0 max-w-full overflow-y-auto overflow-x-hidden p-2.5 sm:p-3.5 lg:p-4 xl:p-5 pb-20 sm:pb-24 lg:pb-28 scrollbar-thin transition-colors duration-200 bg-transparent scrollbar-thumb-[var(--skanda-border)]"
           >
             <AnimatePresence mode="wait" initial={false}>
@@ -1305,63 +1351,67 @@ const MainAppLayout: React.FC = () => {
                 transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
                 className="w-full max-w-full min-h-full min-w-0 overflow-x-hidden"
               >
-                <React.Suspense
-                  fallback={
-                    <div className="flex flex-col items-center justify-center p-16 text-slate-400">
-                      <div className="w-8 h-8 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin mb-3" />
-                      <span className="text-xs font-mono font-medium tracking-wide">Loading Enterprise Workspace...</span>
-                    </div>
-                  }
-                >
-                  {renderModule()}
-                </React.Suspense>
+                <ModuleErrorBoundary resetKey={activeModule}>
+                  <React.Suspense fallback={<StateView state={{ kind: 'loading', label: 'Loading page…' }} />}>
+                    {renderModule()}
+                  </React.Suspense>
+                </ModuleErrorBoundary>
               </motion.div>
             </AnimatePresence>
           </main>
 
           {/* 3. Global Task / Action Bar (Docked neatly above footer) */}
           {isAuthenticated && activeModule !== 'login' && activeModule !== 'onboarding_survey' && (
+            <div className="hidden md:block">
             <GlobalTaskActionBar
               onNavigateModule={(mod) => setActiveModule(mod as any)}
             />
+            </div>
           )}
 
           {/* 4. Global Enterprise Footer */}
           <GlobalFooter
-            onOpenHelp={() => setWelcomeGuideOpen(true)}
+            onOpenHelp={() => setTourOpen(true)}
           />
         </div>
       </div>
 
       {/* Floating GRC AI Copilot Widget (Gated to authenticated active workspaces; hidden during onboarding and login) */}
       {isAuthenticated && activeModule !== 'login' && activeModule !== 'onboarding_survey' && (
-        <AICopilotWidget
+        <React.Suspense fallback={null}><AICopilotWidget
           isOpenDefault={aiCopilotOpen}
-        />
+        /></React.Suspense>
       )}
 
       {/* Universal 360° Slide-Over Entity Drawer (No Navigation Ping-Pong) */}
       <SlideOverDrawer />
 
       {/* Master Executive Presentation & Client Pitch Deck Modal */}
-      <ExecutivePresentationModal
+      {presentationModalOpen && (
+        <React.Suspense fallback={null}>
+        <ExecutivePresentationModal
         isOpen={presentationModalOpen}
         onClose={() => setPresentationModalOpen(false)}
       />
+        </React.Suspense>
+      )}
 
       {/* One-Click Auditor Pack & Dossier Generator Modal */}
-      <UnifiedAuditBinderModal
+      {auditBinderModalOpen && (
+        <React.Suspense fallback={null}>
+        <UnifiedAuditBinderModal
         isOpen={auditBinderModalOpen}
         onClose={() => setAuditBinderModalOpen(false)}
       />
+        </React.Suspense>
+      )}
 
-      {/* Welcome Guide & Platform Tour Modal */}
-      <WelcomeGuideModal
-        isOpen={welcomeGuideOpen}
-        onClose={() => setWelcomeGuideOpen(false)}
-        onNavigateModule={(mod) => {
-          setActiveModule(mod as any);
-          setWelcomeGuideOpen(false);
+      {/* Step-by-step product tour (replaces the old welcome modal, which showed made-up figures) */}
+      <ProductTour
+        open={tourOpen}
+        onClose={() => {
+          markTourCompleted();
+          setTourOpen(false);
         }}
       />
 
@@ -1376,27 +1426,33 @@ const MainAppLayout: React.FC = () => {
             >
               ✕
             </button>
-            <ConsultantJourneyNavigator
+            <React.Suspense fallback={null}><ConsultantJourneyNavigator
               onClose={() => setJourneyModalOpen(false)}
               onNavigateModule={(mod) => {
                 setActiveModule(mod as any);
                 setJourneyModalOpen(false);
               }}
-            />
+            /></React.Suspense>
           </div>
         </div>
       )}
 
       {/* Smart Evidence Verification & OCR Analysis Modal */}
-      <SmartEvidenceAnalyzerModal
+      {smartEvidenceModalOpen && (
+        <React.Suspense fallback={null}>
+        <SmartEvidenceAnalyzerModal
         isOpen={smartEvidenceModalOpen}
         onClose={() => setSmartEvidenceModalOpen(false)}
         targetControlCode="A.5.15"
         targetControlTitle="Access Control & User Access Review"
       />
+        </React.Suspense>
+      )}
 
       {/* Smart Control Experience Modal */}
-      <SmartControlDetailModal
+      {smartControlModalOpen && (
+        <React.Suspense fallback={null}>
+        <SmartControlDetailModal
         isOpen={smartControlModalOpen}
         onClose={() => setSmartControlModalOpen(false)}
         onOpenUploadEvidence={() => {
@@ -1408,9 +1464,13 @@ const MainAppLayout: React.FC = () => {
           setAiCopilotOpen(true);
         }}
       />
+        </React.Suspense>
+      )}
 
       {/* Universal 360° Entity Relational Graph Drawer */}
-      <Entity360Drawer
+      {entity360DrawerOpen && (
+        <React.Suspense fallback={null}>
+        <Entity360Drawer
         isOpen={entity360DrawerOpen}
         onClose={() => setEntity360DrawerOpen(false)}
         entityId={entity360Id}
@@ -1420,24 +1480,36 @@ const MainAppLayout: React.FC = () => {
           setEntity360Type(type);
         }}
       />
+        </React.Suspense>
+      )}
 
       {/* SKANDA Global Command Palette (Cmd + K) */}
-      <GlobalCommandPalette
-        isOpen={commandPaletteOpen}
-        onClose={() => setCommandPaletteOpen(false)}
+      {objectSearchOpen && (
+        <React.Suspense fallback={null}>
+        <GlobalCommandPalette
+        isOpen={objectSearchOpen}
+        onClose={() => setObjectSearchOpen(false)}
         onSelectEntity={(id, type) => {
           handleOpen360Drawer(id, type);
         }}
       />
+        </React.Suspense>
+      )}
 
       {/* SKANDA Keyboard Shortcuts Dialog (? or Cmd+/) */}
-      <KeyboardShortcutsDialog
+      {keyboardShortcutsOpen && (
+        <React.Suspense fallback={null}>
+        <KeyboardShortcutsDialog
         isOpen={keyboardShortcutsOpen}
         onClose={() => setKeyboardShortcutsOpen(false)}
       />
+        </React.Suspense>
+      )}
 
       {/* SKANDA Customer Trust Center Modal */}
-      <CustomerTrustCenterModal
+      {trustCenterOpen && (
+        <React.Suspense fallback={null}>
+        <CustomerTrustCenterModal
         isOpen={trustCenterOpen}
         onClose={() => setTrustCenterOpen(false)}
         onNavigateToFullPortal={() => {
@@ -1445,6 +1517,8 @@ const MainAppLayout: React.FC = () => {
           setActiveModule('trust_center');
         }}
       />
+        </React.Suspense>
+      )}
     </div>
   );
 };

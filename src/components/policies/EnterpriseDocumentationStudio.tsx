@@ -366,7 +366,7 @@ export const EnterpriseDocumentationStudio: React.FC = () => {
           >
             <Eye className="w-3.5 h-3.5" />
             Document Viewer & Details
-            <span className="bg-indigo-900/60 text-indigo-300 px-1.5 py-0.5 rounded text-[10px] ml-1">
+            <span className="bg-indigo-900/60 text-indigo-300 px-1.5 py-0.5 rounded text-xs ml-1">
               {activeDoc.metadata.documentId}
             </span>
           </button>
@@ -380,7 +380,7 @@ export const EnterpriseDocumentationStudio: React.FC = () => {
           >
             <ShieldCheck className="w-3.5 h-3.5" />
             Consulting Quality Audit
-            <span className={`px-1.5 py-0.5 rounded text-[10px] ml-1 font-bold ${
+            <span className={`px-1.5 py-0.5 rounded text-xs ml-1 font-bold ${
               scorecard.overallScore >= 90 ? 'bg-emerald-900/80 text-emerald-300' : 'bg-amber-900/80 text-amber-300'
             }`}>
               {scorecard.overallScore}%
@@ -512,7 +512,7 @@ export const EnterpriseDocumentationStudio: React.FC = () => {
                 </button>
               </div>
 
-              <div className="text-slate-500 text-[11px]">
+              <div className="text-slate-500 text-xs">
                 Showing <strong className="text-slate-800">{filteredTemplates.length}</strong> of 56 Priority Enterprise Templates
               </div>
             </div>
@@ -532,11 +532,11 @@ export const EnterpriseDocumentationStudio: React.FC = () => {
                 >
                   <div>
                     <div className="flex items-center justify-between mb-2.5">
-                      <span className="font-mono text-[10px] bg-slate-100 text-slate-700 font-semibold px-2 py-0.5 rounded border border-slate-200">
+                      <span className="font-mono text-xs bg-slate-100 text-slate-700 font-semibold px-2 py-0.5 rounded border border-slate-200">
                         {template.id}
                       </span>
                       <span
-                        className={`text-[10px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1 ${
+                        className={`text-xs font-semibold px-2 py-0.5 rounded-full flex items-center gap-1 ${
                           isSubstantive
                             ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                             : 'bg-slate-100 text-slate-600 border border-slate-200'
@@ -561,10 +561,10 @@ export const EnterpriseDocumentationStudio: React.FC = () => {
                     </h4>
 
                     <div className="flex items-center gap-2 mb-3">
-                      <span className="text-[11px] font-medium text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">
+                      <span className="text-xs font-medium text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">
                         {template.documentType.replace(/_/g, ' ')}
                       </span>
-                      <span className="text-[11px] text-slate-500">
+                      <span className="text-xs text-slate-500">
                         {template.domain.replace(/_/g, ' ')}
                       </span>
                     </div>
@@ -578,14 +578,14 @@ export const EnterpriseDocumentationStudio: React.FC = () => {
                       {template.relatedFrameworks.slice(0, 2).map((fw, idx) => (
                         <span
                           key={idx}
-                          className="text-[10px] font-mono bg-slate-50 text-slate-700 px-1.5 py-0.5 rounded border border-slate-200"
+                          className="text-xs font-mono bg-slate-50 text-slate-700 px-1.5 py-0.5 rounded border border-slate-200"
                           title={`${fw.frameworkCode}: ${fw.clauseOrControl} (${fw.provenance})`}
                         >
                           {fw.clauseOrControl}
                         </span>
                       ))}
                       {template.relatedFrameworks.length > 2 && (
-                        <span className="text-[10px] font-mono bg-slate-50 text-slate-500 px-1.5 py-0.5 rounded border border-slate-200">
+                        <span className="text-xs font-mono bg-slate-50 text-slate-500 px-1.5 py-0.5 rounded border border-slate-200">
                           +{template.relatedFrameworks.length - 2} more
                         </span>
                       )}
@@ -593,7 +593,7 @@ export const EnterpriseDocumentationStudio: React.FC = () => {
                   </div>
 
                   <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                    <span className="text-[11px] text-slate-500 flex items-center gap-1 font-medium">
+                    <span className="text-xs text-slate-500 flex items-center gap-1 font-medium">
                       {resolvedInputs === totalInputs ? (
                         <span className="text-emerald-600 flex items-center gap-1">
                           <Check className="w-3 h-3" /> {resolvedInputs}/{totalInputs} Inputs Ready
@@ -685,7 +685,7 @@ export const EnterpriseDocumentationStudio: React.FC = () => {
                           ? 'Substantive Reference Model Available'
                           : 'Standard Structural Scaffold Ready for Tailoring'}
                       </strong>
-                      <p className="text-[11px] opacity-90 mt-0.5">
+                      <p className="text-xs opacity-90 mt-0.5">
                         {selectedCatalogueTemplate.contentDepth === 'SUBSTANTIVE_MODEL_AVAILABLE'
                           ? 'Includes domain-specific mandatory requirements, operational failure gates, RACI discipline, and assurance limitations.'
                           : 'Provides complete structural sections, RACI, tailoring checklist, and field completion guidance.'}
@@ -716,7 +716,7 @@ export const EnterpriseDocumentationStudio: React.FC = () => {
                           setSelectedCatalogueTemplate(null);
                           setActiveTab('questionnaire');
                         }}
-                        className="text-indigo-600 hover:text-indigo-800 font-semibold text-[11px] flex items-center gap-1"
+                        className="text-indigo-600 hover:text-indigo-800 font-semibold text-xs flex items-center gap-1"
                       >
                         Edit Questionnaire
                         <ArrowRight className="w-3 h-3" />
@@ -727,13 +727,13 @@ export const EnterpriseDocumentationStudio: React.FC = () => {
                         const resolved = isInputResolved(input);
                         return (
                           <div key={idx} className="flex items-center justify-between py-1 border-b border-slate-200/60 last:border-0">
-                            <span className="font-mono text-slate-700 text-[11px]">{input}</span>
+                            <span className="font-mono text-slate-700 text-xs">{input}</span>
                             {resolved ? (
-                              <span className="text-emerald-600 font-medium text-[11px] flex items-center gap-1">
+                              <span className="text-emerald-600 font-medium text-xs flex items-center gap-1">
                                 <Check className="w-3.5 h-3.5" /> Verified in Profile
                               </span>
                             ) : (
-                              <span className="text-amber-600 font-medium text-[11px] flex items-center gap-1">
+                              <span className="text-amber-600 font-medium text-xs flex items-center gap-1">
                                 <AlertTriangle className="w-3.5 h-3.5" /> Missing (Will generate checklist item)
                               </span>
                             )}
@@ -750,7 +750,7 @@ export const EnterpriseDocumentationStudio: React.FC = () => {
                       Framework Traceability & Provenance Status
                     </h4>
                     <div className="border border-slate-200 rounded-lg overflow-hidden">
-                      <table className="w-full text-left text-[11px]">
+                      <table className="w-full text-left text-xs">
                         <thead className="bg-slate-100 text-slate-700 font-semibold border-b border-slate-200">
                           <tr>
                             <th className="p-2">Framework & Clause</th>
@@ -766,7 +766,7 @@ export const EnterpriseDocumentationStudio: React.FC = () => {
                                 {fw.frameworkCode}: {fw.clauseOrControl}
                               </td>
                               <td className="p-2">
-                                <span className="bg-indigo-50 text-indigo-700 font-semibold px-1.5 py-0.5 rounded text-[10px]">
+                                <span className="bg-indigo-50 text-indigo-700 font-semibold px-1.5 py-0.5 rounded text-xs">
                                   {fw.provenance}
                                 </span>
                               </td>
@@ -797,7 +797,7 @@ export const EnterpriseDocumentationStudio: React.FC = () => {
                       <span className="text-slate-500 font-semibold block mb-1">Required Sections ({selectedCatalogueTemplate.requiredSections.length})</span>
                       <div className="flex flex-wrap gap-1">
                         {selectedCatalogueTemplate.requiredSections.map((sec, idx) => (
-                          <span key={idx} className="bg-white text-slate-700 px-1.5 py-0.5 rounded border border-slate-200 text-[10px]">
+                          <span key={idx} className="bg-white text-slate-700 px-1.5 py-0.5 rounded border border-slate-200 text-xs">
                             {sec}
                           </span>
                         ))}
@@ -808,7 +808,7 @@ export const EnterpriseDocumentationStudio: React.FC = () => {
 
                 {/* Modal Footer: 3 GENERATION MODES */}
                 <div className="p-4 bg-slate-50 border-t border-slate-200 flex flex-col md:flex-row items-center justify-between gap-3">
-                  <span className="text-[11px] text-slate-500">
+                  <span className="text-xs text-slate-500">
                     Select a generation mode to instantiate this template into the Studio:
                   </span>
                   <div className="flex items-center gap-2">
@@ -1210,7 +1210,7 @@ export const EnterpriseDocumentationStudio: React.FC = () => {
                   <h3 className="text-sm font-bold text-slate-900">
                     Appendix B — Operational RACI (Strict Single-Accountability Rule)
                   </h3>
-                  <span className="text-[11px] text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                  <span className="text-xs text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
                     ✓ Validated: Exactly 1 'A' per activity
                   </span>
                 </div>
@@ -1240,7 +1240,7 @@ export const EnterpriseDocumentationStudio: React.FC = () => {
                     </tbody>
                   </table>
                 </div>
-                <p className="text-[11px] text-slate-500 mt-1 italic">
+                <p className="text-xs text-slate-500 mt-1 italic">
                   R = Responsible; A = Accountable; C = Consulted; I = Informed. Each activity has exactly one Accountable role.
                 </p>
               </div>
@@ -1268,7 +1268,7 @@ export const EnterpriseDocumentationStudio: React.FC = () => {
                       </div>
                     </div>
                     {c.isCompleted && c.verifiedEvidenceRef && (
-                      <span className="text-[10px] text-emerald-700 font-mono bg-emerald-100 px-2 py-0.5 rounded">
+                      <span className="text-xs text-emerald-700 font-mono bg-emerald-100 px-2 py-0.5 rounded">
                         {c.verifiedEvidenceRef}
                       </span>
                     )}

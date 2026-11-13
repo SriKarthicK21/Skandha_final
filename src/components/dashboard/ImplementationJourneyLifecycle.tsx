@@ -87,7 +87,7 @@ export const ImplementationJourneyLifecycle: React.FC<ImplementationJourneyLifec
           <div>
             <h2 className="text-sm font-bold text-white tracking-tight flex items-center space-x-2">
               <span>ISO 27001 Implementation Journey</span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 font-bold">
+              <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 font-bold">
                 {completedStagesCount} of 24 Stages Complete ({totalProgress}%)
               </span>
             </h2>
@@ -134,7 +134,7 @@ export const ImplementationJourneyLifecycle: React.FC<ImplementationJourneyLifec
                   title={`${phase.fullName} - ${phase.status}`}
                 >
                   <div
-                    className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold transition-all ${
+                    className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
                       isCompleted
                         ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/50'
                         : isInProgress
@@ -148,7 +148,7 @@ export const ImplementationJourneyLifecycle: React.FC<ImplementationJourneyLifec
                   </div>
 
                   <span
-                    className={`text-[9px] font-bold mt-1.5 truncate w-full ${
+                    className={`text-xs font-bold mt-1.5 truncate w-full ${
                       isInProgress
                         ? 'text-sky-300'
                         : isCompleted
@@ -160,7 +160,7 @@ export const ImplementationJourneyLifecycle: React.FC<ImplementationJourneyLifec
                   </span>
 
                   <span
-                    className={`text-[8px] font-mono ${
+                    className={`text-xs font-mono ${
                       isInProgress
                         ? 'text-sky-400 font-semibold'
                         : isCompleted
@@ -182,7 +182,7 @@ export const ImplementationJourneyLifecycle: React.FC<ImplementationJourneyLifec
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-2">
                 <Sparkles className="w-3.5 h-3.5 text-sky-400" />
-                <span className="text-[11px] font-bold text-white uppercase tracking-wider">
+                <span className="text-xs font-bold text-white uppercase tracking-wider">
                   Stage {nextRecommendedAction.stageNumber}: {nextRecommendedAction.title}
                 </span>
               </div>
@@ -191,11 +191,11 @@ export const ImplementationJourneyLifecycle: React.FC<ImplementationJourneyLifec
               </span>
             </div>
 
-            <p className="text-[11px] text-slate-300 leading-relaxed">
+            <p className="text-xs text-slate-300 leading-relaxed">
               {nextRecommendedAction.description}
             </p>
 
-            <div className="flex items-center justify-between pt-2 border-t border-slate-800/80 text-[11px] text-slate-400">
+            <div className="flex items-center justify-between pt-2 border-t border-slate-800/80 text-xs text-slate-400">
               <span>Owner: <strong className="text-slate-300">{nextRecommendedAction.owner}</strong></span>
               <button
                 onClick={() => onNavigateModule(nextRecommendedAction.targetModuleId)}
@@ -211,7 +211,7 @@ export const ImplementationJourneyLifecycle: React.FC<ImplementationJourneyLifec
 
       {/* Footer Summary */}
       <div className="mt-3 pt-2.5 border-t border-slate-800 flex items-center justify-between text-xs">
-        <span className="text-slate-400 text-[11px]">
+        <span className="text-slate-400 text-xs">
           {completedStagesCount} Completed • {workflowStages.filter(s => s.status === 'IN_PROGRESS').length} In Progress • {workflowStages.filter(s => s.blockers && s.blockers.length > 0 && s.status !== 'COMPLETED').length} Blocked
         </span>
         <button

@@ -111,7 +111,7 @@ export const DiscoveryQuestionnaireModule: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded text-[11px] font-bold tracking-wider uppercase bg-sky-500/10 text-sky-400 border border-sky-500/30">
+              <span className="px-2.5 py-0.5 rounded text-xs font-bold tracking-wider uppercase bg-sky-500/10 text-sky-400 border border-sky-500/30">
                 14 Domain Framework
               </span>
               <span className="text-xs text-slate-500">•</span>
@@ -131,7 +131,7 @@ export const DiscoveryQuestionnaireModule: React.FC = () => {
           <div className="bg-slate-950/60 border border-slate-800 p-4 rounded-xl shrink-0 flex items-center gap-5">
             <div className="text-center">
               <div className="text-3xl font-bold text-sky-400">{completionPct}%</div>
-              <div className="text-[11px] text-slate-400 font-medium">Survey Answered</div>
+              <div className="text-xs text-slate-400 font-medium">Survey Answered</div>
             </div>
             <div className="h-10 w-px bg-slate-800" />
             <div className="text-xs text-slate-400 space-y-1">
@@ -158,7 +158,7 @@ export const DiscoveryQuestionnaireModule: React.FC = () => {
         <div className="lg:col-span-4 space-y-2">
           <div className="text-xs font-bold uppercase tracking-wider text-slate-400 px-2 mb-1 flex items-center justify-between">
             <span>Discovery Domains (14)</span>
-            <span className="text-[10px] text-sky-400 font-semibold">{sections.length} Areas</span>
+            <span className="text-xs text-sky-400 font-semibold">{sections.length} Areas</span>
           </div>
 
           <div className="space-y-1.5 max-h-[720px] overflow-y-auto pr-1">
@@ -187,7 +187,7 @@ export const DiscoveryQuestionnaireModule: React.FC = () => {
                       <div className="text-xs font-bold text-white line-clamp-1">
                         {idx + 1}. {sec.title}
                       </div>
-                      <div className="text-[11px] text-slate-400 line-clamp-1 mt-0.5">
+                      <div className="text-xs text-slate-400 line-clamp-1 mt-0.5">
                         {sec.description}
                       </div>
                     </div>
@@ -195,12 +195,12 @@ export const DiscoveryQuestionnaireModule: React.FC = () => {
 
                   <div className="shrink-0 flex items-center gap-1.5 mt-0.5">
                     {isAllAnswered ? (
-                      <span className="flex items-center text-[11px] font-semibold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                      <span className="flex items-center text-xs font-semibold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
                         <Check className="w-3 h-3 mr-0.5" />
                         Done
                       </span>
                     ) : (
-                      <span className="text-[11px] font-medium text-slate-400 bg-slate-800 px-2 py-0.5 rounded">
+                      <span className="text-xs font-medium text-slate-400 bg-slate-800 px-2 py-0.5 rounded">
                         {answered}/{sec.questions.length}
                       </span>
                     )}
@@ -218,7 +218,7 @@ export const DiscoveryQuestionnaireModule: React.FC = () => {
               {/* Section Header */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-sky-400">
+                  <span className="text-xs font-bold uppercase tracking-wider text-sky-400">
                     Domain Evaluation
                   </span>
                   <h2 className="text-lg font-bold text-white mt-0.5">
@@ -281,16 +281,16 @@ export const DiscoveryQuestionnaireModule: React.FC = () => {
                     <div className="flex items-start justify-between gap-4">
                       <div className="space-y-1">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="text-[11px] font-bold text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded border border-sky-500/20">
+                          <span className="text-xs font-bold text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded border border-sky-500/20">
                             Q{qIndex + 1}
                           </span>
                           {q.isoClauseMapping && (
-                            <span className="text-[10px] font-semibold text-slate-300 bg-slate-800 px-2 py-0.5 rounded border border-slate-700">
+                            <span className="text-xs font-semibold text-slate-300 bg-slate-800 px-2 py-0.5 rounded border border-slate-700">
                               ISO 27001 {q.isoClauseMapping}
                             </span>
                           )}
                           {q.annexAControlMapping && (
-                            <span className="text-[10px] font-semibold text-indigo-300 bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-500/20">
+                            <span className="text-xs font-semibold text-indigo-300 bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-500/20">
                               Annex {q.annexAControlMapping}
                             </span>
                           )}
@@ -335,7 +335,7 @@ export const DiscoveryQuestionnaireModule: React.FC = () => {
 
                     {/* Observations and Evidence Notes */}
                     <div className="pt-1">
-                      <label className="text-[11px] font-medium text-slate-400 block mb-1">
+                      <label className="text-xs font-medium text-slate-400 block mb-1">
                         Auditor Observations & Supporting Evidence Notes
                       </label>
                       <input

@@ -246,11 +246,11 @@ export const AuditorDefenseCard: React.FC<AuditorDefenseCardProps> = ({ document
           <div>
             <div className="flex items-center gap-2">
               <h3 className="text-sm font-bold text-slate-100">ISO 27001 Lead Auditor Defense Pack</h3>
-              <span className="text-[10px] px-2 py-0.5 rounded font-mono font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">
+              <span className="text-xs px-2 py-0.5 rounded font-mono font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">
                 {document.docCode}
               </span>
             </div>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-xs text-slate-400">
               Evidence artifacts, quantitative SLAs, and interview defense answers for Stage 2 external audit.
             </p>
           </div>
@@ -303,7 +303,7 @@ export const AuditorDefenseCard: React.FC<AuditorDefenseCardProps> = ({ document
       <div className="p-4">
         {activeTab === 'artifacts' ? (
           <div className="space-y-3">
-            <div className="flex items-center justify-between text-[11px] text-slate-400">
+            <div className="flex items-center justify-between text-xs text-slate-400">
               <span>Tangible records the external auditor will examine during Stage 2 sampling:</span>
               <span className="text-amber-400 font-mono">100% Objective Evidence Required</span>
             </div>
@@ -318,14 +318,14 @@ export const AuditorDefenseCard: React.FC<AuditorDefenseCardProps> = ({ document
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-bold text-slate-200">{art.title}</span>
-                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 font-mono">
+                        <span className="text-xs px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 font-mono">
                           {art.source}
                         </span>
                       </div>
-                      <p className="text-[11px] text-slate-400 leading-relaxed">
+                      <p className="text-xs text-slate-400 leading-relaxed">
                         {art.description}
                       </p>
-                      <div className="text-[10px] text-emerald-400 font-medium">
+                      <div className="text-xs text-emerald-400 font-medium">
                         Sampling Expectation: {art.sampleCount}
                       </div>
                     </div>
@@ -348,7 +348,7 @@ export const AuditorDefenseCard: React.FC<AuditorDefenseCardProps> = ({ document
           </div>
         ) : (
           <div className="space-y-3">
-            <div className="text-[11px] text-slate-400">
+            <div className="text-xs text-slate-400">
               Anticipated interview cross-examination questions and compliant auditee defense playbook:
             </div>
 
@@ -364,7 +364,7 @@ export const AuditorDefenseCard: React.FC<AuditorDefenseCardProps> = ({ document
                   </div>
                   <div className="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800/80 flex items-start gap-2">
                     <span className="text-xs font-black text-emerald-400 shrink-0 mt-0.5">A:</span>
-                    <p className="text-[11px] text-slate-300 leading-relaxed">{qItem.a}</p>
+                    <p className="text-xs text-slate-300 leading-relaxed">{qItem.a}</p>
                   </div>
                 </div>
               ))}

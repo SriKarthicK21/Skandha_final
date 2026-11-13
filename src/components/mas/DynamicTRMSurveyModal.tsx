@@ -114,7 +114,7 @@ export const DynamicTRMSurveyModal: React.FC<DynamicTRMSurveyModalProps> = ({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 uppercase">
+                <span className="px-2 py-0.5 rounded text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 uppercase">
                   Step 3 &bull; Risk Profiling
                 </span>
                 <span className="text-xs text-slate-400">Section 4.0 Assessment Survey</span>
@@ -137,7 +137,7 @@ export const DynamicTRMSurveyModal: React.FC<DynamicTRMSurveyModalProps> = ({
           {/* Complexity Banner */}
           <div className="p-4 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center justify-between">
             <div>
-              <span className="text-slate-400 text-[11px] block">Calculated TRM Architectural Complexity Rating</span>
+              <span className="text-slate-400 text-xs block">Calculated TRM Architectural Complexity Rating</span>
               <strong className="text-base text-white font-bold">
                 {complexityScore >= 75 ? 'Tier 1 - High Statutory Exposure' : complexityScore >= 50 ? 'Tier 2 - Moderate Exposure' : 'Tier 3 - Standard Exposure'}
               </strong>
@@ -160,7 +160,7 @@ export const DynamicTRMSurveyModal: React.FC<DynamicTRMSurveyModalProps> = ({
                 <Smartphone className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
                 <div>
                   <h4 className="font-semibold text-white">Online Financial Services & Customer Portals</h4>
-                  <p className="text-[11px] text-slate-400 mt-0.5">
+                  <p className="text-xs text-slate-400 mt-0.5">
                     Does your institution provide internet banking, mobile applications, or open banking API interfaces?
                   </p>
                 </div>
@@ -193,7 +193,7 @@ export const DynamicTRMSurveyModal: React.FC<DynamicTRMSurveyModalProps> = ({
                 <Cloud className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
                 <div>
                   <h4 className="font-semibold text-white">Cloud Architecture & Infrastructure Model</h4>
-                  <p className="text-[11px] text-slate-400 mt-0.5">
+                  <p className="text-xs text-slate-400 mt-0.5">
                     Public cloud hosting model for core processing or critical business services (TRM Section 5.0).
                   </p>
                 </div>
@@ -215,7 +215,7 @@ export const DynamicTRMSurveyModal: React.FC<DynamicTRMSurveyModalProps> = ({
                 <Lock className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                 <div>
                   <h4 className="font-semibold text-white">Strong Customer Authentication (Notice 655 Para 4.1)</h4>
-                  <p className="text-[11px] text-slate-400 mt-0.5">
+                  <p className="text-xs text-slate-400 mt-0.5">
                     Hardware/software token MFA or FIDO2 biometric authentication for all customer logins and high-risk transactions.
                   </p>
                 </div>
@@ -248,7 +248,7 @@ export const DynamicTRMSurveyModal: React.FC<DynamicTRMSurveyModalProps> = ({
                 <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                 <div>
                   <h4 className="font-semibold text-white">Privileged Access Management & MFA (Notice 655 Para 4.2)</h4>
-                  <p className="text-[11px] text-slate-400 mt-0.5">
+                  <p className="text-xs text-slate-400 mt-0.5">
                     Dedicated PAM jump hosts with MFA required for all administrative access to critical infrastructure.
                   </p>
                 </div>
@@ -281,7 +281,7 @@ export const DynamicTRMSurveyModal: React.FC<DynamicTRMSurveyModalProps> = ({
                 <Activity className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
                 <div>
                   <h4 className="font-semibold text-white">24/7 Security Operations Centre (SOC) & SIEM Monitoring</h4>
-                  <p className="text-[11px] text-slate-400 mt-0.5">
+                  <p className="text-xs text-slate-400 mt-0.5">
                     Continuous automated security event correlation, intrusion detection, and incident response readiness.
                   </p>
                 </div>
@@ -314,7 +314,7 @@ export const DynamicTRMSurveyModal: React.FC<DynamicTRMSurveyModalProps> = ({
                 <Server className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
                 <div>
                   <h4 className="font-semibold text-white">Designated Critical Information Systems (CIS)</h4>
-                  <p className="text-[11px] text-slate-400 mt-0.5">
+                  <p className="text-xs text-slate-400 mt-0.5">
                     Systems designated under Notice 644 where unavailability severely disrupts financial services or markets.
                   </p>
                 </div>
@@ -334,7 +334,7 @@ export const DynamicTRMSurveyModal: React.FC<DynamicTRMSurveyModalProps> = ({
           </div>
 
           <div className="pt-4 border-t border-slate-800 flex items-center justify-between">
-            <span className="text-slate-400 text-[11px]">
+            <span className="text-slate-400 text-xs">
               Survey responses automatically calibrate TRM applicability & readiness weights
             </span>
 

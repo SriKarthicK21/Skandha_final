@@ -141,7 +141,7 @@ export const SoADocumentPreviewModal: React.FC<SoADocumentPreviewModalProps> = (
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-400 px-2 py-0.5 rounded bg-indigo-950/80 border border-indigo-800">
+                <span className="text-xs font-bold uppercase tracking-wider text-indigo-400 px-2 py-0.5 rounded bg-indigo-950/80 border border-indigo-800">
                   ISO/IEC 27001:2022
                 </span>
                 <span className="text-xs text-slate-400">Formal Statement of Applicability (Clause 6.1.3 d)</span>
@@ -234,7 +234,7 @@ export const SoADocumentPreviewModal: React.FC<SoADocumentPreviewModalProps> = (
             <Columns className="w-3.5 h-3.5 text-sky-400" />
             <span className="flex items-center space-x-1.5">
               <span>6-Col Lead Auditor Matrix</span>
-              <span className="px-1.5 py-0.2 rounded bg-sky-950 text-sky-300 text-[10px] font-mono border border-sky-800">
+              <span className="px-1.5 py-0.2 rounded bg-sky-950 text-sky-300 text-xs font-mono border border-sky-800">
                 TÜV Standard
               </span>
             </span>
@@ -273,7 +273,7 @@ export const SoADocumentPreviewModal: React.FC<SoADocumentPreviewModalProps> = (
               {/* Document Cover Header */}
               <div className="p-6 rounded-2xl bg-gradient-to-r from-slate-950 via-slate-900 to-indigo-950/30 border border-slate-800 shadow-sm space-y-4">
                 <div className="flex items-center justify-between">
-                  <div className="text-[11px] uppercase tracking-widest text-indigo-400 font-black">
+                  <div className="text-xs uppercase tracking-widest text-indigo-400 font-black">
                     Official ISMS Management Artifact
                   </div>
                   <div className="text-xs text-slate-400 font-mono">
@@ -292,19 +292,19 @@ export const SoADocumentPreviewModal: React.FC<SoADocumentPreviewModalProps> = (
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-slate-800/80 text-xs">
                   <div>
-                    <div className="text-[10px] uppercase font-bold text-slate-400">Organization</div>
+                    <div className="text-xs uppercase font-bold text-slate-400">Organization</div>
                     <div className="text-sm font-bold text-white mt-0.5">{tenant.name}</div>
                   </div>
                   <div>
-                    <div className="text-[10px] uppercase font-bold text-slate-400">ISMS Scope</div>
+                    <div className="text-xs uppercase font-bold text-slate-400">ISMS Scope</div>
                     <div className="text-sm font-bold text-white mt-0.5">{tenant.industryType || tenant.registeredCategory} Platform</div>
                   </div>
                   <div>
-                    <div className="text-[10px] uppercase font-bold text-slate-400">Date of Attestation</div>
+                    <div className="text-xs uppercase font-bold text-slate-400">Date of Attestation</div>
                     <div className="text-sm font-bold text-white mt-0.5">{approvalDate}</div>
                   </div>
                   <div>
-                    <div className="text-[10px] uppercase font-bold text-slate-400">Mandatory Clause</div>
+                    <div className="text-xs uppercase font-bold text-slate-400">Mandatory Clause</div>
                     <div className="text-sm font-bold text-indigo-400 mt-0.5">ISO 27001 Cl. 6.1.3 d</div>
                   </div>
                 </div>
@@ -313,27 +313,27 @@ export const SoADocumentPreviewModal: React.FC<SoADocumentPreviewModalProps> = (
               {/* Executive Summary Metrics */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-                  <div className="text-[10px] uppercase font-bold text-slate-400">Total Annex A Controls</div>
+                  <div className="text-xs uppercase font-bold text-slate-400">Total Annex A Controls</div>
                   <div className="text-2xl font-black text-white">{totalControls}</div>
-                  <div className="text-[10px] text-slate-400">All 4 ISO Themes</div>
+                  <div className="text-xs text-slate-400">All 4 ISO Themes</div>
                 </div>
 
                 <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-                  <div className="text-[10px] uppercase font-bold text-slate-400">In-Scope (Applicable)</div>
+                  <div className="text-xs uppercase font-bold text-slate-400">In-Scope (Applicable)</div>
                   <div className="text-2xl font-black text-emerald-400">{applicableControls.length}</div>
-                  <div className="text-[10px] text-slate-400">Active safeguards</div>
+                  <div className="text-xs text-slate-400">Active safeguards</div>
                 </div>
 
                 <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-                  <div className="text-[10px] uppercase font-bold text-slate-400">Justified Exclusions</div>
+                  <div className="text-xs uppercase font-bold text-slate-400">Justified Exclusions</div>
                   <div className="text-2xl font-black text-amber-400">{excludedControls.length}</div>
-                  <div className="text-[10px] text-slate-400">Defensible rationales</div>
+                  <div className="text-xs text-slate-400">Defensible rationales</div>
                 </div>
 
                 <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-                  <div className="text-[10px] uppercase font-bold text-slate-400">Implementation Rate</div>
+                  <div className="text-xs uppercase font-bold text-slate-400">Implementation Rate</div>
                   <div className="text-2xl font-black text-indigo-400">{implementationRate}%</div>
-                  <div className="text-[10px] text-slate-400">{implementedControls.length} fully verified</div>
+                  <div className="text-xs text-slate-400">{implementedControls.length} fully verified</div>
                 </div>
               </div>
 
@@ -343,12 +343,12 @@ export const SoADocumentPreviewModal: React.FC<SoADocumentPreviewModalProps> = (
                   <h3 className="text-xs font-bold text-white uppercase tracking-wider">
                     Annex A 4-Theme Applicability Distribution
                   </h3>
-                  <span className="text-[11px] text-slate-400">Clause 6.1.3 d Comprehensive Mapping</span>
+                  <span className="text-xs text-slate-400">Clause 6.1.3 d Comprehensive Mapping</span>
                 </div>
 
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-900 border-b border-slate-800 text-[10px] uppercase font-bold text-slate-400">
+                    <thead className="bg-slate-900 border-b border-slate-800 text-xs uppercase font-bold text-slate-400">
                       <tr>
                         <th className="p-2.5">Theme / Domain</th>
                         <th className="p-2.5 text-center">Total</th>
@@ -390,21 +390,21 @@ export const SoADocumentPreviewModal: React.FC<SoADocumentPreviewModalProps> = (
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-800">
                   <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
-                    <div className="text-[10px] uppercase font-bold text-slate-400">CISO / ISMS Lead Implementer</div>
+                    <div className="text-xs uppercase font-bold text-slate-400">CISO / ISMS Lead Implementer</div>
                     <div className="h-10 border-b border-dashed border-slate-700 flex items-end pb-1 font-serif italic text-sm text-indigo-300">
                       Dr. Richard Vance, CISSP, CISM
                     </div>
-                    <div className="text-[11px] text-slate-300">Chief Information Security Officer</div>
-                    <div className="text-[10px] text-slate-500">Date: {approvalDate} • Attested via SKANDA Key Vault</div>
+                    <div className="text-xs text-slate-300">Chief Information Security Officer</div>
+                    <div className="text-xs text-slate-500">Date: {approvalDate} • Attested via SKANDA Key Vault</div>
                   </div>
 
                   <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
-                    <div className="text-[10px] uppercase font-bold text-slate-400">Chief Executive Officer / Managing Director</div>
+                    <div className="text-xs uppercase font-bold text-slate-400">Chief Executive Officer / Managing Director</div>
                     <div className="h-10 border-b border-dashed border-slate-700 flex items-end pb-1 font-serif italic text-sm text-indigo-300">
                       Elena Rostova, CEO
                     </div>
-                    <div className="text-[11px] text-slate-300">Executive Board Representative</div>
-                    <div className="text-[10px] text-slate-500">Date: {approvalDate} • Attested via SKANDA Key Vault</div>
+                    <div className="text-xs text-slate-300">Executive Board Representative</div>
+                    <div className="text-xs text-slate-500">Date: {approvalDate} • Attested via SKANDA Key Vault</div>
                   </div>
                 </div>
 
@@ -414,7 +414,7 @@ export const SoADocumentPreviewModal: React.FC<SoADocumentPreviewModalProps> = (
                     <Lock className="w-4 h-4 text-emerald-400 shrink-0" />
                     <span>Cryptographic Baseline Seal:</span>
                   </div>
-                  <span className="font-mono text-[10px] text-emerald-400 font-bold">
+                  <span className="font-mono text-xs text-emerald-400 font-bold">
                     SHA-256: {publishedHash || tenant.soaBaselineHash || 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}
                   </span>
                 </div>
@@ -471,18 +471,18 @@ export const SoADocumentPreviewModal: React.FC<SoADocumentPreviewModalProps> = (
                           </span>
                           <span className="text-xs font-bold text-white">{ctrl.title}</span>
                           {meta?.isNewIn2022 && (
-                            <span className="text-[10px] font-bold text-purple-300 bg-purple-950/80 border border-purple-800 px-1.5 py-0.2 rounded">
+                            <span className="text-xs font-bold text-purple-300 bg-purple-950/80 border border-purple-800 px-1.5 py-0.2 rounded">
                               NEW 2022
                             </span>
                           )}
-                          <span className="text-[10px] text-slate-400 bg-slate-800 px-1.5 py-0.2 rounded">
+                          <span className="text-xs text-slate-400 bg-slate-800 px-1.5 py-0.2 rounded">
                             {ctrl.category}
                           </span>
                         </div>
 
                         <div className="flex items-center space-x-2">
                           <span
-                            className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                            className={`px-2 py-0.5 rounded-full text-xs font-bold border ${
                               ctrl.applicable
                                 ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                                 : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
@@ -492,7 +492,7 @@ export const SoADocumentPreviewModal: React.FC<SoADocumentPreviewModalProps> = (
                           </span>
 
                           <span
-                            className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                            className={`px-2 py-0.5 rounded-full text-xs font-bold border ${
                               ctrl.implementationStatus === 'Implemented' || ctrl.implementationStatus === 'Audited'
                                 ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                                 : ctrl.implementationStatus === 'In Progress'
@@ -510,7 +510,7 @@ export const SoADocumentPreviewModal: React.FC<SoADocumentPreviewModalProps> = (
                         <span>{ctrl.justification || 'Baseline mandatory control as evaluated by ISMS risk assessment.'}</span>
                       </div>
 
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 pt-1">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 pt-1">
                         <div>
                           Owner: <span className="text-slate-300">{ctrl.responsibleDepartment}</span>
                           {ctrl.remediationOwner && (
@@ -521,14 +521,14 @@ export const SoADocumentPreviewModal: React.FC<SoADocumentPreviewModalProps> = (
                           <div className="flex items-center space-x-1">
                             <span>Linked Risks:</span>
                             {ctrl.mappedRiskCodes.map(rc => (
-                              <span key={rc} className="font-mono text-[10px] text-indigo-300 bg-indigo-950 px-1 py-0.2 rounded border border-indigo-900">
+                              <span key={rc} className="font-mono text-xs text-indigo-300 bg-indigo-950 px-1 py-0.2 rounded border border-indigo-900">
                                 {rc}
                               </span>
                             ))}
                           </div>
                         )}
                         {meta?.iso2013Mapping && (
-                          <div className="text-[10px] text-slate-500">
+                          <div className="text-xs text-slate-500">
                             ISO 27001:2013 Ref: {meta.iso2013Mapping}
                           </div>
                         )}
@@ -550,11 +550,11 @@ export const SoADocumentPreviewModal: React.FC<SoADocumentPreviewModalProps> = (
                     <span className="text-xs font-bold text-white uppercase tracking-wider">
                       TÜV / BSI Stage 1 & Stage 2 Defensible 6-Column Control Matrix
                     </span>
-                    <span className="text-[10px] text-sky-400 bg-sky-950 px-2 py-0.5 rounded border border-sky-800 font-mono">
+                    <span className="text-xs text-sky-400 bg-sky-950 px-2 py-0.5 rounded border border-sky-800 font-mono">
                       Clause 6.1.3 d
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-300">
+                  <p className="text-xs text-slate-300">
                     Maps each control across two-tier justification (Risk ID + Statutory mandate), governing procedure, auditable evidence records, and verification method.
                   </p>
                 </div>
@@ -601,7 +601,7 @@ export const SoADocumentPreviewModal: React.FC<SoADocumentPreviewModalProps> = (
               {/* The 6-Column Lead Auditor Table */}
               <div className="overflow-x-auto rounded-xl border border-slate-800">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-950 text-[10px] uppercase font-bold text-slate-400 border-b border-slate-800">
+                  <thead className="bg-slate-950 text-xs uppercase font-bold text-slate-400 border-b border-slate-800">
                     <tr>
                       <th className="p-3 w-[18%]">1. Annex A Control & Theme</th>
                       <th className="p-3 w-[12%] text-center">2. Applicability & Status</th>
@@ -632,19 +632,19 @@ export const SoADocumentPreviewModal: React.FC<SoADocumentPreviewModalProps> = (
                                 {row.controlCode}
                               </span>
                               {row.isNewIn2022 && (
-                                <span className="text-[9px] font-bold text-purple-300 bg-purple-950 border border-purple-800 px-1 rounded">
+                                <span className="text-xs font-bold text-purple-300 bg-purple-950 border border-purple-800 px-1 rounded">
                                   NEW 2022
                                 </span>
                               )}
                             </div>
                             <div className="font-semibold text-white text-xs">{row.title}</div>
-                            <div className="text-[10px] text-slate-400">{row.theme} Controls</div>
+                            <div className="text-xs text-slate-400">{row.theme} Controls</div>
                           </td>
 
                           <td className="p-3 text-center space-y-1.5">
                             <div>
                               <span
-                                className={`px-2 py-0.5 rounded-full text-[10px] font-bold border inline-block ${
+                                className={`px-2 py-0.5 rounded-full text-xs font-bold border inline-block ${
                                   row.applicable
                                     ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                                     : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
@@ -655,7 +655,7 @@ export const SoADocumentPreviewModal: React.FC<SoADocumentPreviewModalProps> = (
                             </div>
                             <div>
                               <span
-                                className={`px-2 py-0.5 rounded-full text-[9px] font-bold border inline-block ${
+                                className={`px-2 py-0.5 rounded-full text-xs font-bold border inline-block ${
                                   row.implementationStatus === 'Implemented'
                                     ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                                     : row.implementationStatus === 'Partially Implemented'
@@ -666,13 +666,13 @@ export const SoADocumentPreviewModal: React.FC<SoADocumentPreviewModalProps> = (
                                 {row.implementationStatus}
                               </span>
                             </div>
-                            <div className="text-[10px] text-slate-400">
+                            <div className="text-xs text-slate-400">
                               {row.responsibleDepartment}
                             </div>
                           </td>
 
                           <td className="p-3 space-y-1.5">
-                            <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
+                            <div className="flex flex-wrap items-center gap-1.5 text-xs">
                               <span className="text-slate-500 font-semibold">Risk Ref:</span>
                               {row.linkedRiskIds.map(rId => (
                                 <span key={rId} className="font-mono text-sky-400 bg-sky-950/80 px-1.5 py-0.5 rounded border border-sky-800/60">
@@ -680,31 +680,31 @@ export const SoADocumentPreviewModal: React.FC<SoADocumentPreviewModalProps> = (
                                 </span>
                               ))}
                             </div>
-                            <p className="text-[11px] text-slate-300 leading-relaxed">
+                            <p className="text-xs text-slate-300 leading-relaxed">
                               {row.justification}
                             </p>
                           </td>
 
                           <td className="p-3 space-y-1">
-                            <span className="text-[11px] text-slate-300 leading-relaxed block">
+                            <span className="text-xs text-slate-300 leading-relaxed block">
                               {row.legalOrContractualMandate}
                             </span>
                           </td>
 
                           <td className="p-3 space-y-1">
-                            <span className="font-mono text-[11px] text-indigo-300 bg-slate-950 px-2 py-1 rounded border border-slate-800 block">
+                            <span className="font-mono text-xs text-indigo-300 bg-slate-950 px-2 py-1 rounded border border-slate-800 block">
                               {row.governingPolicyOrSOP}
                             </span>
                           </td>
 
                           <td className="p-3 space-y-1">
-                            <div className="font-mono text-[11px] text-emerald-400 flex items-center space-x-1">
+                            <div className="font-mono text-xs text-emerald-400 flex items-center space-x-1">
                               <FileText className="w-3 h-3 text-emerald-400 shrink-0" />
                               <span className="truncate max-w-[160px]" title={row.auditableEvidenceArtifact}>
                                 {row.auditableEvidenceArtifact}
                               </span>
                             </div>
-                            <span className="text-[9px] uppercase font-semibold text-slate-400 bg-slate-950 px-1.5 py-0.5 rounded border border-slate-800 inline-block">
+                            <span className="text-xs uppercase font-semibold text-slate-400 bg-slate-950 px-1.5 py-0.5 rounded border border-slate-800 inline-block">
                               Method: {row.verificationMethod}
                             </span>
                           </td>
@@ -724,7 +724,7 @@ export const SoADocumentPreviewModal: React.FC<SoADocumentPreviewModalProps> = (
                   <AlertTriangle className="w-4 h-4 text-amber-400" />
                   <span>ISO 27001 Clause 6.1.3 d Formal Exclusions Dossier</span>
                 </div>
-                <p className="text-[11px] text-amber-200/90 leading-relaxed">
+                <p className="text-xs text-amber-200/90 leading-relaxed">
                   During Stage 1 and Stage 2 certification audits, external auditors meticulously review each excluded Annex A control to confirm that exclusions are defensible, do not compromise the organization's ability to satisfy information security requirements, and are accompanied by valid rationale.
                 </p>
               </div>
@@ -748,18 +748,18 @@ export const SoADocumentPreviewModal: React.FC<SoADocumentPreviewModalProps> = (
                               {ctrl.controlCode}
                             </span>
                             <span className="text-xs font-bold text-white">{ctrl.title}</span>
-                            <span className="text-[10px] text-slate-400 bg-slate-800 px-1.5 py-0.2 rounded">
+                            <span className="text-xs text-slate-400 bg-slate-800 px-1.5 py-0.2 rounded">
                               {ctrl.category}
                             </span>
                           </div>
 
-                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                          <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
                             Formal Exclusion
                           </span>
                         </div>
 
                         <div className="p-3 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-200 space-y-1">
-                          <div className="text-[10px] uppercase font-bold text-amber-400">
+                          <div className="text-xs uppercase font-bold text-amber-400">
                             Auditor-Defensible Exclusion Rationale:
                           </div>
                           <p className="leading-relaxed">
@@ -767,11 +767,11 @@ export const SoADocumentPreviewModal: React.FC<SoADocumentPreviewModalProps> = (
                           </p>
                         </div>
 
-                        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
                           <div>
                             Responsible Domain: <span className="text-slate-300">{ctrl.responsibleDepartment}</span>
                           </div>
-                          <div className="text-[10px] text-emerald-400">
+                          <div className="text-xs text-emerald-400">
                             Compensating Assurance: CSP Attestations / SOC 2 Type II
                           </div>
                         </div>
@@ -791,7 +791,7 @@ export const SoADocumentPreviewModal: React.FC<SoADocumentPreviewModalProps> = (
                   <Sparkles className="w-4 h-4 text-purple-400" />
                   <span>The 11 New Controls in ISO/IEC 27001:2022</span>
                 </div>
-                <p className="text-[11px] text-purple-200/90 leading-relaxed">
+                <p className="text-xs text-purple-200/90 leading-relaxed">
                   ISO/IEC 27001:2022 introduced 11 completely new controls addressing modern cyber threats, cloud services, data privacy, and threat intelligence. Organizations transitioning from the 2013 standard must formally document their applicability in the SoA.
                 </p>
               </div>
@@ -812,7 +812,7 @@ export const SoADocumentPreviewModal: React.FC<SoADocumentPreviewModalProps> = (
                           <span className="text-xs font-bold text-white">{newCtrl.title}</span>
                         </div>
                         <span
-                          className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                          className={`text-xs font-bold px-2 py-0.5 rounded-full border ${
                             stateCtrl?.applicable
                               ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                               : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
@@ -822,9 +822,9 @@ export const SoADocumentPreviewModal: React.FC<SoADocumentPreviewModalProps> = (
                         </span>
                       </div>
 
-                      <p className="text-[11px] text-slate-300 line-clamp-2">{newCtrl.description}</p>
+                      <p className="text-xs text-slate-300 line-clamp-2">{newCtrl.description}</p>
 
-                      <div className="text-[10px] text-slate-400 pt-1 border-t border-slate-900 flex justify-between">
+                      <div className="text-xs text-slate-400 pt-1 border-t border-slate-900 flex justify-between">
                         <span>Theme: {newCtrl.theme}</span>
                         <span>Concept: {newCtrl.cybersecurityConcept}</span>
                       </div>

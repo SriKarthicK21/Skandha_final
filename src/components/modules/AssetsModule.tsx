@@ -248,7 +248,7 @@ export const AssetsModule: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-2 mb-1.5">
-              <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${
+              <span className={`text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${
                 theme === 'light'
                   ? 'bg-indigo-100 text-indigo-800 border-indigo-300'
                   : 'bg-indigo-950/80 text-indigo-300 border-indigo-800'
@@ -300,35 +300,35 @@ export const AssetsModule: React.FC = () => {
           <div className={`p-3 rounded-xl border ${
             theme === 'light' ? 'bg-white/80 border-slate-200' : 'bg-slate-800/60 border-slate-700/60'
           }`}>
-            <span className="text-[10px] uppercase font-bold text-slate-500 block">Critical Systems</span>
+            <span className="text-xs uppercase font-bold text-slate-500 block">Critical Systems</span>
             <div className="text-lg font-black text-rose-500 mt-0.5">{criticalSystemsCount} Systems</div>
-            <span className="text-[10px] text-slate-400">RTO $\le$ 4h regulatory SLA</span>
+            <span className="text-xs text-slate-400">RTO $\le$ 4h regulatory SLA</span>
           </div>
 
           <div className={`p-3 rounded-xl border ${
             theme === 'light' ? 'bg-white/80 border-slate-200' : 'bg-slate-800/60 border-slate-700/60'
           }`}>
-            <span className="text-[10px] uppercase font-bold text-slate-500 block">Patch Cleanliness</span>
+            <span className="text-xs uppercase font-bold text-slate-500 block">Patch Cleanliness</span>
             <div className="text-lg font-black text-emerald-500 mt-0.5">{cleanPatchCount} / {assets.length}</div>
-            <span className="text-[10px] text-slate-400">0 Critical CVEs exposed</span>
+            <span className="text-xs text-slate-400">0 Critical CVEs exposed</span>
           </div>
 
           <div className={`p-3 rounded-xl border ${
             theme === 'light' ? 'bg-white/80 border-slate-200' : 'bg-slate-800/60 border-slate-700/60'
           }`}>
-            <span className="text-[10px] uppercase font-bold text-slate-500 block">Confidential / Restricted</span>
+            <span className="text-xs uppercase font-bold text-slate-500 block">Confidential / Restricted</span>
             <div className="text-lg font-black text-indigo-500 mt-0.5">
               {assets.filter(a => a.classification === 'Confidential' || a.classification === 'Restricted').length} Assets
             </div>
-            <span className="text-[10px] text-slate-400">AES-256 KMS protected</span>
+            <span className="text-xs text-slate-400">AES-256 KMS protected</span>
           </div>
 
           <div className={`p-3 rounded-xl border ${
             theme === 'light' ? 'bg-white/80 border-slate-200' : 'bg-slate-800/60 border-slate-700/60'
           }`}>
-            <span className="text-[10px] uppercase font-bold text-slate-500 block">Continuous Discovery</span>
+            <span className="text-xs uppercase font-bold text-slate-500 block">Continuous Discovery</span>
             <div className="text-lg font-black text-sky-500 mt-0.5">100% Synced</div>
-            <span className="text-[10px] text-slate-400">AWS / Azure / SaaS API live</span>
+            <span className="text-xs text-slate-400">AWS / Azure / SaaS API live</span>
           </div>
         </div>
       </div>
@@ -351,7 +351,7 @@ export const AssetsModule: React.FC = () => {
         >
           <Server className="w-3.5 h-3.5" />
           <span>Asset Inventory (CMDB)</span>
-          <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-slate-200 dark:bg-slate-800 font-mono ml-1">
+          <span className="text-xs px-1.5 py-0.2 rounded-full bg-slate-200 dark:bg-slate-800 font-mono ml-1">
             {assets.length}
           </span>
         </button>
@@ -370,7 +370,7 @@ export const AssetsModule: React.FC = () => {
         >
           <Zap className="w-3.5 h-3.5" />
           <span>Critical Systems & RTO/RPO</span>
-          <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 font-mono ml-1">
+          <span className="text-xs px-1.5 py-0.2 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 font-mono ml-1">
             MAS Notice 644
           </span>
         </button>
@@ -469,7 +469,7 @@ export const AssetsModule: React.FC = () => {
           }`}>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className={`text-[11px] uppercase tracking-wider font-bold border-b ${
+                <thead className={`text-xs uppercase tracking-wider font-bold border-b ${
                   theme === 'light' ? 'bg-slate-50 text-slate-500 border-slate-200' : 'bg-slate-800 text-slate-400 border-slate-700'
                 }`}>
                   <tr>
@@ -494,14 +494,14 @@ export const AssetsModule: React.FC = () => {
                         <div className={`font-bold text-xs ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
                           {a.name}
                         </div>
-                        <div className="text-[10px] text-slate-400 font-mono mt-0.5">{a.id}</div>
+                        <div className="text-xs text-slate-400 font-mono mt-0.5">{a.id}</div>
                       </td>
                       <td className="p-3.5 text-xs text-slate-600 dark:text-slate-300 font-medium">
                         {a.businessService}
                       </td>
                       <td className="p-3.5 text-slate-500 dark:text-slate-400">{a.type}</td>
                       <td className="p-3.5">
-                        <span className={`text-[10px] px-2 py-0.5 rounded border font-medium ${
+                        <span className={`text-xs px-2 py-0.5 rounded border font-medium ${
                           theme === 'light'
                             ? 'bg-slate-100 text-slate-700 border-slate-300'
                             : 'bg-slate-800 text-slate-300 border-slate-700'
@@ -512,7 +512,7 @@ export const AssetsModule: React.FC = () => {
                       <td className="p-3.5">
                         <div className="flex items-center space-x-1.5">
                           <span
-                            className={`text-[10px] px-2 py-0.5 rounded-full font-bold border ${
+                            className={`text-xs px-2 py-0.5 rounded-full font-bold border ${
                               a.isCriticalSystem
                                 ? 'bg-rose-500/20 text-rose-500 border-rose-500/40'
                                 : 'bg-emerald-500/20 text-emerald-500 border-emerald-500/40'
@@ -520,16 +520,16 @@ export const AssetsModule: React.FC = () => {
                           >
                             {a.isCriticalSystem ? 'MAS Critical' : a.criticality}
                           </span>
-                          <span className="text-[10px] font-mono text-slate-400">RTO: {a.rtoHours}h</span>
+                          <span className="text-xs font-mono text-slate-400">RTO: {a.rtoHours}h</span>
                         </div>
                       </td>
                       <td className="p-3.5 text-slate-900 dark:text-white font-medium">{a.owner}</td>
-                      <td className="p-3.5 text-slate-400 font-mono text-[11px]">{a.location}</td>
+                      <td className="p-3.5 text-slate-400 font-mono text-xs">{a.location}</td>
                       <td className="p-3.5 text-right" onClick={e => e.stopPropagation()}>
                         <div className="flex items-center justify-end space-x-1">
                           <button
                             onClick={() => setSelectedAsset(a)}
-                            className="p-1 px-2 rounded-lg bg-indigo-500/15 text-indigo-400 text-[11px] font-semibold hover:bg-indigo-500/25"
+                            className="p-1 px-2 rounded-lg bg-indigo-500/15 text-indigo-400 text-xs font-semibold hover:bg-indigo-500/25"
                           >
                             Details
                           </button>
@@ -583,11 +583,11 @@ export const AssetsModule: React.FC = () => {
               >
                 <div className="flex items-center justify-between">
                   <h4 className="text-xs font-bold text-slate-900 dark:text-white">{a.name}</h4>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/30 font-bold">
+                  <span className="text-xs px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/30 font-bold">
                     Designated Critical System
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-400">Function: {a.businessService}</p>
+                <p className="text-xs text-slate-400">Function: {a.businessService}</p>
                 <div className="flex items-center space-x-4 text-xs font-mono pt-1">
                   <div>RTO Target: <strong className="text-emerald-400">{a.rtoHours}h</strong> (Max 4h)</div>
                   <div>RPO Target: <strong className="text-sky-400">{a.rpoHours}h</strong> (Max 1h)</div>
@@ -614,7 +614,7 @@ export const AssetsModule: React.FC = () => {
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className={`text-[11px] uppercase tracking-wider font-bold border-b ${
+              <thead className={`text-xs uppercase tracking-wider font-bold border-b ${
                 theme === 'light' ? 'bg-slate-50 text-slate-500 border-slate-200' : 'bg-slate-800 text-slate-400 border-slate-700'
               }`}>
                 <tr>
@@ -636,7 +636,7 @@ export const AssetsModule: React.FC = () => {
                       </span>
                     </td>
                     <td className="p-3">
-                      <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                      <span className={`text-xs px-2 py-0.5 rounded-full font-bold ${
                         a.patchStatus === 'Current (0-day clean)'
                           ? 'bg-emerald-500/15 text-emerald-500'
                           : 'bg-amber-500/15 text-amber-500'
@@ -644,7 +644,7 @@ export const AssetsModule: React.FC = () => {
                         {a.patchStatus}
                       </span>
                     </td>
-                    <td className="p-3 font-mono text-[11px] text-slate-400">
+                    <td className="p-3 font-mono text-xs text-slate-400">
                       {a.criticality === 'High' ? '14 Calendar Days' : '30 Calendar Days'}
                     </td>
                   </tr>
@@ -679,15 +679,15 @@ export const AssetsModule: React.FC = () => {
               >
                 <div className="flex items-center justify-between mb-2">
                   <div className="font-bold text-xs text-slate-900 dark:text-white">{a.name}</div>
-                  <span className="text-[10px] text-slate-400 font-mono">Service: {a.businessService}</span>
+                  <span className="text-xs text-slate-400 font-mono">Service: {a.businessService}</span>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
                   <div>
-                    <span className="text-[10px] text-slate-400 uppercase font-bold block mb-1">Guarding Controls</span>
+                    <span className="text-xs text-slate-400 uppercase font-bold block mb-1">Guarding Controls</span>
                     <div className="flex flex-wrap gap-1">
                       {a.linkedControls.map(c => (
-                        <span key={c} className="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-400 border border-indigo-500/30 font-mono text-[10px]">
+                        <span key={c} className="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-400 border border-indigo-500/30 font-mono text-xs">
                           {c}
                         </span>
                       ))}
@@ -695,10 +695,10 @@ export const AssetsModule: React.FC = () => {
                   </div>
 
                   <div>
-                    <span className="text-[10px] text-slate-400 uppercase font-bold block mb-1">Associated Threat Scenarios</span>
+                    <span className="text-xs text-slate-400 uppercase font-bold block mb-1">Associated Threat Scenarios</span>
                     <div className="space-y-0.5">
                       {a.linkedRisks.map(r => (
-                        <div key={r} className="text-[11px] text-rose-400 font-mono">
+                        <div key={r} className="text-xs text-rose-400 font-mono">
                           ⚠ {r}
                         </div>
                       ))}
@@ -745,11 +745,11 @@ export const AssetsModule: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <div className={`p-2.5 rounded-lg border ${theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-800 border-slate-700'}`}>
-                  <span className="text-[10px] text-slate-400 uppercase font-bold block">RTO Target</span>
+                  <span className="text-xs text-slate-400 uppercase font-bold block">RTO Target</span>
                   <span className="font-bold text-sky-400 text-sm">{selectedAsset.rtoHours} Hours</span>
                 </div>
                 <div className={`p-2.5 rounded-lg border ${theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-800 border-slate-700'}`}>
-                  <span className="text-[10px] text-slate-400 uppercase font-bold block">RPO Target</span>
+                  <span className="text-xs text-slate-400 uppercase font-bold block">RPO Target</span>
                   <span className="font-bold text-sky-400 text-sm">{selectedAsset.rpoHours} Hours</span>
                 </div>
               </div>
@@ -763,14 +763,14 @@ export const AssetsModule: React.FC = () => {
                 <strong className={theme === 'light' ? 'text-slate-800' : 'text-slate-200'}>Guarding Controls:</strong>
                 <div className="flex flex-wrap gap-1.5 mt-1">
                   {selectedAsset.linkedControls.map(c => (
-                    <span key={c} className="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-400 font-mono text-[10px] border border-indigo-500/30">
+                    <span key={c} className="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-400 font-mono text-xs border border-indigo-500/30">
                       {c}
                     </span>
                   ))}
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-400">
+              <div className="pt-2 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-400">
                 Owner: <strong className="text-sky-400">{selectedAsset.owner}</strong> • Classification: <strong className="text-emerald-400">{selectedAsset.classification}</strong>
               </div>
             </div>

@@ -72,7 +72,53 @@ export interface AIVendorSupplyChainItem {
   lastAttestationAuditDate: string;
 }
 
+/**
+ * Demo-only switch, matching the existing pattern in OnboardingWizard.tsx:71-74.
+ * Outside demo mode this screen must not render simulated traffic at all (Gate 3a, G-03 / D2).
+ */
+function isDemoModeEnabled(): boolean {
+  try {
+    return (
+      new URLSearchParams(window.location.search).get('demo') === '1' ||
+      localStorage.getItem('skanda_demo_tools') === 'true'
+    );
+  } catch {
+    return false;
+  }
+}
+
+const verdictLabel = (verdict: PromptTelemetryLog['verdict']): string => {
+  if (verdict === 'BLOCKED_BY_SENTINEL') return 'Would be flagged (demo)';
+  if (verdict === 'REDACTED_AND_LOGGED') return 'Would be redacted (demo)';
+  return 'Would be allowed (demo)';
+};
+
+/**
+ * Hidden unless demo mode is on. This screen has no enforcement behind it:
+ * it renders seeded sample rows and a client-side keyword check, so it must never
+ * appear as live protection (Standing Rule 7).
+ */
 export const FEATGenAIRiskSentinel: React.FC = () => {
+  if (!isDemoModeEnabled()) {
+    return (
+      <div className="rounded-2xl border border-slate-700 bg-slate-900/70 p-6">
+        <div className="flex items-start gap-3">
+          <ShieldCheck className="w-5 h-5 text-slate-400 mt-0.5 shrink-0" />
+          <div>
+            <h3 className="text-base font-bold text-white">AI risk watch is a demonstration (not available)</h3>
+            <p className="text-sm text-slate-300 mt-1 leading-relaxed">
+              This screen shows sample data only. SKANDA does not inspect AI traffic and does not block anything
+              today. It is hidden from normal use and appears only in demo mode.
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+  return <FEATGenAIRiskSentinelDemo />;
+};
+
+const FEATGenAIRiskSentinelDemo: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'SHADOW_AI' | 'MODEL_DRIFT' | 'AI_VENDOR_SUPPLY'>('SHADOW_AI');
   const [filterVerdict, setFilterVerdict] = useState<'ALL' | 'BLOCKED' | 'SENSITIVE'>('ALL');
   
@@ -283,7 +329,7 @@ export const FEATGenAIRiskSentinel: React.FC = () => {
           blocked: true,
           findings,
           piiType: hasNric ? 'Singapore NRIC (Statutory PII)' : 'Cardholder / Secret Token',
-          verdictMessage: 'INTERCEPTED & BLOCKED: Sensitive banking payload prevented from exiting enterprise perimeter.',
+          verdictMessage: 'Would be flagged (demo): a live deployment would stop this payload leaving the enterprise perimeter. Nothing is blocked in this demo.',
           featPrinciple: 'MAS FEAT: Transparency & Ethics Breach (Notice 655 §5 Data Protection)'
         });
 
@@ -348,6 +394,11 @@ export const FEATGenAIRiskSentinel: React.FC = () => {
 
   return (
     <div className="space-y-6">
+      {/* Gate 3a / D2: this screen is demo-only and must say so before any number is read. */}
+      <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm font-semibold text-amber-200">
+        Simulated demo — no traffic is inspected and nothing is blocked.
+      </div>
+
       {/* Top Header Card */}
       <div className="bg-gradient-to-r from-slate-900 via-purple-950/40 to-slate-900 border border-purple-500/30 rounded-2xl p-6 shadow-xl relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -359,8 +410,8 @@ export const FEATGenAIRiskSentinel: React.FC = () => {
                 <Brain className="w-3.5 h-3.5 text-purple-400" />
                 MAS FEAT & TRM §3.4 Sentinel
               </span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
-                ACTIVE AI TELEMETRY
+              <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-amber-500/10 text-amber-300 border border-amber-500/30">
+                DEMO — SIMULATED DATA
               </span>
             </div>
             <h2 className="text-2xl font-black text-white tracking-tight flex items-center gap-2">
@@ -375,11 +426,11 @@ export const FEATGenAIRiskSentinel: React.FC = () => {
 
           <div className="flex items-center gap-2 shrink-0">
             <div className="bg-slate-950/70 border border-purple-500/30 rounded-xl p-3 text-right">
-              <div className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">
-                Intercepted Prompts Today
+              <div className="text-xs uppercase font-bold text-slate-400 tracking-wider">
+                Sample prompts (demo)
               </div>
               <div className="text-2xl font-bold font-mono text-purple-300">
-                2,418 <span className="text-xs text-rose-400 font-sans font-medium">(18 Blocked)</span>
+                18 <span className="text-xs text-amber-300 font-sans font-medium">would be flagged (demo)</span>
               </div>
             </div>
           </div>
@@ -411,7 +462,7 @@ export const FEATGenAIRiskSentinel: React.FC = () => {
           >
             <Scale className="w-4 h-4 text-purple-300" />
             <span>2. Model Drift & Fairness Bias Monitor</span>
-            <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-rose-500/20 text-rose-300 border border-rose-500/30">
+            <span className="px-1.5 py-0.5 rounded text-xs font-mono bg-rose-500/20 text-rose-300 border border-rose-500/30">
               1 Alert
             </span>
           </button>
@@ -443,7 +494,7 @@ export const FEATGenAIRiskSentinel: React.FC = () => {
                   Live AI Prompt DLP Simulator (Test Sensitive Exfiltration)
                 </h3>
               </div>
-              <span className="text-[11px] text-slate-400">
+              <span className="text-xs text-slate-400">
                 Tests against Singapore NRIC regex, trading book secrets, and prompt injection
               </span>
             </div>
@@ -478,7 +529,7 @@ export const FEATGenAIRiskSentinel: React.FC = () => {
             </div>
 
             {/* Quick Demo Pre-fill Pills */}
-            <div className="flex items-center gap-2 mt-3 text-[11px] text-slate-400">
+            <div className="flex items-center gap-2 mt-3 text-xs text-slate-400">
               <span className="text-slate-500">Quick Test Payloads:</span>
               <button
                 type="button"
@@ -520,11 +571,11 @@ export const FEATGenAIRiskSentinel: React.FC = () => {
                 <div className="space-y-1">
                   <div className="text-xs font-bold flex items-center gap-2">
                     <span>{dlpResult.verdictMessage}</span>
-                    <span className="text-[10px] px-2 py-0.5 rounded font-mono bg-slate-900 border border-current">
+                    <span className="text-xs px-2 py-0.5 rounded font-mono bg-slate-900 border border-current">
                       {dlpResult.featPrinciple}
                     </span>
                   </div>
-                  <div className="text-[11px] opacity-90">
+                  <div className="text-xs opacity-90">
                     <strong>Findings:</strong> {dlpResult.findings.join(' • ')}
                   </div>
                 </div>
@@ -563,7 +614,7 @@ export const FEATGenAIRiskSentinel: React.FC = () => {
                     filterVerdict === 'BLOCKED' ? 'bg-rose-600 text-white' : 'text-slate-400 hover:bg-slate-800'
                   }`}
                 >
-                  Blocked ({promptLogs.filter(l => l.verdict === 'BLOCKED_BY_SENTINEL').length})
+                  Flagged ({promptLogs.filter(l => l.verdict === 'BLOCKED_BY_SENTINEL').length})
                 </button>
                 <button
                   type="button"
@@ -589,25 +640,25 @@ export const FEATGenAIRiskSentinel: React.FC = () => {
                         <span className="text-slate-500">({log.userRole})</span>
                         <span className="text-slate-400">•</span>
                         <span className="font-mono text-slate-400">{log.modelTarget}</span>
-                        <span className="text-slate-500 text-[11px]">{log.timestamp}</span>
+                        <span className="text-slate-500 text-xs">{log.timestamp}</span>
                       </div>
 
                       <p className="text-xs text-slate-200 font-mono bg-slate-950/80 p-2.5 rounded-lg border border-slate-800/80">
                         {log.promptSnippet}
                       </p>
 
-                      <div className="flex items-center gap-2 flex-wrap text-[11px]">
+                      <div className="flex items-center gap-2 flex-wrap text-xs">
                         <span className="text-slate-400 font-medium">Tokens Detected:</span>
                         {log.detectedTokens.map((t, idx) => (
                           <span
                             key={idx}
-                            className="px-2 py-0.5 rounded bg-rose-500/10 text-rose-300 border border-rose-500/20 font-mono text-[10px]"
+                            className="px-2 py-0.5 rounded bg-rose-500/10 text-rose-300 border border-rose-500/20 font-mono text-xs"
                           >
                             {t}
                           </span>
                         ))}
                         {log.masFeatViolation && (
-                          <span className="text-amber-400 text-[10px] ml-1">
+                          <span className="text-amber-400 text-xs ml-1">
                             ⚠️ {log.masFeatViolation}
                           </span>
                         )}
@@ -627,7 +678,7 @@ export const FEATGenAIRiskSentinel: React.FC = () => {
                         {log.verdict === 'BLOCKED_BY_SENTINEL' && <XCircle className="w-3.5 h-3.5" />}
                         {log.verdict === 'REDACTED_AND_LOGGED' && <Lock className="w-3.5 h-3.5" />}
                         {log.verdict === 'ALLOWED' && <CheckCircle2 className="w-3.5 h-3.5" />}
-                        <span>{log.verdict.replace(/_/g, ' ')}</span>
+                        <span>{verdictLabel(log.verdict)}</span>
                       </span>
                     </div>
                   </div>
@@ -651,24 +702,24 @@ export const FEATGenAIRiskSentinel: React.FC = () => {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs mt-3">
               <div className="bg-slate-950 p-3 rounded-xl border border-slate-800">
-                <span className="text-slate-400 block text-[11px]">Disparate Impact Ratio (DIR)</span>
+                <span className="text-slate-400 block text-xs">Disparate Impact Ratio (DIR)</span>
                 <span className="text-lg font-bold font-mono text-emerald-400">$\ge$ 0.80</span>
-                <p className="text-[10px] text-slate-500 mt-1">Four-Fifths Rule across protected demographic cohorts</p>
+                <p className="text-xs text-slate-500 mt-1">Four-Fifths Rule across protected demographic cohorts</p>
               </div>
               <div className="bg-slate-950 p-3 rounded-xl border border-slate-800">
-                <span className="text-slate-400 block text-[11px]">Demographic Parity Diff</span>
+                <span className="text-slate-400 block text-xs">Demographic Parity Diff</span>
                 <span className="text-lg font-bold font-mono text-emerald-400">$\le$ 0.05</span>
-                <p className="text-[10px] text-slate-500 mt-1">Acceptance rate variance between protected classes</p>
+                <p className="text-xs text-slate-500 mt-1">Acceptance rate variance between protected classes</p>
               </div>
               <div className="bg-slate-950 p-3 rounded-xl border border-slate-800">
-                <span className="text-slate-400 block text-[11px]">Kolmogorov-Smirnov (KS)</span>
+                <span className="text-slate-400 block text-xs">Kolmogorov-Smirnov (KS)</span>
                 <span className="text-lg font-bold font-mono text-cyan-400">&lt; 0.05</span>
-                <p className="text-[10px] text-slate-500 mt-1">Maximum separation distance in cumulative score distribution</p>
+                <p className="text-xs text-slate-500 mt-1">Maximum separation distance in cumulative score distribution</p>
               </div>
               <div className="bg-slate-950 p-3 rounded-xl border border-slate-800">
-                <span className="text-slate-400 block text-[11px]">Population Stability Index (PSI)</span>
+                <span className="text-slate-400 block text-xs">Population Stability Index (PSI)</span>
                 <span className="text-lg font-bold font-mono text-amber-400">&lt; 0.10</span>
-                <p className="text-[10px] text-slate-500 mt-1">&gt; 0.25 flags severe macroeconomic or distribution drift</p>
+                <p className="text-xs text-slate-500 mt-1">&gt; 0.25 flags severe macroeconomic or distribution drift</p>
               </div>
             </div>
           </div>
@@ -692,14 +743,14 @@ export const FEATGenAIRiskSentinel: React.FC = () => {
                       <span className="font-mono text-xs font-bold text-purple-400">{model.id}</span>
                       <span className="text-xs text-slate-400">•</span>
                       <span className="text-xs font-bold text-white">{model.modelName}</span>
-                      <span className="text-[10px] px-2 py-0.5 rounded font-mono bg-slate-800 text-slate-300">
+                      <span className="text-xs px-2 py-0.5 rounded font-mono bg-slate-800 text-slate-300">
                         {model.ownerDepartment}
                       </span>
                     </div>
                     <p className="text-xs text-slate-400">
                       Protected Cohorts Tested: <span className="text-slate-300">{model.protectedAttributesTested.join(' • ')}</span>
                     </p>
-                    <p className="text-[11px] text-slate-500">Last Algorithmic Audit: {model.lastAudited}</p>
+                    <p className="text-xs text-slate-500">Last Algorithmic Audit: {model.lastAudited}</p>
                   </div>
 
                   {/* Badges */}
@@ -734,7 +785,7 @@ export const FEATGenAIRiskSentinel: React.FC = () => {
                 {/* Score Gauges */}
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-4 pt-4 border-t border-slate-800/80">
                   <div className="bg-slate-950 p-2.5 rounded-xl border border-slate-800/60">
-                    <span className="text-[10px] text-slate-400 block">Disparate Impact (DIR)</span>
+                    <span className="text-xs text-slate-400 block">Disparate Impact (DIR)</span>
                     <span
                       className={`text-base font-bold font-mono ${
                         model.disparateImpactRatio >= 0.80 ? 'text-emerald-400' : 'text-rose-400'
@@ -742,11 +793,11 @@ export const FEATGenAIRiskSentinel: React.FC = () => {
                     >
                       {model.disparateImpactRatio.toFixed(2)}
                     </span>
-                    <span className="text-[9.5px] text-slate-500 block">Benchmark &ge; 0.80</span>
+                    <span className="text-xs text-slate-500 block">Benchmark &ge; 0.80</span>
                   </div>
 
                   <div className="bg-slate-950 p-2.5 rounded-xl border border-slate-800/60">
-                    <span className="text-[10px] text-slate-400 block">Demographic Parity</span>
+                    <span className="text-xs text-slate-400 block">Demographic Parity</span>
                     <span
                       className={`text-base font-bold font-mono ${
                         model.demographicParityDiff <= 0.05 ? 'text-emerald-400' : 'text-amber-400'
@@ -754,11 +805,11 @@ export const FEATGenAIRiskSentinel: React.FC = () => {
                     >
                       {(model.demographicParityDiff * 100).toFixed(1)}%
                     </span>
-                    <span className="text-[9.5px] text-slate-500 block">Benchmark &le; 5.0%</span>
+                    <span className="text-xs text-slate-500 block">Benchmark &le; 5.0%</span>
                   </div>
 
                   <div className="bg-slate-950 p-2.5 rounded-xl border border-slate-800/60">
-                    <span className="text-[10px] text-slate-400 block">Equalized Odds Diff</span>
+                    <span className="text-xs text-slate-400 block">Equalized Odds Diff</span>
                     <span
                       className={`text-base font-bold font-mono ${
                         model.equalizedOddsDiff <= 0.05 ? 'text-emerald-400' : 'text-amber-400'
@@ -766,11 +817,11 @@ export const FEATGenAIRiskSentinel: React.FC = () => {
                     >
                       {(model.equalizedOddsDiff * 100).toFixed(1)}%
                     </span>
-                    <span className="text-[9.5px] text-slate-500 block">Benchmark &le; 5.0%</span>
+                    <span className="text-xs text-slate-500 block">Benchmark &le; 5.0%</span>
                   </div>
 
                   <div className="bg-slate-950 p-2.5 rounded-xl border border-slate-800/60">
-                    <span className="text-[10px] text-slate-400 block">KS Drift Statistic</span>
+                    <span className="text-xs text-slate-400 block">KS Drift Statistic</span>
                     <span
                       className={`text-base font-bold font-mono ${
                         model.kolmogorovSmirnovStat < 0.05 ? 'text-cyan-400' : 'text-rose-400'
@@ -778,11 +829,11 @@ export const FEATGenAIRiskSentinel: React.FC = () => {
                     >
                       {model.kolmogorovSmirnovStat.toFixed(3)}
                     </span>
-                    <span className="text-[9.5px] text-slate-500 block">Normal &lt; 0.05</span>
+                    <span className="text-xs text-slate-500 block">Normal &lt; 0.05</span>
                   </div>
 
                   <div className="bg-slate-950 p-2.5 rounded-xl border border-slate-800/60">
-                    <span className="text-[10px] text-slate-400 block">Population Stability (PSI)</span>
+                    <span className="text-xs text-slate-400 block">Population Stability (PSI)</span>
                     <span
                       className={`text-base font-bold font-mono ${
                         model.populationStabilityIndex < 0.10
@@ -794,7 +845,7 @@ export const FEATGenAIRiskSentinel: React.FC = () => {
                     >
                       {model.populationStabilityIndex.toFixed(3)}
                     </span>
-                    <span className="text-[9.5px] text-slate-500 block">Safe &lt; 0.10</span>
+                    <span className="text-xs text-slate-500 block">Safe &lt; 0.10</span>
                   </div>
                 </div>
 
@@ -856,25 +907,25 @@ export const FEATGenAIRiskSentinel: React.FC = () => {
                         <span className="font-mono text-xs font-bold text-purple-400">{vendor.id}</span>
                         <span className="text-xs text-slate-400">•</span>
                         <span className="text-sm font-bold text-white">{vendor.vendorName}</span>
-                        <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-purple-950/80 text-purple-300 border border-purple-400/30">
+                        <span className="px-2 py-0.5 rounded text-xs font-mono bg-purple-950/80 text-purple-300 border border-purple-400/30">
                           {vendor.modelName}
                         </span>
                       </div>
                       <p className="text-xs text-slate-300 font-mono">
                         Hosting DC: <span className="text-slate-400">{vendor.hostingEnvironment}</span>
                       </p>
-                      <p className="text-[11px] text-slate-400">
+                      <p className="text-xs text-slate-400">
                         Lineage / Weights: <span className="text-slate-300">{vendor.trainingCutoff}</span>
                       </p>
                     </div>
 
                     <div className="flex items-center gap-3 shrink-0">
                       <div className="text-right">
-                        <span className="text-[10px] text-slate-400 uppercase tracking-wider block">Hallucination Benchmark</span>
+                        <span className="text-xs text-slate-400 uppercase tracking-wider block">Hallucination Benchmark</span>
                         <span className="text-sm font-bold font-mono text-emerald-400">{vendor.hallucinationRateBenchmark}%</span>
                       </div>
                       <div className="text-right pl-3 border-l border-slate-800">
-                        <span className="text-[10px] text-slate-400 uppercase tracking-wider block">Jailbreak Resistance</span>
+                        <span className="text-xs text-slate-400 uppercase tracking-wider block">Jailbreak Resistance</span>
                         <span className="text-sm font-bold font-mono text-purple-300">{vendor.jailbreakResistanceScore}%</span>
                       </div>
                       <div className="pl-3 border-l border-slate-800">

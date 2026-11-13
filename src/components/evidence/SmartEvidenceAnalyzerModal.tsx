@@ -147,7 +147,7 @@ export const SmartEvidenceAnalyzerModal: React.FC<SmartEvidenceAnalyzerModalProp
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-300">
+                <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-300">
                   Smart Evidence Intelligence
                 </span>
                 <span className="text-xs text-slate-400">•</span>
@@ -272,7 +272,7 @@ export const SmartEvidenceAnalyzerModal: React.FC<SmartEvidenceAnalyzerModalProp
                       {step.status === 'PENDING' && <Clock className="w-3.5 h-3.5" />}
                     </div>
                     <div className="font-semibold truncate">{step.label}</div>
-                    <div className="text-[10px] opacity-80 truncate mt-0.5">{step.detail}</div>
+                    <div className="text-xs opacity-80 truncate mt-0.5">{step.detail}</div>
                   </div>
                 ))}
               </div>
@@ -295,32 +295,32 @@ export const SmartEvidenceAnalyzerModal: React.FC<SmartEvidenceAnalyzerModalProp
                     Lead Auditor Verification Assessment: PASSED (98%)
                   </span>
                 </div>
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">
                   Audit Ready
                 </span>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
                 <div>
-                  <div className="text-[10px] uppercase font-bold text-slate-500">Document Type</div>
+                  <div className="text-xs uppercase font-bold text-slate-500">Document Type</div>
                   <div className="font-semibold text-slate-800 dark:text-slate-200 mt-0.5">
                     {extractedMetadata.documentType}
                   </div>
                 </div>
                 <div>
-                  <div className="text-[10px] uppercase font-bold text-slate-500">Review Period</div>
+                  <div className="text-xs uppercase font-bold text-slate-500">Review Period</div>
                   <div className="font-semibold text-slate-800 dark:text-slate-200 mt-0.5">
                     {extractedMetadata.reviewPeriod}
                   </div>
                 </div>
                 <div>
-                  <div className="text-[10px] uppercase font-bold text-slate-500">Sign-Off Date</div>
+                  <div className="text-xs uppercase font-bold text-slate-500">Sign-Off Date</div>
                   <div className="font-semibold text-slate-800 dark:text-slate-200 mt-0.5">
                     {extractedMetadata.approvalDate}
                   </div>
                 </div>
                 <div>
-                  <div className="text-[10px] uppercase font-bold text-slate-500">Validity & Expiry</div>
+                  <div className="text-xs uppercase font-bold text-slate-500">Validity & Expiry</div>
                   <div className="font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">
                     {extractedMetadata.expiryDate}
                   </div>
@@ -330,7 +330,7 @@ export const SmartEvidenceAnalyzerModal: React.FC<SmartEvidenceAnalyzerModalProp
               <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs space-y-1 font-mono">
                 <div className="flex items-center justify-between text-slate-500">
                   <span>SHA-256 Tamper-Resistant Fingerprint:</span>
-                  <span className="text-[10px] text-emerald-600 font-bold">WORM VERIFIED</span>
+                  <span className="text-xs text-emerald-600 font-bold">WORM VERIFIED</span>
                 </div>
                 <div className="text-slate-700 dark:text-slate-300 break-all select-all font-semibold">
                   {extractedMetadata.sha256Hash}

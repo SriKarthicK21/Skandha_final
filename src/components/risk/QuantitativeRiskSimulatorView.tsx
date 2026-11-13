@@ -107,7 +107,7 @@ export const QuantitativeRiskSimulatorView: React.FC<QuantitativeRiskSimulatorPr
               <SlidersHorizontal className="w-4 h-4 text-indigo-400" />
               Model Parameters & Assumptions
             </h3>
-            <span className="text-[10px] text-slate-500 font-mono">Beta-PERT Distribution</span>
+            <span className="text-xs text-slate-500 font-mono">Beta-PERT Distribution</span>
           </div>
 
           {/* TEF */}
@@ -125,7 +125,7 @@ export const QuantitativeRiskSimulatorView: React.FC<QuantitativeRiskSimulatorPr
               onChange={(e) => setTefMode(parseFloat(e.target.value))}
               className="w-full accent-indigo-500"
             />
-            <div className="flex justify-between text-[10px] text-slate-500">
+            <div className="flex justify-between text-xs text-slate-500">
               <span>Rare (0.01/yr)</span>
               <span>Frequent (2.0/yr)</span>
             </div>
@@ -145,7 +145,7 @@ export const QuantitativeRiskSimulatorView: React.FC<QuantitativeRiskSimulatorPr
               onChange={(e) => setVulnPercent(parseInt(e.target.value))}
               className="w-full accent-amber-500"
             />
-            <div className="flex justify-between text-[10px] text-slate-500">
+            <div className="flex justify-between text-xs text-slate-500">
               <span>Hardened (1%)</span>
               <span>Highly Vulnerable (100%)</span>
             </div>
@@ -158,7 +158,7 @@ export const QuantitativeRiskSimulatorView: React.FC<QuantitativeRiskSimulatorPr
             </span>
             <div className="grid grid-cols-3 gap-2 text-xs">
               <div>
-                <label className="text-[10px] text-slate-400 block mb-1">Minimum</label>
+                <label className="text-xs text-slate-400 block mb-1">Minimum</label>
                 <input
                   type="number"
                   value={primaryLossMin}
@@ -167,7 +167,7 @@ export const QuantitativeRiskSimulatorView: React.FC<QuantitativeRiskSimulatorPr
                 />
               </div>
               <div>
-                <label className="text-[10px] text-slate-400 block mb-1">Most Likely (Mode)</label>
+                <label className="text-xs text-slate-400 block mb-1">Most Likely (Mode)</label>
                 <input
                   type="number"
                   value={primaryLossMode}
@@ -176,7 +176,7 @@ export const QuantitativeRiskSimulatorView: React.FC<QuantitativeRiskSimulatorPr
                 />
               </div>
               <div>
-                <label className="text-[10px] text-slate-400 block mb-1">Maximum</label>
+                <label className="text-xs text-slate-400 block mb-1">Maximum</label>
                 <input
                   type="number"
                   value={primaryLossMax}
@@ -210,7 +210,7 @@ export const QuantitativeRiskSimulatorView: React.FC<QuantitativeRiskSimulatorPr
                 <BarChart3 className="w-4 h-4 text-emerald-400" />
                 Monte Carlo Simulated Loss Distribution (10,000 Runs)
               </h3>
-              <span className="text-[10px] text-emerald-400 font-mono bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+              <span className="text-xs text-emerald-400 font-mono bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
                 90% Confidence
               </span>
             </div>
@@ -218,27 +218,27 @@ export const QuantitativeRiskSimulatorView: React.FC<QuantitativeRiskSimulatorPr
             {/* KEY OUTPUT CARDS */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               <div className="bg-slate-800/40 border border-slate-700/50 rounded-xl p-3.5 text-center">
-                <span className="text-[11px] text-slate-400 block">Single Loss Expectancy (SLE)</span>
+                <span className="text-xs text-slate-400 block">Single Loss Expectancy (SLE)</span>
                 <div className="text-lg font-bold text-white font-mono mt-1">
                   ${(simulationResults.sle / 1000000).toFixed(2)}M
                 </div>
-                <span className="text-[10px] text-slate-500">Per Incident Event</span>
+                <span className="text-xs text-slate-500">Per Incident Event</span>
               </div>
 
               <div className="bg-slate-800/40 border border-slate-700/50 rounded-xl p-3.5 text-center">
-                <span className="text-[11px] text-slate-400 block">Annual Loss Expectancy (ALE)</span>
+                <span className="text-xs text-slate-400 block">Annual Loss Expectancy (ALE)</span>
                 <div className="text-lg font-bold text-blue-400 font-mono mt-1">
                   ${(simulationResults.ale / 1000).toFixed(0)}K
                 </div>
-                <span className="text-[10px] text-slate-500">Expected Loss/Year</span>
+                <span className="text-xs text-slate-500">Expected Loss/Year</span>
               </div>
 
               <div className="bg-slate-800/40 border border-slate-700/50 rounded-xl p-3.5 text-center">
-                <span className="text-[11px] text-slate-400 block">Treatment ROI (ROSI)</span>
+                <span className="text-xs text-slate-400 block">Treatment ROI (ROSI)</span>
                 <div className="text-lg font-bold text-emerald-400 font-mono mt-1">
                   +{simulationResults.rosiPercent}%
                 </div>
-                <span className="text-[10px] text-slate-500">Net: +${(simulationResults.rosi / 1000).toFixed(0)}K/yr</span>
+                <span className="text-xs text-slate-500">Net: +${(simulationResults.rosi / 1000).toFixed(0)}K/yr</span>
               </div>
             </div>
 
@@ -275,7 +275,7 @@ export const QuantitativeRiskSimulatorView: React.FC<QuantitativeRiskSimulatorPr
           </div>
 
           {/* METHODOLOGICAL DISCLOSURES */}
-          <div className="bg-slate-800/30 border border-slate-700/40 rounded-xl p-3.5 text-[11px] text-slate-400 space-y-1">
+          <div className="bg-slate-800/30 border border-slate-700/40 rounded-xl p-3.5 text-xs text-slate-400 space-y-1">
             <div className="flex items-center gap-1.5 text-slate-300 font-semibold">
               <Info className="w-3.5 h-3.5 text-indigo-400" />
               Methodological Disclosures & Confidence Limits

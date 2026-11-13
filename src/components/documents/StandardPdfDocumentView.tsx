@@ -125,7 +125,7 @@ export const StandardPdfDocumentView: React.FC<StandardPdfDocumentViewProps> = (
         <span className="text-slate-400">|</span>
         <span className="font-mono text-slate-600 font-medium">{docNo}</span>
       </div>
-      <div className="flex items-center gap-2 font-mono text-[11px] text-slate-600">
+      <div className="flex items-center gap-2 font-mono text-xs text-slate-600">
         <span className="bg-slate-100 px-1.5 py-0.5 rounded text-slate-700 font-semibold">Rev {version}</span>
         <span>ISO 27001:2022</span>
       </div>
@@ -134,12 +134,12 @@ export const StandardPdfDocumentView: React.FC<StandardPdfDocumentViewProps> = (
 
   // Helper running footer with Multi-Framework Cross-Mapping Line
   const RunningFooter = ({ pageNum }: { pageNum: number }) => (
-    <div className="w-full pt-3 mt-8 border-t border-slate-200 flex flex-col gap-1 text-[11px] text-slate-500">
-      <div className="flex items-center justify-between text-[10px] font-semibold text-sky-700">
+    <div className="w-full pt-3 mt-8 border-t border-slate-200 flex flex-col gap-1 text-xs text-slate-500">
+      <div className="flex items-center justify-between text-xs font-semibold text-sky-700">
         <span>Harmonized: ISO/IEC 27001:2022  •  MAS TRM Guidelines  •  SOC 2 TSC CC6  •  GDPR / PDPA</span>
         <span className="font-mono text-slate-400">Page {pageNum} of {totalPages}</span>
       </div>
-      <div className="flex items-center justify-between text-slate-400 text-[10px]">
+      <div className="flex items-center justify-between text-slate-400 text-xs">
         <span>Classification: {classification}</span>
         <span className="font-mono">SHA-256: {(document.contentSha256 || '7B94B0B2E15C394F').slice(0, 16)}...</span>
         <span>Controlled ISMS Record</span>
@@ -160,10 +160,10 @@ export const StandardPdfDocumentView: React.FC<StandardPdfDocumentViewProps> = (
         {/* Top Header Bar */}
         <div className="flex items-center justify-between pb-3 border-b border-slate-200 text-xs">
           <div className="flex items-center gap-2 font-bold text-slate-800">
-            <span className="bg-slate-900 text-sky-400 px-2 py-0.5 rounded text-[10px] tracking-wider uppercase">SKANDA GRC</span>
+            <span className="bg-slate-900 text-sky-400 px-2 py-0.5 rounded text-xs tracking-wider uppercase">SKANDA GRC</span>
             <span>ENTERPRISE CONTINUOUS COMPLIANCE ENGINE</span>
           </div>
-          <span className="font-bold text-red-600 bg-red-50 border border-red-200 px-2 py-0.5 rounded text-[10px]">
+          <span className="font-bold text-red-600 bg-red-50 border border-red-200 px-2 py-0.5 rounded text-xs">
             CONFIDENTIAL // INTERNAL USE ONLY
           </span>
         </div>
@@ -195,7 +195,7 @@ export const StandardPdfDocumentView: React.FC<StandardPdfDocumentViewProps> = (
 
         {/* Multi-Framework Harmonization Banner */}
         <div className="bg-slate-50 border border-slate-200 rounded-lg p-3.5 mb-8 text-center">
-          <p className="text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+          <p className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
             DYNAMICALLY HARMONIZED REGULATORY FRAMEWORKS
           </p>
           <div className="flex flex-wrap items-center justify-center gap-2 text-xs">
@@ -236,7 +236,7 @@ export const StandardPdfDocumentView: React.FC<StandardPdfDocumentViewProps> = (
               </tr>
               <tr>
                 <td className="p-2.5 bg-slate-50 font-semibold text-slate-700 border-r border-slate-200">Cryptographic Seal</td>
-                <td colSpan={3} className="p-2.5 font-mono text-[11px] text-slate-600 bg-slate-50/50">
+                <td colSpan={3} className="p-2.5 font-mono text-xs text-slate-600 bg-slate-50/50">
                   SHA-256: {document.contentSha256 || '7B94B0B2E15C394F8982D67C6B...'} (WORM Archival Verified)
                 </td>
               </tr>
@@ -245,14 +245,14 @@ export const StandardPdfDocumentView: React.FC<StandardPdfDocumentViewProps> = (
         </div>
 
         {/* Proprietary Notice */}
-        <div className="bg-amber-50/70 border border-amber-200 rounded p-3 text-[11px] text-slate-700 leading-relaxed">
+        <div className="bg-amber-50/70 border border-amber-200 rounded p-3 text-xs text-slate-700 leading-relaxed">
           <strong className="text-amber-900 font-bold block mb-1">PROPRIETARY NOTICE &amp; CONTROL OF DOCUMENTED INFORMATION:</strong>
           This document is the official property of {companyName} and is maintained under formal revision control pursuant to ISO/IEC 27001:2022 Clause 7.5.3.
           Unauthorized disclosure, reproduction, or alteration without prior written approval from the Chief Information Security Officer is strictly prohibited.
         </div>
       </div>
 
-      <div className="pt-4 text-center border-t border-slate-200 text-[11px] text-slate-500 flex items-center justify-between">
+      <div className="pt-4 text-center border-t border-slate-200 text-xs text-slate-500 flex items-center justify-between">
         <span>{companyName}  •  Information Security Management System</span>
         <span className="font-bold text-slate-700">ISO/IEC 27001:2022 Compliant</span>
       </div>
@@ -382,7 +382,7 @@ export const StandardPdfDocumentView: React.FC<StandardPdfDocumentViewProps> = (
                 <ShieldCheck className="w-4 h-4 text-sky-700" />
                 <span>4. TÜV / BSI Lead Auditor Control Header Block (Clauses 7.5 &amp; 9.1)</span>
               </span>
-              <span className="text-[10px] font-mono bg-sky-100 text-sky-800 px-2 py-0.5 rounded font-semibold border border-sky-300">
+              <span className="text-xs font-mono bg-sky-100 text-sky-800 px-2 py-0.5 rounded font-semibold border border-sky-300">
                 UKAS / IAF MD CONFORMITY VERIFIED
               </span>
             </h3>
@@ -398,7 +398,7 @@ export const StandardPdfDocumentView: React.FC<StandardPdfDocumentViewProps> = (
                     <td className="p-2">
                       <div className="flex flex-wrap gap-1">
                         {document.isoAuditHeader.annexAControls.map((c, i) => (
-                          <span key={i} className="px-1.5 py-0.2 rounded bg-indigo-50 border border-indigo-200 font-mono text-[10px] font-semibold text-indigo-800">
+                          <span key={i} className="px-1.5 py-0.2 rounded bg-indigo-50 border border-indigo-200 font-mono text-xs font-semibold text-indigo-800">
                             {c}
                           </span>
                         ))}
@@ -407,7 +407,7 @@ export const StandardPdfDocumentView: React.FC<StandardPdfDocumentViewProps> = (
                   </tr>
                   <tr>
                     <td className="p-2 bg-slate-50 font-semibold text-slate-700 border-r border-slate-200">WORM Cryptographic SHA-256 Seal</td>
-                    <td className="p-2 font-mono text-[10px] text-emerald-800 bg-emerald-50/50 break-all select-all font-semibold">
+                    <td className="p-2 font-mono text-xs text-emerald-800 bg-emerald-50/50 break-all select-all font-semibold">
                       {document.isoAuditHeader.cryptographicSha256Seal}
                     </td>
                   </tr>
@@ -421,7 +421,7 @@ export const StandardPdfDocumentView: React.FC<StandardPdfDocumentViewProps> = (
                   Mandatory Clause 9.1 Performance Metrics &amp; Monitoring SLAs:
                 </h4>
                 <div className="border border-slate-300 rounded overflow-hidden">
-                  <table className="w-full text-[11px] text-left border-collapse">
+                  <table className="w-full text-xs text-left border-collapse">
                     <thead>
                       <tr className="bg-slate-100 text-slate-800 border-b border-slate-300">
                         <th className="p-1.5 border-r border-slate-300 font-semibold w-20">Metric ID</th>
@@ -438,7 +438,7 @@ export const StandardPdfDocumentView: React.FC<StandardPdfDocumentViewProps> = (
                           <td className="p-1.5 border-r border-slate-200 text-slate-700 font-medium">{kpi.objective}</td>
                           <td className="p-1.5 border-r border-slate-200 font-mono font-bold text-emerald-800 bg-emerald-50/30">{kpi.targetSla}</td>
                           <td className="p-1.5 border-r border-slate-200 text-slate-600">{kpi.measurementCadence}</td>
-                          <td className="p-1.5 text-slate-700 font-medium text-[10px]">{kpi.responsibleRole}</td>
+                          <td className="p-1.5 text-slate-700 font-medium text-xs">{kpi.responsibleRole}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -498,16 +498,16 @@ export const StandardPdfDocumentView: React.FC<StandardPdfDocumentViewProps> = (
                     <td className="p-2.5 border-r border-slate-200 font-bold text-slate-900 align-top">
                       {m.framework}
                     </td>
-                    <td className="p-2.5 border-r border-slate-200 font-mono text-sky-800 font-semibold text-[11px] align-top">
+                    <td className="p-2.5 border-r border-slate-200 font-mono text-sky-800 font-semibold text-xs align-top">
                       {m.referenceClause}
                     </td>
                     <td className="p-2.5 border-r border-slate-200 text-slate-700 align-top leading-relaxed">
                       <p className="font-medium text-slate-800 mb-1">{m.requirementSummary}</p>
-                      <p className="text-[11px] text-slate-500 bg-slate-50 p-1.5 rounded border border-slate-200">
+                      <p className="text-xs text-slate-500 bg-slate-50 p-1.5 rounded border border-slate-200">
                         <strong className="text-slate-700">Enforcement:</strong> {m.controlHarmonization}
                       </p>
                     </td>
-                    <td className="p-2.5 text-center align-top font-bold text-[11px]">
+                    <td className="p-2.5 text-center align-top font-bold text-xs">
                       <span className="inline-block bg-emerald-100 text-emerald-800 border border-emerald-300 px-2 py-0.5 rounded">
                         {m.complianceStatus}
                       </span>
@@ -521,13 +521,13 @@ export const StandardPdfDocumentView: React.FC<StandardPdfDocumentViewProps> = (
           <div className="grid grid-cols-2 gap-4 text-xs">
             <div className="bg-slate-50 border border-slate-200 p-3 rounded">
               <strong className="text-slate-900 block font-bold mb-1">MAS TRM Assurance Note:</strong>
-              <p className="text-slate-600 text-[11px] leading-relaxed">
+              <p className="text-slate-600 text-xs leading-relaxed">
                 All controls mapped to MAS TRM Guidelines are tagged with quantitative SLAs (e.g. 1-hour critical incident notification and 15-minute leaver deactivation) to satisfy Monetary Authority of Singapore examiner expectations.
               </p>
             </div>
             <div className="bg-slate-50 border border-slate-200 p-3 rounded">
               <strong className="text-slate-900 block font-bold mb-1">SOC 2 Type II Traceability:</strong>
-              <p className="text-slate-600 text-[11px] leading-relaxed">
+              <p className="text-slate-600 text-xs leading-relaxed">
                 Each control provides objective audit evidence linkages directly in SKANDA's Evidence Module, pre-packaging sampling populations for external AICPA independent auditors.
               </p>
             </div>
@@ -567,7 +567,7 @@ export const StandardPdfDocumentView: React.FC<StandardPdfDocumentViewProps> = (
           </p>
 
           {/* RACI Legend */}
-          <div className="grid grid-cols-4 gap-2 mb-5 text-[11px]">
+          <div className="grid grid-cols-4 gap-2 mb-5 text-xs">
             <div className="bg-emerald-50 border border-emerald-200 p-2 rounded text-emerald-900">
               <strong className="font-bold">[R] Responsible:</strong> The role performing the operational work.
             </div>
@@ -601,15 +601,15 @@ export const StandardPdfDocumentView: React.FC<StandardPdfDocumentViewProps> = (
                     <td className="p-2.5 border-r border-slate-200 font-bold text-slate-900 align-middle">
                       <div>{entry.role}</div>
                       {entry.department && (
-                        <div className="text-[10px] text-slate-500 font-normal">{entry.department}</div>
+                        <div className="text-xs text-slate-500 font-normal">{entry.department}</div>
                       )}
                       {entry.assignedUsers && entry.assignedUsers.length > 0 && (
-                        <div className="text-[10px] text-sky-800 font-medium mt-1 bg-sky-50 px-1.5 py-0.5 rounded border border-sky-200 inline-block">
+                        <div className="text-xs text-sky-800 font-medium mt-1 bg-sky-50 px-1.5 py-0.5 rounded border border-sky-200 inline-block">
                           {entry.assignedUsers.join(', ')}
                         </div>
                       )}
                     </td>
-                    <td className="p-2.5 border-r border-slate-200 text-slate-700 align-middle leading-relaxed text-[11px]">
+                    <td className="p-2.5 border-r border-slate-200 text-slate-700 align-middle leading-relaxed text-xs">
                       {entry.mandate}
                     </td>
                     <td className="p-2 border-r border-slate-200 text-center font-bold text-xs align-middle">
@@ -624,7 +624,7 @@ export const StandardPdfDocumentView: React.FC<StandardPdfDocumentViewProps> = (
                     <td className="p-2 border-r border-slate-200 text-center font-bold text-xs align-middle">
                       {entry.i ? <span className="text-slate-700 bg-slate-200 px-1.5 py-0.5 rounded">I</span> : <span className="text-slate-300">—</span>}
                     </td>
-                    <td className="p-2.5 text-[11px] text-slate-600 align-middle">
+                    <td className="p-2.5 text-xs text-slate-600 align-middle">
                       {entry.escalationTrigger}
                     </td>
                   </tr>
@@ -702,7 +702,7 @@ export const StandardPdfDocumentView: React.FC<StandardPdfDocumentViewProps> = (
                       <td className="p-2.5 border-r border-slate-200 text-center font-mono font-bold text-amber-700">
                         {row.maxValidityDays} Days (Hard Sunset)
                       </td>
-                      <td className="p-2.5 text-slate-600 text-[11px]">{row.compensatingRequirement}</td>
+                      <td className="p-2.5 text-slate-600 text-xs">{row.compensatingRequirement}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -718,7 +718,7 @@ export const StandardPdfDocumentView: React.FC<StandardPdfDocumentViewProps> = (
                 {comp?.auditRegistryRef || `EXC-2026-${docNo.replace(/[^A-Z0-9]/g, '')}`}
               </span>
             </div>
-            <span className="text-[11px] text-slate-500">Bi-Weekly Telemetry Monitored</span>
+            <span className="text-xs text-slate-500">Bi-Weekly Telemetry Monitored</span>
           </div>
         </div>
 
@@ -746,7 +746,7 @@ export const StandardPdfDocumentView: React.FC<StandardPdfDocumentViewProps> = (
               <FileCheck2 className="w-5 h-5 text-emerald-600" />
               <h2 className="text-xl font-bold text-slate-900">Direct Linkage to Evidence Collection Points (Audit Dossier)</h2>
             </div>
-            <span className="bg-emerald-100 text-emerald-800 border border-emerald-300 text-[10px] font-bold px-2 py-0.5 rounded">
+            <span className="bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold px-2 py-0.5 rounded">
               ISO 19011:2018 AUDIT READY
             </span>
           </div>
@@ -777,19 +777,19 @@ export const StandardPdfDocumentView: React.FC<StandardPdfDocumentViewProps> = (
                     </td>
                     <td className="p-2.5 border-r border-slate-200 align-top">
                       <p className="font-bold text-slate-900 text-xs mb-0.5">{pt.artifactName}</p>
-                      <p className="text-[11px] text-slate-500 font-mono mb-1">{pt.evidenceModulePath}</p>
-                      <p className="text-[10px] text-slate-400 font-mono">
+                      <p className="text-xs text-slate-500 font-mono mb-1">{pt.evidenceModulePath}</p>
+                      <p className="text-xs text-slate-400 font-mono">
                         Retention: {pt.retentionSla} • SHA-256: {(pt.sha256Digest || '').slice(0, 16)}...
                       </p>
                     </td>
-                    <td className="p-2.5 border-r border-slate-200 text-slate-700 text-[11px] align-top">
+                    <td className="p-2.5 border-r border-slate-200 text-slate-700 text-xs align-top">
                       <p className="font-medium text-slate-800">{pt.collectionMethod}</p>
-                      <p className="text-[10px] text-slate-500 mt-1">{pt.samplingProtocol}</p>
+                      <p className="text-xs text-slate-500 mt-1">{pt.samplingProtocol}</p>
                     </td>
                     <td className="p-2.5 text-center align-middle">
                       <button
                         onClick={() => setSelectedEvidenceModal(pt)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-semibold text-[11px] transition-colors"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-semibold text-xs transition-colors"
                       >
                         <ExternalLink className="w-3 h-3" />
                         <span>Inspect</span>
@@ -991,13 +991,13 @@ export const StandardPdfDocumentView: React.FC<StandardPdfDocumentViewProps> = (
                     <span className="text-xs font-bold text-slate-900 uppercase tracking-wide">
                       {signer.roleTitle}
                     </span>
-                    <span className="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded">
+                    <span className="bg-emerald-100 text-emerald-800 text-xs font-bold px-2 py-0.5 rounded">
                       {signer.status}
                     </span>
                   </div>
                   <p className="text-sm font-bold text-slate-900">{signer.name}</p>
                   <p className="text-xs text-slate-500">{signer.title} • {signer.organization || companyName}</p>
-                  <p className="text-[11px] text-slate-400 mt-1">Attestation Timestamp: {signer.date}</p>
+                  <p className="text-xs text-slate-400 mt-1">Attestation Timestamp: {signer.date}</p>
                 </div>
 
                 <div className="text-right flex flex-col items-end">
@@ -1005,17 +1005,17 @@ export const StandardPdfDocumentView: React.FC<StandardPdfDocumentViewProps> = (
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>{signer.signatureBadge}</span>
                   </div>
-                  <p className="font-mono text-[10px] text-slate-400">
+                  <p className="font-mono text-xs text-slate-400">
                     Hash: {(signer.verificationHash || '').slice(0, 24)}...
                   </p>
-                  <span className="text-[10px] text-slate-500">Immutable WORM Vault Recorded</span>
+                  <span className="text-xs text-slate-500">Immutable WORM Vault Recorded</span>
                 </div>
               </div>
             ))}
           </div>
 
           {/* Final Verification & Disciplinary Statement */}
-          <div className="bg-amber-50/60 border border-amber-200 rounded p-3 text-[11px] text-slate-700 leading-relaxed">
+          <div className="bg-amber-50/60 border border-amber-200 rounded p-3 text-xs text-slate-700 leading-relaxed">
             <strong className="text-amber-900 font-bold block mb-0.5">DISCIPLINARY ENFORCEMENT &amp; CONTINUAL IMPROVEMENT:</strong>
             Compliance with this policy is mandatory for all personnel. Any willful non-conformity triggers immediate 5-Whys root cause analysis and disciplinary escalation pursuant to corporate governance guidelines.
           </div>
@@ -1040,7 +1040,7 @@ export const StandardPdfDocumentView: React.FC<StandardPdfDocumentViewProps> = (
               <h2 className="font-bold text-sm text-white">{document.title}</h2>
               <span className="font-mono text-xs bg-slate-800 px-2 py-0.5 rounded text-sky-400 font-semibold">{docNo}</span>
             </div>
-            <p className="text-[11px] text-slate-400 flex items-center gap-2">
+            <p className="text-xs text-slate-400 flex items-center gap-2">
               <span>Rev {version}</span>
               <span>•</span>
               <span className="text-emerald-400 font-medium">ISO 27001:2022 &amp; MAS TRM Compliant</span>
@@ -1112,7 +1112,7 @@ export const StandardPdfDocumentView: React.FC<StandardPdfDocumentViewProps> = (
             </button>
             <button
               onClick={handleResetZoom}
-              className="px-1.5 font-mono text-[11px] text-slate-300 hover:text-white"
+              className="px-1.5 font-mono text-xs text-slate-300 hover:text-white"
               title="Reset Zoom"
             >
               {zoomLevel}%
@@ -1289,7 +1289,7 @@ export const StandardPdfDocumentView: React.FC<StandardPdfDocumentViewProps> = (
               <div>
                 <span className="font-semibold text-slate-500 block mb-0.5">Cryptographic SHA-256 Digest Seal:</span>
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-[11px] bg-slate-900 text-emerald-400 px-2 py-1 rounded flex-1 truncate">
+                  <span className="font-mono text-xs bg-slate-900 text-emerald-400 px-2 py-1 rounded flex-1 truncate">
                     {selectedEvidenceModal.sha256Digest}
                   </span>
                   <button
@@ -1308,7 +1308,7 @@ export const StandardPdfDocumentView: React.FC<StandardPdfDocumentViewProps> = (
             </div>
 
             <div className="mt-6 pt-3 border-t border-slate-200 flex items-center justify-between">
-              <span className="text-[11px] text-slate-500">WORM Compliant Cryptographic Storage</span>
+              <span className="text-xs text-slate-500">WORM Compliant Cryptographic Storage</span>
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setSelectedEvidenceModal(null)}

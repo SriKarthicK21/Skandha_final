@@ -1,557 +1,481 @@
-# SKANDA 2.0 – Navigation Architecture & Legacy Route Registry
-**Document Reference:** `docs/skanda-2.0/03-navigation-mapping.md`  
-**Execution Gate:** Gate 2 – Deliverable 03  
-**Timestamp:** 2026-11-13T10:15:00+05:30  
-**Status:** Complete Architecture Specification  
+# 03 — Current vs Proposed Navigation Mapping
 
----
+| Field | Value |
+|---|---|
+| Version / date | 1.0 · 2026-11-13 |
+| Source of truth | `src/App.tsx` switch (375 keys → 37 components), `src/components/layout/Sidebar.tsx` (115 entries), `src/utils/navigationMapping.ts` |
+| Completeness rule | Every one of the 375 legacy keys is mapped in Appendix A (generated from the code; 0 unmapped). Nothing is orphaned or deleted. |
 
-## Document Metadata
+## 1. Current state [V]
 
-- **Purpose:** Define the consolidated navigation taxonomy for SKANDA 2.0, rationalizing 375 sprawling route aliases in `src/App.tsx` into 10 intuitive canonical destinations. Specify primary and secondary navigation structures, component mappings, backend API dependencies, permission requirements, and an enterprise-grade route registry architecture that preserves backward compatibility for deep links without redirecting unrelated features to generic landing pages.
-- **Sources Inspected:**
-  - `src/App.tsx:630-1230` (375 route case statements, 38 workspace return blocks)
-  - `src/components/Sidebar.tsx:1-350` (Active navigation menu and sub-item hierarchy)
-  - `src/utils/navigationMapping.ts:1-220` (Route resolution and category mapping)
-  - `src/components/workspaces/*.tsx` (11 workspace controller files)
-  - `docs/skanda-2.0/01-architecture-assessment.md` (Gate 1 Baseline)
-  - `docs/skanda-2.0/02-feature-inventory.md` (Gate 1 Feature Inventory)
-- **Key Findings:**
-  1. The existing application suffers from severe "menu fatigue": users face over 50 top-level and second-level menu items, with identical modules duplicated under different standard labels (e.g. ISO 27001 Workbench, MAS TRM Workbench, DPDP Checklist).
-  2. 375 route aliases exist to support ad-hoc navigation without a structured URL hierarchy, resulting in inconsistent state handling and missing breadcrumbs.
-  3. Advanced configuration (such as FAIR Monte Carlo simulations, PQC ledgers, and raw JSON-LD ontology explorers) is mixed directly alongside basic daily tasks, overwhelming Mode A (SMB) users.
-- **Open Questions:**
-  1. *URL Slug Strategy:* Should canonical URLs use path-based routing (`/risks-controls/register`) or hash-based routing (`#/risks-controls/register`)? (*Decision: Modern HTML5 pushState path routing with an internal hash-fallback compatibility layer for legacy static deployments*).
-  2. *Deep-Link Query Parameters:* When preserving legacy URLs like `/soa?framework=iso27001&control=A.5.1`, how should context be passed? (*Decision: The Canonical Route Registry normalizes legacy query params into modern structured route state while preserving browser addressability*).
+- Navigation is **state-based** (`activeModule`), not URL-based: no deep links, no browser history, no shareable URLs, no route-level code splitting beyond 23 `lazy()` imports.
+- 375 keys resolve to 37 components. Concentration: `ComplianceWorkspace` 81 keys, `CustomerSuccessCommandCentre` 37, `AuditAssuranceWorkspace` 34, `RiskWorkspace` 30, `SkandaIntelligenceWorkspace` 25.
+- **Mis-homed keys** (rendered by an unrelated workspace): `customer_support`, `service_catalog`, `contracts`, `incidents`, `ai_support_copilot` → `RiskWorkspace`; `policy_governance`, `organizational_discovery`, `documentation_studio`, `billing`, `sso_scim`, `api_keys` → `CustomerSuccessCommandCentre`.
+- Sidebar exposes 13 top-level groups and 115 entries, with duplicates (`policies` ×3, `board_risk_appetite` ×3, `incidents` ×2, `readiness_cert` ×2, `compliance_heatmap` ×2, `executive_view` ×2).
+- Access gating on render: `isModuleAllowed` (framework selection) and `canUserAccessModule` (role) in `App.tsx:589-626` — **frontend only**; server enforcement is separate and incomplete (doc 10).
 
----
-
-## 1. High-Level Navigation Architecture
-
-SKANDA 2.0 transitions the platform from a fragmented, standard-by-standard toolset into a unified **10-Destination Compliance Operating System**.
+## 2. Proposed information architecture
 
 ```mermaid
-flowchart TD
-    subgraph Global Shell [SKANDA Global Application Shell]
-        H[Global Header: Tenant Switcher | Search Cmd+K | Mode Badge | Notifications | Profile]
-        SB[Primary Sidebar: 10 Canonical Destinations]
-    end
-
-    SB --> D1[1. Home: Personal Cockpit & Action Queue]
-    SB --> D2[2. My Compliance: Frameworks, Roadmap, Journey & Milestones]
-    SB --> D3[3. Organisation: Context, Scope, Units, Assets, TPRM, Policies]
-    SB --> D4[4. Risks & Controls: Unified Risk Register, Controls, Testing, SoA]
-    SB --> D5[5. Evidence: Vault, Smart Ingestion, Triangulation & Hashes]
-    SB --> D6[6. Audits: Internal/External Audits, CAPA, Clean Room, Reviews]
-    SB --> D7[7. AI Governance: AI Systems Inventory, AIA, ISO 42001 Controls]
-    SB --> D8[8. Monitoring: Continuous Control Monitoring, ZTNA, Drift, Alerts]
-    SB --> D9[9. Reports: Executive Decks, Questionnaires, Trust Center]
-    SB --> D10[10. Administration: Users, RBAC, SCIM, WORM Ledger, Billing]
+flowchart TB
+  ROOT["SKANDA shell — URL route registry (/app/…)"]
+  ROOT --> H["Home<br/>/app/home"]
+  ROOT --> MC["My Compliance<br/>/app/compliance"]
+  ROOT --> ORG["Organisation<br/>/app/organisation"]
+  ROOT --> RC["Risks & Controls<br/>/app/risks-controls"]
+  ROOT --> EV["Evidence<br/>/app/evidence"]
+  ROOT --> AU["Audits<br/>/app/audits"]
+  ROOT --> AIG["AI Governance<br/>/app/ai-governance"]
+  ROOT --> MON["Monitoring<br/>/app/monitoring"]
+  ROOT --> REP["Reports<br/>/app/reports"]
+  ROOT --> ADM["Administration<br/>/app/admin"]
+  H --> H1["Next best action · My work · Approvals · Executive view"]
+  MC --> MC1["Frameworks · Roadmap · Activity workspace · SoA · Gap assessment · Unified control mapping · Framework library (B/C)"]
+  ORG --> O1["Discovery · Scope & context · Departments & processes · Assets & data · Third parties"]
+  RC --> R1["Risks (assessment, register, treatment, methodology) · Controls (implementation, effectiveness) · Exceptions · Policies & documents"]
+  EV --> E1["Requests · Uploads · Review queue · Expiry · Approval history"]
+  AU --> A1["Internal audit · Findings & CAPA · Management review · Certification readiness · External auditor workspace · Meetings"]
+  AIG --> G1["AI system inventory · ISO/IEC 42001 · AI impact assessments · AI controls"]
+  MON --> M1["Control monitoring · Drift · Integrations · Incidents & resilience · Zero Trust (flag) · External threat intel (add-on)"]
+  REP --> P1["Executive & board · Framework reports · Customer assurance (Trust Centre, questionnaires)"]
+  ADM --> D1["Users & roles · Departments access · SSO/SCIM · Subscription · Workflows · Audit ledger · Support · Platform ops (staff only)"]
+  ROOT -.-> CP["Copilot panel (global, contextual — not a destination)"]
 ```
 
----
+### Design rules
 
-## 2. Detailed Specification of the 10 Canonical Destinations
+| Rule | Rationale |
+|---|---|
+| R1. Each capability has exactly one home; other places link to it contextually. | Removes duplicate entries. |
+| R2. Legacy keys become **redirect aliases** in a route registry (`legacyKey → /app/... ?tab=`), never deleted. | Backward compatibility (operating rule 6). |
+| R3. Visibility = role permission (server-checked) ∩ mode (A/B/C) ∩ entitlement ∩ framework applicability. Mode only hides; it never grants. | Security precedence; one engine. |
+| R4. Mode A shows at most 6 primary items: Home, My Compliance, Organisation, Risks & Controls, Evidence, Audits. Others appear when relevant (e.g. AI Governance once ISO 42001 is selected). | Cognitive load for first-time users. |
+| R5. Advanced tools (sampling calculator, framework factory, crosswalk explorer, Monitoring internals) remain reachable in Mode A via contextual links and search, not primary nav. | Nothing orphaned; experts never blocked. |
+| R6. Platform operations (`super_admin_*`, `tenant_*`, `revops`) are visible only to SKANDA platform roles and are served from a separate admin surface. | Tenant isolation. |
 
-### Destination 1: Home (`/home`)
-- **Business Purpose:** Provide a role-personalized operational cockpit that immediately answers five daily questions: *Where do we stand? What is done? What needs attention? Who must act? What should we do next?*
-- **Target Personas:** All Personas (Mode A: Guided Founder, Mode B: CISO/GRC Manager, Mode C: Compliance Lead, Department Head, Auditor, Employee).
-- **Primary Screens:**
-  1. Personal Cockpit (`/home/cockpit`) – Role-tailored metrics, compliance health, upcoming deadlines.
-  2. Priority Action Queue (`/home/action-queue`) – Unified inbox for pending approvals, evidence uploads, task assignments, and review requests.
-- **Secondary Navigation (Sub-Tabs):**
-  - `Overview` | `My Tasks & Approvals` | `Milestones` | `Activity Feed`
-- **Existing Components Mapped:**
-  - `src/components/dashboard/ExecutiveCommandCentre.tsx`
-  - `src/components/dashboard/CommandCenterKeyMetrics.tsx`
-  - `src/components/workspaces/MyWorkWorkspace.tsx`
-  - `src/components/dashboard/ComplianceHealthHero.tsx`
-- **Existing API Routes:**
-  - `GET /api/v1/dashboard/executive-metrics`
-  - `GET /api/v1/canonical/my-work`
-  - `GET /api/v1/canonical/workflows/tasks`
-  - `GET /api/v1/dashboard/summary`
-- **Database Dependencies:** `workflow_tasks`, `tenant_controls`, `enterprise_risks`, `audit_findings`, `evidence_requests`.
-- **Permission Requirements:** `dashboard:read`, `tasks:read`, `tasks:write`.
-- **Proposed UX Improvements:**
-  - Dynamic mode adaptation: Mode A sees simplified cards ("3 steps left to complete Scope") with plain language; Mode B sees multi-metric assurance feeds with quick-action drawers.
-  - Prominent **Next Best Action** card powered by the SKANDA Implementation Copilot with a 1-click execution button.
+## 3. Sidebar group → new destination
 
----
+| Current sidebar group (`Sidebar.tsx`) | Entries (examples) | New destination |
+|---|---|---|
+| Dashboard | Command Centre, Executive Overview, Board Risk Appetite, Next Best Action, Implementation Journey | Home; Board appetite → Risks & Controls › Risks; Journey → My Compliance › Roadmap |
+| My Work | Assigned Tasks, Remediation Queue, Evidence Upload Queue, Document Sign-offs | Home › My work |
+| Governance | Organisation & Scope, Departments, Organisational Discovery, Policy Governance, Policies, Management Review, Stakeholder Obligations | Organisation (scope/departments/discovery/obligations); Risks & Controls › Policies; Audits › Management review |
+| Compliance | Programmes, Frameworks Portfolio, ISO 27001, MAS TRM, Gap Assessment, SoA, Live Monitoring, Crosswalk, Heatmap, Maturity | My Compliance; Live Monitoring → Monitoring; Maturity → Reports |
+| Zero Trust (ZTNA) | 14 entries | Monitoring › Zero Trust access (feature-flagged, B/C) |
+| Risk | Summary, Register & Assessment, Matrix, Configurable Matrix, Treatment Simulator, Exceptions | Risks & Controls › Risks / Exceptions |
+| Controls & Evidence | Control Library, Control Testing, Evidence Centre, Intake, Smart Evidence Hub, Evidence Checklist | Risks & Controls › Controls; Evidence |
+| Audit & Assurance | Internal Audit, Clean Room, Inspection Portal, Stage Gate Verifier, Sampling, Findings, CAPA, Remediation, External Audit | Audits |
+| Documents & AI Policy | AI Policy Generator, Policy Library, Policy Governance, Certification Readiness | Risks & Controls › Policies & documents; Audits › Certification readiness |
+| Assets & Third Parties | Assets, Vendors/TPRM, Data Classification, Security Questionnaire, Critical Systems | Organisation › Assets & data / Third parties; Questionnaires → Reports › Customer assurance |
+| Reports & Insights | Reports, Heatmap, Maturity, CISO summary, Board deck, Trust Centre | Reports |
+| Skanda Intelligence | AI Advisory Desk, BrandGuard, EASM, Incident Command, Crisis War Room | Copilot panel; Monitoring › External threat intel / Incidents |
+| Service Management | Support, Incidents, SLA, Problem Management | Administration › Support & service; Incidents → Monitoring |
+| Administration | Users, Settings, Audit Ledger, Super Admin, SaaS Hub, Integrations, Workflows | Administration; Integrations → Monitoring › Integrations (admin link retained) |
 
-### Destination 2: My Compliance (`/compliance`)
-- **Business Purpose:** Serve as the unified roadmap engine guiding the organization from initial framework activation through gap assessment, remediation, and certification milestones.
-- **Target Personas:** Mode A (Founder/Operations), Mode B (GRC Manager/CISO), Mode C (Surveillance Lead).
-- **Primary Screens:**
-  1. Active Frameworks Portfolio (`/compliance/frameworks`) – Selected frameworks, cross-framework overlap, activation wizard.
-  2. Guided Implementation Roadmap (`/compliance/roadmap`) – Visual DAG-enforced milestone journey (e.g. 24 stages for ISO 27001, 14 domains for MAS TRM).
-  3. Gap Assessment Workbench (`/compliance/gaps`) – Clause-by-clause evaluation and readiness scoring.
-- **Secondary Navigation (Sub-Tabs):**
-  - `Active Frameworks` | `Guided Roadmap` | `Gap Assessment` | `Normative Clauses` | `Milestones`
-- **Existing Components Mapped:**
-  - `src/components/compliance/FrameworkFactoryWorkspace.tsx`
-  - `src/components/modules/ISOImplementationJourneyModule.tsx`
-  - `src/components/modules/ISO27001ClausesModule.tsx`
-  - `src/components/modules/GapAssessmentModule.tsx`
-  - `src/components/onboarding/SmartFrameworkCrosswalkSelector.tsx`
-- **Existing API Routes:**
-  - `GET /api/v1/frameworks`
-  - `GET /api/v1/canonical/programs`
-  - `GET /api/v1/canonical/controls/definitions`
-  - `POST /api/v1/cross-framework/qualify`
-- **Database Dependencies:** `compliance_frameworks`, `tenant_frameworks`, `framework_requirements`, `workflow_tasks`.
-- **Permission Requirements:** `compliance:read`, `compliance:write`, `frameworks:manage`.
-- **Proposed UX Improvements:**
-  - Plain English summaries above every formal ISO clause (e.g., Clause 4.1 "Understanding the Organization" explained as "Defining What Your Company Does & Context").
-  - Automated stage-gate locking: Downstream implementation stages unlock only when prerequisite milestone criteria are verified.
+## 4. Destination summary (from Appendix A)
 
----
+| New destination | Legacy keys mapped |
+|---|---|
+| My Compliance | 88 |
+| Monitoring | 57 |
+| Administration | 50 |
+| Risks & Controls | 40 |
+| Audits | 40 |
+| Organisation | 29 |
+| Reports | 23 |
+| Home | 22 |
+| AI Governance | 9 |
+| Evidence | 9 |
+| Onboarding (pre-navigation) | 4 |
+| Global Copilot panel | 3 |
+| Public sign-in | 1 |
+| **Total** | **375** |
 
-### Destination 3: Organisation (`/organisation`)
-- **Business Purpose:** Centralize all contextual intelligence that establishes organizational boundaries: legal profiles, scope statements, business units, assets, vendors, and governance policies.
-- **Target Personas:** Mode A (Founder), Mode B (CISO/DPO), IT Admin, Procurement Lead.
-- **Primary Screens:**
-  1. Profile & Boundary Scope (`/organisation/scope`) – ISMS/AIMS scope definition, legal entities, external context.
-  2. Departments & Processes (`/organisation/structure`) – Organizational chart, business process mapping, role RACI assignments.
-  3. Asset Inventory & CMDB (`/organisation/assets`) – Hardware, cloud infrastructure, SaaS applications, critical data assets.
-  4. Vendor Risk & TPRM (`/organisation/vendors`) – Tiered third-party directory, vendor assessments, 4th-party concentration risk.
-  5. Policy Governance & Studio (`/organisation/policies`) – Policy register, version control, AI drafting copilot, employee acknowledgments.
-- **Secondary Navigation (Sub-Tabs):**
-  - `Context & Scope` | `Units & Processes` | `Assets & CMDB` | `Vendors (TPRM)` | `Policies & Documents` | `Stakeholders (Clause 4.2)`
-- **Existing Components Mapped:**
-  - `src/components/governance/Clause42StakeholderObligations.tsx`
-  - `src/components/modules/BusinessDiscovery.tsx`
-  - `src/components/modules/AssetsModule.tsx`
-  - `src/components/modules/VendorsModule.tsx`
-  - `src/components/modules/PolicyGovernanceWorkspace.tsx`
-  - `src/components/modules/AIPolicyGeneratorModule.tsx`
-  - `src/components/mas/MASCriticalSystemsRegister.tsx`
-- **Existing API Routes:**
-  - `GET /api/v1/organizations`
-  - `GET /api/v1/discovery/departments`
-  - `GET /api/v1/api/v1/assets`
-  - `GET /api/v1/tprm/vendors`
-  - `GET /api/v1/policy-governance/documents`
-  - `POST /api/v1/ai/generate-policy`
-- **Database Dependencies:** `organisations`, `organization_scopes`, `departments`, `processes`, `assets`, `vendors`, `governance_policies`, `stakeholder_obligations`.
-- **Permission Requirements:** `org:read`, `org:write`, `assets:manage`, `vendors:manage`, `policies:manage`.
-- **Proposed UX Improvements:**
-  - Unified asset and vendor ingestion: Single CSV/API upload populates CMDB, TPRM, and feeds directly into Risk and Control mapping without duplicate data entry.
-  - Policy Studio integration: Integrated rich markdown editor with historical diff viewer, approval workflow sign-off, and one-click AI section drafting.
+## 5. Acceptance criteria for the navigation change (Phase 7)
 
----
+1. A registry test resolves all 375 legacy keys to a non-404 route with the expected component and tab.
+2. Every sidebar entry today has a reachable location (click-path test or search) in each mode where the user's role permits it.
+3. No primary-nav item renders for a user whose server permissions deny the underlying API (verified by API 403, not just hidden UI).
+4. Deep links survive refresh and sign-in redirects.
 
-### Destination 4: Risks & Controls (`/risks-controls`)
-- **Business Purpose:** Form the analytical core of compliance management: identifying risks, defining treatment plans, managing the control library, executing tests, and producing the Statement of Applicability (SoA).
-- **Target Personas:** Mode B (CISO/Risk Officer), Mode A (Founder with Copilot), Auditor.
-- **Primary Screens:**
-  1. Risk Register & Heatmap (`/risks-controls/risks`) – Unified qualitative 5x5 matrix and quantitative FAIR risk register.
-  2. Master Control Library (`/risks-controls/controls`) – Harmonized controls mapped across ISO 27001, SOC 2, MAS TRM, NIST CSF, and DPDP.
-  3. Control Testing & Effectiveness (`/risks-controls/testing`) – Operating effectiveness test plans, scheduled walkthroughs, sample evidence.
-  4. Statement of Applicability (`/risks-controls/soa`) – Definitive SoA declarations with automated risk-treatment justifications and version history.
-  5. Exceptions & Waivers (`/risks-controls/exceptions`) – Risk acceptance desk, time-bound policy deviations, expiration alerts.
-- **Secondary Navigation (Sub-Tabs):**
-  - `Risk Register` | `Control Library` | `Control Testing` | `Statement of Applicability (SoA)` | `Harmonization Crosswalk` | `Exceptions & Waivers`
-- **Existing Components Mapped:**
-  - `src/components/risk/EnterpriseRiskCommandCenter.tsx`
-  - `src/components/risk/EnterpriseRiskRegisterView.tsx`
-  - `src/components/grc/ConfigurableRiskMatrix.tsx`
-  - `src/components/modules/ControlLibraryModule.tsx`
-  - `src/components/grc/ControlTestingWorkspace.tsx`
-  - `src/components/modules/StatementOfApplicabilityModule.tsx`
-  - `src/components/grc/ExceptionManagementWorkspace.tsx`
-  - `src/components/grc/MappingExplorer.tsx`
-- **Existing API Routes:**
-  - `GET /api/v1/risk/register`, `POST /api/v1/risk/create`
-  - `GET /api/v1/canonical/controls/definitions`
-  - `GET /api/v1/canonical/controls/tests`, `POST /api/v1/canonical/controls/tests`
-  - `GET /api/v1/canonical/controls/implementations/:code`
-  - `GET /api/v1/canonical/exceptions`
-  - `GET /api/v1/cross-framework/mappings`
-- **Database Dependencies:** `enterprise_risks`, `risk_treatment_plans`, `master_controls`, `tenant_controls`, `control_implementations`, `control_test_plans`, `soa_declarations`, `security_exceptions`.
-- **Permission Requirements:** `risks:read`, `risks:write`, `controls:read`, `controls:write`, `soa:manage`.
-- **Proposed UX Improvements:**
-  - Merge the 4 existing disparate heatmap components into a single responsive SVG/Canvas matrix with drill-down filters.
-  - Contextual SoA link: Clicking a control in SoA immediately reveals linked risks, implemented policies, and verified test records in a slide-out 360-degree drawer.
+## Appendix A — Legacy route key register (generated from `src/App.tsx`)
 
----
+Mode: A = First-Time, B = Professional, C = Already Certified. Change: keep / regroup / enhance (no key is deleted; duplicate keys become aliases).
 
-### Destination 5: Evidence (`/evidence`)
-- **Business Purpose:** Provide an immutable, cryptographically sealed evidence repository supporting automated collection, hash verification, reviewer sign-offs, and freshness monitoring.
-- **Target Personas:** All Personas (Employees submitting proof, GRC Managers verifying, External Auditors inspecting).
-- **Primary Screens:**
-  1. Evidence Repository (`/evidence/repository`) – Filterable list of all submitted files, screenshots, configs, and automated API payloads.
-  2. Ingestion & Dropzone (`/evidence/upload`) – Drag-and-drop file upload with client-side SHA-256 pre-hashing and automated control tag recommendation.
-  3. Integrity & Freshness Desk (`/evidence/integrity`) – Cryptographic hash chain validation, expiring evidence alerts, and stale artifact re-validation.
-- **Secondary Navigation (Sub-Tabs):**
-  - `All Evidence` | `Upload & Ingest` | `Pending Reviews` | `Expiring & Stale` | `Integrity Verification`
-- **Existing Components Mapped:**
-  - `src/components/grc/SmartEvidenceHub.tsx`
-  - `src/components/modules/EvidenceCentreModule.tsx`
-  - `src/components/modules/EvidenceUploadModule.tsx`
-  - `src/components/evidence/EvidentiaryTriangulationEngine.tsx`
-- **Existing API Routes:**
-  - `GET /api/v1/api/v1/evidence`, `POST /api/v1/api/v1/evidence`
-  - `POST /api/v1/canonical/evidence/upload-secure`
-  - `PUT /api/v1/api/v1/evidence/:id/verify`
-  - `GET /api/v1/canonical/evidence/assertions`
-- **Database Dependencies:** `evidence_records`, `evidence_files`, `evidence_hashes`, `evidence_control_mappings`, `evidence_reviews`.
-- **Permission Requirements:** `evidence:read`, `evidence:upload`, `evidence:verify`, `evidence:delete`.
-- **Proposed UX Improvements:**
-  - Inline browser pre-hashing (SHA-256) displaying an immediate green cryptographic check before network transfer.
-  - Clear 4-state lifecycle badges: `Submitted` $\rightarrow$ `Under Review` $\rightarrow$ `Accepted` $\rightarrow$ `Operating Effectively`.
-
----
-
-### Destination 6: Audits (`/audits`)
-- **Business Purpose:** Manage the full audit lifecycle: annual internal audit programmes, external certification audits, sampling engines, findings logging, root cause analysis (RCA), CAPA desks, and management reviews.
-- **Target Personas:** Internal Auditors, External Auditors, CISO, GRC Managers.
-- **Primary Screens:**
-  1. Audit Programme & Engagements (`/audits/programmes`) – Annual audit calendar, engagement scope, auditor assignments.
-  2. Auditor Clean Room (`/audits/clean-room`) – Restricted, read-only inspection portal with pre-verified evidence binders and digital manifests for external registrars.
-  3. Findings & Closed-Loop CAPA (`/audits/capa`) – Non-conformity register, 5-Whys root cause analysis, corrective action workflows, and re-test verification.
-  4. Management Review Binders (`/audits/management-review`) – Clause 9.3 executive review generator pulling live audit stats, incident summaries, and resource allocations.
-- **Secondary Navigation (Sub-Tabs):**
-  - `Audit Programmes` | `Auditor Clean Room` | `Findings & Non-Conformities` | `CAPA Desk` | `ISO 19011 Sampling` | `Management Reviews`
-- **Existing Components Mapped:**
-  - `src/components/modules/InternalAuditModule.tsx`
-  - `src/components/audit/AuditorInspectionPortal.tsx`
-  - `src/components/grc/AuditorCleanRoom.tsx`
-  - `src/components/modules/FindingsCAPAModule.tsx`
-  - `src/components/modules/NonConformityLogTracker.tsx`
-  - `src/components/modules/ISO19011SamplingCalculator.tsx`
-  - `src/components/governance/Clause93ManagementReviewBinder.tsx`
-- **Existing API Routes:**
-  - `GET /api/v1/canonical/programs`, `POST /api/v1/canonical/programs`
-  - `GET /api/v1/canonical/audit/integrity`, `POST /api/v1/canonical/audit/binder`
-  - `GET /api/v1/api/v1/findings`, `POST /api/v1/api/v1/findings`
-  - `GET /api/v1/governance-foundation/management-reviews`
-- **Database Dependencies:** `audit_programs`, `audit_engagements`, `audit_checklists`, `audit_findings`, `corrective_actions`, `root_cause_analyses`, `immutable_audit_manifests`.
-- **Permission Requirements:** `audits:read`, `audits:write`, `audits:lead_auditor`, `capa:manage`.
-- **Proposed UX Improvements:**
-  - Dedicated "Auditor Persona Mode": When an external auditor logs in, navigation is automatically constrained to the Clean Room and authorized sampling checklists, hiding internal administrative controls.
-  - Automated Stage 1 / Stage 2 readiness calculator with blocking alerts for open Major Non-Conformities.
-
----
-
-### Destination 7: AI Governance (`/ai-governance`)
-- **Business Purpose:** Provide a dedicated operational suite for the ISO/IEC 42001:2023 Artificial Intelligence Management System (AIMS), covering AI system inventory, algorithmic impact assessments, fairness principles, and AI supplier diligence.
-- **Target Personas:** Chief AI Ethics Officer, AI Engineers, CISO, Data Protection Officer (DPO).
-- **Primary Screens:**
-  1. AIMS Overview & Scoping (`/ai-governance/scoping`) – Organizational context for AI, AI policy statements, risk boundaries.
-  2. AI System Inventory (`/ai-governance/systems`) – Catalog of internal and third-party AI/ML models, training datasets, deployment environments, and EU AI Act risk tiering.
-  3. Algorithmic Impact Assessment (AIA) (`/ai-governance/impact-assessment`) – Guided wizard evaluating bias, fairness, transparency, explainability, and societal impact.
-  4. ISO 42001 Annex A Controls & SoA (`/ai-governance/soa`) – 38 Annex A AI controls, implementation baselines, and justification statements.
-  5. AI Supplier & Third-Party Due Diligence (`/ai-governance/suppliers`) – Governance evaluations of foundation model providers (e.g. OpenAI, Anthropic, Google Gemini).
-- **Secondary Navigation (Sub-Tabs):**
-  - `AIMS Scoping` | `AI Systems Inventory` | `Impact Assessments (AIA)` | `ISO 42001 Controls` | `AI SoA` | `AI Suppliers`
-- **Existing Components Mapped:**
-  - `src/components/iso42001/ISO42001EnterpriseHub.tsx`
-  - `src/components/iso42001/AISIAAssessmentWizard.tsx`
-  - `src/components/iso42001/ISO42001SoAGenerator.tsx`
-  - `src/components/iso42001/ThirdPartyAISupplierDueDiligence.tsx`
-  - `src/components/mas/FEATGenAIRiskSentinel.tsx`
-- **Existing API Routes:**
-  - `GET /api/v1/iso42001/scoping`, `POST /api/v1/iso42001/scoping`
-  - `GET /api/v1/iso42001/systems`, `POST /api/v1/iso42001/systems`
-  - `POST /api/v1/iso42001/impact-assessment`
-  - `GET /api/v1/iso42001/soa`, `POST /api/v1/iso42001/soa/generate`
-  - `GET /api/v1/iso42001/suppliers`, `POST /api/v1/iso42001/suppliers`
-- **Database Dependencies:** `ai_systems`, `ai_system_risk_assessments`, `ai_impact_assessments`, `ai_transparency_records`, `ai_supplier_evaluations`, `soa_declarations`.
-- **Permission Requirements:** `ai_governance:read`, `ai_governance:write`, `ai_governance:assess`.
-- **Proposed UX Improvements:**
-  - Harmonize MAS FEAT principles directly into ISO 42001 assessments, avoiding duplicate reviews for financial institutions using AI.
-  - Interactive Model Risk Tier Badge: Automatically tags systems as *Minimal Risk*, *Specific Transparency Risk*, *High Risk*, or *Unacceptable Risk*.
-
----
-
-### Destination 8: Monitoring (`/monitoring`)
-- **Business Purpose:** Centralize all automated 24/7 technical surveillance: Continuous Control Monitoring (CCM), configuration drift detection, telemetry streams, and Zero Trust Network Access (ZTNA) policy governance.
-- **Target Personas:** SecOps, IT Admins, CISO, Network Security Engineers.
-- **Primary Screens:**
-  1. Continuous Control Monitoring (CCM) (`/monitoring/ccm`) – Automated test results from cloud providers, identity stores, and CI/CD pipelines.
-  2. Drift Detection & Remediation (`/monitoring/drift`) – Real-time detection of configuration slippage with 1-click remediation workflows.
-  3. ZTNA Access & Policy Intelligence (`/monitoring/ztna`) – Multi-provider zero-trust status, continuous access evaluations, session health, and emergency disconnects.
-  4. External Attack Surface & BrandGuard (`/monitoring/threat-intel`) – EASM asset discovery, visual logo brand abuse monitoring, and dark web credential alerts.
-- **Secondary Navigation (Sub-Tabs):**
-  - `CCM Dashboard` | `Configuration Drift` | `ZTNA Governance` | `Attack Surface & Telemetry` | `Alerts & Incidents`
-- **Existing Components Mapped:**
-  - `src/components/monitoring/LiveMonitoringWorkspace.tsx`
-  - `src/components/compliance/ControlDriftWorkspace.tsx`
-  - `src/components/ztna/ZtnaCommandCenter.tsx`
-  - `src/components/modules/BrandGuardModule.tsx`
-  - `src/components/workspaces/SkandaIntelligenceWorkspace.tsx`
-- **Existing API Routes:**
-  - `GET /api/v1/compliance/continuous/engine/status`, `POST /api/v1/compliance/continuous/engine/poll-now`
-  - `GET /api/v1/compliance/monitoring/drift`, `POST /api/v1/compliance/monitoring/drift/:driftId/remediate`
-  - `GET /api/v1/ztna/overview`, `POST /api/v1/ztna/evaluate`, `POST /api/v1/ztna/sessions/emergency-disconnect`
-  - `GET /api/v1/logo-monitoring/overview`
-- **Database Dependencies:** `telemetry_streams`, `control_drift_events`, `ztna_providers`, `ztna_sessions`, `ztna_policies`, `brand_assets`.
-- **Permission Requirements:** `monitoring:read`, `monitoring:remediate`, `ztna:admin`, `telemetry:view`.
-- **Proposed UX Improvements:**
-  - Adaptive polling with tab-visibility awareness to eliminate unnecessary background network requests.
-  - Strict human-in-the-loop confirmation modal before executing any automated ZTNA session termination or drift remediation script.
-
----
-
-### Destination 9: Reports (`/reports`)
-- **Business Purpose:** Provide executive intelligence, board-ready presentation decks, customer security questionnaires, and an external Trust Center.
-- **Target Personas:** CISO, Board of Directors, Sales Operations, Enterprise Buyers.
-- **Primary Screens:**
-  1. Executive & Board Decks (`/reports/executive`) – CISO 1-page summary, Board Risk Committee (BRC) slide decks, compliance maturity scorecards.
-  2. Security Questionnaire Intelligence (`/reports/questionnaires`) – AI-assisted import, automatic parsing, and auto-answering of vendor security questionnaires using the verified Org Fact Bank.
-  3. Customer Trust Center (`/reports/trust-center`) – Public/NDA-gated compliance portal displaying real-time security posture, downloadable SOC 2/ISO certificates, and sub-processor lists.
-- **Secondary Navigation (Sub-Tabs):**
-  - `Executive Summaries` | `Board Risk Decks` | `Maturity Scorecards` | `Security Questionnaires` | `Customer Trust Center`
-- **Existing Components Mapped:**
-  - `src/components/reports/CISOExecutiveOnePager.tsx`
-  - `src/components/reports/MASBoardRiskCommitteeDeck.tsx`
-  - `src/components/reports/ComplianceMaturityScorecard.tsx`
-  - `src/components/modules/SecurityQuestionnaireWorkspace.tsx`
-  - `src/components/trust/CustomerTrustCenterWorkspace.tsx`
-- **Existing API Routes:**
-  - `GET /api/v1/dashboard/executive-metrics`
-  - `GET /api/v1/questionnaires`, `POST /api/v1/questionnaires/import`
-  - `GET /api/v1/questionnaires/org-facts`
-  - `GET /api/v1/trust/posture-metrics`, `POST /api/v1/trust/nda-request`
-- **Database Dependencies:** `tenant_frameworks`, `enterprise_risks`, `questionnaires`, `questionnaire_questions`, `org_facts`, `trust_center_metrics`.
-- **Permission Requirements:** `reports:read`, `reports:export`, `questionnaires:manage`, `trust_center:admin`.
-- **Proposed UX Improvements:**
-  - One-click native PDF generation with clean corporate pagination for Board Decks and Executive Summaries.
-  - Automated question-answer matching from verified control descriptions, with confidence percentages and human reviewer confirmation.
-
----
-
-### Destination 10: Administration (`/admin`)
-- **Business Purpose:** Control platform tenancy, user access (RBAC/ABAC), enterprise SSO/SCIM integration, WORM cryptographic audit logs, regional localization, and subscription billing.
-- **Target Personas:** Organization Administrators, IT Security Admins, Billing Managers, Super Admins.
-- **Primary Screens:**
-  1. Users, Teams & RBAC (`/admin/users`) – User invitations, department groupings, role assignment (11 system roles), and granular permission overrides.
-  2. Identity & Access (SSO / SCIM) (`/admin/identity`) – SAML 2.0 / OIDC IdP configuration, SCIM 2.0 provisioning tokens, and session timeout policies.
-  3. Immutable WORM Audit Trail (`/admin/audit-trail`) – Searchable, cryptographically signed ledger of all administrative and data-modification actions.
-  4. Localization & Regional Settings (`/admin/localization`) – Language selection (English, Japanese, German, French, Spanish, Arabic), date/time formats, regional compliance notices.
-  5. Subscription & Entitlements (`/admin/subscription`) – Plan tiers, active framework licenses, user seat allocations, storage limits, and Stripe invoice billing.
-- **Secondary Navigation (Sub-Tabs):**
-  - `Users & Access (RBAC)` | `SSO & SCIM` | `WORM Audit Trail` | `Regional & Languages` | `Plans & Billing` | `Platform Ops (Super Admin)`
-- **Existing Components Mapped:**
-  - `src/components/modules/SettingsUsersModule.tsx`
-  - `src/components/modules/AuditTrailModule.tsx`
-  - `src/components/modules/TranslationAdminWorkspace.tsx`
-  - `src/components/modules/EnterpriseSaaSHub.tsx`
-  - `src/components/modules/SuperAdminPortfolio.tsx`
-  - `src/components/admin/PlatformOperationsCommandCentre.tsx`
-- **Existing API Routes:**
-  - `GET /api/v1/admin/users`, `PATCH /api/v1/admin/users/:id/role`
-  - `POST /scim/v2/Users`, `GET /scim/v2/Users`
-  - `GET /api/v1/api/v1/audit-trail`, `GET /api/v1/canonical/audit/integrity`
-  - `GET /api/v1/billing/entitlements`, `POST /api/v1/billing/webhook`
-  - `GET /api/v1/api/v1/tenants`
-- **Database Dependencies:** `users`, `roles`, `permissions`, `role_permissions`, `audit_ledger`, `scim_tokens`, `subscription_plans`, `tenant_subscriptions`.
-- **Permission Requirements:** `admin:users`, `admin:security`, `admin:audit`, `admin:billing`, `admin:super`.
-- **Proposed UX Improvements:**
-  - Role editing simulation: Allows administrators to "View as Role" (e.g. Employee, Auditor) to verify permission scoping prior to granting access.
-  - Virtualized list rendering for the WORM audit trail to handle tens of thousands of log records smoothly without browser DOM throttling.
-
----
-
-## 3. Legacy Routing & Canonical Route Registry Architecture
-
-### 3.1 Route Normalization Design
-To eliminate the 375 case statements in `src/App.tsx` while guaranteeing that no bookmark, deep link, or integration URL is broken, SKANDA 2.0 implements a **Canonical Route Registry**.
-
-```mermaid
-flowchart LR
-    URL[Inbound URL / Navigation Event] --> Matcher{Canonical Route?}
-    Matcher -- Yes --> Mount[Mount Canonical Destination & Subview]
-    Matcher -- No --> Lookup[Query Legacy Route Registry Table]
-    Lookup -- Found --> Norm[Normalize Path & Extract Query Params]
-    Norm --> Replace[Silent pushState URL Update]
-    Replace --> Mount
-    Lookup -- Not Found --> 404[Display Contextual 404 with Smart Search]
-```
-
-### 3.2 Canonical Route Registry Implementation Contract
-A centralized TypeScript module (`src/routing/routeRegistry.ts`) defines the exact mapping:
-
-```typescript
-export interface CanonicalRouteTarget {
-  destination: 'home' | 'compliance' | 'organisation' | 'risks-controls' | 'evidence' | 'audits' | 'ai-governance' | 'monitoring' | 'reports' | 'admin';
-  subview?: string;
-  defaultParams?: Record<string, string>;
-  deprecated?: boolean;
-}
-
-export const LEGACY_ROUTE_MAP: Record<string, CanonicalRouteTarget> = {
-  // --- Home Aliases ---
-  'command_center': { destination: 'home', subview: 'cockpit' },
-  'dashboard': { destination: 'home', subview: 'cockpit' },
-  'dashboards': { destination: 'home', subview: 'cockpit' },
-  'executive_view': { destination: 'home', subview: 'cockpit' },
-  'my_work': { destination: 'home', subview: 'action-queue' },
-  'my_tasks': { destination: 'home', subview: 'action-queue' },
-  'tasks': { destination: 'home', subview: 'action-queue' },
-  'priority_actions': { destination: 'home', subview: 'action-queue' },
-  'action_items': { destination: 'home', subview: 'action-queue' },
-
-  // --- My Compliance Aliases ---
-  'compliance': { destination: 'compliance', subview: 'frameworks' },
-  'frameworks': { destination: 'compliance', subview: 'frameworks' },
-  'framework_factory': { destination: 'compliance', subview: 'frameworks' },
-  'framework_registry': { destination: 'compliance', subview: 'frameworks' },
-  'iso27001': { destination: 'compliance', subview: 'roadmap', defaultParams: { framework: 'iso27001' } },
-  'iso27001_dashboard': { destination: 'compliance', subview: 'roadmap', defaultParams: { framework: 'iso27001' } },
-  'iso27001_clauses': { destination: 'compliance', subview: 'clauses', defaultParams: { framework: 'iso27001' } },
-  'implementation_journey': { destination: 'compliance', subview: 'roadmap' },
-  'gap_assessment': { destination: 'compliance', subview: 'gaps' },
-  'dpdp_act': { destination: 'compliance', subview: 'frameworks', defaultParams: { framework: 'dpdp' } },
-  'dpdp_compliance': { destination: 'compliance', subview: 'frameworks', defaultParams: { framework: 'dpdp' } },
-  'mas_trm': { destination: 'compliance', subview: 'frameworks', defaultParams: { framework: 'mas_trm' } },
-
-  // --- Organisation Aliases ---
-  'org_scope': { destination: 'organisation', subview: 'scope' },
-  'scope': { destination: 'organisation', subview: 'scope' },
-  'departments': { destination: 'organisation', subview: 'structure' },
-  'processes': { destination: 'organisation', subview: 'structure' },
-  'stakeholder_obligations': { destination: 'organisation', subview: 'stakeholders' },
-  'clause4_2_obligations': { destination: 'organisation', subview: 'stakeholders' },
-  'assets': { destination: 'organisation', subview: 'assets' },
-  'mas_critical_systems': { destination: 'organisation', subview: 'assets', defaultParams: { filter: 'critical' } },
-  'vendors': { destination: 'organisation', subview: 'vendors' },
-  'vendor_risk': { destination: 'organisation', subview: 'vendors' },
-  'policies': { destination: 'organisation', subview: 'policies' },
-  'document_repository': { destination: 'organisation', subview: 'policies' },
-  'policy_generator': { destination: 'organisation', subview: 'policies', defaultParams: { action: 'draft' } },
-  'mas_policy_generator': { destination: 'organisation', subview: 'policies', defaultParams: { action: 'draft', standard: 'mas' } },
-  'automated_policy_generator': { destination: 'organisation', subview: 'policies', defaultParams: { action: 'draft' } },
-  'onboarding_wizard': { destination: 'organisation', subview: 'scope', defaultParams: { wizard: 'true' } },
-  'enterprise_onboarding': { destination: 'organisation', subview: 'scope', defaultParams: { wizard: 'true' } },
-  'meeting_scheduler': { destination: 'organisation', subview: 'structure', defaultParams: { tab: 'meetings' } },
-
-  // --- Risks & Controls Aliases ---
-  'risk': { destination: 'risks-controls', subview: 'risks' },
-  'risk_assessment': { destination: 'risks-controls', subview: 'risks' },
-  'risk_register': { destination: 'risks-controls', subview: 'risks' },
-  'risk_map': { destination: 'risks-controls', subview: 'risks', defaultParams: { view: 'matrix' } },
-  'configurable_risk_matrix': { destination: 'risks-controls', subview: 'risks', defaultParams: { view: 'matrix' } },
-  'risk_matrix_5x5': { destination: 'risks-controls', subview: 'risks', defaultParams: { view: 'matrix' } },
-  'risk_treatment': { destination: 'risks-controls', subview: 'risks', defaultParams: { tab: 'treatment' } },
-  'risk_treatment_simulator': { destination: 'risks-controls', subview: 'risks', defaultParams: { tab: 'simulator' } },
-  'risk_waivers': { destination: 'risks-controls', subview: 'exceptions' },
-  'exceptions': { destination: 'risks-controls', subview: 'exceptions' },
-  'security_exceptions': { destination: 'risks-controls', subview: 'exceptions' },
-  'controls': { destination: 'risks-controls', subview: 'controls' },
-  'control_library': { destination: 'risks-controls', subview: 'controls' },
-  'controls_evidence': { destination: 'risks-controls', subview: 'controls' },
-  'control_testing': { destination: 'risks-controls', subview: 'testing' },
-  'control_tests': { destination: 'risks-controls', subview: 'testing' },
-  'statement_of_applicability': { destination: 'risks-controls', subview: 'soa' },
-  'soa': { destination: 'risks-controls', subview: 'soa' },
-  'soa_matrix': { destination: 'risks-controls', subview: 'soa' },
-  'crosswalk': { destination: 'risks-controls', subview: 'crosswalk' },
-  'mapping_explorer': { destination: 'risks-controls', subview: 'crosswalk' },
-  'harmonization_matrix': { destination: 'risks-controls', subview: 'crosswalk' },
-
-  // --- Evidence Aliases ---
-  'evidence': { destination: 'evidence', subview: 'repository' },
-  'evidence_centre': { destination: 'evidence', subview: 'repository' },
-  'smart_evidence': { destination: 'evidence', subview: 'repository' },
-  'smart_evidence_hub': { destination: 'evidence', subview: 'repository' },
-  'evidence_upload': { destination: 'evidence', subview: 'upload' },
-  'evidence_due': { destination: 'evidence', subview: 'pending' },
-  'my_evidence': { destination: 'evidence', subview: 'pending' },
-  'evidence_checklist': { destination: 'evidence', subview: 'repository' },
-
-  // --- Audits Aliases ---
-  'audit': { destination: 'audits', subview: 'programmes' },
-  'audit_assurance': { destination: 'audits', subview: 'programmes' },
-  'internal_audit': { destination: 'audits', subview: 'programmes', defaultParams: { type: 'internal' } },
-  'external_audit': { destination: 'audits', subview: 'programmes', defaultParams: { type: 'external' } },
-  'auditor_portal': { destination: 'audits', subview: 'clean-room' },
-  'auditor_inspection': { destination: 'audits', subview: 'clean-room' },
-  'auditor_clean_room': { destination: 'audits', subview: 'clean-room' },
-  'findings': { destination: 'audits', subview: 'findings' },
-  'findings_capa': { destination: 'audits', subview: 'findings' },
-  'non_conformity': { destination: 'audits', subview: 'findings' },
-  'remediation': { destination: 'audits', subview: 'capa' },
-  'remediation_desk': { destination: 'audits', subview: 'capa' },
-  'stage_gates': { destination: 'audits', subview: 'clean-room', defaultParams: { tab: 'stage-gates' } },
-  'sampling': { destination: 'audits', subview: 'sampling' },
-  'audit_sampling_calculator': { destination: 'audits', subview: 'sampling' },
-  'management_review': { destination: 'audits', subview: 'management-review' },
-
-  // --- AI Governance Aliases ---
-  'iso42001': { destination: 'ai-governance', subview: 'scoping' },
-  'iso42001_dashboard': { destination: 'ai-governance', subview: 'scoping' },
-  'iso42001_workbench': { destination: 'ai-governance', subview: 'soa' },
-  'iso42001_scoping': { destination: 'ai-governance', subview: 'scoping' },
-  'iso42001_soa': { destination: 'ai-governance', subview: 'soa' },
-  'iso42001_soa_generator': { destination: 'ai-governance', subview: 'soa' },
-  'feat_genai_sentinel': { destination: 'ai-governance', subview: 'systems', defaultParams: { filter: 'feat' } },
-
-  // --- Monitoring Aliases ---
-  'live_monitoring': { destination: 'monitoring', subview: 'ccm' },
-  'continuous_monitoring': { destination: 'monitoring', subview: 'ccm' },
-  'continuous_compliance': { destination: 'monitoring', subview: 'ccm' },
-  'control_drift': { destination: 'monitoring', subview: 'drift' },
-  'drift': { destination: 'monitoring', subview: 'drift' },
-  'ztna': { destination: 'monitoring', subview: 'ztna' },
-  'ztna_overview': { destination: 'monitoring', subview: 'ztna' },
-  'ztna_policy_engine': { destination: 'monitoring', subview: 'ztna', defaultParams: { tab: 'policies' } },
-  'ztna_sessions': { destination: 'monitoring', subview: 'ztna', defaultParams: { tab: 'sessions' } },
-  'attack_surface': { destination: 'monitoring', subview: 'threat-intel', defaultParams: { tab: 'easm' } },
-  'brandguard': { destination: 'monitoring', subview: 'threat-intel', defaultParams: { tab: 'brandguard' } },
-  'logo_monitoring': { destination: 'monitoring', subview: 'threat-intel', defaultParams: { tab: 'brandguard' } },
-  'telemetry': { destination: 'monitoring', subview: 'threat-intel', defaultParams: { tab: 'telemetry' } },
-
-  // --- Reports Aliases ---
-  'reports_insights': { destination: 'reports', subview: 'executive' },
-  'reports_intelligence': { destination: 'reports', subview: 'executive' },
-  'ciso_summary': { destination: 'reports', subview: 'executive', defaultParams: { view: 'ciso-one-pager' } },
-  'ciso_executive_summary': { destination: 'reports', subview: 'executive', defaultParams: { view: 'ciso-one-pager' } },
-  'board_deck': { destination: 'reports', subview: 'executive', defaultParams: { view: 'board-deck' } },
-  'security_questionnaire': { destination: 'reports', subview: 'questionnaires' },
-  'security_questionnaires': { destination: 'reports', subview: 'questionnaires' },
-  'trust_center': { destination: 'reports', subview: 'trust-center' },
-  'trust': { destination: 'reports', subview: 'trust-center' },
-  'customer_trust_center': { destination: 'reports', subview: 'trust-center' },
-
-  // --- Administration Aliases ---
-  'settings': { destination: 'admin', subview: 'users' },
-  'settings_users': { destination: 'admin', subview: 'users' },
-  'user_management': { destination: 'admin', subview: 'users' },
-  'sso_scim': { destination: 'admin', subview: 'identity' },
-  'audit_trail': { destination: 'admin', subview: 'audit-trail' },
-  'localization': { destination: 'admin', subview: 'localization' },
-  'subscription': { destination: 'admin', subview: 'subscription' },
-  'saas_hub': { destination: 'admin', subview: 'subscription' },
-  'billing': { destination: 'admin', subview: 'subscription' },
-  'super_admin': { destination: 'admin', subview: 'super-admin' },
-  'platform_operations': { destination: 'admin', subview: 'super-admin', defaultParams: { tab: 'ops' } },
-  'cs_command_centre': { destination: 'admin', subview: 'super-admin', defaultParams: { tab: 'customer-success' } }
-};
-```
-
----
-
-## 4. Deprecated Routes & Planned Sunset Strategy
-
-The following legacy routes represent obsolete prototype concepts that are safely subsumed by canonical destinations:
-
-| Obsolete Route Key | Historical Function | Canonical Replacement in SKANDA 2.0 | Sunset Phase |
-|:---|:---|:---|:---|
-| `compliance_heatmap` | Standalone SVG compliance grid | Integrated into `/compliance/roadmap` & `/reports/executive` | Phase 2 |
-| `heatmap` | Ambiguous generic heatmap alias | Explicitly resolved to `/risks-controls/risks?view=matrix` | Phase 2 |
-| `mas_flow_dashboard` | MAS-specific duplicate dashboard | Integrated into `/compliance/frameworks?framework=mas_trm` | Phase 3 |
-| `dpdp_academy` | Static placeholder training cards | Integrated into `/compliance/frameworks?framework=dpdp` | Phase 3 |
-| `pqc_crypto_migration` | Standalone quantum crypto card | Contextually accessible in `/risks-controls/controls?filter=pqc` | Phase 4 |
-| `threat_risk` | Ambiguous ZTNA/Risk alias | Split: ZTNA events to `/monitoring/ztna`, Risk to `/risks-controls/risks` | Phase 2 |
-| `auditor_3lod` | Isolated Three Lines of Defence page | Integrated into `/audits/programmes?tab=governance` | Phase 3 |
-
----
-
-## 5. Architectural Quality Attributes & Compliance
-
-- **Zero Link Rot:** Every legacy route key continues to mount its exact functional component under the appropriate canonical destination.
-- **Deep-Link State Preservation:** Query parameters (e.g. `?code=A.5.1&tenant=org_01`) are preserved and fed directly into the canonical component props.
-- **Accessibility & ARIA Navigation:** The 10 canonical sidebar items implement standard WAI-ARIA `aria-current="page"`, `role="navigation"`, and keyboard arrow navigation (`Tab`, `ArrowDown`, `ArrowUp`, `Enter`).
-- **Clean Architecture Boundary:** Navigation is purely a presentation layer concern; the canonical route registry does not execute business logic or bypass server-side authorization checks.
+| # | Legacy route key (`activeModule`) | Current component | New location | Mode | Change |
+|---|---|---|---|---|---|
+| 1 | `account_portal` | `RiskWorkspace` | Administration › Support & service | A/B/C | regroup |
+| 2 | `accreditation_registry` | `GlobalAccreditationRegistryModule` | Administration › Platform operations (SKANDA staff only) | Platform role only | keep |
+| 3 | `acknowledgement_hub` | `CustomerSuccessCommandCentre` | Home › My work | A/B/C | regroup |
+| 4 | `acknowledgments` | `CanonicalMyWorkWorkspace` | Home › My work | A/B/C | regroup |
+| 5 | `action_items` | `CanonicalMyWorkWorkspace` | Home › My work | A/B/C | regroup |
+| 6 | `action_queue` | `CustomerSuccessCommandCentre` | Administration | A/B/C (role-gated) | regroup |
+| 7 | `administration_integrations` | `IntegrationsWorkspace` | Monitoring | B/C | regroup |
+| 8 | `ai_advisor` | `SkandaIntelligenceWorkspace` | Global › Copilot panel (contextual) | A/B/C | enhance |
+| 9 | `ai_copilot` | `SkandaIntelligenceWorkspace` | Global › Copilot panel (contextual) | A/B/C | enhance |
+| 10 | `ai_insights` | `SkandaIntelligenceWorkspace` | AI Governance › AI insights | B/C | regroup |
+| 11 | `ai_policy_generator` | `AIPolicyGeneratorModule` | Risks & Controls › Policies & documents (AI drafting) | A/B/C | regroup |
+| 12 | `ai_support_copilot` | `RiskWorkspace` | Global › Copilot panel (contextual) | A/B/C | enhance |
+| 13 | `analytics` | `ReportsIntelligenceWorkspace` | Reports | A/B/C | regroup |
+| 14 | `api_keys` | `CustomerSuccessCommandCentre` | Administration | A/B/C (role-gated) | regroup |
+| 15 | `approval_queue` | `CustomerSuccessCommandCentre` | Administration | A/B/C (role-gated) | regroup |
+| 16 | `approvals_queue` | `PlatformSettingsWorkspace` | Administration | A/B/C (role-gated) | regroup |
+| 17 | `assets` | `ThirdPartyAssetsWorkspace` | Organisation › Assets & data | A/B/C | regroup |
+| 18 | `assets_third_parties` | `ThirdPartyAssetsWorkspace` | Organisation › Assets & data | A/B/C | regroup |
+| 19 | `attack_surface` | `SkandaIntelligenceWorkspace` | Monitoring › External threat intelligence (add-on) | B/C | keep |
+| 20 | `audit` | `AuditAssuranceWorkspace` | Audits | A/B/C | regroup |
+| 21 | `audit_assurance` | `AuditAssuranceWorkspace` | Audits | A/B/C | regroup |
+| 22 | `audit_center` | `AuditAssuranceWorkspace` | Audits | A/B/C | regroup |
+| 23 | `audit_centre` | `AuditAssuranceWorkspace` | Audits | A/B/C | regroup |
+| 24 | `audit_readiness` | `AuditAssuranceWorkspace` | Audits › Certification readiness | B/C | enhance |
+| 25 | `audit_reporting` | `AuditAssuranceWorkspace` | Audits | A/B/C | regroup |
+| 26 | `audit_sampling_calculator` | `AuditAssuranceWorkspace` | Audits | A/B/C | regroup |
+| 27 | `audit_trail` | `PlatformSettingsWorkspace` | Audits | A/B/C | regroup |
+| 28 | `auditor_3lod` | `AuditAssuranceWorkspace` | Audits | A/B/C | regroup |
+| 29 | `auditor_3lod_portal` | `AuditAssuranceWorkspace` | Audits | A/B/C | regroup |
+| 30 | `auditor_clean_room` | `AuditorCleanRoom` | Audits | A/B/C | regroup |
+| 31 | `auditor_governance_pack` | `CustomerSuccessCommandCentre` | Audits | A/B/C | regroup |
+| 32 | `auditor_inspection` | `AuditAssuranceWorkspace` | Audits | A/B/C | regroup |
+| 33 | `auditor_portal` | `AuditAssuranceWorkspace` | Audits | A/B/C | regroup |
+| 34 | `automated_policy_generator` | `GovernanceWorkspace` | Risks & Controls › Policies & documents | A/B/C | regroup |
+| 35 | `bcp_dr_simulator` | `SkandaIntelligenceWorkspace` | Monitoring › Incidents & resilience | B/C | regroup |
+| 36 | `billing` | `CustomerSuccessCommandCentre` | Administration › Subscription & billing | A/B/C (role-gated) | regroup |
+| 37 | `billing_invoices` | `CustomerSuccessCommandCentre` | Administration › Subscription & billing | A/B/C (role-gated) | regroup |
+| 38 | `board_deck` | `ReportsIntelligenceWorkspace` | Reports | A/B/C | regroup |
+| 39 | `board_risk_appetite` | `RiskWorkspace` | Risks & Controls › Risks | A/B/C | regroup |
+| 40 | `board_risk_committee_deck` | `ReportsIntelligenceWorkspace` | Reports | A/B/C | regroup |
+| 41 | `brand_abuse` | `SkandaIntelligenceWorkspace` | Monitoring › External threat intelligence (add-on) | B/C | keep |
+| 42 | `brand_protection` | `SkandaIntelligenceWorkspace` | Monitoring › External threat intelligence (add-on) | B/C | keep |
+| 43 | `brandguard` | `SkandaIntelligenceWorkspace` | Monitoring › External threat intelligence (add-on) | B/C | keep |
+| 44 | `brandguard_dashboard` | `SkandaIntelligenceWorkspace` | Monitoring › External threat intelligence (add-on) | B/C | keep |
+| 45 | `branding` | `CustomerSuccessCommandCentre` | Monitoring › External threat intelligence (add-on) | B/C | keep |
+| 46 | `brc_deck` | `ReportsIntelligenceWorkspace` | Reports | A/B/C | regroup |
+| 47 | `brc_ras_dashboard` | `RiskWorkspace` | Risks & Controls › Risks | A/B/C | regroup |
+| 48 | `business_discovery` | `GovernanceWorkspace` | Organisation › Discovery | A/B/C | enhance |
+| 49 | `business_discovery_wizard` | `EnterpriseOnboardingWizard` | Organisation › Discovery | A/B/C | enhance |
+| 50 | `capa` | `AuditAssuranceWorkspace` | Audits | A/B/C | regroup |
+| 51 | `capa_queue` | `CanonicalMyWorkWorkspace` | Home › My work | A/B/C | regroup |
+| 52 | `cis_downtime_ledger` | `ThirdPartyAssetsWorkspace` | Organisation › Assets & data | A/B/C | regroup |
+| 53 | `ciso_executive_summary` | `ReportsIntelligenceWorkspace` | Reports | A/B/C | regroup |
+| 54 | `ciso_next_best_action` | `CustomerSuccessCommandCentre` | Home › Executive view / Next best action | A/B/C | regroup |
+| 55 | `ciso_one_pager` | `ReportsIntelligenceWorkspace` | Reports | A/B/C | regroup |
+| 56 | `ciso_summary` | `ReportsIntelligenceWorkspace` | Reports | A/B/C | regroup |
+| 57 | `clause4_2_obligations` | `GovernanceWorkspace` | Organisation › Scope, context & departments | A/B/C | regroup |
+| 58 | `command_center` | `CommandCenterDashboard` | Home | A/B/C | enhance |
+| 59 | `compliance` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 60 | `compliance_gap_visualization` | `ComplianceWorkspace` | My Compliance › Gap assessment | A/B/C | regroup |
+| 61 | `compliance_heatmap` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 62 | `compliance_matrix` | `ComplianceWorkspace` | My Compliance › Unified control mapping | B/C | regroup |
+| 63 | `compliance_maturity_scorecard` | `ReportsIntelligenceWorkspace` | Reports | A/B/C | regroup |
+| 64 | `compliance_profile` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 65 | `compliance_program_cockpit` | `ComplianceProgramCockpit` | My Compliance › Programmes overview | B/C | regroup |
+| 66 | `compliance_programs` | `ComplianceProgramCockpit` | My Compliance › Programmes overview | B/C | regroup |
+| 67 | `configurable_risk_matrix` | `ConfigurableRiskMatrix` | Risks & Controls › Risks › Methodology | B/C | regroup |
+| 68 | `continuous_compliance` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 69 | `continuous_evidence` | `ContinuousEvidenceWorkspace` | Evidence | A/B/C | regroup |
+| 70 | `continuous_monitoring` | `LiveMonitoringWorkspace` | Monitoring | B/C | regroup |
+| 71 | `continuous_remediation` | `AuditAssuranceWorkspace` | Audits | A/B/C | regroup |
+| 72 | `contract_governance` | `RiskWorkspace` | Organisation › Third parties (TPRM) | B/C | regroup |
+| 73 | `contracts` | `RiskWorkspace` | Organisation › Third parties (TPRM) | B/C | regroup |
+| 74 | `control_drift` | `ControlDriftWorkspace` | Risks & Controls › Controls | A/B/C | regroup |
+| 75 | `control_library` | `ControlsEvidenceWorkspace` | Risks & Controls › Controls | A/B/C | regroup |
+| 76 | `control_lineage_graph` | `ControlsEvidenceWorkspace` | Risks & Controls › Controls | A/B/C | regroup |
+| 77 | `control_testing` | `ControlTestingWorkspace` | Risks & Controls › Controls | A/B/C | regroup |
+| 78 | `control_tests` | `ControlTestingWorkspace` | Risks & Controls › Controls › Effectiveness testing | B/C | regroup |
+| 79 | `control_traceability` | `ControlsEvidenceWorkspace` | Risks & Controls › Controls | A/B/C | regroup |
+| 80 | `controls` | `ControlsEvidenceWorkspace` | Risks & Controls › Controls | A/B/C | regroup |
+| 81 | `controls_drift` | `ControlDriftWorkspace` | Risks & Controls › Controls | A/B/C | regroup |
+| 82 | `controls_evidence` | `ControlsEvidenceWorkspace` | Risks & Controls › Controls | A/B/C | regroup |
+| 83 | `credential_leaks` | `SkandaIntelligenceWorkspace` | Monitoring › External threat intelligence (add-on) | B/C | keep |
+| 84 | `cross_framework_crosswalk` | `ComplianceWorkspace` | My Compliance › Unified control mapping | B/C | regroup |
+| 85 | `cross_regulatory_crosswalk` | `ComplianceWorkspace` | My Compliance › Unified control mapping | B/C | regroup |
+| 86 | `crosswalk` | `ComplianceWorkspace` | My Compliance › Unified control mapping | B/C | regroup |
+| 87 | `crosswalk_explorer` | `MappingExplorer` | My Compliance › Unified control mapping | B/C | regroup |
+| 88 | `cs_command_centre` | `CustomerSuccessCommandCentre` | Administration › Platform operations (SKANDA staff only) | Platform role only | keep |
+| 89 | `customer_account` | `RiskWorkspace` | Administration › Support & service | A/B/C | regroup |
+| 90 | `customer_admin` | `CustomerSuccessCommandCentre` | Administration › Platform operations (SKANDA staff only) | Platform role only | keep |
+| 91 | `customer_assurance` | `SecurityQuestionnaireWorkspace` | Reports › Customer assurance | B/C | regroup |
+| 92 | `customer_success` | `CustomerSuccessCommandCentre` | Administration › Platform operations (SKANDA staff only) | Platform role only | keep |
+| 93 | `customer_success_command_centre` | `CustomerSuccessCommandCentre` | Administration › Platform operations (SKANDA staff only) | Platform role only | keep |
+| 94 | `customer_support` | `RiskWorkspace` | Administration › Support & service | A/B/C | regroup |
+| 95 | `customer_trust_center` | `CustomerTrustCenterWorkspace` | Reports › Customer assurance | B/C | regroup |
+| 96 | `cyber_crisis_war_room` | `SkandaIntelligenceWorkspace` | Monitoring › Incidents & resilience | B/C | regroup |
+| 97 | `cyber_war_room` | `SkandaIntelligenceWorkspace` | Monitoring › Incidents & resilience | B/C | regroup |
+| 98 | `dark_web` | `SkandaIntelligenceWorkspace` | Monitoring › External threat intelligence (add-on) | B/C | keep |
+| 99 | `dark_web_monitoring` | `SkandaIntelligenceWorkspace` | Monitoring › External threat intelligence (add-on) | B/C | keep |
+| 100 | `dashboard` | `CommandCenterDashboard` | Home | A/B/C | enhance |
+| 101 | `dashboards` | `CommandCenterDashboard` | Home | A/B/C | enhance |
+| 102 | `data_info` | `ThirdPartyAssetsWorkspace` | Organisation › Assets & data | A/B/C | regroup |
+| 103 | `data_information` | `ThirdPartyAssetsWorkspace` | Organisation › Assets & data | A/B/C | regroup |
+| 104 | `data_privacy` | `ThirdPartyAssetsWorkspace` | Organisation › Assets & data | A/B/C | regroup |
+| 105 | `data_residency` | `CustomerSuccessCommandCentre` | Administration | A/B/C (role-gated) | regroup |
+| 106 | `data_sources` | `PlatformSettingsWorkspace` | Monitoring | B/C | regroup |
+| 107 | `department_audit_checklists` | `AuditAssuranceWorkspace` | Audits | A/B/C | regroup |
+| 108 | `department_surveys` | `ComplianceWorkspace` | Organisation › Discovery | A/B/C | enhance |
+| 109 | `departmental_audit_checklists` | `AuditAssuranceWorkspace` | Audits | A/B/C | regroup |
+| 110 | `departments` | `GovernanceWorkspace` | Organisation › Scope, context & departments | A/B/C | regroup |
+| 111 | `dept_checklists` | `AuditAssuranceWorkspace` | Audits | A/B/C | regroup |
+| 112 | `deviations` | `ExceptionManagementWorkspace` | Monitoring | B/C | regroup |
+| 113 | `discovery` | `GovernanceWorkspace` | Organisation › Discovery | A/B/C | enhance |
+| 114 | `discovery_questionnaire` | `ComplianceWorkspace` | Organisation › Discovery | A/B/C | enhance |
+| 115 | `discovery_workplan` | `CustomerSuccessCommandCentre` | My Compliance › Roadmap | A/B/C | enhance |
+| 116 | `discovery_workshop` | `CustomerSuccessCommandCentre` | Organisation › Discovery | A/B/C | enhance |
+| 117 | `document_governance` | `CustomerSuccessCommandCentre` | Risks & Controls › Policies & documents | A/B/C | regroup |
+| 118 | `document_register` | `CustomerSuccessCommandCentre` | Risks & Controls › Policies & documents | A/B/C | regroup |
+| 119 | `document_repository` | `GovernanceWorkspace` | Risks & Controls › Policies & documents | A/B/C | regroup |
+| 120 | `documentation_studio` | `CustomerSuccessCommandCentre` | Risks & Controls › Policies & documents | A/B/C | regroup |
+| 121 | `dpdp` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 122 | `dpdp_academy` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 123 | `dpdp_act` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 124 | `dpdp_breach_playbook` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 125 | `dpdp_checklist` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 126 | `dpdp_children` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 127 | `dpdp_compliance` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 128 | `dpdp_consent_grievance` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 129 | `dpdp_cross_border` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 130 | `dpdp_data_flow` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 131 | `dpdp_dpia` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 132 | `dpdp_erasure` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 133 | `dpdp_processors` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 134 | `dpdp_retention` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 135 | `dpdp_training_gap` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 136 | `drift` | `ControlDriftWorkspace` | Monitoring | B/C | regroup |
+| 137 | `easm` | `SkandaIntelligenceWorkspace` | Monitoring › External threat intelligence (add-on) | B/C | keep |
+| 138 | `easm_takeover` | `SkandaIntelligenceWorkspace` | Monitoring › External threat intelligence (add-on) | B/C | keep |
+| 139 | `enterprise_onboarding` | `EnterpriseOnboardingWizard` | Onboarding (pre-navigation) | A/B/C | enhance |
+| 140 | `entity_graph` | `ControlsEvidenceWorkspace` | Organisation › Scope, context & departments | A/B/C | regroup |
+| 141 | `entity_lineage_graph` | `ControlsEvidenceWorkspace` | Organisation › Scope, context & departments | A/B/C | regroup |
+| 142 | `escalations` | `RiskWorkspace` | Administration › Support & service | A/B/C | regroup |
+| 143 | `evidence` | `ControlsEvidenceWorkspace` | Evidence | A/B/C | regroup |
+| 144 | `evidence_centre` | `ControlsEvidenceWorkspace` | Evidence | A/B/C | regroup |
+| 145 | `evidence_checklist` | `ControlsEvidenceWorkspace` | Evidence | A/B/C | regroup |
+| 146 | `evidence_due` | `CanonicalMyWorkWorkspace` | Home › My work | A/B/C | regroup |
+| 147 | `evidence_harvesting` | `ContinuousEvidenceWorkspace` | Monitoring | B/C | regroup |
+| 148 | `evidence_requirements` | `ControlsEvidenceWorkspace` | Evidence | A/B/C | regroup |
+| 149 | `evidence_upload` | `ControlsEvidenceWorkspace` | Evidence | A/B/C | regroup |
+| 150 | `exception_management` | `ExceptionManagementWorkspace` | Risks & Controls › Exceptions | B/C | regroup |
+| 151 | `exceptions` | `ExceptionManagementWorkspace` | Risks & Controls › Controls | A/B/C | regroup |
+| 152 | `executive_view` | `CommandCenterDashboard` | Home › Executive view / Next best action | A/B/C | regroup |
+| 153 | `external_audit` | `AuditAssuranceWorkspace` | Audits | A/B/C | regroup |
+| 154 | `feat_genai_sentinel` | `ComplianceWorkspace` | AI Governance | A/B/C | regroup |
+| 155 | `findings` | `AuditAssuranceWorkspace` | Audits | A/B/C | regroup |
+| 156 | `findings_capa` | `AuditAssuranceWorkspace` | Audits | A/B/C | regroup |
+| 157 | `framework_command_center` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 158 | `framework_compare` | `ComplianceWorkspace` | My Compliance › Unified control mapping | B/C | regroup |
+| 159 | `framework_factory` | `ComplianceWorkspace` | My Compliance › Framework library (advanced) | B/C | regroup |
+| 160 | `framework_graph` | `ComplianceWorkspace` | My Compliance › Unified control mapping | B/C | regroup |
+| 161 | `framework_ingestion` | `ComplianceWorkspace` | My Compliance › Framework library (advanced) | B/C | regroup |
+| 162 | `framework_marketplace` | `ComplianceWorkspace` | My Compliance › Framework library (advanced) | B/C | regroup |
+| 163 | `framework_migration` | `ComplianceWorkspace` | My Compliance › Framework library (advanced) | B/C | regroup |
+| 164 | `framework_registry` | `ComplianceWorkspace` | My Compliance › Framework library (advanced) | B/C | regroup |
+| 165 | `frameworks` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 166 | `gap_assessment` | `ComplianceWorkspace` | My Compliance › Gap assessment | A/B/C | regroup |
+| 167 | `gemini_policy` | `AIPolicyGeneratorModule` | Risks & Controls › Policies & documents (AI drafting) | A/B/C | regroup |
+| 168 | `global_accreditation` | `GlobalAccreditationRegistryModule` | Administration › Platform operations (SKANDA staff only) | Platform role only | keep |
+| 169 | `global_regulatory_news` | `ComplianceWorkspace` | My Compliance › Framework library (advanced) | B/C | regroup |
+| 170 | `governance` | `GovernanceWorkspace` | Organisation › Scope, context & departments | A/B/C | regroup |
+| 171 | `guided_implementation` | `GuidedImplementationEngine` | My Compliance › Roadmap › Guided activity workspace | A/B/C | enhance |
+| 172 | `guided_journey` | `GuidedImplementationEngine` | My Compliance › Roadmap › Guided activity workspace | A/B/C | enhance |
+| 173 | `harmonization_matrix` | `MappingExplorer` | My Compliance › Unified control mapping | B/C | regroup |
+| 174 | `heatmap` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 175 | `home` | `CommandCenterDashboard` | Home | A/B/C | enhance |
+| 176 | `immutable_evidence_manifest` | `AuditAssuranceWorkspace` | Evidence | A/B/C | regroup |
+| 177 | `implementation` | `ImplementationModule` | My Compliance › Frameworks (advanced views) | B/C | regroup |
+| 178 | `implementation_journey` | `ComplianceWorkspace` | My Compliance › Roadmap | A/B/C | enhance |
+| 179 | `implementation_plan` | `ComplianceWorkspace` | My Compliance › Roadmap | A/B/C | enhance |
+| 180 | `implementation_plans` | `CustomerSuccessCommandCentre` | My Compliance › Roadmap | A/B/C | enhance |
+| 181 | `incident_command` | `RiskWorkspace` | Monitoring › Incidents & resilience | B/C | regroup |
+| 182 | `incidents` | `RiskWorkspace` | Monitoring › Incidents & resilience | B/C | regroup |
+| 183 | `integrations` | `IntegrationsWorkspace` | Monitoring | B/C | regroup |
+| 184 | `intelligence_telemetry` | `TelemetryExplorerWorkspace` | Monitoring | B/C | regroup |
+| 185 | `internal_audit` | `AuditAssuranceWorkspace` | Audits | A/B/C | regroup |
+| 186 | `interview_scheduler` | `MeetingSchedulerModule` | Audits › Meetings & minutes | B/C | regroup |
+| 187 | `interview_workspace` | `CustomerSuccessCommandCentre` | Organisation › Discovery | A/B/C | enhance |
+| 188 | `iso19011_sampling` | `AuditAssuranceWorkspace` | Audits | A/B/C | regroup |
+| 189 | `iso27001` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 190 | `iso27001_clauses` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 191 | `iso27001_controls` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 192 | `iso27001_dashboard` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 193 | `iso27001_workbench` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 194 | `iso27701_pims` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 195 | `iso27701_soa` | `ComplianceWorkspace` | My Compliance › Statement of Applicability | A/B/C | enhance |
+| 196 | `iso27701_soa_workbench` | `ComplianceWorkspace` | My Compliance › Statement of Applicability | A/B/C | enhance |
+| 197 | `iso42001` | `ComplianceWorkspace` | AI Governance | A/B/C | regroup |
+| 198 | `iso42001_dashboard` | `ComplianceWorkspace` | AI Governance | A/B/C | regroup |
+| 199 | `iso42001_reporting` | `ComplianceWorkspace` | AI Governance | A/B/C | regroup |
+| 200 | `iso42001_scoping` | `ComplianceWorkspace` | AI Governance | A/B/C | regroup |
+| 201 | `iso42001_soa` | `ComplianceWorkspace` | AI Governance | A/B/C | regroup |
+| 202 | `iso42001_soa_generator` | `ComplianceWorkspace` | AI Governance | A/B/C | regroup |
+| 203 | `iso42001_workbench` | `ComplianceWorkspace` | AI Governance | A/B/C | regroup |
+| 204 | `iso_mas_improvements` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 205 | `knowledge_base` | `RiskWorkspace` | Administration › Support & service | A/B/C | regroup |
+| 206 | `lineage_graph` | `ControlsEvidenceWorkspace` | Risks & Controls › Controls | A/B/C | regroup |
+| 207 | `live_integrations` | `IntegrationsWorkspace` | Monitoring | B/C | regroup |
+| 208 | `live_monitoring` | `LiveMonitoringWorkspace` | Monitoring | B/C | regroup |
+| 209 | `live_scanner` | `SkandaIntelligenceWorkspace` | Monitoring › External threat intelligence (add-on) | B/C | keep |
+| 210 | `localization` | `PlatformSettingsWorkspace` | Administration | A/B/C (role-gated) | regroup |
+| 211 | `login` | `LoginPage` | Public › Sign-in | A/B/C | keep |
+| 212 | `logo_monitoring` | `SkandaIntelligenceWorkspace` | Monitoring › External threat intelligence (add-on) | B/C | keep |
+| 213 | `management_review` | `GovernanceWorkspace` | Audits › Management review | A/B/C | regroup |
+| 214 | `mapping_explorer` | `MappingExplorer` | My Compliance › Frameworks (advanced views) | B/C | regroup |
+| 215 | `mas_applicability` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 216 | `mas_assessment_workbench` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 217 | `mas_brc_reporting_deck` | `ReportsIntelligenceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 218 | `mas_checklist` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 219 | `mas_classic_dashboard` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 220 | `mas_compliance_checklist` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 221 | `mas_compliance_flow` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 222 | `mas_compliance_workflow` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 223 | `mas_critical_systems` | `ThirdPartyAssetsWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 224 | `mas_dashboard` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 225 | `mas_discovery_scoping` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 226 | `mas_flow_dashboard` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 227 | `mas_immutable_manifest` | `AuditAssuranceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 228 | `mas_implementation_journey` | `ComplianceWorkspace` | My Compliance › Roadmap | A/B/C | enhance |
+| 229 | `mas_incident_notification` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 230 | `mas_notice644_simulator` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 231 | `mas_notice655_hygiene` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 232 | `mas_overview` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 233 | `mas_policy_generator` | `GovernanceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 234 | `mas_reporting` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 235 | `mas_supervisory_dossier` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 236 | `mas_trm` | `ComplianceWorkspace` | My Compliance › Frameworks | A/B/C | regroup |
+| 237 | `mas_trm_journey` | `ComplianceWorkspace` | My Compliance › Roadmap | A/B/C | enhance |
+| 238 | `maturity_scorecard` | `ReportsIntelligenceWorkspace` | Reports | A/B/C | regroup |
+| 239 | `meeting_scheduler` | `MeetingSchedulerModule` | Audits › Meetings & minutes | B/C | regroup |
+| 240 | `meetings` | `MeetingSchedulerModule` | Audits › Meetings & minutes | B/C | regroup |
+| 241 | `monitoring_drift` | `LiveMonitoringWorkspace` | Monitoring | B/C | regroup |
+| 242 | `my_cases` | `RiskWorkspace` | Home › My work | A/B/C | regroup |
+| 243 | `my_evidence` | `CanonicalMyWorkWorkspace` | Home › My work | A/B/C | regroup |
+| 244 | `my_policies` | `CanonicalMyWorkWorkspace` | Home › My work | A/B/C | regroup |
+| 245 | `my_tasks` | `CanonicalMyWorkWorkspace` | Home › My work | A/B/C | regroup |
+| 246 | `my_work` | `CanonicalMyWorkWorkspace` | Home › My work | A/B/C | regroup |
+| 247 | `my_work_queue` | `CanonicalMyWorkWorkspace` | Home › My work | A/B/C | regroup |
+| 248 | `next_best_action` | `CustomerSuccessCommandCentre` | Home › Executive view / Next best action | A/B/C | regroup |
+| 249 | `non_conformity` | `AuditAssuranceWorkspace` | Audits | A/B/C | regroup |
+| 250 | `non_conformity_log` | `AuditAssuranceWorkspace` | Audits | A/B/C | regroup |
+| 251 | `onboarding` | `EnterpriseOnboardingWizard` | Onboarding (pre-navigation) | A/B/C | enhance |
+| 252 | `onboarding_survey` | `GuidedImplementationEngine` | Onboarding (pre-navigation) | A/B/C | enhance |
+| 253 | `onboarding_wizard` | `EnterpriseOnboardingWizard` | Onboarding (pre-navigation) | A/B/C | enhance |
+| 254 | `operating_effectiveness` | `ControlTestingWorkspace` | Risks & Controls › Controls › Effectiveness testing | B/C | regroup |
+| 255 | `operational_queue` | `CanonicalMyWorkWorkspace` | Home › My work | A/B/C | regroup |
+| 256 | `org_scope` | `GovernanceWorkspace` | Organisation › Scope, context & departments | A/B/C | regroup |
+| 257 | `organizational_discovery` | `CustomerSuccessCommandCentre` | Organisation › Discovery | A/B/C | enhance |
+| 258 | `platform_governance` | `PlatformOperationsCommandCentre` | Administration › Platform operations (SKANDA staff only) | Platform role only | keep |
+| 259 | `platform_operations` | `PlatformOperationsCommandCentre` | Administration › Platform operations (SKANDA staff only) | Platform role only | keep |
+| 260 | `policies` | `GovernanceWorkspace` | Risks & Controls › Policies & documents | A/B/C | regroup |
+| 261 | `policy_generator` | `GovernanceWorkspace` | Risks & Controls › Policies & documents | A/B/C | regroup |
+| 262 | `policy_governance` | `CustomerSuccessCommandCentre` | Risks & Controls › Policies & documents | A/B/C | regroup |
+| 263 | `pqc_crypto_migration` | `ComplianceWorkspace` | My Compliance › Framework library (advanced) | B/C | regroup |
+| 264 | `priority_actions` | `CanonicalMyWorkWorkspace` | Home › Executive view / Next best action | A/B/C | regroup |
+| 265 | `problem_management` | `RiskWorkspace` | Administration › Support & service | A/B/C | regroup |
+| 266 | `process_blueprint` | `CustomerSuccessCommandCentre` | Organisation › Discovery | A/B/C | enhance |
+| 267 | `processes` | `GovernanceWorkspace` | Organisation › Scope, context & departments | A/B/C | regroup |
+| 268 | `program_cockpit` | `ComplianceProgramCockpit` | My Compliance › Programmes overview | B/C | regroup |
+| 269 | `programs` | `ComplianceProgramCockpit` | My Compliance › Programmes overview | B/C | regroup |
+| 270 | `questionnaire_intelligence` | `SecurityQuestionnaireWorkspace` | Reports › Customer assurance | B/C | regroup |
+| 271 | `rca_tracker` | `AuditAssuranceWorkspace` | Audits | A/B/C | regroup |
+| 272 | `readiness_cert` | `AuditAssuranceWorkspace` | Audits › Certification readiness | B/C | enhance |
+| 273 | `regulatory_sources` | `ComplianceWorkspace` | My Compliance › Framework library (advanced) | B/C | regroup |
+| 274 | `remediation` | `AuditAssuranceWorkspace` | Audits | A/B/C | regroup |
+| 275 | `remediation_capa` | `AuditAssuranceWorkspace` | Audits | A/B/C | regroup |
+| 276 | `remediation_desk` | `AuditAssuranceWorkspace` | Audits | A/B/C | regroup |
+| 277 | `remediation_queue` | `CanonicalMyWorkWorkspace` | Home › My work | A/B/C | regroup |
+| 278 | `reporting` | `AuditAssuranceWorkspace` | Audits | A/B/C | regroup |
+| 279 | `reports_analytics` | `ReportsIntelligenceWorkspace` | Reports | A/B/C | regroup |
+| 280 | `reports_insights` | `ReportsIntelligenceWorkspace` | Reports | A/B/C | regroup |
+| 281 | `reports_intelligence` | `ReportsIntelligenceWorkspace` | Reports | A/B/C | regroup |
+| 282 | `requirements` | `RequirementsModule` | My Compliance › Frameworks (advanced views) | B/C | regroup |
+| 283 | `revenue_operations` | `PlatformOperationsCommandCentre` | Administration › Platform operations (SKANDA staff only) | Platform role only | keep |
+| 284 | `review_calendar` | `CustomerSuccessCommandCentre` | Risks & Controls › Policies & documents | A/B/C | regroup |
+| 285 | `revops` | `PlatformOperationsCommandCentre` | Administration › Platform operations (SKANDA staff only) | Platform role only | keep |
+| 286 | `risk` | `RiskWorkspace` | Risks & Controls › Risks | A/B/C | regroup |
+| 287 | `risk_appetite_dashboard` | `RiskWorkspace` | Risks & Controls › Risks | A/B/C | regroup |
+| 288 | `risk_assessment` | `RiskWorkspace` | Risks & Controls › Risks | A/B/C | regroup |
+| 289 | `risk_heatmap` | `ReportsIntelligenceWorkspace` | Risks & Controls › Risks | A/B/C | regroup |
+| 290 | `risk_map` | `RiskWorkspace` | Risks & Controls › Risks | A/B/C | regroup |
+| 291 | `risk_matrix_5x5` | `ConfigurableRiskMatrix` | Risks & Controls › Risks › Methodology | B/C | regroup |
+| 292 | `risk_register` | `RiskWorkspace` | Risks & Controls › Risks | A/B/C | regroup |
+| 293 | `risk_simulator` | `RiskWorkspace` | Risks & Controls › Risks | A/B/C | regroup |
+| 294 | `risk_treatment` | `RiskWorkspace` | Risks & Controls › Risks | A/B/C | regroup |
+| 295 | `risk_treatment_simulator` | `RiskWorkspace` | Risks & Controls › Risks | A/B/C | regroup |
+| 296 | `risk_waivers` | `RiskWorkspace` | Risks & Controls › Risks | A/B/C | regroup |
+| 297 | `saas_hub` | `CustomerSuccessCommandCentre` | Administration › Subscription & billing | A/B/C (role-gated) | regroup |
+| 298 | `saas_subscription` | `CustomerSuccessCommandCentre` | Administration › Subscription & billing | A/B/C (role-gated) | regroup |
+| 299 | `sampling` | `AuditAssuranceWorkspace` | Audits | A/B/C | regroup |
+| 300 | `scheduler` | `MeetingSchedulerModule` | Audits › Meetings & minutes | B/C | regroup |
+| 301 | `scope` | `GovernanceWorkspace` | Organisation › Scope, context & departments | A/B/C | regroup |
+| 302 | `security_exceptions` | `ExceptionManagementWorkspace` | Risks & Controls › Exceptions | B/C | regroup |
+| 303 | `security_portal` | `CustomerTrustCenterWorkspace` | Reports › Customer assurance | B/C | regroup |
+| 304 | `security_questionnaire` | `SecurityQuestionnaireWorkspace` | Reports › Customer assurance | B/C | regroup |
+| 305 | `security_questionnaires` | `SecurityQuestionnaireWorkspace` | Reports › Customer assurance | B/C | regroup |
+| 306 | `security_scanner` | `SkandaIntelligenceWorkspace` | Monitoring › External threat intelligence (add-on) | B/C | keep |
+| 307 | `service_catalog` | `RiskWorkspace` | Administration › Support & service | A/B/C | regroup |
+| 308 | `service_health` | `RiskWorkspace` | Administration › Support & service | A/B/C | regroup |
+| 309 | `service_management` | `RiskWorkspace` | Administration › Support & service | A/B/C | regroup |
+| 310 | `settings` | `PlatformSettingsWorkspace` | Administration | A/B/C (role-gated) | regroup |
+| 311 | `settings_users` | `UserAccessManagementModule` | Administration | A/B/C (role-gated) | regroup |
+| 312 | `skanda_intelligence` | `SkandaIntelligenceWorkspace` | Monitoring › External threat intelligence (add-on) | B/C | keep |
+| 313 | `sla_monitor` | `RiskWorkspace` | Administration › Support & service | A/B/C | regroup |
+| 314 | `smart_evidence` | `SmartEvidenceHub` | Evidence | A/B/C | regroup |
+| 315 | `smart_evidence_hub` | `SmartEvidenceHub` | Evidence | A/B/C | regroup |
+| 316 | `soa` | `ComplianceWorkspace` | My Compliance › Statement of Applicability | A/B/C | enhance |
+| 317 | `soa_matrix` | `ComplianceWorkspace` | My Compliance › Statement of Applicability | A/B/C | enhance |
+| 318 | `sso_scim` | `CustomerSuccessCommandCentre` | Administration | A/B/C (role-gated) | regroup |
+| 319 | `stage_gate_verifier` | `AuditAssuranceWorkspace` | Audits › Certification readiness | B/C | enhance |
+| 320 | `stage_gates` | `AuditAssuranceWorkspace` | Audits › Certification readiness | B/C | enhance |
+| 321 | `stakeholder_obligations` | `GovernanceWorkspace` | Organisation › Scope, context & departments | A/B/C | regroup |
+| 322 | `standards_academy` | `ReportsIntelligenceWorkspace` | Reports | A/B/C | regroup |
+| 323 | `standards_hub` | `ReportsIntelligenceWorkspace` | Reports | A/B/C | regroup |
+| 324 | `standards_training` | `ReportsIntelligenceWorkspace` | Reports | A/B/C | regroup |
+| 325 | `statement_of_applicability` | `ComplianceWorkspace` | My Compliance › Statement of Applicability | A/B/C | enhance |
+| 326 | `subscription` | `CustomerSuccessCommandCentre` | Administration › Subscription & billing | A/B/C (role-gated) | regroup |
+| 327 | `super_admin` | `PlatformSettingsWorkspace` | Administration › Platform operations (SKANDA staff only) | Platform role only | keep |
+| 328 | `super_admin_portfolio` | `PlatformSettingsWorkspace` | Administration › Platform operations (SKANDA staff only) | Platform role only | keep |
+| 329 | `super_admin_tenants` | `CustomerSuccessCommandCentre` | Administration › Platform operations (SKANDA staff only) | Platform role only | keep |
+| 330 | `support` | `RiskWorkspace` | Administration › Support & service | A/B/C | regroup |
+| 331 | `support_centre` | `RiskWorkspace` | Administration › Support & service | A/B/C | regroup |
+| 332 | `takedown_sla` | `SkandaIntelligenceWorkspace` | Monitoring › External threat intelligence (add-on) | B/C | keep |
+| 333 | `takedowns` | `SkandaIntelligenceWorkspace` | Monitoring › External threat intelligence (add-on) | B/C | keep |
+| 334 | `tasks` | `CanonicalMyWorkWorkspace` | Home › My work | A/B/C | regroup |
+| 335 | `team_queue` | `RiskWorkspace` | Administration › Support & service | A/B/C | regroup |
+| 336 | `teams_management` | `CustomerSuccessCommandCentre` | Administration | A/B/C (role-gated) | regroup |
+| 337 | `telemetry` | `TelemetryExplorerWorkspace` | Monitoring | B/C | regroup |
+| 338 | `telemetry_explorer` | `TelemetryExplorerWorkspace` | Monitoring | B/C | regroup |
+| 339 | `telemetry_stream` | `ReportsIntelligenceWorkspace` | Monitoring | B/C | regroup |
+| 340 | `tenant_admin` | `CustomerSuccessCommandCentre` | Administration › Platform operations (SKANDA staff only) | Platform role only | keep |
+| 341 | `tenant_administration` | `CustomerSuccessCommandCentre` | Administration › Platform operations (SKANDA staff only) | Platform role only | keep |
+| 342 | `tenant_offboarding` | `CustomerSuccessCommandCentre` | Administration › Platform operations (SKANDA staff only) | Platform role only | keep |
+| 343 | `tenant_portfolio` | `CustomerSuccessCommandCentre` | Administration › Platform operations (SKANDA staff only) | Platform role only | keep |
+| 344 | `testing_workspace` | `ControlTestingWorkspace` | Risks & Controls › Controls › Effectiveness testing | B/C | regroup |
+| 345 | `third_party_assets` | `ThirdPartyAssetsWorkspace` | Organisation › Assets & data | A/B/C | regroup |
+| 346 | `threat_intel` | `SkandaIntelligenceWorkspace` | Monitoring › External threat intelligence (add-on) | B/C | keep |
+| 347 | `threat_intelligence` | `SkandaIntelligenceWorkspace` | Monitoring › External threat intelligence (add-on) | B/C | keep |
+| 348 | `threat_risk` | `ZtnaCommandCenter` | Monitoring › External threat intelligence (add-on) | B/C | keep |
+| 349 | `translation_admin` | `PlatformSettingsWorkspace` | Administration | A/B/C (role-gated) | regroup |
+| 350 | `trust` | `CustomerTrustCenterWorkspace` | Reports › Customer assurance | B/C | regroup |
+| 351 | `trust_center` | `CustomerTrustCenterWorkspace` | Reports › Customer assurance | B/C | regroup |
+| 352 | `user_access_management` | `UserAccessManagementModule` | Administration | A/B/C (role-gated) | regroup |
+| 353 | `user_management` | `CustomerSuccessCommandCentre` | Administration | A/B/C (role-gated) | regroup |
+| 354 | `vendor_risk` | `ThirdPartyAssetsWorkspace` | Organisation › Third parties (TPRM) | B/C | regroup |
+| 355 | `vendors` | `ThirdPartyAssetsWorkspace` | Organisation › Third parties (TPRM) | B/C | regroup |
+| 356 | `webhooks` | `ReportsIntelligenceWorkspace` | Monitoring | B/C | regroup |
+| 357 | `workflow_engine` | `PlatformSettingsWorkspace` | Administration | A/B/C (role-gated) | regroup |
+| 358 | `workflows` | `PlatformSettingsWorkspace` | Administration | A/B/C (role-gated) | regroup |
+| 359 | `zero_hour_ioc` | `SkandaIntelligenceWorkspace` | Monitoring › External threat intelligence (add-on) | B/C | keep |
+| 360 | `zero_trust` | `ZtnaCommandCenter` | Monitoring › Zero Trust access (feature-flagged) | B/C | keep |
+| 361 | `ztna` | `ZtnaCommandCenter` | Monitoring › Zero Trust access (feature-flagged) | B/C | keep |
+| 362 | `ztna_access_intel` | `ZtnaCommandCenter` | Monitoring › Zero Trust access (feature-flagged) | B/C | keep |
+| 363 | `ztna_applications` | `ZtnaCommandCenter` | Monitoring › Zero Trust access (feature-flagged) | B/C | keep |
+| 364 | `ztna_audit` | `ZtnaCommandCenter` | Monitoring › Zero Trust access (feature-flagged) | B/C | keep |
+| 365 | `ztna_compliance` | `ZtnaCommandCenter` | Monitoring › Zero Trust access (feature-flagged) | B/C | keep |
+| 366 | `ztna_connectors` | `ZtnaCommandCenter` | Monitoring › Zero Trust access (feature-flagged) | B/C | keep |
+| 367 | `ztna_device_trust` | `ZtnaCommandCenter` | Monitoring › Zero Trust access (feature-flagged) | B/C | keep |
+| 368 | `ztna_identity_trust` | `ZtnaCommandCenter` | Monitoring › Zero Trust access (feature-flagged) | B/C | keep |
+| 369 | `ztna_integrations` | `ZtnaCommandCenter` | Monitoring › Zero Trust access (feature-flagged) | B/C | keep |
+| 370 | `ztna_network_intel` | `ZtnaCommandCenter` | Monitoring › Zero Trust access (feature-flagged) | B/C | keep |
+| 371 | `ztna_overview` | `ZtnaCommandCenter` | Monitoring › Zero Trust access (feature-flagged) | B/C | keep |
+| 372 | `ztna_policy_engine` | `ZtnaCommandCenter` | Monitoring › Zero Trust access (feature-flagged) | B/C | keep |
+| 373 | `ztna_sessions` | `ZtnaCommandCenter` | Monitoring › Zero Trust access (feature-flagged) | B/C | keep |
+| 374 | `ztna_third_party` | `ZtnaCommandCenter` | Monitoring › Zero Trust access (feature-flagged) | B/C | keep |
+| 375 | `ztna_threat_risk` | `ZtnaCommandCenter` | Monitoring › Zero Trust access (feature-flagged) | B/C | keep |

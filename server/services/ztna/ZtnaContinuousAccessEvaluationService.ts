@@ -2,13 +2,20 @@
 // SKANDA ZERO TRUST NETWORK ACCESS: CONTINUOUS ACCESS EVALUATION (CAE) SERVICE
 // Path: server/services/ztna/ZtnaContinuousAccessEvaluationService.ts
 //
-// Aligned with NIST SP 800-207 Continuous Diagnostics and Mitigation (CDM).
-// Real-time re-evaluation, multi-provider enforcement dispatch,
-// cryptographic audit recording, and confirmed outcome updates.
+// Re-evaluates affected sessions when a verified security event arrives.
+// Fixes ZTNA-004:
+//  - honours the tenant's caeEnabled flag;
+//  - an event must name a subject (session, user or device); events without a
+//    subject never fan out to every session in the tenant;
+//  - enforcement goes through ZtnaEnforcementService, so session state changes
+//    only after provider confirmation (failures leave the session ACTIVE).
+// SKANDA-side decision state (identity status, device quarantine) is updated
+// deterministically so that subsequent PDP decisions deny.
 // ============================================================================
 
 import { ztnaRepository } from '../../repositories/ZtnaRepository.js';
-import { ztnaAdapterRegistry } from './adapters/ZtnaAdapterRegistry.js';
+import { ztnaSessionService, BulkEnforcementSummary } from './ZtnaSessionService.js';
+import { ztnaFeatureFlagService } from './ZtnaFeatureFlagService.js';
 import {
   ZtnaSecurityEvent,
   ZtnaEnforcementActionType,
@@ -24,7 +31,20 @@ export interface CaeEvaluationOutcome {
   affectedSessionIds: string[];
   evaluatedAt: string;
   details?: Record<string, any>;
+  enforcement?: BulkEnforcementSummary;
 }
+
+const EVENT_ACTIONS: Partial<Record<ZtnaSecurityEvent['eventType'], ZtnaEnforcementActionType>> = {
+  USER_TERMINATED: 'TERMINATE_SESSION',
+  USER_ACCOUNT_DISABLED: 'TERMINATE_SESSION',
+  ADMIN_EMERGENCY_REVOCATION: 'TERMINATE_SESSION',
+  JIT_GRANT_EXPIRED: 'REVOKE_SESSION',
+  DEVICE_EDR_COMPROMISED: 'REVOKE_SESSION',
+  DEVICE_NON_COMPLIANT: 'RESTRICT_SESSION',
+  IMPOSSIBLE_TRAVEL_DETECTED: 'REQUIRE_REAUTHENTICATION',
+  IDENTITY_RISK_ELEVATED: 'REQUIRE_REAUTHENTICATION',
+  MFA_REVOKED: 'REQUIRE_REAUTHENTICATION',
+};
 
 export class ZtnaContinuousAccessEvaluationService {
   private static instance: ZtnaContinuousAccessEvaluationService;
@@ -38,133 +58,89 @@ export class ZtnaContinuousAccessEvaluationService {
     return ZtnaContinuousAccessEvaluationService.instance;
   }
 
-  public async evaluateSecurityEvent(tenantId: string, event: ZtnaSecurityEvent): Promise<CaeEvaluationOutcome> {
-    const now = new Date().toISOString();
-    let actionRequired = false;
-    let actionType: ZtnaEnforcementActionType = 'REVOKE_SESSION';
-    const affectedSessionIds: string[] = [];
-
-    // 1. Identify Affected Active Sessions
-    let candidateSessions: ZtnaSession[] = [];
-    if (event.subjectUserId) {
-      candidateSessions = ztnaRepository.getSessions(tenantId, { userId: event.subjectUserId, state: 'ACTIVE' });
-    } else if (event.sessionId) {
-      const sess = ztnaRepository.getSessionById(tenantId, event.sessionId);
-      if (sess && sess.state === 'ACTIVE') candidateSessions = [sess];
-    } else {
-      candidateSessions = ztnaRepository.getSessions(tenantId, { state: 'ACTIVE' });
+  private candidateSessions(tenantId: string, event: ZtnaSecurityEvent): ZtnaSession[] {
+    const live = (s: ZtnaSession) => s.state !== 'REVOKED' && s.state !== 'TERMINATED' && s.state !== 'EXPIRED';
+    if (event.sessionId) {
+      const s = ztnaRepository.getSessionById(tenantId, event.sessionId);
+      return s && live(s) ? [s] : [];
     }
+    if (event.subjectUserId) return ztnaRepository.getSessions(tenantId, { userId: event.subjectUserId }).filter(live);
+    if (event.deviceId) return ztnaRepository.getSessions(tenantId, { deviceId: event.deviceId }).filter(live);
+    return [];
+  }
 
-    if (candidateSessions.length === 0) {
-      return {
-        actionRequired: false,
-        affectedSessionIds: [],
-        evaluatedAt: now,
-        details: { note: 'No matching active sessions impacted by event' },
-      };
-    }
-
-    // 2. Determine Action by Event Type
-    switch (event.eventType) {
-      case 'USER_TERMINATED':
-      case 'USER_ACCOUNT_DISABLED':
-      case 'ADMIN_EMERGENCY_REVOCATION':
-      case 'JIT_GRANT_EXPIRED':
-        actionRequired = true;
-        actionType = 'TERMINATE_SESSION';
-        break;
-
-      case 'DEVICE_EDR_COMPROMISED':
-        actionRequired = true;
-        actionType = 'QUARANTINE_DEVICE';
-        break;
-
-      case 'DEVICE_NON_COMPLIANT':
-        actionRequired = true;
-        actionType = 'RESTRICT_SESSION';
-        break;
-
-      case 'IMPOSSIBLE_TRAVEL_DETECTED':
-      case 'IDENTITY_RISK_ELEVATED':
-      case 'MFA_REVOKED':
-        actionRequired = true;
-        actionType = 'REQUIRE_REAUTHENTICATION';
-        break;
-
-      default:
-        actionRequired = false;
-        break;
-    }
-
-    if (!actionRequired) {
-      return {
-        actionRequired: false,
-        affectedSessionIds: [],
-        evaluatedAt: now,
-      };
-    }
-
-    // 3. Dispatch Enforcement to PEPs and Update State
-    let finalEnforcementStatus: ZtnaEnforcementStatus = 'ENFORCEMENT_INITIATED';
-
-    for (const session of candidateSessions) {
-      affectedSessionIds.push(session.id);
-      const adapter = ztnaAdapterRegistry.getAdapter(session.providerType);
-
-      let providerResultStatus: ZtnaEnforcementStatus = 'ENFORCEMENT_CONFIRMED';
-      if (adapter) {
-        try {
-          const res = await adapter.revokeSession(
-            {
-              tenantId,
-              apiEndpoint: 'https://graph.microsoft.com/v1.0',
-              credentialVaultKey: 'vault:ztna',
-              externalTenantIdentifier: 'ext-tenant-1',
-            },
-            session.externalProviderSessionId,
-            `CAE Enforcement: Event ${event.eventType}`
-          );
-          providerResultStatus = res.status;
-        } catch {
-          providerResultStatus = 'ENFORCEMENT_FAILED';
-        }
+  /** Deterministic SKANDA-side state changes so subsequent decisions deny. */
+  private applyDecisionState(tenantId: string, event: ZtnaSecurityEvent): string[] {
+    const changes: string[] = [];
+    if ((event.eventType === 'USER_ACCOUNT_DISABLED' || event.eventType === 'USER_TERMINATED') && event.subjectUserId) {
+      const identity = ztnaRepository.getIdentityLinkByUserId(tenantId, event.subjectUserId);
+      if (identity) {
+        ztnaRepository.upsertIdentityLink(tenantId, {
+          ...identity,
+          accountStatus: event.eventType === 'USER_TERMINATED' ? 'TERMINATED' : 'DISABLED',
+        });
+        changes.push(`identity:${identity.userId}:${event.eventType}`);
       }
-
-      finalEnforcementStatus = providerResultStatus;
-
-      // Update session state in database
-      const targetState = actionType === 'TERMINATE_SESSION' || actionType === 'REVOKE_SESSION' ? 'REVOKED' : 'RESTRICTED';
-      ztnaRepository.updateSessionState(
-        tenantId,
-        session.id,
-        targetState,
-        finalEnforcementStatus,
-        `CAE Trigger: ${event.eventType}`
-      );
-
-      // Record immutable audit entry
-      enterpriseAuditService.recordAuditLog({
-        tenantId,
-        action: 'CAE_SESSION_ENFORCEMENT_EXECUTED',
-        entityType: 'ZTNA_SESSION',
-        entityId: session.id,
-        actor: `system:cae_engine`,
-        details: {
-          eventType: event.eventType,
-          actionType,
-          enforcementStatus: finalEnforcementStatus,
-          userId: session.subjectUserId,
-          applicationName: session.applicationName,
-        },
-      });
     }
+    if (event.eventType === 'DEVICE_EDR_COMPROMISED' && event.deviceId) {
+      if (ztnaRepository.setDevicePostureStatus(tenantId, event.deviceId, 'QUARANTINED', `EDR compromise event ${event.eventId}`)) {
+        changes.push(`device:${event.deviceId}:QUARANTINED`);
+      }
+    }
+    if (event.eventType === 'DEVICE_NON_COMPLIANT' && event.deviceId) {
+      if (ztnaRepository.setDevicePostureStatus(tenantId, event.deviceId, 'NON_COMPLIANT', `Non-compliance event ${event.eventId}`)) {
+        changes.push(`device:${event.deviceId}:NON_COMPLIANT`);
+      }
+    }
+    return changes;
+  }
+
+  public async evaluateSecurityEvent(tenantId: string, event: ZtnaSecurityEvent, opts?: { eventReceivedAt?: string }): Promise<CaeEvaluationOutcome> {
+    const now = new Date().toISOString();
+    if (!ztnaFeatureFlagService.isCaeEnabled(tenantId)) {
+      return { actionRequired: false, affectedSessionIds: [], evaluatedAt: now, details: { note: 'CAE disabled for tenant (feature flag caeEnabled=false); event recorded only' } };
+    }
+    if (!event.sessionId && !event.subjectUserId && !event.deviceId) {
+      return { actionRequired: false, affectedSessionIds: [], evaluatedAt: now, details: { note: 'Event names no subject (session, user or device); no tenant-wide fan-out is performed' } };
+    }
+
+    const stateChanges = this.applyDecisionState(tenantId, event);
+    const actionType = EVENT_ACTIONS[event.eventType];
+    if (!actionType) {
+      return { actionRequired: false, affectedSessionIds: [], evaluatedAt: now, details: { note: `No CAE action defined for ${event.eventType}`, stateChanges } };
+    }
+
+    const sessions = this.candidateSessions(tenantId, event);
+    if (sessions.length === 0) {
+      return { actionRequired: false, actionType, affectedSessionIds: [], evaluatedAt: now, details: { note: 'No live sessions matched the event subject', stateChanges } };
+    }
+
+    const decidedAt = new Date().toISOString();
+    const enforcement = await ztnaSessionService.enforceOnSessions(
+      tenantId, sessions, actionType, `CAE: ${event.eventType} (${event.eventId})`, 'system:cae_engine',
+      { eventReceivedAt: opts?.eventReceivedAt, decidedAt, correlationId: event.eventId }
+    );
+
+    enterpriseAuditService.recordAuditLog({
+      tenantId,
+      action: 'ZTNA_CAE_EVALUATED',
+      entity: 'ZTNA_SECURITY_EVENT',
+      entityId: event.eventId,
+      actor: 'system:cae_engine',
+      actorRole: 'SYSTEM_SERVICE',
+      correlationId: event.eventId,
+      result: enforcement.overallStatus === 'ENFORCEMENT_CONFIRMED' ? 'SUCCESS' : 'FAILURE',
+      newState: { eventType: event.eventType, actionType, stateChanges, ...enforcement, results: undefined },
+    });
 
     return {
       actionRequired: true,
       actionType,
-      enforcementStatus: finalEnforcementStatus,
-      affectedSessionIds,
+      enforcementStatus: enforcement.overallStatus === 'NO_SESSIONS' ? undefined : enforcement.overallStatus,
+      affectedSessionIds: sessions.map(s => s.id),
       evaluatedAt: now,
+      details: { stateChanges },
+      enforcement,
     };
   }
 }

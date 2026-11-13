@@ -72,7 +72,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
           {t('dashboard:title', 'Command Center')}
         </h1>
 
-        <span className={`inline-flex items-center space-x-1.5 px-2 py-0.5 rounded-md text-[11px] font-semibold border shrink-0 ${
+        <span className={`inline-flex items-center space-x-1.5 px-2 py-0.5 rounded-md text-xs font-semibold border shrink-0 ${
           theme === 'light'
             ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
             : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
@@ -321,7 +321,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
           >
             <AlertTriangle className="w-3.5 h-3.5 text-[#DC2626] shrink-0" />
             <span className="hidden lg:inline">Alerts</span>
-            <span className="font-mono text-[11px] font-bold text-[#DC2626]">&lt;{criticalThreshold}%</span>
+            <span className="font-mono text-xs font-bold text-[#DC2626]">&lt;{criticalThreshold}%</span>
           </button>
         )}
 

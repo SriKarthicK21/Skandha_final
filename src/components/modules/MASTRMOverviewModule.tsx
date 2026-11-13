@@ -177,20 +177,20 @@ export const MASTRMOverviewModule: React.FC = () => {
                         </span>
                         <span className="text-xs font-semibold line-clamp-1">{dom.name}</span>
                       </div>
-                      <p className="text-[11px] text-slate-400 line-clamp-1 pl-7">
+                      <p className="text-xs text-slate-400 line-clamp-1 pl-7">
                         {dom.objectivesSummary}
                       </p>
                     </div>
 
                     <div className="flex flex-col items-end gap-1 pl-2">
-                      <span className={`text-[10px] px-1.5 py-0.5 rounded font-mono ${
+                      <span className={`text-xs px-1.5 py-0.5 rounded font-mono ${
                         dom.criticality === 'CRITICAL' 
                           ? 'bg-rose-950 text-rose-300 border border-rose-800/50' 
                           : 'bg-slate-800 text-slate-400'
                       }`}>
                         {dom.criticality}
                       </span>
-                      <span className="text-[10px] text-slate-400">
+                      <span className="text-xs text-slate-400">
                         {domainReqs.length} reqs
                       </span>
                     </div>
@@ -207,17 +207,17 @@ export const MASTRMOverviewModule: React.FC = () => {
                 <Scale className="w-4 h-4 text-rose-400" />
                 <span>Statutory Authority Provenance</span>
               </div>
-              <p className="text-slate-400 text-[11px] leading-relaxed">
+              <p className="text-slate-400 text-xs leading-relaxed">
                 {masSource.summary}
               </p>
-              <div className="space-y-1.5 pt-2 border-t border-slate-800 text-[11px]">
+              <div className="space-y-1.5 pt-2 border-t border-slate-800 text-xs">
                 <div className="flex justify-between">
                   <span className="text-slate-500">Document No:</span>
                   <span className="text-slate-300 font-mono">{masSource.documentNumber}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">SHA-256 Checksum:</span>
-                  <span className="text-slate-400 font-mono text-[10px] truncate max-w-[140px]">
+                  <span className="text-slate-400 font-mono text-xs truncate max-w-[140px]">
                     {masSource.checksumSHA256}
                   </span>
                 </div>
@@ -247,7 +247,7 @@ export const MASTRMOverviewModule: React.FC = () => {
                     <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-mono font-bold">
                       Domain {selectedDomain.domainNumber}
                     </span>
-                    <span className={`text-[10px] font-semibold px-2 py-0.5 rounded ${
+                    <span className={`text-xs font-semibold px-2 py-0.5 rounded ${
                       selectedDomain.criticality === 'CRITICAL' ? 'bg-rose-950 text-rose-400 border border-rose-800' : 'bg-slate-800 text-slate-300'
                     }`}>
                       {selectedDomain.criticality} CRITICALITY ({selectedDomain.weightPercentage}% weight)
@@ -292,7 +292,7 @@ export const MASTRMOverviewModule: React.FC = () => {
                     />
                     <span>Critical Systems Only</span>
                   </label>
-                  <span className="text-slate-500 text-[11px]">
+                  <span className="text-slate-500 text-xs">
                     Showing {domainRequirements.length} requirements
                   </span>
                 </div>
@@ -329,19 +329,19 @@ export const MASTRMOverviewModule: React.FC = () => {
                                 {req.requirementCode}
                               </span>
                               {req.criticalSystemsMandate && (
-                                <span className="px-2 py-0.5 bg-rose-950/80 text-rose-300 text-[10px] font-semibold rounded border border-rose-800/60 flex items-center gap-1">
+                                <span className="px-2 py-0.5 bg-rose-950/80 text-rose-300 text-xs font-semibold rounded border border-rose-800/60 flex items-center gap-1">
                                   <Flame className="w-3 h-3 text-rose-400" />
                                   Critical Systems Mandate
                                 </span>
                               )}
                               {req.slaRequirement && (
-                                <span className="px-2 py-0.5 bg-amber-950/80 text-amber-300 text-[10px] font-semibold rounded border border-amber-800/60 flex items-center gap-1">
+                                <span className="px-2 py-0.5 bg-amber-950/80 text-amber-300 text-xs font-semibold rounded border border-amber-800/60 flex items-center gap-1">
                                   <Clock className="w-3 h-3 text-amber-400" />
                                   {req.slaRequirement}
                                 </span>
                               )}
                               {assessment && (
-                                <span className={`px-2 py-0.5 text-[10px] font-semibold rounded border ${
+                                <span className={`px-2 py-0.5 text-xs font-semibold rounded border ${
                                   assessment.complianceStatus === 'COMPLIANT'
                                     ? 'bg-emerald-950/60 text-emerald-300 border-emerald-800/60'
                                     : assessment.complianceStatus === 'PARTIALLY_COMPLIANT'
@@ -371,13 +371,13 @@ export const MASTRMOverviewModule: React.FC = () => {
                           <div className="p-4 pt-0 space-y-4 border-t border-slate-800/80 mt-2 text-xs">
                             {/* Intent and Guidance */}
                             <div className="bg-slate-900/80 p-3 rounded-lg border border-slate-800 space-y-1">
-                              <span className="text-[11px] font-semibold text-rose-400 uppercase tracking-wider block">
+                              <span className="text-xs font-semibold text-rose-400 uppercase tracking-wider block">
                                 MAS Supervisory Intent & Guidance
                               </span>
                               <p className="text-slate-300 text-xs leading-relaxed">
                                 {req.intentAndGuidance}
                               </p>
-                              <div className="pt-2 text-[10px] text-slate-500 font-mono">
+                              <div className="pt-2 text-xs text-slate-500 font-mono">
                                 Source Reference: {req.regulatorySourceRef}
                               </div>
                             </div>
@@ -385,11 +385,11 @@ export const MASTRMOverviewModule: React.FC = () => {
                             {/* Control Objectives & Test Procedures */}
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                               <div className="bg-slate-900/60 p-3 rounded-lg border border-slate-800/80 space-y-2">
-                                <span className="text-[11px] font-bold text-white flex items-center gap-1.5">
+                                <span className="text-xs font-bold text-white flex items-center gap-1.5">
                                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
                                   Mandatory Control Objectives
                                 </span>
-                                <ul className="space-y-1.5 text-slate-300 text-[11px]">
+                                <ul className="space-y-1.5 text-slate-300 text-xs">
                                   {req.controlObjectives.map((obj, i) => (
                                     <li key={i} className="flex items-start gap-2">
                                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0" />
@@ -400,11 +400,11 @@ export const MASTRMOverviewModule: React.FC = () => {
                               </div>
 
                               <div className="bg-slate-900/60 p-3 rounded-lg border border-slate-800/80 space-y-2">
-                                <span className="text-[11px] font-bold text-white flex items-center gap-1.5">
+                                <span className="text-xs font-bold text-white flex items-center gap-1.5">
                                   <FileText className="w-3.5 h-3.5 text-sky-400" />
                                   Auditor Test Procedures
                                 </span>
-                                <ul className="space-y-1.5 text-slate-300 text-[11px]">
+                                <ul className="space-y-1.5 text-slate-300 text-xs">
                                   {req.testProcedures.map((proc, i) => (
                                     <li key={i} className="flex items-start gap-2">
                                       <span className="w-1.5 h-1.5 rounded-full bg-sky-400 mt-1.5 shrink-0" />
@@ -418,12 +418,12 @@ export const MASTRMOverviewModule: React.FC = () => {
                             {/* Evidence & Crosswalk mapping */}
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
                               <div className="space-y-1.5">
-                                <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+                                <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
                                   Required Evidence Artefacts
                                 </span>
                                 <div className="space-y-1">
                                   {req.evidenceRequirements.map((ev, i) => (
-                                    <div key={i} className="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300 text-[11px] flex items-center gap-2">
+                                    <div key={i} className="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300 text-xs flex items-center gap-2">
                                       <FileText className="w-3 h-3 text-amber-400 shrink-0" />
                                       <span className="truncate">{ev}</span>
                                     </div>
@@ -432,27 +432,27 @@ export const MASTRMOverviewModule: React.FC = () => {
                               </div>
 
                               <div className="space-y-1.5">
-                                <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+                                <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
                                   Multi-Framework Crosswalk Equivalents
                                 </span>
                                 <div className="flex flex-wrap gap-1.5">
                                   {req.crossFrameworkMappings.iso27001?.map(iso => (
-                                    <span key={iso} className="px-2 py-0.5 rounded bg-sky-950/60 border border-sky-800/60 text-sky-300 text-[10px] font-mono">
+                                    <span key={iso} className="px-2 py-0.5 rounded bg-sky-950/60 border border-sky-800/60 text-sky-300 text-xs font-mono">
                                       ISO 27001: {iso}
                                     </span>
                                   ))}
                                   {req.crossFrameworkMappings.nistCsf?.map(nist => (
-                                    <span key={nist} className="px-2 py-0.5 rounded bg-amber-950/60 border border-amber-800/60 text-amber-300 text-[10px] font-mono">
+                                    <span key={nist} className="px-2 py-0.5 rounded bg-amber-950/60 border border-amber-800/60 text-amber-300 text-xs font-mono">
                                       NIST: {nist}
                                     </span>
                                   ))}
                                   {req.crossFrameworkMappings.soc2Criteria?.map(soc => (
-                                    <span key={soc} className="px-2 py-0.5 rounded bg-indigo-950/60 border border-indigo-800/60 text-indigo-300 text-[10px] font-mono">
+                                    <span key={soc} className="px-2 py-0.5 rounded bg-indigo-950/60 border border-indigo-800/60 text-indigo-300 text-xs font-mono">
                                       SOC 2: {soc}
                                     </span>
                                   ))}
                                   {req.crossFrameworkMappings.pciDss?.map(pci => (
-                                    <span key={pci} className="px-2 py-0.5 rounded bg-emerald-950/60 border border-emerald-800/60 text-emerald-300 text-[10px] font-mono">
+                                    <span key={pci} className="px-2 py-0.5 rounded bg-emerald-950/60 border border-emerald-800/60 text-emerald-300 text-xs font-mono">
                                       PCI DSS: {pci}
                                     </span>
                                   ))}

@@ -198,7 +198,7 @@ export const SecurityExceptionsModule: React.FC = () => {
                 <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white">
                   Security Exceptions & Waivers
                 </h1>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-500 border border-amber-500/20 font-bold uppercase">
+                <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-500 border border-amber-500/20 font-bold uppercase">
                   Lifecycle Governed
                 </span>
               </div>
@@ -229,23 +229,23 @@ export const SecurityExceptionsModule: React.FC = () => {
         {/* Summary Stat Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60">
-            <span className="text-[10px] font-mono uppercase text-slate-400 font-bold">Total Exceptions</span>
+            <span className="text-xs font-mono uppercase text-slate-400 font-bold">Total Exceptions</span>
             <p className="text-2xl font-black text-slate-900 dark:text-white mt-1">{exceptions.length}</p>
           </div>
           <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60">
-            <span className="text-[10px] font-mono uppercase text-amber-400 font-bold">Pending CISO Approval</span>
+            <span className="text-xs font-mono uppercase text-amber-400 font-bold">Pending CISO Approval</span>
             <p className="text-2xl font-black text-amber-400 mt-1">
               {exceptions.filter(e => e.status === 'Pending Approval').length}
             </p>
           </div>
           <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60">
-            <span className="text-[10px] font-mono uppercase text-emerald-400 font-bold">Active Approved Waivers</span>
+            <span className="text-xs font-mono uppercase text-emerald-400 font-bold">Active Approved Waivers</span>
             <p className="text-2xl font-black text-emerald-400 mt-1">
               {exceptions.filter(e => e.status === 'Approved').length}
             </p>
           </div>
           <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60">
-            <span className="text-[10px] font-mono uppercase text-rose-400 font-bold">Compensating Controls</span>
+            <span className="text-xs font-mono uppercase text-rose-400 font-bold">Compensating Controls</span>
             <p className="text-2xl font-black text-indigo-400 mt-1">100% Verified</p>
           </div>
         </div>
@@ -307,7 +307,7 @@ export const SecurityExceptionsModule: React.FC = () => {
                         {exc.exceptionCode}
                       </span>
                       <span
-                        className={`text-[10px] font-mono px-2 py-0.5 rounded-full font-bold uppercase ${
+                        className={`text-xs font-mono px-2 py-0.5 rounded-full font-bold uppercase ${
                           exc.status === 'Approved'
                             ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
                             : exc.status === 'Pending Approval'
@@ -317,7 +317,7 @@ export const SecurityExceptionsModule: React.FC = () => {
                       >
                         {exc.status}
                       </span>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-500/10 text-slate-400 border border-slate-600 font-semibold">
+                      <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-500/10 text-slate-400 border border-slate-600 font-semibold">
                         Risk: {exc.riskRating}
                       </span>
                     </div>
@@ -357,14 +357,14 @@ export const SecurityExceptionsModule: React.FC = () => {
                 {/* Justification & Compensating Controls */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 text-xs">
                   <div className="p-3.5 rounded-xl bg-slate-900/40 border border-slate-700/50 space-y-1">
-                    <span className="text-[10px] font-mono uppercase text-slate-400 font-bold">
+                    <span className="text-xs font-mono uppercase text-slate-400 font-bold">
                       Business Justification
                     </span>
                     <p className="text-slate-300 leading-relaxed font-sans">{exc.businessJustification}</p>
                   </div>
 
                   <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 space-y-1">
-                    <span className="text-[10px] font-mono uppercase text-emerald-400 font-bold flex items-center gap-1">
+                    <span className="text-xs font-mono uppercase text-emerald-400 font-bold flex items-center gap-1">
                       <Lock className="w-3 h-3" />
                       Mandatory Compensating Controls
                     </span>
@@ -406,7 +406,7 @@ export const SecurityExceptionsModule: React.FC = () => {
 
               <form onSubmit={handleCreateException} className="space-y-4 text-xs">
                 <div>
-                  <label className="block text-slate-400 font-mono uppercase text-[10px] mb-1">
+                  <label className="block text-slate-400 font-mono uppercase text-xs mb-1">
                     Exception Title
                   </label>
                   <input
@@ -421,7 +421,7 @@ export const SecurityExceptionsModule: React.FC = () => {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-slate-400 font-mono uppercase text-[10px] mb-1">
+                    <label className="block text-slate-400 font-mono uppercase text-xs mb-1">
                       Control Code
                     </label>
                     <input
@@ -433,7 +433,7 @@ export const SecurityExceptionsModule: React.FC = () => {
                     />
                   </div>
                   <div>
-                    <label className="block text-slate-400 font-mono uppercase text-[10px] mb-1">
+                    <label className="block text-slate-400 font-mono uppercase text-xs mb-1">
                       Inherent Risk
                     </label>
                     <select
@@ -450,7 +450,7 @@ export const SecurityExceptionsModule: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-slate-400 font-mono uppercase text-[10px] mb-1">
+                  <label className="block text-slate-400 font-mono uppercase text-xs mb-1">
                     Business Justification
                   </label>
                   <textarea
@@ -464,7 +464,7 @@ export const SecurityExceptionsModule: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-slate-400 font-mono uppercase text-[10px] mb-1">
+                  <label className="block text-slate-400 font-mono uppercase text-xs mb-1">
                     Compensating Controls
                   </label>
                   <textarea
@@ -478,7 +478,7 @@ export const SecurityExceptionsModule: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-slate-400 font-mono uppercase text-[10px] mb-1">
+                  <label className="block text-slate-400 font-mono uppercase text-xs mb-1">
                     Requested Duration
                   </label>
                   <select

@@ -147,17 +147,9 @@ export const CommandCenterDashboard: React.FC<CommandCenterDashboardProps> = ({
     saveStoredKPIAlertConfig(newConfig, currentTenant?.id);
   };
 
-  // First-time user welcome guide modal
-  const [isWelcomeModalOpen, setIsWelcomeModalOpen] = useState<boolean>(() => {
-    try {
-      const tenantKey = currentTenant?.id || 'default';
-      const dismissedTenant = localStorage.getItem(`skanda_grc_welcome_dismissed_${tenantKey}`);
-      const dismissedGlobal = localStorage.getItem('skanda_grc_welcome_dismissed_global');
-      return !dismissedTenant && !dismissedGlobal;
-    } catch {
-      return false;
-    }
-  });
+  // The old welcome modal (which displayed made-up figures) no longer opens by
+  // itself; first-time guidance is the step-by-step product tour started by App.
+  const [isWelcomeModalOpen, setIsWelcomeModalOpen] = useState<boolean>(false);
 
   // Drag & Drop / Layout state
   const [isCustomizeModalOpen, setIsCustomizeModalOpen] = useState<boolean>(false);
@@ -570,7 +562,7 @@ export const CommandCenterDashboard: React.FC<CommandCenterDashboardProps> = ({
         onOpenAiCopilot={() => setIsAiDrawerOpen(true)}
         onExportReport={() => setIsExportModalOpen(true)}
         onCustomize={() => setIsCustomizeModalOpen(true)}
-        onOpenWelcomeGuide={() => setIsWelcomeModalOpen(true)}
+        onOpenWelcomeGuide={() => window.dispatchEvent(new CustomEvent('skanda:start-tour'))}
         onOpenAlertThresholds={() => setIsAlertThresholdModalOpen(true)}
         criticalThreshold={alertConfig.criticalThreshold}
       />

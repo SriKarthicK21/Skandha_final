@@ -94,7 +94,7 @@ export const DPDPDataPrincipalRightsCenter: React.FC<DPDPDataPrincipalRightsCent
             <Users className="w-4 h-4 text-indigo-600" />
             <span>Data Principal Rights & Grievance Resolution Center</span>
           </h2>
-          <p className="text-[11px] text-slate-500">
+          <p className="text-xs text-slate-500">
             End-to-end 9-stage fulfillment workflow covering Access, Correction, Erasure, Grievance, and Nomination with statutory SLA timers.
           </p>
         </div>
@@ -136,10 +136,10 @@ export const DPDPDataPrincipalRightsCenter: React.FC<DPDPDataPrincipalRightsCent
                 <div>
                   <div className="font-mono text-xs font-bold text-slate-900 dark:text-white">{req.id}</div>
                   <div className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mt-0.5">{req.requestType}</div>
-                  <div className="text-[11px] text-slate-500">{req.dataPrincipalName}</div>
+                  <div className="text-xs text-slate-500">{req.dataPrincipalName}</div>
                 </div>
                 <span
-                  className={`px-2 py-0.5 rounded text-[10px] font-bold font-mono ${
+                  className={`px-2 py-0.5 rounded text-xs font-bold font-mono ${
                     req.status.startsWith('CLOSED')
                       ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400'
                       : 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-400'
@@ -149,7 +149,7 @@ export const DPDPDataPrincipalRightsCenter: React.FC<DPDPDataPrincipalRightsCent
                 </span>
               </div>
 
-              <div className="flex items-center justify-between text-[10px] text-slate-400 pt-2 mt-2 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex items-center justify-between text-xs text-slate-400 pt-2 mt-2 border-t border-slate-100 dark:border-slate-800">
                 <span>Received: {new Date(req.receivedAt).toLocaleDateString()}</span>
                 <span className="font-bold text-slate-700 dark:text-slate-300">Due: {req.dueDate.split('T')[0]}</span>
               </div>
@@ -165,22 +165,22 @@ export const DPDPDataPrincipalRightsCenter: React.FC<DPDPDataPrincipalRightsCent
                 <div>
                   <div className="flex items-center space-x-2">
                     <h3 className="text-sm font-bold text-slate-900 dark:text-white">{selectedReq.id}: {selectedReq.requestType}</h3>
-                    <span className="text-[10px] px-2 py-0.5 rounded font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-200">
+                    <span className="text-xs px-2 py-0.5 rounded font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-200">
                       Identity Verified via {selectedReq.verificationMethod}
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-500 mt-0.5">Data Principal: {selectedReq.dataPrincipalName} ({selectedReq.dataPrincipalEmailMasked})</p>
+                  <p className="text-xs text-slate-500 mt-0.5">Data Principal: {selectedReq.dataPrincipalName} ({selectedReq.dataPrincipalEmailMasked})</p>
                 </div>
                 <div className="text-right">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Assigned Owner</span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">Assigned Owner</span>
                   <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">{selectedReq.assignedOwner}</span>
                 </div>
               </div>
 
               {/* 9-Stage Progress Steps */}
               <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/60 space-y-2">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">9-Stage Statutory Resolution Pipeline</span>
-                <div className="grid grid-cols-3 sm:grid-cols-5 gap-1.5 text-center text-[10px]">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-400">9-Stage Statutory Resolution Pipeline</span>
+                <div className="grid grid-cols-3 sm:grid-cols-5 gap-1.5 text-center text-xs">
                   {['RECEIVED', 'IDENTITY_VERIFIED', 'SCOPING', 'SYSTEM_DISCOVERY', 'EXECUTION_IN_PROGRESS', 'AUDIT_VERIFIED', 'COMMUNICATED_TO_PRINCIPAL', 'CLOSED_FULFILLED'].map((st, i) => (
                     <div
                       key={st}
@@ -198,7 +198,7 @@ export const DPDPDataPrincipalRightsCenter: React.FC<DPDPDataPrincipalRightsCent
 
               {/* Action Buttons */}
               <div className="space-y-2">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Advance Workflow Action:</span>
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Advance Workflow Action:</span>
                 <div className="flex flex-wrap gap-2">
                   {selectedReq.status === 'SCOPING' && (
                     <button
@@ -243,15 +243,15 @@ export const DPDPDataPrincipalRightsCenter: React.FC<DPDPDataPrincipalRightsCent
 
               {/* Communication Log */}
               <div className="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Communication & Audit Trail</span>
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Communication & Audit Trail</span>
                 <div className="space-y-1.5 text-xs">
                   {selectedReq.communicationsLog.map((log, idx) => (
                     <div key={idx} className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 flex items-start justify-between gap-2">
                       <div>
                         <div className="font-semibold text-slate-800 dark:text-slate-200">{log.sender} ({log.channel})</div>
-                        <div className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">{log.messageSummary}</div>
+                        <div className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">{log.messageSummary}</div>
                       </div>
-                      <span className="text-[10px] font-mono text-slate-400 whitespace-nowrap">
+                      <span className="text-xs font-mono text-slate-400 whitespace-nowrap">
                         {new Date(log.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                       </span>
                     </div>
@@ -286,7 +286,7 @@ export const DPDPDataPrincipalRightsCenter: React.FC<DPDPDataPrincipalRightsCent
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Statutory Right Type *
               </label>
               <select
@@ -305,7 +305,7 @@ export const DPDPDataPrincipalRightsCenter: React.FC<DPDPDataPrincipalRightsCent
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Data Principal Full Name *
               </label>
               <input
@@ -319,7 +319,7 @@ export const DPDPDataPrincipalRightsCenter: React.FC<DPDPDataPrincipalRightsCent
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Data Principal Email *
               </label>
               <input
@@ -333,7 +333,7 @@ export const DPDPDataPrincipalRightsCenter: React.FC<DPDPDataPrincipalRightsCent
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Identity Verification Method
               </label>
               <select

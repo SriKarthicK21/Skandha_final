@@ -497,13 +497,13 @@ export const EnterpriseRealTimeControlGraph: React.FC = () => {
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-sky-400 px-2.5 py-0.5 rounded-full bg-sky-950/80 border border-sky-700/50">
+                  <span className="text-xs font-bold uppercase tracking-wider text-sky-400 px-2.5 py-0.5 rounded-full bg-sky-950/80 border border-sky-700/50">
                     CACM Provenance Engine
                   </span>
-                  <span className="text-[11px] font-mono text-emerald-400 px-2.5 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-700/50">
+                  <span className="text-xs font-mono text-emerald-400 px-2.5 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-700/50">
                     ISO 19011:2018 & Clause 7.5.3
                   </span>
-                  <span className="text-[11px] font-mono text-purple-400 px-2.5 py-0.5 rounded-full bg-purple-950/80 border border-purple-700/50">
+                  <span className="text-xs font-mono text-purple-400 px-2.5 py-0.5 rounded-full bg-purple-950/80 border border-purple-700/50">
                     7-Hop Full Lineage
                   </span>
                 </div>
@@ -535,7 +535,7 @@ export const EnterpriseRealTimeControlGraph: React.FC = () => {
               <Layers className="w-4 h-4 text-sky-400" />
             </div>
             <div className="mt-2 text-2xl font-black text-white font-mono">{metrics.total}</div>
-            <div className="mt-1 text-[11px] text-slate-500">Continuous scope</div>
+            <div className="mt-1 text-xs text-slate-500">Continuous scope</div>
           </div>
 
           {/* Conforming Controls */}
@@ -545,7 +545,7 @@ export const EnterpriseRealTimeControlGraph: React.FC = () => {
               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
             </div>
             <div className="mt-2 text-2xl font-black text-emerald-400 font-mono">{metrics.conforming}</div>
-            <div className="mt-1 text-[11px] text-emerald-500/90 font-mono">100% verified</div>
+            <div className="mt-1 text-xs text-emerald-500/90 font-mono">100% verified</div>
           </div>
 
           {/* Drift Detected */}
@@ -555,7 +555,7 @@ export const EnterpriseRealTimeControlGraph: React.FC = () => {
               <AlertTriangle className="w-4 h-4 text-amber-400" />
             </div>
             <div className="mt-2 text-2xl font-black text-amber-400 font-mono">{metrics.drift}</div>
-            <div className="mt-1 text-[11px] text-amber-500/90">Grace period active</div>
+            <div className="mt-1 text-xs text-amber-500/90">Grace period active</div>
           </div>
 
           {/* Deficient / Critical */}
@@ -565,7 +565,7 @@ export const EnterpriseRealTimeControlGraph: React.FC = () => {
               <XCircle className="w-4 h-4 text-rose-400" />
             </div>
             <div className="mt-2 text-2xl font-black text-rose-400 font-mono">{metrics.deficient}</div>
-            <div className="mt-1 text-[11px] text-rose-500/90">CAPA required</div>
+            <div className="mt-1 text-xs text-rose-500/90">CAPA required</div>
           </div>
 
           {/* Evidence Decay / Gaps */}
@@ -575,7 +575,7 @@ export const EnterpriseRealTimeControlGraph: React.FC = () => {
               <FolderCheck className="w-4 h-4 text-purple-400" />
             </div>
             <div className="mt-2 text-2xl font-black text-purple-400 font-mono">{metrics.evidenceGap}</div>
-            <div className="mt-1 text-[11px] text-purple-500/90">Expired/stale evidence</div>
+            <div className="mt-1 text-xs text-purple-500/90">Expired/stale evidence</div>
           </div>
 
           {/* Automated Control Testing (ACT) Coverage */}
@@ -585,7 +585,7 @@ export const EnterpriseRealTimeControlGraph: React.FC = () => {
               <Radio className="w-4 h-4 text-indigo-400" />
             </div>
             <div className="mt-2 text-2xl font-black text-indigo-400 font-mono">{metrics.automatedCoveragePct}%</div>
-            <div className="mt-1 text-[11px] text-indigo-400/80">Live automated probes</div>
+            <div className="mt-1 text-xs text-indigo-400/80">Live automated probes</div>
           </div>
         </div>
 
@@ -686,7 +686,7 @@ export const EnterpriseRealTimeControlGraph: React.FC = () => {
             {/* Legend Banner */}
             <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between flex-wrap gap-2 text-xs">
               <div className="flex items-center space-x-4">
-                <span className="text-slate-400 font-bold uppercase tracking-wider text-[10px]">7-Hop Provenance Pipeline:</span>
+                <span className="text-slate-400 font-bold uppercase tracking-wider text-xs">7-Hop Provenance Pipeline:</span>
                 <span className="flex items-center gap-1 text-slate-300"><Server className="w-3 h-3 text-sky-400" /> 1. Asset</span>
                 <ArrowRight className="w-3 h-3 text-slate-600" />
                 <span className="flex items-center gap-1 text-slate-300"><Flame className="w-3 h-3 text-rose-400" /> 2. Risk</span>
@@ -701,7 +701,7 @@ export const EnterpriseRealTimeControlGraph: React.FC = () => {
                 <ArrowRight className="w-3 h-3 text-slate-600" />
                 <span className="flex items-center gap-1 text-slate-300"><Award className="w-3 h-3 text-teal-400" /> 7. Mgmt Review</span>
               </div>
-              <div className="text-[11px] text-slate-400 font-mono">
+              <div className="text-xs text-slate-400 font-mono">
                 Showing {filteredNodes.length} of {lineageNodes.length} lineage chains
               </div>
             </div>
@@ -737,7 +737,7 @@ export const EnterpriseRealTimeControlGraph: React.FC = () => {
                           <span className="font-bold text-white text-sm">
                             {node.controlTitle}
                           </span>
-                          <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-medium">
+                          <span className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-medium">
                             {node.framework}
                           </span>
                         </div>
@@ -745,25 +745,25 @@ export const EnterpriseRealTimeControlGraph: React.FC = () => {
                         <div className="flex items-center space-x-2">
                           {/* Health status badge */}
                           {node.overallHealth === 'CONFORMING' && (
-                            <span className="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold flex items-center gap-1">
+                            <span className="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold flex items-center gap-1">
                               <CheckCircle2 className="w-3 h-3 text-emerald-400" />
                               Conforming
                             </span>
                           )}
                           {node.overallHealth === 'DRIFT' && (
-                            <span className="px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-[11px] font-bold flex items-center gap-1">
+                            <span className="px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-bold flex items-center gap-1">
                               <AlertTriangle className="w-3 h-3 text-amber-400" />
                               Drift Warning
                             </span>
                           )}
                           {node.overallHealth === 'DEFICIENT' && (
-                            <span className="px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[11px] font-bold flex items-center gap-1">
+                            <span className="px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-bold flex items-center gap-1">
                               <XCircle className="w-3 h-3 text-rose-400" />
                               Deficient / NC
                             </span>
                           )}
                           {node.overallHealth === 'EVIDENCE_GAP' && (
-                            <span className="px-2.5 py-1 rounded-full bg-purple-500/20 border border-purple-500/40 text-purple-300 text-[11px] font-bold flex items-center gap-1">
+                            <span className="px-2.5 py-1 rounded-full bg-purple-500/20 border border-purple-500/40 text-purple-300 text-xs font-bold flex items-center gap-1">
                               <FolderCheck className="w-3 h-3 text-purple-400" />
                               Evidence Expired
                             </span>
@@ -807,12 +807,12 @@ export const EnterpriseRealTimeControlGraph: React.FC = () => {
                       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-7 gap-2 text-xs">
                         {/* 1. Asset Node */}
                         <div className="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800/80 space-y-1">
-                          <div className="flex items-center justify-between text-[10px] text-slate-400 font-bold uppercase">
+                          <div className="flex items-center justify-between text-xs text-slate-400 font-bold uppercase">
                             <span className="flex items-center gap-1">
                               <Server className="w-2.5 h-2.5 text-sky-400" />
                               Asset
                             </span>
-                            <span className={`px-1 rounded text-[9px] ${
+                            <span className={`px-1 rounded text-xs ${
                               node.asset.criticality === 'Critical' ? 'bg-rose-500/20 text-rose-300 font-bold' : 'bg-slate-800 text-slate-300'
                             }`}>
                               {node.asset.criticality}
@@ -821,22 +821,22 @@ export const EnterpriseRealTimeControlGraph: React.FC = () => {
                           <div className="font-semibold text-slate-200 truncate" title={node.asset.name}>
                             {node.asset.name}
                           </div>
-                          <div className="text-[10px] text-slate-400 truncate">{node.asset.type}</div>
+                          <div className="text-xs text-slate-400 truncate">{node.asset.type}</div>
                         </div>
 
                         {/* 2. Risk Node */}
                         <div className="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800/80 space-y-1">
-                          <div className="flex items-center justify-between text-[10px] text-slate-400 font-bold uppercase">
+                          <div className="flex items-center justify-between text-xs text-slate-400 font-bold uppercase">
                             <span className="flex items-center gap-1">
                               <Flame className="w-2.5 h-2.5 text-rose-400" />
                               Risk
                             </span>
-                            <span className="font-mono text-[9px] text-amber-300">{node.risk.code}</span>
+                            <span className="font-mono text-xs text-amber-300">{node.risk.code}</span>
                           </div>
                           <div className="font-semibold text-slate-200 truncate" title={node.risk.title}>
                             {node.risk.title}
                           </div>
-                          <div className="flex items-center justify-between text-[10px] text-slate-400">
+                          <div className="flex items-center justify-between text-xs text-slate-400">
                             <span>Inh: <strong className="text-rose-400 font-mono">{node.risk.inherentScore}</strong></span>
                             <span>Res: <strong className={`font-mono ${node.risk.residualScore > 10 ? 'text-rose-400' : 'text-emerald-400'}`}>{node.risk.residualScore}</strong></span>
                           </div>
@@ -844,17 +844,17 @@ export const EnterpriseRealTimeControlGraph: React.FC = () => {
 
                         {/* 3. Control Node */}
                         <div className="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800/80 space-y-1">
-                          <div className="flex items-center justify-between text-[10px] text-slate-400 font-bold uppercase">
+                          <div className="flex items-center justify-between text-xs text-slate-400 font-bold uppercase">
                             <span className="flex items-center gap-1">
                               <ShieldCheck className="w-2.5 h-2.5 text-emerald-400" />
                               Control
                             </span>
-                            <span className="text-[9px] text-emerald-400">CMMI {node.control.maturityLevel}</span>
+                            <span className="text-xs text-emerald-400">CMMI {node.control.maturityLevel}</span>
                           </div>
                           <div className="font-semibold text-slate-200 truncate">
                             {node.control.implementationStatus}
                           </div>
-                          <div className="text-[10px] text-slate-400 truncate">Dept: {node.control.owner}</div>
+                          <div className="text-xs text-slate-400 truncate">Dept: {node.control.owner}</div>
                         </div>
 
                         {/* 4. Telemetry ACT Node */}
@@ -863,17 +863,17 @@ export const EnterpriseRealTimeControlGraph: React.FC = () => {
                           node.telemetry.status === 'FAIL' ? 'bg-rose-950/40 border-rose-800/60' :
                           'bg-amber-950/40 border-amber-800/60'
                         }`}>
-                          <div className="flex items-center justify-between text-[10px] text-slate-400 font-bold uppercase">
+                          <div className="flex items-center justify-between text-xs text-slate-400 font-bold uppercase">
                             <span className="flex items-center gap-1">
                               <Radio className="w-2.5 h-2.5 text-indigo-400" />
                               ACT Probe
                             </span>
-                            <span className="font-mono text-[9px] text-indigo-300">{node.telemetry.provider}</span>
+                            <span className="font-mono text-xs text-indigo-300">{node.telemetry.provider}</span>
                           </div>
                           <div className="font-semibold text-slate-200 truncate" title={node.telemetry.testName}>
                             {node.telemetry.status}
                           </div>
-                          <div className="text-[10px] text-slate-400 truncate font-mono">{node.telemetry.metricValue}</div>
+                          <div className="text-xs text-slate-400 truncate font-mono">{node.telemetry.metricValue}</div>
                         </div>
 
                         {/* 5. Evidence Node */}
@@ -882,19 +882,19 @@ export const EnterpriseRealTimeControlGraph: React.FC = () => {
                           node.evidence.status === 'Expired' ? 'bg-purple-950/40 border-purple-800/60' :
                           'bg-slate-950/80 border-slate-800/80'
                         }`}>
-                          <div className="flex items-center justify-between text-[10px] text-slate-400 font-bold uppercase">
+                          <div className="flex items-center justify-between text-xs text-slate-400 font-bold uppercase">
                             <span className="flex items-center gap-1">
                               <FileCheck2 className="w-2.5 h-2.5 text-purple-400" />
                               Evidence
                             </span>
-                            <span className={`text-[9px] ${node.evidence.status === 'Verified' ? 'text-emerald-400' : 'text-purple-300'}`}>
+                            <span className={`text-xs ${node.evidence.status === 'Verified' ? 'text-emerald-400' : 'text-purple-300'}`}>
                               {node.evidence.status}
                             </span>
                           </div>
                           <div className="font-semibold text-slate-200 truncate" title={node.evidence.title}>
                             {node.evidence.title}
                           </div>
-                          <div className="text-[9px] text-slate-500 font-mono truncate">
+                          <div className="text-xs text-slate-500 font-mono truncate">
                             SHA: {node.evidence.sha256Hash.substring(0, 10)}...
                           </div>
                         </div>
@@ -903,36 +903,36 @@ export const EnterpriseRealTimeControlGraph: React.FC = () => {
                         <div className={`p-2.5 rounded-xl border space-y-1 ${
                           node.finding.hasActiveNC ? 'bg-rose-950/30 border-rose-800/50' : 'bg-slate-950/80 border-slate-800/80'
                         }`}>
-                          <div className="flex items-center justify-between text-[10px] text-slate-400 font-bold uppercase">
+                          <div className="flex items-center justify-between text-xs text-slate-400 font-bold uppercase">
                             <span className="flex items-center gap-1">
                               <Wrench className="w-2.5 h-2.5 text-amber-400" />
                               CAPA
                             </span>
-                            <span className="font-mono text-[9px] text-amber-300">
+                            <span className="font-mono text-xs text-amber-300">
                               {node.finding.findingCode || 'Clean'}
                             </span>
                           </div>
                           <div className="font-semibold text-slate-200 truncate">
                             {node.finding.hasActiveNC ? (node.finding.severity || 'NC Active') : 'No Open NC'}
                           </div>
-                          <div className="text-[10px] text-slate-400 truncate">
+                          <div className="text-xs text-slate-400 truncate">
                             {node.finding.hasActiveNC ? 'Remediation queued' : 'Closed & verified'}
                           </div>
                         </div>
 
                         {/* 7. Management Review Node */}
                         <div className="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800/80 space-y-1">
-                          <div className="flex items-center justify-between text-[10px] text-slate-400 font-bold uppercase">
+                          <div className="flex items-center justify-between text-xs text-slate-400 font-bold uppercase">
                             <span className="flex items-center gap-1">
                               <Award className="w-2.5 h-2.5 text-teal-400" />
                               Cl. 9.3 MRM
                             </span>
-                            <span className="text-[9px] text-teal-400">Ratified</span>
+                            <span className="text-xs text-teal-400">Ratified</span>
                           </div>
                           <div className="font-semibold text-slate-200 truncate">
                             {node.mgmtReview.decision}
                           </div>
-                          <div className="text-[10px] text-slate-400 truncate">
+                          <div className="text-xs text-slate-400 truncate">
                             {node.mgmtReview.reviewDate}
                           </div>
                         </div>
@@ -951,7 +951,7 @@ export const EnterpriseRealTimeControlGraph: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-slate-950/90 text-slate-400 border-b border-slate-800 text-[11px] font-mono uppercase tracking-wider">
+                  <tr className="bg-slate-950/90 text-slate-400 border-b border-slate-800 text-xs font-mono uppercase tracking-wider">
                     <th className="px-4 py-3">Control Code</th>
                     <th className="px-4 py-3">Title & Domain</th>
                     <th className="px-4 py-3">Linked Asset</th>
@@ -971,17 +971,17 @@ export const EnterpriseRealTimeControlGraph: React.FC = () => {
                       </td>
                       <td className="px-4 py-3">
                         <div className="font-semibold text-slate-200">{node.controlTitle}</div>
-                        <div className="text-[10px] text-slate-400">{node.domain}</div>
+                        <div className="text-xs text-slate-400">{node.domain}</div>
                       </td>
                       <td className="px-4 py-3">
                         <div className="text-slate-300 font-medium">{node.asset.name}</div>
-                        <div className="text-[10px] text-slate-500">{node.asset.type} • {node.asset.criticality}</div>
+                        <div className="text-xs text-slate-500">{node.asset.type} • {node.asset.criticality}</div>
                       </td>
                       <td className="px-4 py-3">
                         <div className="text-slate-300 font-mono text-xs">
                           Inh: <span className="text-rose-400">{node.risk.inherentScore}</span> | Res: <span className={node.risk.residualScore > 10 ? 'text-rose-400 font-bold' : 'text-emerald-400'}>{node.risk.residualScore}</span>
                         </div>
-                        <div className="text-[10px] text-slate-500 truncate max-w-[140px]">{node.risk.code}: {node.risk.title}</div>
+                        <div className="text-xs text-slate-500 truncate max-w-[140px]">{node.risk.code}: {node.risk.title}</div>
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex items-center space-x-1.5">
@@ -991,26 +991,26 @@ export const EnterpriseRealTimeControlGraph: React.FC = () => {
                           }`} />
                           <span className="font-mono text-slate-200">{node.telemetry.provider}</span>
                         </div>
-                        <div className="text-[10px] text-slate-400 truncate max-w-[140px]">{node.telemetry.metricValue}</div>
+                        <div className="text-xs text-slate-400 truncate max-w-[140px]">{node.telemetry.metricValue}</div>
                       </td>
                       <td className="px-4 py-3">
                         <div className="text-slate-300 truncate max-w-[160px]">{node.evidence.title}</div>
-                        <div className="text-[9px] font-mono text-purple-400 truncate max-w-[160px]">
+                        <div className="text-xs font-mono text-purple-400 truncate max-w-[160px]">
                           SHA-256: {node.evidence.sha256Hash.substring(0, 16)}...
                         </div>
                       </td>
                       <td className="px-4 py-3">
                         {node.finding.hasActiveNC ? (
-                          <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold text-[10px] border border-rose-500/40">
+                          <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold text-xs border border-rose-500/40">
                             {node.finding.findingCode || 'NC Open'}
                           </span>
                         ) : (
-                          <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold text-[10px] border border-emerald-500/40">
+                          <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold text-xs border border-emerald-500/40">
                             Conforming
                           </span>
                         )}
                       </td>
-                      <td className="px-4 py-3 text-[11px] text-slate-400">
+                      <td className="px-4 py-3 text-xs text-slate-400">
                         <span className="text-teal-400 font-mono">Yes</span> ({node.mgmtReview.reviewDate})
                       </td>
                       <td className="px-4 py-3 text-right">
@@ -1134,10 +1134,10 @@ export const EnterpriseRealTimeControlGraph: React.FC = () => {
                   <span className="text-xs text-emerald-400 font-bold">{selectedNode.evidence.status}</span>
                 </div>
                 <div className="text-xs text-white font-medium">{selectedNode.evidence.title}</div>
-                <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-[11px] font-mono text-purple-300 break-all">
+                <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-purple-300 break-all">
                   SHA-256: {selectedNode.evidence.sha256Hash}
                 </div>
-                <div className="text-[11px] text-slate-400 flex items-center justify-between">
+                <div className="text-xs text-slate-400 flex items-center justify-between">
                   <span>Collected: {selectedNode.evidence.uploadedDate}</span>
                   <span>Validity: {selectedNode.evidence.freshnessDaysRemaining} days remaining</span>
                 </div>
@@ -1186,7 +1186,7 @@ export const EnterpriseRealTimeControlGraph: React.FC = () => {
                 <div className="text-xs text-slate-300">
                   <strong className="text-white">Board Decision:</strong> {selectedNode.mgmtReview.decision}
                 </div>
-                <div className="text-[11px] text-slate-400 flex items-center justify-between pt-1">
+                <div className="text-xs text-slate-400 flex items-center justify-between pt-1">
                   <span>Chair: {selectedNode.mgmtReview.chairPerson}</span>
                   <span>Date: {selectedNode.mgmtReview.reviewDate}</span>
                 </div>

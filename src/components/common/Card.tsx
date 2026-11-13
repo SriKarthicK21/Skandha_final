@@ -393,7 +393,7 @@ export const CardBadge: React.FC<CardBadgeProps> = ({
 
   return (
     <span
-      className={`inline-flex items-center space-x-1 px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-medium border leading-none whitespace-nowrap shrink-0 ${getBadgeClasses()} ${className}`}
+      className={`inline-flex items-center space-x-1 px-2 py-0.5 rounded-md text-xs sm:text-xs font-medium border leading-none whitespace-nowrap shrink-0 ${getBadgeClasses()} ${className}`}
       {...props}
     >
       {children}

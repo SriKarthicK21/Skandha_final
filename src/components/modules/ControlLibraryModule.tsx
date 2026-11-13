@@ -64,7 +64,7 @@ export const ControlLibraryModule: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center space-x-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800">
+              <span className="text-xs font-bold uppercase tracking-wider text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800">
                 Master Security Controls Framework
               </span>
               <span className="text-xs text-slate-400">Standard: ISO/IEC 27001:2022 Annex A</span>
@@ -150,11 +150,11 @@ export const ControlLibraryModule: React.FC = () => {
                   <div>
                     <h3 className="text-xs font-bold text-white flex items-center space-x-2">
                       <span>{ctrl.title}</span>
-                      <span className="text-[10px] px-1.5 py-0.2 rounded bg-slate-800 text-slate-400 font-normal">
+                      <span className="text-xs px-1.5 py-0.2 rounded bg-slate-800 text-slate-400 font-normal">
                         {ctrl.category}
                       </span>
                     </h3>
-                    <p className="text-[11px] text-slate-400 line-clamp-1 mt-0.5">
+                    <p className="text-xs text-slate-400 line-clamp-1 mt-0.5">
                       {ctrl.description}
                     </p>
                   </div>
@@ -191,6 +191,9 @@ export const ControlLibraryModule: React.FC = () => {
 
                   <button
                     onClick={() => toggleExpand(ctrl.id)}
+                    type="button"
+                    aria-expanded={isExpanded}
+                    aria-label={`${isExpanded ? 'Hide' : 'Show'} details for ${ctrl.id}`}
                     className="p-1 rounded-lg bg-slate-800 text-slate-400 hover:text-white"
                   >
                     {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -208,7 +211,7 @@ export const ControlLibraryModule: React.FC = () => {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-                      <h4 className="font-bold text-sky-400 text-[11px] uppercase">
+                      <h4 className="font-bold text-sky-400 text-xs uppercase">
                         Applicability Justification & Scope Context
                       </h4>
                       <input
@@ -221,20 +224,20 @@ export const ControlLibraryModule: React.FC = () => {
                     </div>
 
                     <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-                      <h4 className="font-bold text-emerald-400 text-[11px] uppercase">
+                      <h4 className="font-bold text-emerald-400 text-xs uppercase">
                         Mapped Operational Evidence ({mappedEvidence.length} Artefacts)
                       </h4>
                       {mappedEvidence.length > 0 ? (
                         <div className="space-y-1">
                           {mappedEvidence.map(e => (
-                            <div key={e.id} className="flex items-center justify-between text-[11px] text-slate-300">
+                            <div key={e.id} className="flex items-center justify-between text-xs text-slate-300">
                               <span className="truncate">{e.title}</span>
-                              <span className="text-emerald-400 font-mono text-[10px]">{e.status}</span>
+                              <span className="text-emerald-400 font-mono text-xs">{e.status}</span>
                             </div>
                           ))}
                         </div>
                       ) : (
-                        <p className="text-slate-500 text-[11px]">No evidence artefacts mapped yet.</p>
+                        <p className="text-slate-500 text-xs">No evidence artefacts mapped yet.</p>
                       )}
                     </div>
                   </div>

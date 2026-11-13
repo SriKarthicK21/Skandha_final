@@ -90,7 +90,7 @@ export const GapAssessmentModule: React.FC = () => {
       <div className="p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-900 to-sky-950/40 border border-slate-800 shadow-md">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800">
+            <span className="text-xs font-bold uppercase tracking-wider text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800">
               ISO/IEC 27001 & CMMI Maturity Benchmarking
             </span>
             <h1 className="text-xl font-bold text-white mt-1">ISMS Gap Assessment & CMMI Maturity Matrix</h1>
@@ -132,31 +132,31 @@ export const GapAssessmentModule: React.FC = () => {
       {/* KPI Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
-          <div className="text-[10px] uppercase font-bold text-slate-400">Average Maturity Score</div>
+          <div className="text-xs uppercase font-bold text-slate-400">Average Maturity Score</div>
           <div className="text-2xl font-black text-sky-400">{averageCurrent} <span className="text-sm font-normal text-slate-400">/ 5.0</span></div>
-          <div className="text-[11px] text-slate-400">Target: Level 4 (Managed)</div>
+          <div className="text-xs text-slate-400">Target: Level 4 (Managed)</div>
         </div>
 
         <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
-          <div className="text-[10px] uppercase font-bold text-slate-400">Audit Readiness Alignment</div>
+          <div className="text-xs uppercase font-bold text-slate-400">Audit Readiness Alignment</div>
           <div className="text-2xl font-black text-emerald-400">{maturityPercentage}%</div>
-          <div className="text-[11px] text-slate-400">Stage 1 Audit Benchmark: 80%</div>
+          <div className="text-xs text-slate-400">Stage 1 Audit Benchmark: 80%</div>
         </div>
 
         <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
-          <div className="text-[10px] uppercase font-bold text-slate-400">Domains at Target</div>
+          <div className="text-xs uppercase font-bold text-slate-400">Domains at Target</div>
           <div className="text-2xl font-black text-indigo-400">
             {domains.filter(d => d.currentScore >= d.targetScore).length} / {domains.length}
           </div>
-          <div className="text-[11px] text-slate-400">Ready for External Inspection</div>
+          <div className="text-xs text-slate-400">Ready for External Inspection</div>
         </div>
 
         <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
-          <div className="text-[10px] uppercase font-bold text-slate-400">Maturity Gaps Identified</div>
+          <div className="text-xs uppercase font-bold text-slate-400">Maturity Gaps Identified</div>
           <div className="text-2xl font-black text-amber-400">
             {domains.filter(d => d.currentScore < d.targetScore).length}
           </div>
-          <div className="text-[11px] text-slate-400">Requires Remediation Action</div>
+          <div className="text-xs text-slate-400">Requires Remediation Action</div>
         </div>
       </div>
 
@@ -183,7 +183,7 @@ export const GapAssessmentModule: React.FC = () => {
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-2">
-                    <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-sky-400">
+                    <span className="font-mono text-xs font-bold px-1.5 py-0.5 rounded bg-slate-800 text-sky-400">
                       {domain.clause}
                     </span>
                     <span className="text-xs font-bold text-white">{domain.name}</span>
@@ -194,7 +194,7 @@ export const GapAssessmentModule: React.FC = () => {
                   </span>
                 </div>
 
-                <p className="text-[11px] text-slate-400 leading-relaxed">{domain.description}</p>
+                <p className="text-xs text-slate-400 leading-relaxed">{domain.description}</p>
 
                 {/* Progress bar */}
                 <div className="w-full h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
@@ -215,7 +215,7 @@ export const GapAssessmentModule: React.FC = () => {
                       <button
                         key={lvl}
                         onClick={() => handleScoreChange(idx, lvl)}
-                        className={`w-6 h-6 rounded-md text-[10px] font-bold transition ${
+                        className={`w-6 h-6 rounded-md text-xs font-bold transition ${
                           domain.currentScore === lvl
                             ? 'bg-sky-600 text-white ring-1 ring-sky-400'
                             : 'bg-slate-950 text-slate-400 hover:text-white border border-slate-800'
@@ -230,7 +230,7 @@ export const GapAssessmentModule: React.FC = () => {
                   {hasGap && (
                     <button
                       onClick={() => handleGenerateRemediationTask(domain)}
-                      className="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-[10px] font-bold transition flex items-center space-x-1"
+                      className="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold transition flex items-center space-x-1"
                     >
                       <Sparkles className="w-3 h-3" />
                       <span>Create Task</span>
@@ -255,11 +255,11 @@ export const GapAssessmentModule: React.FC = () => {
                   <div className="flex items-center space-x-2">
                     <span className="font-mono text-xs font-bold text-amber-400">{domain.clause}</span>
                     <span className="text-xs font-bold text-white">{domain.name}</span>
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-800">
+                    <span className="text-xs px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-800">
                       Gap: {domain.targetScore - domain.currentScore} Level Deficit
                     </span>
                   </div>
-                  <div className="text-[11px] text-slate-400">
+                  <div className="text-xs text-slate-400">
                     Required Evidence: <strong className="text-slate-200">{domain.evidenceNeeded}</strong>
                   </div>
                 </div>
@@ -387,7 +387,7 @@ export const FrameworksModule: React.FC = () => {
       {activeTab === 'catalog' && (
         <div className="space-y-6 pt-4">
           <div className="p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-900 to-sky-950/40 border border-slate-800 shadow-md">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800">
+            <span className="text-xs font-bold uppercase tracking-wider text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800">
               Standard-Agnostic Engine
             </span>
             <h1 className="text-xl font-bold text-white mt-1">Supported Standards & Security Frameworks</h1>
@@ -401,7 +401,7 @@ export const FrameworksModule: React.FC = () => {
               <div key={idx} className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3 shadow-sm">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs font-bold text-white">{fw.code}</span>
-                  <span className={`text-[10px] px-2.5 py-0.5 rounded-full font-bold border ${fw.badge}`}>
+                  <span className={`text-xs px-2.5 py-0.5 rounded-full font-bold border ${fw.badge}`}>
                     {fw.status}
                   </span>
                 </div>
@@ -431,7 +431,7 @@ export const RequirementsModule: React.FC = () => {
   return (
     <PageContainer id="requirements-module">
       <div className="p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-900 to-sky-950/40 border border-slate-800 shadow-md">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800">
+        <span className="text-xs font-bold uppercase tracking-wider text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800">
           ISO 27001:2022 Mandatory Core
         </span>
         <h1 className="text-xl font-bold text-white mt-1">Management System Requirements (Clauses 4 to 10)</h1>
@@ -594,7 +594,7 @@ export const ProcessesModule: React.FC = () => {
       <div className="p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-900 to-sky-950/40 border border-slate-800 shadow-md">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800">
+            <span className="text-xs font-bold uppercase tracking-wider text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800">
               ISO 27001 Clause 8.1 & MAS TRM Critical Systems
             </span>
             <h1 className="text-xl font-bold text-white mt-1">Critical Business Processes & System Dependencies</h1>
@@ -623,19 +623,19 @@ export const ProcessesModule: React.FC = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
-          <div className="text-[10px] uppercase font-bold text-slate-400">Total Business Processes</div>
+          <div className="text-xs uppercase font-bold text-slate-400">Total Business Processes</div>
           <div className="text-2xl font-black text-sky-400">{processes.length}</div>
-          <div className="text-[11px] text-slate-400">Registered in BIA Registry</div>
+          <div className="text-xs text-slate-400">Registered in BIA Registry</div>
         </div>
         <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
-          <div className="text-[10px] uppercase font-bold text-slate-400">MAS TRM Critical Systems</div>
+          <div className="text-xs uppercase font-bold text-slate-400">MAS TRM Critical Systems</div>
           <div className="text-2xl font-black text-rose-400">{processes.filter(p => p.criticality === 'CRITICAL').length}</div>
-          <div className="text-[11px] text-slate-400">RTO &lt; 2h & 99.99% SLA Mandate</div>
+          <div className="text-xs text-slate-400">RTO &lt; 2h & 99.99% SLA Mandate</div>
         </div>
         <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
-          <div className="text-[10px] uppercase font-bold text-slate-400">BIA Verified Status</div>
+          <div className="text-xs uppercase font-bold text-slate-400">BIA Verified Status</div>
           <div className="text-2xl font-black text-emerald-400">{processes.filter(p => p.status === 'BIA Verified').length} / {processes.length}</div>
-          <div className="text-[11px] text-slate-400">Annual BIA Completed</div>
+          <div className="text-xs text-slate-400">Annual BIA Completed</div>
         </div>
       </div>
 
@@ -655,7 +655,7 @@ export const ProcessesModule: React.FC = () => {
 
               <div className="flex items-center space-x-2 shrink-0">
                 <span
-                  className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${
+                  className={`text-xs font-bold px-2.5 py-0.5 rounded-full border ${
                     proc.criticality === 'CRITICAL'
                       ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
                       : proc.criticality === 'HIGH'
@@ -665,7 +665,7 @@ export const ProcessesModule: React.FC = () => {
                 >
                   {proc.criticality}
                 </span>
-                <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
                   {proc.status}
                 </span>
               </div>
@@ -673,20 +673,20 @@ export const ProcessesModule: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs pt-1 border-t border-slate-800/80">
               <div>
-                <span className="text-slate-500 block text-[10px] uppercase font-bold">Department</span>
+                <span className="text-slate-500 block text-xs uppercase font-bold">Department</span>
                 <span className="text-slate-300 font-medium">{proc.department}</span>
               </div>
               <div>
-                <span className="text-slate-500 block text-[10px] uppercase font-bold">Process Owner</span>
+                <span className="text-slate-500 block text-xs uppercase font-bold">Process Owner</span>
                 <span className="text-slate-300 font-medium">{proc.owner}</span>
               </div>
               <div>
-                <span className="text-slate-500 block text-[10px] uppercase font-bold">Recovery Targets</span>
+                <span className="text-slate-500 block text-xs uppercase font-bold">Recovery Targets</span>
                 <span className="text-sky-300 font-mono font-semibold">RTO: {proc.rto} | RPO: {proc.rpo}</span>
               </div>
               <div>
-                <span className="text-slate-500 block text-[10px] uppercase font-bold">ISO & MAS Mapping</span>
-                <span className="text-slate-300 font-mono text-[11px]">{proc.isoControlMapping.join(', ')}</span>
+                <span className="text-slate-500 block text-xs uppercase font-bold">ISO & MAS Mapping</span>
+                <span className="text-slate-300 font-mono text-xs">{proc.isoControlMapping.join(', ')}</span>
               </div>
             </div>
           </div>

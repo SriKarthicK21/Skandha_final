@@ -135,21 +135,21 @@ export const PriorityActionsSection: React.FC<PriorityActionsSectionProps> = ({
     switch (severity) {
       case 'CRITICAL':
         return (
-          <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-rose-500/15 text-rose-400 border border-rose-500/30">
+          <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded text-xs font-bold font-mono bg-rose-500/15 text-rose-400 border border-rose-500/30">
             <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
             <span>CRITICAL</span>
           </span>
         );
       case 'HIGH':
         return (
-          <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-amber-500/15 text-amber-400 border border-amber-500/30">
+          <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded text-xs font-bold font-mono bg-amber-500/15 text-amber-400 border border-amber-500/30">
             <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
             <span>HIGH</span>
           </span>
         );
       case 'MEDIUM':
         return (
-          <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-blue-500/15 text-blue-400 border border-blue-500/30">
+          <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded text-xs font-bold font-mono bg-blue-500/15 text-blue-400 border border-blue-500/30">
             <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
             <span>MEDIUM</span>
           </span>
@@ -166,7 +166,7 @@ export const PriorityActionsSection: React.FC<PriorityActionsSectionProps> = ({
           <div>
             <h2 className="text-sm font-bold tracking-tight flex items-center space-x-2">
               <span className={isLight ? 'text-slate-900' : 'text-white'}>Priority Actions</span>
-              <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full font-bold ${
+              <span className={`text-xs font-mono px-2 py-0.5 rounded-full font-bold ${
                 isLight ? 'bg-indigo-50 text-indigo-700 border border-indigo-200' : 'bg-indigo-500/20 text-indigo-300'
               }`}>
                 {actions.length} Pending
@@ -202,7 +202,7 @@ export const PriorityActionsSection: React.FC<PriorityActionsSectionProps> = ({
                 <div className="flex items-center space-x-2">
                   <span className={`text-xs font-mono font-bold ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>{`0${index + 1}`}</span>
                   {severityBadge(act.severity)}
-                  <span className={`text-[11px] font-medium truncate ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>{act.category}</span>
+                  <span className={`text-xs font-medium truncate ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>{act.category}</span>
                 </div>
 
                 <h4 className={`text-xs font-bold mt-1.5 transition ${
@@ -213,13 +213,13 @@ export const PriorityActionsSection: React.FC<PriorityActionsSectionProps> = ({
 
                 {act.impactIndicator && (
                   <div className="mt-1">
-                    <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                    <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
                       ⚡ {act.impactIndicator}
                     </span>
                   </div>
                 )}
 
-                <div className={`flex items-center space-x-4 mt-2 text-[11px] ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>
+                <div className={`flex items-center space-x-4 mt-2 text-xs ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>
                   <span className="flex items-center space-x-1">
                     <span className={isLight ? 'text-slate-400' : 'text-slate-500'}>Owner:</span>
                     <strong className={`font-medium ${isLight ? 'text-slate-800' : 'text-slate-200'}`}>{act.owner}</strong>

@@ -8,7 +8,7 @@ import { SkandaGRCopilotIcon } from '../ai/SkandaGRCopilotIcon';
 import { FontReadabilityMenu } from './FontReadabilityMenu';
 import { LanguageSelector } from '../language/LanguageSelector';
 import { GlobalEntitySwitcher } from './GlobalEntitySwitcher';
-import { UnifiedAuditBinderModal } from '../compliance/UnifiedAuditBinderModal';
+const UnifiedAuditBinderModal = React.lazy(() => import('../compliance/UnifiedAuditBinderModal').then(m => ({ default: m.UnifiedAuditBinderModal })));
 import { safeConfirm } from '../../utils/safeConfirm';
 import { CountryFlag } from '../common/CountryFlag';
 import {
@@ -83,6 +83,39 @@ export const Header: React.FC<HeaderProps> = ({
     setActivePersona
   } = useGRC();
   const { showToast } = useToast();
+
+  // Notifications are built from real records only (design audit D-01).
+  const tenantId = currentTenant?.id;
+  const inTenant = (r: { tenantId?: string }) => !tenantId || r.tenantId === tenantId;
+  const tenantEvidence = (evidence || []).filter(inTenant);
+  const tenantFindings = (findings || []).filter(inTenant);
+  const notificationItems = [
+    {
+      key: 'evidence-review',
+      count: tenantEvidence.filter((e) => e.status === 'Pending Review').length,
+      title: (n: number) => `${n} evidence item${n === 1 ? '' : 's'} waiting for review`,
+      detail: 'A reviewer must approve evidence before it counts.',
+      module: 'evidence_centre',
+      tone: 'amber' as const,
+    },
+    {
+      key: 'evidence-expired',
+      count: tenantEvidence.filter((e) => e.status === 'Expired').length,
+      title: (n: number) => `${n} evidence item${n === 1 ? '' : 's'} expired`,
+      detail: 'Upload a fresh copy so the control stays covered.',
+      module: 'evidence_centre',
+      tone: 'rose' as const,
+    },
+    {
+      key: 'findings-open',
+      count: tenantFindings.filter((f) => f.status !== 'Closed Verified').length,
+      title: (n: number) => `${n} audit problem${n === 1 ? '' : 's'} still open`,
+      detail: 'Each one needs a fix and a check that the fix worked.',
+      module: 'findings_capa',
+      tone: 'rose' as const,
+    },
+  ].filter((i) => i.count > 0);
+  const notificationTotal = notificationItems.reduce((sum, i) => sum + i.count, 0);
 
   // Dedicated Theme Toggle Handler for Header (WCAG 2.2 AA Keyboard & View Transitions)
   const handleHeaderThemeToggle = (e?: React.MouseEvent<HTMLElement> | React.KeyboardEvent<HTMLElement>) => {
@@ -363,16 +396,17 @@ export const Header: React.FC<HeaderProps> = ({
             type="button"
             onClick={() => setActiveModule('command_center')}
             className="flex items-center space-x-2 cursor-pointer focus:outline-none group text-left select-none"
-            title="SKANDA Real-Time Enterprise GRC"
+            title="Go to Home"
           >
+            <span className="sr-only sm:hidden">SKANDA home</span>
             <div className="w-7.5 h-7.5 rounded-lg bg-gradient-to-tr from-[#0F2747] to-[#1E3A8A] dark:from-[#1E3A8A] dark:to-[#2563EB] flex items-center justify-center shadow-md shadow-blue-900/20 shrink-0 transition-transform group-hover:scale-105">
               <Shield className="w-4 h-4 text-white" />
             </div>
-            <div className="flex flex-col">
+            <div className="hidden sm:flex flex-col">
               <span className="font-extrabold tracking-tight text-sm leading-tight uppercase font-sans">
                 SKANDA
               </span>
-              <span className={`text-[9px] font-mono font-bold tracking-widest uppercase ${
+              <span className={`text-xs font-mono font-bold tracking-widest uppercase ${
                 isLight ? 'text-slate-500' : 'text-slate-400'
               }`}>
                 Enterprise GRC
@@ -387,26 +421,6 @@ export const Header: React.FC<HeaderProps> = ({
             </span>
           </div>
 
-          {/* Real-Time Live Telemetry CCM Indicator */}
-          <button
-            id="header-realtime-telemetry-hud-btn"
-            type="button"
-            onClick={() => setShowRealTimeHUD(true)}
-            className={`hidden md:flex items-center space-x-1.5 px-2 py-1 h-7.5 rounded-lg border text-[11px] font-semibold transition cursor-pointer shrink-0 whitespace-nowrap ${
-              isLight
-                ? 'bg-emerald-50 hover:bg-emerald-100/80 text-emerald-800 border-emerald-200'
-                : 'bg-emerald-950/40 hover:bg-emerald-900/50 text-emerald-300 border-emerald-800/60'
-            }`}
-            title="Open Continuous Compliance Monitoring (CCM) Real-Time Telemetry HUD"
-          >
-            <span className="relative flex h-2 w-2 shrink-0">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-            </span>
-            <span className="font-mono font-bold text-[10.5px] tracking-tight whitespace-nowrap">LIVE CCM</span>
-            <span className="hidden xl:inline text-[9.5px] font-mono opacity-80">{stats.latencyMs}ms</span>
-          </button>
-
           {/* High-End Enterprise SaaS Subscription & Region Pill */}
           <button
             onClick={() => setActiveModule('saas_hub' as any)}
@@ -418,8 +432,8 @@ export const Header: React.FC<HeaderProps> = ({
             title="Enterprise SaaS Plan: APEX GLOBAL · Click to manage subscriptions, usage meters & regional residency"
           >
             <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
-            <span className="font-extrabold uppercase tracking-wider text-[10.5px]">APEX GLOBAL</span>
-            <span className="text-[9.5px] font-mono opacity-80 flex items-center space-x-1">
+            <span className="font-extrabold uppercase tracking-wider text-xs">APEX GLOBAL</span>
+            <span className="text-xs font-mono opacity-80 flex items-center space-x-1">
               <CountryFlag countryCode="SG" className="w-3.5 h-2.5 inline-block" />
               <span>AWS · 99.99%</span>
             </span>
@@ -429,10 +443,11 @@ export const Header: React.FC<HeaderProps> = ({
         {/* ==================================================================== */}
         {/* 2. CENTER ZONE: Command Palette Search                               */}
         {/* ==================================================================== */}
-        <div className="flex items-center space-x-2 flex-1 min-w-[200px] sm:min-w-[240px] max-w-sm lg:max-w-md mx-2 sm:mx-4 shrink">
+        <div className="flex items-center space-x-2 flex-1 min-w-[96px] sm:min-w-[160px] max-w-sm lg:max-w-md mx-1 sm:mx-3 shrink">
           {/* Global Search Bar */}
           <button
             id="header-global-search-btn"
+            data-tour="header-search"
             type="button"
             onClick={onOpenCommandPalette}
             className={`flex items-center justify-between h-8 w-full min-w-0 px-2.5 sm:px-3 rounded-lg border text-xs transition cursor-pointer overflow-hidden focus:outline-none focus:ring-2 focus:ring-indigo-500/40 ${
@@ -448,7 +463,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <span className="md:hidden">Search SKANDA...</span>
               </span>
             </div>
-            <kbd className={`shrink-0 inline-flex items-center px-1.5 py-0.5 text-[9.5px] font-mono rounded font-semibold ${
+            <kbd className={`shrink-0 inline-flex items-center px-1.5 py-0.5 text-xs font-mono rounded font-semibold ${
               isLight
                 ? 'bg-white text-slate-500 border border-slate-300'
                 : 'bg-slate-800 text-slate-400 border border-slate-700'
@@ -474,6 +489,7 @@ export const Header: React.FC<HeaderProps> = ({
                 setShowNotifications(false);
               }}
               title={currentTenant ? `${currentTenant.name} (${currentTenant.industryType})` : 'SKANDA Global Operations Ltd'}
+              aria-label={`Organisation: ${currentTenant?.name || 'SKANDA Global'}. Switch organisation`}
               className={`flex items-center space-x-1.5 px-2 sm:px-2.5 py-1 h-8 rounded-lg border text-xs font-semibold transition max-w-[110px] sm:max-w-[140px] xl:max-w-[160px] min-w-0 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 cursor-pointer ${
                 isLight
                   ? 'bg-white hover:bg-slate-50 text-slate-900 border-slate-300'
@@ -481,7 +497,7 @@ export const Header: React.FC<HeaderProps> = ({
               }`}
             >
               <Building2 className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
-              <span className="truncate text-xs font-semibold">
+              <span className="truncate text-xs font-semibold hidden xl:inline">
                 {currentTenant ? currentTenant.name.replace(' Operations Ltd', '').replace(' Solutions Ltd', '').replace(' Global Holdings Ltd', '') : 'SKANDA Global'}
               </span>
               <ChevronDown className="w-3 h-3 text-slate-400 shrink-0" />
@@ -545,7 +561,7 @@ export const Header: React.FC<HeaderProps> = ({
                       >
                         <div className="flex flex-col min-w-0 pr-2">
                           <span className="truncate font-semibold">{t.name}</span>
-                          <span className="text-[10px] text-slate-400 truncate">{t.industryType}</span>
+                          <span className="text-xs text-slate-400 truncate">{t.industryType}</span>
                         </div>
                         <span className="text-xs font-mono font-bold text-indigo-500 shrink-0">
                           {t.readinessScore || 85}%
@@ -569,7 +585,7 @@ export const Header: React.FC<HeaderProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowDemoTenants(prev => !prev)}
-                    className="underline text-[11px] cursor-pointer"
+                    className="underline text-xs cursor-pointer"
                   >
                     {showDemoTenants ? 'Hide Demo Orgs' : 'Show Demo Orgs'}
                   </button>
@@ -589,7 +605,7 @@ export const Header: React.FC<HeaderProps> = ({
           >
             <FolderArchive className="w-3.5 h-3.5 text-white shrink-0" />
             <span>Audit Pack</span>
-            <span className="text-[9.5px] font-mono px-1 py-0.2 rounded bg-white/20 text-white font-bold shrink-0">
+            <span className="text-xs font-mono px-1 py-0.2 rounded bg-white/20 text-white font-bold shrink-0">
               ZIP
             </span>
           </button>
@@ -597,6 +613,7 @@ export const Header: React.FC<HeaderProps> = ({
           {/* AI Copilot Quick Launch */}
           <button
             id="header-ai-copilot-btn"
+            data-tour="header-copilot"
             type="button"
             onClick={() => {
               if (onOpenAiCopilot) onOpenAiCopilot();
@@ -649,12 +666,15 @@ export const Header: React.FC<HeaderProps> = ({
                   ? 'text-slate-700 hover:bg-slate-100 border-slate-300'
                   : 'text-slate-200 hover:bg-slate-800 border-slate-700'
               }`}
-              title="Notifications & Alerts"
+              title="Notifications"
+              aria-label={notificationTotal > 0 ? `Notifications: ${notificationTotal} need attention` : 'Notifications: nothing needs attention'}
             >
               <Bell className="w-3.5 h-3.5" />
-              <span className="absolute -top-1 -right-1 min-w-[15px] h-3.5 px-1 rounded-full bg-rose-600 text-white font-mono text-[8.5px] font-bold flex items-center justify-center ring-1 ring-white dark:ring-slate-900">
-                12
-              </span>
+              {notificationTotal > 0 && (
+                <span aria-hidden="true" className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-xs font-bold leading-[18px] text-center ring-1 ring-white dark:ring-slate-900">
+                  {notificationTotal > 99 ? '99+' : notificationTotal}
+                </span>
+              )}
             </button>
 
             {/* Notifications Dropdown Panel */}
@@ -670,37 +690,33 @@ export const Header: React.FC<HeaderProps> = ({
                   }`}
                 >
                   <div className="flex items-center justify-between pb-2.5 border-b border-slate-200 dark:border-slate-800 mb-2.5">
-                    <span className="text-xs font-bold uppercase tracking-wider">Compliance Alerts</span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-500 border border-rose-500/20 font-bold">
-                      12 Active
-                    </span>
+                    <span className="text-sm font-semibold">Notifications</span>
                   </div>
-                  <div className="space-y-2 text-xs">
-                    <div
-                      onClick={() => {
-                        setActiveModule('findings_capa');
-                        setShowNotifications(false);
-                      }}
-                      className={`p-3 rounded-xl border transition cursor-pointer ${
-                        isLight ? 'bg-rose-50/70 border-rose-200 hover:bg-rose-100/70' : 'bg-rose-950/30 border-rose-900 hover:bg-rose-950/50'
-                      }`}
-                    >
-                      <p className="font-bold text-rose-600 dark:text-rose-400">3 Overdue Evidence Items</p>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Quarterly Access Review requires lead auditor sign-off</p>
-                    </div>
-                    <div
-                      onClick={() => {
-                        setActiveModule('vendors');
-                        setShowNotifications(false);
-                      }}
-                      className={`p-3 rounded-xl border transition cursor-pointer ${
-                        isLight ? 'bg-amber-50/70 border-amber-200 hover:bg-amber-100/70' : 'bg-amber-950/30 border-amber-900 hover:bg-amber-950/50'
-                      }`}
-                    >
-                      <p className="font-bold text-amber-600 dark:text-amber-400">Supplier Security Assessment</p>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Critical cloud vendor SOC 2 assessment expiring in 14 days</p>
-                    </div>
-                  </div>
+                  {notificationItems.length === 0 ? (
+                    <p className="text-sm text-slate-700 dark:text-slate-300 py-4 text-center">Nothing needs your attention right now.</p>
+                  ) : (
+                    <ul className="space-y-2">
+                      {notificationItems.map((item) => (
+                        <li key={item.key}>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setActiveModule(item.module);
+                              setShowNotifications(false);
+                            }}
+                            className={`w-full text-left p-3 rounded-lg border transition cursor-pointer ${
+                              item.tone === 'rose'
+                                ? 'bg-rose-50 border-rose-200 hover:bg-rose-100 dark:bg-rose-950/30 dark:border-rose-900'
+                                : 'bg-amber-50 border-amber-200 hover:bg-amber-100 dark:bg-amber-950/30 dark:border-amber-900'
+                            }`}
+                          >
+                            <span className="block text-sm font-semibold text-slate-900 dark:text-white">{item.title(item.count)}</span>
+                            <span className="block text-xs text-slate-700 dark:text-slate-300 mt-0.5">{item.detail}</span>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </motion.div>
               )}
             </AnimatePresence>
@@ -730,7 +746,7 @@ export const Header: React.FC<HeaderProps> = ({
             aria-label="Customer Trust Center"
           >
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
-            <span className="text-[11px] font-bold">Trust Center</span>
+            <span className="text-xs font-bold">Trust Center</span>
           </button>
 
           {/* Keyboard Shortcuts Trigger Button (Accessible via ?, Cmd+/, and Help menu) */}
@@ -760,6 +776,7 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="relative shrink-0">
             <button
               id="header-help-guide-btn"
+              data-tour="header-help"
               data-testid="header-help-menu-btn"
               type="button"
               onClick={() => {
@@ -803,7 +820,7 @@ export const Header: React.FC<HeaderProps> = ({
                   }`}
                 >
                 <div className="px-2.5 py-1.5 border-b border-slate-100 dark:border-slate-800 mb-1">
-                  <div className="text-[10px] font-mono uppercase font-bold tracking-wider text-slate-400">
+                  <div className="text-xs font-mono uppercase font-bold tracking-wider text-slate-400">
                     Help & Navigation Aids
                   </div>
                 </div>
@@ -838,13 +855,13 @@ export const Header: React.FC<HeaderProps> = ({
                       <div className="text-xs font-bold leading-tight flex items-center gap-1.5">
                         <span>Keyboard Shortcuts</span>
                       </div>
-                      <div className="text-[10px] text-slate-400 truncate mt-0.5">
+                      <div className="text-xs text-slate-400 truncate mt-0.5">
                         View hotkeys & accessibility aids
                       </div>
                     </div>
                   </div>
                   <div className="flex items-center space-x-1 shrink-0">
-                    <kbd className={`px-1.5 py-0.5 rounded border text-[10px] font-mono font-semibold ${
+                    <kbd className={`px-1.5 py-0.5 rounded border text-xs font-mono font-semibold ${
                       isLight ? 'bg-slate-100 border-slate-300 text-slate-700' : 'bg-slate-800 border-slate-700 text-slate-300'
                     }`}>
                       ?
@@ -877,7 +894,7 @@ export const Header: React.FC<HeaderProps> = ({
                       <div className="text-xs font-bold leading-tight">
                         Welcome Guide & Tour
                       </div>
-                      <div className="text-[10px] text-slate-400 truncate mt-0.5">
+                      <div className="text-xs text-slate-400 truncate mt-0.5">
                         Interactive GRC platform tour
                       </div>
                     </div>
@@ -913,12 +930,12 @@ export const Header: React.FC<HeaderProps> = ({
                       <div className="text-xs font-bold leading-tight">
                         Executive Pitch Deck
                       </div>
-                      <div className="text-[10px] text-slate-400 truncate mt-0.5">
+                      <div className="text-xs text-slate-400 truncate mt-0.5">
                         Board-level compliance slides
                       </div>
                     </div>
                   </div>
-                  <kbd className={`px-1.5 py-0.5 rounded border text-[10px] font-mono font-semibold ${
+                  <kbd className={`px-1.5 py-0.5 rounded border text-xs font-mono font-semibold ${
                     isLight ? 'bg-slate-100 border-slate-300 text-slate-700' : 'bg-slate-800 border-slate-700 text-slate-300'
                   }`}>
                     Alt+P
@@ -950,7 +967,7 @@ export const Header: React.FC<HeaderProps> = ({
                       <div className="text-xs font-bold leading-tight">
                         Customer Trust Center
                       </div>
-                      <div className="text-[10px] text-slate-400 truncate mt-0.5">
+                      <div className="text-xs text-slate-400 truncate mt-0.5">
                         Real-time ISO & DPDP status
                       </div>
                     </div>
@@ -961,8 +978,8 @@ export const Header: React.FC<HeaderProps> = ({
             </AnimatePresence>
           </div>
 
-          {/* Theme Toggle Button & Mode Indicator (WCAG 2.2 AA Compliant) */}
-          <div className="shrink-0 flex items-center space-x-1.5">
+          {/* Theme Toggle Button & Mode Indicator (WCAG 2.2 AA Compliant) — in the profile menu on phones */}
+          <div className="shrink-0 hidden sm:flex items-center space-x-1.5">
             <button
               id="header-theme-toggle-btn"
               data-testid="header-theme-toggle-btn"
@@ -1010,7 +1027,7 @@ export const Header: React.FC<HeaderProps> = ({
               id="header-active-theme-indicator"
               data-testid="header-active-theme-indicator"
               aria-hidden="true"
-              className={`hidden items-center space-x-1.5 px-2 py-1 rounded-md border text-[11px] font-mono font-medium tracking-tight select-none transition-colors duration-200 ${
+              className={`hidden items-center space-x-1.5 px-2 py-1 rounded-md border text-xs font-mono font-medium tracking-tight select-none transition-colors duration-200 ${
                 isLight
                   ? 'bg-slate-50/90 text-slate-600 border-slate-200 shadow-2xs'
                   : 'bg-slate-900/90 text-slate-300 border-slate-800 shadow-2xs'
@@ -1028,13 +1045,13 @@ export const Header: React.FC<HeaderProps> = ({
             </span>
           </div>
 
-          {/* Global Premium Multilingual Language Selector */}
-          <div className="shrink-0">
+          {/* Global Premium Multilingual Language Selector (in the profile menu on smaller screens) */}
+          <div className="shrink-0 hidden lg:block">
             <LanguageSelector theme={theme} />
           </div>
 
           {/* Font & Contrast Readability (1-Click Accessibility Trigger) */}
-          <div className="shrink-0 flex items-center">
+          <div className="shrink-0 hidden lg:flex items-center">
             <FontReadabilityMenu />
           </div>
 
@@ -1059,7 +1076,7 @@ export const Header: React.FC<HeaderProps> = ({
                   setHelpMenuOpen(false);
                 }
               }}
-              className={`flex items-center space-x-1.5 pl-2 pr-1.5 border-l h-8 cursor-pointer transition select-none focus:outline-none focus:ring-2 focus:ring-indigo-500/40 rounded-r-lg ${
+              className={`flex items-center space-x-1.5 pl-1.5 sm:pl-2 pr-1 sm:pr-1.5 border-l h-8 cursor-pointer transition select-none focus:outline-none focus:ring-2 focus:ring-indigo-500/40 rounded-r-lg ${
                 roleDropdownOpen
                   ? isLight
                     ? 'border-indigo-400 bg-indigo-50/80 text-indigo-900 ring-1 ring-indigo-500/30'
@@ -1073,7 +1090,7 @@ export const Header: React.FC<HeaderProps> = ({
               aria-expanded={roleDropdownOpen}
               aria-haspopup="menu"
             >
-              <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-600 flex items-center justify-center text-white font-extrabold text-[11px] ring-2 ring-indigo-500/30 shadow-xs shrink-0 tracking-tight">
+              <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-600 flex items-center justify-center text-white font-extrabold text-xs ring-2 ring-indigo-500/30 shadow-xs shrink-0 tracking-tight">
                 {currentUserInitials}
               </div>
               {/* User Name & Role hidden in header bar to match Image 5; full details displayed in profile drawer */}
@@ -1081,12 +1098,12 @@ export const Header: React.FC<HeaderProps> = ({
                 <div className="text-xs font-bold leading-tight truncate max-w-[120px]">
                   {currentUserName}
                 </div>
-                <div className="text-[9.5px] text-slate-400 font-medium leading-none truncate mt-0.5 max-w-[120px]">
+                <div className="text-xs text-slate-400 font-medium leading-none truncate mt-0.5 max-w-[120px]">
                   {currentRoleDisplayName}
                 </div>
               </div>
               <ChevronDown
-                className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform duration-200 ${
+                className={`hidden sm:block w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform duration-200 ${
                   roleDropdownOpen ? 'rotate-180 text-indigo-400' : ''
                 }`}
               />
@@ -1122,27 +1139,27 @@ export const Header: React.FC<HeaderProps> = ({
                           <span className="truncate">{currentUserName}</span>
                           <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" title="Active Online Session" />
                         </div>
-                        <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                        <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
                           {currentUserEmail}
                         </div>
                       </div>
                     </div>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800 font-bold shrink-0">
+                    <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800 font-bold shrink-0">
                       {currentRole}
                     </span>
                   </div>
 
                   {/* System Trust & Session Security Badges */}
                   <div className="py-2.5 border-b border-slate-200 dark:border-slate-800 space-y-1.5 text-xs">
-                    <div className="flex items-center justify-between text-[10px] uppercase font-bold tracking-wider text-slate-400">
+                    <div className="flex items-center justify-between text-xs uppercase font-bold tracking-wider text-slate-400">
                       <span>Zero-Trust Session Posture</span>
                       <span className="text-emerald-500 font-mono lowercase">verified</span>
                     </div>
-                    <div className="flex items-center space-x-2 text-[11px] text-emerald-600 dark:text-emerald-400 font-medium bg-emerald-500/10 border border-emerald-500/20 px-2 py-1 rounded-lg">
+                    <div className="flex items-center space-x-2 text-xs text-emerald-600 dark:text-emerald-400 font-medium bg-emerald-500/10 border border-emerald-500/20 px-2 py-1 rounded-lg">
                       <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
                       <span className="truncate">Hardware MFA Token Active (FIDO2 WebAuthn)</span>
                     </div>
-                    <div className="grid grid-cols-2 gap-1 text-[10.5px] text-slate-500 dark:text-slate-400 font-mono">
+                    <div className="grid grid-cols-2 gap-1 text-xs text-slate-500 dark:text-slate-400 font-mono">
                       <span className="truncate">Protocol: TLS 1.3 Strict</span>
                       <span className="truncate text-right">Cluster: PROD-SG1</span>
                     </div>
@@ -1151,10 +1168,10 @@ export const Header: React.FC<HeaderProps> = ({
                   {/* Switch Active Role / RBAC Persona */}
                   <div className="py-3 border-b border-slate-200 dark:border-slate-800">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400">
+                      <span className="text-xs uppercase font-bold tracking-wider text-slate-400">
                         Switch Active RBAC Persona
                       </span>
-                      <span className="text-[9.5px] font-mono text-indigo-400 font-semibold">
+                      <span className="text-xs font-mono text-indigo-400 font-semibold">
                         Instant Hot-Swap
                       </span>
                     </div>
@@ -1194,17 +1211,17 @@ export const Header: React.FC<HeaderProps> = ({
                                 <div className="text-xs font-bold truncate flex items-center gap-1.5">
                                   <span>{r.label}</span>
                                   {isSelected && (
-                                    <span className="text-[9px] font-mono uppercase px-1 py-0.2 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-bold">
+                                    <span className="text-xs font-mono uppercase px-1 py-0.2 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-bold">
                                       Active
                                     </span>
                                   )}
                                 </div>
-                                <div className="text-[10px] text-slate-400 truncate">
+                                <div className="text-xs text-slate-400 truncate">
                                   {r.desc}
                                 </div>
                               </div>
                             </div>
-                            <span className="text-[9.5px] font-mono px-1.5 py-0.5 rounded border border-slate-700/60 text-slate-400 shrink-0">
+                            <span className="text-xs font-mono px-1.5 py-0.5 rounded border border-slate-700/60 text-slate-400 shrink-0">
                               {r.badge}
                             </span>
                           </button>
@@ -1218,7 +1235,7 @@ export const Header: React.FC<HeaderProps> = ({
                     <div className="flex items-center space-x-2 min-w-0">
                       <Building2 className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
                       <div className="min-w-0">
-                        <div className="text-[10px] text-slate-400 uppercase font-bold tracking-wider">
+                        <div className="text-xs text-slate-400 uppercase font-bold tracking-wider">
                           Active Organization
                         </div>
                         <div className="text-xs font-bold truncate">
@@ -1232,7 +1249,7 @@ export const Header: React.FC<HeaderProps> = ({
                         setRoleDropdownOpen(false);
                         setTenantDropdownOpen(true);
                       }}
-                      className={`text-[11px] font-semibold px-2 py-1 rounded-lg border transition cursor-pointer shrink-0 ${
+                      className={`text-xs font-semibold px-2 py-1 rounded-lg border transition cursor-pointer shrink-0 ${
                         isLight
                           ? 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300'
                           : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-700'
@@ -1250,7 +1267,7 @@ export const Header: React.FC<HeaderProps> = ({
                         setActiveModule('ciso_executive_summary');
                         setRoleDropdownOpen(false);
                       }}
-                      className={`flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg font-medium transition cursor-pointer text-[11px] ${
+                      className={`flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg font-medium transition cursor-pointer text-xs ${
                         isLight ? 'hover:bg-slate-100 text-slate-700' : 'hover:bg-slate-800 text-slate-300'
                       }`}
                     >
@@ -1263,7 +1280,7 @@ export const Header: React.FC<HeaderProps> = ({
                         setActiveModule('settings');
                         setRoleDropdownOpen(false);
                       }}
-                      className={`flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg font-medium transition cursor-pointer text-[11px] ${
+                      className={`flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg font-medium transition cursor-pointer text-xs ${
                         isLight ? 'hover:bg-slate-100 text-slate-700' : 'hover:bg-slate-800 text-slate-300'
                       }`}
                     >
@@ -1295,12 +1312,25 @@ export const Header: React.FC<HeaderProps> = ({
                         <Keyboard className="w-3.5 h-3.5 text-indigo-500" />
                         <span>Keyboard Shortcuts</span>
                       </div>
-                      <kbd className={`text-[10px] font-mono px-1.5 py-0.5 rounded border ${
+                      <kbd className={`text-xs font-mono px-1.5 py-0.5 rounded border ${
                         isLight ? 'bg-slate-100 border-slate-300 text-slate-600' : 'bg-slate-800 border-slate-700 text-slate-300'
                       }`}>
                         ?
                       </kbd>
                     </button>
+                  </div>
+
+                  {/* Display options (shown here on screens narrower than 1024px) */}
+                  <div className="lg:hidden pt-2 flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => toggleTheme()}
+                      className="sm:hidden h-9 px-3 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold"
+                    >
+                      {isLight ? 'Dark theme' : 'Light theme'}
+                    </button>
+                    <LanguageSelector theme={theme} />
+                    <FontReadabilityMenu />
                   </div>
 
                   {/* Sign Out Action */}
@@ -1331,10 +1361,14 @@ export const Header: React.FC<HeaderProps> = ({
         onClose={() => setShowRealTimeHUD(false)}
       />
 
+      {showAuditBinderModal && (
+        <React.Suspense fallback={null}>
       <UnifiedAuditBinderModal
         isOpen={showAuditBinderModal}
         onClose={() => setShowAuditBinderModal(false)}
       />
+        </React.Suspense>
+      )}
 
       {showAddOrgModal && (
         <AddOrganizationModal

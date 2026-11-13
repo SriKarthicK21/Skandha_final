@@ -609,11 +609,11 @@ export const ThreatDetectionTimeline: React.FC<ThreatDetectionTimelineProps> = (
             <div>
               <h4 className="text-sm font-bold text-white flex items-center space-x-1.5">
                 <span>Threat Detection Timeline</span>
-                <span className="text-[10px] px-1.5 py-0.5 rounded bg-rose-500 text-white font-black animate-pulse">
+                <span className="text-xs px-1.5 py-0.5 rounded bg-rose-500 text-white font-black animate-pulse">
                   {threatStats.activeBreaches} LIVE
                 </span>
               </h4>
-              <p className="text-[10px] text-slate-400">
+              <p className="text-xs text-slate-400">
                 Correlated breach events &amp; network latency anomalies
               </p>
             </div>
@@ -623,7 +623,7 @@ export const ThreatDetectionTimeline: React.FC<ThreatDetectionTimelineProps> = (
           <button
             type="button"
             onClick={handleSimulateNewBreach}
-            className="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold transition cursor-pointer flex items-center space-x-1 shadow-xs"
+            className="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition cursor-pointer flex items-center space-x-1 shadow-xs"
             title="Inject simulated security incident with real-time connectivity drop"
           >
             <Flame className="w-3 h-3 text-amber-300 animate-pulse" />
@@ -632,17 +632,17 @@ export const ThreatDetectionTimeline: React.FC<ThreatDetectionTimelineProps> = (
         </div>
 
         {/* Quick Correlation Metrics Pill Bar */}
-        <div className="grid grid-cols-3 gap-1.5 p-2 rounded-xl bg-slate-900/90 border border-slate-800 text-[10px]">
+        <div className="grid grid-cols-3 gap-1.5 p-2 rounded-xl bg-slate-900/90 border border-slate-800 text-xs">
           <div className="text-center border-r border-slate-800">
-            <span className="text-slate-400 block text-[9px] uppercase">Active Breaches</span>
+            <span className="text-slate-400 block text-xs uppercase">Active Breaches</span>
             <span className="text-rose-400 font-bold text-xs">{threatStats.activeBreaches} Critical</span>
           </div>
           <div className="text-center border-r border-slate-800">
-            <span className="text-slate-400 block text-[9px] uppercase">Avg Correlation Lag</span>
+            <span className="text-slate-400 block text-xs uppercase">Avg Correlation Lag</span>
             <span className="text-indigo-400 font-bold text-xs">{threatStats.avgLagSec}s Window</span>
           </div>
           <div className="text-center">
-            <span className="text-slate-400 block text-[9px] uppercase">Audit Ledger</span>
+            <span className="text-slate-400 block text-xs uppercase">Audit Ledger</span>
             <button
               type="button"
               onClick={handleExportAuditTrail}
@@ -665,11 +665,11 @@ export const ThreatDetectionTimeline: React.FC<ThreatDetectionTimelineProps> = (
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
             placeholder="Search by CVE, Attack Vector, Region, or IP..."
-            className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 placeholder-slate-500 text-[11px] focus:outline-hidden focus:border-indigo-500 transition"
+            className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 placeholder-slate-500 text-xs focus:outline-hidden focus:border-indigo-500 transition"
           />
         </div>
 
-        <div className="flex items-center justify-between gap-1 text-[10px]">
+        <div className="flex items-center justify-between gap-1 text-xs">
           {/* Severity Filter Pills */}
           <div className="flex items-center space-x-1 overflow-x-auto py-0.5">
             {(['ALL', 'ACTIVE_ONLY', 'CRITICAL', 'HIGH'] as const).map(sev => (
@@ -692,7 +692,7 @@ export const ThreatDetectionTimeline: React.FC<ThreatDetectionTimelineProps> = (
           <select
             value={regionFilter}
             onChange={e => setRegionFilter(e.target.value)}
-            className="bg-slate-900 border border-slate-800 rounded px-2 py-1 text-slate-300 text-[10px] focus:outline-hidden"
+            className="bg-slate-900 border border-slate-800 rounded px-2 py-1 text-slate-300 text-xs focus:outline-hidden"
           >
             <option value="ALL">All Regions</option>
             <option value="reg-ap-northeast">Tokyo (ap-northeast-1)</option>
@@ -710,7 +710,7 @@ export const ThreatDetectionTimeline: React.FC<ThreatDetectionTimelineProps> = (
           <div className="p-6 text-center text-slate-500 rounded-xl border border-slate-900 bg-slate-950/40">
             <ShieldCheck className="w-8 h-8 mx-auto mb-2 text-slate-600 opacity-60" />
             <p className="text-xs font-semibold text-slate-400">No threat events match filter</p>
-            <p className="text-[10px] text-slate-600 mt-0.5">
+            <p className="text-xs text-slate-600 mt-0.5">
               Network boundaries operating within nominal SLA baseline.
             </p>
           </div>
@@ -751,14 +751,14 @@ export const ThreatDetectionTimeline: React.FC<ThreatDetectionTimelineProps> = (
                     {/* Exact Timestamp */}
                     <div className="flex items-center space-x-1.5">
                       <Clock className="w-3 h-3 text-slate-400" />
-                      <span className="font-bold text-white text-[11px]">{event.displayTime}</span>
-                      <span className="text-[10px] text-slate-500">({event.timeAgo})</span>
+                      <span className="font-bold text-white text-xs">{event.displayTime}</span>
+                      <span className="text-xs text-slate-500">({event.timeAgo})</span>
                     </div>
                   </div>
 
                   {/* Status Pill */}
                   <span
-                    className={`text-[9px] px-2 py-0.5 rounded font-bold uppercase ${
+                    className={`text-xs px-2 py-0.5 rounded font-bold uppercase ${
                       event.mitigationStatus === 'ACTIVE_BREACH'
                         ? 'bg-rose-500/20 text-rose-400 border border-rose-500/40 animate-pulse'
                         : event.mitigationStatus === 'MITIGATING'
@@ -787,7 +787,7 @@ export const ThreatDetectionTimeline: React.FC<ThreatDetectionTimelineProps> = (
                   </div>
 
                   {/* Region & CVE */}
-                  <div className="flex flex-wrap items-center gap-1.5 mt-1 text-[10px] text-slate-400">
+                  <div className="flex flex-wrap items-center gap-1.5 mt-1 text-xs text-slate-400">
                     <span className="flex items-center space-x-1 text-slate-300">
                       <MapPin className="w-3 h-3 text-indigo-400" />
                       <span>{event.nodeName}</span>
@@ -798,7 +798,7 @@ export const ThreatDetectionTimeline: React.FC<ThreatDetectionTimelineProps> = (
                     <span className="text-slate-500">{event.cveOrRuleRef}</span>
                   </div>
 
-                  <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">
+                  <p className="text-xs text-slate-400 mt-1 leading-relaxed">
                     {event.description}
                   </p>
                 </div>
@@ -808,19 +808,19 @@ export const ThreatDetectionTimeline: React.FC<ThreatDetectionTimelineProps> = (
                     ================================================================= */}
                 <div className="mt-2.5 p-2.5 rounded-lg bg-black/60 border border-slate-800 space-y-2">
                   <div className="flex items-center justify-between border-b border-slate-800 pb-1.5">
-                    <span className="text-[10px] font-bold text-indigo-400 flex items-center space-x-1">
+                    <span className="text-xs font-bold text-indigo-400 flex items-center space-x-1">
                       <Activity className="w-3 h-3" />
                       <span>CORRELATED TELEMETRY BREACH</span>
                     </span>
-                    <span className="text-[9px] text-slate-400 font-mono">
+                    <span className="text-xs text-slate-400 font-mono">
                       Lag: +{event.correlatedMetrics.correlationLagSeconds}s window
                     </span>
                   </div>
 
                   {/* Dual Comparison Metrics */}
-                  <div className="grid grid-cols-2 gap-2 text-[10px]">
+                  <div className="grid grid-cols-2 gap-2 text-xs">
                     <div className="p-1.5 rounded bg-slate-900/80 border border-slate-800">
-                      <span className="text-[9px] text-slate-500 block">Round-Trip Latency</span>
+                      <span className="text-xs text-slate-500 block">Round-Trip Latency</span>
                       <div className="flex items-baseline space-x-1.5 mt-0.5">
                         <span className="text-slate-400 line-through">
                           {event.correlatedMetrics.latencyPreBreach}ms
@@ -828,7 +828,7 @@ export const ThreatDetectionTimeline: React.FC<ThreatDetectionTimelineProps> = (
                         <span className="text-rose-400 font-bold text-xs">
                           {event.correlatedMetrics.latencyAtBreach}ms
                         </span>
-                        <span className="text-[9px] text-rose-500 font-bold">
+                        <span className="text-xs text-rose-500 font-bold">
                           (+
                           {Math.round(
                             ((event.correlatedMetrics.latencyAtBreach -
@@ -842,7 +842,7 @@ export const ThreatDetectionTimeline: React.FC<ThreatDetectionTimelineProps> = (
                     </div>
 
                     <div className="p-1.5 rounded bg-slate-900/80 border border-slate-800">
-                      <span className="text-[9px] text-slate-500 block">Packet Loss Surge</span>
+                      <span className="text-xs text-slate-500 block">Packet Loss Surge</span>
                       <div className="flex items-baseline space-x-1.5 mt-0.5">
                         <span className="text-slate-400">
                           {event.correlatedMetrics.packetLossPreBreach}%
@@ -857,23 +857,23 @@ export const ThreatDetectionTimeline: React.FC<ThreatDetectionTimelineProps> = (
                         >
                           {event.correlatedMetrics.packetLossAtBreach}%
                         </span>
-                        <span className="text-[9px] text-slate-500">Loss</span>
+                        <span className="text-xs text-slate-500">Loss</span>
                       </div>
                     </div>
                   </div>
 
                   {/* Correlation Lag Description */}
-                  <p className="text-[10px] text-slate-400 italic">
+                  <p className="text-xs text-slate-400 italic">
                     &gt; {event.correlatedMetrics.breachWindowDescription}
                   </p>
 
                   {/* Affected Sensor Tags */}
                   <div className="flex flex-wrap items-center gap-1 pt-0.5">
-                    <span className="text-[9px] text-slate-500 uppercase">Affected Sensors:</span>
+                    <span className="text-xs text-slate-500 uppercase">Affected Sensors:</span>
                     {event.correlatedMetrics.affectedSensors.map(sensor => (
                       <span
                         key={sensor}
-                        className="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] text-slate-300 border border-slate-700 font-mono"
+                        className="px-1.5 py-0.5 rounded bg-slate-800 text-xs text-slate-300 border border-slate-700 font-mono"
                       >
                         {sensor}
                       </span>
@@ -881,7 +881,7 @@ export const ThreatDetectionTimeline: React.FC<ThreatDetectionTimelineProps> = (
                   </div>
 
                   {/* Compliance Benchmark Reference */}
-                  <div className="text-[9px] text-slate-500 flex items-center justify-between pt-1 border-t border-slate-800/60">
+                  <div className="text-xs text-slate-500 flex items-center justify-between pt-1 border-t border-slate-800/60">
                     <span className="truncate">Audit Impact: {event.complianceImpact}</span>
                     <ShieldCheck className="w-3 h-3 text-indigo-400 shrink-0 ml-1" />
                   </div>
@@ -893,7 +893,7 @@ export const ThreatDetectionTimeline: React.FC<ThreatDetectionTimelineProps> = (
                     <button
                       type="button"
                       onClick={() => handleTogglePayload(event.id)}
-                      className="text-[10px] text-slate-400 hover:text-slate-200 transition flex items-center space-x-1 cursor-pointer"
+                      className="text-xs text-slate-400 hover:text-slate-200 transition flex items-center space-x-1 cursor-pointer"
                     >
                       <Terminal className="w-3 h-3 text-cyan-400" />
                       <span>{isPayloadExpanded ? 'Hide Forensic Payload' : 'Inspect Forensic Payload'}</span>
@@ -905,7 +905,7 @@ export const ThreatDetectionTimeline: React.FC<ThreatDetectionTimelineProps> = (
                     </button>
 
                     {isPayloadExpanded && (
-                      <div className="mt-1.5 p-2 rounded bg-black/90 border border-slate-800 font-mono text-[10px] text-emerald-400 relative">
+                      <div className="mt-1.5 p-2 rounded bg-black/90 border border-slate-800 font-mono text-xs text-emerald-400 relative">
                         <button
                           type="button"
                           onClick={() => handleCopyPayload(event.forensicPayloadSnippet!, event.id)}
@@ -939,7 +939,7 @@ export const ThreatDetectionTimeline: React.FC<ThreatDetectionTimelineProps> = (
                           type: 'info'
                         });
                       }}
-                      className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] font-bold transition flex items-center space-x-1 cursor-pointer"
+                      className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition flex items-center space-x-1 cursor-pointer"
                     >
                       <Crosshair className="w-2.5 h-2.5 text-indigo-400" />
                       <span>Focus on Map</span>
@@ -952,7 +952,7 @@ export const ThreatDetectionTimeline: React.FC<ThreatDetectionTimelineProps> = (
                           onSelectNode(event.nodeId);
                           onSwitchToInspector();
                         }}
-                        className="px-2 py-1 rounded bg-slate-900 hover:bg-slate-800 text-slate-300 text-[10px] font-semibold transition border border-slate-800 flex items-center space-x-1 cursor-pointer"
+                        className="px-2 py-1 rounded bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-semibold transition border border-slate-800 flex items-center space-x-1 cursor-pointer"
                       >
                         <Activity className="w-2.5 h-2.5 text-cyan-400" />
                         <span>Node Telemetry</span>
@@ -964,7 +964,7 @@ export const ThreatDetectionTimeline: React.FC<ThreatDetectionTimelineProps> = (
                     <button
                       type="button"
                       onClick={() => handleMitigateThreat(event)}
-                      className="px-2 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold transition cursor-pointer flex items-center space-x-1 shadow-2xs"
+                      className="px-2 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition cursor-pointer flex items-center space-x-1 shadow-2xs"
                     >
                       <CheckCircle2 className="w-2.5 h-2.5" />
                       <span>Contain Breach</span>

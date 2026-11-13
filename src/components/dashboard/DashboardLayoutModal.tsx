@@ -168,11 +168,11 @@ export const DashboardLayoutModal: React.FC<DashboardLayoutModalProps> = ({
                   <span className="text-xs font-bold text-slate-200 group-hover:text-indigo-300">
                     {p.label}
                   </span>
-                  <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-slate-800 text-slate-400">
+                  <span className="text-xs font-mono px-1.5 py-0.2 rounded bg-slate-800 text-slate-400">
                     {p.badge}
                   </span>
                 </div>
-                <span className="text-[10px] text-slate-500 mt-1 line-clamp-1">{p.description}</span>
+                <span className="text-xs text-slate-500 mt-1 line-clamp-1">{p.description}</span>
               </button>
             ))}
           </div>
@@ -180,7 +180,7 @@ export const DashboardLayoutModal: React.FC<DashboardLayoutModalProps> = ({
 
         {/* Draggable Module List */}
         <div className="space-y-2 max-h-[380px] overflow-y-auto pr-1">
-          <div className="flex items-center justify-between text-[11px] font-bold text-slate-400 uppercase px-1">
+          <div className="flex items-center justify-between text-xs font-bold text-slate-400 uppercase px-1">
             <span>Daily Priority Sequence (Top to Bottom)</span>
             <span>Controls & Width</span>
           </div>
@@ -216,7 +216,7 @@ export const DashboardLayoutModal: React.FC<DashboardLayoutModalProps> = ({
                     </div>
 
                     <span
-                      className={`px-2 py-0.5 rounded text-[11px] font-bold font-mono border shrink-0 ${
+                      className={`px-2 py-0.5 rounded text-xs font-bold font-mono border shrink-0 ${
                         index === 0
                           ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
                           : index === 1
@@ -233,10 +233,10 @@ export const DashboardLayoutModal: React.FC<DashboardLayoutModalProps> = ({
                           {mod.shortTitle}
                         </span>
                         {!mod.visible && (
-                          <span className="text-[10px] text-rose-400 font-semibold">(Hidden)</span>
+                          <span className="text-xs text-rose-400 font-semibold">(Hidden)</span>
                         )}
                       </div>
-                      <span className="text-[11px] text-slate-500 truncate block">
+                      <span className="text-xs text-slate-500 truncate block">
                         {mod.category}
                       </span>
                     </div>
@@ -248,7 +248,7 @@ export const DashboardLayoutModal: React.FC<DashboardLayoutModalProps> = ({
                     <button
                       type="button"
                       onClick={() => handleToggleWidth(mod.id)}
-                      className={`px-2 py-1 rounded-md text-[11px] font-mono border transition ${
+                      className={`px-2 py-1 rounded-md text-xs font-mono border transition ${
                         mod.colSpan === 12
                           ? 'bg-slate-800 text-slate-300 border-slate-700'
                           : 'bg-indigo-950 text-indigo-300 border-indigo-700'

@@ -206,7 +206,7 @@ export const CrossRegulatoryHarmonizationEngine: React.FC = () => {
                 <ArrowRightLeft className="w-3.5 h-3.5 text-sky-400" />
                 Cross-Regulatory Harmonization Engine
               </span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+              <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                 5x MULTI-FRAMEWORK COVERAGE
               </span>
             </div>
@@ -243,38 +243,38 @@ export const CrossRegulatoryHarmonizationEngine: React.FC = () => {
         {/* Deduplication Multiplier Metrics Strip */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-5 border-t border-slate-800/80">
           <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3">
-            <span className="text-[10px] text-slate-400 uppercase font-bold tracking-wider block">Evidence Multiplier</span>
+            <span className="text-xs text-slate-400 uppercase font-bold tracking-wider block">Evidence Multiplier</span>
             <div className="flex items-baseline gap-1 mt-1">
               <span className="text-2xl font-bold font-mono text-sky-400">{deduplicationStats.averageMultiplier}x</span>
               <span className="text-xs text-emerald-400 font-semibold">(Average)</span>
             </div>
-            <span className="text-[10px] text-slate-500 block mt-0.5">1 Artifact satisfies 5 Frameworks</span>
+            <span className="text-xs text-slate-500 block mt-0.5">1 Artifact satisfies 5 Frameworks</span>
           </div>
 
           <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3">
-            <span className="text-[10px] text-slate-400 uppercase font-bold tracking-wider block">Unified Controls Covered</span>
+            <span className="text-xs text-slate-400 uppercase font-bold tracking-wider block">Unified Controls Covered</span>
             <div className="flex items-baseline gap-1 mt-1">
               <span className="text-2xl font-bold font-mono text-emerald-400">{deduplicationStats.totalDeduplicatedControls}</span>
               <span className="text-xs text-slate-400">across 5 Regimes</span>
             </div>
-            <span className="text-[10px] text-slate-500 block mt-0.5">Zero duplicate evidence requests</span>
+            <span className="text-xs text-slate-500 block mt-0.5">Zero duplicate evidence requests</span>
           </div>
 
           <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3">
-            <span className="text-[10px] text-slate-400 uppercase font-bold tracking-wider block">Verified Vault Artifacts</span>
+            <span className="text-xs text-slate-400 uppercase font-bold tracking-wider block">Verified Vault Artifacts</span>
             <div className="flex items-baseline gap-1 mt-1">
               <span className="text-2xl font-bold font-mono text-purple-400">{deduplicationStats.totalEvidenceItemsUsed}</span>
               <span className="text-xs text-slate-400">active files</span>
             </div>
-            <span className="text-[10px] text-slate-500 block mt-0.5">Automated cryptographic hashing</span>
+            <span className="text-xs text-slate-500 block mt-0.5">Automated cryptographic hashing</span>
           </div>
 
           <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3">
-            <span className="text-[10px] text-slate-400 uppercase font-bold tracking-wider block">Est. Audit Hours Saved</span>
+            <span className="text-xs text-slate-400 uppercase font-bold tracking-wider block">Est. Audit Hours Saved</span>
             <div className="flex items-baseline gap-1 mt-1">
               <span className="text-2xl font-bold font-mono text-amber-400">{deduplicationStats.auditHoursSavedEst} hrs</span>
             </div>
-            <span className="text-[10px] text-slate-500 block mt-0.5">S$ 68,000+ Big 4 fee reduction</span>
+            <span className="text-xs text-slate-500 block mt-0.5">S$ 68,000+ Big 4 fee reduction</span>
           </div>
         </div>
       </div>
@@ -283,7 +283,7 @@ export const CrossRegulatoryHarmonizationEngine: React.FC = () => {
       <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
         {/* Framework Tabs */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
-          <span className="text-slate-500 text-[11px] font-semibold uppercase tracking-wider mr-1">Perspective:</span>
+          <span className="text-slate-500 text-xs font-semibold uppercase tracking-wider mr-1">Perspective:</span>
           {(
             [
               { id: 'MAS_TRM', label: 'MAS TRM & Notices', count: '100% Core' },
@@ -304,7 +304,7 @@ export const CrossRegulatoryHarmonizationEngine: React.FC = () => {
               }`}
             >
               <span>{tab.label}</span>
-              <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-slate-950/80 text-slate-300">
+              <span className="px-1.5 py-0.2 rounded text-xs font-mono bg-slate-950/80 text-slate-300">
                 {tab.count}
               </span>
             </button>
@@ -349,12 +349,12 @@ export const CrossRegulatoryHarmonizationEngine: React.FC = () => {
                     {item.masControlCode}
                   </span>
                   <h3 className="text-sm font-bold text-white">{item.masTitle}</h3>
-                  <span className="text-[10px] text-slate-400 font-mono">({item.masNoticeRef})</span>
+                  <span className="text-xs text-slate-400 font-mono">({item.masNoticeRef})</span>
                 </div>
                 <p className="text-xs text-slate-300 font-medium mt-1">
                   Primary Evidence: <span className="text-emerald-400 font-mono">{item.sampleEvidenceTitle}</span>
                 </p>
-                <p className="text-[11px] text-slate-400 italic">
+                <p className="text-xs text-slate-400 italic">
                   💡 Big 4 Harmonization Note: {item.auditGuidance}
                 </p>
               </div>
@@ -362,11 +362,11 @@ export const CrossRegulatoryHarmonizationEngine: React.FC = () => {
               {/* Confidence & Multiplier Badges */}
               <div className="flex items-center gap-3 shrink-0">
                 <div className="text-right">
-                  <span className="text-[10px] text-slate-400 uppercase tracking-wider block">Crosswalk Confidence</span>
+                  <span className="text-xs text-slate-400 uppercase tracking-wider block">Crosswalk Confidence</span>
                   <span className="text-base font-bold font-mono text-emerald-400">{item.mappingConfidence}%</span>
                 </div>
                 <div className="text-right pl-3 border-l border-slate-800">
-                  <span className="text-[10px] text-slate-400 uppercase tracking-wider block">Evidence Reuse</span>
+                  <span className="text-xs text-slate-400 uppercase tracking-wider block">Evidence Reuse</span>
                   <span className="text-base font-bold font-mono text-sky-400">{item.evidenceDeduplicationRatio}x Multiplier</span>
                 </div>
                 <div className="pl-3 border-l border-slate-800">
@@ -396,11 +396,11 @@ export const CrossRegulatoryHarmonizationEngine: React.FC = () => {
                     : 'bg-slate-950/70 border-slate-800'
                 }`}
               >
-                <div className="flex items-center justify-between text-[10px] text-slate-400 font-bold uppercase mb-1">
+                <div className="flex items-center justify-between text-xs text-slate-400 font-bold uppercase mb-1">
                   <span>ISO/IEC 27001:2022</span>
                   <span className="text-emerald-400">Aligned</span>
                 </div>
-                <p className="font-mono text-slate-200 text-[11px] font-semibold">{item.iso27001Ref}</p>
+                <p className="font-mono text-slate-200 text-xs font-semibold">{item.iso27001Ref}</p>
               </div>
 
               {/* NIST CSF 2.0 */}
@@ -411,11 +411,11 @@ export const CrossRegulatoryHarmonizationEngine: React.FC = () => {
                     : 'bg-slate-950/70 border-slate-800'
                 }`}
               >
-                <div className="flex items-center justify-between text-[10px] text-slate-400 font-bold uppercase mb-1">
+                <div className="flex items-center justify-between text-xs text-slate-400 font-bold uppercase mb-1">
                   <span>NIST CSF 2.0</span>
                   <span className="text-emerald-400">Aligned</span>
                 </div>
-                <p className="font-mono text-slate-200 text-[11px] font-semibold">{item.nistCsf2Ref}</p>
+                <p className="font-mono text-slate-200 text-xs font-semibold">{item.nistCsf2Ref}</p>
               </div>
 
               {/* PCI DSS v4.0.1 */}
@@ -426,11 +426,11 @@ export const CrossRegulatoryHarmonizationEngine: React.FC = () => {
                     : 'bg-slate-950/70 border-slate-800'
                 }`}
               >
-                <div className="flex items-center justify-between text-[10px] text-slate-400 font-bold uppercase mb-1">
+                <div className="flex items-center justify-between text-xs text-slate-400 font-bold uppercase mb-1">
                   <span>PCI DSS v4.0.1</span>
                   <span className="text-emerald-400">Aligned</span>
                 </div>
-                <p className="font-mono text-slate-200 text-[11px] font-semibold">{item.pciDss4Ref}</p>
+                <p className="font-mono text-slate-200 text-xs font-semibold">{item.pciDss4Ref}</p>
               </div>
 
               {/* EU DORA */}
@@ -441,11 +441,11 @@ export const CrossRegulatoryHarmonizationEngine: React.FC = () => {
                     : 'bg-slate-950/70 border-slate-800'
                 }`}
               >
-                <div className="flex items-center justify-between text-[10px] text-slate-400 font-bold uppercase mb-1">
+                <div className="flex items-center justify-between text-xs text-slate-400 font-bold uppercase mb-1">
                   <span>EU DORA (Reg 2022/2554)</span>
                   <span className="text-sky-400">Direct Map</span>
                 </div>
-                <p className="font-mono text-slate-200 text-[11px] font-semibold">{item.euDoraRef}</p>
+                <p className="font-mono text-slate-200 text-xs font-semibold">{item.euDoraRef}</p>
               </div>
             </div>
           </div>

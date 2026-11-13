@@ -119,7 +119,7 @@ const CustomSparklineTooltip: React.FC<CustomSparklineTooltipProps> = ({
 
   return (
     <div
-      className="z-[99999] px-2.5 py-1.5 rounded-md shadow-2xl border text-[11px] font-mono whitespace-nowrap pointer-events-none transition-all duration-75"
+      className="z-[99999] px-2.5 py-1.5 rounded-md shadow-2xl border text-xs font-mono whitespace-nowrap pointer-events-none transition-all duration-75"
       style={{
         backgroundColor: 'var(--skanda-bg-elevated, #0D1424)',
         borderColor: 'var(--skanda-border, #243047)',
@@ -131,7 +131,7 @@ const CustomSparklineTooltip: React.FC<CustomSparklineTooltipProps> = ({
     >
       {/* 1. Header: Corresponding Date & Period Delta */}
       <div
-        className="flex items-center justify-between gap-2 pb-1 border-b text-[10px]"
+        className="flex items-center justify-between gap-2 pb-1 border-b text-xs"
         style={{ borderColor: 'var(--skanda-border-subtle, #1B2639)' }}
       >
         <div className="flex items-center space-x-1" style={{ color: 'var(--skanda-text-muted, #94A3B8)' }}>
@@ -140,7 +140,7 @@ const CustomSparklineTooltip: React.FC<CustomSparklineTooltipProps> = ({
         </div>
         {hasDelta && (
           <span
-            className="inline-flex items-center space-x-0.5 px-1 py-0.5 rounded text-[9px] font-bold leading-none"
+            className="inline-flex items-center space-x-0.5 px-1 py-0.5 rounded text-xs font-bold leading-none"
             style={{
               backgroundColor: item.isImprovement
                 ? isLight ? '#DCFCE7' : 'rgba(34, 197, 94, 0.18)'
@@ -170,7 +170,7 @@ const CustomSparklineTooltip: React.FC<CustomSparklineTooltipProps> = ({
           }}
         />
         <div className="flex items-baseline space-x-1">
-          <span className="text-[10px] font-normal" style={{ color: 'var(--skanda-text-muted, #94A3B8)' }}>
+          <span className="text-xs font-normal" style={{ color: 'var(--skanda-text-muted, #94A3B8)' }}>
             Value:
           </span>
           <span
@@ -180,7 +180,7 @@ const CustomSparklineTooltip: React.FC<CustomSparklineTooltipProps> = ({
             {displayValue}
           </span>
           {unit && (
-            <span className="text-[10px] font-normal" style={{ color: 'var(--skanda-text-muted, #94A3B8)' }}>
+            <span className="text-xs font-normal" style={{ color: 'var(--skanda-text-muted, #94A3B8)' }}>
               {unit}
             </span>
           )}
@@ -190,7 +190,7 @@ const CustomSparklineTooltip: React.FC<CustomSparklineTooltipProps> = ({
       {/* 3. Milestone Annotation (if present) */}
       {item.milestone && (
         <div
-          className="text-[9px] truncate max-w-[150px] mt-1 pt-1 border-t"
+          className="text-xs truncate max-w-[150px] mt-1 pt-1 border-t"
           style={{
             color: 'var(--skanda-text-muted, #94A3B8)',
             borderColor: 'var(--skanda-border-subtle, #1B2639)'

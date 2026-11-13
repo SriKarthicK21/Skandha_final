@@ -200,7 +200,7 @@ export const RiskTreatmentSimulatorModule: React.FC = () => {
       <div className="p-5 rounded-xl bg-white border border-slate-200 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center space-x-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-blue-700 px-2 py-0.5 rounded bg-blue-50 border border-blue-200">
+            <span className="text-xs font-bold uppercase tracking-wider text-blue-700 px-2 py-0.5 rounded bg-blue-50 border border-blue-200">
               Risk Decision Support
             </span>
             <span className="text-xs text-slate-500 font-medium">ISO/IEC 27001:2022 Clause 6.1.3</span>
@@ -234,7 +234,7 @@ export const RiskTreatmentSimulatorModule: React.FC = () => {
                 <ShieldAlert className="w-4 h-4 text-blue-600" />
                 <span>1. Select Target Risk from Register</span>
               </label>
-              <span className="text-[11px] text-slate-500">{tenantRisks.length} active risks in register</span>
+              <span className="text-xs text-slate-500">{tenantRisks.length} active risks in register</span>
             </div>
 
             <select
@@ -254,26 +254,26 @@ export const RiskTreatmentSimulatorModule: React.FC = () => {
               <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-xs space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="font-mono font-bold text-blue-700 text-xs">{selectedRisk.riskCode}</span>
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md border ${getScoreBadge(selectedRisk.inherentScore)}`}>
+                  <span className={`text-xs font-bold px-2 py-0.5 rounded-md border ${getScoreBadge(selectedRisk.inherentScore)}`}>
                     Inherent: Score {selectedRisk.inherentScore} (L{selectedRisk.likelihood} × I{selectedRisk.impact}) • {getScoreLabel(selectedRisk.inherentScore)}
                   </span>
                 </div>
 
                 <div className="text-slate-800 font-semibold">{selectedRisk.title}</div>
 
-                <div className="grid grid-cols-2 gap-2 text-[11px] pt-1 text-slate-600 border-t border-slate-200">
+                <div className="grid grid-cols-2 gap-2 text-xs pt-1 text-slate-600 border-t border-slate-200">
                   <div>
-                    <span className="text-slate-400 block text-[10px]">Threat Vector:</span>
+                    <span className="text-slate-400 block text-xs">Threat Vector:</span>
                     <span className="font-medium text-slate-700 line-clamp-2">{selectedRisk.threatDescription || 'Unspecified external threat vector'}</span>
                   </div>
                   <div>
-                    <span className="text-slate-400 block text-[10px]">Vulnerability Exposure:</span>
+                    <span className="text-slate-400 block text-xs">Vulnerability Exposure:</span>
                     <span className="font-medium text-slate-700 line-clamp-2">{selectedRisk.vulnerabilityDescription || 'Unpatched configuration or access weakness'}</span>
                   </div>
                 </div>
 
                 {selectedRisk.inherentScore >= 15 && (
-                  <div className="p-2 rounded-md bg-rose-50 border border-rose-200 text-rose-800 text-[11px] flex items-center space-x-1.5">
+                  <div className="p-2 rounded-md bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center space-x-1.5">
                     <AlertTriangle className="w-3.5 h-3.5 text-rose-600 shrink-0" />
                     <span><strong>Super Admin Escalation Active:</strong> Score exceeds the 15-point regulatory threshold.</span>
                   </div>
@@ -289,7 +289,7 @@ export const RiskTreatmentSimulatorModule: React.FC = () => {
                 <SlidersHorizontal className="w-4 h-4 text-blue-600" />
                 <span>2. Configure Treatment Strategy & Controls</span>
               </label>
-              <span className="text-[11px] text-slate-500 font-mono">ISO 27001 6.1.3</span>
+              <span className="text-xs text-slate-500 font-mono">ISO 27001 6.1.3</span>
             </div>
 
             {/* Treatment Strategy Cards (Mitigate / Transfer / Avoid / Accept) */}
@@ -332,7 +332,7 @@ export const RiskTreatmentSimulatorModule: React.FC = () => {
                     }`}
                   >
                     <div className="font-bold text-xs">{opt.label}</div>
-                    <p className="text-[10px] opacity-80 mt-0.5 line-clamp-2">{opt.desc}</p>
+                    <p className="text-xs opacity-80 mt-0.5 line-clamp-2">{opt.desc}</p>
                   </div>
                 );
               })}
@@ -341,7 +341,7 @@ export const RiskTreatmentSimulatorModule: React.FC = () => {
             {/* Annex A Control Selector Bank */}
             {treatmentOption === 'Mitigate' && (
               <div className="space-y-2 pt-1">
-                <span className="text-[11px] font-semibold text-slate-700 block">
+                <span className="text-xs font-semibold text-slate-700 block">
                   Select Applicable ISO/IEC 27001:2022 Annex A Controls:
                 </span>
                 <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-1 bg-slate-50 rounded-lg border border-slate-200">
@@ -352,7 +352,7 @@ export const RiskTreatmentSimulatorModule: React.FC = () => {
                         type="button"
                         key={ctrl.code}
                         onClick={() => toggleControl(ctrl.label)}
-                        className={`px-2 py-1 rounded-md text-[10px] font-medium transition-colors ${
+                        className={`px-2 py-1 rounded-md text-xs font-medium transition-colors ${
                           isSelected
                             ? 'bg-blue-600 text-white font-semibold shadow-xs'
                             : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
@@ -399,7 +399,7 @@ export const RiskTreatmentSimulatorModule: React.FC = () => {
                   onChange={e => setProjectedLikelihood(parseInt(e.target.value, 10))}
                   className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
                 />
-                <div className="flex justify-between text-[10px] text-slate-400">
+                <div className="flex justify-between text-xs text-slate-400">
                   <span>1 (Rare)</span>
                   <span>3 (Moderate)</span>
                   <span>5 (Frequent)</span>
@@ -423,7 +423,7 @@ export const RiskTreatmentSimulatorModule: React.FC = () => {
                   onChange={e => setProjectedImpact(parseInt(e.target.value, 10))}
                   className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
                 />
-                <div className="flex justify-between text-[10px] text-slate-400">
+                <div className="flex justify-between text-xs text-slate-400">
                   <span>1 (Negligible)</span>
                   <span>3 (Moderate)</span>
                   <span>5 (Catastrophic)</span>
@@ -434,7 +434,7 @@ export const RiskTreatmentSimulatorModule: React.FC = () => {
             {/* Treatment Metadata: Owner, Target Date, Effort */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
               <div>
-                <label className="block text-[11px] font-semibold text-slate-700 mb-1">Target Owner</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">Target Owner</label>
                 <input
                   type="text"
                   value={treatmentOwner}
@@ -445,7 +445,7 @@ export const RiskTreatmentSimulatorModule: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-slate-700 mb-1">Target Date</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">Target Date</label>
                 <input
                   type="date"
                   value={targetDate}
@@ -455,7 +455,7 @@ export const RiskTreatmentSimulatorModule: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-slate-700 mb-1">Estimated Effort</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">Estimated Effort</label>
                 <select
                   value={estimatedCostEffort}
                   onChange={e => setEstimatedCostEffort(e.target.value as any)}
@@ -506,17 +506,17 @@ export const RiskTreatmentSimulatorModule: React.FC = () => {
             {/* Before vs After Scoreboard */}
             <div className="grid grid-cols-2 gap-3 text-center">
               <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
-                <span className="text-[11px] text-slate-500 font-medium block">Inherent Risk (Before)</span>
+                <span className="text-xs text-slate-500 font-medium block">Inherent Risk (Before)</span>
                 <div className="text-2xl font-black text-slate-900 mt-0.5">{inherentScore}</div>
-                <div className="text-[10px] text-slate-600 mt-0.5">
+                <div className="text-xs text-slate-600 mt-0.5">
                   L{inherentLikelihood} × I{inherentImpact} • <span className="font-bold">{getScoreLabel(inherentScore)}</span>
                 </div>
               </div>
 
               <div className="p-3 rounded-lg bg-emerald-50/70 border border-emerald-200">
-                <span className="text-[11px] text-emerald-800 font-medium block">Projected Residual (After)</span>
+                <span className="text-xs text-emerald-800 font-medium block">Projected Residual (After)</span>
                 <div className="text-2xl font-black text-emerald-700 mt-0.5">{projectedResidualScore}</div>
-                <div className="text-[10px] text-emerald-800 mt-0.5">
+                <div className="text-xs text-emerald-800 mt-0.5">
                   L{projectedLikelihood} × I{projectedImpact} • <span className="font-bold">{getScoreLabel(projectedResidualScore)}</span>
                 </div>
               </div>
@@ -548,7 +548,7 @@ export const RiskTreatmentSimulatorModule: React.FC = () => {
           <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-xs space-y-3">
             <div className="flex items-center justify-between">
               <h3 className="text-xs font-bold text-slate-900">5x5 Risk Matrix Projection Trajectory</h3>
-              <div className="flex items-center space-x-2 text-[10px]">
+              <div className="flex items-center space-x-2 text-xs">
                 <span className="flex items-center space-x-1">
                   <span className="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block" />
                   <span className="text-slate-600">Inherent</span>
@@ -562,13 +562,13 @@ export const RiskTreatmentSimulatorModule: React.FC = () => {
 
             {/* 5x5 Grid */}
             <div className="space-y-1">
-              <div className="flex text-[10px] text-slate-400 font-semibold mb-1 pl-6">
+              <div className="flex text-xs text-slate-400 font-semibold mb-1 pl-6">
                 <span>Impact (1 = Negligible ➔ 5 = Catastrophic)</span>
               </div>
 
               {[5, 4, 3, 2, 1].map(l => (
                 <div key={l} className="flex items-center space-x-1">
-                  <span className="w-5 text-[10px] font-mono font-bold text-slate-400 text-right pr-1">
+                  <span className="w-5 text-xs font-mono font-bold text-slate-400 text-right pr-1">
                     L{l}
                   </span>
                   <div className="grid grid-cols-5 gap-1 flex-1">
@@ -586,24 +586,24 @@ export const RiskTreatmentSimulatorModule: React.FC = () => {
                       return (
                         <div
                           key={i}
-                          className={`h-9 rounded flex flex-col items-center justify-center border font-mono text-[10px] font-bold relative transition-all ${cellColor} ${
+                          className={`h-9 rounded flex flex-col items-center justify-center border font-mono text-xs font-bold relative transition-all ${cellColor} ${
                             isInherent ? 'ring-2 ring-rose-500 ring-offset-1 z-10' : ''
                           } ${
                             isProjected ? 'ring-2 ring-emerald-500 ring-offset-1 z-20 shadow-md' : ''
                           }`}
                         >
-                          <span className="text-[10px] opacity-75">{cellScore}</span>
+                          <span className="text-xs opacity-75">{cellScore}</span>
 
                           {/* Marker for Inherent */}
                           {isInherent && (
-                            <span className="absolute -top-1.5 -left-1.5 px-1 py-0.2 rounded-full bg-rose-600 text-white text-[8px] font-sans font-bold shadow-xs">
+                            <span className="absolute -top-1.5 -left-1.5 px-1 py-0.2 rounded-full bg-rose-600 text-white text-xs font-sans font-bold shadow-xs">
                               Before
                             </span>
                           )}
 
                           {/* Marker for Projected */}
                           {isProjected && (
-                            <span className="absolute -bottom-1.5 -right-1.5 px-1 py-0.2 rounded-full bg-emerald-600 text-white text-[8px] font-sans font-bold shadow-xs">
+                            <span className="absolute -bottom-1.5 -right-1.5 px-1 py-0.2 rounded-full bg-emerald-600 text-white text-xs font-sans font-bold shadow-xs">
                               After
                             </span>
                           )}
@@ -615,7 +615,7 @@ export const RiskTreatmentSimulatorModule: React.FC = () => {
               ))}
             </div>
 
-            <div className="flex justify-between text-[10px] text-slate-500 pt-1 pl-6">
+            <div className="flex justify-between text-xs text-slate-500 pt-1 pl-6">
               <span>I1</span>
               <span>I2</span>
               <span>I3</span>
@@ -640,7 +640,7 @@ export const RiskTreatmentSimulatorModule: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50/75 text-[11px] font-bold text-slate-600 uppercase">
+              <tr className="border-b border-slate-200 bg-slate-50/75 text-xs font-bold text-slate-600 uppercase">
                 <th className="py-2.5 px-3">Scenario Name</th>
                 <th className="py-2.5 px-3">Target Risk</th>
                 <th className="py-2.5 px-3">Option</th>
@@ -657,14 +657,14 @@ export const RiskTreatmentSimulatorModule: React.FC = () => {
                   <tr key={scen.id} className="hover:bg-slate-50/80 transition-colors">
                     <td className="py-3 px-3">
                       <div className="font-bold text-slate-900">{scen.scenarioName}</div>
-                      <div className="text-[11px] text-slate-500 font-mono">Simulated by {scen.simulatedBy}</div>
+                      <div className="text-xs text-slate-500 font-mono">Simulated by {scen.simulatedBy}</div>
                     </td>
                     <td className="py-3 px-3">
                       <div className="font-mono font-bold text-blue-700">{scen.riskCode}</div>
-                      <div className="text-slate-600 text-[11px] line-clamp-1">{scen.riskTitle}</div>
+                      <div className="text-slate-600 text-xs line-clamp-1">{scen.riskTitle}</div>
                     </td>
                     <td className="py-3 px-3">
-                      <span className="px-2 py-0.5 rounded-md bg-blue-50 text-blue-800 border border-blue-200 font-semibold text-[11px]">
+                      <span className="px-2 py-0.5 rounded-md bg-blue-50 text-blue-800 border border-blue-200 font-semibold text-xs">
                         {scen.treatmentOption}
                       </span>
                     </td>
@@ -678,13 +678,13 @@ export const RiskTreatmentSimulatorModule: React.FC = () => {
                       </span>
                     </td>
                     <td className="py-3 px-3">
-                      <span className={`px-2 py-0.5 rounded text-[11px] font-semibold ${
+                      <span className={`px-2 py-0.5 rounded text-xs font-semibold ${
                         scen.estimatedCostEffort === 'Low' ? 'bg-emerald-50 text-emerald-700' : scen.estimatedCostEffort === 'Medium' ? 'bg-amber-50 text-amber-700' : 'bg-rose-50 text-rose-700'
                       }`}>
                         {scen.estimatedCostEffort} Effort
                       </span>
                     </td>
-                    <td className="py-3 px-3 text-[11px] text-slate-600">
+                    <td className="py-3 px-3 text-xs text-slate-600">
                       <div>{scen.targetOwner}</div>
                       <div className="text-slate-400">{scen.targetDate}</div>
                     </td>

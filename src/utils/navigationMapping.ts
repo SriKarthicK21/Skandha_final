@@ -13,7 +13,8 @@ export type PrimaryBusinessArea =
   | 'service_management'
   | 'reports_insights'
   | 'skanda_intelligence'
-  | 'admin';
+  | 'admin'
+  | 'ztna';
 
 export interface PrimaryNavItem {
   id: PrimaryBusinessArea;

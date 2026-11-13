@@ -204,7 +204,7 @@ export const IntegrationFabricMarketplaceWorkspace: React.FC = () => {
             <Zap className="w-4 h-4 text-cyan-400 animate-pulse" />
             <span>{lastNotification}</span>
           </div>
-          <span className="font-mono text-[10px] text-indigo-400">STATUS: PROCESSED</span>
+          <span className="font-mono text-xs text-indigo-400">STATUS: PROCESSED</span>
         </div>
       )}
 
@@ -271,7 +271,7 @@ export const IntegrationFabricMarketplaceWorkspace: React.FC = () => {
                   <Network className="w-5 h-5" />
                 </div>
               </div>
-              <div className="flex items-center gap-1.5 mt-4 text-[11px] text-emerald-400 font-mono">
+              <div className="flex items-center gap-1.5 mt-4 text-xs text-emerald-400 font-mono">
                 <CheckCircle2 className="w-3.5 h-3.5" /> 100% Upstream API Health
               </div>
             </div>
@@ -287,7 +287,7 @@ export const IntegrationFabricMarketplaceWorkspace: React.FC = () => {
                   <ShieldCheck className="w-5 h-5" />
                 </div>
               </div>
-              <div className="flex items-center gap-1.5 mt-4 text-[11px] text-cyan-400 font-mono">
+              <div className="flex items-center gap-1.5 mt-4 text-xs text-cyan-400 font-mono">
                 <Zap className="w-3.5 h-3.5" /> Continuous Event-Driven Execution
               </div>
             </div>
@@ -303,7 +303,7 @@ export const IntegrationFabricMarketplaceWorkspace: React.FC = () => {
                   <FileCheck2 className="w-5 h-5" />
                 </div>
               </div>
-              <div className="flex items-center gap-1.5 mt-4 text-[11px] text-purple-400 font-mono">
+              <div className="flex items-center gap-1.5 mt-4 text-xs text-purple-400 font-mono">
                 <Lock className="w-3.5 h-3.5" /> WORM Cryptographic Seal Active
               </div>
             </div>
@@ -320,7 +320,7 @@ export const IntegrationFabricMarketplaceWorkspace: React.FC = () => {
                 <div key={fw.frameworkCode} className="p-4 bg-slate-950/60 border border-slate-800/80 rounded-xl">
                   <div className="flex justify-between items-center mb-2">
                     <span className="text-xs font-bold text-slate-200">{fw.frameworkName}</span>
-                    <span className={`text-[10px] px-2 py-0.5 rounded font-mono font-semibold ${
+                    <span className={`text-xs px-2 py-0.5 rounded font-mono font-semibold ${
                       fw.rating === 'AUDIT_READY' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30' : 'bg-amber-500/10 text-amber-400 border border-amber-500/30'
                     }`}>
                       {fw.rating}
@@ -333,7 +333,7 @@ export const IntegrationFabricMarketplaceWorkspace: React.FC = () => {
                   <div className="w-full bg-slate-800 h-1.5 rounded-full mt-3 overflow-hidden">
                     <div className="bg-indigo-500 h-full rounded-full" style={{ width: `${fw.readinessPercent}%` }} />
                   </div>
-                  <div className="flex justify-between items-center text-[11px] text-slate-400 mt-2 font-mono">
+                  <div className="flex justify-between items-center text-xs text-slate-400 mt-2 font-mono">
                     <span>Passing: {fw.passingChecksCount} checks</span>
                     <span>Deficient: {fw.failingChecksCount}</span>
                   </div>
@@ -400,10 +400,10 @@ export const IntegrationFabricMarketplaceWorkspace: React.FC = () => {
               >
                 <div>
                   <div className="flex justify-between items-start">
-                    <span className="text-[10px] px-2 py-0.5 rounded font-mono font-semibold bg-slate-800 text-indigo-300">
+                    <span className="text-xs px-2 py-0.5 rounded font-mono font-semibold bg-slate-800 text-indigo-300">
                       {conn.category}
                     </span>
-                    <span className={`text-[10px] px-2 py-0.5 rounded font-mono font-semibold ${
+                    <span className={`text-xs px-2 py-0.5 rounded font-mono font-semibold ${
                       conn.connectionStatus === 'CONNECTED'
                         ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30'
                         : conn.connectionStatus === 'NOT_CONFIGURED'
@@ -418,13 +418,13 @@ export const IntegrationFabricMarketplaceWorkspace: React.FC = () => {
                   <p className="text-xs text-slate-400 mt-1 line-clamp-2">{conn.description}</p>
 
                   <div className="mt-4 space-y-2">
-                    <div className="text-[11px] text-slate-300 flex items-center gap-1">
+                    <div className="text-xs text-slate-300 flex items-center gap-1">
                       <Key className="w-3 h-3 text-cyan-400" /> Auth: <span className="font-mono text-slate-400">{conn.authenticationType}</span>
                     </div>
 
                     <div className="flex flex-wrap gap-1 mt-2">
                       {conn.capabilities.slice(0, 3).map(cap => (
-                        <span key={cap} className="text-[9px] px-1.5 py-0.5 bg-slate-950 text-slate-400 rounded font-mono">
+                        <span key={cap} className="text-xs px-1.5 py-0.5 bg-slate-950 text-slate-400 rounded font-mono">
                           {cap}
                         </span>
                       ))}
@@ -494,7 +494,7 @@ export const IntegrationFabricMarketplaceWorkspace: React.FC = () => {
                       <td className="py-3 font-sans font-medium text-slate-200">{conn.displayName}</td>
                       <td className="py-3 text-slate-400">{conn.category}</td>
                       <td className="py-3">
-                        <span className={`px-2 py-0.5 rounded text-[10px] font-semibold ${
+                        <span className={`px-2 py-0.5 rounded text-xs font-semibold ${
                           conn.connectionStatus === 'CONNECTED' ? 'bg-emerald-500/10 text-emerald-400' : 'bg-slate-800 text-slate-400'
                         }`}>
                           {conn.connectionStatus}
@@ -532,18 +532,18 @@ export const IntegrationFabricMarketplaceWorkspace: React.FC = () => {
                         <h4 className="text-sm font-bold text-white">{idn.fullName}</h4>
                         <p className="text-xs text-indigo-300 font-mono">{idn.primaryEmail}</p>
                       </div>
-                      <span className={`text-[10px] px-2 py-0.5 rounded font-mono font-semibold ${
+                      <span className={`text-xs px-2 py-0.5 rounded font-mono font-semibold ${
                         idn.mfaEnforced ? 'bg-emerald-500/10 text-emerald-400' : 'bg-rose-500/10 text-rose-400'
                       }`}>
                         MFA: {idn.mfaEnforced ? 'ENFORCED' : 'NON_COMPLIANT'}
                       </span>
                     </div>
-                    <div className="mt-3 flex flex-wrap gap-2 text-[10px] font-mono">
+                    <div className="mt-3 flex flex-wrap gap-2 text-xs font-mono">
                       <span className="bg-slate-900 px-2 py-0.5 rounded text-slate-300">Emp ID: {idn.employeeId || 'N/A'}</span>
                       <span className="bg-slate-900 px-2 py-0.5 rounded text-slate-300">{idn.department}</span>
                       <span className="bg-slate-900 px-2 py-0.5 rounded text-slate-300">{idn.jobTitle}</span>
                     </div>
-                    <div className="mt-3 pt-2 border-t border-slate-800/60 text-[10px] text-slate-400">
+                    <div className="mt-3 pt-2 border-t border-slate-800/60 text-xs text-slate-400">
                       <span className="text-slate-300 font-semibold">Linked Accounts: </span>
                       {idn.linkedProviderAccounts.map(a => `${a.provider} (${a.username})`).join(' • ')}
                     </div>
@@ -566,11 +566,11 @@ export const IntegrationFabricMarketplaceWorkspace: React.FC = () => {
                         <h4 className="text-sm font-bold text-white">{ast.name}</h4>
                         <p className="text-xs text-cyan-300 font-mono">{ast.cloudArnOrId}</p>
                       </div>
-                      <span className="text-[10px] px-2 py-0.5 rounded font-mono font-semibold bg-indigo-500/10 text-indigo-400">
+                      <span className="text-xs px-2 py-0.5 rounded font-mono font-semibold bg-indigo-500/10 text-indigo-400">
                         {ast.criticalityTier}
                       </span>
                     </div>
-                    <div className="mt-3 flex flex-wrap gap-2 text-[10px] font-mono">
+                    <div className="mt-3 flex flex-wrap gap-2 text-xs font-mono">
                       <span className="bg-slate-900 px-2 py-0.5 rounded text-slate-300">Provider: {ast.sourceProvider}</span>
                       <span className="bg-slate-900 px-2 py-0.5 rounded text-slate-300">Category: {ast.assetCategory}</span>
                       <span className="bg-slate-900 px-2 py-0.5 rounded text-emerald-400">Encrypted: {ast.isEncryptedAtRest ? 'YES' : 'NO'}</span>
@@ -598,10 +598,10 @@ export const IntegrationFabricMarketplaceWorkspace: React.FC = () => {
               {checkCatalog.map(chk => (
                 <div key={chk.checkId} className="p-4 bg-slate-950/70 border border-slate-800 rounded-xl">
                   <div className="flex justify-between items-start">
-                    <span className="text-[10px] px-2 py-0.5 rounded font-mono font-semibold bg-indigo-500/10 text-indigo-300">
+                    <span className="text-xs px-2 py-0.5 rounded font-mono font-semibold bg-indigo-500/10 text-indigo-300">
                       {chk.domain}
                     </span>
-                    <span className="text-[10px] px-2 py-0.5 rounded font-mono font-semibold bg-rose-500/10 text-rose-300">
+                    <span className="text-xs px-2 py-0.5 rounded font-mono font-semibold bg-rose-500/10 text-rose-300">
                       {chk.severity}
                     </span>
                   </div>
@@ -609,18 +609,18 @@ export const IntegrationFabricMarketplaceWorkspace: React.FC = () => {
                   <h4 className="text-sm font-bold text-white mt-2">{chk.title}</h4>
                   <p className="text-xs text-slate-400 mt-1">{chk.description}</p>
 
-                  <div className="mt-3 p-2 bg-slate-900/80 rounded border border-slate-800 text-[11px] font-mono text-cyan-300">
+                  <div className="mt-3 p-2 bg-slate-900/80 rounded border border-slate-800 text-xs font-mono text-cyan-300">
                     {chk.executionLogicDescription}
                   </div>
 
-                  <div className="mt-3 flex justify-between items-center text-[10px] text-slate-400 pt-2 border-t border-slate-800">
+                  <div className="mt-3 flex justify-between items-center text-xs text-slate-400 pt-2 border-t border-slate-800">
                     <span>Source: <strong className="text-slate-200">{chk.primarySourceProvider}</strong></span>
                     <button
                       onClick={async () => {
                         const res = await automatedCheckEngine.executeCheck(tenantId, chk.checkId);
                         setLastNotification(`Check ${chk.checkId} executed: ${res.verdict} (${res.details})`);
                       }}
-                      className="px-2.5 py-1 bg-indigo-600/80 hover:bg-indigo-600 text-white rounded font-medium text-[11px]"
+                      className="px-2.5 py-1 bg-indigo-600/80 hover:bg-indigo-600 text-white rounded font-medium text-xs"
                     >
                       Run Check Now
                     </button>
@@ -648,20 +648,20 @@ export const IntegrationFabricMarketplaceWorkspace: React.FC = () => {
                       <h4 className="text-sm font-bold text-white">{evd.title}</h4>
                       <p className="text-xs text-slate-400 mt-0.5">{evd.description}</p>
                     </div>
-                    <span className="text-[10px] px-2 py-0.5 rounded font-mono font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                    <span className="text-xs px-2 py-0.5 rounded font-mono font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                       {evd.freshnessState}
                     </span>
                   </div>
 
-                  <div className="mt-3 p-2 bg-slate-900/60 rounded border border-slate-800 text-[10px] font-mono text-slate-400 flex flex-col md:flex-row justify-between gap-2">
+                  <div className="mt-3 p-2 bg-slate-900/60 rounded border border-slate-800 text-xs font-mono text-slate-400 flex flex-col md:flex-row justify-between gap-2">
                     <div>SHA-256 Digest: <strong className="text-purple-300">{evd.sha256Digest}</strong></div>
                     <div>Valid Until: <strong className="text-slate-200">{new Date(evd.validUntil).toLocaleDateString()}</strong></div>
                   </div>
 
                   <div className="mt-2 flex flex-wrap gap-1">
-                    <span className="text-[10px] text-slate-400 mr-1">Satisfies Frameworks:</span>
+                    <span className="text-xs text-slate-400 mr-1">Satisfies Frameworks:</span>
                     {evd.mappedFrameworkCodes.map(fw => (
-                      <span key={fw} className="text-[9px] px-1.5 py-0.5 bg-indigo-950 text-indigo-300 rounded font-mono">
+                      <span key={fw} className="text-xs px-1.5 py-0.5 bg-indigo-950 text-indigo-300 rounded font-mono">
                         {fw}
                       </span>
                     ))}
@@ -693,23 +693,23 @@ export const IntegrationFabricMarketplaceWorkspace: React.FC = () => {
                   <div key={capa.id} className="p-4 bg-slate-950 border border-slate-800 rounded-xl space-y-3">
                     <div className="flex justify-between items-start">
                       <div>
-                        <span className="text-[10px] px-2 py-0.5 rounded font-mono font-semibold bg-rose-500/10 text-rose-400">
+                        <span className="text-xs px-2 py-0.5 rounded font-mono font-semibold bg-rose-500/10 text-rose-400">
                           {capa.severity}
                         </span>
                         <h4 className="text-sm font-bold text-white mt-1">{capa.findingTitle}</h4>
                       </div>
-                      <span className="text-[10px] px-2 py-0.5 rounded font-mono font-semibold bg-slate-800 text-slate-300">
+                      <span className="text-xs px-2 py-0.5 rounded font-mono font-semibold bg-slate-800 text-slate-300">
                         STATUS: {capa.status}
                       </span>
                     </div>
 
                     <div className="p-3 bg-slate-900/80 rounded border border-slate-800 space-y-1 text-xs">
-                      <div className="text-indigo-300 font-semibold text-[11px] mb-1">5-Whys Forensic Root Cause Chain:</div>
-                      <div className="text-slate-300 text-[11px]">1. {capa.rootCauseAnalysis.why1}</div>
-                      <div className="text-slate-300 text-[11px]">2. {capa.rootCauseAnalysis.why2}</div>
-                      <div className="text-slate-300 text-[11px]">3. {capa.rootCauseAnalysis.why3}</div>
-                      <div className="text-slate-300 text-[11px]">4. {capa.rootCauseAnalysis.why4}</div>
-                      <div className="text-slate-300 text-[11px]">5. <strong>Systemic Cause:</strong> {capa.rootCauseAnalysis.why5}</div>
+                      <div className="text-indigo-300 font-semibold text-xs mb-1">5-Whys Forensic Root Cause Chain:</div>
+                      <div className="text-slate-300 text-xs">1. {capa.rootCauseAnalysis.why1}</div>
+                      <div className="text-slate-300 text-xs">2. {capa.rootCauseAnalysis.why2}</div>
+                      <div className="text-slate-300 text-xs">3. {capa.rootCauseAnalysis.why3}</div>
+                      <div className="text-slate-300 text-xs">4. {capa.rootCauseAnalysis.why4}</div>
+                      <div className="text-slate-300 text-xs">5. <strong>Systemic Cause:</strong> {capa.rootCauseAnalysis.why5}</div>
                     </div>
 
                     <div className="flex justify-between items-center pt-2 border-t border-slate-800 text-xs">
@@ -768,10 +768,10 @@ export const IntegrationFabricMarketplaceWorkspace: React.FC = () => {
             {copilotResponse && (
               <div className="p-4 bg-slate-950 border border-indigo-500/30 rounded-xl space-y-3">
                 <div className="flex justify-between items-center">
-                  <span className="text-[10px] px-2 py-0.5 rounded font-mono font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/30">
+                  <span className="text-xs px-2 py-0.5 rounded font-mono font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/30">
                     TAXONOMY: {copilotResponse.classification}
                   </span>
-                  <span className="text-[10px] text-slate-400 font-mono">
+                  <span className="text-xs text-slate-400 font-mono">
                     Confidence: {(copilotResponse.confidenceScore * 100).toFixed(0)}%
                   </span>
                 </div>
@@ -780,10 +780,10 @@ export const IntegrationFabricMarketplaceWorkspace: React.FC = () => {
 
                 {copilotResponse.citations.length > 0 && (
                   <div className="pt-2 border-t border-slate-800/80">
-                    <div className="text-[10px] font-semibold text-slate-400 mb-1">Authoritative Citations:</div>
+                    <div className="text-xs font-semibold text-slate-400 mb-1">Authoritative Citations:</div>
                     <ul className="space-y-1">
                       {copilotResponse.citations.map((c: any, i: number) => (
-                        <li key={i} className="text-[11px] text-indigo-300 font-mono">
+                        <li key={i} className="text-xs text-indigo-300 font-mono">
                           • {c.sourceAuthority} — {c.documentTitle} ({c.sectionOrClause})
                         </li>
                       ))}

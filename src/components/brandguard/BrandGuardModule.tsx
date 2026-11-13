@@ -690,7 +690,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
             </span>
-            <span className="text-slate-400 truncate text-[11px] sm:text-xs">
+            <span className="text-slate-400 truncate text-xs sm:text-xs">
               24/7 Surface Sentry: <strong className="text-slate-200">14 Target Assets</strong> &bull; <strong className="text-slate-200">8 Executive Likenesses</strong> &bull; Next Sweep &lt; 4m
             </span>
           </div>
@@ -721,13 +721,13 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
             <div className={`flex items-center justify-between pb-2.5 border-b ${
               theme === 'light' ? 'border-slate-200' : 'border-slate-800/60'
             }`}>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
                 Brand Exposure Score
               </span>
               <div className="flex items-center gap-1.5">
                 {/* CommandCenter-styled Trend Delta Pill with Green/Red Visual Arrow Indicator */}
                 <div
-                  className={`h-6 px-2 inline-flex items-center justify-center space-x-1 rounded-md text-[10px] font-bold font-mono border whitespace-nowrap shrink-0 leading-none ${
+                  className={`h-6 px-2 inline-flex items-center justify-center space-x-1 rounded-md text-xs font-bold font-mono border whitespace-nowrap shrink-0 leading-none ${
                     isTrendImproving
                       ? theme === 'light'
                         ? 'bg-emerald-50 text-emerald-900 border-emerald-300 shadow-2xs'
@@ -750,7 +750,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                     <Minus className="w-3.5 h-3.5 shrink-0 text-slate-400 stroke-[2.5]" />
                   )}
                   <span className="whitespace-nowrap leading-none font-bold">{trendDeltaFormatted}</span>
-                  <span className={`text-[9px] font-medium hidden sm:inline ${
+                  <span className={`text-xs font-medium hidden sm:inline ${
                     isTrendImproving
                       ? theme === 'light' ? 'text-emerald-700' : 'text-emerald-300/80'
                       : isTrendWorsening
@@ -761,7 +761,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                   </span>
                 </div>
 
-                <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                <span className={`text-xs font-bold px-2 py-0.5 rounded-full border ${
                   metrics.brandExposureScore >= 75
                     ? 'bg-rose-500/15 text-rose-400 border-rose-500/30'
                     : metrics.brandExposureScore >= 50
@@ -816,7 +816,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                       <TrendingUp className="w-2.5 h-2.5 text-rose-500 stroke-[2.5]" />
                     ) : null}
                   </div>
-                  <span className="text-[8px] font-mono text-slate-400">pts</span>
+                  <span className="text-xs font-mono text-slate-400">pts</span>
                 </div>
               </div>
               <div className="min-w-0 flex-1">
@@ -827,7 +827,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                 </div>
 
                 {/* Visual Trend Performance Movement Row */}
-                <div className="flex items-center space-x-1.5 text-[11px] mt-1 truncate">
+                <div className="flex items-center space-x-1.5 text-xs mt-1 truncate">
                   <span className={`inline-flex items-center shrink-0 ${
                     isTrendImproving ? 'text-emerald-500' : isTrendWorsening ? 'text-rose-500' : 'text-slate-400'
                   }`}>
@@ -850,17 +850,17 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                     }`}>
                       {trendDeltaFormatted}
                     </strong>{' '}
-                    <span className="text-[10px] text-slate-400 font-sans">
+                    <span className="text-xs text-slate-400 font-sans">
                       ({isTrendImproving ? 'improving' : isTrendWorsening ? 'elevating threat' : 'stable'})
                     </span>
                   </span>
                 </div>
 
-                <div className="text-[11px] text-slate-400 mt-0.5 flex items-center justify-between">
+                <div className="text-xs text-slate-400 mt-0.5 flex items-center justify-between">
                   <span>
                     <strong className="text-rose-400 font-mono">{metrics.criticalFindingsCount}</strong> Critical active
                   </span>
-                  <span className="text-[10px] text-slate-500 font-mono">
+                  <span className="text-xs text-slate-500 font-mono">
                     {metrics.totalActiveFindings} Total
                   </span>
                 </div>
@@ -877,9 +877,9 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
               }`}
             >
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
                   <span>Score Trajectory</span>
-                  <span className={`inline-flex items-center gap-0.5 text-[9px] font-mono font-bold ${
+                  <span className={`inline-flex items-center gap-0.5 text-xs font-mono font-bold ${
                     isTrendImproving ? 'text-emerald-500' : isTrendWorsening ? 'text-rose-500' : 'text-slate-400'
                   }`}>
                     {isTrendImproving ? (
@@ -889,12 +889,12 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                     ) : null}
                     <span>{trendDeltaFormatted}</span>
                   </span>
-                  <span className="text-[9px] font-normal text-slate-500 font-mono">
+                  <span className="text-xs font-normal text-slate-500 font-mono">
                     ({trendTimeRange === '6M' ? 'MoM' : 'Daily'})
                   </span>
                   {/* Subtle Focus Badge when card is hovered/focused */}
                   <span
-                    className={`inline-flex items-center px-1.5 py-0.5 rounded text-[8px] font-mono font-semibold transition-all duration-300 ${
+                    className={`inline-flex items-center px-1.5 py-0.5 rounded text-xs font-mono font-semibold transition-all duration-300 ${
                       isScoreCardHovered
                         ? theme === 'light'
                           ? 'opacity-100 translate-x-0 bg-indigo-100 text-indigo-700 border border-indigo-200 shadow-2xs'
@@ -905,7 +905,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                     Focus Active
                   </span>
                 </span>
-                <div className={`inline-flex rounded p-0.5 text-[9px] font-mono font-medium ${
+                <div className={`inline-flex rounded p-0.5 text-xs font-mono font-medium ${
                   theme === 'light' ? 'bg-slate-100 border border-slate-200' : 'bg-slate-800/80 border border-slate-700/60'
                 }`}>
                   <button
@@ -976,13 +976,13 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
               </div>
 
               {/* Min & Peak Score Context */}
-              <div className={`flex items-center justify-between text-[9px] font-mono transition-colors duration-300 mt-1 ${
+              <div className={`flex items-center justify-between text-xs font-mono transition-colors duration-300 mt-1 ${
                 isScoreCardHovered ? 'text-slate-400' : 'text-slate-500'
               }`}>
                 <span>
                   Low: <strong className={theme === 'light' ? 'text-slate-700 font-bold' : 'text-slate-300 font-bold'}>{minScoreVal}</strong>
                 </span>
-                <span className={`text-[9px] transition-colors duration-300 font-sans ${
+                <span className={`text-xs transition-colors duration-300 font-sans ${
                   isScoreCardHovered ? 'text-indigo-400 font-semibold' : 'text-slate-400'
                 }`}>
                   {isScoreCardHovered ? 'Inspecting trajectory milestones' : 'Hover points for milestones'}
@@ -994,7 +994,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
             </div>
           </div>
 
-          <div className={`mt-4 pt-3 border-t flex items-center justify-between text-[11px] text-slate-400 ${
+          <div className={`mt-4 pt-3 border-t flex items-center justify-between text-xs text-slate-400 ${
             theme === 'light' ? 'border-slate-200' : 'border-slate-800/60'
           }`}>
             <div className="flex items-center gap-1.5">
@@ -1018,7 +1018,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
               <span className={`font-bold ${theme === 'light' ? 'text-slate-800' : 'text-slate-200'}`}>
                 {metrics.brandExposureScore}/100
               </span>
-              <span className={`text-[10px] px-1.5 py-0.5 rounded font-bold border ${
+              <span className={`text-xs px-1.5 py-0.5 rounded font-bold border ${
                 isTrendImproving
                   ? theme === 'light' ? 'text-emerald-700 bg-emerald-50 border-emerald-200' : 'text-emerald-300 bg-emerald-950/70 border-emerald-800'
                   : isTrendWorsening
@@ -1039,10 +1039,10 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
         }`}>
           <div>
             <div className="flex items-center justify-between pb-2.5 border-b border-slate-800/60 dark:border-slate-800/60">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
                 Command Actions
               </span>
-              <span className="text-[10px] font-mono text-indigo-400 font-semibold flex items-center gap-1">
+              <span className="text-xs font-mono text-indigo-400 font-semibold flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-indigo-400" />
                 Live Hub
               </span>
@@ -1068,7 +1068,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
               <button
                 id="brandguard-test-alert-btn"
                 onClick={handleSimulateThreatAlert}
-                className="w-full h-7 px-2.5 inline-flex items-center justify-center gap-1.5 rounded-lg text-[11px] font-semibold bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 transition-all shadow-2xs cursor-pointer"
+                className="w-full h-7 px-2.5 inline-flex items-center justify-center gap-1.5 rounded-lg text-xs font-semibold bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 transition-all shadow-2xs cursor-pointer"
                 title="Trigger automated ToastProvider alert for a detected high-severity domain impersonation"
               >
                 <ShieldAlert className="w-3.5 h-3.5 text-rose-400" />
@@ -1155,7 +1155,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
 
         {/* Live Terminal Log Stream during scan (Full width 12-columns) */}
         {isScanning && (
-          <div className="col-span-12 p-3.5 rounded-xl bg-black/90 border border-indigo-500/30 font-mono text-[11px] text-indigo-300 space-y-1.5 shadow-md">
+          <div className="col-span-12 p-3.5 rounded-xl bg-black/90 border border-indigo-500/30 font-mono text-xs text-indigo-300 space-y-1.5 shadow-md">
             <div className="flex items-center space-x-2 font-bold text-indigo-200">
               <Terminal className="w-3.5 h-3.5 animate-pulse text-indigo-400" />
               <span>Surface Crawler Console Stream:</span>
@@ -1187,7 +1187,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
               <span className="text-xs text-slate-500 font-medium">active domain(s)</span>
             </div>
           </div>
-          <p className="text-[11px] text-slate-400 mt-2">
+          <p className="text-xs text-slate-400 mt-2">
             Phishing credential harvesters and high-yield investment scams.
           </p>
         </div>
@@ -1210,7 +1210,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
               <span className="text-xs text-slate-500 font-medium">infringing asset(s)</span>
             </div>
           </div>
-          <p className="text-[11px] text-slate-400 mt-2">
+          <p className="text-xs text-slate-400 mt-2">
             Perceptual hash similarity &ge;75% against official brand marks.
           </p>
         </div>
@@ -1233,7 +1233,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
               <span className="text-xs text-slate-500 font-medium">C-suite incident(s)</span>
             </div>
           </div>
-          <p className="text-[11px] text-slate-400 mt-2">
+          <p className="text-xs text-slate-400 mt-2">
             Fabricated statements or likeness of CEO, CISO, or CTO.
           </p>
         </div>
@@ -1256,7 +1256,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
               <span className="text-xs text-slate-500 font-medium">offline verified</span>
             </div>
           </div>
-          <p className="text-[11px] text-slate-400 mt-2">
+          <p className="text-xs text-slate-400 mt-2">
             Registrar suspensions & DNS server-holds successfully completed.
           </p>
         </div>
@@ -1274,7 +1274,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
             : 'bg-slate-950/40 border-slate-800/80'
         }`}>
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-2 shrink-0 flex items-center gap-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-400 mr-2 shrink-0 flex items-center gap-1">
               <Layers className="w-3.5 h-3.5 text-slate-400" />
               <span>Operational Zone:</span>
             </span>
@@ -1505,7 +1505,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                   ))}
                 </div>
               </div>
-              <div className="mt-4 pt-3 border-t border-slate-800/80 flex justify-between text-[11px] text-slate-400">
+              <div className="mt-4 pt-3 border-t border-slate-800/80 flex justify-between text-xs text-slate-400">
                 <span>False Positive Rate:</span>
                 <span className="font-mono font-bold text-emerald-400">{metrics.falsePositiveRatePercent}% (Benchmark &lt;5%)</span>
               </div>
@@ -1524,10 +1524,10 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                 <div>
                   <div className="flex items-center space-x-2.5 flex-wrap gap-y-1">
                     <h3 className="text-base font-bold">Executive Brand Exposure Index (Radar Multi-Factor)</h3>
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
                       High Exposure
                     </span>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-400 border border-slate-700">
+                    <span className="px-2 py-0.5 rounded text-xs font-mono bg-slate-800 text-slate-400 border border-slate-700">
                       ISO 27001 A.5.20 / SOC 2 CC7.4
                     </span>
                   </div>
@@ -1562,7 +1562,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                     <span className="text-slate-400 font-semibold">1. Domain Mimicry</span>
                     <span className="font-mono font-bold text-rose-400">84/100</span>
                   </div>
-                  <span className="text-[11px] text-slate-500 mt-1 block">
+                  <span className="text-xs text-slate-500 mt-1 block">
                     Homoglyphs, combosquats & Cyrillic lookalikes
                   </span>
                 </div>
@@ -1570,7 +1570,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                   <div className="h-1.5 rounded-full bg-slate-800 overflow-hidden">
                     <div className="h-full bg-rose-500 rounded-full" style={{ width: '84%' }} />
                   </div>
-                  <span className="text-[10px] text-rose-400 font-bold mt-1.5 block">Critical Perimeter Risk</span>
+                  <span className="text-xs text-rose-400 font-bold mt-1.5 block">Critical Perimeter Risk</span>
                 </div>
               </div>
 
@@ -1584,7 +1584,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                     <span className="text-slate-400 font-semibold">2. Email Spoofability</span>
                     <span className="font-mono font-bold text-rose-400">92/100</span>
                   </div>
-                  <span className="text-[11px] text-slate-500 mt-1 block">
+                  <span className="text-xs text-slate-500 mt-1 block">
                     Active MX servers & permissive DMARC/SPF
                   </span>
                 </div>
@@ -1592,7 +1592,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                   <div className="h-1.5 rounded-full bg-slate-800 overflow-hidden">
                     <div className="h-full bg-rose-500 rounded-full" style={{ width: '92%' }} />
                   </div>
-                  <span className="text-[10px] text-rose-400 font-bold mt-1.5 block">High CEO Fraud Exposure</span>
+                  <span className="text-xs text-rose-400 font-bold mt-1.5 block">High CEO Fraud Exposure</span>
                 </div>
               </div>
 
@@ -1606,7 +1606,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                     <span className="text-slate-400 font-semibold">3. Visual Clone Proximity</span>
                     <span className="font-mono font-bold text-amber-400">88/100</span>
                   </div>
-                  <span className="text-[11px] text-slate-500 mt-1 block">
+                  <span className="text-xs text-slate-500 mt-1 block">
                     SSIM & Perceptual Hash logo theft
                   </span>
                 </div>
@@ -1614,7 +1614,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                   <div className="h-1.5 rounded-full bg-slate-800 overflow-hidden">
                     <div className="h-full bg-amber-500 rounded-full" style={{ width: '88%' }} />
                   </div>
-                  <span className="text-[10px] text-amber-400 font-bold mt-1.5 block">High Customer Confusion</span>
+                  <span className="text-xs text-amber-400 font-bold mt-1.5 block">High Customer Confusion</span>
                 </div>
               </div>
 
@@ -1628,7 +1628,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                     <span className="text-slate-400 font-semibold">4. Takedown Velocity</span>
                     <span className="font-mono font-bold text-indigo-400">78/100</span>
                   </div>
-                  <span className="text-[11px] text-slate-500 mt-1 block">
+                  <span className="text-xs text-slate-500 mt-1 block">
                     21.4h MTTR vs 48h SLA baseline
                   </span>
                 </div>
@@ -1636,7 +1636,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                   <div className="h-1.5 rounded-full bg-slate-800 overflow-hidden">
                     <div className="h-full bg-indigo-500 rounded-full" style={{ width: '78%' }} />
                   </div>
-                  <span className="text-[10px] text-indigo-400 font-bold mt-1.5 block">96.2% SLA Adherence</span>
+                  <span className="text-xs text-indigo-400 font-bold mt-1.5 block">96.2% SLA Adherence</span>
                 </div>
               </div>
 
@@ -1650,7 +1650,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                     <span className="text-slate-400 font-semibold">5. Defense Matrix</span>
                     <span className="font-mono font-bold text-emerald-400">65/100</span>
                   </div>
-                  <span className="text-[11px] text-slate-500 mt-1 block">
+                  <span className="text-xs text-slate-500 mt-1 block">
                     Pre-registered brand variations in cart
                   </span>
                 </div>
@@ -1658,7 +1658,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                   <div className="h-1.5 rounded-full bg-slate-800 overflow-hidden">
                     <div className="h-full bg-emerald-500 rounded-full" style={{ width: '65%' }} />
                   </div>
-                  <span className="text-[10px] text-emerald-400 font-bold mt-1.5 block">Proactive Expansion</span>
+                  <span className="text-xs text-emerald-400 font-bold mt-1.5 block">Proactive Expansion</span>
                 </div>
               </div>
             </div>
@@ -1705,12 +1705,12 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                     <div>
                       <div className="flex items-center gap-2">
                         <h3 className="text-sm font-bold tracking-tight">Detected Impersonation Domains</h3>
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30">
                           <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping" />
                           {metrics.fakeDomainsCount || 8} Active Threats
                         </span>
                       </div>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                         Combosquats, typosquats, and punycode lookalikes impersonating official brand domains.
                       </p>
                     </div>
@@ -1747,17 +1747,17 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                             <span className="font-mono text-xs font-bold text-rose-500 dark:text-rose-400 truncate">
                               {item.targetDomain}
                             </span>
-                            <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold uppercase bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">
+                            <span className="px-1.5 py-0.5 rounded text-xs font-mono font-bold uppercase bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">
                               {item.domainIntel?.domainSquattingTechnique || 'COMBOSQUATTING'}
                             </span>
                             {item.domainIntel?.emailSecurity?.hasMx && (
-                              <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-500/15 text-amber-500 dark:text-amber-400 border border-amber-500/30 flex items-center gap-1">
+                              <span className="px-1.5 py-0.5 rounded text-xs font-bold bg-amber-500/15 text-amber-500 dark:text-amber-400 border border-amber-500/30 flex items-center gap-1">
                                 <Mail className="w-2.5 h-2.5" />
                                 Active MX
                               </span>
                             )}
                           </div>
-                          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-3">
+                          <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-3">
                             <span>Registrar: <strong className="text-slate-700 dark:text-slate-300 font-medium">{item.domainIntel?.registrar || 'Porkbun LLC'}</strong></span>
                             <span>ASN: <strong className="text-slate-700 dark:text-slate-300 font-medium">{item.domainIntel?.asn || 'AS13335'}</strong></span>
                           </div>
@@ -1768,7 +1768,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                             <span className="text-xs font-mono font-black text-rose-500">
                               {item.riskScore.totalScore}/100
                             </span>
-                            <span className="block text-[9px] text-slate-400 uppercase font-semibold">Risk Score</span>
+                            <span className="block text-xs text-slate-400 uppercase font-semibold">Risk Score</span>
                           </div>
                           <button
                             onClick={(e) => {
@@ -1829,11 +1829,11 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                     <div>
                       <div className="flex items-center gap-2">
                         <h3 className="text-sm font-bold tracking-tight">Logo Abuse Metrics</h3>
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">
                           Vision AI
                         </span>
                       </div>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                         Perceptual hash (pHash) & SSIM visual clone classification.
                       </p>
                     </div>
@@ -1855,33 +1855,33 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                   <div className={`p-3 rounded-lg border ${
                     theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/40 border-slate-800'
                   }`}>
-                    <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Logo Misuse Incidents</span>
+                    <span className="text-xs uppercase font-bold text-slate-400 tracking-wider">Logo Misuse Incidents</span>
                     <div className="mt-1 flex items-baseline gap-1.5">
                       <span className="text-2xl font-black font-mono text-indigo-500 dark:text-indigo-400">
                         {metrics.logoMisuseCount || 5}
                       </span>
-                      <span className="text-[10px] text-slate-500">infringing marks</span>
+                      <span className="text-xs text-slate-500">infringing marks</span>
                     </div>
-                    <span className="text-[10px] text-emerald-500 font-semibold block mt-0.5">4 Under Legal Notice</span>
+                    <span className="text-xs text-emerald-500 font-semibold block mt-0.5">4 Under Legal Notice</span>
                   </div>
 
                   <div className={`p-3 rounded-lg border ${
                     theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/40 border-slate-800'
                   }`}>
-                    <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Avg Similarity Index</span>
+                    <span className="text-xs uppercase font-bold text-slate-400 tracking-wider">Avg Similarity Index</span>
                     <div className="mt-1 flex items-baseline gap-1.5">
                       <span className="text-2xl font-black font-mono text-rose-500">
                         89.4%
                       </span>
-                      <span className="text-[10px] text-slate-500">pHash match</span>
+                      <span className="text-xs text-slate-500">pHash match</span>
                     </div>
-                    <span className="text-[10px] text-rose-400 font-semibold block mt-0.5">High Brand Dilution</span>
+                    <span className="text-xs text-rose-400 font-semibold block mt-0.5">High Brand Dilution</span>
                   </div>
                 </div>
 
                 {/* Channels Affected Breakdown */}
                 <div className="mt-3.5 space-y-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">
                     Distribution Channels & Typology
                   </span>
                   {[
@@ -1890,7 +1890,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                     { label: 'Unofficial Mobile App Packages', pct: '15%', count: '1 APK', color: 'bg-indigo-500' }
                   ].map((row, i) => (
                     <div key={i} className="space-y-1">
-                      <div className="flex items-center justify-between text-[11px]">
+                      <div className="flex items-center justify-between text-xs">
                         <span className="text-slate-600 dark:text-slate-300 font-medium">{row.label}</span>
                         <span className="font-mono text-xs font-bold text-slate-700 dark:text-slate-300">{row.pct}</span>
                       </div>
@@ -1903,7 +1903,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
               </div>
 
               <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-                <span className="font-mono text-[11px]">Monitored Assets: 3 Official Logos</span>
+                <span className="font-mono text-xs">Monitored Assets: 3 Official Logos</span>
                 <button
                   onClick={() => {
                     setActiveZone('ALL');
@@ -1972,7 +1972,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                       }`}
                     >
                       <td className="p-3.5 pl-5">
-                        <span className={`px-2 py-0.5 rounded text-[10px] font-bold border ${
+                        <span className={`px-2 py-0.5 rounded text-xs font-bold border ${
                           finding.severity === 'CRITICAL'
                             ? 'bg-rose-500/20 text-rose-300 border-rose-500/30'
                             : finding.severity === 'HIGH'
@@ -1984,7 +1984,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                       </td>
                       <td className="p-3.5 max-w-xs">
                         <div className={`font-bold truncate ${theme === 'light' ? 'text-slate-900' : 'text-slate-200'}`}>{finding.title}</div>
-                        <div className="font-mono text-[10px] text-slate-500">{finding.findingCode}</div>
+                        <div className="font-mono text-xs text-slate-500">{finding.findingCode}</div>
                       </td>
                       <td className="p-3.5">
                         <span className="font-mono text-indigo-400">{finding.targetDomain}</span>
@@ -1993,7 +1993,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                         <span className="font-mono font-extrabold text-rose-500 text-sm">
                           {finding.riskScore.totalScore}
                         </span>
-                        <span className="text-[10px] text-slate-500">/100</span>
+                        <span className="text-xs text-slate-500">/100</span>
                       </td>
                       <td className="p-3.5 text-center">
                         <span className="font-mono font-bold text-indigo-400">
@@ -2001,7 +2001,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                         </span>
                       </td>
                       <td className="p-3.5">
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-300 border border-slate-700">
+                        <span className="px-2 py-0.5 rounded text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700">
                           {finding.status.replace(/_/g, ' ')}
                         </span>
                       </td>
@@ -2012,7 +2012,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                               e.stopPropagation();
                               handleOpenIgnoreModal(finding);
                             }}
-                            className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-semibold text-[11px] flex items-center space-x-1 cursor-pointer"
+                            className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-semibold text-xs flex items-center space-x-1 cursor-pointer"
                             title="Ignore domain and mark as false positive in database"
                           >
                             <EyeOff className="w-3 h-3 text-slate-400" />
@@ -2168,7 +2168,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                       }`}
                     >
                       <td className="p-3.5 pl-5">
-                        <span className={`px-2.5 py-0.5 rounded text-[10px] font-bold border ${
+                        <span className={`px-2.5 py-0.5 rounded text-xs font-bold border ${
                           finding.severity === 'CRITICAL'
                             ? 'bg-rose-500/20 text-rose-300 border-rose-500/30'
                             : finding.severity === 'HIGH'
@@ -2180,7 +2180,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                       </td>
                       <td className="p-3.5 max-w-sm">
                         <div className={`font-bold truncate ${theme === 'light' ? 'text-slate-900' : 'text-slate-200'}`}>{finding.title}</div>
-                        <div className="font-mono text-[10px] text-slate-500 flex items-center space-x-2 mt-0.5">
+                        <div className="font-mono text-xs text-slate-500 flex items-center space-x-2 mt-0.5">
                           <span>{finding.findingCode}</span>
                           <span>•</span>
                           <span>{finding.findingType.replace(/_/g, ' ')}</span>
@@ -2188,7 +2188,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                       </td>
                       <td className="p-3.5 max-w-xs">
                         <div className="font-mono text-indigo-400 truncate">{finding.targetDomain}</div>
-                        <div className="text-[10px] text-slate-500 truncate">{finding.domainIntel.registrar}</div>
+                        <div className="text-xs text-slate-500 truncate">{finding.domainIntel.registrar}</div>
                       </td>
                       <td className="p-3.5 text-center">
                         <span className="font-mono font-black text-rose-400 text-sm">
@@ -2204,7 +2204,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                         <span className={theme === 'light' ? 'text-slate-700' : 'text-slate-300'}>{finding.owner || 'Unassigned'}</span>
                       </td>
                       <td className="p-3.5">
-                        <span className={`px-2 py-0.5 rounded text-[10px] font-bold border ${
+                        <span className={`px-2 py-0.5 rounded text-xs font-bold border ${
                           finding.isIgnored || finding.status === 'FALSE_POSITIVE' || finding.status === 'IGNORED'
                             ? 'bg-amber-500/15 text-amber-300 border-amber-500/40'
                             : finding.status === 'CONFIRMED_ABUSE'
@@ -2226,7 +2226,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                                 e.stopPropagation();
                                 handleUnignore(finding.targetDomain);
                               }}
-                              className="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-semibold text-[11px] flex items-center space-x-1 cursor-pointer"
+                              className="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-semibold text-xs flex items-center space-x-1 cursor-pointer"
                               title="Unignore domain and restore to active investigation"
                             >
                               <RotateCcw className="w-3 h-3 text-amber-400" />
@@ -2238,7 +2238,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                                 e.stopPropagation();
                                 handleOpenIgnoreModal(finding);
                               }}
-                              className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-semibold text-[11px] flex items-center space-x-1 cursor-pointer"
+                              className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-semibold text-xs flex items-center space-x-1 cursor-pointer"
                               title="Ignore domain and mark as false positive in database"
                             >
                               <EyeOff className="w-3 h-3 text-slate-400" />
@@ -2250,7 +2250,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                               e.stopPropagation();
                               setClonedSiteFinding(finding);
                             }}
-                            className="px-2.5 py-1 rounded-lg bg-sky-600/10 hover:bg-sky-600/20 text-sky-300 border border-sky-500/30 font-semibold text-[11px] flex items-center space-x-1 cursor-pointer"
+                            className="px-2.5 py-1 rounded-lg bg-sky-600/10 hover:bg-sky-600/20 text-sky-300 border border-sky-500/30 font-semibold text-xs flex items-center space-x-1 cursor-pointer"
                             title="Side-by-Side Phishing Site Comparison Workbench"
                           >
                             <Split className="w-3 h-3" />
@@ -2261,7 +2261,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                               e.stopPropagation();
                               setEmailSpoofDomain(finding.targetDomain);
                             }}
-                            className="px-2.5 py-1 rounded-lg bg-amber-600/10 hover:bg-amber-600/20 text-amber-300 border border-amber-500/30 font-semibold text-[11px] flex items-center space-x-1"
+                            className="px-2.5 py-1 rounded-lg bg-amber-600/10 hover:bg-amber-600/20 text-amber-300 border border-amber-500/30 font-semibold text-xs flex items-center space-x-1"
                             title="Active Mail Server (MX) & Email Spoofability Inspector"
                           >
                             <Mail className="w-3 h-3" />
@@ -2272,7 +2272,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                               e.stopPropagation();
                               setForensicsFinding(finding);
                             }}
-                            className="px-2.5 py-1 rounded-lg bg-purple-600/10 hover:bg-purple-600/20 text-purple-300 border border-purple-500/30 font-semibold text-[11px] flex items-center space-x-1"
+                            className="px-2.5 py-1 rounded-lg bg-purple-600/10 hover:bg-purple-600/20 text-purple-300 border border-purple-500/30 font-semibold text-xs flex items-center space-x-1"
                             title="Phishing Kit Forensics, MurmurHash3 & YARA Rule Generator"
                           >
                             <Cpu className="w-3 h-3" />
@@ -2283,7 +2283,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                               e.stopPropagation();
                               setWipoFinding(finding);
                             }}
-                            className="px-2.5 py-1 rounded-lg bg-emerald-600/10 hover:bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 font-semibold text-[11px] flex items-center space-x-1"
+                            className="px-2.5 py-1 rounded-lg bg-emerald-600/10 hover:bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 font-semibold text-xs flex items-center space-x-1"
                             title="WIPO UDRP Dispute Legal Dossier Generator"
                           >
                             <Scale className="w-3 h-3" />
@@ -2294,7 +2294,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                               e.stopPropagation();
                               setSafeBrowsingFinding(finding);
                             }}
-                            className="px-2.5 py-1 rounded-lg bg-rose-600/10 hover:bg-rose-600/20 text-rose-300 border border-rose-500/30 font-semibold text-[11px]"
+                            className="px-2.5 py-1 rounded-lg bg-rose-600/10 hover:bg-rose-600/20 text-rose-300 border border-rose-500/30 font-semibold text-xs"
                             title="1-Click Safe Browsing Blacklist"
                           >
                             Blacklist
@@ -2304,7 +2304,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                               e.stopPropagation();
                               handleOpenDossierDrawer(finding);
                             }}
-                            className="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 font-semibold text-[11px] flex items-center space-x-1"
+                            className="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 font-semibold text-xs flex items-center space-x-1"
                             title="Inspect Tamper-Evident Evidence Dossier (Screenshots, HAR, DNS Tree)"
                           >
                             <Scale className="w-3 h-3 text-amber-400" />
@@ -2366,17 +2366,17 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
               <div className={`col-span-12 md:col-span-4 p-3.5 rounded-xl border flex flex-col justify-between ${
                 theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/60 border-slate-800'
               }`}>
-                <span className="text-slate-400 text-[11px] block">Primary Legal Entity:</span>
+                <span className="text-slate-400 text-xs block">Primary Legal Entity:</span>
                 <span className={`font-bold text-sm mt-0.5 block ${theme === 'light' ? 'text-slate-900' : 'text-slate-200'}`}>
                   {brandProfile.legalEntityName}
                 </span>
-                <span className="text-slate-400 text-[11px] mt-1 block">Short Name: {brandProfile.shortName}</span>
+                <span className="text-slate-400 text-xs mt-1 block">Short Name: {brandProfile.shortName}</span>
               </div>
 
               <div className={`col-span-12 md:col-span-4 p-3.5 rounded-xl border flex flex-col justify-between ${
                 theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/60 border-slate-800'
               }`}>
-                <span className="text-slate-400 text-[11px] block">Official Domain Properties:</span>
+                <span className="text-slate-400 text-xs block">Official Domain Properties:</span>
                 <div className="mt-1 space-y-0.5 font-mono text-indigo-400">
                   {brandProfile.officialDomains.map((d, i) => (
                     <div key={i} className="flex items-center space-x-1">
@@ -2390,12 +2390,12 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
               <div className={`col-span-12 md:col-span-4 p-3.5 rounded-xl border flex flex-col justify-between ${
                 theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/60 border-slate-800'
               }`}>
-                <span className="text-slate-400 text-[11px] block">Protected Trademarks:</span>
+                <span className="text-slate-400 text-xs block">Protected Trademarks:</span>
                 <div className="mt-1 space-y-1">
                   {brandProfile.trademarks.map((tm, i) => (
                     <div key={i} className={theme === 'light' ? 'text-slate-900' : 'text-slate-200'}>
                       <span className="font-bold">{tm.name}</span>
-                      <span className="text-[10px] text-slate-400 font-mono block">{tm.registrationNumber} ({tm.jurisdiction})</span>
+                      <span className="text-xs text-slate-400 font-mono block">{tm.registrationNumber} ({tm.jurisdiction})</span>
                     </div>
                   ))}
                 </div>
@@ -2433,11 +2433,11 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                 >
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">
+                      <span className="text-xs font-bold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">
                         {asset.assetType.replace(/_/g, ' ')}
                       </span>
                       {asset.isPrimary && (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                        <span className="text-xs font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                           PRIMARY MARK
                         </span>
                       )}
@@ -2455,14 +2455,14 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                     </div>
 
                     <h4 className={`text-xs font-bold truncate ${theme === 'light' ? 'text-slate-900' : 'text-slate-200'}`}>{asset.name}</h4>
-                    <div className="mt-2 text-[11px] font-mono text-slate-400 space-y-0.5">
+                    <div className="mt-2 text-xs font-mono text-slate-400 space-y-0.5">
                       <div>Format: {asset.fileFormat}</div>
                       <div>Dimensions: {asset.dimensions.width}x{asset.dimensions.height}px</div>
                       <div className="truncate">pHash: {asset.perceptualHash}</div>
                     </div>
                   </div>
 
-                  <div className={`mt-3 pt-2.5 border-t flex items-center justify-between text-[10px] text-slate-400 ${
+                  <div className={`mt-3 pt-2.5 border-t flex items-center justify-between text-xs text-slate-400 ${
                     theme === 'light' ? 'border-slate-200' : 'border-slate-800'
                   }`}>
                     <span>Registered: {new Date(asset.registeredAt).toLocaleDateString()}</span>
@@ -2514,7 +2514,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                     <span className={`text-xs font-bold ${theme === 'light' ? 'text-slate-900' : 'text-slate-200'}`}>
                       {stat.providerName}
                     </span>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                    <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                       {stat.healthStatus}
                     </span>
                   </div>
@@ -2596,13 +2596,13 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                       }`}>
                         {q.queryString}
                       </span>
-                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${
+                      <span className={`text-xs font-bold px-2 py-0.5 rounded ${
                         theme === 'light' ? 'bg-slate-200 text-slate-700' : 'bg-slate-800 text-slate-400'
                       }`}>
                         {q.category.replace(/_/g, ' ')}
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-400 mt-1">{q.rationale}</p>
+                    <p className="text-xs text-slate-400 mt-1">{q.rationale}</p>
                   </div>
                   <button
                     onClick={() => handleRunDiscoveryScan(q.queryString)}
@@ -2648,12 +2648,12 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                     <div>
                       <div className="flex items-center space-x-2">
                         <span className="font-mono text-indigo-400 font-bold text-sm">{finding.targetDomain}</span>
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                        <span className="px-2 py-0.5 rounded text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
                           {finding.findingType.replace(/_/g, ' ')}
                         </span>
                       </div>
                       <p className={`text-xs mt-1 ${theme === 'light' ? 'text-slate-700' : 'text-slate-300'}`}>{finding.title}</p>
-                      <div className="mt-1 flex items-center space-x-3 text-[11px] text-slate-400">
+                      <div className="mt-1 flex items-center space-x-3 text-xs text-slate-400">
                         <span>Registrar: {finding.domainIntel.registrar}</span>
                         <span>•</span>
                         <span>Evidence Ref: {finding.evidence.evidenceId}</span>
@@ -2698,7 +2698,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                     <span className={`font-bold text-sm ${theme === 'light' ? 'text-slate-900' : 'text-slate-300'}`}>Basic</span>
                     <span className="text-slate-400">$499 / mo</span>
                   </div>
-                  <ul className="space-y-1 text-slate-400 text-[11px] mt-2.5">
+                  <ul className="space-y-1 text-slate-400 text-xs mt-2.5">
                     <li>• 1 Brand Profile</li>
                     <li>• 3 Registered Trademarks & Logos</li>
                     <li>• 2 Executive Profiles</li>
@@ -2716,7 +2716,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                     <span className={`font-bold text-sm ${theme === 'light' ? 'text-slate-900' : 'text-slate-300'}`}>Professional</span>
                     <span className="text-slate-400">$1,499 / mo</span>
                   </div>
-                  <ul className="space-y-1 text-slate-400 text-[11px] mt-2.5">
+                  <ul className="space-y-1 text-slate-400 text-xs mt-2.5">
                     <li>• 3 Brand Profiles</li>
                     <li>• 10 Registered Logos</li>
                     <li>• 5 Executive Profiles</li>
@@ -2734,11 +2734,11 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-indigo-400 text-sm">Enterprise (Current)</span>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">
+                    <span className="px-2 py-0.5 rounded text-xs font-bold bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">
                       ACTIVE
                     </span>
                   </div>
-                  <ul className={`space-y-1 text-[11px] mt-2.5 ${theme === 'light' ? 'text-slate-800' : 'text-slate-200'}`}>
+                  <ul className={`space-y-1 text-xs mt-2.5 ${theme === 'light' ? 'text-slate-800' : 'text-slate-200'}`}>
                     <li>✓ Unlimited Brand Profiles & Trademarks</li>
                     <li>✓ Visual Vector Perceptual Hashing (Logo Misuse)</li>
                     <li>✓ Unlimited C-Suite Executive Protection</li>
@@ -2766,30 +2766,30 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
               <div className={`col-span-12 sm:col-span-6 lg:col-span-3 p-3.5 rounded-xl border flex flex-col justify-between ${
                 theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/60 border-slate-800'
               }`}>
-                <span className="text-slate-400 block text-[11px]">Private IP Interception</span>
+                <span className="text-slate-400 block text-xs">Private IP Interception</span>
                 <span className="text-emerald-500 font-bold block mt-1">RFC 1918 Enforced</span>
-                <span className="text-[10px] text-slate-400 block">Blocks 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16</span>
+                <span className="text-xs text-slate-400 block">Blocks 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16</span>
               </div>
               <div className={`col-span-12 sm:col-span-6 lg:col-span-3 p-3.5 rounded-xl border flex flex-col justify-between ${
                 theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/60 border-slate-800'
               }`}>
-                <span className="text-slate-400 block text-[11px]">Cloud Metadata Protection</span>
+                <span className="text-slate-400 block text-xs">Cloud Metadata Protection</span>
                 <span className="text-emerald-500 font-bold block mt-1">IMDS Blocked</span>
-                <span className="text-[10px] text-slate-400 block">Blocks 169.254.169.254 requests</span>
+                <span className="text-xs text-slate-400 block">Blocks 169.254.169.254 requests</span>
               </div>
               <div className={`col-span-12 sm:col-span-6 lg:col-span-3 p-3.5 rounded-xl border flex flex-col justify-between ${
                 theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/60 border-slate-800'
               }`}>
-                <span className="text-slate-400 block text-[11px]">DNS Rebinding Guard</span>
+                <span className="text-slate-400 block text-xs">DNS Rebinding Guard</span>
                 <span className="text-emerald-500 font-bold block mt-1">Active Dual-Resolve</span>
-                <span className="text-[10px] text-slate-400 block">Validates IP before and after socket connect</span>
+                <span className="text-xs text-slate-400 block">Validates IP before and after socket connect</span>
               </div>
               <div className={`col-span-12 sm:col-span-6 lg:col-span-3 p-3.5 rounded-xl border flex flex-col justify-between ${
                 theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/60 border-slate-800'
               }`}>
-                <span className="text-slate-400 block text-[11px]">Execution Sandbox</span>
+                <span className="text-slate-400 block text-xs">Execution Sandbox</span>
                 <span className="text-emerald-500 font-bold block mt-1">Non-Root Headless</span>
-                <span className="text-[10px] text-slate-400 block">Isolated container memory cgroups</span>
+                <span className="text-xs text-slate-400 block">Isolated container memory cgroups</span>
               </div>
             </div>
           </div>

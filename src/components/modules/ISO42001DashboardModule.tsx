@@ -201,7 +201,7 @@ export const ISO42001DashboardModule: React.FC = () => {
           <div className="w-full bg-slate-800 h-1.5 rounded-full mt-3 overflow-hidden">
             <div className="bg-purple-500 h-full rounded-full transition-all duration-500" style={{ width: `${complianceScore}%` }} />
           </div>
-          <span className="text-[11px] text-slate-500 mt-2 block">{implementedControls.length} of {applicableControls.length} controls fully operating</span>
+          <span className="text-xs text-slate-500 mt-2 block">{implementedControls.length} of {applicableControls.length} controls fully operating</span>
         </div>
 
         <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-5">
@@ -220,7 +220,7 @@ export const ISO42001DashboardModule: React.FC = () => {
             <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-medium">1 Med</span>
             <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-medium">1 Low</span>
           </div>
-          <span className="text-[11px] text-slate-500 mt-2 block">100% mapped to ISO 42001 lifecycle</span>
+          <span className="text-xs text-slate-500 mt-2 block">100% mapped to ISO 42001 lifecycle</span>
         </div>
 
         <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-5">
@@ -237,7 +237,7 @@ export const ISO42001DashboardModule: React.FC = () => {
           <div className="w-full bg-slate-800 h-1.5 rounded-full mt-3 overflow-hidden">
             <div className="bg-emerald-500 h-full rounded-full" style={{ width: '75%' }} />
           </div>
-          <span className="text-[11px] text-slate-500 mt-2 block">Clause 6.1.2 & Annex A.5 compliance</span>
+          <span className="text-xs text-slate-500 mt-2 block">Clause 6.1.2 & Annex A.5 compliance</span>
         </div>
 
         <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-5">
@@ -255,7 +255,7 @@ export const ISO42001DashboardModule: React.FC = () => {
             <CheckCircle2 className="w-3.5 h-3.5" />
             <span>Passes EEOC & ISO 42001 A.7.3 (&gt;0.80)</span>
           </div>
-          <span className="text-[11px] text-slate-500 mt-2 block">Zero unmitigated bias violations</span>
+          <span className="text-xs text-slate-500 mt-2 block">Zero unmitigated bias violations</span>
         </div>
       </div>
 
@@ -357,10 +357,10 @@ export const ISO42001DashboardModule: React.FC = () => {
                     </div>
                     <div>
                       <div className="flex items-center space-x-1.5">
-                        <span className="text-[10px] font-bold text-purple-400 tracking-wider uppercase">{dom.code}</span>
+                        <span className="text-xs font-bold text-purple-400 tracking-wider uppercase">{dom.code}</span>
                         <span className="text-xs font-semibold text-slate-200 group-hover:text-purple-300 transition">{dom.name}</span>
                       </div>
-                      <span className="text-[11px] text-slate-500">{dom.implemented} of {dom.count} controls ready</span>
+                      <span className="text-xs text-slate-500">{dom.implemented} of {dom.count} controls ready</span>
                     </div>
                   </div>
                   <span className={`text-xs font-bold ${pct === 100 ? 'text-emerald-400' : 'text-amber-400'}`}>{pct}%</span>
@@ -413,13 +413,13 @@ export const ISO42001DashboardModule: React.FC = () => {
                       </div>
                       <div>
                         <span className="font-semibold text-white block">{sys.name}</span>
-                        <span className="text-[10px] text-slate-500 font-mono">{sys.id}</span>
+                        <span className="text-xs text-slate-500 font-mono">{sys.id}</span>
                       </div>
                     </div>
                   </td>
                   <td className="py-3.5 px-4 text-slate-400">{sys.type}</td>
                   <td className="py-3.5 px-4">
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                    <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                       sys.riskTier === 'HIGH_RISK' ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40' :
                       sys.riskTier === 'MEDIUM_RISK' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' :
                       'bg-slate-800 text-slate-300 border border-slate-700'
@@ -436,7 +436,7 @@ export const ISO42001DashboardModule: React.FC = () => {
                   </td>
                   <td className="py-3.5 px-4 font-mono text-slate-300">{sys.fairnessScore}</td>
                   <td className="py-3.5 px-4">
-                    <span className="px-2 py-0.5 rounded bg-slate-950 text-slate-300 border border-slate-800 text-[10px]">
+                    <span className="px-2 py-0.5 rounded bg-slate-950 text-slate-300 border border-slate-800 text-xs">
                       {sys.driftAlerts}
                     </span>
                   </td>
@@ -467,8 +467,8 @@ export const ISO42001DashboardModule: React.FC = () => {
           {ISO42001_CLAUSES_4_10.map((clause) => (
             <div key={clause.clauseNumber} className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800">
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[10px] font-bold text-purple-400 uppercase tracking-wider">Clause {clause.clauseNumber}</span>
-                <span className={`px-2 py-0.5 rounded text-[10px] font-medium ${
+                <span className="text-xs font-bold text-purple-400 uppercase tracking-wider">Clause {clause.clauseNumber}</span>
+                <span className={`px-2 py-0.5 rounded text-xs font-medium ${
                   clause.complianceStatus === 'Compliant' ? 'bg-emerald-500/20 text-emerald-300' :
                   clause.complianceStatus === 'In Progress' ? 'bg-amber-500/20 text-amber-300' :
                   'bg-rose-500/20 text-rose-300'
@@ -477,7 +477,7 @@ export const ISO42001DashboardModule: React.FC = () => {
                 </span>
               </div>
               <span className="text-xs font-semibold text-white block">{clause.title}</span>
-              <span className="text-[10px] text-slate-500 mt-1 block">{clause.subClauses.length} mandatory requirements</span>
+              <span className="text-xs text-slate-500 mt-1 block">{clause.subClauses.length} mandatory requirements</span>
             </div>
           ))}
         </div>

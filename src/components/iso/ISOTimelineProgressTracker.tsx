@@ -147,7 +147,7 @@ export const ISOTimelineProgressTracker: React.FC<ISOTimelineProgressTrackerProp
 
         {/* Legend & Navigation Actions */}
         <div className="flex flex-wrap items-center gap-3 shrink-0">
-          <div className="hidden sm:flex items-center gap-3 px-3 py-1.5 rounded-xl bg-slate-950/80 border border-slate-800 text-[11px]">
+          <div className="hidden sm:flex items-center gap-3 px-3 py-1.5 rounded-xl bg-slate-950/80 border border-slate-800 text-xs">
             <div className="flex items-center gap-1.5 text-emerald-400 font-medium">
               <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-emerald-500/30" />
               <span>Completed ({metrics.completed})</span>
@@ -325,7 +325,7 @@ export const ISOTimelineProgressTracker: React.FC<ISOTimelineProgressTrackerProp
 
                     {/* Completion mini pill */}
                     <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap">
-                      <span className={`text-[9px] font-mono font-bold px-1.5 py-0.2 rounded-full border shadow-sm ${
+                      <span className={`text-xs font-mono font-bold px-1.5 py-0.2 rounded-full border shadow-sm ${
                         isCompleted
                           ? 'bg-emerald-950 text-emerald-300 border-emerald-700'
                           : isInProgress
@@ -343,7 +343,7 @@ export const ISOTimelineProgressTracker: React.FC<ISOTimelineProgressTrackerProp
                       ? 'bg-slate-850 border-sky-500 shadow-md ring-1 ring-sky-500/30'
                       : 'bg-slate-950/70 border-slate-800 group-hover:border-slate-700 group-hover:bg-slate-900/90'
                   }`}>
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 truncate">
+                    <div className="text-xs font-bold uppercase tracking-wider text-slate-400 truncate">
                       Stage {stage.stageNumber}
                     </div>
                     <div className="text-xs font-semibold text-white leading-tight line-clamp-2 mt-0.5 h-7 flex items-center justify-center">
@@ -352,13 +352,13 @@ export const ISOTimelineProgressTracker: React.FC<ISOTimelineProgressTrackerProp
 
                     {/* Status Badge */}
                     <div className="mt-2 pt-1.5 border-t border-slate-800/80 flex items-center justify-center gap-1">
-                      <span className={`text-[10px] font-medium ${statusColor}`}>
+                      <span className={`text-xs font-medium ${statusColor}`}>
                         {statusText}
                       </span>
                     </div>
 
                     {/* Quick Owner */}
-                    <div className="text-[9px] text-slate-400 truncate mt-1" title={stage.owner}>
+                    <div className="text-xs text-slate-400 truncate mt-1" title={stage.owner}>
                       {stage.owner.split('/')[0].trim()}
                     </div>
                   </div>
@@ -376,7 +376,7 @@ export const ISOTimelineProgressTracker: React.FC<ISOTimelineProgressTrackerProp
             <Layers className="w-3.5 h-3.5 text-sky-400" />
             Strategic Phase Breakdown (20 Implementation Stages)
           </span>
-          <span className="text-[11px] text-slate-400">Click any stage node to inspect readiness & blockers</span>
+          <span className="text-xs text-slate-400">Click any stage node to inspect readiness & blockers</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
@@ -396,8 +396,8 @@ export const ISOTimelineProgressTracker: React.FC<ISOTimelineProgressTrackerProp
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-slate-200 text-[11px]">{phase.title}</span>
-                  <span className={`text-[10px] font-mono font-semibold ${isPhaseDone ? 'text-emerald-400' : 'text-slate-400'}`}>
+                  <span className="font-bold text-slate-200 text-xs">{phase.title}</span>
+                  <span className={`text-xs font-mono font-semibold ${isPhaseDone ? 'text-emerald-400' : 'text-slate-400'}`}>
                     {completedCount}/{totalCount} Done
                   </span>
                 </div>
@@ -427,7 +427,7 @@ export const ISOTimelineProgressTracker: React.FC<ISOTimelineProgressTrackerProp
                           e.stopPropagation();
                           onSelectStage(st.id);
                         }}
-                        className={`w-6 h-6 rounded-md text-[10px] font-bold flex items-center justify-center transition border ${
+                        className={`w-6 h-6 rounded-md text-xs font-bold flex items-center justify-center transition border ${
                           isStSelected
                             ? 'ring-2 ring-sky-400 bg-sky-600 text-white border-sky-400'
                             : isPassed

@@ -117,7 +117,7 @@ export const CCMQuickRemediationBar: React.FC<CCMQuickRemediationBarProps> = ({
         type="button"
         disabled={isRetesting}
         onClick={handleTriggerRetest}
-        className={`px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center space-x-1.5 transition border cursor-pointer ${
+        className={`px-2.5 py-1 rounded-lg text-xs font-bold flex items-center space-x-1.5 transition border cursor-pointer ${
           retestedSuccess
             ? 'bg-emerald-950/60 border-emerald-600 text-emerald-300'
             : isRetesting
@@ -134,7 +134,7 @@ export const CCMQuickRemediationBar: React.FC<CCMQuickRemediationBarProps> = ({
       <button
         type="button"
         onClick={handleGenerateCAPA}
-        className={`px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center space-x-1.5 transition border cursor-pointer ${
+        className={`px-2.5 py-1 rounded-lg text-xs font-bold flex items-center space-x-1.5 transition border cursor-pointer ${
           createdCapaId
             ? 'bg-purple-950/60 border-purple-600 text-purple-300'
             : 'bg-purple-950/40 hover:bg-purple-900/60 text-purple-300 border-purple-800/60'
@@ -149,7 +149,7 @@ export const CCMQuickRemediationBar: React.FC<CCMQuickRemediationBarProps> = ({
       <button
         type="button"
         onClick={() => setIsWaiverModalOpen(true)}
-        className="px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center space-x-1.5 transition border bg-amber-950/40 hover:bg-amber-900/60 text-amber-300 border-amber-800/60 cursor-pointer"
+        className="px-2.5 py-1 rounded-lg text-xs font-bold flex items-center space-x-1.5 transition border bg-amber-950/40 hover:bg-amber-900/60 text-amber-300 border-amber-800/60 cursor-pointer"
         title="Request a formal 30-day compliance risk waiver with compensating controls"
       >
         <ShieldAlert className="w-3 h-3 text-amber-400" />

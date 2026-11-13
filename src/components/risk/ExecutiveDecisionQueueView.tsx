@@ -44,7 +44,7 @@ export const ExecutiveDecisionQueueView: React.FC<ExecutiveDecisionQueueViewProp
           <div className="flex items-center gap-2">
             <AlertOctagon className="w-5 h-5 text-rose-400" />
             <h2 className="text-base font-bold text-white">Executive Risk Decision Queue</h2>
-            <span className="text-[10px] font-bold text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded border border-rose-500/20 font-mono">
+            <span className="text-xs font-bold text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded border border-rose-500/20 font-mono">
               {decisionItems.length} DECISIONS PENDING
             </span>
           </div>
@@ -116,7 +116,7 @@ export const ExecutiveDecisionQueueView: React.FC<ExecutiveDecisionQueueViewProp
                 <div className="flex items-start justify-between gap-3">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold font-mono border ${priorityBadge}`}>
+                      <span className={`px-2 py-0.5 rounded text-xs font-bold font-mono border ${priorityBadge}`}>
                         {item.priority} PRIORITY
                       </span>
                       <span className="font-mono text-xs font-bold text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-500/20">
@@ -127,7 +127,7 @@ export const ExecutiveDecisionQueueView: React.FC<ExecutiveDecisionQueueViewProp
                     <h3 className="text-sm font-bold text-white mt-1">{item.title}</h3>
                   </div>
 
-                  <span className="text-[11px] font-bold text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded border border-amber-500/30 shrink-0">
+                  <span className="text-xs font-bold text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded border border-amber-500/30 shrink-0">
                     {item.verificationStatus}
                   </span>
                 </div>
@@ -139,7 +139,7 @@ export const ExecutiveDecisionQueueView: React.FC<ExecutiveDecisionQueueViewProp
                       <HelpCircle className="w-3.5 h-3.5 text-rose-400" />
                       Why It Matters
                     </span>
-                    <p className="text-slate-300 leading-relaxed text-[11px]">{item.whyItMatters}</p>
+                    <p className="text-slate-300 leading-relaxed text-xs">{item.whyItMatters}</p>
                   </div>
 
                   <div className="bg-slate-800/40 p-3 rounded-lg border border-slate-700/40 space-y-1">
@@ -147,7 +147,7 @@ export const ExecutiveDecisionQueueView: React.FC<ExecutiveDecisionQueueViewProp
                       <Clock className="w-3.5 h-3.5 text-indigo-400" />
                       What Changed
                     </span>
-                    <p className="text-slate-300 leading-relaxed text-[11px]">{item.whatChanged}</p>
+                    <p className="text-slate-300 leading-relaxed text-xs">{item.whatChanged}</p>
                   </div>
 
                   <div className="bg-slate-800/40 p-3 rounded-lg border border-slate-700/40 space-y-1">
@@ -155,7 +155,7 @@ export const ExecutiveDecisionQueueView: React.FC<ExecutiveDecisionQueueViewProp
                       <Building2 className="w-3.5 h-3.5 text-blue-400" />
                       Business Impact
                     </span>
-                    <p className="text-slate-300 leading-relaxed text-[11px]">{item.businessImpact}</p>
+                    <p className="text-slate-300 leading-relaxed text-xs">{item.businessImpact}</p>
                   </div>
 
                   <div className="bg-slate-800/40 p-3 rounded-lg border border-slate-700/40 space-y-1">
@@ -163,7 +163,7 @@ export const ExecutiveDecisionQueueView: React.FC<ExecutiveDecisionQueueViewProp
                       <UserCheck className="w-3.5 h-3.5 text-emerald-400" />
                       Required Action & Decision
                     </span>
-                    <p className="text-slate-300 leading-relaxed text-[11px]">{item.requiredDecision}</p>
+                    <p className="text-slate-300 leading-relaxed text-xs">{item.requiredDecision}</p>
                   </div>
                 </div>
 

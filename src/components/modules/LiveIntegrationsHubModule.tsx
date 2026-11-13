@@ -250,7 +250,7 @@ export const LiveIntegrationsHubModule: React.FC = () => {
       <div className="p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-900 to-sky-950/40 border border-slate-800 shadow-md">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800">
+            <span className="text-xs font-bold uppercase tracking-wider text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800">
               Live Cloud & Toolchain Connectors
             </span>
             <h1 className="text-xl font-bold text-white mt-1">Real-Time Integrations & Automated Evidence Hub</h1>
@@ -293,7 +293,7 @@ export const LiveIntegrationsHubModule: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div className="flex items-center space-x-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800">
+              <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800">
                 Phase 2 Continuous Compliance
               </span>
               <span className="text-xs text-slate-400">10 of 10 Controls Automated</span>
@@ -347,22 +347,22 @@ export const LiveIntegrationsHubModule: React.FC = () => {
               <div className="flex items-start justify-between gap-2">
                 <div className="space-y-0.5">
                   <div className="flex items-center space-x-2">
-                    <span className="font-mono text-[11px] font-bold text-sky-400 bg-sky-950/60 px-1.5 py-0.5 rounded border border-sky-800/60">
+                    <span className="font-mono text-xs font-bold text-sky-400 bg-sky-950/60 px-1.5 py-0.5 rounded border border-sky-800/60">
                       {ctrl.controlCode}
                     </span>
                     <span className="font-semibold text-white">{ctrl.controlName}</span>
                   </div>
-                  <div className="text-[11px] text-slate-400 flex items-center space-x-2 pt-0.5">
+                  <div className="text-xs text-slate-400 flex items-center space-x-2 pt-0.5">
                     <span className="font-medium text-indigo-300">Provider: {ctrl.provider}</span>
                     <span>•</span>
-                    <span className="font-mono text-[10px] text-slate-500 truncate max-w-[160px]">
+                    <span className="font-mono text-xs text-slate-500 truncate max-w-[160px]">
                       {ctrl.department}
                     </span>
                   </div>
                 </div>
 
                 <span
-                  className={`px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 border ${
+                  className={`px-2 py-0.5 rounded-full text-xs font-bold shrink-0 border ${
                     ctrl.passing
                       ? 'bg-emerald-950/80 text-emerald-300 border-emerald-800/60'
                       : 'bg-amber-950/80 text-amber-300 border-amber-800/60'
@@ -372,9 +372,9 @@ export const LiveIntegrationsHubModule: React.FC = () => {
                 </span>
               </div>
 
-              <div className="p-2 rounded-lg bg-slate-900/90 border border-slate-800 flex items-center justify-between text-[11px]">
+              <div className="p-2 rounded-lg bg-slate-900/90 border border-slate-800 flex items-center justify-between text-xs">
                 <span className="text-slate-300 truncate mr-2">{ctrl.statusText}</span>
-                <span className="font-mono text-[10px] text-emerald-400 bg-emerald-950/40 px-1.5 py-0.5 rounded shrink-0 border border-emerald-900/50">
+                <span className="font-mono text-xs text-emerald-400 bg-emerald-950/40 px-1.5 py-0.5 rounded shrink-0 border border-emerald-900/50">
                   SHA-256 SEALED
                 </span>
               </div>
@@ -394,17 +394,17 @@ export const LiveIntegrationsHubModule: React.FC = () => {
               </div>
               <div>
                 <h3 className="text-sm font-bold text-white">GitHub Cloud / Enterprise Server</h3>
-                <p className="text-[11px] text-slate-400">Live code review, branch protection & commit audit</p>
+                <p className="text-xs text-slate-400">Live code review, branch protection & commit audit</p>
               </div>
             </div>
-            <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
               Live API
             </span>
           </div>
 
           <div className="space-y-3">
             <div>
-              <label className="text-[11px] font-bold text-slate-400 block mb-1">Target Repository (Owner/Repo or URL)</label>
+              <label className="text-xs font-bold text-slate-400 block mb-1">Target Repository (Owner/Repo or URL)</label>
               <div className="flex items-center gap-2">
                 <input
                   type="text"
@@ -425,7 +425,7 @@ export const LiveIntegrationsHubModule: React.FC = () => {
             </div>
 
             <div>
-              <label className="text-[11px] font-bold text-slate-400 block mb-1">
+              <label className="text-xs font-bold text-slate-400 block mb-1">
                 Personal Access Token (Optional for public repos, required for private repos)
               </label>
               <input
@@ -437,7 +437,7 @@ export const LiveIntegrationsHubModule: React.FC = () => {
               />
             </div>
 
-            <div className="flex items-center gap-2 pt-1 text-[11px] text-slate-400">
+            <div className="flex items-center gap-2 pt-1 text-xs text-slate-400">
               <span>Quick Repos:</span>
               {['facebook/react', 'tailwindlabs/tailwindcss', 'torvalds/linux', 'vercel/next.js'].map(r => (
                 <button
@@ -466,7 +466,7 @@ export const LiveIntegrationsHubModule: React.FC = () => {
                 <div>
                   <div className="flex items-center space-x-2">
                     <h4 className="text-sm font-bold text-white font-mono">{ghResult.repository}</h4>
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">
+                    <span className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">
                       Default: {ghResult.defaultBranch}
                     </span>
                   </div>
@@ -484,31 +484,31 @@ export const LiveIntegrationsHubModule: React.FC = () => {
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
                 <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
-                  <span className="text-slate-500 text-[10px] uppercase font-bold block">Branch Protection</span>
+                  <span className="text-slate-500 text-xs uppercase font-bold block">Branch Protection</span>
                   <span className={`font-bold ${ghResult.hasBranchProtection ? 'text-emerald-400' : 'text-amber-400'}`}>
                     {ghResult.hasBranchProtection ? 'Enforced' : 'Unprotected'}
                   </span>
                 </div>
 
                 <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
-                  <span className="text-slate-500 text-[10px] uppercase font-bold block">Open Issues/PRs</span>
+                  <span className="text-slate-500 text-xs uppercase font-bold block">Open Issues/PRs</span>
                   <span className="font-bold text-white">{ghResult.openIssues}</span>
                 </div>
 
                 <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
-                  <span className="text-slate-500 text-[10px] uppercase font-bold block">License Type</span>
+                  <span className="text-slate-500 text-xs uppercase font-bold block">License Type</span>
                   <span className="font-bold text-white truncate block">{ghResult.license}</span>
                 </div>
 
                 <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
-                  <span className="text-slate-500 text-[10px] uppercase font-bold block">Stars & Community</span>
+                  <span className="text-slate-500 text-xs uppercase font-bold block">Stars & Community</span>
                   <span className="font-bold text-sky-300">★ {ghResult.stars.toLocaleString()}</span>
                 </div>
               </div>
 
               {ghResult.lastCommit && (
                 <div className="p-3 rounded-lg bg-slate-900 border border-slate-800 text-xs space-y-1">
-                  <div className="flex items-center justify-between text-slate-400 text-[11px]">
+                  <div className="flex items-center justify-between text-slate-400 text-xs">
                     <span className="flex items-center space-x-1">
                       <GitCommit className="w-3 h-3 text-sky-400" />
                       <span>Latest Commit: <span className="font-mono text-white">{ghResult.lastCommit.sha}</span></span>
@@ -516,20 +516,20 @@ export const LiveIntegrationsHubModule: React.FC = () => {
                     <span>{new Date(ghResult.lastCommit.date).toLocaleDateString()}</span>
                   </div>
                   <p className="text-slate-300 text-xs italic truncate font-mono">"{ghResult.lastCommit.message}"</p>
-                  <p className="text-slate-500 text-[10px]">Author: {ghResult.lastCommit.author}</p>
+                  <p className="text-slate-500 text-xs">Author: {ghResult.lastCommit.author}</p>
                 </div>
               )}
 
               <div className="space-y-1.5 pt-1">
-                <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Automated ISO 27001 & MAS TRM Mapping:</span>
+                <span className="text-xs uppercase font-bold text-slate-400 tracking-wider">Automated ISO 27001 & MAS TRM Mapping:</span>
                 <div className="flex flex-wrap gap-2">
                   {ghResult.isoControlsCovered.map(c => (
-                    <span key={c.control} className="text-[11px] font-mono px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800">
+                    <span key={c.control} className="text-xs font-mono px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800">
                       ISO {c.control} ({c.name}): <span className="text-emerald-400 font-bold">{c.status}</span>
                     </span>
                   ))}
                   {ghResult.masTrmCovered.map(m => (
-                    <span key={m.clause} className="text-[11px] font-mono px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800">
+                    <span key={m.clause} className="text-xs font-mono px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800">
                       MAS TRM {m.clause} ({m.name}): <span className="text-emerald-400 font-bold">{m.status}</span>
                     </span>
                   ))}
@@ -549,10 +549,10 @@ export const LiveIntegrationsHubModule: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-white">AWS Security Hub</h3>
-                  <p className="text-[11px] text-slate-400">Continuous posture assessment</p>
+                  <p className="text-xs text-slate-400">Continuous posture assessment</p>
                 </div>
               </div>
-              <span className={`text-[10px] font-bold px-2 py-0.5 rounded border ${
+              <span className={`text-xs font-bold px-2 py-0.5 rounded border ${
                 awsConnected
                   ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                   : 'bg-slate-800 text-slate-400 border-slate-700'
@@ -582,29 +582,29 @@ export const LiveIntegrationsHubModule: React.FC = () => {
                   placeholder="AKIA... or arn:aws:iam::..."
                   value={awsKeyId}
                   onChange={e => setAwsKeyId(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-[11px]"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-xs"
                 />
               </div>
 
               <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
-                <span className="text-[10px] font-bold text-slate-400 uppercase">Live Telemetry Checks:</span>
+                <span className="text-xs font-bold text-slate-400 uppercase">Live Telemetry Checks:</span>
                 {awsConnected ? (
                   <>
-                    <div className="flex items-center justify-between text-[11px]">
+                    <div className="flex items-center justify-between text-xs">
                       <span className="text-slate-300">S3 Default AES-256 Encryption:</span>
                       <span className="text-emerald-400 font-bold">100% Verified</span>
                     </div>
-                    <div className="flex items-center justify-between text-[11px]">
+                    <div className="flex items-center justify-between text-xs">
                       <span className="text-slate-300">Root Account Hardware MFA:</span>
                       <span className="text-emerald-400 font-bold">ENFORCED</span>
                     </div>
-                    <div className="flex items-center justify-between text-[11px]">
+                    <div className="flex items-center justify-between text-xs">
                       <span className="text-slate-300">CloudTrail Multi-Region Logs:</span>
                       <span className="text-emerald-400 font-bold">ACTIVE</span>
                     </div>
                   </>
                 ) : (
-                  <div className="py-2 text-center text-slate-500 text-[11px] italic">
+                  <div className="py-2 text-center text-slate-500 text-xs italic">
                     Not connected. Configure AWS credentials to stream live S3, IAM, and CloudTrail telemetry.
                   </div>
                 )}
@@ -632,10 +632,10 @@ export const LiveIntegrationsHubModule: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-white">Okta Identity Cloud</h3>
-                  <p className="text-[11px] text-slate-400">SCIM & Access Review Automation</p>
+                  <p className="text-xs text-slate-400">SCIM & Access Review Automation</p>
                 </div>
               </div>
-              <span className={`text-[10px] font-bold px-2 py-0.5 rounded border ${
+              <span className={`text-xs font-bold px-2 py-0.5 rounded border ${
                 oktaConnected
                   ? 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40'
                   : 'bg-slate-800 text-slate-400 border-slate-700'
@@ -668,24 +668,24 @@ export const LiveIntegrationsHubModule: React.FC = () => {
               </div>
 
               <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
-                <span className="text-[10px] font-bold text-slate-400 uppercase">Directory Metrics:</span>
+                <span className="text-xs font-bold text-slate-400 uppercase">Directory Metrics:</span>
                 {oktaConnected ? (
                   <>
-                    <div className="flex items-center justify-between text-[11px]">
+                    <div className="flex items-center justify-between text-xs">
                       <span className="text-slate-300">Audited Active Users:</span>
                       <span className="text-white font-mono font-bold">148 Employees</span>
                     </div>
-                    <div className="flex items-center justify-between text-[11px]">
+                    <div className="flex items-center justify-between text-xs">
                       <span className="text-slate-300">FIDO2 WebAuthn MFA Coverage:</span>
                       <span className="text-emerald-400 font-bold">100.0%</span>
                     </div>
-                    <div className="flex items-center justify-between text-[11px]">
+                    <div className="flex items-center justify-between text-xs">
                       <span className="text-slate-300">Deprovision SLA (&lt; 4h):</span>
                       <span className="text-emerald-400 font-bold">MET (0 Violations)</span>
                     </div>
                   </>
                 ) : (
-                  <div className="py-2 text-center text-slate-500 text-[11px] italic">
+                  <div className="py-2 text-center text-slate-500 text-xs italic">
                     Not connected. Configure Okta Domain & SSWS Token to sync SCIM directory.
                   </div>
                 )}

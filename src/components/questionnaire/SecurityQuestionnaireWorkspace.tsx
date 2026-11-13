@@ -981,7 +981,7 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
             <p className="font-semibold">The server refused or failed this operation</p>
             <p className="break-words">{error}</p>
           </div>
-          <button className="ml-auto text-[11px] underline shrink-0" onClick={() => setError(null)}>
+          <button className="ml-auto text-xs underline shrink-0" onClick={() => setError(null)}>
             dismiss
           </button>
         </div>
@@ -990,7 +990,7 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
         <div className="flex items-start gap-2 rounded-xl border border-[#A7F3D0] dark:border-[#065F46] bg-[#ECFDF5] dark:bg-[#052E2B] px-4 py-3 text-xs text-[#047857] dark:text-[#6EE7B7]">
           <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" />
           <p className="break-words">{notice}</p>
-          <button className="ml-auto text-[11px] underline shrink-0" onClick={() => setNotice(null)}>
+          <button className="ml-auto text-xs underline shrink-0" onClick={() => setNotice(null)}>
             dismiss
           </button>
         </div>
@@ -1052,7 +1052,7 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                     }`}
                   >
                     <p className="text-xs font-semibold text-[#0F172A] dark:text-[#E2E8F0] truncate">{q.title}</p>
-                    <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+                    <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                       {q.format} · {q.questionCount} questions · {q.status.replace(/_/g, ' ')}
                     </p>
                   </button>
@@ -1074,15 +1074,15 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                   </div>
                   <div className="space-y-2">
                     <div>
-                      <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8] mb-1">Drafted {completion.drafted}/{completion.total}</p>
+                      <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mb-1">Drafted {completion.drafted}/{completion.total}</p>
                       <ProgressBar value={completion.drafted} total={completion.total} />
                     </div>
                     <div>
-                      <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8] mb-1">Approved {completion.approved}/{completion.total}</p>
+                      <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mb-1">Approved {completion.approved}/{completion.total}</p>
                       <ProgressBar value={completion.approved} total={completion.total} tone="bg-[#059669]" />
                     </div>
                   </div>
-                  <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+                  <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                     Approved counts reflect server-recorded approvals only. A generated draft is never counted as approved.
                   </p>
                 </CardContent>
@@ -1101,7 +1101,7 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                     className="w-full text-left rounded-lg border border-[#E2E8F0] dark:border-[#273449] px-3 py-2 hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]"
                   >
                     <p className="text-xs font-medium text-[#0F172A] dark:text-[#E2E8F0] truncate">{s.name}</p>
-                    <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+                    <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                       {s.total} question(s) · {s.needsReview} awaiting review
                     </p>
                   </button>
@@ -1130,7 +1130,7 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                       key={key}
                       type="button"
                       onClick={() => setFilter(key)}
-                      className={`h-7 px-2 rounded-full border text-[11px] font-medium ${
+                      className={`h-7 px-2 rounded-full border text-xs font-medium ${
                         filter === key
                           ? 'border-[#2563EB] bg-[#EFF6FF] text-[#1D4ED8] dark:bg-[#172554] dark:text-[#BFDBFE]'
                           : 'border-[#E2E8F0] dark:border-[#273449] text-[#475569] dark:text-[#CBD5E1]'
@@ -1172,17 +1172,17 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                             aria-label={`Select ${item.question.questionIdentifier || item.question.id} for bulk assignment`}
                             className="w-3.5 h-3.5 shrink-0"
                           />
-                          <span className="text-[11px] font-mono text-[#64748B] dark:text-[#94A3B8] truncate">
+                          <span className="text-xs font-mono text-[#64748B] dark:text-[#94A3B8] truncate">
                             {item.question.questionIdentifier || `Q${item.question.order}`}
                           </span>
                           {item.question.mandatory && (
-                            <span className="text-[10px] font-semibold text-[#B91C1C] dark:text-[#FCA5A5]">MANDATORY</span>
+                            <span className="text-xs font-semibold text-[#B91C1C] dark:text-[#FCA5A5]">MANDATORY</span>
                           )}
-                          <span className="ml-auto text-[10px] text-[#64748B] dark:text-[#94A3B8]">
+                          <span className="ml-auto text-xs text-[#64748B] dark:text-[#94A3B8]">
                             {a ? a.status.replace(/_/g, ' ') : 'NO DRAFT'}
                           </span>
                         </div>
-                        <p className="mt-1 text-[11px] text-[#334155] dark:text-[#CBD5E1] line-clamp-2">
+                        <p className="mt-1 text-xs text-[#334155] dark:text-[#CBD5E1] line-clamp-2">
                           {item.question.originalText}
                         </p>
                         <div className="mt-1 flex flex-wrap gap-1">
@@ -1202,7 +1202,7 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                 </div>
 
                 <div className="pt-2 border-t border-[#E2E8F0] dark:border-[#273449] space-y-2">
-                  <p className="text-[11px] font-semibold text-[#0F172A] dark:text-[#E2E8F0] flex items-center gap-1">
+                  <p className="text-xs font-semibold text-[#0F172A] dark:text-[#E2E8F0] flex items-center gap-1">
                     <UserCog className="w-3.5 h-3.5" /> Bulk assignment
                   </p>
                   <select
@@ -1227,11 +1227,11 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                   >
                     Assign {Object.values(selectedForBulk).filter(Boolean).length} selected
                   </Button>
-                  <p className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">
+                  <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                     Bulk approval is intentionally unavailable: each approval is recorded individually with its own approver
                     identity, content hash and material-claim class.
                   </p>
-                  {bulkReport && <p className="text-[11px] text-[#334155] dark:text-[#CBD5E1] break-words">{bulkReport}</p>}
+                  {bulkReport && <p className="text-xs text-[#334155] dark:text-[#CBD5E1] break-words">{bulkReport}</p>}
                 </div>
               </CardContent>
             </Card>
@@ -1290,7 +1290,7 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                   />
                   <CardContent className="space-y-3">
                     <div>
-                      <p className="text-[11px] font-semibold text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wide">
+                      <p className="text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wide">
                         Original question
                       </p>
                       <p className="text-sm text-[#0F172A] dark:text-[#E2E8F0] whitespace-pre-wrap">{selectedItem.question.originalText}</p>
@@ -1304,7 +1304,7 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                       <MetaLine label="Existing response in source">{selectedItem.question.existingResponse || '—'}</MetaLine>
                     </div>
                     {selectedItem.question.extractionWarnings.length > 0 && (
-                      <div className="rounded-lg border border-[#FDE68A] dark:border-[#92400E] bg-[#FFFBEB] dark:bg-[#422006] px-3 py-2 text-[11px] text-[#B45309] dark:text-[#FCD34D]">
+                      <div className="rounded-lg border border-[#FDE68A] dark:border-[#92400E] bg-[#FFFBEB] dark:bg-[#422006] px-3 py-2 text-xs text-[#B45309] dark:text-[#FCD34D]">
                         <p className="font-semibold flex items-center gap-1">
                           <AlertTriangle className="w-3.5 h-3.5" /> Extraction warnings
                         </p>
@@ -1316,7 +1316,7 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                       </div>
                     )}
                     {selectedItem.question.requiresHumanCorrection && (
-                      <div className="rounded-lg border border-[#FECACA] dark:border-[#991B1B] bg-[#FEF2F2] dark:bg-[#450A0A] px-3 py-2 text-[11px] text-[#B91C1C] dark:text-[#FCA5A5]">
+                      <div className="rounded-lg border border-[#FECACA] dark:border-[#991B1B] bg-[#FEF2F2] dark:bg-[#450A0A] px-3 py-2 text-xs text-[#B91C1C] dark:text-[#FCA5A5]">
                         This question was flagged as requiring human correction before its response may be exported. Correct the
                         field mapping, then re-run the analysis.
                       </div>
@@ -1334,11 +1334,11 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                     />
                     <CardContent className="space-y-3">
                       <div>
-                        <p className="text-[11px] font-semibold text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wide">Normalized interpretation</p>
+                        <p className="text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wide">Normalized interpretation</p>
                         <p className="text-xs text-[#0F172A] dark:text-[#E2E8F0]">{selectedItem.requirement.normalizedInterpretation}</p>
                       </div>
                       <div>
-                        <p className="text-[11px] font-semibold text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wide">Underlying requirement</p>
+                        <p className="text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wide">Underlying requirement</p>
                         <p className="text-xs text-[#0F172A] dark:text-[#E2E8F0]">{selectedItem.requirement.underlyingRequirement}</p>
                       </div>
                       <div className="flex flex-wrap gap-1">
@@ -1358,12 +1358,12 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                       </div>
                       {selectedItem.requirement.isMultiPart && (
                         <div>
-                          <p className="text-[11px] font-semibold text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wide">
+                          <p className="text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wide">
                             Independently answerable claims
                           </p>
                           <ul className="mt-1 space-y-1">
                             {selectedItem.requirement.claims.map(claim => (
-                              <li key={claim.claimId} className="text-[11px] text-[#334155] dark:text-[#CBD5E1] border border-[#E2E8F0] dark:border-[#273449] rounded-lg px-2.5 py-1.5">
+                              <li key={claim.claimId} className="text-xs text-[#334155] dark:text-[#CBD5E1] border border-[#E2E8F0] dark:border-[#273449] rounded-lg px-2.5 py-1.5">
                                 {claim.claimText}
                                 <span className="text-[#64748B] dark:text-[#94A3B8]">
                                   {' '}
@@ -1391,7 +1391,7 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                         </MetaLine>
                       </div>
                       {selectedItem.requirement.clarificationReason && (
-                        <p className="text-[11px] text-[#B45309] dark:text-[#FCD34D]">{selectedItem.requirement.clarificationReason}</p>
+                        <p className="text-xs text-[#B45309] dark:text-[#FCD34D]">{selectedItem.requirement.clarificationReason}</p>
                       )}
                     </CardContent>
                   </Card>
@@ -1429,7 +1429,7 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                     {selectedItem.answer && (
                       <>
                         <label className="block">
-                          <span className="text-[11px] font-semibold text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wide">
+                          <span className="text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wide">
                             Customer-facing response (editable)
                           </span>
                           <textarea
@@ -1465,7 +1465,7 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
 
                         {selectedItem.answer.internalExplanation && (
                           <div>
-                            <p className="text-[11px] font-semibold text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wide">
+                            <p className="text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wide">
                               Internal explanation
                             </p>
                             <p className="text-xs text-[#334155] dark:text-[#CBD5E1] whitespace-pre-wrap">
@@ -1476,10 +1476,10 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
 
                         {selectedItem.answer.unsupportedAssertionsRemoved.length > 0 && (
                           <div className="rounded-lg border border-[#E2E8F0] dark:border-[#273449] px-3 py-2">
-                            <p className="text-[11px] font-semibold text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wide">
+                            <p className="text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wide">
                               Unsupported assertions removed by the claim validator
                             </p>
-                            <ul className="mt-1 list-disc pl-4 space-y-0.5 text-[11px] text-[#334155] dark:text-[#CBD5E1]">
+                            <ul className="mt-1 list-disc pl-4 space-y-0.5 text-xs text-[#334155] dark:text-[#CBD5E1]">
                               {selectedItem.answer.unsupportedAssertionsRemoved.map((a, i) => (
                                 <li key={i}>{a}</li>
                               ))}
@@ -1488,7 +1488,7 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                         )}
 
                         {selectedItem.answer.untrustedContentFlags.length > 0 && (
-                          <div className="rounded-lg border border-[#FECACA] dark:border-[#991B1B] bg-[#FEF2F2] dark:bg-[#450A0A] px-3 py-2 text-[11px] text-[#B91C1C] dark:text-[#FCA5A5]">
+                          <div className="rounded-lg border border-[#FECACA] dark:border-[#991B1B] bg-[#FEF2F2] dark:bg-[#450A0A] px-3 py-2 text-xs text-[#B91C1C] dark:text-[#FCA5A5]">
                             <p className="font-semibold flex items-center gap-1">
                               <ShieldAlert className="w-3.5 h-3.5" /> Untrusted content detected in the uploaded questionnaire
                             </p>
@@ -1520,15 +1520,15 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                           <MetaLine label="Control references">{selectedItem.answer.controlReferences.join(', ') || '—'}</MetaLine>
                           <MetaLine label="Framework references">{selectedItem.answer.frameworkReferences.join(', ') || '—'}</MetaLine>
                         </div>
-                        <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">{selectedItem.answer.confidenceBasis}</p>
+                        <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">{selectedItem.answer.confidenceBasis}</p>
                         {selectedItem.answer.refusalReason && (
-                          <div className="rounded-lg border border-[#FECACA] dark:border-[#991B1B] bg-[#FEF2F2] dark:bg-[#450A0A] px-3 py-2 text-[11px] text-[#B91C1C] dark:text-[#FCA5A5]">
+                          <div className="rounded-lg border border-[#FECACA] dark:border-[#991B1B] bg-[#FEF2F2] dark:bg-[#450A0A] px-3 py-2 text-xs text-[#B91C1C] dark:text-[#FCA5A5]">
                             <span className="font-semibold">Draft engine refusal: </span>
                             {selectedItem.answer.refusalReason}
                           </div>
                         )}
                         <div className="rounded-lg border border-[#E2E8F0] dark:border-[#273449] px-3 py-2">
-                          <p className="text-[11px] font-semibold text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wide">
+                          <p className="text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wide">
                             Suggested next action
                           </p>
                           <p className="text-xs text-[#334155] dark:text-[#CBD5E1]">{selectedItem.answer.suggestedNextAction}</p>
@@ -1547,7 +1547,7 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                     />
                     <CardContent className="space-y-3">
                       <label className="block">
-                        <span className="text-[11px] font-semibold text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wide">
+                        <span className="text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wide">
                           Reviewer comment
                         </span>
                         <textarea
@@ -1559,7 +1559,7 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                         />
                       </label>
                       <label className="block">
-                        <span className="text-[11px] font-semibold text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wide">
+                        <span className="text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wide">
                           Justification (required to approve a blocked or self-authored draft)
                         </span>
                         <textarea
@@ -1571,14 +1571,14 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                         />
                       </label>
                       {selectedItem.answer.status === 'BLOCKED_UNSUPPORTED' && (
-                        <div className="rounded-lg border border-[#FDE68A] dark:border-[#92400E] bg-[#FFFBEB] dark:bg-[#422006] px-3 py-2 text-[11px] text-[#B45309] dark:text-[#FCD34D]">
+                        <div className="rounded-lg border border-[#FDE68A] dark:border-[#92400E] bg-[#FFFBEB] dark:bg-[#422006] px-3 py-2 text-xs text-[#B45309] dark:text-[#FCD34D]">
                           The draft engine blocked this response for insufficient evidence. The secure path is “Request
                           information” (owner confirmation) or “Submit for review”; approving it as the final answer is allowed
                           only as an honest non-assertion and requires the justification above.
                         </div>
                       )}
                       {selectedItem.answer.status === 'GENERATED' && (
-                        <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+                        <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                           Generated drafts must be submitted for review before approval; the server enforces the state
                           transition.
                         </p>
@@ -1624,14 +1624,14 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                         </Button>
                       </div>
                       {selectedItem.answer && selectedItem.answer.generatedBy !== 'HUMAN' && (
-                        <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+                        <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                           This draft was generated by the SKANDA draft engine. Approving it yourself is recorded as
                           self-approval of a machine-generated draft (the server marks this explicitly); material security,
                           privacy, regulatory and certification claims additionally require the configured reviewer class.
                         </p>
                       )}
                       {selectedItem.approval && (
-                        <div className="rounded-lg border border-[#A7F3D0] dark:border-[#065F46] bg-[#ECFDF5] dark:bg-[#052E2B] px-3 py-2 text-[11px] text-[#047857] dark:text-[#6EE7B7] space-y-0.5">
+                        <div className="rounded-lg border border-[#A7F3D0] dark:border-[#065F46] bg-[#ECFDF5] dark:bg-[#052E2B] px-3 py-2 text-xs text-[#047857] dark:text-[#6EE7B7] space-y-0.5">
                           <p className="font-semibold">Approved</p>
                           <p>
                             {selectedItem.approval.approvedByEmail} ({selectedItem.approval.approvedByRole}) ·{' '}
@@ -1646,12 +1646,12 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                       )}
                       {selectedItem.reviews.length > 0 && (
                         <div>
-                          <p className="text-[11px] font-semibold text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wide flex items-center gap-1">
+                          <p className="text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wide flex items-center gap-1">
                             <History className="w-3.5 h-3.5" /> Edit & review history
                           </p>
                           <ul className="mt-1 space-y-1 max-h-40 overflow-y-auto">
                             {selectedItem.reviews.map(r => (
-                              <li key={r.id} className="text-[11px] text-[#334155] dark:text-[#CBD5E1] border border-[#E2E8F0] dark:border-[#273449] rounded-lg px-2.5 py-1.5">
+                              <li key={r.id} className="text-xs text-[#334155] dark:text-[#CBD5E1] border border-[#E2E8F0] dark:border-[#273449] rounded-lg px-2.5 py-1.5">
                                 <span className="font-semibold">{r.action.replace(/_/g, ' ')}</span> · {r.actorEmail} ({r.actorRole}) ·{' '}
                                 {formatDateTime(r.at)} · {r.previousStatus} → {r.newStatus}
                                 {r.comment ? <span className="block text-[#64748B] dark:text-[#94A3B8]">“{r.comment}”</span> : null}
@@ -1662,10 +1662,10 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                       )}
                       {selectedItem.answer.previousResponse && selectedItem.answer.previousStatus && (
                         <div className="rounded-lg border border-[#E2E8F0] dark:border-[#273449] px-3 py-2">
-                          <p className="text-[11px] font-semibold text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wide">
+                          <p className="text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wide">
                             Previous answer ({selectedItem.answer.previousStatus})
                           </p>
-                          <p className="text-[11px] text-[#334155] dark:text-[#CBD5E1] whitespace-pre-wrap">
+                          <p className="text-xs text-[#334155] dark:text-[#CBD5E1] whitespace-pre-wrap">
                             {selectedItem.answer.previousResponse}
                           </p>
                         </div>
@@ -1692,11 +1692,11 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                     ] as Array<[string, string[]]>
                   ).map(([heading, lines]) => (
                     <div key={heading}>
-                      <p className="text-[11px] font-semibold text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wide">{heading}</p>
+                      <p className="text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wide">{heading}</p>
                       {lines.length === 0 ? (
-                        <p className="text-[11px] text-[#94A3B8] dark:text-[#64748B]">No entries.</p>
+                        <p className="text-xs text-[#94A3B8] dark:text-[#64748B]">No entries.</p>
                       ) : (
-                        <ul className="mt-1 list-disc pl-4 space-y-0.5 text-[11px] text-[#334155] dark:text-[#CBD5E1]">
+                        <ul className="mt-1 list-disc pl-4 space-y-0.5 text-xs text-[#334155] dark:text-[#CBD5E1]">
                           {lines.map((line, i) => (
                             <li key={i}>{line}</li>
                           ))}
@@ -1729,33 +1729,33 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                     {selectedItem.answer?.citations.map(c => (
                       <div key={c.citationId} className="rounded-lg border border-[#E2E8F0] dark:border-[#273449] px-3 py-2 space-y-1">
                         <div className="flex items-start justify-between gap-2">
-                          <p className="text-[11px] font-semibold text-[#0F172A] dark:text-[#E2E8F0] break-words">{c.sourceTitle}</p>
+                          <p className="text-xs font-semibold text-[#0F172A] dark:text-[#E2E8F0] break-words">{c.sourceTitle}</p>
                           <Badge size="sm" status={FRESHNESS_BADGE[c.freshnessStatus] || 'pending'}>
                             {c.freshnessStatus}
                           </Badge>
                         </div>
-                        <p className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">
+                        <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                           {c.sourceType.replace(/_/g, ' ')} · v{c.sourceVersion} · {c.sourceStatus} · reliability{' '}
                           {c.sourceReliability.replace(/_/g, ' ')}
                         </p>
-                        <p className="text-[10px] text-[#64748B] dark:text-[#94A3B8] break-words">
+                        <p className="text-xs text-[#64748B] dark:text-[#94A3B8] break-words">
                           {c.sourceLocation} · owner {c.evidenceOwner}
                         </p>
-                        <p className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">
+                        <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                           Collected {formatDateTime(c.collectedAt)}
                           {c.expiresAt ? ` · expires ${formatDateTime(c.expiresAt)}` : ''}
                         </p>
-                        <p className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">
+                        <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                           Scope: {c.organizationalScope.join(', ') || '—'}
                           {c.applicableControlCode ? ` · control ${c.applicableControlCode}` : ''}
                           {c.applicableFrameworkCode ? ` · ${c.applicableFrameworkCode}` : ''}
                         </p>
                         {!c.provesOperatingEffectiveness && (
-                          <p className="text-[10px] text-[#B45309] dark:text-[#FCD34D]">
+                          <p className="text-xs text-[#B45309] dark:text-[#FCD34D]">
                             Evidence of design/documentation only — it does not prove the control operated effectively.
                           </p>
                         )}
-                        <p className="text-[10px] text-[#334155] dark:text-[#CBD5E1] line-clamp-3">{c.excerpt}</p>
+                        <p className="text-xs text-[#334155] dark:text-[#CBD5E1] line-clamp-3">{c.excerpt}</p>
                       </div>
                     ))}
                   </CardContent>
@@ -1776,15 +1776,15 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                     )}
 
                     <div>
-                      <p className="text-[11px] font-semibold text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wide">
+                      <p className="text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wide">
                         What is missing
                       </p>
                       {!selectedItem.answer || selectedItem.answer.missingInformation.length === 0 ? (
-                        <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">No missing information recorded.</p>
+                        <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">No missing information recorded.</p>
                       ) : (
                         <ul className="mt-1 space-y-1">
                           {selectedItem.answer.missingInformation.map((m, i) => (
-                            <li key={i} className="text-[11px] text-[#334155] dark:text-[#CBD5E1] border border-[#E2E8F0] dark:border-[#273449] rounded-lg px-2.5 py-1.5">
+                            <li key={i} className="text-xs text-[#334155] dark:text-[#CBD5E1] border border-[#E2E8F0] dark:border-[#273449] rounded-lg px-2.5 py-1.5">
                               <span className="font-semibold">{m.kind.replace(/_/g, ' ')}</span> — {m.detail}
                               <span className="block text-[#64748B] dark:text-[#94A3B8]">Required from {m.requiredFromRole.replace(/_/g, ' ')}</span>
                             </li>
@@ -1794,13 +1794,13 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                     </div>
 
                     <div>
-                      <p className="text-[11px] font-semibold text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wide">
+                      <p className="text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wide">
                         Contradiction warnings
                       </p>
                       {!selectedItem.answer || selectedItem.answer.contradictionWarnings.length === 0 ? (
-                        <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">No contradiction surfaced by the validator.</p>
+                        <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">No contradiction surfaced by the validator.</p>
                       ) : (
-                        <ul className="mt-1 list-disc pl-4 space-y-0.5 text-[11px] text-[#B91C1C] dark:text-[#FCA5A5]">
+                        <ul className="mt-1 list-disc pl-4 space-y-0.5 text-xs text-[#B91C1C] dark:text-[#FCA5A5]">
                           {selectedItem.answer.contradictionWarnings.map((w, i) => (
                             <li key={i}>{w}</li>
                           ))}
@@ -1809,15 +1809,15 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                     </div>
 
                     <div>
-                      <p className="text-[11px] font-semibold text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wide flex items-center gap-1">
+                      <p className="text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wide flex items-center gap-1">
                         <Link2 className="w-3.5 h-3.5" /> Linked gaps ({selectedItem.gaps.length})
                       </p>
                       {selectedItem.gaps.length === 0 ? (
-                        <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">No gap linked to this question.</p>
+                        <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">No gap linked to this question.</p>
                       ) : (
                         <ul className="mt-1 space-y-1">
                           {selectedItem.gaps.map(g => (
-                            <li key={g.id} className="text-[11px] text-[#334155] dark:text-[#CBD5E1] border border-[#E2E8F0] dark:border-[#273449] rounded-lg px-2.5 py-1.5">
+                            <li key={g.id} className="text-xs text-[#334155] dark:text-[#CBD5E1] border border-[#E2E8F0] dark:border-[#273449] rounded-lg px-2.5 py-1.5">
                               <div className="flex items-center gap-1.5">
                                 <Badge size="sm" status={GAP_SEVERITY_BADGE[g.severity]}>
                                   {g.severity}
@@ -1825,13 +1825,13 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                                 <span className="font-semibold">{g.gapType.replace(/_/g, ' ')}</span>
                               </div>
                               <p className="mt-1">{g.detail}</p>
-                              <p className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">
+                              <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                                 Classification: {g.classification.replace(/_/g, ' ')}
                                 {g.linkedControlCode ? ` · control ${g.linkedControlCode}` : ''}
                                 {g.linkedRiskId ? ` · risk ${g.linkedRiskId}` : ''}
                               </p>
                               {g.remediationSuppressedReason && (
-                                <p className="text-[10px] text-[#B45309] dark:text-[#FCD34D]">{g.remediationSuppressedReason}</p>
+                                <p className="text-xs text-[#B45309] dark:text-[#FCD34D]">{g.remediationSuppressedReason}</p>
                               )}
                             </li>
                           ))}
@@ -1866,11 +1866,11 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge size="sm" status={GAP_SEVERITY_BADGE[g.severity]}>{g.severity}</Badge>
                   <span className="text-xs font-semibold text-[#0F172A] dark:text-[#E2E8F0]">{g.title}</span>
-                  <span className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">{g.gapType.replace(/_/g, ' ')}</span>
-                  <span className="ml-auto text-[11px] text-[#64748B] dark:text-[#94A3B8]">{g.status.replace(/_/g, ' ')}</span>
+                  <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">{g.gapType.replace(/_/g, ' ')}</span>
+                  <span className="ml-auto text-xs text-[#64748B] dark:text-[#94A3B8]">{g.status.replace(/_/g, ' ')}</span>
                 </div>
-                <p className="text-[11px] text-[#334155] dark:text-[#CBD5E1]">{g.detail}</p>
-                <p className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">
+                <p className="text-xs text-[#334155] dark:text-[#CBD5E1]">{g.detail}</p>
+                <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                   {g.classification.replace(/_/g, ' ')} · required from {g.requiredFromRole.replace(/_/g, ' ')} · detected{' '}
                   {formatDateTime(g.detectedAt)}
                 </p>
@@ -1918,12 +1918,12 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
             {auditEvents.map(e => (
               <div key={e.id} className="rounded-lg border border-[#E2E8F0] dark:border-[#273449] px-3 py-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[11px] font-semibold text-[#0F172A] dark:text-[#E2E8F0]">{e.action.replace(/_/g, ' ')}</span>
-                  <span className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">{e.entityType}</span>
-                  <span className="ml-auto text-[10px] text-[#64748B] dark:text-[#94A3B8]">{formatDateTime(e.at)}</span>
+                  <span className="text-xs font-semibold text-[#0F172A] dark:text-[#E2E8F0]">{e.action.replace(/_/g, ' ')}</span>
+                  <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">{e.entityType}</span>
+                  <span className="ml-auto text-xs text-[#64748B] dark:text-[#94A3B8]">{formatDateTime(e.at)}</span>
                 </div>
-                <p className="text-[11px] text-[#334155] dark:text-[#CBD5E1]">{e.summary}</p>
-                <p className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">
+                <p className="text-xs text-[#334155] dark:text-[#CBD5E1]">{e.summary}</p>
+                <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                   {e.actorEmail} ({e.actorRole}) · {e.entityId}
                 </p>
               </div>
@@ -1956,11 +1956,11 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                   ) : (
                     <ul className="space-y-1 max-h-72 overflow-y-auto">
                       {preflight.findings.map((f, i) => (
-                        <li key={i} className="text-[11px] border border-[#E2E8F0] dark:border-[#273449] rounded-lg px-2.5 py-1.5">
+                        <li key={i} className="text-xs border border-[#E2E8F0] dark:border-[#273449] rounded-lg px-2.5 py-1.5">
                           <Badge size="sm" status={f.severity === 'BLOCKING' ? 'non-compliant' : f.severity === 'WARNING' ? 'medium' : 'info'}>
                             {f.severity}
                           </Badge>{' '}
-                          <span className="font-mono text-[10px]">{f.code}</span>
+                          <span className="font-mono text-xs">{f.code}</span>
                           <p className="text-[#334155] dark:text-[#CBD5E1]">{f.detail}</p>
                         </li>
                       ))}
@@ -1979,27 +1979,27 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                 <div key={x.id} className="rounded-lg border border-[#E2E8F0] dark:border-[#273449] px-3 py-2 space-y-1">
                   <div className="flex items-center gap-2">
                     <FileText className="w-3.5 h-3.5 text-[#64748B]" />
-                    <span className="text-[11px] font-semibold text-[#0F172A] dark:text-[#E2E8F0] break-all">{x.fileName}</span>
-                    <span className="ml-auto text-[10px] text-[#64748B] dark:text-[#94A3B8]">{formatDateTime(x.generatedAt)}</span>
+                    <span className="text-xs font-semibold text-[#0F172A] dark:text-[#E2E8F0] break-all">{x.fileName}</span>
+                    <span className="ml-auto text-xs text-[#64748B] dark:text-[#94A3B8]">{formatDateTime(x.generatedAt)}</span>
                   </div>
-                  <p className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">
+                  <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                     {x.format} · {x.questionsPopulated} populated · {x.questionsLeftUnresolvedAndVisible} unresolved but preserved ·
                     unrelated content preserved: {x.unrelatedContentPreserved ? 'yes' : 'no'}
                   </p>
-                  <p className="text-[10px] font-mono break-all text-[#64748B] dark:text-[#94A3B8]">sha256 {x.sha256Digest}</p>
-                  <p className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">
+                  <p className="text-xs font-mono break-all text-[#64748B] dark:text-[#94A3B8]">sha256 {x.sha256Digest}</p>
+                  <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                     Validation: readable {x.validation.fileReadable ? 'yes' : 'no'} · sheets {x.validation.worksheetCount} · order preserved{' '}
                     {x.validation.questionsOrderPreserved ? 'yes' : 'no'} · cells match plan {x.validation.responseCellsMatchPlan ? 'yes' : 'no'}
                   </p>
                   {x.validation.notes.length > 0 && (
-                    <ul className="list-disc pl-4 text-[10px] text-[#64748B] dark:text-[#94A3B8]">
+                    <ul className="list-disc pl-4 text-xs text-[#64748B] dark:text-[#94A3B8]">
                       {x.validation.notes.map((n, i) => (
                         <li key={i}>{n}</li>
                       ))}
                     </ul>
                   )}
                   {x.approvedExceptionId && (
-                    <p className="text-[10px] text-[#B45309] dark:text-[#FCD34D]">Exported under approved exception {x.approvedExceptionId}</p>
+                    <p className="text-xs text-[#B45309] dark:text-[#FCD34D]">Exported under approved exception {x.approvedExceptionId}</p>
                   )}
                 </div>
               ))}
@@ -2042,13 +2042,13 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                     {entry.approvalStatus}
                   </Badge>
                 </div>
-                <p className="text-[11px] text-[#334155] dark:text-[#CBD5E1]">{entry.approvedAnswer}</p>
-                <p className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">
+                <p className="text-xs text-[#334155] dark:text-[#CBD5E1]">{entry.approvedAnswer}</p>
+                <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                   v{entry.version} · approved by {entry.approvedBy} · review due {formatDateTime(entry.reviewDueAt)} · scope{' '}
                   {entry.organizationalScope.join(', ') || '—'}
                 </p>
                 {entry.knownLimitations.length > 0 && (
-                  <p className="text-[10px] text-[#B45309] dark:text-[#FCD34D]">Limitations: {entry.knownLimitations.join('; ')}</p>
+                  <p className="text-xs text-[#B45309] dark:text-[#FCD34D]">Limitations: {entry.knownLimitations.join('; ')}</p>
                 )}
               </div>
             ))}
@@ -2076,13 +2076,13 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                       {d.status.replace(/_/g, ' ')}
                     </Badge>
                   </div>
-                  <p className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">
+                  <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                     {d.category.replace(/_/g, ' ')} · v{d.version}
                     {d.authorizedBy ? ` · authorized by ${d.authorizedBy} (${d.authorizedByRole})` : ' · awaiting authorized disclosure approval'}
                   </p>
-                  <p className="text-[11px] text-[#334155] dark:text-[#CBD5E1] line-clamp-3">{d.publicContent}</p>
+                  <p className="text-xs text-[#334155] dark:text-[#CBD5E1] line-clamp-3">{d.publicContent}</p>
                   {d.internalSourceIds.length > 0 && (
-                    <p className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">
+                    <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                       Derived from {d.internalSourceIds.length} internal source(s); internal records are not exposed.
                     </p>
                   )}
@@ -2236,16 +2236,16 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                       <Badge size="sm" status="info">
                         {item.monitoringMode.replace(/_/g, ' ')}
                       </Badge>
-                      <span className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">
+                      <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                         {item.triggerKind.replace(/_/g, ' ')} on {item.triggerSourceKind}{' '}
                         {item.triggerSourceId}
                       </span>
                     </div>
-                    <p className="text-[11px] text-[#334155] dark:text-[#CBD5E1]">{item.reason}</p>
-                    <p className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">
+                    <p className="text-xs text-[#334155] dark:text-[#CBD5E1]">{item.reason}</p>
+                    <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                       What changed: {item.whatChanged.join(' · ') || '—'}
                     </p>
-                    <p className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">
+                    <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                       Reviewer role {item.requiredReviewerRole} · source observed {formatDateTime(item.sourceObservedAt)} · collected{' '}
                       {formatDateTime(item.collectedAt)} · evaluated {formatDateTime(item.evaluatedAt)} · last verified{' '}
                       {formatDateTime(item.lastVerifiedAt)} ·{' '}
@@ -2325,7 +2325,7 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                     Reconcile observed state
                   </Button>
                 </div>
-                <p className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">
+                <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                   A rejected change is recorded as REJECTED and changes nothing. Repeat signals for the same unresolved
                   condition open one revalidation and suppress the repeat notification.
                 </p>
@@ -2346,7 +2346,7 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                 {!assuranceMetricsView ? (
                   <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">Metrics have not been loaded.</p>
                 ) : (
-                  <div className="grid grid-cols-2 gap-2 text-[11px] text-[#334155] dark:text-[#CBD5E1]">
+                  <div className="grid grid-cols-2 gap-2 text-xs text-[#334155] dark:text-[#CBD5E1]">
                     <span>Changes received: {assuranceMetricsView.sourceChanges.received}</span>
                     <span>Processed: {assuranceMetricsView.sourceChanges.processed}</span>
                     <span>No dependents: {assuranceMetricsView.sourceChanges.noDependents}</span>
@@ -2404,15 +2404,15 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                       >
                         {dep.status.replace(/_/g, ' ')}
                       </Badge>
-                      <span className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">
+                      <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                         answer status at link: {dep.answerStatusAtLink.replace(/_/g, ' ')} · v{dep.version}
                       </span>
                     </div>
-                    <p className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">
+                    <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                       controls: {dep.controlCodes.join(', ') || '—'} · tests: {dep.controlTestIds.join(', ') || '—'} · evidence:{' '}
                       {dep.evidenceReferenceIds.join(', ') || '—'} · policies: {dep.policyIds.join(', ') || '—'}
                     </p>
-                    <p className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">
+                    <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                       last observed source state {dep.lastKnownSourceState} · source observed{' '}
                       {formatDateTime(dep.sourceObservedAt)} · collected {formatDateTime(dep.collectedAt)} · last verified{' '}
                       {formatDateTime(dep.lastVerifiedAt)}
@@ -2453,18 +2453,18 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                       >
                         {c.status.replace(/_/g, ' ')}
                       </Badge>
-                      <span className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">
+                      <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                         {c.monitoringMode.replace(/_/g, ' ')} · {c.sourceKind} {c.sourceId}
                       </span>
                     </div>
-                    <p className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">
+                    <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                       observed {formatDateTime(c.sourceObservedAt)} · received {formatDateTime(c.receivedAt)} · attempts{' '}
                       {c.attempts}/{c.maxAttempts} · duplicates {c.duplicateAttempts} · impacted answers{' '}
                       {c.impactedDependencyIds.length}
                       {c.processingLatencyMs !== undefined ? ` · latency ${c.processingLatencyMs} ms` : ''}
                     </p>
                     {c.lastError && (
-                      <p className="text-[10px] text-[#B45309] dark:text-[#FCD34D]">
+                      <p className="text-xs text-[#B45309] dark:text-[#FCD34D]">
                         Recorded error ({c.status}): {c.lastError}
                       </p>
                     )}
@@ -2502,7 +2502,7 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
             }}
             className="block w-full text-xs text-[#334155] dark:text-[#CBD5E1]"
           />
-          <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+          <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
             Large questionnaires are processed in bounded batches; the extraction summary reports ambiguous structures and
             every question flagged for human correction instead of silently dropping it.
           </p>
@@ -2536,10 +2536,10 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
             </div>
 
             <div>
-              <p className="text-[11px] font-semibold text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wide">Column mappings</p>
+              <p className="text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wide">Column mappings</p>
               <div className="mt-1 space-y-1">
                 {workspace.questionnaire.extractionSummary.columnMappings.map(m => (
-                  <div key={`${m.worksheet}-${m.questionColumn}`} className="text-[11px] border border-[#E2E8F0] dark:border-[#273449] rounded-lg px-2.5 py-1.5">
+                  <div key={`${m.worksheet}-${m.questionColumn}`} className="text-xs border border-[#E2E8F0] dark:border-[#273449] rounded-lg px-2.5 py-1.5">
                     <span className="font-semibold">{m.worksheet}</span> · question column {m.questionColumn} · response column{' '}
                     {m.responseColumn || '— (unmapped)'} · header row {m.headerRow} · confidence{' '}
                     {m.humanConfirmed ? 'human-confirmed (reviewer override)' : `${m.confidence} (heuristic 0–1)`}
@@ -2552,12 +2552,12 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
             </div>
 
             {workspace.questionnaire.extractionSummary.worksheetsPreservedUnmodified.length > 0 && (
-              <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+              <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                 Preserved unmodified: {workspace.questionnaire.extractionSummary.worksheetsPreservedUnmodified.join(', ')}
               </p>
             )}
             {workspace.questionnaire.extractionSummary.ambiguousStructures.length > 0 && (
-              <div className="rounded-lg border border-[#FDE68A] dark:border-[#92400E] bg-[#FFFBEB] dark:bg-[#422006] px-3 py-2 text-[11px] text-[#B45309] dark:text-[#FCD34D]">
+              <div className="rounded-lg border border-[#FDE68A] dark:border-[#92400E] bg-[#FFFBEB] dark:bg-[#422006] px-3 py-2 text-xs text-[#B45309] dark:text-[#FCD34D]">
                 <p className="font-semibold">Ambiguous structures</p>
                 <ul className="list-disc pl-4 mt-1">
                   {workspace.questionnaire.extractionSummary.ambiguousStructures.map((a, i) => (
@@ -2567,7 +2567,7 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
               </div>
             )}
             {workspace.questionnaire.extractionSummary.unreadableRegions.length > 0 && (
-              <div className="rounded-lg border border-[#FECACA] dark:border-[#991B1B] bg-[#FEF2F2] dark:bg-[#450A0A] px-3 py-2 text-[11px] text-[#B91C1C] dark:text-[#FCA5A5]">
+              <div className="rounded-lg border border-[#FECACA] dark:border-[#991B1B] bg-[#FEF2F2] dark:bg-[#450A0A] px-3 py-2 text-xs text-[#B91C1C] dark:text-[#FCA5A5]">
                 <p className="font-semibold">Unreadable regions</p>
                 <ul className="list-disc pl-4 mt-1">
                   {workspace.questionnaire.extractionSummary.unreadableRegions.map((a, i) => (
@@ -2576,7 +2576,7 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                 </ul>
               </div>
             )}
-            <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+            <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
               {workspace.questionnaire.extractionSummary.accuracyDisclaimer}
             </p>
           </div>
@@ -2609,7 +2609,7 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
             the actor in the audit history. The uploaded original file is never modified.
           </p>
           <div className="space-y-2">
-            <label className="block text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+            <label className="block text-xs text-[#64748B] dark:text-[#94A3B8]">
               Worksheet
               <select
                 value={mappingDraft.worksheet}
@@ -2633,7 +2633,7 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                 ))}
               </select>
             </label>
-            <label className="block text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+            <label className="block text-xs text-[#64748B] dark:text-[#94A3B8]">
               Question column
               <input
                 value={mappingDraft.questionColumn}
@@ -2641,7 +2641,7 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                 className="mt-1 w-full h-9 rounded-lg border border-[#E2E8F0] dark:border-[#273449] bg-transparent px-3 text-xs text-[#0F172A] dark:text-[#E2E8F0]"
               />
             </label>
-            <label className="block text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+            <label className="block text-xs text-[#64748B] dark:text-[#94A3B8]">
               Response column (leave blank to unmap)
               <input
                 value={mappingDraft.responseColumn}
@@ -2649,7 +2649,7 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
                 className="mt-1 w-full h-9 rounded-lg border border-[#E2E8F0] dark:border-[#273449] bg-transparent px-3 text-xs text-[#0F172A] dark:text-[#E2E8F0]"
               />
             </label>
-            <label className="block text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+            <label className="block text-xs text-[#64748B] dark:text-[#94A3B8]">
               Header row
               <input
                 type="number"
@@ -2692,11 +2692,11 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
             </div>
             <ul className="space-y-1 max-h-72 overflow-y-auto">
               {preflight.findings.map((f, i) => (
-                <li key={i} className="text-[11px] border border-[#E2E8F0] dark:border-[#273449] rounded-lg px-2.5 py-1.5">
+                <li key={i} className="text-xs border border-[#E2E8F0] dark:border-[#273449] rounded-lg px-2.5 py-1.5">
                   <Badge size="sm" status={f.severity === 'BLOCKING' ? 'non-compliant' : f.severity === 'WARNING' ? 'medium' : 'info'}>
                     {f.severity}
                   </Badge>{' '}
-                  <span className="font-mono text-[10px]">{f.code}</span>
+                  <span className="font-mono text-xs">{f.code}</span>
                   <p className="text-[#334155] dark:text-[#CBD5E1]">{f.detail}</p>
                 </li>
               ))}
@@ -2736,11 +2736,11 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
             cells are populated. Questions without an approved answer remain visible in the file and are reported in the export
             receipt.
           </p>
-          <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+          <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
             If the preflight raises blocking findings, exporting requires an approved exception record. Enter the exception
             reference and justification — the server validates it and the exception is recorded in the audit history.
           </p>
-          <label className="block text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+          <label className="block text-xs text-[#64748B] dark:text-[#94A3B8]">
             Approved exception reference (optional)
             <input
               value={exportException.exceptionId}
@@ -2749,7 +2749,7 @@ export const SecurityQuestionnaireWorkspace: React.FC = () => {
               className="mt-1 w-full h-9 rounded-lg border border-[#E2E8F0] dark:border-[#273449] bg-transparent px-3 text-xs text-[#0F172A] dark:text-[#E2E8F0]"
             />
           </label>
-          <label className="block text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+          <label className="block text-xs text-[#64748B] dark:text-[#94A3B8]">
             Exception justification (optional)
             <textarea
               value={exportException.reason}

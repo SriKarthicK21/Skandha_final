@@ -485,7 +485,7 @@ Audit Status: Verified by Skanda Enterprise Automated GRC Engine.
                 <strong className="text-xs font-bold uppercase tracking-wider text-white">
                   Auditor Opinion: {auditOpinion.title}
                 </strong>
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-900/60 border border-current">
+                <span className="px-2 py-0.5 rounded text-xs font-bold bg-slate-900/60 border border-current">
                   {auditOpinion.badge}
                 </span>
               </div>
@@ -531,7 +531,7 @@ Audit Status: Verified by Skanda Enterprise Automated GRC Engine.
               style={{ width: `${summary.overallReadinessScore}%` }}
             />
           </div>
-          <div className="flex justify-between text-[11px] text-slate-400 mt-2.5 pt-2 border-t border-slate-800/80">
+          <div className="flex justify-between text-xs text-slate-400 mt-2.5 pt-2 border-t border-slate-800/80">
             <span>Notice 655: <strong className="text-slate-200 font-mono">{summary.cyberHygieneNotice655Readiness}%</strong></span>
             <span>Notice 644: <strong className="text-slate-200 font-mono">{summary.criticalSystemsReadiness}%</strong></span>
           </div>
@@ -554,11 +554,11 @@ Audit Status: Verified by Skanda Enterprise Automated GRC Engine.
             <span className="text-3xl font-bold text-rose-400 font-mono">{highRiskTotal}</span>
             <span className="text-xs text-slate-400">of {enrichedGaps.length} controls</span>
           </div>
-          <div className="flex items-center gap-1.5 mt-3 text-[11px] text-rose-300 font-medium">
+          <div className="flex items-center gap-1.5 mt-3 text-xs text-rose-300 font-medium">
             <AlertOctagon className="w-3.5 h-3.5 text-rose-400 shrink-0" />
             <span>Click to filter High Risk only</span>
           </div>
-          <div className="flex justify-between text-[11px] text-slate-400 mt-2 pt-2 border-t border-slate-800/80">
+          <div className="flex justify-between text-xs text-slate-400 mt-2 pt-2 border-t border-slate-800/80">
             <span>Critical Weight: 3.0x</span>
             <span>Statutory Priority</span>
           </div>
@@ -581,10 +581,10 @@ Audit Status: Verified by Skanda Enterprise Automated GRC Engine.
             <span className="text-3xl font-bold text-amber-400 font-mono">{openFindingsTotal}</span>
             <span className="text-xs text-rose-400 font-semibold font-mono">({majorFindingsTotal} Major NC)</span>
           </div>
-          <div className="flex items-center gap-1.5 mt-3 text-[11px] text-slate-400">
+          <div className="flex items-center gap-1.5 mt-3 text-xs text-slate-400">
             <span>Correlated directly with TRM clauses</span>
           </div>
-          <div className="flex justify-between text-[11px] text-slate-400 mt-2 pt-2 border-t border-slate-800/80">
+          <div className="flex justify-between text-xs text-slate-400 mt-2 pt-2 border-t border-slate-800/80">
             <span>Minor NCs: <strong className="text-slate-200 font-mono">{openFindingsTotal - majorFindingsTotal}</strong></span>
             <span>CAPA Plans Active</span>
           </div>
@@ -613,7 +613,7 @@ Audit Status: Verified by Skanda Enterprise Automated GRC Engine.
               style={{ width: `${summary.evidenceCoverageRate}%` }}
             />
           </div>
-          <div className="flex justify-between text-[11px] text-slate-400 mt-2.5 pt-2 border-t border-slate-800/80">
+          <div className="flex justify-between text-xs text-slate-400 mt-2.5 pt-2 border-t border-slate-800/80">
             <span>Evidence Gaps: <strong className="text-amber-400 font-mono">{evidenceGapsTotal} reqs</strong></span>
             <span className="text-slate-400">SHA-256 Validated</span>
           </div>
@@ -668,11 +668,11 @@ Audit Status: Verified by Skanda Enterprise Automated GRC Engine.
                 }`}
               >
                 <div className="flex items-center justify-between mb-1.5">
-                  <span className="text-[11px] font-bold font-mono text-slate-300">
+                  <span className="text-xs font-bold font-mono text-slate-300">
                     Sec {dom.domainNumber}
                   </span>
                   {domainInfo.highRiskCount > 0 ? (
-                    <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">
+                    <span className="px-1.5 py-0.5 rounded text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">
                       {domainInfo.highRiskCount} High
                     </span>
                   ) : (
@@ -684,7 +684,7 @@ Audit Status: Verified by Skanda Enterprise Automated GRC Engine.
                   {dom.name}
                 </div>
 
-                <div className="flex items-center justify-between mt-2 pt-2 border-t border-slate-700/40 text-[11px]">
+                <div className="flex items-center justify-between mt-2 pt-2 border-t border-slate-700/40 text-xs">
                   <span className="text-slate-400">Score:</span>
                   <strong className={`font-mono ${
                     domainInfo.score >= 80 ? 'text-emerald-400' : domainInfo.score >= 65 ? 'text-amber-400' : 'text-rose-400'
@@ -694,7 +694,7 @@ Audit Status: Verified by Skanda Enterprise Automated GRC Engine.
                 </div>
 
                 {domainInfo.openFindings > 0 && (
-                  <div className="text-[10px] text-amber-300/90 mt-1 font-medium flex items-center gap-1">
+                  <div className="text-xs text-amber-300/90 mt-1 font-medium flex items-center gap-1">
                     <AlertTriangle className="w-3 h-3 text-amber-400 shrink-0" />
                     <span>{domainInfo.openFindings} Non-Conformities</span>
                   </div>
@@ -799,7 +799,7 @@ Audit Status: Verified by Skanda Enterprise Automated GRC Engine.
               <button
                 key={m.key}
                 onClick={() => setStatutoryFilter(m.key)}
-                className={`px-2 py-0.5 rounded text-[11px] transition-colors ${
+                className={`px-2 py-0.5 rounded text-xs transition-colors ${
                   statutoryFilter === m.key
                     ? 'bg-rose-500/20 text-rose-300 border border-rose-500/50 font-semibold'
                     : 'bg-slate-800/60 text-slate-400 hover:text-slate-200 border border-slate-800'
@@ -900,29 +900,29 @@ Audit Status: Verified by Skanda Enterprise Automated GRC Engine.
                           </span>
 
                           {/* Domain */}
-                          <span className="text-[11px] text-slate-400 font-mono">
+                          <span className="text-xs text-slate-400 font-mono">
                             Domain {item.domainNumber} ({item.domainName})
                           </span>
 
                           {/* Statutory Mandate Badge */}
                           {item.statutoryMandateType === 'NOTICE_655_CYBER_HYGIENE' && (
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                            <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
                               MAS Notice 655 (Cyber Hygiene)
                             </span>
                           )}
                           {item.statutoryMandateType === 'NOTICE_644_CRITICAL_SYSTEMS' && (
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                            <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
                               MAS Notice 644 (Critical Systems)
                             </span>
                           )}
                           {item.statutoryMandateType === 'OUTSOURCING_MANDATE' && (
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                            <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30">
                               Outsourcing Guidelines
                             </span>
                           )}
 
                           {/* Risk Tier Badge */}
-                          <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${
+                          <span className={`px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider ${
                             item.riskTier === 'HIGH_RISK'
                               ? 'bg-rose-500/20 text-rose-400 border border-rose-500/40'
                               : item.riskTier === 'MEDIUM_RISK'
@@ -942,7 +942,7 @@ Audit Status: Verified by Skanda Enterprise Automated GRC Engine.
                         </p>
 
                         {/* Badges / Cross-Reference tags */}
-                        <div className="flex flex-wrap items-center gap-3 mt-2 text-[11px]">
+                        <div className="flex flex-wrap items-center gap-3 mt-2 text-xs">
                           {hasMajorNC ? (
                             <span className="inline-flex items-center gap-1 font-semibold text-rose-400">
                               <AlertOctagon className="w-3.5 h-3.5 text-rose-400" />
@@ -977,7 +977,7 @@ Audit Status: Verified by Skanda Enterprise Automated GRC Engine.
                           {item.isoMappings.length > 0 && (
                             <>
                               <span className="text-slate-600">&bull;</span>
-                              <span className="text-slate-400 font-mono text-[10px]">
+                              <span className="text-slate-400 font-mono text-xs">
                                 ISO 27001: {item.isoMappings.slice(0, 3).join(', ')}
                               </span>
                             </>
@@ -995,7 +995,7 @@ Audit Status: Verified by Skanda Enterprise Automated GRC Engine.
                           }`}>
                             {item.readinessScore}%
                           </span>
-                          <span className="text-[10px] text-slate-400">Readiness</span>
+                          <span className="text-xs text-slate-400">Readiness</span>
                         </div>
                         <div className="w-24 bg-slate-800 rounded-full h-1.5 mt-1 overflow-hidden">
                           <div
@@ -1051,7 +1051,7 @@ Audit Status: Verified by Skanda Enterprise Automated GRC Engine.
                                   if (onNavigateToModule) onNavigateToModule('remediation_capa');
                                   else setActiveModule('remediation_capa');
                                 }}
-                                className="text-[11px] font-semibold text-rose-400 hover:text-rose-300 flex items-center gap-1"
+                                className="text-xs font-semibold text-rose-400 hover:text-rose-300 flex items-center gap-1"
                               >
                                 CAPA Desk <ArrowUpRight className="w-3 h-3" />
                               </button>
@@ -1070,10 +1070,10 @@ Audit Status: Verified by Skanda Enterprise Automated GRC Engine.
                                     className="p-3 rounded-lg bg-slate-800/80 border border-slate-700/80 text-xs space-y-1.5"
                                   >
                                     <div className="flex items-center justify-between gap-2">
-                                      <span className="font-mono text-[11px] font-bold text-rose-400">
+                                      <span className="font-mono text-xs font-bold text-rose-400">
                                         {f.findingCode}
                                       </span>
-                                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                                      <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                                         f.severity === 'Major Non-Conformity'
                                           ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
                                           : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
@@ -1085,12 +1085,12 @@ Audit Status: Verified by Skanda Enterprise Automated GRC Engine.
                                     <strong className="text-white block">
                                       {f.title}
                                     </strong>
-                                    <p className="text-[11px] text-slate-400 line-clamp-2">
+                                    <p className="text-xs text-slate-400 line-clamp-2">
                                       {f.description}
                                     </p>
 
                                     {f.capaPlan && (
-                                      <div className="mt-2 pt-2 border-t border-slate-700/60 text-[11px] flex items-center justify-between text-slate-300">
+                                      <div className="mt-2 pt-2 border-t border-slate-700/60 text-xs flex items-center justify-between text-slate-300">
                                         <span>Owner: <strong className="text-slate-200">{f.capaPlan.owner || 'Unassigned'}</strong></span>
                                         <span className="text-amber-400 font-mono">Target: {f.capaPlan.targetDate || 'Pending'}</span>
                                       </div>
@@ -1117,7 +1117,7 @@ Audit Status: Verified by Skanda Enterprise Automated GRC Engine.
                                   if (onNavigateToModule) onNavigateToModule('risk_map');
                                   else setActiveModule('risk_map');
                                 }}
-                                className="text-[11px] font-semibold text-orange-400 hover:text-orange-300 flex items-center gap-1"
+                                className="text-xs font-semibold text-orange-400 hover:text-orange-300 flex items-center gap-1"
                               >
                                 Risk Heatmap <ArrowUpRight className="w-3 h-3" />
                               </button>
@@ -1136,10 +1136,10 @@ Audit Status: Verified by Skanda Enterprise Automated GRC Engine.
                                     className="p-3 rounded-lg bg-slate-800/80 border border-slate-700/80 text-xs space-y-1.5"
                                   >
                                     <div className="flex items-center justify-between gap-2">
-                                      <span className="font-mono text-[11px] font-bold text-orange-400">
+                                      <span className="font-mono text-xs font-bold text-orange-400">
                                         {r.riskCode}
                                       </span>
-                                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                                      <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                                         (r.residualScore || 0) >= 15
                                           ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
                                           : (r.residualScore || 0) >= 8
@@ -1153,11 +1153,11 @@ Audit Status: Verified by Skanda Enterprise Automated GRC Engine.
                                     <strong className="text-white block truncate">
                                       {r.title}
                                     </strong>
-                                    <p className="text-[11px] text-slate-400 line-clamp-2">
+                                    <p className="text-xs text-slate-400 line-clamp-2">
                                       {r.threatDescription}
                                     </p>
 
-                                    <div className="mt-2 pt-2 border-t border-slate-700/60 text-[11px] flex items-center justify-between text-slate-300">
+                                    <div className="mt-2 pt-2 border-t border-slate-700/60 text-xs flex items-center justify-between text-slate-300">
                                       <span className="truncate pr-2">Mitigation: <strong className="text-slate-200">{r.mitigationControl || 'Standard Controls'}</strong></span>
                                       <span className="text-slate-400 shrink-0">{r.category}</span>
                                     </div>
@@ -1183,7 +1183,7 @@ Audit Status: Verified by Skanda Enterprise Automated GRC Engine.
                                   if (onNavigateToModule) onNavigateToModule('evidence_centre');
                                   else setActiveModule('evidence_centre');
                                 }}
-                                className="text-[11px] font-semibold text-emerald-400 hover:text-emerald-300 flex items-center gap-1"
+                                className="text-xs font-semibold text-emerald-400 hover:text-emerald-300 flex items-center gap-1"
                               >
                                 Open Vault <ArrowUpRight className="w-3 h-3" />
                               </button>
@@ -1208,7 +1208,7 @@ Audit Status: Verified by Skanda Enterprise Automated GRC Engine.
                                           {e.title}
                                         </strong>
                                       </div>
-                                      <div className="flex items-center gap-2 text-[10px] text-slate-400 font-mono">
+                                      <div className="flex items-center gap-2 text-xs text-slate-400 font-mono">
                                         <span>{e.fileName}</span>
                                         {e.sha256Hash && (
                                           <span title={e.sha256Hash} className="text-slate-500">
@@ -1219,7 +1219,7 @@ Audit Status: Verified by Skanda Enterprise Automated GRC Engine.
                                     </div>
 
                                     <div className="shrink-0 text-right">
-                                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                                      <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                                         e.status === 'Verified' || e.verificationState === 'Verified'
                                           ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
                                           : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
@@ -1280,11 +1280,11 @@ Audit Status: Verified by Skanda Enterprise Automated GRC Engine.
                     <strong className="text-sm font-bold text-white block">
                       MONETARY AUTHORITY OF SINGAPORE (MAS)
                     </strong>
-                    <span className="text-[11px] text-slate-400">
+                    <span className="text-xs text-slate-400">
                       Technology Risk Supervision Department &bull; 10 Shenton Way, MAS Building, Singapore 079117
                     </span>
                   </div>
-                  <div className="text-right font-mono text-[11px] text-slate-400">
+                  <div className="text-right font-mono text-xs text-slate-400">
                     <div>Date: {new Date().toLocaleDateString('en-GB')}</div>
                     <div>Form: MAS-TRM-APP-01</div>
                   </div>
@@ -1339,11 +1339,11 @@ Audit Status: Verified by Skanda Enterprise Automated GRC Engine.
                 <div className="divide-y divide-slate-800">
                   {enrichedGaps.filter(i => i.riskTier === 'HIGH_RISK').slice(0, 10).map(g => (
                     <div key={g.requirementCode} className="p-3 space-y-1">
-                      <div className="flex justify-between font-mono text-[11px]">
+                      <div className="flex justify-between font-mono text-xs">
                         <strong className="text-rose-400">{g.requirementCode}: {g.title}</strong>
                         <span className="text-slate-400">Score: {g.readinessScore}%</span>
                       </div>
-                      <p className="text-[11px] text-slate-400">{g.auditorRecommendation}</p>
+                      <p className="text-xs text-slate-400">{g.auditorRecommendation}</p>
                     </div>
                   ))}
                 </div>
@@ -1363,7 +1363,7 @@ Audit Status: Verified by Skanda Enterprise Automated GRC Engine.
                     Confirm Executive Officer & Chief Risk Officer Sign-off Attestation
                   </label>
                 </div>
-                <p className="text-[11px] text-slate-400 pl-6 leading-relaxed">
+                <p className="text-xs text-slate-400 pl-6 leading-relaxed">
                   I hereby confirm on behalf of the Board and Senior Management that this compliance gap summary reflects
                   the genuine operating status of the institution's technology risk controls, with all major non-conformities
                   escalated to the Board Technology Committee.

@@ -925,7 +925,7 @@ export const LiveMeetingTranscriptView: React.FC<LiveMeetingTranscriptViewProps>
             <FileDown className="w-3.5 h-3.5 text-emerald-100" />
             <span className="hidden sm:inline">Export Meeting Report</span>
             <span className="sm:hidden">Report</span>
-            <span className="text-[10px] font-mono px-1 py-0.2 rounded bg-white/20 text-white font-bold">PDF</span>
+            <span className="text-xs font-mono px-1 py-0.2 rounded bg-white/20 text-white font-bold">PDF</span>
           </button>
 
           {/* Sidebar Expand / Collapse Toggle Button */}
@@ -1061,7 +1061,7 @@ export const LiveMeetingTranscriptView: React.FC<LiveMeetingTranscriptViewProps>
               {!isSentimentOverlayActive && (
                 <button
                   onClick={() => setIsSentimentOverlayActive(true)}
-                  className="ml-2 text-[11px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-emerald-800/40 flex items-center gap-1 cursor-pointer"
+                  className="ml-2 text-xs px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-emerald-800/40 flex items-center gap-1 cursor-pointer"
                   title="Show Auditor Sentiment Analysis Overlay"
                 >
                   <Activity className="w-3 h-3" />
@@ -1138,7 +1138,7 @@ export const LiveMeetingTranscriptView: React.FC<LiveMeetingTranscriptViewProps>
                     {isSpeakerSwitch && segment.speakerLabel && (
                       <div className="flex items-center gap-3 py-1.5 px-2">
                         <div className="h-px flex-1 bg-gradient-to-r from-transparent via-slate-800 to-slate-800" />
-                        <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-[10px] font-mono text-slate-300 shadow-sm">
+                        <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-xs font-mono text-slate-300 shadow-sm">
                           <ArrowRightLeft className="w-3 h-3 text-sky-400" />
                           <span>
                             Speaker Switch → <strong className="text-slate-100">{segment.speakerLabel.speakerName}</strong>{' '}
@@ -1216,7 +1216,7 @@ export const LiveMeetingTranscriptView: React.FC<LiveMeetingTranscriptViewProps>
                                 {segment.speaker}
                               </span>
                               <span
-                                className={`text-[10px] px-2 py-0.5 rounded-full border font-medium ${
+                                className={`text-xs px-2 py-0.5 rounded-full border font-medium ${
                                   isAuditor
                                     ? 'bg-indigo-950/60 text-indigo-400 border-indigo-800/50'
                                     : 'bg-emerald-950/60 text-emerald-400 border-emerald-800/50'
@@ -1230,7 +1230,7 @@ export const LiveMeetingTranscriptView: React.FC<LiveMeetingTranscriptViewProps>
                           {/* Sentiment Posture Badge */}
                           {isSentimentOverlayActive && sentiment && (
                           <div
-                            className={`flex items-center gap-1.5 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border transition-all ${
+                            className={`flex items-center gap-1.5 text-xs font-mono font-bold px-2 py-0.5 rounded-full border transition-all ${
                               isPositive
                                 ? 'bg-emerald-950/90 text-emerald-300 border-emerald-500/70 shadow-sm'
                                 : isRisk
@@ -1253,7 +1253,7 @@ export const LiveMeetingTranscriptView: React.FC<LiveMeetingTranscriptViewProps>
                               <Info className="w-3 h-3 text-slate-400" />
                             )}
                             <span>{sentiment.toneLabel}</span>
-                            <span className="text-[9px] opacity-80 font-mono">
+                            <span className="text-xs opacity-80 font-mono">
                               ({sentiment.score > 0 ? `+${sentiment.score}` : sentiment.score})
                             </span>
                           </div>
@@ -1272,7 +1272,7 @@ export const LiveMeetingTranscriptView: React.FC<LiveMeetingTranscriptViewProps>
                               handleJumpAndPlaySegment(segment);
                             }
                           }}
-                          className={`flex items-center gap-1.5 text-[11px] font-mono px-2 py-0.5 rounded border transition-all cursor-pointer ${
+                          className={`flex items-center gap-1.5 text-xs font-mono px-2 py-0.5 rounded border transition-all cursor-pointer ${
                             isAudioPlayingThis
                               ? 'bg-rose-600 text-white border-rose-500 font-bold shadow-md ring-2 ring-rose-400/50'
                               : isAudioActive
@@ -1337,7 +1337,7 @@ export const LiveMeetingTranscriptView: React.FC<LiveMeetingTranscriptViewProps>
                             <AlertCircle className="w-3.5 h-3.5 text-amber-400 mt-0.5 shrink-0" />
                           )}
                           <div>
-                            <p className="text-[11px] leading-snug">
+                            <p className="text-xs leading-snug">
                               <strong className="font-semibold mr-1.5">
                                 {isRisk ? 'Risk Indicator:' : isPositive ? 'Control Verification:' : 'Audit Note:'}
                               </strong>
@@ -1345,13 +1345,13 @@ export const LiveMeetingTranscriptView: React.FC<LiveMeetingTranscriptViewProps>
                             </p>
                             {sentiment.triggerKeywords && sentiment.triggerKeywords.length > 0 && (
                               <div className="flex flex-wrap items-center gap-1 mt-1">
-                                <span className="text-[9px] uppercase font-mono tracking-wider opacity-60">
+                                <span className="text-xs uppercase font-mono tracking-wider opacity-60">
                                   Triggers:
                                 </span>
                                 {sentiment.triggerKeywords.map((kw, kwIdx) => (
                                   <span
                                     key={kwIdx}
-                                    className="px-1.5 py-0.2 rounded text-[10px] font-mono border border-current opacity-85 bg-slate-950/40"
+                                    className="px-1.5 py-0.2 rounded text-xs font-mono border border-current opacity-85 bg-slate-950/40"
                                   >
                                     {kw}
                                   </span>
@@ -1360,7 +1360,7 @@ export const LiveMeetingTranscriptView: React.FC<LiveMeetingTranscriptViewProps>
                             )}
                           </div>
                         </div>
-                        <div className="flex items-center gap-1.5 text-[10px] font-mono opacity-80 shrink-0">
+                        <div className="flex items-center gap-1.5 text-xs font-mono opacity-80 shrink-0">
                           <span>Confidence: {Math.round((sentiment.confidence || 0.9) * 100)}%</span>
                         </div>
                       </div>
@@ -1369,7 +1369,7 @@ export const LiveMeetingTranscriptView: React.FC<LiveMeetingTranscriptViewProps>
                     {/* Mentioned Entities Chips in Segment Footer */}
                     {segmentEntities.length > 0 && (
                       <div className="mt-3 pl-8 flex flex-wrap items-center gap-1.5">
-                        <span className="text-[10px] uppercase font-semibold text-slate-500 tracking-wider flex items-center gap-1 mr-1">
+                        <span className="text-xs uppercase font-semibold text-slate-500 tracking-wider flex items-center gap-1 mr-1">
                           <Tag className="w-3 h-3 text-sky-400" />
                           Extracted:
                         </span>
@@ -1394,7 +1394,7 @@ export const LiveMeetingTranscriptView: React.FC<LiveMeetingTranscriptViewProps>
                               {getEntityTypeIcon(ent.type)}
                               <span>{ent.name}</span>
                               {ent.riskSeverity && (
-                                <span className="text-[10px] font-mono font-bold px-1 rounded bg-rose-950 text-rose-300">
+                                <span className="text-xs font-mono font-bold px-1 rounded bg-rose-950 text-rose-300">
                                   {ent.riskSeverity}
                                 </span>
                               )}
@@ -1500,7 +1500,7 @@ export const LiveMeetingTranscriptView: React.FC<LiveMeetingTranscriptViewProps>
                     title={`${entityCounts.Application} Applications`}
                   >
                     <Cpu className="w-4 h-4 text-sky-400" />
-                    <span className="text-[10px] font-bold text-sky-400 mt-0.5">
+                    <span className="text-xs font-bold text-sky-400 mt-0.5">
                       {entityCounts.Application}
                     </span>
                   </div>
@@ -1514,7 +1514,7 @@ export const LiveMeetingTranscriptView: React.FC<LiveMeetingTranscriptViewProps>
                     title={`${entityCounts.Asset} Assets`}
                   >
                     <Server className="w-4 h-4 text-emerald-400" />
-                    <span className="text-[10px] font-bold text-emerald-400 mt-0.5">
+                    <span className="text-xs font-bold text-emerald-400 mt-0.5">
                       {entityCounts.Asset}
                     </span>
                   </div>
@@ -1528,7 +1528,7 @@ export const LiveMeetingTranscriptView: React.FC<LiveMeetingTranscriptViewProps>
                     title={`${entityCounts.Risk} Risks`}
                   >
                     <ShieldAlert className="w-4 h-4 text-rose-400" />
-                    <span className="text-[10px] font-bold text-rose-400 mt-0.5">
+                    <span className="text-xs font-bold text-rose-400 mt-0.5">
                       {entityCounts.Risk}
                     </span>
                   </div>
@@ -1542,7 +1542,7 @@ export const LiveMeetingTranscriptView: React.FC<LiveMeetingTranscriptViewProps>
                     title={`${entityCounts.Control} Controls`}
                   >
                     <Check className="w-4 h-4 text-purple-400" />
-                    <span className="text-[10px] font-bold text-purple-400 mt-0.5">
+                    <span className="text-xs font-bold text-purple-400 mt-0.5">
                       {entityCounts.Control}
                     </span>
                   </div>
@@ -1567,11 +1567,11 @@ export const LiveMeetingTranscriptView: React.FC<LiveMeetingTranscriptViewProps>
                       <h3 className="text-xs font-bold text-slate-100 uppercase tracking-wider">
                         Identified Entities
                       </h3>
-                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/60 font-bold">
+                      <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/60 font-bold">
                         {entities.length}
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-400">
+                    <p className="text-xs text-slate-400">
                       Real-time AI entity discovery & linking
                     </p>
                   </div>
@@ -1617,7 +1617,7 @@ export const LiveMeetingTranscriptView: React.FC<LiveMeetingTranscriptViewProps>
                     <button
                       key={tab}
                       onClick={() => setEntityFilter(tab)}
-                      className={`text-[11px] px-2.5 py-1 rounded-md font-medium flex items-center gap-1.5 transition-all ${
+                      className={`text-xs px-2.5 py-1 rounded-md font-medium flex items-center gap-1.5 transition-all ${
                         isActive
                           ? 'bg-slate-800 text-sky-400 border border-slate-700 shadow-sm'
                           : 'text-slate-400 hover:text-slate-200 hover:bg-slate-950'
@@ -1625,7 +1625,7 @@ export const LiveMeetingTranscriptView: React.FC<LiveMeetingTranscriptViewProps>
                     >
                       <span>{tab === 'All' ? 'All' : `${tab}s`}</span>
                       <span
-                        className={`text-[9px] font-mono px-1 rounded ${
+                        className={`text-xs font-mono px-1 rounded ${
                           isActive
                             ? 'bg-sky-950 text-sky-300 font-bold'
                             : 'bg-slate-800/80 text-slate-400'
@@ -1660,7 +1660,7 @@ export const LiveMeetingTranscriptView: React.FC<LiveMeetingTranscriptViewProps>
                         {/* Entity Header */}
                         <div className="flex items-start justify-between gap-2 mb-1.5">
                           <span
-                            className={`text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full border flex items-center gap-1 ${getEntityTypeBadgeStyle(
+                            className={`text-xs uppercase tracking-wider font-bold px-2 py-0.5 rounded-full border flex items-center gap-1 ${getEntityTypeBadgeStyle(
                               ent.type
                             )}`}
                           >
@@ -1668,7 +1668,7 @@ export const LiveMeetingTranscriptView: React.FC<LiveMeetingTranscriptViewProps>
                             <span>{ent.type}</span>
                           </span>
 
-                          <div className="flex items-center gap-1 text-[10px] text-slate-400 font-mono">
+                          <div className="flex items-center gap-1 text-xs text-slate-400 font-mono">
                             <span>{Math.round(ent.confidence * 100)}% Conf</span>
                             <span>•</span>
                             <span className="text-slate-400">{ent.mentionCount}x</span>
@@ -1681,7 +1681,7 @@ export const LiveMeetingTranscriptView: React.FC<LiveMeetingTranscriptViewProps>
                         </h4>
 
                         {/* Context Snippet */}
-                        <p className="text-[11px] text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                        <p className="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
                           "{ent.contextSnippet}"
                         </p>
 
@@ -1689,13 +1689,13 @@ export const LiveMeetingTranscriptView: React.FC<LiveMeetingTranscriptViewProps>
                         {(ent.associatedControlOrClause || ent.riskSeverity) && (
                           <div className="mt-2 flex flex-wrap items-center gap-1.5">
                             {ent.associatedControlOrClause && (
-                              <span className="text-[10px] px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-indigo-300 font-medium">
+                              <span className="text-xs px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-indigo-300 font-medium">
                                 {ent.associatedControlOrClause}
                               </span>
                             )}
                             {ent.riskSeverity && (
                               <span
-                                className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded ${
+                                className={`text-xs font-mono font-bold px-1.5 py-0.5 rounded ${
                                   ent.riskSeverity === 'CRITICAL'
                                     ? 'bg-rose-950 text-rose-300 border border-rose-800/60'
                                     : ent.riskSeverity === 'HIGH'
@@ -1725,7 +1725,7 @@ export const LiveMeetingTranscriptView: React.FC<LiveMeetingTranscriptViewProps>
                           {ent.type === 'Risk' ? (
                             <button
                               onClick={() => handleUpdateEntityStatus(ent.id, 'Mapped to Risk Register')}
-                              className="text-[10px] px-2 py-1 rounded bg-slate-900 hover:bg-rose-950 text-rose-300 border border-slate-800 hover:border-rose-700/60 transition-colors"
+                              className="text-xs px-2 py-1 rounded bg-slate-900 hover:bg-rose-950 text-rose-300 border border-slate-800 hover:border-rose-700/60 transition-colors"
                               title="Promote directly to GRC Risk Register"
                             >
                               {ent.status === 'Mapped to Risk Register' ? '✓ In Risk DB' : '+ Log Risk'}
@@ -1733,7 +1733,7 @@ export const LiveMeetingTranscriptView: React.FC<LiveMeetingTranscriptViewProps>
                           ) : ent.type === 'Asset' || ent.type === 'Application' ? (
                             <button
                               onClick={() => handleUpdateEntityStatus(ent.id, 'Mapped to Asset Inventory')}
-                              className="text-[10px] px-2 py-1 rounded bg-slate-900 hover:bg-emerald-950 text-emerald-300 border border-slate-800 hover:border-emerald-700/60 transition-colors"
+                              className="text-xs px-2 py-1 rounded bg-slate-900 hover:bg-emerald-950 text-emerald-300 border border-slate-800 hover:border-emerald-700/60 transition-colors"
                               title="Promote to Enterprise CMDB / Asset Inventory"
                             >
                               {ent.status === 'Mapped to Asset Inventory' ? '✓ In Asset DB' : '+ Add Asset'}
@@ -1741,7 +1741,7 @@ export const LiveMeetingTranscriptView: React.FC<LiveMeetingTranscriptViewProps>
                           ) : (
                             <button
                               onClick={() => handleUpdateEntityStatus(ent.id, 'Verified')}
-                              className="text-[10px] px-2 py-1 rounded bg-slate-900 hover:bg-purple-950 text-purple-300 border border-slate-800 hover:border-purple-700/60 transition-colors"
+                              className="text-xs px-2 py-1 rounded bg-slate-900 hover:bg-purple-950 text-purple-300 border border-slate-800 hover:border-purple-700/60 transition-colors"
                             >
                               {ent.status === 'Verified' ? '✓ Verified' : 'Verify'}
                             </button>
@@ -1754,7 +1754,7 @@ export const LiveMeetingTranscriptView: React.FC<LiveMeetingTranscriptViewProps>
               </div>
 
               {/* Sidebar Footer with summary metrics */}
-              <div className="p-3 bg-slate-950 border-t border-slate-800 text-[11px] text-slate-400 flex items-center justify-between">
+              <div className="p-3 bg-slate-950 border-t border-slate-800 text-xs text-slate-400 flex items-center justify-between">
                 <span>Total Entities: <strong className="text-slate-200">{entities.length}</strong></span>
                 <span className="flex items-center gap-1 text-emerald-400 font-medium">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />

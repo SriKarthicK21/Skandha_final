@@ -108,7 +108,7 @@ export const BoardRiskAppetiteDashboard: React.FC = () => {
                 <Award className="w-3.5 h-3.5 text-amber-400" />
                 MAS TRM §3 Board & Senior Management Oversight
               </span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+              <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                 BOARD RISK COMMITTEE (BRC) SUITE
               </span>
             </div>
@@ -157,14 +157,14 @@ export const BoardRiskAppetiteDashboard: React.FC = () => {
           {/* Gauge 1: Notice 644 Downtime */}
           <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
             <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
-              <span className="font-bold uppercase tracking-wider text-[10px]">Notice 644 Downtime Budget</span>
+              <span className="font-bold uppercase tracking-wider text-xs">Notice 644 Downtime Budget</span>
               <Clock className="w-3.5 h-3.5 text-emerald-400" />
             </div>
             <div className="flex items-baseline gap-1.5 mt-1">
               <span className="text-2xl font-bold font-mono text-emerald-400">90.8%</span>
               <span className="text-xs text-slate-400">Budget Remaining</span>
             </div>
-            <p className="text-[10px] text-slate-400 mt-1">
+            <p className="text-xs text-slate-400 mt-1">
               218 of 240 mins available across all 8 Critical Systems
             </p>
           </div>
@@ -172,14 +172,14 @@ export const BoardRiskAppetiteDashboard: React.FC = () => {
           {/* Gauge 2: Notice 655 Cyber Hygiene Posture */}
           <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
             <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
-              <span className="font-bold uppercase tracking-wider text-[10px]">Notice 655 Hygiene Posture</span>
+              <span className="font-bold uppercase tracking-wider text-xs">Notice 655 Hygiene Posture</span>
               <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
             </div>
             <div className="flex items-baseline gap-1.5 mt-1">
               <span className="text-2xl font-bold font-mono text-amber-400">97.4%</span>
               <span className="text-xs text-slate-400">vs 98.0% Target</span>
             </div>
-            <p className="text-[10px] text-amber-400/90 mt-1">
+            <p className="text-xs text-amber-400/90 mt-1">
               Within tolerance (-0.6% delta under patch MTTR acceleration)
             </p>
           </div>
@@ -187,14 +187,14 @@ export const BoardRiskAppetiteDashboard: React.FC = () => {
           {/* Gauge 3: Concentration Risk */}
           <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
             <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
-              <span className="font-bold uppercase tracking-wider text-[10px]">Cloud Concentration</span>
+              <span className="font-bold uppercase tracking-wider text-xs">Cloud Concentration</span>
               <Cloud className="w-3.5 h-3.5 text-sky-400" />
             </div>
             <div className="flex items-baseline gap-1.5 mt-1">
               <span className="text-2xl font-bold font-mono text-sky-400">48.2%</span>
               <span className="text-xs text-slate-400">Max Single Vendor</span>
             </div>
-            <p className="text-[10px] text-slate-400 mt-1">
+            <p className="text-xs text-slate-400 mt-1">
               AWS Singapore hosting (Approved Board Cap: &le; 50%)
             </p>
           </div>
@@ -202,14 +202,14 @@ export const BoardRiskAppetiteDashboard: React.FC = () => {
           {/* Gauge 4: Cyber VaR */}
           <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
             <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
-              <span className="font-bold uppercase tracking-wider text-[10px]">Cyber Value-at-Risk (VaR)</span>
+              <span className="font-bold uppercase tracking-wider text-xs">Cyber Value-at-Risk (VaR)</span>
               <DollarSign className="w-3.5 h-3.5 text-purple-400" />
             </div>
             <div className="flex items-baseline gap-1.5 mt-1">
               <span className="text-2xl font-bold font-mono text-purple-300">S$ 4.2M</span>
               <span className="text-xs text-emerald-400 font-semibold">(95% 1-Yr)</span>
             </div>
-            <p className="text-[10px] text-slate-400 mt-1">
+            <p className="text-xs text-slate-400 mt-1">
               Fully covered by S$ 25M active Lloyd's cyber insurance policy
             </p>
           </div>
@@ -239,23 +239,23 @@ export const BoardRiskAppetiteDashboard: React.FC = () => {
                     <span className="font-mono text-xs font-bold text-amber-400">{dim.id}</span>
                     <span className="text-xs text-slate-400">•</span>
                     <h4 className="text-sm font-bold text-white">{dim.dimensionName}</h4>
-                    <span className="text-[10px] px-2 py-0.5 rounded font-mono bg-slate-800 text-slate-300">
+                    <span className="text-xs px-2 py-0.5 rounded font-mono bg-slate-800 text-slate-300">
                       {dim.masSectionRef}
                     </span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs pt-1.5">
                     <div>
-                      <span className="text-slate-400 text-[11px] block">Board Approved Limit:</span>
+                      <span className="text-slate-400 text-xs block">Board Approved Limit:</span>
                       <span className="font-mono text-slate-200 font-semibold">{dim.boardApprovedLimit}</span>
                     </div>
                     <div>
-                      <span className="text-slate-400 text-[11px] block">Live Telemetry Observation:</span>
+                      <span className="text-slate-400 text-xs block">Live Telemetry Observation:</span>
                       <span className="font-mono text-emerald-400 font-semibold">{dim.currentLiveMetric}</span>
                     </div>
                   </div>
 
-                  <p className="text-[11px] text-slate-400 pt-1">
+                  <p className="text-xs text-slate-400 pt-1">
                     <strong className="text-slate-300">Board Mitigation Strategy:</strong> {dim.mitigationStrategy}
                   </p>
                 </div>

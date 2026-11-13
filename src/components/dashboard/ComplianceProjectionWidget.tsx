@@ -102,7 +102,7 @@ export const ComplianceProjectionWidget: React.FC<ComplianceProjectionWidgetProp
               <span className={isLight ? 'text-slate-900' : 'text-white'}>Compliance Projection & Recertification Forecast</span>
             </h2>
 
-            <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border ${
+            <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded-full border ${
               isLight
                 ? 'bg-sky-50 text-sky-800 border-sky-200'
                 : 'bg-sky-500/15 text-sky-300 border-sky-500/30'
@@ -193,7 +193,7 @@ export const ComplianceProjectionWidget: React.FC<ComplianceProjectionWidgetProp
           {/* Left Column: Big Percentage Readout & Health Verdict */}
           <div className="lg:col-span-6 space-y-4">
             <div className="flex items-center space-x-2">
-              <span className={`text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${
+              <span className={`text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${
                 isLight ? 'bg-indigo-100 text-indigo-800 border-indigo-200' : 'bg-indigo-950/80 text-indigo-300 border-indigo-800/60'
               }`}>
                 Upcoming Audit Target: {projection.upcomingTarget.targetDate}
@@ -257,7 +257,7 @@ export const ComplianceProjectionWidget: React.FC<ComplianceProjectionWidgetProp
 
             {/* Micro Progress Bar */}
             <div className="space-y-1">
-              <div className="flex justify-between text-[11px] font-mono">
+              <div className="flex justify-between text-xs font-mono">
                 <span className={isLight ? 'text-slate-600' : 'text-slate-400'}>Accredited Registrar Qualification Benchmark</span>
                 <span className="font-bold text-emerald-500">Threshold: ≥ 95.0%</span>
               </div>
@@ -278,13 +278,13 @@ export const ComplianceProjectionWidget: React.FC<ComplianceProjectionWidgetProp
               isLight ? 'bg-white/80 border-slate-200 shadow-xs' : 'bg-slate-950/60 border-slate-800/80'
             }`}>
               <div className="flex items-center justify-between mb-2">
-                <span className={`text-[11px] font-bold uppercase tracking-wider flex items-center space-x-1.5 ${
+                <span className={`text-xs font-bold uppercase tracking-wider flex items-center space-x-1.5 ${
                   isLight ? 'text-slate-600' : 'text-slate-400'
                 }`}>
                   <BarChart3 className="w-3.5 h-3.5 text-sky-400" />
                   <span>Forecasted Audit Finding Distribution</span>
                 </span>
-                <span className={`text-[10px] font-mono px-2 py-0.5 rounded-md font-bold ${
+                <span className={`text-xs font-mono px-2 py-0.5 rounded-md font-bold ${
                   isLight ? 'bg-slate-100 text-slate-700' : 'bg-slate-800 text-slate-300'
                 }`}>
                   Confidence: High
@@ -298,7 +298,7 @@ export const ComplianceProjectionWidget: React.FC<ComplianceProjectionWidgetProp
                     ? isLight ? 'bg-emerald-50/70 border-emerald-200' : 'bg-emerald-950/30 border-emerald-900/40'
                     : isLight ? 'bg-rose-50/70 border-rose-200' : 'bg-rose-950/30 border-rose-900/40'
                 }`}>
-                  <span className="text-[10px] uppercase font-bold text-slate-500 block">Major NCs</span>
+                  <span className="text-xs uppercase font-bold text-slate-500 block">Major NCs</span>
                   <span className={`text-lg font-black font-mono mt-0.5 block ${
                     projection.projectedMajorNCs < 0.1
                       ? isLight ? 'text-emerald-700' : 'text-emerald-400'
@@ -306,33 +306,33 @@ export const ComplianceProjectionWidget: React.FC<ComplianceProjectionWidgetProp
                   }`}>
                     {projection.projectedMajorNCs === 0 ? '0' : `< ${projection.projectedMajorNCs}`}
                   </span>
-                  <span className="text-[9.5px] text-slate-400 font-mono block">Target: 0 (Pass)</span>
+                  <span className="text-xs text-slate-400 font-mono block">Target: 0 (Pass)</span>
                 </div>
 
                 {/* Minor NCs */}
                 <div className={`p-2.5 rounded-lg border ${
                   isLight ? 'bg-sky-50/70 border-sky-200' : 'bg-sky-950/30 border-sky-900/40'
                 }`}>
-                  <span className="text-[10px] uppercase font-bold text-slate-500 block">Minor NCs</span>
+                  <span className="text-xs uppercase font-bold text-slate-500 block">Minor NCs</span>
                   <span className={`text-lg font-black font-mono mt-0.5 block ${
                     isLight ? 'text-sky-800' : 'text-sky-300'
                   }`}>
                     {projection.projectedMinorNCs} Expected
                   </span>
-                  <span className="text-[9.5px] text-slate-400 font-mono block">Allowable: ≤ 3</span>
+                  <span className="text-xs text-slate-400 font-mono block">Allowable: ≤ 3</span>
                 </div>
 
                 {/* Observations / OFIs */}
                 <div className={`p-2.5 rounded-lg border ${
                   isLight ? 'bg-slate-100/80 border-slate-200' : 'bg-slate-900/80 border-slate-800'
                 }`}>
-                  <span className="text-[10px] uppercase font-bold text-slate-500 block">Observations</span>
+                  <span className="text-xs uppercase font-bold text-slate-500 block">Observations</span>
                   <span className={`text-lg font-black font-mono mt-0.5 block ${
                     isLight ? 'text-slate-800' : 'text-slate-200'
                   }`}>
                     {projection.projectedObservations}
                   </span>
-                  <span className="text-[9.5px] text-slate-400 font-mono block">Advisory Only</span>
+                  <span className="text-xs text-slate-400 font-mono block">Advisory Only</span>
                 </div>
               </div>
             </div>
@@ -342,7 +342,7 @@ export const ComplianceProjectionWidget: React.FC<ComplianceProjectionWidgetProp
               isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/40 border-slate-800/60'
             }`}>
               <div className="space-y-0.5">
-                <span className={`text-[10px] uppercase tracking-wider font-bold block ${
+                <span className={`text-xs uppercase tracking-wider font-bold block ${
                   isLight ? 'text-slate-500' : 'text-slate-400'
                 }`}>
                   Lead Auditor Assignment
@@ -352,7 +352,7 @@ export const ComplianceProjectionWidget: React.FC<ComplianceProjectionWidgetProp
                 </span>
               </div>
               <div className="text-right space-y-0.5">
-                <span className={`text-[10px] uppercase tracking-wider font-bold block ${
+                <span className={`text-xs uppercase tracking-wider font-bold block ${
                   isLight ? 'text-slate-500' : 'text-slate-400'
                 }`}>
                   Accreditation Body
@@ -399,7 +399,7 @@ export const ComplianceProjectionWidget: React.FC<ComplianceProjectionWidgetProp
                 }`}
               >
                 <div className="flex items-center justify-between mb-1.5">
-                  <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded ${
+                  <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded ${
                     cycle.outcome === 'Certified' || cycle.outcome === 'Maintained'
                       ? isLight ? 'bg-emerald-100 text-emerald-800' : 'bg-emerald-950 text-emerald-300 border border-emerald-800'
                       : isLight ? 'bg-slate-100 text-slate-700' : 'bg-slate-800 text-slate-300'
@@ -417,11 +417,11 @@ export const ComplianceProjectionWidget: React.FC<ComplianceProjectionWidgetProp
                   {cycle.shortName}
                 </h4>
 
-                <div className={`text-[10.5px] mt-1 line-clamp-2 ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>
+                <div className={`text-xs mt-1 line-clamp-2 ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>
                   {cycle.keyFindingsSummary}
                 </div>
 
-                <div className={`mt-2.5 pt-2 border-t flex justify-between text-[10px] font-mono ${
+                <div className={`mt-2.5 pt-2 border-t flex justify-between text-xs font-mono ${
                   isLight ? 'border-slate-200/80 text-slate-500' : 'border-slate-800 text-slate-400'
                 }`}>
                   <span>{cycle.auditorBody.split(' ')[0]}</span>
@@ -475,7 +475,7 @@ export const ComplianceProjectionWidget: React.FC<ComplianceProjectionWidgetProp
                 }`}
               >
                 <div className="flex items-center justify-between mb-1">
-                  <span className={`text-[10px] font-bold uppercase tracking-wider ${
+                  <span className={`text-xs font-bold uppercase tracking-wider ${
                     isSelected ? 'text-sky-500' : isLight ? 'text-slate-600' : 'text-slate-400'
                   }`}>
                     {sc.id === 'current_baseline' ? 'Baseline' : 'Scenario'}
@@ -489,7 +489,7 @@ export const ComplianceProjectionWidget: React.FC<ComplianceProjectionWidgetProp
                   }`}>
                     {sc.simulatedLikelihood}%
                     {sc.likelihoodDelta !== 0 && (
-                      <span className="text-[10px] ml-1">
+                      <span className="text-xs ml-1">
                         ({sc.likelihoodDelta > 0 ? `+${sc.likelihoodDelta}` : sc.likelihoodDelta}%)
                       </span>
                     )}
@@ -499,7 +499,7 @@ export const ComplianceProjectionWidget: React.FC<ComplianceProjectionWidgetProp
                 <h4 className={`text-xs font-bold mb-1 ${isLight ? 'text-slate-900' : 'text-white'}`}>
                   {sc.label}
                 </h4>
-                <p className={`text-[10px] line-clamp-2 ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>
+                <p className={`text-xs line-clamp-2 ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>
                   {sc.description}
                 </p>
               </button>
@@ -514,17 +514,17 @@ export const ComplianceProjectionWidget: React.FC<ComplianceProjectionWidgetProp
           <div className="space-y-0.5 sm:max-w-md">
             <span className={`text-xs font-bold flex items-center space-x-1.5 ${isLight ? 'text-slate-800' : 'text-white'}`}>
               <span>Fine-Tune Evidence Freshness Parameter</span>
-              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-sky-500/20 text-sky-400">
+              <span className="text-xs font-mono px-1.5 py-0.2 rounded bg-sky-500/20 text-sky-400">
                 {evidenceFreshnessDelta >= 0 ? `+${evidenceFreshnessDelta}%` : `${evidenceFreshnessDelta}%`}
               </span>
             </span>
-            <p className={`text-[11px] ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>
+            <p className={`text-xs ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>
               Adjust simulated evidence collection rate to see how evidence age impacts auditor pass likelihood.
             </p>
           </div>
 
           <div className="flex items-center space-x-3 w-full sm:w-64">
-            <span className={`text-[10px] font-mono ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>-20%</span>
+            <span className={`text-xs font-mono ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>-20%</span>
             <input
               type="range"
               min="-20"
@@ -537,7 +537,7 @@ export const ComplianceProjectionWidget: React.FC<ComplianceProjectionWidgetProp
               }}
               className="w-full h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-sky-500"
             />
-            <span className={`text-[10px] font-mono ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>+15%</span>
+            <span className={`text-xs font-mono ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>+15%</span>
           </div>
         </div>
       </div>
@@ -579,7 +579,7 @@ export const ComplianceProjectionWidget: React.FC<ComplianceProjectionWidgetProp
                 </span>
               </div>
 
-              <div className="flex items-center justify-between text-[11px] mb-2 font-mono">
+              <div className="flex items-center justify-between text-xs mb-2 font-mono">
                 <span className={isLight ? 'text-slate-500' : 'text-slate-400'}>
                   Weight: {Math.round(driver.weight * 100)}% • {driver.currentValueText}
                 </span>
@@ -604,7 +604,7 @@ export const ComplianceProjectionWidget: React.FC<ComplianceProjectionWidgetProp
                 />
               </div>
 
-              <p className={`text-[10.5px] mt-2 line-clamp-1 ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>
+              <p className={`text-xs mt-2 line-clamp-1 ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>
                 {driver.detail}
               </p>
             </div>
@@ -625,7 +625,7 @@ export const ComplianceProjectionWidget: React.FC<ComplianceProjectionWidgetProp
               Registrar Pre-Audit Watchlist (Areas of Heightened Scrutiny)
             </h4>
           </div>
-          <span className={`text-[10px] font-mono px-2 py-0.5 rounded border ${
+          <span className={`text-xs font-mono px-2 py-0.5 rounded border ${
             isLight ? 'bg-white text-amber-800 border-amber-300' : 'bg-slate-900 text-amber-300 border-amber-700/60'
           }`}>
             {projection.watchlist.length} Priority Items
@@ -642,7 +642,7 @@ export const ComplianceProjectionWidget: React.FC<ComplianceProjectionWidgetProp
             >
               <div className="space-y-0.5">
                 <div className="flex items-center space-x-2">
-                  <span className={`font-mono font-bold px-1.5 py-0.2 rounded text-[10px] ${
+                  <span className={`font-mono font-bold px-1.5 py-0.2 rounded text-xs ${
                     isLight ? 'bg-slate-100 text-slate-800' : 'bg-slate-800 text-sky-400'
                   }`}>
                     {item.controlOrClause}
@@ -651,12 +651,12 @@ export const ComplianceProjectionWidget: React.FC<ComplianceProjectionWidgetProp
                     {item.title}
                   </span>
                 </div>
-                <p className={`text-[11px] ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>
+                <p className={`text-xs ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>
                   {item.recommendation}
                 </p>
               </div>
 
-              <div className="flex items-center space-x-2 shrink-0 text-[10px] font-mono">
+              <div className="flex items-center space-x-2 shrink-0 text-xs font-mono">
                 <span className={`px-2 py-0.5 rounded ${
                   isLight ? 'bg-slate-100 text-slate-700' : 'bg-slate-800 text-slate-300'
                 }`}>
@@ -762,7 +762,7 @@ export const ComplianceProjectionWidget: React.FC<ComplianceProjectionWidgetProp
                 The <strong>Compliance Projection Engine</strong> utilizes a deterministic Bayesian likelihood model calibrated against accredited ISO certification requirements (ISO/IEC 17021-1 conformity assessment requirements).
               </p>
 
-              <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1 font-mono text-[11px]">
+              <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1 font-mono text-xs">
                 <strong className="text-sky-400 block font-bold">Predictive Model Weighting:</strong>
                 <div>• Zero Open Major NCs & CAPA Velocity: <strong>25%</strong> (Blocking Criterion)</div>
                 <div>• Annex A Controls Operational Effectiveness: <strong>25%</strong></div>

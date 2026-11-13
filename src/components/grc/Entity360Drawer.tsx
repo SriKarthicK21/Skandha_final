@@ -162,7 +162,7 @@ export const Entity360Drawer: React.FC<Entity360DrawerProps> = ({
               <PremiumBadge variant="info">{graph.rootEntity.type}</PremiumBadge>
             </div>
             {graph.rootEntity.owner && (
-              <span className="text-[11px] text-slate-400">Owner: <strong className="text-slate-200">{graph.rootEntity.owner}</strong></span>
+              <span className="text-xs text-slate-400">Owner: <strong className="text-slate-200">{graph.rootEntity.owner}</strong></span>
             )}
           </div>
           <h3 className="text-base font-bold text-white">{graph.rootEntity.title}</h3>
@@ -204,7 +204,7 @@ export const Entity360Drawer: React.FC<Entity360DrawerProps> = ({
             >
               <span>{tab.label}</span>
               {tab.count !== undefined && tab.count > 0 && (
-                <span className={`px-1.5 py-0.2 rounded-full text-[10px] ${
+                <span className={`px-1.5 py-0.2 rounded-full text-xs ${
                   activeTab === tab.id ? 'bg-slate-950/30 text-slate-950' : 'bg-slate-800 text-slate-400'
                 }`}>
                   {tab.count}
@@ -221,7 +221,7 @@ export const Entity360Drawer: React.FC<Entity360DrawerProps> = ({
               <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">
                 Connected Canonical Nodes ({graph.connectedNodes.length})
               </h4>
-              <span className="text-[11px] text-slate-500">Click any connected node to inspect</span>
+              <span className="text-xs text-slate-500">Click any connected node to inspect</span>
             </div>
 
             <div className="space-y-2">
@@ -247,7 +247,7 @@ export const Entity360Drawer: React.FC<Entity360DrawerProps> = ({
                         <div className="flex items-center gap-2">
                           <span className="text-xs font-mono font-bold text-slate-200">{node.code}</span>
                           {edge && (
-                            <span className="text-[10px] uppercase font-bold text-cyan-400 bg-cyan-950/60 px-1.5 py-0.5 rounded border border-cyan-800/40">
+                            <span className="text-xs uppercase font-bold text-cyan-400 bg-cyan-950/60 px-1.5 py-0.5 rounded border border-cyan-800/40">
                               {edge.relationship.replace(/_/g, ' ')}
                             </span>
                           )}
@@ -298,7 +298,7 @@ export const Entity360Drawer: React.FC<Entity360DrawerProps> = ({
                   </div>
                   <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300 w-full flex items-center justify-between">
                     <span className="font-medium">{step}</span>
-                    <span className="text-[10px] text-slate-500 font-mono">Stage {idx + 1}</span>
+                    <span className="text-xs text-slate-500 font-mono">Stage {idx + 1}</span>
                   </div>
                 </div>
               ))}
@@ -315,7 +315,7 @@ export const Entity360Drawer: React.FC<Entity360DrawerProps> = ({
             
             {metadata.risks && metadata.risks.length > 0 && (
               <div className="space-y-2">
-                <span className="text-[11px] font-bold text-amber-400 uppercase">Enterprise Threats & Risks</span>
+                <span className="text-xs font-bold text-amber-400 uppercase">Enterprise Threats & Risks</span>
                 {metadata.risks.map(r => (
                   <div key={r.id} className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
                     <div className="flex items-center justify-between">
@@ -323,7 +323,7 @@ export const Entity360Drawer: React.FC<Entity360DrawerProps> = ({
                       <PremiumBadge variant={r.level === 'CRITICAL' ? 'critical' : 'warning'}>{r.level}</PremiumBadge>
                     </div>
                     <p className="text-xs text-white font-medium">{r.title}</p>
-                    <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1">
+                    <div className="flex items-center justify-between text-xs text-slate-400 pt-1">
                       <span>Inherent: <strong className="text-rose-400">{r.inherentScore}</strong> | Residual: <strong className="text-emerald-400">{r.residualScore}</strong></span>
                       <span>Treatment: <strong className="text-slate-200">{r.treatment}</strong></span>
                     </div>
@@ -334,7 +334,7 @@ export const Entity360Drawer: React.FC<Entity360DrawerProps> = ({
 
             {metadata.controls && metadata.controls.length > 0 && (
               <div className="space-y-2 pt-2">
-                <span className="text-[11px] font-bold text-indigo-400 uppercase">Governed & Applied Controls</span>
+                <span className="text-xs font-bold text-indigo-400 uppercase">Governed & Applied Controls</span>
                 {metadata.controls.map(c => (
                   <div key={c.id} className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
                     <div className="flex items-center justify-between">
@@ -342,7 +342,7 @@ export const Entity360Drawer: React.FC<Entity360DrawerProps> = ({
                       <PremiumBadge variant="success">{c.effectiveness}</PremiumBadge>
                     </div>
                     <p className="text-xs text-white font-medium">{c.title}</p>
-                    <div className="text-[11px] text-slate-400 flex items-center justify-between">
+                    <div className="text-xs text-slate-400 flex items-center justify-between">
                       <span>Status: <strong className="text-slate-200">{c.status}</strong></span>
                       <span>Owner: <strong className="text-slate-200">{c.owner}</strong></span>
                     </div>
@@ -377,7 +377,7 @@ export const Entity360Drawer: React.FC<Entity360DrawerProps> = ({
                       <span className="text-xs font-bold text-emerald-400">{p.status}</span>
                     </div>
                     <p className="text-xs text-white font-medium">{p.title}</p>
-                    <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1 border-t border-slate-800/80">
+                    <div className="flex items-center justify-between text-xs text-slate-400 pt-1 border-t border-slate-800/80">
                       <span>Version: <strong>v{p.version}</strong></span>
                       <span>Owner: <strong>{p.owner}</strong></span>
                       {p.acknowledgementRate !== undefined && (
@@ -412,11 +412,11 @@ export const Entity360Drawer: React.FC<Entity360DrawerProps> = ({
                       </PremiumBadge>
                     </div>
                     <p className="text-xs text-white font-medium">{e.name}</p>
-                    <div className="p-2 rounded bg-slate-950 font-mono text-[10px] text-slate-400 flex items-center justify-between">
+                    <div className="p-2 rounded bg-slate-950 font-mono text-xs text-slate-400 flex items-center justify-between">
                       <span>SHA-256: {e.hash.slice(0, 24)}...</span>
                       <Lock className="w-3 h-3 text-emerald-400" />
                     </div>
-                    <div className="flex items-center justify-between text-[11px] text-slate-400">
+                    <div className="flex items-center justify-between text-xs text-slate-400">
                       <span>Valid Until: <strong>{new Date(e.validUntil).toLocaleDateString()}</strong></span>
                       {e.verifiedBy && <span>Verified By: <strong>{e.verifiedBy}</strong></span>}
                     </div>
@@ -449,9 +449,9 @@ export const Entity360Drawer: React.FC<Entity360DrawerProps> = ({
                     </div>
                     <p className="text-xs text-white font-medium">{t.title}</p>
                     {t.testProcedure && (
-                      <p className="text-[11px] text-slate-400 bg-slate-950/60 p-2 rounded">{t.testProcedure}</p>
+                      <p className="text-xs text-slate-400 bg-slate-950/60 p-2 rounded">{t.testProcedure}</p>
                     )}
-                    <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1">
+                    <div className="flex items-center justify-between text-xs text-slate-400 pt-1">
                       <span>Tester: <strong>{t.tester}</strong></span>
                       <span>Sample Size: <strong>{t.sampleSize || 'N/A'}</strong></span>
                       <span>Date: <strong>{new Date(t.date).toLocaleDateString()}</strong></span>
@@ -475,7 +475,7 @@ export const Entity360Drawer: React.FC<Entity360DrawerProps> = ({
             </h4>
             {metadata.findings && metadata.findings.length > 0 && (
               <div className="space-y-2">
-                <span className="text-[11px] font-bold text-rose-400 uppercase">Non-Conformities & Findings</span>
+                <span className="text-xs font-bold text-rose-400 uppercase">Non-Conformities & Findings</span>
                 {metadata.findings.map(f => (
                   <div key={f.id} className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
                     <div className="flex items-center justify-between">
@@ -483,7 +483,7 @@ export const Entity360Drawer: React.FC<Entity360DrawerProps> = ({
                       <PremiumBadge variant="critical">{f.severity}</PremiumBadge>
                     </div>
                     <p className="text-xs text-white font-medium">{f.title}</p>
-                    <div className="text-[11px] text-slate-400 flex items-center justify-between">
+                    <div className="text-xs text-slate-400 flex items-center justify-between">
                       <span>Status: <strong className="text-slate-200">{f.status}</strong></span>
                       <span>Identified By: <strong className="text-slate-200">{f.owner || f.identifiedBy}</strong></span>
                     </div>
@@ -494,7 +494,7 @@ export const Entity360Drawer: React.FC<Entity360DrawerProps> = ({
 
             {metadata.capas && metadata.capas.length > 0 && (
               <div className="space-y-2 pt-2">
-                <span className="text-[11px] font-bold text-teal-400 uppercase">Remediation CAPAs & Retests</span>
+                <span className="text-xs font-bold text-teal-400 uppercase">Remediation CAPAs & Retests</span>
                 {metadata.capas.map(c => (
                   <div key={c.id} className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
                     <div className="flex items-center justify-between">
@@ -503,9 +503,9 @@ export const Entity360Drawer: React.FC<Entity360DrawerProps> = ({
                     </div>
                     <p className="text-xs text-white font-medium">{c.title}</p>
                     {c.rootCause && (
-                      <p className="text-[11px] text-slate-400 bg-slate-950 p-2 rounded">{c.rootCause}</p>
+                      <p className="text-xs text-slate-400 bg-slate-950 p-2 rounded">{c.rootCause}</p>
                     )}
-                    <div className="text-[11px] text-slate-400 flex items-center justify-between pt-1">
+                    <div className="text-xs text-slate-400 flex items-center justify-between pt-1">
                       <span>Owner: <strong className="text-slate-200">{c.owner}</strong></span>
                       <span>Due Date: <strong className="text-amber-400">{c.dueDate}</strong></span>
                     </div>
@@ -533,13 +533,13 @@ export const Entity360Drawer: React.FC<Entity360DrawerProps> = ({
                 {events.map((evt) => (
                   <div key={evt.id} className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-mono font-bold text-cyan-400">{evt.eventType}</span>
-                      <span className="text-[10px] text-slate-500">{new Date(evt.timestamp).toLocaleString()}</span>
+                      <span className="text-xs font-mono font-bold text-cyan-400">{evt.eventType}</span>
+                      <span className="text-xs text-slate-500">{new Date(evt.timestamp).toLocaleString()}</span>
                     </div>
                     <p className="text-xs text-slate-200">{evt.summary}</p>
-                    <div className="flex items-center justify-between text-[10px] text-slate-400 pt-1">
+                    <div className="flex items-center justify-between text-xs text-slate-400 pt-1">
                       <span>Actor: <strong className="text-slate-300">{evt.actor}</strong> ({evt.actorRole})</span>
-                      <span className="font-mono text-[9px] text-slate-500">WORM Checksum: {evt.integrityChecksum.slice(0, 14)}...</span>
+                      <span className="font-mono text-xs text-slate-500">WORM Checksum: {evt.integrityChecksum.slice(0, 14)}...</span>
                     </div>
                   </div>
                 ))}

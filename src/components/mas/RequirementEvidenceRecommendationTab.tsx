@@ -168,7 +168,7 @@ export const RequirementEvidenceRecommendationTab: React.FC<RequirementEvidenceR
             <span className="font-bold text-rose-300">
               Regulatory Gap Status: {recommendation.complianceStatus}
             </span>
-            <span className="text-rose-400/80 font-mono text-[11px]">
+            <span className="text-rose-400/80 font-mono text-xs">
               ({recommendation.statutoryMandateNote})
             </span>
           </div>
@@ -202,7 +202,7 @@ export const RequirementEvidenceRecommendationTab: React.FC<RequirementEvidenceR
             <p className="text-xs text-slate-300 font-medium">
               No matching artifacts found in the tenant's EvidenceVault.
             </p>
-            <p className="text-[11px] text-slate-400 max-w-md mx-auto">
+            <p className="text-xs text-slate-400 max-w-md mx-auto">
               Review the prescribed gold-standard template below and scaffold a formal evidence request into EvidenceVault.
             </p>
           </div>
@@ -220,7 +220,7 @@ export const RequirementEvidenceRecommendationTab: React.FC<RequirementEvidenceR
                   <div className="flex items-start justify-between gap-2">
                     <div className="space-y-1">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold ${
+                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold ${
                           match.confidenceLevel === 'HIGH_CONFIDENCE'
                             ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
                             : 'bg-sky-500/20 text-sky-300 border border-sky-500/30'
@@ -228,7 +228,7 @@ export const RequirementEvidenceRecommendationTab: React.FC<RequirementEvidenceR
                           <Sparkles className="w-3 h-3" />
                           {match.confidenceScore}% Match
                         </span>
-                        <span className={`px-1.5 py-0.5 rounded text-[10px] ${
+                        <span className={`px-1.5 py-0.5 rounded text-xs ${
                           isVerified
                             ? 'bg-emerald-950/40 text-emerald-400 border border-emerald-800/40'
                             : 'bg-amber-950/40 text-amber-400 border border-amber-800/40'
@@ -241,7 +241,7 @@ export const RequirementEvidenceRecommendationTab: React.FC<RequirementEvidenceR
                       </h5>
                     </div>
 
-                    <span className="text-[10px] font-mono text-emerald-400 font-bold bg-emerald-950/40 px-1.5 py-0.5 rounded border border-emerald-800/30 shrink-0">
+                    <span className="text-xs font-mono text-emerald-400 font-bold bg-emerald-950/40 px-1.5 py-0.5 rounded border border-emerald-800/30 shrink-0">
                       +{match.projectedReadinessUplift}% Uplift
                     </span>
                   </div>
@@ -251,12 +251,12 @@ export const RequirementEvidenceRecommendationTab: React.FC<RequirementEvidenceR
                   </p>
 
                   <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-700/60 text-xs">
-                    <span className="text-[10px] text-slate-400 font-mono">
+                    <span className="text-xs text-slate-400 font-mono">
                       Control: {match.evidence.controlCode}
                     </span>
 
                     {match.recommendedAction === 'ALREADY_LINKED' ? (
-                      <span className="inline-flex items-center gap-1 text-[11px] text-emerald-400 font-semibold">
+                      <span className="inline-flex items-center gap-1 text-xs text-emerald-400 font-semibold">
                         <Check className="w-3.5 h-3.5" />
                         <span>Already Linked</span>
                       </span>
@@ -282,7 +282,7 @@ export const RequirementEvidenceRecommendationTab: React.FC<RequirementEvidenceR
       <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
           <div className="space-y-1">
-            <span className="text-[10px] text-indigo-400 uppercase tracking-wider font-semibold font-mono flex items-center gap-1">
+            <span className="text-xs text-indigo-400 uppercase tracking-wider font-semibold font-mono flex items-center gap-1">
               <FileCheck className="w-3.5 h-3.5" />
               Prescribed Gold-Standard Evidence Specification
             </span>
@@ -306,7 +306,7 @@ export const RequirementEvidenceRecommendationTab: React.FC<RequirementEvidenceR
 
         {/* Safeguards */}
         <div className="bg-slate-950/70 rounded-lg p-3 border border-slate-800 space-y-1.5">
-          <span className="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">
+          <span className="text-xs text-slate-400 font-semibold uppercase tracking-wider">
             Mandatory Safeguards to Verify:
           </span>
           <ul className="space-y-1 text-xs text-slate-300">
@@ -319,7 +319,7 @@ export const RequirementEvidenceRecommendationTab: React.FC<RequirementEvidenceR
           </ul>
         </div>
 
-        <div className="flex flex-wrap items-center gap-4 text-[11px] text-slate-400 font-mono">
+        <div className="flex flex-wrap items-center gap-4 text-xs text-slate-400 font-mono">
           <div>Department: <strong className="text-slate-200">{recommendation.prescribedTemplate.department}</strong></div>
           <div>Cadence: <strong className="text-slate-200">{recommendation.prescribedTemplate.recommendedCadence}</strong></div>
           <div>Suggested File: <strong className="text-slate-200">{recommendation.prescribedTemplate.suggestedFileName}</strong></div>

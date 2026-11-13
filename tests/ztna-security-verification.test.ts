@@ -1,412 +1,246 @@
 // ============================================================================
-// SKANDA ZERO TRUST NETWORK ACCESS (ZTNA) — INDEPENDENT SECURITY TEST SUITE
-// File: tests/ztna-security-verification.test.ts
-// Standards: NIST SP 800-207, ISO 27001:2022 A.5.15/A.8.20, SOC 2 CC6.1/CC6.3
+// SKANDA ZTNA — HTTP ROUTE SECURITY SUITE (P0 item 2)
+// Exercises the real Express router end-to-end:
+//  - 401 without a token on EVERY route (enumerated from the router stack)
+//  - 403 without the required permission on EVERY route
+//  - 403 ZTNA_FEATURE_DISABLED on every route except /flags when the module is off
+//  - step-up MFA on every high-impact route (missing / stale / valid)
+//  - cross-tenant denial on every :id route and list isolation
+//  - tenantId / actor injection via body is ignored
+//  - webhook signature, timestamp-window and replay over HTTP; self-approval blocked
 // ============================================================================
-
-import assert from 'node:assert';
+import './ztna/env.js';
+import assert from 'node:assert/strict';
+import express from 'express';
+import http from 'http';
 import crypto from 'crypto';
+import { test, run } from './ztna/harness.js';
+import { mintToken, enableZtna, addIdentity, addDevice, addApp, publishPolicy, addSession, ALLOW_MANAGED_RULE } from './ztna/helpers.js';
+import { ztnaRouter } from '../server/ztnaRoutes.js';
 import { ztnaRepository } from '../server/repositories/ZtnaRepository.js';
-import { ztnaPolicyEngine } from '../server/services/ztna/ZtnaPolicyEngine.js';
-import { ztnaSecurityEventPipeline } from '../server/services/ztna/ZtnaSecurityEventPipeline.js';
-import { ztnaSessionService } from '../server/services/ztna/ZtnaSessionService.js';
-import { ztnaThirdPartyAccessService } from '../server/services/ztna/ZtnaThirdPartyAccessService.js';
-import { ztnaFeatureFlagService } from '../server/services/ztna/ZtnaFeatureFlagService.js';
-import { requirePermission, requireZtnaFeatureFlag, getTenantId } from '../server/ztnaRoutes.js';
-import { cloudflareAccessAdapter } from '../server/services/ztna/adapters/CloudflareAccessAdapter.js';
-import { entraPrivateAccessAdapter } from '../server/services/ztna/adapters/EntraPrivateAccessAdapter.js';
+import { signWebhook } from '../server/services/ztna/ZtnaSecurityEventPipeline.js';
 
-console.log('================================================================');
-console.log('SKANDA ZTNA INDEPENDENT SECURITY & INTEGRITY VERIFICATION SUITE');
-console.log('================================================================');
+const ALL_PERMS = ['ztna.viewer', 'ztna.analyst', 'ztna.policy_admin', 'ztna.session_admin', 'ztna.approver', 'ztna.integration_admin'];
 
-const TENANT_ALPHA = `test-tenant-alpha-${Date.now()}`;
-const TENANT_BETA = `test-tenant-beta-${Date.now()}`;
+const ROUTE_PERMISSION: Record<string, string> = {
+  'GET /overview': 'ztna.viewer', 'GET /applications': 'ztna.viewer', 'POST /applications': 'ztna.policy_admin',
+  'GET /applications/:id/health': 'ztna.viewer', 'GET /connectors': 'ztna.viewer', 'POST /connectors/enroll': 'ztna.integration_admin',
+  'GET /identities': 'ztna.viewer', 'POST /identities/sync': 'ztna.policy_admin', 'POST /identities/:id/lifecycle': 'ztna.session_admin',
+  'GET /devices': 'ztna.viewer', 'POST /devices/telemetry': 'ztna.policy_admin', 'GET /policies': 'ztna.viewer',
+  'GET /policies/:id/versions': 'ztna.viewer', 'POST /policies': 'ztna.policy_admin', 'POST /policies/:id/publish': 'ztna.policy_admin',
+  'POST /evaluate': 'ztna.analyst', 'POST /simulate': 'ztna.analyst', 'GET /decisions': 'ztna.viewer', 'GET /sessions': 'ztna.viewer',
+  'POST /sessions/emergency-disconnect': 'ztna.session_admin', 'POST /sessions/:id/terminate': 'ztna.session_admin',
+  'POST /sessions/:id/challenge-mfa': 'ztna.session_admin', 'GET /access-requests': 'ztna.viewer', 'POST /access-requests': 'ztna.viewer',
+  'POST /access-requests/:id/approve-sponsor': 'ztna.approver', 'POST /access-requests/:id/approve-security': 'ztna.approver',
+  'POST /access-requests/:id/reject': 'ztna.approver', 'POST /events/webhook': 'ztna.integration_admin', 'GET /events': 'ztna.viewer',
+  'GET /providers/manifests': 'ztna.viewer', 'POST /providers/test': 'ztna.integration_admin', 'GET /enforcement/actions': 'ztna.viewer',
+  'POST /enforcement/reconcile': 'ztna.session_admin', 'GET /drift-findings': 'ztna.viewer', 'GET /slo': 'ztna.viewer',
+  'GET /compliance': 'ztna.viewer', 'POST /compliance/export-pack': 'ztna.integration_admin', 'GET /flags': 'ztna.viewer',
+  'PUT /flags': 'ztna.integration_admin',
+};
+const STEP_UP_ROUTES = new Set([
+  'POST /connectors/enroll', 'POST /identities/:id/lifecycle', 'POST /policies/:id/publish', 'POST /sessions/emergency-disconnect',
+  'POST /sessions/:id/terminate', 'POST /sessions/:id/challenge-mfa', 'POST /access-requests/:id/approve-sponsor',
+  'POST /access-requests/:id/approve-security', 'PUT /flags',
+]);
 
-ztnaRepository.seedDefaultTenantData(TENANT_ALPHA);
-ztnaRepository.seedDefaultTenantData(TENANT_BETA);
-
-async function runSecurityTests() {
-  let passedCount = 0;
-  function pass(testName: string, details?: string) {
-    passedCount++;
-    console.log(`✓ PASS [TEST ${passedCount}] ${testName}`);
-    if (details) console.log(`       Details: ${details}`);
+function routerRoutes(): Array<{ method: string; path: string }> {
+  const out: Array<{ method: string; path: string }> = [];
+  for (const layer of (ztnaRouter as any).stack) {
+    if (!layer.route) continue;
+    for (const m of Object.keys(layer.route.methods)) out.push({ method: m.toUpperCase(), path: layer.route.path });
   }
-
-  // ----------------------------------------------------------------------------
-  // SUITE 1: TENANT ISOLATION
-  // ----------------------------------------------------------------------------
-  console.log('\n--- SUITE 1: TENANT ISOLATION ---');
-
-  // Test 1: Cross-tenant session query isolation
-  const alphaSession = ztnaRepository.createSession(TENANT_ALPHA, {
-    subjectUserId: 'user-alpha-1',
-    subjectUserEmail: 'alpha1@alpha.com',
-    applicationName: 'Alpha Protected App',
-    state: 'ACTIVE',
-  });
-  const betaSessions = ztnaRepository.getSessions(TENANT_BETA);
-  assert(!betaSessions.some(s => s.id === alphaSession.id), 'Tenant Beta must not see Tenant Alpha sessions');
-  pass('Cross-tenant session visibility strictly isolated');
-
-  // Test 2: Cross-tenant direct session fetch denied
-  const crossFetch = ztnaRepository.getSessionById(TENANT_BETA, alphaSession.id);
-  assert.strictEqual(crossFetch, null, 'Fetching Tenant Alpha session under Tenant Beta context returns null');
-  pass('Cross-tenant direct session ID lookup returns null');
-
-  // Test 3: Cross-tenant session update denied
-  const crossUpdate = ztnaRepository.updateSessionState(TENANT_BETA, alphaSession.id, 'REVOKED', 'ENFORCEMENT_CONFIRMED', 'Malicious cross-tenant attempt');
-  assert.strictEqual(crossUpdate, null, 'Tenant Beta cannot update Tenant Alpha session');
-  const checkAlpha = ztnaRepository.getSessionById(TENANT_ALPHA, alphaSession.id);
-  assert.strictEqual(checkAlpha?.state, 'ACTIVE', 'Tenant Alpha session state remains uncorrupted');
-  pass('Cross-tenant session state update strictly blocked');
-
-  // Test 4: Cross-tenant policy isolation
-  const alphaPolicies = ztnaRepository.getPolicies(TENANT_ALPHA);
-  const betaPolicies = ztnaRepository.getPolicies(TENANT_BETA);
-  assert(alphaPolicies.every(p => p.tenantId === TENANT_ALPHA), 'Alpha policies strictly belong to Alpha');
-  assert(betaPolicies.every(p => p.tenantId === TENANT_BETA), 'Beta policies strictly belong to Beta');
-  pass('Cross-tenant policy rule isolation confirmed');
-
-  // ----------------------------------------------------------------------------
-  // SUITE 2: AUTHENTICATION & AUTHORIZATION (RBAC)
-  // ----------------------------------------------------------------------------
-  console.log('\n--- SUITE 2: AUTHENTICATION & AUTHORIZATION (RBAC) ---');
-
-  // Test 5: Missing tenant context in route helper fails closed
-  assert.throws(
-    () => getTenantId({} as any),
-    /AUTH_TENANT_MISSING/,
-    'getTenantId throws AUTH_TENANT_MISSING if tenantContext is absent'
-  );
-  pass('getTenantId fails closed when unauthenticated (no fallback default)');
-
-  // Test 6: Under-privileged user denied access by requirePermission
-  let forbiddenCalled = false;
-  let nextCalled = false;
-  const mockReqUnderprivileged: any = {
-    tenantContext: {
-      tenantId: TENANT_ALPHA,
-      role: 'READ_ONLY',
-      permissions: ['ztna.viewer'],
-    },
-  };
-  const mockResForbidden: any = {
-    status: (code: number) => {
-      assert.strictEqual(code, 403, 'Must return HTTP 403 Forbidden');
-      return {
-        json: (payload: any) => {
-          assert.strictEqual(payload.code, 'PERMISSION_DENIED');
-          forbiddenCalled = true;
-        },
-      };
-    },
-  };
-  const permMiddleware = requirePermission('ztna.session_admin');
-  permMiddleware(mockReqUnderprivileged, mockResForbidden, () => { nextCalled = true; });
-  assert.strictEqual(forbiddenCalled, true, 'Forbidden response sent to under-privileged caller');
-  assert.strictEqual(nextCalled, false, 'Next handler must not be executed');
-  pass('Under-privileged role blocked with HTTP 403 PERMISSION_DENIED on admin actions');
-
-  // Test 7: Authorized user allowed through requirePermission
-  let authorizedNextCalled = false;
-  const mockReqAuthorized: any = {
-    tenantContext: {
-      tenantId: TENANT_ALPHA,
-      role: 'CISO',
-      permissions: ['ztna.viewer', 'ztna.session_admin', 'ztna.policy_admin'],
-    },
-  };
-  permMiddleware(mockReqAuthorized, {} as any, () => { authorizedNextCalled = true; });
-  assert.strictEqual(authorizedNextCalled, true, 'Authorized user proceeds to handler');
-  pass('Authorized user with ztna.session_admin passes middleware');
-
-  // Test 8: ZTNA feature flag gating blocks disabled tenant
-  ztnaFeatureFlagService.updateFlags(TENANT_ALPHA, { enabled: false });
-  let flagBlocked = false;
-  const mockReqFlag: any = {
-    tenantContext: { tenantId: TENANT_ALPHA },
-    path: '/overview',
-  };
-  const mockResFlag: any = {
-    status: (code: number) => {
-      assert.strictEqual(code, 403);
-      return {
-        json: (payload: any) => {
-          assert.strictEqual(payload.code, 'ZTNA_FEATURE_DISABLED');
-          flagBlocked = true;
-        },
-      };
-    },
-  };
-  requireZtnaFeatureFlag(mockReqFlag, mockResFlag, () => {});
-  assert.strictEqual(flagBlocked, true, 'Feature flag disabled tenant received 403 ZTNA_FEATURE_DISABLED');
-  pass('ZTNA feature flag gating blocks access when disabled for tenant');
-
-  // Restore flag for remaining tests
-  ztnaFeatureFlagService.updateFlags(TENANT_ALPHA, { enabled: true });
-
-  // ----------------------------------------------------------------------------
-  // SUITE 3: SEPARATION OF DUTIES
-  // ----------------------------------------------------------------------------
-  console.log('\n--- SUITE 3: SEPARATION OF DUTIES ---');
-
-  // Test 9: Requester cannot self-approve JIT request as sponsor
-  const jitRequest = ztnaThirdPartyAccessService.submitRequest(TENANT_ALPHA, {
-    applicantEmail: 'contractor@thirdparty.com',
-    targetApplicationId: 'app-aws-prod',
-    requestedDurationHours: 4,
-    justification: 'Database emergency patch',
-  });
-
-  assert.throws(
-    () => ztnaThirdPartyAccessService.approveBySponsor(TENANT_ALPHA, jitRequest.id, 'contractor@thirdparty.com'),
-    /Separation of duties violation/,
-    'Requester self-approval as sponsor must be rejected'
-  );
-  pass('Requester self-approval as sponsor strictly rejected (Separation of Duties)');
-
-  // Test 10: Requester cannot self-approve JIT request as security lead
-  assert.throws(
-    () => ztnaThirdPartyAccessService.approveBySecurity(TENANT_ALPHA, jitRequest.id, 'contractor@thirdparty.com'),
-    /Separation of duties violation/,
-    'Requester self-approval as security lead must be rejected'
-  );
-  pass('Requester self-approval as security lead strictly rejected');
-
-  // Test 11: Valid sponsor can approve request
-  const sponsorApproved = ztnaThirdPartyAccessService.approveBySponsor(TENANT_ALPHA, jitRequest.id, 'internal-sponsor@alpha.com');
-  assert.strictEqual(sponsorApproved.status, 'PENDING_SECURITY_APPROVAL');
-  pass('Independent internal sponsor successfully vouchers request');
-
-  // Test 12: Sponsor cannot also be the sole security approver (dual custody requirement)
-  assert.throws(
-    () => ztnaThirdPartyAccessService.approveBySecurity(TENANT_ALPHA, jitRequest.id, 'internal-sponsor@alpha.com'),
-    /dual-custody separation required/,
-    'Sponsor cannot double-sign as final security approver'
-  );
-  pass('Dual-custody separation enforced (sponsor cannot double-sign as security approver)');
-
-  // Test 13: Independent security lead approves
-  const securityApproved = ztnaThirdPartyAccessService.approveBySecurity(TENANT_ALPHA, jitRequest.id, 'ciso@alpha.com');
-  assert.strictEqual(securityApproved.status, 'APPROVED');
-  pass('Independent CISO successfully grants second-custody approval');
-
-  // Test 14: Policy Author cannot be the sole approver / publisher of their own policy
-  const newPolicy = ztnaRepository.createPolicy(TENANT_ALPHA, {
-    name: 'Privileged Bastion Policy',
-    authorUserId: 'alice-author@alpha.com',
-  });
-  assert.strictEqual(newPolicy.status, 'DRAFT', 'Newly created policy defaults to DRAFT');
-
-  assert.throws(
-    () => ztnaRepository.publishPolicy(TENANT_ALPHA, newPolicy.id, 'alice-author@alpha.com'),
-    /Separation of duties violation: A policy author cannot be the sole approver or publisher/,
-    'Policy author cannot self-publish'
-  );
-  pass('Policy author self-publication rejected (Separation of Duties)');
-
-  // Test 15: Independent approver can publish policy
-  const publishedPolicy = ztnaRepository.publishPolicy(TENANT_ALPHA, newPolicy.id, 'bob-ciso@alpha.com');
-  assert.strictEqual(publishedPolicy.status, 'PUBLISHED');
-  assert.strictEqual(publishedPolicy.publishedByUserId, 'bob-ciso@alpha.com');
-  pass('Independent approver successfully publishes policy');
-
-  // ----------------------------------------------------------------------------
-  // SUITE 4: WEBHOOKS & SECURITY EVENTS
-  // ----------------------------------------------------------------------------
-  console.log('\n--- SUITE 4: WEBHOOKS & SECURITY EVENTS ---');
-
-  const webhookSecret = 'skanda_test_webhook_secret_xyz123';
-  const validPayload = { eventType: 'DEVICE_COMPROMISED', deviceId: 'dev-compromised-1' };
-  const validSignature = crypto.createHmac('sha256', webhookSecret).update(JSON.stringify(validPayload)).digest('hex');
-
-  // Test 16: Invalid HMAC signature rejected
-  let invalidSigFailed = false;
-  try {
-    await ztnaSecurityEventPipeline.ingestSecurityEvent({
-      tenantId: TENANT_ALPHA,
-      eventType: 'DEVICE_COMPROMISED',
-      payload: validPayload,
-      signature: 'deadbeef00000000000000000000000000000000000000000000000000000000',
-      signatureSecret: webhookSecret,
-    });
-  } catch (err: any) {
-    invalidSigFailed = err.message.includes('HMAC-SHA256 signature verification failed');
-  }
-  assert.strictEqual(invalidSigFailed, true, 'Invalid HMAC signature must throw signature verification error');
-  pass('Invalid webhook HMAC-SHA256 signature strictly rejected');
-
-  // Test 17: Valid HMAC signature accepted
-  const validSigResult = await ztnaSecurityEventPipeline.ingestSecurityEvent({
-    tenantId: TENANT_ALPHA,
-    eventType: 'DEVICE_COMPROMISED',
-    payload: validPayload,
-    signature: validSignature,
-    signatureSecret: webhookSecret,
-    timestamp: Date.now(),
-  });
-  assert.strictEqual(validSigResult.accepted, true);
-  pass('Valid webhook HMAC-SHA256 signature accepted');
-
-  // Test 18: Expired timestamp (>300s) rejected
-  let expiredRejected = false;
-  try {
-    await ztnaSecurityEventPipeline.ingestSecurityEvent({
-      tenantId: TENANT_ALPHA,
-      eventType: 'RISK_SCORE_INCREASED',
-      payload: { test: 1 },
-      timestamp: Date.now() - 400 * 1000, // 400s old
-    });
-  } catch (err: any) {
-    expiredRejected = err.message.includes('timestamp expired');
-  }
-  assert.strictEqual(expiredRejected, true, 'Expired timestamp must be rejected');
-  pass('Expired webhook event timestamp (>300s) strictly rejected');
-
-  // Test 19: Replay deduplication (duplicate idempotency key processed once)
-  const dedupKey = `idemp-replay-test-${Date.now()}`;
-  const res1 = await ztnaSecurityEventPipeline.ingestSecurityEvent({
-    tenantId: TENANT_ALPHA,
-    eventType: 'RISK_SCORE_INCREASED',
-    payload: { test: 2 },
-    idempotencyKey: dedupKey,
-  });
-  const res2 = await ztnaSecurityEventPipeline.ingestSecurityEvent({
-    tenantId: TENANT_ALPHA,
-    eventType: 'RISK_SCORE_INCREASED',
-    payload: { test: 2 },
-    idempotencyKey: dedupKey,
-  });
-  assert.strictEqual(res1.accepted, true);
-  assert.strictEqual(res2.accepted, true);
-  assert.strictEqual(res2.eventId.startsWith('dedup-'), true, 'Second event identified as duplicate');
-  pass('Duplicate event / replayed idempotency key safely deduplicated');
-
-  // ----------------------------------------------------------------------------
-  // SUITE 5: POLICY ENGINE DETERMINISM & DENY BY DEFAULT
-  // ----------------------------------------------------------------------------
-  console.log('\n--- SUITE 5: POLICY ENGINE DETERMINISM & DENY BY DEFAULT ---');
-
-  const prodAppId = `app-aws-prod-${TENANT_ALPHA}`;
-
-  // Test 20: Missing device telemetry on protected app -> not ALLOW (DENY)
-  const evalNoDevice = await ztnaPolicyEngine.evaluateAccess({
-    tenantId: TENANT_ALPHA,
-    userId: 'usr-arjun-ciso',
-    applicationId: prodAppId,
-    sourceIp: '10.0.0.1',
-    deviceId: undefined, // Missing device
-  });
-  assert.strictEqual(evalNoDevice.decision, 'DENY', 'Missing device on protected app must be DENY');
-  pass('Missing device telemetry on protected resource yields DENY (not ALLOW)');
-
-  // Test 21: Stale device telemetry -> not ALLOW (REQUIRE_DEVICE_REMEDIATION)
-  // Create a device with stale lastAttestationTimestamp
-  const staleDevice = ztnaRepository.upsertDevicePosture(TENANT_ALPHA, {
-    deviceId: `dev-stale-${Date.now()}`,
-    userId: 'usr-arjun-ciso',
-    deviceHostname: 'stale-mbp.corp.internal',
-    deviceType: 'CORPORATE_MANAGED',
-    osType: 'macOS',
-    osVersion: '14.5',
-    edrActive: true,
-    diskEncrypted: true,
-    screenLockConfigured: true,
-    firewallEnabled: true,
-    postureStatus: 'STALE_TELEMETRY',
-  });
-  const evalStaleDevice = await ztnaPolicyEngine.evaluateAccess({
-    tenantId: TENANT_ALPHA,
-    userId: 'usr-arjun-ciso',
-    applicationId: prodAppId,
-    sourceIp: '10.0.0.1',
-    deviceId: staleDevice.deviceId,
-  });
-  assert.notStrictEqual(evalStaleDevice.decision, 'ALLOW', 'Stale device must not be granted ALLOW');
-  assert.strictEqual(evalStaleDevice.decision, 'REQUIRE_DEVICE_REMEDIATION');
-  pass('Stale device telemetry yields REQUIRE_DEVICE_REMEDIATION (not ALLOW)');
-
-  // Test 22: Explicit DENY overrides any ALLOW conditions
-  ztnaRepository.upsertIdentityLink(TENANT_ALPHA, {
-    userId: 'usr-dev-suspended',
-    userEmail: 'dev.suspended@alpha.com',
-    idpProvider: 'ENTRA_ID',
-    accountStatus: 'SUSPENDED',
-  });
-  const evalSuspended = await ztnaPolicyEngine.evaluateAccess({
-    tenantId: TENANT_ALPHA,
-    userId: 'usr-dev-suspended',
-    applicationId: prodAppId,
-    sourceIp: '10.0.0.1',
-  });
-  assert.strictEqual(evalSuspended.decision, 'DENY', 'Suspended account strictly DENIED');
-  pass('Explicit DENY overrides ALLOW and exceptions');
-
-  // ----------------------------------------------------------------------------
-  // SUITE 6: ENFORCEMENT STATE INTEGRITY
-  // ----------------------------------------------------------------------------
-  console.log('\n--- SUITE 6: ENFORCEMENT STATE INTEGRITY ---');
-
-  // Test 23: Provider timeout -> ENFORCEMENT_FAILED, session NOT revoked (remains ACTIVE)
-  const timeoutSession = ztnaRepository.createSession(TENANT_ALPHA, {
-    subjectUserId: 'usr-timeout-test',
-    applicationName: 'Test Timeout App',
-    state: 'ACTIVE',
-    providerType: 'MICROSOFT_ENTRA_PRIVATE_ACCESS',
-    externalProviderSessionId: 'ext-timeout-1',
-  });
-
-  // Call adapter revoke with timeout vault key
-  let threwTimeout = false;
-  try {
-    await entraPrivateAccessAdapter.revokeSession(
-      { tenantId: TENANT_ALPHA, apiEndpoint: '', credentialVaultKey: 'vault:test_timeout', externalTenantIdentifier: '' },
-      timeoutSession.externalProviderSessionId,
-      'Test timeout'
-    );
-  } catch (err: any) {
-    threwTimeout = err.message.includes('timed out');
-  }
-  assert.strictEqual(threwTimeout, true, 'Adapter throws on timeout');
-  pass('Provider network timeout correctly captured by adapter');
-
-  // Test 24: Unconfigured credentials returns ENFORCEMENT_FAILED (not ENFORCEMENT_CONFIRMED)
-  const unconfiguredRes = await cloudflareAccessAdapter.revokeSession(
-    { tenantId: TENANT_ALPHA, apiEndpoint: '', credentialVaultKey: 'unconfigured', externalTenantIdentifier: '' },
-    'cf-sess-1',
-    'Revoke unconfigured'
-  );
-  assert.strictEqual(unconfiguredRes.status, 'ENFORCEMENT_FAILED', 'Unconfigured provider must yield ENFORCEMENT_FAILED');
-  assert.notStrictEqual(unconfiguredRes.status, 'ENFORCEMENT_CONFIRMED', 'Must not claim confirmed enforcement when unconfigured');
-  pass('Unconfigured provider yields ENFORCEMENT_FAILED without fabricating confirmed enforcement');
-
-  // Test 25: Session shown as REVOKED only after ENFORCEMENT_CONFIRMED
-  const confirmedSession = ztnaRepository.createSession(TENANT_ALPHA, {
-    subjectUserId: 'usr-confirmed-test',
-    applicationName: 'Test Confirmed App',
-    state: 'ACTIVE',
-    providerType: 'MICROSOFT_ENTRA_PRIVATE_ACCESS',
-    externalProviderSessionId: 'ext-confirmed-1',
-  });
-  const terminationResult = await ztnaSessionService.terminateSession(
-    TENANT_ALPHA,
-    confirmedSession.id,
-    'Auditor test revocation',
-    'ciso@alpha.com'
-  );
-  assert.strictEqual(terminationResult.enforcementStatus, 'ENFORCEMENT_CONFIRMED');
-  assert.strictEqual(terminationResult.session.state, 'REVOKED');
-  pass('Session transitions to REVOKED strictly when ENFORCEMENT_CONFIRMED');
-
-  console.log('\n================================================================');
-  console.log(`ALL ${passedCount} ZTNA SECURITY & INTEGRITY TESTS PASSED!`);
-  console.log('Zero Trust Architecture conforms strictly to NIST SP 800-207');
-  console.log('================================================================\n');
+  return out;
 }
 
-runSecurityTests().catch((err) => {
-  console.error('\n❌ ZTNA SECURITY VERIFICATION TEST FAILED:', err);
-  process.exit(1);
+const app = express();
+app.use(express.json());
+app.use('/api/v1/ztna', ztnaRouter);
+const server = http.createServer(app);
+let base = '';
+
+async function call(method: string, path: string, token?: string, body?: unknown, headers: Record<string, string> = {}) {
+  const res = await fetch(`${base}/api/v1/ztna${path}`, {
+    method,
+    headers: { 'content-type': 'application/json', ...(token ? { authorization: `Bearer ${token}` } : {}), ...headers },
+    body: method === 'GET' ? undefined : JSON.stringify(body ?? {}),
+  });
+  let json: any = null;
+  try { json = await res.json(); } catch { /* empty */ }
+  return { status: res.status, body: json };
+}
+
+const now = () => Math.floor(Date.now() / 1000);
+const TENANT_A = `http-a-${crypto.randomUUID()}`;
+const TENANT_B = `http-b-${crypto.randomUUID()}`;
+const TENANT_OFF = `http-off-${crypto.randomUUID()}`;
+const tok = (tenantId: string, userId: string, perms: string[], stepUp = false, authTime?: number) =>
+  mintToken({ tenantId, userId, email: `${userId}@x.test`, permissions: perms, ...(stepUp ? { amr: ['pwd', 'mfa'], authTime: authTime ?? now() } : {}) });
+
+const fixtures: Record<string, string> = {};
+function concretePath(p: string, id: string) { return p.replace(':id', id); }
+function idFor(path: string): string {
+  if (path.startsWith('/applications')) return fixtures.appId;
+  if (path.startsWith('/identities')) return fixtures.userId;
+  if (path.startsWith('/policies')) return fixtures.policyId;
+  if (path.startsWith('/sessions')) return fixtures.sessionId;
+  if (path.startsWith('/access-requests')) return fixtures.requestId;
+  return 'none';
+}
+
+test('setup: start server and create tenant A fixtures (no seeded data)', async () => {
+  await new Promise<void>(r => server.listen(0, '127.0.0.1', () => r()));
+  base = `http://127.0.0.1:${(server.address() as any).port}`;
+  enableZtna(TENANT_A); enableZtna(TENANT_B);
+  addIdentity(TENANT_A, 'victim'); addDevice(TENANT_A, 'dv', 'victim');
+  const a = addApp(TENANT_A); fixtures.appId = a.id; fixtures.userId = 'victim';
+  fixtures.policyId = publishPolicy(TENANT_A, [a.id]).id;
+  fixtures.sessionId = addSession(TENANT_A, { userId: 'victim', applicationId: a.id }).id;
+  const req = await call('POST', '/access-requests', tok(TENANT_A, 'applicant', ['ztna.viewer']), { targetApplicationId: a.id, requestedDurationHours: 1, justification: 'Fixture access request' });
+  assert.equal(req.status, 201, JSON.stringify(req.body));
+  fixtures.requestId = req.body.data.id;
 });
+
+test('Route inventory matches the permission matrix (no unreviewed routes)', () => {
+  const routes = routerRoutes().map(r => `${r.method} ${r.path}`).sort();
+  assert.deepEqual(routes, Object.keys(ROUTE_PERMISSION).sort());
+});
+
+test('401 without a bearer token on every route', async () => {
+  for (const r of routerRoutes()) {
+    const res = await call(r.method, concretePath(r.path, idFor(r.path)));
+    assert.equal(res.status, 401, `${r.method} ${r.path}`);
+  }
+});
+
+test('401 with a forged / wrong-secret token on every route', async () => {
+  const forged = tok(TENANT_A, 'admin', ALL_PERMS).replace(/\.[^.]+$/, '.' + crypto.randomBytes(32).toString('base64url'));
+  for (const r of routerRoutes()) {
+    assert.equal((await call(r.method, concretePath(r.path, idFor(r.path)), forged)).status, 401, `${r.method} ${r.path}`);
+  }
+});
+
+test('403 PERMISSION_DENIED on every route for a token holding every OTHER ztna permission', async () => {
+  for (const r of routerRoutes()) {
+    const key = `${r.method} ${r.path}`;
+    const perms = ALL_PERMS.filter(p => p !== ROUTE_PERMISSION[key]);
+    const res = await call(r.method, concretePath(r.path, idFor(r.path)), tok(TENANT_A, 'limited', perms, true));
+    assert.equal(res.status, 403, key);
+    assert.equal(res.body.code, 'PERMISSION_DENIED', key);
+  }
+});
+
+test('403 ZTNA_FEATURE_DISABLED on every route except /flags when the module is disabled (default)', async () => {
+  const t = tok(TENANT_OFF, 'admin', ALL_PERMS, true);
+  for (const r of routerRoutes()) {
+    const res = await call(r.method, concretePath(r.path, 'x'), t, r.path === '/flags' && r.method === 'PUT' ? { simulatorEnabled: false } : {});
+    if (r.path === '/flags') assert.notEqual(res.body?.code, 'ZTNA_FEATURE_DISABLED');
+    else assert.equal(res.body?.code, 'ZTNA_FEATURE_DISABLED', `${r.method} ${r.path}`);
+  }
+});
+
+test('Step-up MFA: every high-impact route rejects missing amr, stale auth_time; accepts fresh strong auth', async () => {
+  for (const key of STEP_UP_ROUTES) {
+    const [method, path] = key.split(' ');
+    const p = concretePath(path, idFor(path));
+    const noAmr = await call(method, p, tok(TENANT_B, 'admin-b', ALL_PERMS));
+    assert.equal(noAmr.body?.code, 'STEP_UP_REQUIRED', `${key} without amr`);
+    const stale = await call(method, p, tok(TENANT_B, 'admin-b', ALL_PERMS, true, now() - 3600));
+    assert.equal(stale.body?.code, 'STEP_UP_REQUIRED', `${key} stale auth_time`);
+    const fresh = await call(method, p, tok(TENANT_B, 'admin-b', ALL_PERMS, true));
+    assert.notEqual(fresh.body?.code, 'STEP_UP_REQUIRED', `${key} fresh`);
+  }
+});
+
+test('Cross-tenant: every :id route with tenant A IDs under a tenant B admin token returns 404 and changes nothing', async () => {
+  const t = tok(TENANT_B, 'admin-b', ALL_PERMS, true);
+  const bodies: Record<string, unknown> = {
+    'POST /identities/:id/lifecycle': { action: 'SUSPEND' }, 'POST /sessions/:id/terminate': { reason: 'cross tenant attempt' },
+    'POST /access-requests/:id/reject': { reason: 'cross tenant attempt' },
+  };
+  for (const r of routerRoutes().filter(x => x.path.includes(':id'))) {
+    const key = `${r.method} ${r.path}`;
+    const res = await call(r.method, concretePath(r.path, idFor(r.path)), t, bodies[key] || {});
+    assert.equal(res.status, 404, `${key} → ${res.status} ${JSON.stringify(res.body)}`);
+  }
+  assert.equal(ztnaRepository.getSessionById(TENANT_A, fixtures.sessionId)!.state, 'ACTIVE');
+  assert.equal(ztnaRepository.getIdentityLinkByUserId(TENANT_A, 'victim')!.accountStatus, 'ACTIVE');
+  assert.equal(ztnaRepository.getAccessRequestById(TENANT_A, fixtures.requestId)!.status, 'PENDING_SPONSOR_APPROVAL');
+});
+
+test('Cross-tenant: tenant B list endpoints never return tenant A records', async () => {
+  const t = tok(TENANT_B, 'viewer-b', ['ztna.viewer']);
+  for (const p of ['/applications', '/identities', '/devices', '/policies', '/sessions', '/access-requests', '/decisions', '/events', '/enforcement/actions', '/drift-findings']) {
+    const res = await call('GET', p, t);
+    assert.equal(res.status, 200, p);
+    const text = JSON.stringify(res.body.data);
+    for (const id of Object.values(fixtures)) assert.ok(!text.includes(id), `${p} leaked ${id}`);
+  }
+});
+
+test('Cross-tenant/ZTNA-006: tenantId in request body is ignored by /evaluate and /simulate', async () => {
+  const t = tok(TENANT_B, 'analyst-b', ['ztna.analyst']);
+  const res = await call('POST', '/evaluate', t, { tenantId: TENANT_A, userId: 'victim', applicationId: fixtures.appId, deviceId: 'dv' });
+  assert.equal(res.status, 200);
+  assert.equal(res.body.data.tenantId, TENANT_B);
+  assert.equal(res.body.data.decision, 'DENY');
+  assert.equal(ztnaRepository.getDecisions(TENANT_A).some(d => d.decisionId === res.body.data.decisionId), false);
+});
+
+test('ZTNA-012: token without email/sub cannot perform actor-attributed writes (401)', async () => {
+  const t = mintToken({ tenantId: TENANT_A, userId: '', email: '', permissions: ALL_PERMS });
+  const res = await call('POST', '/policies', t, { name: 'x', applicationIds: ['*'], rules: [] });
+  assert.equal(res.status, 401);
+});
+
+test('ZTNA-009 over HTTP: applicant identity comes from the token; self-approval is blocked', async () => {
+  const applicant = tok(TENANT_A, 'applicant', ALL_PERMS, true);
+  const create = await call('POST', '/access-requests', applicant, { targetApplicationId: fixtures.appId, requestedDurationHours: 2, justification: 'Self approval attempt', applicantEmail: 'someone-else@x.test', applicantUserId: 'someone-else', status: 'APPROVED' });
+  assert.equal(create.status, 201);
+  assert.equal(create.body.data.applicantUserId, 'applicant');
+  assert.equal(create.body.data.status, 'PENDING_SPONSOR_APPROVAL');
+  const self = await call('POST', `/access-requests/${create.body.data.id}/approve-sponsor`, applicant);
+  assert.equal(self.status, 403); assert.equal(self.body.code, 'SOD_VIOLATION');
+  const skip = await call('POST', `/access-requests/${create.body.data.id}/approve-security`, tok(TENANT_A, 'sec', ALL_PERMS, true));
+  assert.equal(skip.status, 409);
+});
+
+test('Policy publish over HTTP: author cannot self-publish (403); another admin can (200)', async () => {
+  const author = tok(TENANT_A, 'author', ALL_PERMS, true);
+  const draft = await call('POST', '/policies', author, { name: 'HTTP policy', applicationIds: [fixtures.appId], rules: [ALLOW_MANAGED_RULE] });
+  assert.equal(draft.status, 201, JSON.stringify(draft.body));
+  const self = await call('POST', `/policies/${draft.body.data.id}/publish`, author);
+  assert.equal(self.status, 403); assert.equal(self.body.code, 'SOD_VIOLATION');
+  const ok = await call('POST', `/policies/${draft.body.data.id}/publish`, tok(TENANT_A, 'reviewer', ALL_PERMS, true));
+  assert.equal(ok.status, 200); assert.equal(ok.body.data.status, 'PUBLISHED');
+});
+
+test('Webhook over HTTP: bad signature 401, stale timestamp 401, missing key 400, replay deduplicated, valid 202', async () => {
+  const t = tok(TENANT_A, 'svc', ['ztna.integration_admin']);
+  const payload = { eventType: 'IDENTITY_RISK_ELEVATED', userId: 'victim', severity: 'HIGH' };
+  const body = JSON.stringify(payload);
+  const ts = String(now());
+  const key = crypto.randomUUID();
+  const sig = signWebhook(process.env.ZTNA_WEBHOOK_SECRET!, ts, key, body);
+  const h = (o: Record<string, string>) => ({ 'x-ztna-timestamp': ts, 'idempotency-key': key, 'x-ztna-signature': sig, ...o });
+  assert.equal((await call('POST', '/events/webhook', t, payload, h({ 'x-ztna-signature': 'a'.repeat(64) }))).status, 401);
+  assert.equal((await call('POST', '/events/webhook', t, payload, h({ 'x-ztna-timestamp': String(now() - 1000) }))).status, 401);
+  const noKey = await call('POST', '/events/webhook', t, payload, { 'x-ztna-timestamp': ts, 'x-ztna-signature': sig });
+  assert.equal(noKey.status, 400);
+  const ok = await call('POST', '/events/webhook', t, payload, h({}));
+  assert.equal(ok.status, 202, JSON.stringify(ok.body));
+  const replay = await call('POST', '/events/webhook', t, payload, h({}));
+  assert.equal(replay.status, 200); assert.equal(replay.body.data.duplicate, true);
+  const viewer = await call('POST', '/events/webhook', tok(TENANT_A, 'v', ['ztna.viewer']), payload, h({}));
+  assert.equal(viewer.status, 403);
+});
+
+test('Errors never leak internals (no SQL / stack in responses)', async () => {
+  const res = await call('POST', '/policies', tok(TENANT_A, 'author2', ALL_PERMS), { name: 'x' });
+  assert.equal(res.status, 400);
+  assert.ok(!/SELECT|INSERT|at .*\.ts:/i.test(JSON.stringify(res.body)));
+});
+
+test('teardown', async () => { await new Promise<void>(r => server.close(() => r())); });
+
+run('ZTNA HTTP Route Security');

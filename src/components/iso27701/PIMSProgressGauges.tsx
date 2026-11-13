@@ -143,7 +143,7 @@ export const PIMSProgressGauges: React.FC<PIMSProgressGaugesProps> = ({
               <h3 className={`text-sm sm:text-base font-extrabold ${isDark ? 'text-white' : 'text-slate-900'}`}>
                 PIMS Control Implementation Posture
               </h3>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">
+              <span className="px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">
                 ISO/IEC 27701:2019
               </span>
             </div>
@@ -194,7 +194,7 @@ export const PIMSProgressGauges: React.FC<PIMSProgressGaugesProps> = ({
                 Annex A (Controllers)
               </span>
             </div>
-            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+            <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
               §7.2–7.5 • 31 Controls
             </span>
           </div>
@@ -227,7 +227,7 @@ export const PIMSProgressGauges: React.FC<PIMSProgressGaugesProps> = ({
               <span className="text-2xl font-black font-mono tracking-tight text-indigo-600 dark:text-indigo-400">
                 {annexAMetrics.percent}%
               </span>
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
                 {annexAMetrics.implemented} / {annexAMetrics.total}
               </span>
             </div>
@@ -235,7 +235,7 @@ export const PIMSProgressGauges: React.FC<PIMSProgressGaugesProps> = ({
 
           {/* Breakdown Pills */}
           <div className="w-full mt-3 space-y-2">
-            <div className="flex items-center justify-between text-[11px] px-2 py-1 rounded-lg bg-slate-100/70 dark:bg-slate-800/60 font-mono">
+            <div className="flex items-center justify-between text-xs px-2 py-1 rounded-lg bg-slate-100/70 dark:bg-slate-800/60 font-mono">
               <span className="flex items-center space-x-1.5 text-emerald-600 dark:text-emerald-400 font-semibold">
                 <CheckCircle2 className="w-3 h-3" />
                 <span>{annexAMetrics.implemented} Implemented</span>
@@ -275,7 +275,7 @@ export const PIMSProgressGauges: React.FC<PIMSProgressGaugesProps> = ({
                 Overall PIMS Posture
               </span>
             </div>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 font-bold">
+            <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 font-bold">
               49 Total Controls
             </span>
           </div>
@@ -308,10 +308,10 @@ export const PIMSProgressGauges: React.FC<PIMSProgressGaugesProps> = ({
               <span className="text-3xl font-black font-mono tracking-tight text-emerald-600 dark:text-emerald-400">
                 {overallMetrics.percent}%
               </span>
-              <span className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mt-0.5">
+              <span className="text-xs font-extrabold text-slate-400 uppercase tracking-widest mt-0.5">
                 {overallMetrics.implemented} / {overallMetrics.total} Total
               </span>
-              <span className="text-[9px] font-mono text-emerald-500 mt-0.5">
+              <span className="text-xs font-mono text-emerald-500 mt-0.5">
                 {overallMetrics.percent >= 85 ? 'Stage 2 Ready' : 'Remediation Active'}
               </span>
             </div>
@@ -319,7 +319,7 @@ export const PIMSProgressGauges: React.FC<PIMSProgressGaugesProps> = ({
 
           {/* Breakdown Pills */}
           <div className="w-full mt-2 space-y-2">
-            <div className="flex items-center justify-between text-[11px] px-2 py-1 rounded-lg bg-slate-100/70 dark:bg-slate-800/60 font-mono">
+            <div className="flex items-center justify-between text-xs px-2 py-1 rounded-lg bg-slate-100/70 dark:bg-slate-800/60 font-mono">
               <span className="flex items-center space-x-1.5 text-emerald-600 dark:text-emerald-400 font-bold">
                 <CheckCircle2 className="w-3 h-3" />
                 <span>{overallMetrics.implemented} Impl.</span>
@@ -359,7 +359,7 @@ export const PIMSProgressGauges: React.FC<PIMSProgressGaugesProps> = ({
                 Annex B (Processors)
               </span>
             </div>
-            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
+            <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
               §8.2–8.5 • 18 Controls
             </span>
           </div>
@@ -392,7 +392,7 @@ export const PIMSProgressGauges: React.FC<PIMSProgressGaugesProps> = ({
               <span className="text-2xl font-black font-mono tracking-tight text-purple-600 dark:text-purple-400">
                 {annexBMetrics.percent}%
               </span>
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
                 {annexBMetrics.implemented} / {annexBMetrics.total}
               </span>
             </div>
@@ -400,7 +400,7 @@ export const PIMSProgressGauges: React.FC<PIMSProgressGaugesProps> = ({
 
           {/* Breakdown Pills */}
           <div className="w-full mt-3 space-y-2">
-            <div className="flex items-center justify-between text-[11px] px-2 py-1 rounded-lg bg-slate-100/70 dark:bg-slate-800/60 font-mono">
+            <div className="flex items-center justify-between text-xs px-2 py-1 rounded-lg bg-slate-100/70 dark:bg-slate-800/60 font-mono">
               <span className="flex items-center space-x-1.5 text-emerald-600 dark:text-emerald-400 font-semibold">
                 <CheckCircle2 className="w-3 h-3" />
                 <span>{annexBMetrics.implemented} Implemented</span>
@@ -448,7 +448,7 @@ export const PIMSProgressGauges: React.FC<PIMSProgressGaugesProps> = ({
           </span>
         </div>
 
-        <div className="flex items-center space-x-2 text-[11px] font-mono">
+        <div className="flex items-center space-x-2 text-xs font-mono">
           <span className="text-slate-400">Scoping Active:</span>
           <span className="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-bold text-slate-700 dark:text-slate-300">
             {scopingPreset === 'BOTH' ? 'Dual-Role (Annex A & B)' : scopingPreset === 'CONTROLLER_ONLY' ? 'Controller Primary' : 'Processor Primary'}

@@ -178,7 +178,7 @@ export const ContinuousComplianceTimeline: React.FC<ContinuousComplianceTimeline
               <h2 className="text-sm sm:text-base font-bold tracking-tight text-[var(--skanda-text-heading)]">
                 CONTINUOUS COMPLIANCE TIMELINE
               </h2>
-              <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border ${
+              <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded-full border ${
                 isLight ? 'bg-emerald-50 text-emerald-800 border-emerald-300' : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
               }`}>
                 IMMUTABLE AUDIT TRAIL
@@ -215,7 +215,7 @@ export const ContinuousComplianceTimeline: React.FC<ContinuousComplianceTimeline
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-2.5 py-1 rounded-lg transition font-semibold text-[11px] cursor-pointer ${
+                className={`px-2.5 py-1 rounded-lg transition font-semibold text-xs cursor-pointer ${
                   selectedCategory === cat
                     ? isLight ? 'bg-indigo-600 text-white shadow-xs' : 'bg-[#7C3AED] text-white shadow-xs'
                     : isLight ? 'text-slate-600 hover:text-slate-900' : 'text-[#A7B0C0] hover:text-white'
@@ -248,7 +248,7 @@ export const ContinuousComplianceTimeline: React.FC<ContinuousComplianceTimeline
             }`}>
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 pb-1">
                 <div className="flex items-center space-x-2 flex-wrap gap-y-1">
-                  <span className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded border ${getCategoryBadge(evt.category)}`}>
+                  <span className={`text-xs font-mono font-bold px-1.5 py-0.5 rounded border ${getCategoryBadge(evt.category)}`}>
                     {evt.category}
                   </span>
                   <span className="text-xs font-mono font-semibold text-[var(--skanda-text-secondary)]">
@@ -258,7 +258,7 @@ export const ContinuousComplianceTimeline: React.FC<ContinuousComplianceTimeline
                     • {evt.department}
                   </span>
                 </div>
-                <span className="text-[11px] font-mono text-[var(--skanda-text-muted)]">
+                <span className="text-xs font-mono text-[var(--skanda-text-muted)]">
                   {evt.timestamp}
                 </span>
               </div>
@@ -271,7 +271,7 @@ export const ContinuousComplianceTimeline: React.FC<ContinuousComplianceTimeline
               </p>
 
               {/* Attribution and Cryptographic Seal Bar */}
-              <div className={`mt-2.5 pt-2 border-t flex flex-col sm:flex-row sm:items-center justify-between text-[11px] gap-2 ${
+              <div className={`mt-2.5 pt-2 border-t flex flex-col sm:flex-row sm:items-center justify-between text-xs gap-2 ${
                 isLight ? 'border-slate-200 text-slate-600' : 'border-[#1B2639] text-[#7F8BA3]'
               }`}>
                 <div className="flex items-center space-x-1.5">
@@ -280,7 +280,7 @@ export const ContinuousComplianceTimeline: React.FC<ContinuousComplianceTimeline
                 </div>
 
                 <div className="flex items-center space-x-3">
-                  <span className="font-mono text-[10px] truncate max-w-[160px] sm:max-w-[200px]" title={`SHA-256 Seal: ${evt.sha256Seal}`}>
+                  <span className="font-mono text-xs truncate max-w-[160px] sm:max-w-[200px]" title={`SHA-256 Seal: ${evt.sha256Seal}`}>
                     Seal: {evt.sha256Seal.slice(0, 16)}...
                   </span>
                   <button

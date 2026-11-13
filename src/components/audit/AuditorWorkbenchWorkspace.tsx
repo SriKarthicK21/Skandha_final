@@ -149,7 +149,7 @@ export const AuditorWorkbenchWorkspace: React.FC<AuditorWorkbenchWorkspaceProps>
             <Lock className="w-3.5 h-3.5 text-emerald-400" />
             <span>Clean Room Quarantine: Server-side RLS enforced. Read-only verification active. Direct control mutations blocked.</span>
           </div>
-          <span className="font-mono text-[11px] text-slate-500">Master Seal: {enterpriseSummary.sha256AuditSeal.substring(0, 20)}...</span>
+          <span className="font-mono text-xs text-slate-500">Master Seal: {enterpriseSummary.sha256AuditSeal.substring(0, 20)}...</span>
         </div>
       </div>
 
@@ -183,7 +183,7 @@ export const AuditorWorkbenchWorkspace: React.FC<AuditorWorkbenchWorkspaceProps>
               <Icon className="w-3.5 h-3.5" />
               <span>{tab.label}</span>
               {tab.badge && (
-                <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
+                <span className={`text-xs px-1.5 py-0.2 rounded-full font-mono ${
                   isActive ? 'bg-indigo-500/20 text-indigo-200' : 'bg-slate-800 text-slate-400'
                 }`}>
                   {tab.badge}
@@ -228,14 +228,14 @@ export const AuditorWorkbenchWorkspace: React.FC<AuditorWorkbenchWorkspaceProps>
                 <span className="text-2xl font-bold text-indigo-400">{enterpriseSummary.overallConfidenceScore}%</span>
                 <span className="text-xs text-slate-500 font-mono">VERY HIGH</span>
               </div>
-              <p className="text-[11px] text-slate-400 mt-2">Weighted across 6 canonical diagnostic factors.</p>
+              <p className="text-xs text-slate-400 mt-2">Weighted across 6 canonical diagnostic factors.</p>
             </div>
 
             <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-4">
               <span className="text-xs text-slate-400 font-medium">Auditor Preliminary Opinion</span>
               <div className="mt-1">
                 <span className="text-sm font-bold text-emerald-400 block">{audit?.auditorOpinion || 'UNQUALIFIED CLEAN'}</span>
-                <span className="text-[11px] text-slate-400 mt-1 block">Zero critical non-conformities blocking certification.</span>
+                <span className="text-xs text-slate-400 mt-1 block">Zero critical non-conformities blocking certification.</span>
               </div>
             </div>
           </div>
@@ -254,8 +254,8 @@ export const AuditorWorkbenchWorkspace: React.FC<AuditorWorkbenchWorkspaceProps>
                     <span className="text-xs font-semibold text-slate-200">{fw.frameworkCode}</span>
                     <span className="text-xs font-bold text-emerald-400">{fw.readinessPercent}%</span>
                   </div>
-                  <p className="text-[11px] text-slate-400 mt-0.5 truncate">{fw.frameworkName}</p>
-                  <span className="text-[10px] text-indigo-300 font-mono block mt-2">{fw.compliantRequirements}/{fw.totalRequirements} Requirements Met</span>
+                  <p className="text-xs text-slate-400 mt-0.5 truncate">{fw.frameworkName}</p>
+                  <span className="text-xs text-indigo-300 font-mono block mt-2">{fw.compliantRequirements}/{fw.totalRequirements} Requirements Met</span>
                 </div>
               ))}
             </div>
@@ -284,7 +284,7 @@ export const AuditorWorkbenchWorkspace: React.FC<AuditorWorkbenchWorkspaceProps>
 
           <div className="bg-slate-900/60 border border-slate-800 rounded-xl overflow-hidden">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-800/50 text-slate-400 uppercase font-mono text-[10px] border-b border-slate-800">
+              <thead className="bg-slate-800/50 text-slate-400 uppercase font-mono text-xs border-b border-slate-800">
                 <tr>
                   <th className="py-2.5 px-3">Control Code</th>
                   <th className="py-2.5 px-3">Title</th>
@@ -301,10 +301,10 @@ export const AuditorWorkbenchWorkspace: React.FC<AuditorWorkbenchWorkspaceProps>
                     <tr key={ctrl.id} className="hover:bg-slate-800/30 transition-colors">
                       <td className="py-2.5 px-3 font-mono font-bold text-indigo-300">{ctrl.code}</td>
                       <td className="py-2.5 px-3 text-slate-200 font-medium">{ctrl.title}</td>
-                      <td className="py-2.5 px-3 text-slate-400 font-mono text-[11px]">{ctrl.category}</td>
+                      <td className="py-2.5 px-3 text-slate-400 font-mono text-xs">{ctrl.category}</td>
                       <td className="py-2.5 px-3 text-slate-300">{ctrl.owner}</td>
                       <td className="py-2.5 px-3">
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-semibold">
+                        <span className="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-semibold">
                           {ctrl.operatingEffectiveness}
                         </span>
                       </td>
@@ -342,7 +342,7 @@ export const AuditorWorkbenchWorkspace: React.FC<AuditorWorkbenchWorkspaceProps>
 
           <div className="bg-slate-900/60 border border-slate-800 rounded-xl overflow-hidden">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-800/50 text-slate-400 uppercase font-mono text-[10px] border-b border-slate-800">
+              <thead className="bg-slate-800/50 text-slate-400 uppercase font-mono text-xs border-b border-slate-800">
                 <tr>
                   <th className="py-2.5 px-3">Evidence Code</th>
                   <th className="py-2.5 px-3">Artifact Name</th>
@@ -357,14 +357,14 @@ export const AuditorWorkbenchWorkspace: React.FC<AuditorWorkbenchWorkspaceProps>
                   <tr key={ev.id} className="hover:bg-slate-800/30 transition-colors">
                     <td className="py-2.5 px-3 font-mono font-bold text-emerald-400">{ev.evidenceCode}</td>
                     <td className="py-2.5 px-3 text-slate-200 font-medium">{ev.name || ev.fileName}</td>
-                    <td className="py-2.5 px-3 font-mono text-[10px] text-slate-400">{ev.sha256Hash.substring(0, 24)}...</td>
-                    <td className="py-2.5 px-3 text-slate-400 font-mono text-[11px]">{ev.sourceType}</td>
+                    <td className="py-2.5 px-3 font-mono text-xs text-slate-400">{ev.sha256Hash.substring(0, 24)}...</td>
+                    <td className="py-2.5 px-3 text-slate-400 font-mono text-xs">{ev.sourceType}</td>
                     <td className="py-2.5 px-3">
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-semibold">
+                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-semibold">
                         {ev.verificationStatus}
                       </span>
                     </td>
-                    <td className="py-2.5 px-3 font-mono text-[11px] text-slate-400">
+                    <td className="py-2.5 px-3 font-mono text-xs text-slate-400">
                       {ev.validUntil ? new Date(ev.validUntil).toLocaleDateString() : 'N/A'}
                     </td>
                   </tr>
@@ -393,14 +393,14 @@ export const AuditorWorkbenchWorkspace: React.FC<AuditorWorkbenchWorkspaceProps>
                     <div className="flex items-center space-x-2">
                       <span className="text-xs font-mono font-bold text-indigo-300">{t.id}</span>
                       <span className="text-xs font-semibold text-slate-100">{t.testTitle}</span>
-                      <span className={`text-[10px] font-mono px-2 py-0.5 rounded font-bold ${
+                      <span className={`text-xs font-mono px-2 py-0.5 rounded font-bold ${
                         t.testResult === 'PASS' ? 'bg-emerald-500/10 text-emerald-400' : 'bg-rose-500/10 text-rose-400'
                       }`}>
                         {t.testResult}
                       </span>
                     </div>
                     <p className="text-xs text-slate-300 mt-1.5">{t.testProcedure}</p>
-                    <div className="flex items-center space-x-4 mt-2.5 text-[11px] text-slate-400 font-mono">
+                    <div className="flex items-center space-x-4 mt-2.5 text-xs text-slate-400 font-mono">
                       <span>Target Control: <strong className="text-indigo-300">{t.controlCode}</strong></span>
                       <span>Sample: <strong>{t.sampleSize} / {t.populationSize}</strong> ({t.samplingMethod})</span>
                       <span>Tester: <strong>{t.tester}</strong> ({t.testerRole})</span>
@@ -440,7 +440,7 @@ export const AuditorWorkbenchWorkspace: React.FC<AuditorWorkbenchWorkspaceProps>
                     <div className="flex items-center space-x-2">
                       <span className="text-xs font-mono font-bold text-rose-400">{f.findingCode}</span>
                       <span className="text-xs font-semibold text-slate-100">{f.title}</span>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-500/10 text-rose-300">{f.severity}</span>
+                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-rose-500/10 text-rose-300">{f.severity}</span>
                     </div>
                     <span className="text-xs font-mono text-slate-400">{f.status}</span>
                   </div>
@@ -450,10 +450,10 @@ export const AuditorWorkbenchWorkspace: React.FC<AuditorWorkbenchWorkspaceProps>
                     <div className="bg-slate-800/40 border border-slate-700/50 rounded-lg p-3 space-y-1.5">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-semibold text-indigo-300">CAPA: {capa.title} ({capa.capaCode})</span>
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-bold">{capa.status}</span>
+                        <span className="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-bold">{capa.status}</span>
                       </div>
-                      <p className="text-xs text-slate-300 font-mono text-[11px]">{capa.rootCauseAnalysis}</p>
-                      <div className="flex items-center space-x-3 text-[11px] text-slate-400 font-mono pt-1">
+                      <p className="text-xs text-slate-300 font-mono text-xs">{capa.rootCauseAnalysis}</p>
+                      <div className="flex items-center space-x-3 text-xs text-slate-400 font-mono pt-1">
                         <span>Owner: <strong>{capa.owner}</strong></span>
                         <span>•</span>
                         <span>Due: <strong>{capa.dueDate}</strong></span>
@@ -486,7 +486,7 @@ export const AuditorWorkbenchWorkspace: React.FC<AuditorWorkbenchWorkspaceProps>
 
           <div className="bg-slate-900/60 border border-slate-800 rounded-xl overflow-hidden">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-800/50 text-slate-400 uppercase font-mono text-[10px] border-b border-slate-800">
+              <thead className="bg-slate-800/50 text-slate-400 uppercase font-mono text-xs border-b border-slate-800">
                 <tr>
                   <th className="py-2.5 px-3">Event ID</th>
                   <th className="py-2.5 px-3">Timestamp</th>
@@ -500,13 +500,13 @@ export const AuditorWorkbenchWorkspace: React.FC<AuditorWorkbenchWorkspaceProps>
               <tbody className="divide-y divide-slate-800/60">
                 {recentAuditEvents.map(evt => (
                   <tr key={evt.id} className="hover:bg-slate-800/30 transition-colors">
-                    <td className="py-2 px-3 font-mono text-[11px] text-indigo-300">{evt.id}</td>
-                    <td className="py-2 px-3 font-mono text-[10px] text-slate-400">{new Date(evt.timestamp).toLocaleString()}</td>
-                    <td className="py-2 px-3 font-mono text-[11px] text-slate-300">{evt.eventType}</td>
-                    <td className="py-2 px-3 font-mono text-[11px] text-cyan-400">{evt.entityCode || evt.entityId}</td>
+                    <td className="py-2 px-3 font-mono text-xs text-indigo-300">{evt.id}</td>
+                    <td className="py-2 px-3 font-mono text-xs text-slate-400">{new Date(evt.timestamp).toLocaleString()}</td>
+                    <td className="py-2 px-3 font-mono text-xs text-slate-300">{evt.eventType}</td>
+                    <td className="py-2 px-3 font-mono text-xs text-cyan-400">{evt.entityCode || evt.entityId}</td>
                     <td className="py-2 px-3 text-slate-300">{evt.actor}</td>
                     <td className="py-2 px-3 text-slate-200 max-w-xs truncate">{evt.summary}</td>
-                    <td className="py-2 px-3 font-mono text-[10px] text-slate-500">{evt.integrityChecksum?.substring(0, 16)}...</td>
+                    <td className="py-2 px-3 font-mono text-xs text-slate-500">{evt.integrityChecksum?.substring(0, 16)}...</td>
                   </tr>
                 ))}
               </tbody>

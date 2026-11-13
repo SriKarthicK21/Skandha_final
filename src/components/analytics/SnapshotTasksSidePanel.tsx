@@ -202,7 +202,7 @@ export const SnapshotTasksSidePanel: React.FC<SnapshotTasksSidePanelProps> = ({
               <div className="p-5 border-b border-slate-800 bg-slate-950/90 flex flex-col gap-3 shrink-0">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-2">
-                    <span className="px-2.5 py-0.5 rounded-full bg-sky-950 border border-sky-800 text-sky-300 text-[10px] font-bold uppercase tracking-wider font-mono">
+                    <span className="px-2.5 py-0.5 rounded-full bg-sky-950 border border-sky-800 text-sky-300 text-xs font-bold uppercase tracking-wider font-mono">
                       Snapshot Drill-Down
                     </span>
                     <span className="text-xs text-slate-400 font-mono">
@@ -257,13 +257,13 @@ export const SnapshotTasksSidePanel: React.FC<SnapshotTasksSidePanelProps> = ({
                   {/* Score Pill */}
                   <div className="flex items-center space-x-2 bg-slate-900 px-3 py-2 rounded-xl border border-slate-800 shrink-0">
                     <div className="text-right">
-                      <div className="text-[10px] uppercase font-bold text-slate-400">Score at Date</div>
+                      <div className="text-xs uppercase font-bold text-slate-400">Score at Date</div>
                       <div className="text-base font-black text-sky-400 leading-tight">
                         {snapshot.overallMaturity}%
                       </div>
                     </div>
                     {prevSnapshot && (
-                      <span className={`px-2 py-0.5 rounded text-[11px] font-bold font-mono ${
+                      <span className={`px-2 py-0.5 rounded text-xs font-bold font-mono ${
                         scoreDelta >= 0 ? 'bg-emerald-950 text-emerald-300 border border-emerald-800' : 'bg-rose-950 text-rose-300 border border-rose-800'
                       }`}>
                         {scoreDelta >= 0 ? `+${scoreDelta}%` : `${scoreDelta}%`}
@@ -282,7 +282,7 @@ export const SnapshotTasksSidePanel: React.FC<SnapshotTasksSidePanelProps> = ({
                   </span>
                 </div>
 
-                <div className="flex items-center space-x-2 font-mono text-[10px] text-slate-400">
+                <div className="flex items-center space-x-2 font-mono text-xs text-slate-400">
                   <Hash className="w-3 h-3 text-indigo-400 shrink-0" />
                   <span className="truncate max-w-[150px] text-slate-300">
                     {snapshot.snapshotHash.substring(0, 16)}...
@@ -293,23 +293,23 @@ export const SnapshotTasksSidePanel: React.FC<SnapshotTasksSidePanelProps> = ({
               {/* Summary Impact KPIs */}
               <div className="p-5 border-b border-slate-800 bg-slate-900/50 grid grid-cols-3 gap-3 shrink-0">
                 <div className="p-3 rounded-xl bg-slate-950 border border-slate-800/80 text-center">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total Contributing Tasks</div>
+                  <div className="text-xs font-bold uppercase tracking-wider text-slate-400">Total Contributing Tasks</div>
                   <div className="text-lg font-black text-white mt-0.5">{tasks.length}</div>
-                  <div className="text-[10px] text-slate-400">Recorded for {snapshot.monthLabel}</div>
+                  <div className="text-xs text-slate-400">Recorded for {snapshot.monthLabel}</div>
                 </div>
 
                 <div className="p-3 rounded-xl bg-slate-950 border border-slate-800/80 text-center">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Gross Score Contribution</div>
+                  <div className="text-xs font-bold uppercase tracking-wider text-emerald-400">Gross Score Contribution</div>
                   <div className="text-lg font-black text-emerald-400 mt-0.5">+{totalScoreImpact}%</div>
-                  <div className="text-[10px] text-emerald-400/70">Sum of direct impacts</div>
+                  <div className="text-xs text-emerald-400/70">Sum of direct impacts</div>
                 </div>
 
                 <div className="p-3 rounded-xl bg-slate-950 border border-slate-800/80 text-center">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-sky-400">Auditor Sign-Off</div>
+                  <div className="text-xs font-bold uppercase tracking-wider text-sky-400">Auditor Sign-Off</div>
                   <div className="text-sm font-bold text-sky-300 mt-1 truncate">
                     {snapshot.auditReadinessVerdict.replace('_', ' ')}
                   </div>
-                  <div className="text-[10px] text-slate-400">Signed by Auditor</div>
+                  <div className="text-xs text-slate-400">Signed by Auditor</div>
                 </div>
               </div>
 
@@ -363,7 +363,7 @@ export const SnapshotTasksSidePanel: React.FC<SnapshotTasksSidePanelProps> = ({
                 </div>
 
                 {/* Quick Results Summary */}
-                <div className="flex items-center justify-between text-[11px] text-slate-400 px-1">
+                <div className="flex items-center justify-between text-xs text-slate-400 px-1">
                   <span>
                     Showing <strong className="text-slate-200">{filteredTasks.length}</strong> of {tasks.length} tasks
                   </span>
@@ -374,7 +374,7 @@ export const SnapshotTasksSidePanel: React.FC<SnapshotTasksSidePanelProps> = ({
                         setSelectedDomain('ALL');
                         setSelectedStatus('ALL');
                       }}
-                      className="text-sky-400 hover:underline text-[10px]"
+                      className="text-sky-400 hover:underline text-xs"
                     >
                       Reset filters
                     </button>
@@ -415,10 +415,10 @@ export const SnapshotTasksSidePanel: React.FC<SnapshotTasksSidePanelProps> = ({
                         {/* Top row: ID, Framework, Impact, Status */}
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center space-x-2">
-                            <span className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300 font-mono text-[10px] font-bold">
+                            <span className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300 font-mono text-xs font-bold">
                               {task.id}
                             </span>
-                            <span className="px-2 py-0.5 rounded bg-indigo-950/80 text-indigo-300 border border-indigo-800 font-mono text-[10px] font-semibold">
+                            <span className="px-2 py-0.5 rounded bg-indigo-950/80 text-indigo-300 border border-indigo-800 font-mono text-xs font-semibold">
                               {task.frameworkRef}
                             </span>
                           </div>
@@ -426,7 +426,7 @@ export const SnapshotTasksSidePanel: React.FC<SnapshotTasksSidePanelProps> = ({
                           <div className="flex items-center space-x-2">
                             {/* Score Contribution Pill */}
                             <span
-                              className={`px-2 py-0.5 rounded text-[10px] font-bold font-mono border ${getImpactTypeBadge(
+                              className={`px-2 py-0.5 rounded text-xs font-bold font-mono border ${getImpactTypeBadge(
                                 task.impactType
                               )}`}
                               title={`Direct score influence on this date: +${task.scoreImpact}%`}
@@ -435,7 +435,7 @@ export const SnapshotTasksSidePanel: React.FC<SnapshotTasksSidePanelProps> = ({
                             </span>
 
                             {/* Status Pill */}
-                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold border ${getStatusBadge(task.status)}`}>
+                            <span className={`px-2 py-0.5 rounded text-xs font-bold border ${getStatusBadge(task.status)}`}>
                               {task.status}
                             </span>
                           </div>
@@ -452,21 +452,21 @@ export const SnapshotTasksSidePanel: React.FC<SnapshotTasksSidePanelProps> = ({
                         </div>
 
                         {/* Metadata Grid */}
-                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px] pt-1 border-t border-slate-800/80">
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs pt-1 border-t border-slate-800/80">
                           <div>
-                            <span className="text-slate-400 block text-[10px]">Domain:</span>
+                            <span className="text-slate-400 block text-xs">Domain:</span>
                             <span className="text-slate-300 font-medium">{task.domain}</span>
                           </div>
 
                           <div>
-                            <span className="text-slate-400 block text-[10px]">Owner / Role:</span>
+                            <span className="text-slate-400 block text-xs">Owner / Role:</span>
                             <span className="text-slate-300 font-medium truncate block">
                               {task.assignedTo}
                             </span>
                           </div>
 
                           <div>
-                            <span className="text-slate-400 block text-[10px]">Signed Date:</span>
+                            <span className="text-slate-400 block text-xs">Signed Date:</span>
                             <span className="text-slate-300 font-mono">{task.completionDate}</span>
                           </div>
                         </div>
@@ -476,20 +476,20 @@ export const SnapshotTasksSidePanel: React.FC<SnapshotTasksSidePanelProps> = ({
                           <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between text-xs">
                             <div className="flex items-center space-x-2 truncate max-w-sm">
                               <FileText className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                              <span className="text-slate-400 text-[11px]">Deliverable:</span>
-                              <span className="text-amber-300 font-mono text-[11px] truncate font-medium">
+                              <span className="text-slate-400 text-xs">Deliverable:</span>
+                              <span className="text-amber-300 font-mono text-xs truncate font-medium">
                                 {task.evidenceRef}
                               </span>
                             </div>
 
-                            <span className="px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 text-[9px] font-mono shrink-0">
+                            <span className="px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 text-xs font-mono shrink-0">
                               Verified Artifact
                             </span>
                           </div>
                         )}
 
                         {/* Auditor Validation Statement */}
-                        <div className="text-[11px] text-slate-400 italic bg-slate-900/40 p-2 rounded-lg border border-slate-800/60 flex items-start space-x-2">
+                        <div className="text-xs text-slate-400 italic bg-slate-900/40 p-2 rounded-lg border border-slate-800/60 flex items-start space-x-2">
                           <UserCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
                           <span>
                             <strong>Auditor Finding:</strong> &ldquo;{task.auditorVerification}&rdquo;
@@ -500,7 +500,7 @@ export const SnapshotTasksSidePanel: React.FC<SnapshotTasksSidePanelProps> = ({
                         <div className="flex items-center justify-between pt-1 text-xs">
                           <button
                             onClick={() => handleCopyTask(task)}
-                            className="text-[11px] text-slate-400 hover:text-white flex items-center space-x-1 transition"
+                            className="text-xs text-slate-400 hover:text-white flex items-center space-x-1 transition"
                             title="Copy task details"
                           >
                             {isCopied ? (
@@ -519,7 +519,7 @@ export const SnapshotTasksSidePanel: React.FC<SnapshotTasksSidePanelProps> = ({
                           {onNavigateToTask && (
                             <button
                               onClick={() => onNavigateToTask(task.id, task.frameworkRef)}
-                              className="text-[11px] text-sky-400 hover:text-sky-300 flex items-center space-x-1 font-medium transition"
+                              className="text-xs text-sky-400 hover:text-sky-300 flex items-center space-x-1 font-medium transition"
                             >
                               <span>View control details</span>
                               <ArrowUpRight className="w-3 h-3" />

@@ -8,6 +8,25 @@
 
 import crypto from 'crypto';
 
+// The durable ledger is injected at server start-up (server/services/audit/registerDurableAudit.ts)
+// so that this module stays free of database imports: several browser bundles import it.
+const GENESIS_HASH = '0'.repeat(64);
+export interface AuditLedgerPort {
+  isAvailable(): boolean;
+  append<T extends { id: string; tenantId: string; action: string; timestamp: string; previousHash: string; integrityHash: string }>(build: (previousHash: string) => T): T;
+  listByTenant<T>(tenantId: string, limit: number): T[];
+  iterateAll<T>(): Iterable<T>;
+  count(): number;
+}
+const NO_LEDGER: AuditLedgerPort = {
+  isAvailable: () => false,
+  append: () => { throw new Error('No durable audit ledger registered'); },
+  listByTenant: () => [],
+  iterateAll: () => [],
+  count: () => 0,
+};
+let durableAuditLedger: AuditLedgerPort = NO_LEDGER;
+
 export interface AuditRecord {
   id: string;
   tenantId: string;
@@ -26,6 +45,10 @@ export interface AuditRecord {
   timestamp: string;
   previousHash: string;
   integrityHash: string;
+  /** SHA-256 over previousState/newState/actorIp/requestId/correlationId, bound into integrityHash. */
+  payloadDigest?: string;
+  /** Whether the record was written to the durable append-only ledger. */
+  persisted?: boolean;
 }
 
 export interface OutboxEvent {
@@ -45,9 +68,15 @@ export class EnterpriseAuditService {
   private static instance: EnterpriseAuditService;
   private auditLogStore: AuditRecord[] = [];
   private outboxStore: OutboxEvent[] = [];
-  private latestIntegrityHash = '0000000000000000000000000000000000000000000000000000000000000000';
+  private latestIntegrityHash = GENESIS_HASH;
+  private durableWriteFailures = 0;
 
   private constructor() {}
+
+  /** Registers the durable, append-only ledger (server start-up only). */
+  public static registerDurableLedger(ledger: AuditLedgerPort): void {
+    durableAuditLedger = ledger;
+  }
 
   public static getInstance(): EnterpriseAuditService {
     if (!EnterpriseAuditService.instance) {
@@ -89,50 +118,90 @@ export class EnterpriseAuditService {
   }): AuditRecord {
     const id = `AUDIT-${Date.now()}-${crypto.randomBytes(4).toString('hex')}`;
     const timestamp = new Date().toISOString();
-    const previousHash = this.latestIntegrityHash;
 
-    const canonicalBody = this.canonicalizePayload({
-      id,
-      tenantId: params.tenantId,
-      action: params.action,
-      entity: params.entity,
-      entityId: params.entityId,
-      actor: params.actor,
-      actorRole: params.actorRole,
-      result: params.result || 'SUCCESS',
-      timestamp,
-      previousHash,
-      reason: params.reason || ''
-    });
-
-    const integrityHash = crypto
-      .createHash('sha256')
-      .update(previousHash + ':' + canonicalBody)
-      .digest('hex');
-
-    const record: AuditRecord = {
-      id,
-      tenantId: params.tenantId,
-      action: params.action,
-      entity: params.entity,
-      entityId: params.entityId,
-      actor: params.actor,
-      actorRole: params.actorRole,
-      actorIp: params.actorIp || '127.0.0.1',
-      previousState: params.previousState,
-      newState: params.newState,
-      reason: params.reason,
-      requestId: params.requestId || `req-${crypto.randomBytes(4).toString('hex')}`,
-      correlationId: params.correlationId || `corr-${crypto.randomBytes(4).toString('hex')}`,
-      result: params.result || 'SUCCESS',
-      timestamp,
-      previousHash,
-      integrityHash
+    const build = (previousHash: string): AuditRecord => {
+      const requestId = params.requestId || `req-${crypto.randomBytes(4).toString('hex')}`;
+      const correlationId = params.correlationId || `corr-${crypto.randomBytes(4).toString('hex')}`;
+      const record: AuditRecord = {
+        id,
+        tenantId: params.tenantId,
+        action: params.action,
+        entity: params.entity,
+        entityId: params.entityId,
+        actor: params.actor,
+        actorRole: params.actorRole,
+        actorIp: params.actorIp || '127.0.0.1',
+        previousState: params.previousState,
+        newState: params.newState,
+        reason: params.reason,
+        requestId,
+        correlationId,
+        result: params.result || 'SUCCESS',
+        timestamp,
+        previousHash,
+        integrityHash: '',
+      };
+      record.payloadDigest = this.computePayloadDigest(record);
+      record.integrityHash = this.computeIntegrityHash(record);
+      return record;
     };
 
-    this.latestIntegrityHash = integrityHash;
+    let record: AuditRecord;
+    if (durableAuditLedger.isAvailable()) {
+      try {
+        record = { ...durableAuditLedger.append(build), persisted: true };
+      } catch (err: any) {
+        // Durable write failed: keep the record in memory and flag it as not persisted.
+        console.error(`[EnterpriseAuditService] Durable audit append failed: ${err?.message || err}`);
+        this.durableWriteFailures++;
+        record = { ...build(this.latestIntegrityHash), persisted: false };
+      }
+    } else {
+      record = { ...build(this.latestIntegrityHash), persisted: false };
+    }
+
+    this.latestIntegrityHash = record.integrityHash;
     this.auditLogStore.push(record);
+    if (this.auditLogStore.length > 10000) this.auditLogStore.splice(0, this.auditLogStore.length - 10000);
     return record;
+  }
+
+  /** Digest over the mutable payload fields, recomputed from the record on verification. */
+  private computePayloadDigest(record: AuditRecord): string {
+    return crypto.createHash('sha256').update(this.canonicalizePayload({
+      previousState: record.previousState ?? null,
+      newState: record.newState ?? null,
+      actorIp: record.actorIp || '',
+      requestId: record.requestId || '',
+      correlationId: record.correlationId || '',
+    })).digest('hex');
+  }
+
+  /** Hash over the canonical audit fields plus the payload digest (when present). */
+  private computeIntegrityHash(record: AuditRecord): string {
+    const canonicalBody = this.canonicalizePayload({
+      id: record.id,
+      tenantId: record.tenantId,
+      action: record.action,
+      entity: record.entity,
+      entityId: record.entityId,
+      actor: record.actor,
+      actorRole: record.actorRole,
+      result: record.result,
+      timestamp: record.timestamp,
+      previousHash: record.previousHash,
+      reason: record.reason || '',
+      ...(record.payloadDigest ? { payloadDigest: record.payloadDigest } : {}),
+    });
+    return crypto.createHash('sha256').update(record.previousHash + ':' + canonicalBody).digest('hex');
+  }
+
+  /** Durability status of the audit trail. */
+  public health(): { durable: boolean; ledgerRecords: number | null; durableWriteFailures: number } {
+    const durable = durableAuditLedger.isAvailable() && this.durableWriteFailures === 0;
+    let ledgerRecords: number | null = null;
+    try { ledgerRecords = durableAuditLedger.isAvailable() ? durableAuditLedger.count() : null; } catch { ledgerRecords = null; }
+    return { durable, ledgerRecords, durableWriteFailures: this.durableWriteFailures };
   }
 
   /**
@@ -377,6 +446,11 @@ export class EnterpriseAuditService {
   }
 
   public getAuditLogs(tenantId: string, limit: number = 100): AuditRecord[] {
+    if (durableAuditLedger.isAvailable()) {
+      try {
+        return durableAuditLedger.listByTenant<AuditRecord>(tenantId, limit).map(r => ({ ...r, persisted: true }));
+      } catch { /* fall through to process memory */ }
+    }
     return this.auditLogStore
       .filter(l => l.tenantId === tenantId)
       .slice(-limit)
@@ -398,41 +472,20 @@ export class EnterpriseAuditService {
   /**
    * Cryptographically verifies the unbroken continuity of the Audit Hash Chain
    */
-  public verifyAuditChainIntegrity(): { valid: boolean; totalRecords: number; brokenAt?: number } {
-    let prevHash = '0000000000000000000000000000000000000000000000000000000000000000';
-    for (let i = 0; i < this.auditLogStore.length; i++) {
-      const record = this.auditLogStore[i];
-      if (record.previousHash !== prevHash) {
-        return { valid: false, totalRecords: this.auditLogStore.length, brokenAt: i };
+  public verifyAuditChainIntegrity(): { valid: boolean; totalRecords: number; brokenAt?: number; source: 'DURABLE_LEDGER' | 'PROCESS_MEMORY' } {
+    const useLedger = durableAuditLedger.isAvailable();
+    const records: Iterable<AuditRecord> = useLedger ? durableAuditLedger.iterateAll<AuditRecord>() : this.auditLogStore;
+    let prevHash = GENESIS_HASH;
+    let i = 0;
+    for (const record of records) {
+      const digestOk = !record.payloadDigest || this.computePayloadDigest(record) === record.payloadDigest;
+      if (record.previousHash !== prevHash || !digestOk || this.computeIntegrityHash(record) !== record.integrityHash) {
+        return { valid: false, totalRecords: useLedger ? durableAuditLedger.count() : this.auditLogStore.length, brokenAt: i, source: useLedger ? 'DURABLE_LEDGER' : 'PROCESS_MEMORY' };
       }
-
-      const canonicalBody = this.canonicalizePayload({
-        id: record.id,
-        tenantId: record.tenantId,
-        action: record.action,
-        entity: record.entity,
-        entityId: record.entityId,
-        actor: record.actor,
-        actorRole: record.actorRole,
-        result: record.result,
-        timestamp: record.timestamp,
-        previousHash: record.previousHash,
-        reason: record.reason || ''
-      });
-
-      const recomputedHash = crypto
-        .createHash('sha256')
-        .update(prevHash + ':' + canonicalBody)
-        .digest('hex');
-
-      if (recomputedHash !== record.integrityHash) {
-        return { valid: false, totalRecords: this.auditLogStore.length, brokenAt: i };
-      }
-
       prevHash = record.integrityHash;
+      i++;
     }
-
-    return { valid: true, totalRecords: this.auditLogStore.length };
+    return { valid: true, totalRecords: i, source: useLedger ? 'DURABLE_LEDGER' : 'PROCESS_MEMORY' };
   }
 }
 

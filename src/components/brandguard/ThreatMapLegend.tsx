@@ -190,7 +190,7 @@ export const ThreatMapLegend: React.FC<ThreatMapLegendProps> = ({
         } ${className}`}
       >
         <div className="flex items-center space-x-2 flex-wrap gap-y-1">
-          <div className="flex items-center space-x-1.5 text-[11px] font-bold text-slate-700 dark:text-slate-300 mr-1">
+          <div className="flex items-center space-x-1.5 text-xs font-bold text-slate-700 dark:text-slate-300 mr-1">
             <Layers className="w-3.5 h-3.5 text-indigo-400" />
             <span>Map Legend:</span>
           </div>
@@ -198,39 +198,39 @@ export const ThreatMapLegend: React.FC<ThreatMapLegendProps> = ({
           {/* Active Exfiltration Dynamic Badge */}
           <div
             id="threat-legend-compact-active-exfiltration-badge"
-            className="flex items-center space-x-1.5 px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-500/15 text-rose-500 dark:text-rose-400 border border-rose-500/30"
+            className="flex items-center space-x-1.5 px-2 py-0.5 rounded-md text-xs font-bold bg-rose-500/15 text-rose-500 dark:text-rose-400 border border-rose-500/30"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping shrink-0" />
             <span>Active Exfiltration: {activeExfiltrationCount ?? 0}</span>
-            <span className="text-[9px] font-mono opacity-80">(Dash 6 8)</span>
+            <span className="text-xs font-mono opacity-80">(Dash 6 8)</span>
           </div>
 
           {/* Passive Monitoring Dynamic Badge */}
           <div
             id="threat-legend-compact-passive-monitoring-badge"
-            className="flex items-center space-x-1.5 px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-500/15 text-sky-500 dark:text-sky-400 border border-sky-500/30"
+            className="flex items-center space-x-1.5 px-2 py-0.5 rounded-md text-xs font-bold bg-sky-500/15 text-sky-500 dark:text-sky-400 border border-sky-500/30"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0" />
             <span>Passive Monitoring: {passiveMonitoringCount ?? 0}</span>
-            <span className="text-[9px] font-mono opacity-80">(Dotted 2 4)</span>
+            <span className="text-xs font-mono opacity-80">(Dotted 2 4)</span>
           </div>
 
           {/* Target HQ Badge */}
-          <div className="flex items-center space-x-1.5 px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">
+          <div className="flex items-center space-x-1.5 px-2 py-0.5 rounded-md text-xs font-bold bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">
             <ShieldCheck className="w-3 h-3 text-indigo-400" />
             <span>Target: {protectedHqName}</span>
           </div>
 
           {/* Critical Beacon Count Badge */}
           {criticalHostsCount !== undefined && criticalHostsCount > 0 && (
-            <div className="flex items-center space-x-1 px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-rose-500/20 text-rose-400">
+            <div className="flex items-center space-x-1 px-1.5 py-0.5 rounded text-xs font-mono font-bold bg-rose-500/20 text-rose-400">
               <span>🚨 {criticalHostsCount} Critical Host{criticalHostsCount === 1 ? '' : 's'}</span>
             </div>
           )}
 
           {/* Active Isolation Filter Badge */}
           {selectedCountryCode && (
-            <div className="flex items-center space-x-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-500/25 text-rose-300 border border-rose-500/50">
+            <div className="flex items-center space-x-1 px-2 py-0.5 rounded-md text-xs font-bold bg-rose-500/25 text-rose-300 border border-rose-500/50">
               <span>Isolated: [{selectedCountryCode}]</span>
             </div>
           )}
@@ -239,7 +239,7 @@ export const ThreatMapLegend: React.FC<ThreatMapLegendProps> = ({
         <button
           id="threat-legend-expand-btn"
           onClick={() => setIsCompact(false)}
-          className="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition cursor-pointer border border-slate-300 dark:border-slate-700 shrink-0 flex items-center space-x-1"
+          className="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition cursor-pointer border border-slate-300 dark:border-slate-700 shrink-0 flex items-center space-x-1"
           title="Expand detailed taxonomy and connection guides"
         >
           <span>Expand Legend</span>
@@ -269,11 +269,11 @@ export const ThreatMapLegend: React.FC<ThreatMapLegendProps> = ({
               <span className="text-xs font-bold tracking-tight text-slate-900 dark:text-slate-100">
                 Threat Cartography Legend
               </span>
-              <span className="px-1.5 py-0.2 rounded text-[9px] font-mono font-bold bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+              <span className="px-1.5 py-0.2 rounded text-xs font-mono font-bold bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
                 Live Taxonomy
               </span>
             </div>
-            <p className="text-[10px] text-slate-500 dark:text-slate-400 hidden sm:block">
+            <p className="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">
               Marker colors, geometry shapes, and dynamic connection flow definitions
             </p>
           </div>
@@ -283,7 +283,7 @@ export const ThreatMapLegend: React.FC<ThreatMapLegendProps> = ({
             {activeExfiltrationCount !== undefined && (
               <span
                 id="threat-legend-active-exfiltration-indicator"
-                className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-500/15 text-rose-500 dark:text-rose-400 border border-rose-500/30 flex items-center gap-1"
+                className="px-2 py-0.5 rounded-md text-xs font-bold bg-rose-500/15 text-rose-500 dark:text-rose-400 border border-rose-500/30 flex items-center gap-1"
                 title={`${activeExfiltrationCount} active exfiltration streams detected`}
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping" />
@@ -293,7 +293,7 @@ export const ThreatMapLegend: React.FC<ThreatMapLegendProps> = ({
             {passiveMonitoringCount !== undefined && (
               <span
                 id="threat-legend-passive-monitoring-indicator"
-                className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-500/15 text-sky-500 dark:text-sky-400 border border-sky-500/30 flex items-center gap-1"
+                className="px-2 py-0.5 rounded-md text-xs font-bold bg-sky-500/15 text-sky-500 dark:text-sky-400 border border-sky-500/30 flex items-center gap-1"
                 title={`${passiveMonitoringCount} passive monitoring vectors monitored`}
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
@@ -305,7 +305,7 @@ export const ThreatMapLegend: React.FC<ThreatMapLegendProps> = ({
 
         <div className="flex items-center space-x-2">
           {/* Quick Filter Pill Buttons */}
-          <div className="hidden md:flex items-center space-x-1 text-[10px]">
+          <div className="hidden md:flex items-center space-x-1 text-xs">
             <button
               onClick={() => setActiveTab('all')}
               className={`px-2 py-0.5 rounded-md font-semibold transition cursor-pointer ${
@@ -362,7 +362,7 @@ export const ThreatMapLegend: React.FC<ThreatMapLegendProps> = ({
           <button
             id="threat-legend-minimize-btn"
             onClick={() => setIsCompact(true)}
-            className="flex items-center space-x-1 px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition cursor-pointer border border-slate-300 dark:border-slate-700"
+            className="flex items-center space-x-1 px-2 py-1 rounded-lg text-xs font-bold bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition cursor-pointer border border-slate-300 dark:border-slate-700"
             title="Minimize legend to single non-blocking bar"
           >
             <span>Minimize</span>
@@ -372,7 +372,7 @@ export const ThreatMapLegend: React.FC<ThreatMapLegendProps> = ({
           {/* Expand/Collapse Detailed Guide Toggle */}
           <button
             onClick={() => setIsExpanded(prev => !prev)}
-            className="flex items-center space-x-1 px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition cursor-pointer border border-slate-300 dark:border-slate-700"
+            className="flex items-center space-x-1 px-2 py-1 rounded-lg text-xs font-bold bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition cursor-pointer border border-slate-300 dark:border-slate-700"
             title={isExpanded ? 'Collapse detailed guide' : 'Expand full taxonomy guide'}
             aria-expanded={isExpanded}
           >
@@ -388,11 +388,11 @@ export const ThreatMapLegend: React.FC<ThreatMapLegendProps> = ({
         {(activeTab === 'all' || activeTab === 'lines') && (
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                 <Activity className="w-3 h-3 text-rose-500" />
                 Connection Line Types & Ingress Flow
               </span>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400">
+              <span className="text-xs text-slate-500 dark:text-slate-400">
                 Visualizing Threat Vector Movement
               </span>
             </div>
@@ -424,17 +424,17 @@ export const ThreatMapLegend: React.FC<ThreatMapLegendProps> = ({
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center space-x-1.5">
-                    <span className="text-[11px] font-bold text-rose-600 dark:text-rose-400 truncate">
+                    <span className="text-xs font-bold text-rose-600 dark:text-rose-400 truncate">
                       Active Exfiltration
                     </span>
                     <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping shrink-0" />
                     {activeExfiltrationCount !== undefined && (
-                      <span className="ml-auto text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-400 border border-rose-500/30 shrink-0">
+                      <span className="ml-auto text-xs font-mono font-bold px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-400 border border-rose-500/30 shrink-0">
                         {activeExfiltrationCount} Active
                       </span>
                     )}
                   </div>
-                  <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-tight truncate">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-tight truncate">
                     Rapid dash-flow (6 8) • {showArcs === false ? 'Arcs hidden' : `${activeExfiltrationCount ?? 0} active egress vectors`}
                   </p>
                 </div>
@@ -466,16 +466,16 @@ export const ThreatMapLegend: React.FC<ThreatMapLegendProps> = ({
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center space-x-1.5">
-                    <span className="text-[11px] font-bold text-sky-600 dark:text-sky-400 truncate">
+                    <span className="text-xs font-bold text-sky-600 dark:text-sky-400 truncate">
                       Passive Monitoring
                     </span>
                     {passiveMonitoringCount !== undefined && (
-                      <span className="ml-auto text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30 shrink-0">
+                      <span className="ml-auto text-xs font-mono font-bold px-1.5 py-0.2 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30 shrink-0">
                         {passiveMonitoringCount} Monitored
                       </span>
                     )}
                   </div>
-                  <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-tight truncate">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-tight truncate">
                     Dotted trajectory (2 4) • {showArcs === false ? 'Arcs hidden' : `${passiveMonitoringCount ?? 0} reconnaissance vectors`}
                   </p>
                 </div>
@@ -507,16 +507,16 @@ export const ThreatMapLegend: React.FC<ThreatMapLegendProps> = ({
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center space-x-1.5">
-                    <span className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 truncate">
+                    <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 truncate">
                       Isolated Forensic Vector
                     </span>
                     {selectedCountryCode && (
-                      <span className="ml-auto text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-rose-500/25 text-rose-300 border border-rose-500/40 animate-pulse shrink-0">
+                      <span className="ml-auto text-xs font-mono font-bold px-1.5 py-0.2 rounded bg-rose-500/25 text-rose-300 border border-rose-500/40 animate-pulse shrink-0">
                         [{selectedCountryCode}]
                       </span>
                     )}
                   </div>
-                  <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-tight truncate">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-tight truncate">
                     {selectedCountryCode ? `Isolated focus on [${selectedCountryCode}] egress route` : 'Amplified glow • Click origin country to isolate'}
                   </p>
                 </div>
@@ -529,11 +529,11 @@ export const ThreatMapLegend: React.FC<ThreatMapLegendProps> = ({
         {(activeTab === 'all' || activeTab === 'shapes') && (
           <div className="space-y-1.5 pt-1">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                 <Radio className="w-3 h-3 text-indigo-400" />
                 Marker Shapes & Cartographic Geometry
               </span>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400">
+              <span className="text-xs text-slate-500 dark:text-slate-400">
                 Node Structural Identification
               </span>
             </div>
@@ -555,10 +555,10 @@ export const ThreatMapLegend: React.FC<ThreatMapLegendProps> = ({
                   </svg>
                 </div>
                 <div className="min-w-0">
-                  <span className="text-[11px] font-bold text-indigo-500 dark:text-indigo-400">
+                  <span className="text-xs font-bold text-indigo-500 dark:text-indigo-400">
                     Target HQ ({protectedHqName})
                   </span>
-                  <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-tight truncate">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-tight truncate">
                     Concentric ring • 0 Ingress breaches
                   </p>
                 </div>
@@ -582,16 +582,16 @@ export const ThreatMapLegend: React.FC<ThreatMapLegendProps> = ({
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center space-x-1.5">
-                    <span className="text-[11px] font-bold text-rose-600 dark:text-rose-400">
+                    <span className="text-xs font-bold text-rose-600 dark:text-rose-400">
                       Active Rogue Beacon
                     </span>
                     {criticalHostsCount !== undefined && (
-                      <span className="text-[9px] font-mono font-bold text-rose-400 bg-rose-500/15 px-1 rounded">
+                      <span className="text-xs font-mono font-bold text-rose-400 bg-rose-500/15 px-1 rounded">
                         {criticalHostsCount}
                       </span>
                     )}
                   </div>
-                  <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-tight truncate">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-tight truncate">
                     Circular radar • Subtle breathing animation
                   </p>
                 </div>
@@ -613,16 +613,16 @@ export const ThreatMapLegend: React.FC<ThreatMapLegendProps> = ({
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center space-x-1.5">
-                    <span className="text-[11px] font-bold text-amber-600 dark:text-amber-400">
+                    <span className="text-xs font-bold text-amber-600 dark:text-amber-400">
                       Reconnaissance Node
                     </span>
                     {elevatedHostsCount !== undefined && (
-                      <span className="text-[9px] font-mono font-bold text-amber-400 bg-amber-500/15 px-1 rounded">
+                      <span className="text-xs font-mono font-bold text-amber-400 bg-amber-500/15 px-1 rounded">
                         {elevatedHostsCount}
                       </span>
                     )}
                   </div>
-                  <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-tight truncate">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-tight truncate">
                     Diamond shape • Staging & parked
                   </p>
                 </div>
@@ -639,21 +639,21 @@ export const ThreatMapLegend: React.FC<ThreatMapLegendProps> = ({
               >
                 <div className="w-8 h-8 shrink-0 rounded-lg bg-rose-500/15 flex items-center justify-center border border-rose-500/30">
                   <div className="w-5 h-5 rounded-full bg-rose-600 border border-white flex items-center justify-center shadow-xs">
-                    <span className="font-mono font-black text-[9px] text-white">3</span>
+                    <span className="font-mono font-black text-xs text-white">3</span>
                   </div>
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center space-x-1.5">
-                    <span className="text-[11px] font-bold text-rose-500 dark:text-rose-400">
+                    <span className="text-xs font-bold text-rose-500 dark:text-rose-400">
                       Threat Cluster Marker
                     </span>
                     {clusteringActive !== undefined && (
-                      <span className={`text-[9px] font-mono font-bold px-1 rounded ${clusteringActive ? 'bg-cyan-500/20 text-cyan-400' : 'bg-slate-700 text-slate-400'}`}>
+                      <span className={`text-xs font-mono font-bold px-1 rounded ${clusteringActive ? 'bg-cyan-500/20 text-cyan-400' : 'bg-slate-700 text-slate-400'}`}>
                         {clusteringActive ? 'Active' : 'Unbundled'}
                       </span>
                     )}
                   </div>
-                  <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-tight truncate">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-tight truncate">
                     Count bubble • Unbundles on zoom
                   </p>
                 </div>
@@ -666,11 +666,11 @@ export const ThreatMapLegend: React.FC<ThreatMapLegendProps> = ({
         {(activeTab === 'all' || activeTab === 'colors') && (
           <div className="space-y-1.5 pt-1">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                 <ShieldAlert className="w-3 h-3 text-amber-500" />
                 Marker Colors & Severity Thresholds
               </span>
-              <div className="flex items-center space-x-2 text-[10px] text-slate-500 dark:text-slate-400">
+              <div className="flex items-center space-x-2 text-xs text-slate-500 dark:text-slate-400">
                 <span className="font-semibold">Basemap Shading:</span>
                 <span className={`inline-block w-2.5 h-2.5 rounded-xs border ${isLight ? 'bg-white border-slate-300' : 'bg-[#1E293B] border-slate-700'}`} title="0 Incidents" />
                 <span>0</span>
@@ -690,8 +690,8 @@ export const ThreatMapLegend: React.FC<ThreatMapLegendProps> = ({
               }`}>
                 <span className="w-3 h-3 rounded-full bg-rose-500 shrink-0 shadow-xs shadow-rose-500/50" />
                 <div className="min-w-0">
-                  <div className="font-bold text-[11px] text-rose-500">Critical Host</div>
-                  <div className="text-[10px] text-slate-400">Score &gt;= 80 (Takedown)</div>
+                  <div className="font-bold text-xs text-rose-500">Critical Host</div>
+                  <div className="text-xs text-slate-400">Score &gt;= 80 (Takedown)</div>
                 </div>
               </div>
 
@@ -701,8 +701,8 @@ export const ThreatMapLegend: React.FC<ThreatMapLegendProps> = ({
               }`}>
                 <span className="w-3 h-3 rounded-full bg-amber-500 shrink-0" />
                 <div className="min-w-0">
-                  <div className="font-bold text-[11px] text-amber-500">Elevated Risk</div>
-                  <div className="text-[10px] text-slate-400">Score 50-79 (Watchlist)</div>
+                  <div className="font-bold text-xs text-amber-500">Elevated Risk</div>
+                  <div className="text-xs text-slate-400">Score 50-79 (Watchlist)</div>
                 </div>
               </div>
 
@@ -712,8 +712,8 @@ export const ThreatMapLegend: React.FC<ThreatMapLegendProps> = ({
               }`}>
                 <span className="w-3 h-3 rounded-full bg-indigo-500 shrink-0" />
                 <div className="min-w-0">
-                  <div className="font-bold text-[11px] text-indigo-400">Target Asset</div>
-                  <div className="text-[10px] text-slate-400">Corporate HQ Node</div>
+                  <div className="font-bold text-xs text-indigo-400">Target Asset</div>
+                  <div className="text-xs text-slate-400">Corporate HQ Node</div>
                 </div>
               </div>
 
@@ -723,8 +723,8 @@ export const ThreatMapLegend: React.FC<ThreatMapLegendProps> = ({
               }`}>
                 <span className="w-3 h-3 rounded-full bg-emerald-500 shrink-0" />
                 <div className="min-w-0">
-                  <div className="font-bold text-[11px] text-emerald-500">Clean / Zero</div>
-                  <div className="text-[10px] text-slate-400">No Detected Breaches</div>
+                  <div className="font-bold text-xs text-emerald-500">Clean / Zero</div>
+                  <div className="text-xs text-slate-400">No Detected Breaches</div>
                 </div>
               </div>
             </div>
@@ -735,11 +735,11 @@ export const ThreatMapLegend: React.FC<ThreatMapLegendProps> = ({
         {(activeTab === 'all' || activeTab === 'density') && (
           <div className="space-y-1.5 pt-1">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                 <Sliders className="w-3 h-3 text-indigo-400" />
                 Threat Density & Intensity Classification
               </span>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400">
+              <span className="text-xs text-slate-500 dark:text-slate-400">
                 Range-Based Geospatial Incident Clustering
               </span>
             </div>
@@ -753,11 +753,11 @@ export const ThreatMapLegend: React.FC<ThreatMapLegendProps> = ({
                   <span className="font-mono font-black text-xs">≥2</span>
                 </div>
                 <div className="min-w-0">
-                  <div className="font-bold text-[11px] text-rose-500 dark:text-rose-400 flex items-center gap-1.5">
+                  <div className="font-bold text-xs text-rose-500 dark:text-rose-400 flex items-center gap-1.5">
                     <span>High-Intensity Threat Density</span>
-                    <span className="px-1.5 py-0.2 rounded text-[9px] font-mono bg-rose-500/20 text-rose-400 border border-rose-500/30">Dense Cluster</span>
+                    <span className="px-1.5 py-0.2 rounded text-xs font-mono bg-rose-500/20 text-rose-400 border border-rose-500/30">Dense Cluster</span>
                   </div>
-                  <div className="text-[10px] text-slate-500 dark:text-slate-400 leading-tight mt-0.5">
+                  <div className="text-xs text-slate-500 dark:text-slate-400 leading-tight mt-0.5">
                     ≥2 concurrent threats. Concentrated bulletproof hosting hubs & active exfiltration networks.
                   </div>
                 </div>
@@ -771,11 +771,11 @@ export const ThreatMapLegend: React.FC<ThreatMapLegendProps> = ({
                   <span className="font-mono font-black text-xs">1</span>
                 </div>
                 <div className="min-w-0">
-                  <div className="font-bold text-[11px] text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
+                  <div className="font-bold text-xs text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
                     <span>Low-Intensity Threat Density</span>
-                    <span className="px-1.5 py-0.2 rounded text-[9px] font-mono bg-amber-500/20 text-amber-400 border border-amber-500/30">Single Node</span>
+                    <span className="px-1.5 py-0.2 rounded text-xs font-mono bg-amber-500/20 text-amber-400 border border-amber-500/30">Single Node</span>
                   </div>
-                  <div className="text-[10px] text-slate-500 dark:text-slate-400 leading-tight mt-0.5">
+                  <div className="text-xs text-slate-500 dark:text-slate-400 leading-tight mt-0.5">
                     1 isolated threat. Emerging domain registration, parked reconnaissance, or stealth staging lure.
                   </div>
                 </div>
@@ -792,13 +792,13 @@ export const ThreatMapLegend: React.FC<ThreatMapLegendProps> = ({
               <span>Comprehensive Threat Cartography Taxonomy</span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-[11px]">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
               <div className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 space-y-1">
                 <span className="font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
                   <Activity className="w-3 h-3 text-rose-500" />
                   Active Exfiltration vs. Passive Monitoring
                 </span>
-                <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-[10px]">
+                <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-xs">
                   <strong>Active Exfiltration</strong> connection lines use an animated SVG stroke dash-flow moving from threat origin jurisdictions to the internal target. This visually represents verified payload exfiltration, phishing redirect traffic, or credential-harvesting communications. In contrast, <strong>Passive Monitoring</strong> vectors represent reconnaissance nodes (parked typosquat domains or dormant nameservers) with steady dotted telemetry arcs.
                 </p>
               </div>
@@ -808,7 +808,7 @@ export const ThreatMapLegend: React.FC<ThreatMapLegendProps> = ({
                   <Radio className="w-3 h-3 text-indigo-400" />
                   Geometric Node Differentiation
                 </span>
-                <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-[10px]">
+                <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-xs">
                   Host markers use distinct shapes so analysts can distinguish assets without relying strictly on color: <strong>Concentric circles</strong> anchor the internal protected target HQ, <strong>pulsing radar circles</strong> identify hostile threat hosts, and <strong>rotated diamond polygons</strong> denote reconnaissance nodes or staging infrastructure.
                 </p>
               </div>

@@ -81,7 +81,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
           {/* 2. Category Pill & Context Badges */}
           <div className="flex flex-wrap items-center gap-2">
             {category && (
-              <span className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-accent-wash text-accent border border-accent-border shrink-0">
+              <span className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-accent-wash text-accent border border-accent-border shrink-0">
                 {CategoryIcon && <CategoryIcon className="w-3 h-3 shrink-0" />}
                 <span>{category}</span>
               </span>
@@ -105,7 +105,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
               return (
                 <span
                   key={idx}
-                  className={`inline-flex items-center space-x-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border shrink-0 ${colorClasses}`}
+                  className={`inline-flex items-center space-x-1 px-2 py-0.5 rounded-md text-xs font-semibold border shrink-0 ${colorClasses}`}
                 >
                   {BadgeIcon && <BadgeIcon className="w-3 h-3 shrink-0" />}
                   <span>{badge.label}</span>

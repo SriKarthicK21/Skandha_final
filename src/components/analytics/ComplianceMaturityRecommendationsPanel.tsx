@@ -183,7 +183,7 @@ export const ComplianceMaturityRecommendationsPanel: React.FC<ComplianceMaturity
             <h3 className="text-sm sm:text-base font-bold text-white tracking-tight">
               Actionable Strategic & Tactical Recommendations
             </h3>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">
+            <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">
               {recommendations.length} Recommendations
             </span>
           </div>
@@ -248,7 +248,7 @@ export const ComplianceMaturityRecommendationsPanel: React.FC<ComplianceMaturity
 
         {/* Priority Filter */}
         <div className="flex items-center space-x-2 text-xs">
-          <span className="text-[11px] text-slate-400 font-medium">Priority:</span>
+          <span className="text-xs text-slate-400 font-medium">Priority:</span>
           <select
             value={selectedPriorityFilter}
             onChange={(e) => setSelectedPriorityFilter(e.target.value)}
@@ -277,7 +277,7 @@ export const ComplianceMaturityRecommendationsPanel: React.FC<ComplianceMaturity
                 {/* Meta Badges */}
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <div className="flex items-center gap-1.5">
-                    <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border uppercase ${
+                    <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded-full border uppercase ${
                       isCritical
                         ? 'bg-rose-500/10 text-rose-400 border-rose-500/30'
                         : isHigh
@@ -286,13 +286,13 @@ export const ComplianceMaturityRecommendationsPanel: React.FC<ComplianceMaturity
                     }`}>
                       {rec.priority}
                     </span>
-                    <span className="text-[10px] font-medium text-slate-400 flex items-center gap-1">
+                    <span className="text-xs font-medium text-slate-400 flex items-center gap-1">
                       <Clock className="w-3 h-3 text-slate-500" />
                       {rec.phase}
                     </span>
                   </div>
 
-                  <span className={`text-[10px] font-mono px-2 py-0.5 rounded ${
+                  <span className={`text-xs font-mono px-2 py-0.5 rounded ${
                     rec.framework === 'ISO 27001'
                       ? 'bg-emerald-500/15 text-emerald-300'
                       : rec.framework === 'ISO 42001'
@@ -315,14 +315,14 @@ export const ComplianceMaturityRecommendationsPanel: React.FC<ComplianceMaturity
               </div>
 
               {/* Footer Meta Details */}
-              <div className="pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+              <div className="pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
                 <div className="flex items-center space-x-1.5">
                   <User className="w-3 h-3 text-slate-500" />
                   <span className="truncate max-w-[150px]">{rec.owner}</span>
                 </div>
 
                 <div className="flex items-center space-x-2">
-                  <span className="font-mono text-emerald-400 font-semibold text-[10px]">
+                  <span className="font-mono text-emerald-400 font-semibold text-xs">
                     {rec.expectedReadinessBoost}
                   </span>
                 </div>

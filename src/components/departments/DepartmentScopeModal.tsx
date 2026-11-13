@@ -235,10 +235,10 @@ export const DepartmentScopeModal: React.FC<Props> = ({
         <div className="p-5 bg-gradient-to-r from-slate-900 via-slate-900 to-sky-950/50 border-b border-slate-800 flex items-start justify-between">
           <div className="space-y-1">
             <div className="flex items-center space-x-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-950 text-sky-400 border border-sky-800">
+              <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-950 text-sky-400 border border-sky-800">
                 ISO 27001 Clause 4.3 & 5.3 Scope Profile
               </span>
-              <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+              <span className={`text-xs font-bold px-2 py-0.5 rounded-full border ${
                 isInScope
                   ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                   : 'bg-slate-800 text-slate-400 border-slate-700'
@@ -276,21 +276,21 @@ export const DepartmentScopeModal: React.FC<Props> = ({
         {/* Quick KPI Bar */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-3 bg-slate-950/60 border-b border-slate-800 text-xs">
           <div className="p-2 rounded-lg bg-slate-900 border border-slate-800/80">
-            <div className="text-[10px] text-slate-400 font-medium">Department Lead</div>
+            <div className="text-xs text-slate-400 font-medium">Department Lead</div>
             <div className="text-slate-200 font-bold truncate">{leadOwner || 'Unassigned'}</div>
           </div>
           <div className="p-2 rounded-lg bg-slate-900 border border-slate-800/80">
-            <div className="text-[10px] text-slate-400 font-medium">Headcount in Scope</div>
+            <div className="text-xs text-slate-400 font-medium">Headcount in Scope</div>
             <div className="text-slate-200 font-bold">{headcount} Staff Members</div>
           </div>
           <div className="p-2 rounded-lg bg-slate-900 border border-slate-800/80">
-            <div className="text-[10px] text-slate-400 font-medium">Policies & SOPs</div>
+            <div className="text-xs text-slate-400 font-medium">Policies & SOPs</div>
             <div className="text-sky-400 font-bold">
               {compliantPolicies} Compliant {gapPolicies > 0 && <span className="text-rose-400 font-normal">({gapPolicies} Gaps)</span>}
             </div>
           </div>
           <div className="p-2 rounded-lg bg-slate-900 border border-slate-800/80">
-            <div className="text-[10px] text-slate-400 font-medium">Audit Readiness</div>
+            <div className="text-xs text-slate-400 font-medium">Audit Readiness</div>
             <div className="text-emerald-400 font-bold">{readinessScore}% (CMMI L{maturityLevel})</div>
           </div>
         </div>
@@ -486,7 +486,7 @@ export const DepartmentScopeModal: React.FC<Props> = ({
                       >
                         {sel && <Check className="w-3 h-3 text-purple-400" />}
                         <span>{cls.name}</span>
-                        <span className="text-[10px] text-slate-500">({cls.desc})</span>
+                        <span className="text-xs text-slate-500">({cls.desc})</span>
                       </button>
                     );
                   })}
@@ -503,9 +503,9 @@ export const DepartmentScopeModal: React.FC<Props> = ({
                 <div className="flex items-center justify-between">
                   <div>
                     <h3 className="text-xs font-bold text-slate-200">Core Operational Processes Handled</h3>
-                    <p className="text-[11px] text-slate-400">Key business and technical workflows executed by this department under ISMS control.</p>
+                    <p className="text-xs text-slate-400">Key business and technical workflows executed by this department under ISMS control.</p>
                   </div>
-                  <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                  <span className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
                     {coreProcesses.length} Active Processes
                   </span>
                 </div>
@@ -533,7 +533,7 @@ export const DepartmentScopeModal: React.FC<Props> = ({
                   {coreProcesses.map((proc, idx) => (
                     <div key={idx} className="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between text-xs">
                       <div className="flex items-center space-x-2">
-                        <span className="w-5 h-5 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center text-[10px] font-mono">
+                        <span className="w-5 h-5 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center text-xs font-mono">
                           {idx + 1}
                         </span>
                         <span className="text-slate-200">{proc}</span>
@@ -560,9 +560,9 @@ export const DepartmentScopeModal: React.FC<Props> = ({
                 <div className="flex items-center justify-between">
                   <div>
                     <h3 className="text-xs font-bold text-slate-200">Critical Systems, SaaS Platforms & Repositories</h3>
-                    <p className="text-[11px] text-slate-400">Applications, cloud accounts, databases and infrastructure owned or operated by this team.</p>
+                    <p className="text-xs text-slate-400">Applications, cloud accounts, databases and infrastructure owned or operated by this team.</p>
                   </div>
-                  <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                  <span className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
                     {criticalAssets.length} In-Scope Assets
                   </span>
                 </div>
@@ -617,7 +617,7 @@ export const DepartmentScopeModal: React.FC<Props> = ({
             <div className="space-y-4 animate-fade-in">
               <div>
                 <h3 className="text-xs font-bold text-slate-200">ISO/IEC 27001:2022 Applicable Annex A Controls</h3>
-                <p className="text-[11px] text-slate-400">Controls directly enforced, audited, or evidenced by this department.</p>
+                <p className="text-xs text-slate-400">Controls directly enforced, audited, or evidenced by this department.</p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -630,11 +630,11 @@ export const DepartmentScopeModal: React.FC<Props> = ({
                   <div key={dom.domain} className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-white">{dom.domain}</span>
-                      <span className="text-[10px] px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800">
+                      <span className="text-xs px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800">
                         {dom.count}
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-400">{dom.desc}</p>
+                    <p className="text-xs text-slate-400">{dom.desc}</p>
                   </div>
                 ))}
               </div>
@@ -649,7 +649,7 @@ export const DepartmentScopeModal: React.FC<Props> = ({
                         <span className="font-mono text-sky-400 font-bold">{ctrl.split(' ')[0]}</span>
                         <span className="text-slate-300">{ctrl.substring(ctrl.indexOf(' ') + 1)}</span>
                       </div>
-                      <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">
+                      <span className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-400">
                         Audited
                       </span>
                     </div>
@@ -665,7 +665,7 @@ export const DepartmentScopeModal: React.FC<Props> = ({
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <h3 className="text-xs font-bold text-white">Departmental Policy & Procedure (SOP) Compliance</h3>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-xs text-slate-400">
                     Mandatory ISMS documentation assigned to this department for implementation and workforce compliance.
                   </p>
                 </div>
@@ -701,7 +701,7 @@ export const DepartmentScopeModal: React.FC<Props> = ({
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
-                      <label className="block text-[11px] font-bold text-slate-300 mb-1">Doc Code</label>
+                      <label className="block text-xs font-bold text-slate-300 mb-1">Doc Code</label>
                       <input
                         type="text"
                         value={newPolDocCode}
@@ -711,7 +711,7 @@ export const DepartmentScopeModal: React.FC<Props> = ({
                       />
                     </div>
                     <div className="sm:col-span-2">
-                      <label className="block text-[11px] font-bold text-slate-300 mb-1">Policy / SOP Title</label>
+                      <label className="block text-xs font-bold text-slate-300 mb-1">Policy / SOP Title</label>
                       <input
                         type="text"
                         value={newPolTitle}
@@ -724,7 +724,7 @@ export const DepartmentScopeModal: React.FC<Props> = ({
 
                   <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
                     <div>
-                      <label className="block text-[11px] font-bold text-slate-300 mb-1">Type</label>
+                      <label className="block text-xs font-bold text-slate-300 mb-1">Type</label>
                       <select
                         value={newPolType}
                         onChange={e => setNewPolType(e.target.value as any)}
@@ -737,7 +737,7 @@ export const DepartmentScopeModal: React.FC<Props> = ({
                       </select>
                     </div>
                     <div>
-                      <label className="block text-[11px] font-bold text-slate-300 mb-1">ISO Clause</label>
+                      <label className="block text-xs font-bold text-slate-300 mb-1">ISO Clause</label>
                       <input
                         type="text"
                         value={newPolIsoClause}
@@ -747,7 +747,7 @@ export const DepartmentScopeModal: React.FC<Props> = ({
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-bold text-slate-300 mb-1">Compliance Status</label>
+                      <label className="block text-xs font-bold text-slate-300 mb-1">Compliance Status</label>
                       <select
                         value={newPolStatus}
                         onChange={e => setNewPolStatus(e.target.value as any)}
@@ -760,7 +760,7 @@ export const DepartmentScopeModal: React.FC<Props> = ({
                       </select>
                     </div>
                     <div>
-                      <label className="block text-[11px] font-bold text-slate-300 mb-1">Version</label>
+                      <label className="block text-xs font-bold text-slate-300 mb-1">Version</label>
                       <input
                         type="text"
                         value={newPolVersion}
@@ -772,7 +772,7 @@ export const DepartmentScopeModal: React.FC<Props> = ({
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-300 mb-1">Implementation & Audit Notes</label>
+                    <label className="block text-xs font-bold text-slate-300 mb-1">Implementation & Audit Notes</label>
                     <input
                       type="text"
                       value={newPolNotes}
@@ -823,19 +823,19 @@ export const DepartmentScopeModal: React.FC<Props> = ({
                         <div className="space-y-1">
                           <div className="flex items-center space-x-2">
                             <span className="font-mono text-xs font-bold text-sky-400">{req.docCode}</span>
-                            <span className={`text-[10px] px-2 py-0.5 rounded font-bold uppercase ${
+                            <span className={`text-xs px-2 py-0.5 rounded font-bold uppercase ${
                               req.type === 'POLICY'
                                 ? 'bg-blue-950 text-blue-300 border border-blue-800'
                                 : 'bg-purple-950 text-purple-300 border border-purple-800'
                             }`}>
                               {req.type}
                             </span>
-                            <span className="text-[10px] text-slate-400 font-mono">{req.isoClause}</span>
-                            <span className="text-[10px] text-slate-500">v{req.version}</span>
+                            <span className="text-xs text-slate-400 font-mono">{req.isoClause}</span>
+                            <span className="text-xs text-slate-500">v{req.version}</span>
                           </div>
                           <div className="text-xs font-bold text-white">{req.title}</div>
                           {req.implementationNotes && (
-                            <div className="text-[11px] text-slate-400">{req.implementationNotes}</div>
+                            <div className="text-xs text-slate-400">{req.implementationNotes}</div>
                           )}
                         </div>
 
@@ -876,7 +876,7 @@ export const DepartmentScopeModal: React.FC<Props> = ({
                   <div className="p-8 text-center rounded-xl bg-slate-950/40 border border-dashed border-slate-800 space-y-2">
                     <FileText className="w-8 h-8 text-slate-600 mx-auto" />
                     <div className="text-xs font-bold text-slate-400">No Policy Requirements Assigned</div>
-                    <p className="text-[11px] text-slate-500 max-w-sm mx-auto">
+                    <p className="text-xs text-slate-500 max-w-sm mx-auto">
                       Click &quot;Auto-Map ISO Policies&quot; to populate standard ISO/IEC 27001 policies and procedures for this department.
                     </p>
                     <button
@@ -901,9 +901,9 @@ export const DepartmentScopeModal: React.FC<Props> = ({
                 <div className="flex items-center justify-between">
                   <div>
                     <h3 className="text-xs font-bold text-slate-200">Departmental Threat Vectors (Clause 6.1)</h3>
-                    <p className="text-[11px] text-slate-400">Specific cybersecurity and compliance threats applicable to this functional unit.</p>
+                    <p className="text-xs text-slate-400">Specific cybersecurity and compliance threats applicable to this functional unit.</p>
                   </div>
-                  <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                  <span className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
                     {threatVectors.length} Monitored Vectors
                   </span>
                 </div>
@@ -1006,7 +1006,7 @@ export const DepartmentScopeModal: React.FC<Props> = ({
 
         {/* Footer Actions */}
         <div className="p-4 bg-slate-950 border-t border-slate-800 flex items-center justify-between">
-          <div className="text-[11px] text-slate-400">
+          <div className="text-xs text-slate-400">
             Last updated: <span className="text-slate-200">{department.updatedAt ? new Date(department.updatedAt).toLocaleDateString() : 'Initial'}</span>
           </div>
 

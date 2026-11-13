@@ -675,6 +675,85 @@ svg.shrink-0 {
   --shadow-skanda-modal: var(--skanda-shadow-modal);
 }
 
+
+/* =========================================================================
+   SKANDA FOUNDATION TOKENS (Phase 2 — design audit D-02, D-05, D-23, D-24)
+   Values mirror DESIGN_TOKENS in src/styles/designTokens.ts; a unit test
+   (tests/ui/tokens.test.ts) fails if the two drift apart.
+   -------------------------------------------------------------------------
+   Type scale in px (not rem): the root font size is 13.5px, which made
+   `text-xs` render at ~10px and `text-sm` at ~11.8px. Fixing the scale here
+   gives every page a 12px minimum without touching layouts one by one.
+   ========================================================================= */
+@theme {
+  --color-primary-50: #F1F4FD;
+  --color-primary-100: #E1E8FB;
+  --color-primary-200: #C3D0F7;
+  --color-primary-300: #98AEF0;
+  --color-primary-400: #6F8DE8;
+  --color-primary-500: #4A6FE0;
+  --color-primary-600: #3157D5;
+  --color-primary-700: #2446B5;
+  --color-primary-800: #1E3A94;
+  --color-primary-900: #1B3277;
+  --color-primary-950: #121F4A;
+
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 13px;
+  --text-sm--line-height: 20px;
+  --text-base: 14px;
+  --text-base--line-height: 22px;
+  --text-lg: 16px;
+  --text-lg--line-height: 24px;
+  --text-xl: 18px;
+  --text-xl--line-height: 26px;
+  --text-2xl: 22px;
+  --text-2xl--line-height: 30px;
+  --text-3xl: 28px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 34px;
+  --text-4xl--line-height: 42px;
+}
+
+/* Skip link: hidden until focused (WCAG 2.4.1) */
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -48px;
+  z-index: 300;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #101828;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 0 0 2px var(--color-primary-600);
+}
+.skip-link:focus { top: 8px; }
+
+/* One visible keyboard focus indicator everywhere (WCAG 2.4.7 / 2.4.11).
+   Many legacy components set focus:outline-none; keyboard users still need a
+   ring, so this deliberately wins for :focus-visible only (mouse clicks are
+   unaffected). */
+:where(a, button, input, select, textarea, summary, [tabindex], [role="button"], [role="tab"], [role="menuitem"]):focus-visible {
+  outline: 2px solid var(--color-primary-600) !important;
+  outline-offset: 2px !important;
+}
+:where(.dark, [data-theme="midnight"]) :where(a, button, input, select, textarea, summary, [tabindex], [role="button"], [role="tab"], [role="menuitem"]):focus-visible {
+  outline-color: var(--color-primary-300) !important;
+}
+
+/* Reduced motion: remove non-essential animation globally */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* =========================================================================
    0.1 SKANDA SEMANTIC ALIAS LAYER (@theme inline)
    ---------------------------------------------------------------------------
@@ -1182,8 +1261,8 @@ svg.shrink-0 {
 
   body {
     font-family: var(--font-family-sans);
-    font-size: 0.875rem;
-    line-height: 1.35rem;
+    font-size: 13px;
+    line-height: 20px;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

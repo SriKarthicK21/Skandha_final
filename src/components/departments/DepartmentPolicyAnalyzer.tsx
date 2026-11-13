@@ -154,7 +154,7 @@ export const DepartmentPolicyAnalyzer: React.FC<Props> = ({
             <Building2 className="w-4 h-4 text-sky-400" />
           </div>
           <div className="text-2xl font-bold text-white">{totalInScope}</div>
-          <div className="text-[11px] text-slate-400">Enforcing ISO 27001 Policies</div>
+          <div className="text-xs text-slate-400">Enforcing ISO 27001 Policies</div>
         </div>
 
         <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
@@ -163,7 +163,7 @@ export const DepartmentPolicyAnalyzer: React.FC<Props> = ({
             <CheckCircle2 className="w-4 h-4 text-emerald-400" />
           </div>
           <div className="text-2xl font-bold text-emerald-400">{overallComplianceRate}%</div>
-          <div className="text-[11px] text-slate-400">{compliantCount} of {totalRequirements} mapped policies approved</div>
+          <div className="text-xs text-slate-400">{compliantCount} of {totalRequirements} mapped policies approved</div>
         </div>
 
         <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
@@ -172,7 +172,7 @@ export const DepartmentPolicyAnalyzer: React.FC<Props> = ({
             <AlertTriangle className="w-4 h-4 text-rose-400" />
           </div>
           <div className="text-2xl font-bold text-rose-400">{gapCount}</div>
-          <div className="text-[11px] text-slate-400">Require SOP creation before Stage 1</div>
+          <div className="text-xs text-slate-400">Require SOP creation before Stage 1</div>
         </div>
 
         <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
@@ -181,7 +181,7 @@ export const DepartmentPolicyAnalyzer: React.FC<Props> = ({
             <Clock className="w-4 h-4 text-amber-400" />
           </div>
           <div className="text-2xl font-bold text-amber-400">{inReviewCount}</div>
-          <div className="text-[11px] text-slate-400">Pending department lead sign-off</div>
+          <div className="text-xs text-slate-400">Pending department lead sign-off</div>
         </div>
       </div>
 
@@ -273,11 +273,11 @@ export const DepartmentPolicyAnalyzer: React.FC<Props> = ({
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-xs font-bold text-white">ISO Policy & SOP Department Applicability Matrix</h3>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-xs text-slate-400">
                 Cross-sectional mapping showing policy enforcement status across all in-scope departments. Click any cell to cycle compliance state.
               </p>
             </div>
-            <div className="flex items-center space-x-2 text-[10px]">
+            <div className="flex items-center space-x-2 text-xs">
               <span className="flex items-center space-x-1 text-emerald-400">
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 <span>Compliant</span>
@@ -300,7 +300,7 @@ export const DepartmentPolicyAnalyzer: React.FC<Props> = ({
           <div className="overflow-x-auto rounded-xl border border-slate-800">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-slate-950 border-b border-slate-800 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                <tr className="bg-slate-950 border-b border-slate-800 text-xs font-bold text-slate-400 uppercase tracking-wider">
                   <th className="p-3 sticky left-0 z-20 bg-slate-950 min-w-[220px]">
                     Department / Lead Owner
                   </th>
@@ -310,7 +310,7 @@ export const DepartmentPolicyAnalyzer: React.FC<Props> = ({
                   {filteredPolicyCodes.map(pol => (
                     <th key={pol.docCode} className="p-3 min-w-[150px] border-l border-slate-800/80">
                       <div className="font-mono text-sky-400">{pol.docCode}</div>
-                      <div className="text-[10px] text-slate-300 font-normal truncate max-w-[140px]" title={pol.title}>
+                      <div className="text-xs text-slate-300 font-normal truncate max-w-[140px]" title={pol.title}>
                         {pol.title}
                       </div>
                     </th>
@@ -331,7 +331,7 @@ export const DepartmentPolicyAnalyzer: React.FC<Props> = ({
                             <div className="font-bold text-white flex items-center space-x-1.5">
                               <span>{dept.name}</span>
                             </div>
-                            <div className="text-[10px] text-slate-400">
+                            <div className="text-xs text-slate-400">
                               {dept.leadOwner} ({dept.headcount} staff)
                             </div>
                           </div>
@@ -346,7 +346,7 @@ export const DepartmentPolicyAnalyzer: React.FC<Props> = ({
                       </td>
 
                       <td className="p-3 text-center">
-                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                        <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${
                           deptRate >= 90
                             ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
                             : deptRate >= 70
@@ -393,7 +393,7 @@ export const DepartmentPolicyAnalyzer: React.FC<Props> = ({
                                       : 'bg-slate-600'
                                   }`}
                                 />
-                                <span className={`text-[10px] font-semibold truncate ${
+                                <span className={`text-xs font-semibold truncate ${
                                   status === 'Compliant & Approved'
                                     ? 'text-emerald-300'
                                     : status === 'In Review'
@@ -406,7 +406,7 @@ export const DepartmentPolicyAnalyzer: React.FC<Props> = ({
                                 </span>
                               </div>
                             ) : (
-                              <span className="text-[10px] text-slate-600 font-mono">—</span>
+                              <span className="text-xs text-slate-600 font-mono">—</span>
                             )}
                           </td>
                         );
@@ -438,11 +438,11 @@ export const DepartmentPolicyAnalyzer: React.FC<Props> = ({
                 <div className="space-y-3">
                   <div className="flex items-start justify-between">
                     <div className="space-y-1">
-                      <span className="text-[10px] font-mono uppercase font-bold text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800">
+                      <span className="text-xs font-mono uppercase font-bold text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800">
                         {dept.category}
                       </span>
                       <h4 className="text-sm font-bold text-white">{dept.name}</h4>
-                      <p className="text-[11px] text-slate-400">
+                      <p className="text-xs text-slate-400">
                         Lead: <strong className="text-slate-200">{dept.leadOwner}</strong> • {dept.headcount} staff
                       </p>
                     </div>
@@ -462,7 +462,7 @@ export const DepartmentPolicyAnalyzer: React.FC<Props> = ({
 
                   {/* Progress bar */}
                   <div className="space-y-1">
-                    <div className="flex justify-between text-[10px] text-slate-400">
+                    <div className="flex justify-between text-xs text-slate-400">
                       <span>Policy Implementation Status</span>
                       <span>{compliant} of {reqs.length} Policies Approved</span>
                     </div>
@@ -475,14 +475,14 @@ export const DepartmentPolicyAnalyzer: React.FC<Props> = ({
 
                   {/* Policy Pills */}
                   <div className="space-y-1.5 pt-1">
-                    <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                    <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">
                       Assigned ISMS Policies & SOPs ({reqs.length})
                     </div>
                     <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto pr-1">
                       {reqs.map(r => (
                         <span
                           key={r.id}
-                          className={`text-[10px] px-2 py-1 rounded-lg font-medium border flex items-center space-x-1 ${
+                          className={`text-xs px-2 py-1 rounded-lg font-medium border flex items-center space-x-1 ${
                             r.status === 'Compliant & Approved'
                               ? 'bg-emerald-950/40 text-emerald-300 border-emerald-800/60'
                               : r.status === 'Gap - Required'
@@ -500,7 +500,7 @@ export const DepartmentPolicyAnalyzer: React.FC<Props> = ({
                 </div>
 
                 <div className="pt-3 border-t border-slate-800 flex items-center justify-between">
-                  <span className="text-[11px] text-slate-400">
+                  <span className="text-xs text-slate-400">
                     CMMI Level {dept.maturityLevel || 4} Maturity
                   </span>
                   <button
@@ -546,11 +546,11 @@ export const DepartmentPolicyAnalyzer: React.FC<Props> = ({
                   <div className="flex items-center space-x-2">
                     <span className="font-mono text-xs font-bold text-rose-400">{req.docCode}</span>
                     <span className="text-xs font-bold text-white">{req.title}</span>
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                    <span className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
                       {dept.name}
                     </span>
                   </div>
-                  <div className="text-[11px] text-slate-400">
+                  <div className="text-xs text-slate-400">
                     Required for: <strong className="text-slate-300">{req.isoClause} ({req.annexAControl})</strong> • Assigned Lead: <span className="text-sky-300">{req.assignedOwner || dept.leadOwner}</span>
                   </div>
                 </div>
@@ -590,7 +590,7 @@ export const DepartmentPolicyAnalyzer: React.FC<Props> = ({
               <div className="p-8 text-center rounded-xl bg-slate-950/40 border border-dashed border-slate-800 space-y-2">
                 <CheckCircle2 className="w-8 h-8 text-emerald-400 mx-auto" />
                 <div className="text-xs font-bold text-emerald-300">Zero Policy Gaps Detected!</div>
-                <p className="text-[11px] text-slate-400 max-w-sm mx-auto">
+                <p className="text-xs text-slate-400 max-w-sm mx-auto">
                   All in-scope departments have 100% compliant and approved ISO/IEC 27001 policies and operating procedures.
                 </p>
               </div>

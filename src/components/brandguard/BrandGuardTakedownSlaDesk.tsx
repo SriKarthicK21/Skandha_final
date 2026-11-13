@@ -417,7 +417,7 @@ export const BrandGuardTakedownSlaDesk: React.FC<BrandGuardTakedownSlaDeskProps>
                 }`}>
                   Takedown Lifecycle SLA Desk & Verification Sweep
                 </h2>
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-indigo-500/10 text-indigo-400 border border-indigo-500/25">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-indigo-500/10 text-indigo-400 border border-indigo-500/25">
                   ISO 27001 A.5.7 Active
                 </span>
               </div>
@@ -488,17 +488,17 @@ export const BrandGuardTakedownSlaDesk: React.FC<BrandGuardTakedownSlaDeskProps>
                 <span className={`font-bold text-xs ${theme === 'light' ? 'text-slate-900' : 'text-slate-100'}`}>
                   Automated Verification Engine:
                 </span>
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
+                <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
                   Scheduler Healthy
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400 mt-0.5">
+              <p className="text-xs text-slate-400 mt-0.5">
                 Executes automated DNS & HTTP reachability probes every 4 hours for permanent HTTP 404 & NXDOMAIN.
               </p>
             </div>
           </div>
 
-          <div className="flex items-center space-x-3 text-[11px] font-mono text-indigo-400 shrink-0 flex-wrap gap-y-1">
+          <div className="flex items-center space-x-3 text-xs font-mono text-indigo-400 shrink-0 flex-wrap gap-y-1">
             <div className="flex items-center space-x-1.5">
               <Clock className="w-3.5 h-3.5 text-indigo-400" />
               <span>Next Auto-Check: <strong className={theme === 'light' ? 'text-slate-900' : 'text-white'}>{countdownText}</strong></span>
@@ -521,20 +521,20 @@ export const BrandGuardTakedownSlaDesk: React.FC<BrandGuardTakedownSlaDeskProps>
               <div className="font-bold text-indigo-400 flex items-center space-x-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                 <span>Verification Sweep Completed at {new Date(sweepResult.timestamp).toLocaleTimeString()}:</span>
-                <span className="text-slate-400 text-[11px] font-normal">
+                <span className="text-slate-400 text-xs font-normal">
                   ({sweepResult.targetsCheckedCount} checked &bull; {sweepResult.targetsConfirmedOfflineCount} confirmed offline &bull; {sweepResult.targetsStillActiveCount} active)
                 </span>
               </div>
               <button
                 onClick={() => setShowSweepLogs(!showSweepLogs)}
-                className="text-[11px] text-indigo-400 hover:underline cursor-pointer"
+                className="text-xs text-indigo-400 hover:underline cursor-pointer"
               >
                 {showSweepLogs ? 'Hide Logs' : 'Show Logs'}
               </button>
             </div>
 
             {showSweepLogs && (
-              <div className="space-y-1 text-slate-300 text-[11px] pt-1 border-t border-indigo-500/20 max-h-32 overflow-y-auto scrollbar-thin">
+              <div className="space-y-1 text-slate-300 text-xs pt-1 border-t border-indigo-500/20 max-h-32 overflow-y-auto scrollbar-thin">
                 {sweepResult.summaryLogs.map((log, idx) => (
                   <div key={idx} className="flex items-start space-x-1.5">
                     <span className="text-slate-500 select-none">&gt;</span>
@@ -560,8 +560,8 @@ export const BrandGuardTakedownSlaDesk: React.FC<BrandGuardTakedownSlaDeskProps>
             }`}
           >
             <div className="flex items-center justify-between">
-              <span className="text-slate-400 text-[11px] font-medium">Active In-Progress Takedowns</span>
-              <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/15 text-amber-400 border border-amber-500/25">
+              <span className="text-slate-400 text-xs font-medium">Active In-Progress Takedowns</span>
+              <span className="px-1.5 py-0.5 rounded text-xs font-mono font-bold bg-amber-500/15 text-amber-400 border border-amber-500/25">
                 Active
               </span>
             </div>
@@ -569,7 +569,7 @@ export const BrandGuardTakedownSlaDesk: React.FC<BrandGuardTakedownSlaDeskProps>
               <span className="text-xl font-bold text-amber-400 font-mono">{kpiMetrics.activeCount}</span>
               <span className="text-xs text-slate-400 font-medium">Targets</span>
             </div>
-            <span className="text-[11px] text-slate-400 block mt-1">Under continuous DNS/HTTP verification</span>
+            <span className="text-xs text-slate-400 block mt-1">Under continuous DNS/HTTP verification</span>
           </div>
 
           {/* Card 2: Average Resolution Time (Calculated dynamically) */}
@@ -580,8 +580,8 @@ export const BrandGuardTakedownSlaDesk: React.FC<BrandGuardTakedownSlaDeskProps>
             }`}
           >
             <div className="flex items-center justify-between">
-              <span className="text-slate-400 text-[11px] font-medium">Average Resolution Time</span>
-              <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-500/15 text-indigo-400 border border-indigo-500/25">
+              <span className="text-slate-400 text-xs font-medium">Average Resolution Time</span>
+              <span className="px-1.5 py-0.5 rounded text-xs font-mono font-bold bg-indigo-500/15 text-indigo-400 border border-indigo-500/25">
                 Target &lt; 48h
               </span>
             </div>
@@ -590,7 +590,7 @@ export const BrandGuardTakedownSlaDesk: React.FC<BrandGuardTakedownSlaDeskProps>
                 {kpiMetrics.avgResolutionFormatted}
               </span>
             </div>
-            <span className="text-[11px] text-emerald-400 block mt-1 font-medium">
+            <span className="text-xs text-emerald-400 block mt-1 font-medium">
               Real resolution duration from confirmed takedowns
             </span>
           </div>
@@ -603,8 +603,8 @@ export const BrandGuardTakedownSlaDesk: React.FC<BrandGuardTakedownSlaDeskProps>
             }`}
           >
             <div className="flex items-center justify-between">
-              <span className="text-slate-400 text-[11px] font-medium">SLA Adherence Compliance</span>
-              <span className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold border ${
+              <span className="text-slate-400 text-xs font-medium">SLA Adherence Compliance</span>
+              <span className={`px-1.5 py-0.5 rounded text-xs font-mono font-bold border ${
                 kpiMetrics.slaAdherencePercent >= 90
                   ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/25'
                   : 'bg-amber-500/15 text-amber-400 border-amber-500/25'
@@ -617,7 +617,7 @@ export const BrandGuardTakedownSlaDesk: React.FC<BrandGuardTakedownSlaDeskProps>
                 {kpiMetrics.slaAdherencePercent}%
               </span>
             </div>
-            <span className="text-[11px] text-slate-400 block mt-1">
+            <span className="text-xs text-slate-400 block mt-1">
               Targets adhering to formal SLA deadlines
             </span>
           </div>
@@ -630,8 +630,8 @@ export const BrandGuardTakedownSlaDesk: React.FC<BrandGuardTakedownSlaDeskProps>
             }`}
           >
             <div className="flex items-center justify-between">
-              <span className="text-slate-400 text-[11px] font-medium">Confirmed Offline (NXDOMAIN)</span>
-              <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
+              <span className="text-slate-400 text-xs font-medium">Confirmed Offline (NXDOMAIN)</span>
+              <span className="px-1.5 py-0.5 rounded text-xs font-mono font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
                 Verified
               </span>
             </div>
@@ -639,7 +639,7 @@ export const BrandGuardTakedownSlaDesk: React.FC<BrandGuardTakedownSlaDeskProps>
               <span className="text-xl font-bold text-emerald-400 font-mono">{kpiMetrics.verifiedCount}</span>
               <span className="text-xs text-slate-400 font-medium">Domains</span>
             </div>
-            <span className="text-[11px] text-emerald-400 block mt-1 font-medium">
+            <span className="text-xs text-emerald-400 block mt-1 font-medium">
               Suspended or deactivated permanently
             </span>
           </div>
@@ -768,7 +768,7 @@ export const BrandGuardTakedownSlaDesk: React.FC<BrandGuardTakedownSlaDeskProps>
           }`}>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className={`border-b text-[11px] font-bold uppercase tracking-wider ${
+                <thead className={`border-b text-xs font-bold uppercase tracking-wider ${
                   theme === 'light' ? 'bg-slate-50 text-slate-600 border-slate-200' : 'bg-[#090D18] text-slate-400 border-slate-800'
                 }`}>
                   <tr>
@@ -836,14 +836,14 @@ export const BrandGuardTakedownSlaDesk: React.FC<BrandGuardTakedownSlaDeskProps>
                         <td className="py-3.5 px-4 min-w-[220px] max-w-[320px]">
                           <div className="space-y-1">
                             <div className="flex items-center space-x-1.5 flex-wrap gap-y-1">
-                              <span className={`px-2 py-0.5 rounded text-[10px] font-bold font-mono tracking-wider border ${
+                              <span className={`px-2 py-0.5 rounded text-xs font-bold font-mono tracking-wider border ${
                                 item.severity === 'CRITICAL'
                                   ? 'bg-rose-500/15 text-rose-400 border-rose-500/30'
                                   : 'bg-amber-500/15 text-amber-400 border-amber-500/30'
                               }`}>
                                 {item.severity}
                               </span>
-                              <span className="font-mono text-[11px] text-slate-400 font-semibold">
+                              <span className="font-mono text-xs text-slate-400 font-semibold">
                                 {item.findingCode}
                               </span>
                             </div>
@@ -883,7 +883,7 @@ export const BrandGuardTakedownSlaDesk: React.FC<BrandGuardTakedownSlaDeskProps>
                                 {STAGES.find(s => s.id === item.currentStage)?.label || item.currentStage}
                               </span>
                             </div>
-                            <span className="text-[10px] text-slate-400 block font-mono">
+                            <span className="text-xs text-slate-400 block font-mono">
                               Stage {currentIdx + 1} of 5 &bull; {STAGES[currentIdx]?.slaHours}
                             </span>
                           </div>
@@ -893,7 +893,7 @@ export const BrandGuardTakedownSlaDesk: React.FC<BrandGuardTakedownSlaDeskProps>
                         <td className="py-3.5 px-4 min-w-[190px]">
                           <div className="space-y-1">
                             <div className="flex items-center space-x-1.5">
-                              <span className={`px-2 py-0.5 rounded text-[10px] font-bold font-mono uppercase tracking-wider border ${
+                              <span className={`px-2 py-0.5 rounded text-xs font-bold font-mono uppercase tracking-wider border ${
                                 sla.isOverdue
                                   ? 'bg-rose-500/20 text-rose-300 border-rose-500 animate-pulse'
                                   : item.currentStage === 'OFFLINE_VERIFIED'
@@ -912,7 +912,7 @@ export const BrandGuardTakedownSlaDesk: React.FC<BrandGuardTakedownSlaDeskProps>
                                 ? 'Resolved Within SLA'
                                 : `${sla.remainingHours}h ${sla.remainingMinutes}m left`}
                             </span>
-                            <span className="text-[10px] text-slate-400 block font-mono">
+                            <span className="text-xs text-slate-400 block font-mono">
                               Deadline: {new Date(item.targetSlaDeadline).toLocaleDateString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
                             </span>
                           </div>
@@ -920,7 +920,7 @@ export const BrandGuardTakedownSlaDesk: React.FC<BrandGuardTakedownSlaDeskProps>
 
                         {/* Technical Verification Column */}
                         <td className="py-3.5 px-4 min-w-[170px]">
-                          <div className="space-y-1 font-mono text-[11px]">
+                          <div className="space-y-1 font-mono text-xs">
                             <div className="flex items-center space-x-1.5">
                               <span className={`w-2 h-2 rounded-full ${
                                 item.verificationResults?.dnsStatus === 'NXDOMAIN_UNRESOLVED'
@@ -939,7 +939,7 @@ export const BrandGuardTakedownSlaDesk: React.FC<BrandGuardTakedownSlaDeskProps>
                                 {item.verificationResults?.dnsStatus || 'RESOLVING'}
                               </span>
                             </div>
-                            <div className="text-[10px] text-slate-400 flex items-center space-x-2">
+                            <div className="text-xs text-slate-400 flex items-center space-x-2">
                               <span>HTTP {item.verificationResults?.httpStatusCode || 200}</span>
                               <span>&bull;</span>
                               <span className={item.verificationResults?.isSiteAlive ? 'text-rose-400' : 'text-emerald-400'}>
@@ -950,12 +950,12 @@ export const BrandGuardTakedownSlaDesk: React.FC<BrandGuardTakedownSlaDeskProps>
                         </td>
 
                         {/* Registrar & Hosting Provider Column */}
-                        <td className="py-3.5 px-4 min-w-[160px] text-[11px]">
+                        <td className="py-3.5 px-4 min-w-[160px] text-xs">
                           <div className="space-y-0.5">
                             <span className={`font-semibold block ${theme === 'light' ? 'text-slate-800' : 'text-slate-200'}`}>
                               {item.registrar}
                             </span>
-                            <span className="text-slate-400 text-[10px] block">
+                            <span className="text-slate-400 text-xs block">
                               {item.hostingProvider}
                             </span>
                           </div>
@@ -991,14 +991,14 @@ export const BrandGuardTakedownSlaDesk: React.FC<BrandGuardTakedownSlaDeskProps>
                             {currentIdx < STAGES.length - 1 ? (
                               <button
                                 onClick={() => handleAdvanceStage(item.id, STAGES[currentIdx + 1].id)}
-                                className="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-[10px] flex items-center space-x-1 transition cursor-pointer"
+                                className="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center space-x-1 transition cursor-pointer"
                                 title={`Advance to ${STAGES[currentIdx + 1].label}`}
                               >
                                 <span>Advance</span>
                                 <ArrowRight className="w-3 h-3" />
                               </button>
                             ) : (
-                              <span className="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-400 text-[10px] font-bold border border-emerald-500/30">
+                              <span className="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-400 text-xs font-bold border border-emerald-500/30">
                                 Resolved
                               </span>
                             )}
@@ -1106,7 +1106,7 @@ export const BrandGuardTakedownSlaDesk: React.FC<BrandGuardTakedownSlaDeskProps>
           <h3 className={`text-sm font-bold ${theme === 'light' ? 'text-slate-900' : 'text-slate-100'}`}>
             Registrar Responsiveness & Compliance Scorecard
           </h3>
-          <span className="text-[10px] font-mono text-slate-400">ISO 27001 A.5.20 Supplier Tracking</span>
+          <span className="text-xs font-mono text-slate-400">ISO 27001 A.5.20 Supplier Tracking</span>
         </div>
         <p className="text-xs text-slate-400 mb-4">
           Historical SLA compliance metrics across top registrars handling reported brand abuse
@@ -1120,7 +1120,7 @@ export const BrandGuardTakedownSlaDesk: React.FC<BrandGuardTakedownSlaDeskProps>
               Cloudflare, Inc.
             </span>
             <span className="text-emerald-400 font-bold text-sm block mt-1">4.2h Avg SLA</span>
-            <span className="text-[10px] text-slate-400 block mt-0.5">100% Compliance Rate</span>
+            <span className="text-xs text-slate-400 block mt-0.5">100% Compliance Rate</span>
           </div>
 
           <div className={`p-3.5 rounded-xl border dept-card-interactive status-on-track ${
@@ -1130,7 +1130,7 @@ export const BrandGuardTakedownSlaDesk: React.FC<BrandGuardTakedownSlaDeskProps>
               Tucows Domains Inc.
             </span>
             <span className="text-emerald-400 font-bold text-sm block mt-1">11.8h Avg SLA</span>
-            <span className="text-[10px] text-slate-400 block mt-0.5">98% Compliance Rate</span>
+            <span className="text-xs text-slate-400 block mt-0.5">98% Compliance Rate</span>
           </div>
 
           <div className={`p-3.5 rounded-xl border dept-card-interactive status-attention ${
@@ -1140,7 +1140,7 @@ export const BrandGuardTakedownSlaDesk: React.FC<BrandGuardTakedownSlaDeskProps>
               NameCheap, Inc.
             </span>
             <span className="text-amber-400 font-bold text-sm block mt-1">18.5h Avg SLA</span>
-            <span className="text-[10px] text-slate-400 block mt-0.5">91% Compliance Rate</span>
+            <span className="text-xs text-slate-400 block mt-0.5">91% Compliance Rate</span>
           </div>
 
           <div className={`p-3.5 rounded-xl border dept-card-interactive status-lagging ${
@@ -1150,7 +1150,7 @@ export const BrandGuardTakedownSlaDesk: React.FC<BrandGuardTakedownSlaDeskProps>
               Offshore Bulletproof Cloud
             </span>
             <span className="text-rose-400 font-bold text-sm block mt-1">44.0h Avg SLA</span>
-            <span className="text-[10px] text-rose-400 block mt-0.5">Requires Upstream Tier 1 Escalation</span>
+            <span className="text-xs text-rose-400 block mt-0.5">Requires Upstream Tier 1 Escalation</span>
           </div>
         </div>
       </div>
@@ -1265,14 +1265,14 @@ export const BrandGuardTakedownSlaDesk: React.FC<BrandGuardTakedownSlaDeskProps>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-slate-400">Delivery Status:</span>
-                  <span className="px-2 py-0.5 rounded font-bold font-mono text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                  <span className="px-2 py-0.5 rounded font-bold font-mono text-xs bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                     {selectedReceipt.deliveryStatus}
                   </span>
                 </div>
               </div>
 
               {/* SHA256 Hash Cryptographic Proof */}
-              <div className={`p-3 rounded-xl border space-y-1 font-mono text-[11px] ${
+              <div className={`p-3 rounded-xl border space-y-1 font-mono text-xs ${
                 theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-[#090D18] border-slate-800'
               }`}>
                 <div className="flex items-center justify-between text-slate-400">
@@ -1291,12 +1291,12 @@ export const BrandGuardTakedownSlaDesk: React.FC<BrandGuardTakedownSlaDeskProps>
               </div>
 
               {/* Upstream Carrier ACK */}
-              <div className={`p-3 rounded-xl border text-[11px] font-mono space-y-1 ${
+              <div className={`p-3 rounded-xl border text-xs font-mono space-y-1 ${
                 theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-[#090D18] border-slate-800'
               }`}>
                 <span className="text-slate-400 font-bold block">Upstream Carrier Response:</span>
                 <span className="text-emerald-400 font-semibold break-all">{selectedReceipt.upstreamCarrierResponse}</span>
-                <span className="text-slate-400 block text-[10px] mt-1">
+                <span className="text-slate-400 block text-xs mt-1">
                   Signed By: {selectedReceipt.signedBy} &bull; Dispatched at {new Date(selectedReceipt.dispatchedAt).toLocaleString()}
                 </span>
               </div>

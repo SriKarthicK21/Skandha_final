@@ -140,7 +140,7 @@ ${scoreResult.recommendedActions.map(action => `- ${action}`).join('\n')}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wide uppercase bg-rose-500/20 text-rose-300 border border-rose-500/40 flex items-center gap-1.5">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold tracking-wide uppercase bg-rose-500/20 text-rose-300 border border-rose-500/40 flex items-center gap-1.5">
                 <Sparkles className="w-3 h-3 text-rose-400" />
                 MAS Notice 644/655 Automated Severity Engine
               </span>
@@ -190,7 +190,7 @@ ${scoreResult.recommendedActions.map(action => `- ${action}`).join('\n')}
               <Zap className="w-3.5 h-3.5 text-amber-400" />
               Load Standard Industry Incident Scenarios:
             </span>
-            <span className="text-[11px] text-slate-400">Click any preset to auto-populate the calculator</span>
+            <span className="text-xs text-slate-400">Click any preset to auto-populate the calculator</span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
             {MAS_SEVERITY_SCENARIO_PRESETS.map(preset => {
@@ -207,17 +207,17 @@ ${scoreResult.recommendedActions.map(action => `- ${action}`).join('\n')}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-1 mb-1">
-                      <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-slate-800/80 text-slate-300">
+                      <span className="text-xs font-mono uppercase px-1.5 py-0.5 rounded bg-slate-800/80 text-slate-300">
                         {preset.category}
                       </span>
                       {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-ping" />}
                     </div>
                     <h4 className="text-xs font-bold text-white line-clamp-1">{preset.name}</h4>
-                    <p className="text-[10px] text-slate-400 mt-1 line-clamp-2 leading-snug">
+                    <p className="text-xs text-slate-400 mt-1 line-clamp-2 leading-snug">
                       {preset.description}
                     </p>
                   </div>
-                  <div className="mt-2 text-[10px] font-medium text-indigo-300 flex items-center gap-1">
+                  <div className="mt-2 text-xs font-medium text-indigo-300 flex items-center gap-1">
                     <span>Simulate Preset</span>
                     <ArrowRight className="w-2.5 h-2.5" />
                   </div>
@@ -246,7 +246,7 @@ ${scoreResult.recommendedActions.map(action => `- ${action}`).join('\n')}
                       {scoreResult.customerImpactScore} / 30 pts
                     </span>
                   </h3>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-xs text-slate-400">
                     Accounts affected, customer segment priority, and fund liquidity access
                   </p>
                 </div>
@@ -262,7 +262,7 @@ ${scoreResult.recommendedActions.map(action => `- ${action}`).join('\n')}
                 <div className="flex justify-between items-center text-xs">
                   <label className="font-medium text-slate-300 flex items-center gap-1">
                     Estimated Affected Customer Accounts:
-                    <span className="text-[10px] text-slate-400">(Directly unable to transact)</span>
+                    <span className="text-xs text-slate-400">(Directly unable to transact)</span>
                   </label>
                   <span className="font-mono font-bold text-blue-400 text-sm">
                     {calculatorInput.affectedCustomerCount.toLocaleString()} users
@@ -282,7 +282,7 @@ ${scoreResult.recommendedActions.map(action => `- ${action}`).join('\n')}
                   }
                   className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-blue-500"
                 />
-                <div className="flex justify-between text-[10px] text-slate-400 font-mono">
+                <div className="flex justify-between text-xs text-slate-400 font-mono">
                   <span>0 (Internal)</span>
                   <span>1,000 (Local)</span>
                   <span>10,000 (Major)</span>
@@ -398,7 +398,7 @@ ${scoreResult.recommendedActions.map(action => `- ${action}`).join('\n')}
                       {scoreResult.financialLossScore} / 30 pts
                     </span>
                   </h3>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-xs text-slate-400">
                     Direct institutional losses, stalled clearing volume, and statutory liability
                   </p>
                 </div>
@@ -441,7 +441,7 @@ ${scoreResult.recommendedActions.map(action => `- ${action}`).join('\n')}
                       onClick={() =>
                         setCalculatorInput(prev => ({ ...prev, directFinancialLossSGD: val }))
                       }
-                      className="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-300 font-mono cursor-pointer"
+                      className="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 font-mono cursor-pointer"
                     >
                       ${val >= 1000000 ? `${val / 1000000}M` : `${val / 1000}k`}
                     </button>
@@ -481,7 +481,7 @@ ${scoreResult.recommendedActions.map(action => `- ${action}`).join('\n')}
                       onClick={() =>
                         setCalculatorInput(prev => ({ ...prev, stalledTransactionVolumeSGD: val }))
                       }
-                      className="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-300 font-mono cursor-pointer"
+                      className="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 font-mono cursor-pointer"
                     >
                       ${val >= 1000000 ? `${val / 1000000}M` : `${val / 1000}k`}
                     </button>
@@ -507,7 +507,7 @@ ${scoreResult.recommendedActions.map(action => `- ${action}`).join('\n')}
                   <label htmlFor="regPenaltiesRisk" className="text-xs font-semibold text-white cursor-pointer">
                     Statutory Fine / Regulatory Sanction Exposure (+5 pts)
                   </label>
-                  <p className="text-[10px] text-slate-400 mt-0.5 leading-snug">
+                  <p className="text-xs text-slate-400 mt-0.5 leading-snug">
                     Default poses potential fines under Section 55 Banking Act / Section 23 PS Act (up to SGD 100k + 10k/day).
                   </p>
                 </div>
@@ -531,7 +531,7 @@ ${scoreResult.recommendedActions.map(action => `- ${action}`).join('\n')}
                   <label htmlFor="thirdPartyLiability" className="text-xs font-semibold text-white cursor-pointer">
                     Third-Party Liquidated Damages / Counterparty SLA (+5 pts)
                   </label>
-                  <p className="text-[10px] text-slate-400 mt-0.5 leading-snug">
+                  <p className="text-xs text-slate-400 mt-0.5 leading-snug">
                     Breach of contractual uptime covenants with partner banks, merchant acquirers, or payment gateways.
                   </p>
                 </div>
@@ -553,7 +553,7 @@ ${scoreResult.recommendedActions.map(action => `- ${action}`).join('\n')}
                       {scoreResult.regulatoryUrgencyScore} / 40 pts
                     </span>
                   </h3>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-xs text-slate-400">
                     CIS designation, MAS 4-hour downtime cap, cyber exfiltration, and 60-minute SLA clock
                   </p>
                 </div>
@@ -581,11 +581,11 @@ ${scoreResult.recommendedActions.map(action => `- ${action}`).join('\n')}
                 <div className="space-y-0.5">
                   <label htmlFor="isCISBox" className="text-xs font-bold text-white flex items-center gap-2 cursor-pointer">
                     System is Designated Critical Information System (CIS) (+8 pts)
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                    <span className="text-xs px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">
                       MAS TRM Guidelines Section 4
                     </span>
                   </label>
-                  <p className="text-[11px] text-slate-400 leading-relaxed">
+                  <p className="text-xs text-slate-400 leading-relaxed">
                     Under MAS TRM Guidelines, failure of a CIS has direct potential to compromise financial stability or public confidence. Disruption to a CIS automatically elevates incident to mandatory statutory 1-hour notice.
                   </p>
                 </div>
@@ -597,7 +597,7 @@ ${scoreResult.recommendedActions.map(action => `- ${action}`).join('\n')}
                   <label className="font-medium text-slate-300 flex items-center gap-1.5">
                     Projected Outage Duration / MTTR:
                     {calculatorInput.projectedOutageDurationMinutes >= 240 && (
-                      <span className="text-[10px] px-2 py-0.5 rounded bg-red-600 text-white font-bold animate-pulse">
+                      <span className="text-xs px-2 py-0.5 rounded bg-red-600 text-white font-bold animate-pulse">
                         BREACHES 4-HOUR ANNUAL DOWNTIME CAP (Cl. 5.3)
                       </span>
                     )}
@@ -621,7 +621,7 @@ ${scoreResult.recommendedActions.map(action => `- ${action}`).join('\n')}
                   }
                   className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-rose-500"
                 />
-                <div className="flex justify-between text-[10px] text-slate-400 font-mono">
+                <div className="flex justify-between text-xs text-slate-400 font-mono">
                   <span>30m</span>
                   <span>60m (1h)</span>
                   <span>120m (2h)</span>
@@ -648,7 +648,7 @@ ${scoreResult.recommendedActions.map(action => `- ${action}`).join('\n')}
                   <label htmlFor="contagionRisk" className="text-xs font-semibold text-white cursor-pointer">
                     Interbank Contagion / Settlement Spillover (+6 pts)
                   </label>
-                  <p className="text-[10px] text-slate-400 mt-0.5 leading-snug">
+                  <p className="text-xs text-slate-400 mt-0.5 leading-snug">
                     Impact ripples to other financial institutions via FAST, PayNow, MEPS+, or SGX settlement rails.
                   </p>
                 </div>
@@ -701,7 +701,7 @@ ${scoreResult.recommendedActions.map(action => `- ${action}`).join('\n')}
                   }
                   className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-amber-500"
                 />
-                <div className="flex justify-between text-[10px] text-slate-400 font-mono">
+                <div className="flex justify-between text-xs text-slate-400 font-mono">
                   <span>0m (Just Discovered)</span>
                   <span>30m (Halfway)</span>
                   <span className="text-red-400 font-bold">60m (Statutory Cutoff)</span>
@@ -740,7 +740,7 @@ ${scoreResult.recommendedActions.map(action => `- ${action}`).join('\n')}
               <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
                 Live Composite Severity Score
               </span>
-              <span className="text-[11px] font-mono text-slate-400">
+              <span className="text-xs font-mono text-slate-400">
                 0 - 100 Algorithmic Scale
               </span>
             </div>
@@ -782,7 +782,7 @@ ${scoreResult.recommendedActions.map(action => `- ${action}`).join('\n')}
                   <span className="text-3xl font-mono font-extrabold text-white">
                     {scoreResult.compositeScore}
                   </span>
-                  <span className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">
+                  <span className="text-xs text-slate-400 uppercase tracking-wider font-semibold">
                     Score
                   </span>
                 </div>
@@ -797,7 +797,7 @@ ${scoreResult.recommendedActions.map(action => `- ${action}`).join('\n')}
                     ? '⚠️ 1-Hour Statutory Notice to MAS is strictly mandated.'
                     : 'ℹ️ Discretionary notice. Internal logging and 24h monitoring.'}
                 </p>
-                <div className="text-[11px] font-mono text-slate-400 pt-1">
+                <div className="text-xs font-mono text-slate-400 pt-1">
                   Statutory SLA Time Remaining:
                   <strong className={`ml-1 ${scoreResult.statutoryDeadlineMinutesRemaining <= 15 ? 'text-rose-400 font-bold' : 'text-emerald-300'}`}>
                     {scoreResult.statutoryDeadlineMinutesRemaining} minutes
@@ -813,7 +813,7 @@ ${scoreResult.recommendedActions.map(action => `- ${action}`).join('\n')}
                   <AlertOctagon className="w-4 h-4 text-rose-400 animate-pulse" />
                   MANDATORY 1-HOUR MAS NOTIFICATION REQUIRED
                 </div>
-                <p className="text-[11px] text-rose-200/90 leading-relaxed">
+                <p className="text-xs text-rose-200/90 leading-relaxed">
                   {scoreResult.statutoryNoticeReason}
                 </p>
               </div>
@@ -823,7 +823,7 @@ ${scoreResult.recommendedActions.map(action => `- ${action}`).join('\n')}
                   <Info className="w-4 h-4 text-blue-400" />
                   INTERNAL RESOLUTION & WATCHLIST TIER
                 </div>
-                <p className="text-[11px] text-blue-200/90 leading-relaxed">
+                <p className="text-xs text-blue-200/90 leading-relaxed">
                   {scoreResult.statutoryNoticeReason}
                 </p>
               </div>
@@ -910,7 +910,7 @@ ${scoreResult.recommendedActions.map(action => `- ${action}`).join('\n')}
             </div>
 
             {/* Statutory Sanctions Legal Warning */}
-            <div className="p-3 rounded-xl bg-slate-950 border border-slate-800/90 text-[11px] text-slate-400 leading-relaxed">
+            <div className="p-3 rounded-xl bg-slate-950 border border-slate-800/90 text-xs text-slate-400 leading-relaxed">
               <strong className="text-slate-300 block mb-1">Statutory Penalties Under Singapore Law:</strong>
               {scoreResult.statutoryPenaltiesRiskSummary}
             </div>
@@ -962,14 +962,14 @@ ${scoreResult.recommendedActions.map(action => `- ${action}`).join('\n')}
                 Evaluates how escalation in affected customer volume and financial loss shifts your statutory obligations under MAS Notice 644/655.
               </p>
             </div>
-            <span className="text-[11px] font-mono px-2 py-1 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+            <span className="text-xs font-mono px-2 py-1 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
               Sensitivity Matrix
             </span>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border border-slate-800 rounded-xl overflow-hidden">
-              <thead className="bg-slate-950 text-slate-400 font-semibold uppercase tracking-wider text-[10px]">
+              <thead className="bg-slate-950 text-slate-400 font-semibold uppercase tracking-wider text-xs">
                 <tr>
                   <th className="p-3">Customer Scale</th>
                   <th className="p-3">Direct Financial Loss</th>

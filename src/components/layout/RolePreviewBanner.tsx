@@ -38,7 +38,7 @@ export const RolePreviewBanner: React.FC = () => {
       <div className="max-w-[1600px] mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         {/* Left: Preview Status & Role Identifier */}
         <div className="flex items-center space-x-2.5 min-w-0">
-          <div className="flex items-center space-x-1.5 px-2 py-0.5 rounded-full bg-amber-500/30 border border-amber-400/50 text-amber-100 font-bold text-[10px] tracking-wider uppercase shrink-0 animate-pulse">
+          <div className="flex items-center space-x-1.5 px-2 py-0.5 rounded-full bg-amber-500/30 border border-amber-400/50 text-amber-100 font-bold text-xs tracking-wider uppercase shrink-0 animate-pulse">
             <Eye className="w-3 h-3 text-amber-300" />
             <span>Role Preview Mode</span>
           </div>
@@ -48,7 +48,7 @@ export const RolePreviewBanner: React.FC = () => {
             <span className={`font-bold text-xs px-2 py-0.5 rounded-lg border truncate ${roleDef?.accentColor.badge || 'bg-slate-800 text-white'}`}>
               {roleDef?.title || previewRole}
             </span>
-            <span className="text-[11px] text-amber-300/80 font-mono hidden lg:inline">
+            <span className="text-xs text-amber-300/80 font-mono hidden lg:inline">
               ({roleDef?.tier})
             </span>
           </div>
@@ -60,7 +60,7 @@ export const RolePreviewBanner: React.FC = () => {
           <div className="relative">
             <button
               onClick={() => setRoleDropdownOpen(!roleDropdownOpen)}
-              className="flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-900 text-amber-200 hover:text-white border border-amber-500/30 text-[11px] font-medium transition"
+              className="flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-900 text-amber-200 hover:text-white border border-amber-500/30 text-xs font-medium transition"
               title="Switch to another non-admin persona"
             >
               <span>Switch Persona</span>
@@ -69,7 +69,7 @@ export const RolePreviewBanner: React.FC = () => {
 
             {roleDropdownOpen && (
               <div className="absolute right-0 mt-1.5 w-64 rounded-xl bg-slate-900 border border-slate-700 shadow-2xl p-1.5 z-50 animate-in fade-in-50 duration-100">
-                <div className="px-2 py-1 text-[10px] font-bold uppercase text-slate-400 border-b border-slate-800 mb-1 tracking-wider">
+                <div className="px-2 py-1 text-xs font-bold uppercase text-slate-400 border-b border-slate-800 mb-1 tracking-wider">
                   Select Simulated Role
                 </div>
                 {NON_ADMIN_PREVIEW_ROLES.map(r => {
@@ -94,8 +94,8 @@ export const RolePreviewBanner: React.FC = () => {
                       }`}
                     >
                       <div>
-                        <div className="font-semibold text-[11px]">{def.title}</div>
-                        <div className="text-[9px] text-slate-400">{def.tier}</div>
+                        <div className="font-semibold text-xs">{def.title}</div>
+                        <div className="text-xs text-slate-400">{def.tier}</div>
                       </div>
                       {isCurrent && <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0" />}
                     </button>
@@ -108,7 +108,7 @@ export const RolePreviewBanner: React.FC = () => {
           {/* Jump to SettingsUsersModule / RBAC matrix */}
           <button
             onClick={() => setActiveModule('settings_users')}
-            className="flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-slate-900/60 hover:bg-slate-900 text-slate-300 hover:text-white border border-slate-700 text-[11px] font-medium transition"
+            className="flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-slate-900/60 hover:bg-slate-900 text-slate-300 hover:text-white border border-slate-700 text-xs font-medium transition"
             title="Inspect full RBAC Permissions Matrix in Settings"
           >
             <Sliders className="w-3 h-3 text-slate-400" />

@@ -517,10 +517,10 @@ export const ISO19011SamplingCalculator: React.FC = () => {
                 <Calculator className="w-3.5 h-3.5" />
                 ISO 19011:2018 Clause 6.4.4 & §B.3
               </span>
-              <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${riskBadgeColor}`}>
+              <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold border ${riskBadgeColor}`}>
                 Population Risk: {populationRiskAssessment.overallRiskScore}/100 ({populationRiskAssessment.riskTier})
               </span>
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-slate-900 text-slate-300 border border-slate-800">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono bg-slate-900 text-slate-300 border border-slate-800">
                 Statistical Sampling Engine
               </span>
             </div>
@@ -577,7 +577,7 @@ export const ISO19011SamplingCalculator: React.FC = () => {
         {/* Statistical Controls Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mt-6 pt-6 border-t border-slate-800/80">
           <div className="space-y-1">
-            <label className="text-slate-400 text-[11px] font-semibold">Population Artifact Type</label>
+            <label className="text-slate-400 text-xs font-semibold">Population Artifact Type</label>
             <select
               value={populationType}
               onChange={e => handlePopulationTypeChange(e.target.value)}
@@ -594,7 +594,7 @@ export const ISO19011SamplingCalculator: React.FC = () => {
           </div>
 
           <div className="space-y-1">
-            <label className="text-slate-400 text-[11px] font-semibold">Total Population Size (N)</label>
+            <label className="text-slate-400 text-xs font-semibold">Total Population Size (N)</label>
             <input
               type="number"
               min={1}
@@ -606,7 +606,7 @@ export const ISO19011SamplingCalculator: React.FC = () => {
           </div>
 
           <div className="space-y-1">
-            <label className="text-slate-400 text-[11px] font-semibold">Confidence Level</label>
+            <label className="text-slate-400 text-xs font-semibold">Confidence Level</label>
             <select
               value={confidenceLevel}
               onChange={e => setConfidenceLevel(Number(e.target.value))}
@@ -619,7 +619,7 @@ export const ISO19011SamplingCalculator: React.FC = () => {
           </div>
 
           <div className="space-y-1">
-            <label className="text-slate-400 text-[11px] font-semibold">Margin of Error (Tolerable Error)</label>
+            <label className="text-slate-400 text-xs font-semibold">Margin of Error (Tolerable Error)</label>
             <select
               value={marginOfError}
               onChange={e => setMarginOfError(Number(e.target.value))}
@@ -632,7 +632,7 @@ export const ISO19011SamplingCalculator: React.FC = () => {
           </div>
 
           <div className="space-y-1">
-            <label className="text-slate-400 text-[11px] font-semibold">Sampling Methodology</label>
+            <label className="text-slate-400 text-xs font-semibold">Sampling Methodology</label>
             <select
               value={samplingMethod}
               onChange={e => setSamplingMethod(e.target.value as any)}
@@ -652,11 +652,11 @@ export const ISO19011SamplingCalculator: React.FC = () => {
           <div className="flex items-start space-x-4">
             {/* Big Risk Dial / Badge */}
             <div className={`p-4 rounded-xl border flex flex-col items-center justify-center min-w-[110px] ${riskBadgeColor}`}>
-              <span className="text-[10px] font-bold uppercase tracking-wider">Risk Score</span>
+              <span className="text-xs font-bold uppercase tracking-wider">Risk Score</span>
               <span className="text-3xl font-black font-mono mt-0.5">
                 {populationRiskAssessment.overallRiskScore}
               </span>
-              <span className="text-[11px] font-bold uppercase mt-0.5">
+              <span className="text-xs font-bold uppercase mt-0.5">
                 {populationRiskAssessment.riskTier} RISK
               </span>
             </div>
@@ -672,7 +672,7 @@ export const ISO19011SamplingCalculator: React.FC = () => {
               <p className="text-xs text-slate-300 leading-relaxed">
                 {populationRiskAssessment.rationaleSummary}
               </p>
-              <div className="text-[11px] text-slate-400 pt-0.5">
+              <div className="text-xs text-slate-400 pt-0.5">
                 Highest risk contributor: <strong className="text-indigo-300">{populationRiskAssessment.highRiskStratumDescription}</strong>
               </div>
             </div>
@@ -709,22 +709,22 @@ export const ISO19011SamplingCalculator: React.FC = () => {
               <span className="font-semibold text-slate-300">
                 Fine-Tune Population Risk Dimensions (ISO 19011:2018 §B.3 & ISO 27001 Risk Criteria):
               </span>
-              <span className="text-[11px]">Weighted formula: Σ(Score × Weight) × 10</span>
+              <span className="text-xs">Weighted formula: Σ(Score × Weight) × 10</span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3">
               {riskFactors.map(factor => (
                 <div key={factor.id} className="p-3 rounded-lg bg-slate-900/80 border border-slate-800 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-bold text-white truncate" title={factor.name}>
+                    <span className="text-xs font-bold text-white truncate" title={factor.name}>
                       {factor.name}
                     </span>
-                    <span className="text-[10px] font-mono text-indigo-400">
+                    <span className="text-xs font-mono text-indigo-400">
                       {(factor.weight * 100).toFixed(0)}% wt
                     </span>
                   </div>
 
-                  <p className="text-[10px] text-slate-400 line-clamp-2 h-7" title={factor.description}>
+                  <p className="text-xs text-slate-400 line-clamp-2 h-7" title={factor.description}>
                     {factor.description}
                   </p>
 
@@ -751,41 +751,41 @@ export const ISO19011SamplingCalculator: React.FC = () => {
       {/* Sampling Result Metric Ribbon */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div className="p-4 rounded-xl bg-slate-950 border border-slate-800">
-          <span className="text-[11px] text-slate-400">Required Sample Size (n)</span>
+          <span className="text-xs text-slate-400">Required Sample Size (n)</span>
           <div className="text-2xl font-bold text-white font-mono mt-1">
             {calculatedSampleSize} <span className="text-xs text-slate-500 font-normal">items</span>
           </div>
-          <span className="text-[10px] text-indigo-400 mt-0.5 block">
+          <span className="text-xs text-indigo-400 mt-0.5 block">
             {((calculatedSampleSize / Math.max(populationSize, 1)) * 100).toFixed(1)}% of population (Cochran n)
           </span>
         </div>
 
         <div className="p-4 rounded-xl bg-slate-950 border border-slate-800">
-          <span className="text-[11px] text-slate-400">Passed Control Tests</span>
+          <span className="text-xs text-slate-400">Passed Control Tests</span>
           <div className="text-2xl font-bold text-emerald-400 font-mono mt-1">
             {passCount}
           </div>
-          <span className="text-[10px] text-slate-500 mt-0.5 block">
+          <span className="text-xs text-slate-500 mt-0.5 block">
             Satisfies control design criteria
           </span>
         </div>
 
         <div className="p-4 rounded-xl bg-slate-950 border border-slate-800">
-          <span className="text-[11px] text-slate-400">Non-Conformities (Fail)</span>
+          <span className="text-xs text-slate-400">Non-Conformities (Fail)</span>
           <div className="text-2xl font-bold text-rose-400 font-mono mt-1">
             {failCount}
           </div>
-          <span className="text-[10px] text-rose-400/80 mt-0.5 block">
+          <span className="text-xs text-rose-400/80 mt-0.5 block">
             {sampleErrorRate.toFixed(1)}% sample error rate
           </span>
         </div>
 
         <div className="p-4 rounded-xl bg-slate-950 border border-slate-800">
-          <span className="text-[11px] text-slate-400">Pending Fieldwork</span>
+          <span className="text-xs text-slate-400">Pending Fieldwork</span>
           <div className="text-2xl font-bold text-amber-400 font-mono mt-1">
             {pendingCount}
           </div>
-          <span className="text-[10px] text-slate-500 mt-0.5 block">
+          <span className="text-xs text-slate-500 mt-0.5 block">
             Awaiting artifact verification
           </span>
         </div>
@@ -807,7 +807,7 @@ export const ISO19011SamplingCalculator: React.FC = () => {
             <button
               type="button"
               onClick={handleExportRationalePDF}
-              className="px-2.5 py-1 rounded bg-indigo-600/20 text-indigo-300 hover:bg-indigo-600/30 border border-indigo-500/30 font-semibold text-[11px] flex items-center space-x-1 transition"
+              className="px-2.5 py-1 rounded bg-indigo-600/20 text-indigo-300 hover:bg-indigo-600/30 border border-indigo-500/30 font-semibold text-xs flex items-center space-x-1 transition"
             >
               <FileCheck2 className="w-3 h-3" />
               <span>Export Formal Rationale (PDF)</span>
@@ -843,7 +843,7 @@ export const ISO19011SamplingCalculator: React.FC = () => {
                     <td className="py-3 px-4 font-mono font-semibold text-indigo-300">{s.itemRef}</td>
                     <td className="py-3 px-4 text-slate-300">{s.department}</td>
                     <td className="py-3 px-4">
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                      <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                         s.riskTier === 'High' ? 'bg-rose-950 text-rose-300 border border-rose-800' :
                         s.riskTier === 'Medium' ? 'bg-amber-950 text-amber-300 border border-amber-800' :
                         'bg-slate-900 text-slate-400 border border-slate-800'
@@ -852,7 +852,7 @@ export const ISO19011SamplingCalculator: React.FC = () => {
                       </span>
                     </td>
                     <td className="py-3 px-4">
-                      <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${statusBadge}`}>
+                      <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold border ${statusBadge}`}>
                         {s.status}
                       </span>
                     </td>
@@ -861,14 +861,14 @@ export const ISO19011SamplingCalculator: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleStatusToggle(s.id, 'Pass')}
-                        className="px-2 py-1 rounded bg-emerald-950 text-emerald-300 hover:bg-emerald-900 text-[10px] font-bold border border-emerald-800 transition"
+                        className="px-2 py-1 rounded bg-emerald-950 text-emerald-300 hover:bg-emerald-900 text-xs font-bold border border-emerald-800 transition"
                       >
                         Pass
                       </button>
                       <button
                         type="button"
                         onClick={() => handleStatusToggle(s.id, 'Fail')}
-                        className="px-2 py-1 rounded bg-rose-950 text-rose-300 hover:bg-rose-900 text-[10px] font-bold border border-rose-800 transition"
+                        className="px-2 py-1 rounded bg-rose-950 text-rose-300 hover:bg-rose-900 text-xs font-bold border border-rose-800 transition"
                       >
                         Fail
                       </button>

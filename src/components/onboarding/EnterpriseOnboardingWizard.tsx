@@ -585,7 +585,7 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
             <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0" />
             <div>
               <div className="text-xs font-bold">Concurrent Session Update Detected</div>
-              <div className="text-[11px] text-amber-700 dark:text-amber-300">
+              <div className="text-xs text-amber-700 dark:text-amber-300">
                 Another team member updated this discovery workspace. Reload to prevent overwriting latest progress.
               </div>
             </div>
@@ -607,7 +607,7 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center space-x-2">
-                <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-500/30 text-blue-200 border border-blue-400/30">
+                <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-500/30 text-blue-200 border border-blue-400/30">
                   Welcome back, {discoveryData.orgProfile.legalName || 'Acme Corporation'}
                 </span>
                 <span className="text-xs text-blue-300 font-medium">
@@ -641,26 +641,26 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
           {/* Categorized Completed / Needs Attention / Blocked Breakdown */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-white/10 text-xs">
             <div className="p-3 rounded-xl bg-white/5 border border-white/10 space-y-1">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-400 flex items-center space-x-1">
+              <div className="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center space-x-1">
                 <Check className="w-3.5 h-3.5" />
                 <span>Completed ({completedSections.length})</span>
               </div>
-              <div className="text-[11px] text-slate-300 space-y-0.5">
+              <div className="text-xs text-slate-300 space-y-0.5">
                 {completedSections.slice(0, 5).map(s => (
                   <div key={s} className="truncate">✓ {s}</div>
                 ))}
                 {completedSections.length > 5 && (
-                  <div className="text-[10px] text-slate-400">+ {completedSections.length - 5} more sections</div>
+                  <div className="text-xs text-slate-400">+ {completedSections.length - 5} more sections</div>
                 )}
               </div>
             </div>
 
             <div className="p-3 rounded-xl bg-white/5 border border-white/10 space-y-1">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-amber-400 flex items-center space-x-1">
+              <div className="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center space-x-1">
                 <AlertTriangle className="w-3.5 h-3.5" />
                 <span>Needs Attention</span>
               </div>
-              <div className="text-[11px] text-slate-300 space-y-0.5">
+              <div className="text-xs text-slate-300 space-y-0.5">
                 {needsAttentionSections.length > 0 ? (
                   needsAttentionSections.map(s => <div key={s} className="truncate">• {s}</div>)
                 ) : (
@@ -670,11 +670,11 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
             </div>
 
             <div className="p-3 rounded-xl bg-white/5 border border-white/10 space-y-1">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-rose-400 flex items-center space-x-1">
+              <div className="text-xs font-bold uppercase tracking-wider text-rose-400 flex items-center space-x-1">
                 <ShieldAlert className="w-3.5 h-3.5" />
                 <span>Blocked / Gate</span>
               </div>
-              <div className="text-[11px] text-slate-300 space-y-0.5">
+              <div className="text-xs text-slate-300 space-y-0.5">
                 {isScopeBlocked ? (
                   <div>• Scope approval required by CISO</div>
                 ) : (
@@ -685,7 +685,7 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
           </div>
 
           {/* Resume Activity & Collaborator Footer */}
-          <div className="flex flex-wrap items-center justify-between text-[11px] text-blue-200/70 pt-1 border-t border-white/5">
+          <div className="flex flex-wrap items-center justify-between text-xs text-blue-200/70 pt-1 border-t border-white/5">
             <div className="flex items-center space-x-4">
               <span>Last saved: <strong className="text-white">{lastSavedTime || 'Today, 10:42 AM'}</strong></span>
               <span>Last activity: <strong className="text-white">Business Owner updated Discovery</strong></span>
@@ -715,7 +715,7 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
                 Tenant: <strong className="text-slate-900 dark:text-white">{discoveryData.orgProfile.legalName}</strong>
               </span>
               <span className="text-xs text-slate-400">•</span>
-              <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+              <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${
                 activeSectionPriority === 'REQUIRED'
                   ? 'bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300 border border-rose-300 dark:border-rose-700'
                   : activeSectionPriority === 'RECOMMENDED'
@@ -765,7 +765,7 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
               <MessageSquare className="w-3.5 h-3.5 text-purple-500" />
               <span>Comments</span>
               {comments.filter(c => !c.isResolved).length > 0 && (
-                <span className="w-4 h-4 rounded-full bg-purple-600 text-white text-[10px] flex items-center justify-center font-bold">
+                <span className="w-4 h-4 rounded-full bg-purple-600 text-white text-xs flex items-center justify-center font-bold">
                   {comments.filter(c => !c.isResolved).length}
                 </span>
               )}
@@ -805,9 +805,9 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
         {/* Left Step Navigator with Dynamic Priority Pills */}
         <div className="lg:col-span-3 space-y-2">
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 shadow-xs space-y-1">
-            <div className="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center justify-between">
+            <div className="px-3 py-2 text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center justify-between">
               <span>Discovery Roadmap</span>
-              <span className="text-[9px] text-blue-500 font-mono">19 Steps</span>
+              <span className="text-xs text-blue-500 font-mono">19 Steps</span>
             </div>
             <div className="space-y-0.5 max-h-[72vh] overflow-y-auto pr-1">
               {steps.map((st) => {
@@ -841,12 +841,12 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
                       </div>
                       <div className="truncate">
                         <div className="text-xs truncate">{st.title}</div>
-                        <div className="text-[10px] text-slate-400 truncate">{st.subtitle}</div>
+                        <div className="text-xs text-slate-400 truncate">{st.subtitle}</div>
                       </div>
                     </div>
 
                     {/* Section Priority Badge */}
-                    <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded shrink-0 ml-1 ${
+                    <span className={`text-xs font-bold px-1.5 py-0.5 rounded shrink-0 ml-1 ${
                       prio === 'REQUIRED'
                         ? 'bg-rose-50 text-rose-600 dark:bg-rose-500/10 dark:text-rose-400'
                         : prio === 'RECOMMENDED'
@@ -898,7 +898,7 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
               {currentStep === 1 && (
                 <div className="space-y-6">
                   <div className="p-6 rounded-2xl bg-gradient-to-br from-blue-900 to-indigo-950 text-white space-y-4">
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-500/30 text-blue-200 border border-blue-400/30">
+                    <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-500/30 text-blue-200 border border-blue-400/30">
                       Welcome to SKANDA GRC
                     </span>
                     <h3 className="text-xl font-bold">Tell us about your organization so SKANDA can configure your GRC workspace.</h3>
@@ -909,17 +909,17 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
                       <div className="p-3 rounded-xl bg-white/10 backdrop-blur-xs text-xs space-y-1">
                         <Clock className="w-4 h-4 text-blue-300" />
                         <div className="font-bold">Estimated Time</div>
-                        <div className="text-[11px] text-blue-200">15 – 20 Minutes</div>
+                        <div className="text-xs text-blue-200">15 – 20 Minutes</div>
                       </div>
                       <div className="p-3 rounded-xl bg-white/10 backdrop-blur-xs text-xs space-y-1">
                         <Save className="w-4 h-4 text-emerald-300" />
                         <div className="font-bold">Continuous Autosave</div>
-                        <div className="text-[11px] text-blue-200">Save & return anytime</div>
+                        <div className="text-xs text-blue-200">Save & return anytime</div>
                       </div>
                       <div className="p-3 rounded-xl bg-white/10 backdrop-blur-xs text-xs space-y-1">
                         <Users2 className="w-4 h-4 text-indigo-300" />
                         <div className="font-bold">Collaborative</div>
-                        <div className="text-[11px] text-blue-200">Invite CISO, IT, HR & DPO</div>
+                        <div className="text-xs text-blue-200">Invite CISO, IT, HR & DPO</div>
                       </div>
                     </div>
                   </div>
@@ -1122,7 +1122,7 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
                               <span className="text-xs font-bold text-slate-900 dark:text-white">{framework.name}</span>
                               <PremiumBadge variant="info" size="sm">{framework.badge}</PremiumBadge>
                             </div>
-                            <div className="text-[11px] text-slate-400">{framework.code}</div>
+                            <div className="text-xs text-slate-400">{framework.code}</div>
                           </div>
                           <div
                             className={`w-5 h-5 rounded-md flex items-center justify-center border ${
@@ -1229,7 +1229,7 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
                             Contextual Candidate Suggestions (Click + to Adopt into Process Catalog)
                           </span>
                         </div>
-                        <span className="text-[10px] text-blue-600 dark:text-blue-300">
+                        <span className="text-xs text-blue-600 dark:text-blue-300">
                           {workshopSuggestions.suggestedProcesses.length} suggestions ready
                         </span>
                       </div>
@@ -1244,7 +1244,7 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
                             >
                               <div className="space-y-0.5 truncate">
                                 <div className="font-bold text-slate-800 dark:text-slate-200 truncate">{proc.name}</div>
-                                <div className="text-[10px] text-slate-400 truncate">{proc.department} • {proc.criticality}</div>
+                                <div className="text-xs text-slate-400 truncate">{proc.department} • {proc.criticality}</div>
                               </div>
                               <button
                                 disabled={alreadyAdded}
@@ -1332,7 +1332,7 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
                       <div key={act.id} className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 space-y-3">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center space-x-2">
-                            <span className="px-2 py-0.5 rounded bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300 font-mono text-[10px] font-bold">
+                            <span className="px-2 py-0.5 rounded bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300 font-mono text-xs font-bold">
                               {act.code}
                             </span>
                             <span className="text-xs font-bold text-slate-900 dark:text-white">{act.name}</span>
@@ -1351,7 +1351,7 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                           <div>
-                            <label className="text-[11px] font-bold text-slate-600 dark:text-slate-400 block mb-1">Activity Name</label>
+                            <label className="text-xs font-bold text-slate-600 dark:text-slate-400 block mb-1">Activity Name</label>
                             <PremiumInput
                               value={act.name}
                               onChange={(e) => {
@@ -1364,7 +1364,7 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
                             />
                           </div>
                           <div>
-                            <label className="text-[11px] font-bold text-slate-600 dark:text-slate-400 block mb-1">Category</label>
+                            <label className="text-xs font-bold text-slate-600 dark:text-slate-400 block mb-1">Category</label>
                             <PremiumSelect
                               value={act.category}
                               onChange={(e) => {
@@ -1463,7 +1463,7 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
                       <div key={proc.id} className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 space-y-3">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center space-x-2">
-                            <span className="px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300 font-mono text-[10px] font-bold">
+                            <span className="px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300 font-mono text-xs font-bold">
                               {proc.code}
                             </span>
                             <span className="text-xs font-bold text-slate-900 dark:text-white">{proc.name}</span>
@@ -1501,7 +1501,7 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
 
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                           <div>
-                            <label className="text-[11px] font-bold text-slate-600 dark:text-slate-400 block mb-1">Process Name</label>
+                            <label className="text-xs font-bold text-slate-600 dark:text-slate-400 block mb-1">Process Name</label>
                             <PremiumInput
                               value={proc.name}
                               onChange={(e) => {
@@ -1514,7 +1514,7 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
                             />
                           </div>
                           <div>
-                            <label className="text-[11px] font-bold text-slate-600 dark:text-slate-400 block mb-1">Process Owner</label>
+                            <label className="text-xs font-bold text-slate-600 dark:text-slate-400 block mb-1">Process Owner</label>
                             <PremiumInput
                               value={proc.processOwner}
                               onChange={(e) => {
@@ -1527,7 +1527,7 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
                             />
                           </div>
                           <div>
-                            <label className="text-[11px] font-bold text-slate-600 dark:text-slate-400 block mb-1">Criticality</label>
+                            <label className="text-xs font-bold text-slate-600 dark:text-slate-400 block mb-1">Criticality</label>
                             <PremiumSelect
                               value={proc.criticality}
                               onChange={(e) => {
@@ -1643,7 +1643,7 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
                       <div key={dept.id} className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 space-y-3">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center space-x-2">
-                            <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300 font-mono text-[10px] font-bold">
+                            <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300 font-mono text-xs font-bold">
                               {dept.code}
                             </span>
                             <span className="text-xs font-bold text-slate-900 dark:text-white">{dept.name}</span>
@@ -1662,7 +1662,7 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                           <div>
-                            <label className="text-[11px] font-bold text-slate-600 dark:text-slate-400 block mb-1">Department Name</label>
+                            <label className="text-xs font-bold text-slate-600 dark:text-slate-400 block mb-1">Department Name</label>
                             <PremiumInput
                               value={dept.name}
                               onChange={(e) => {
@@ -1675,7 +1675,7 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
                             />
                           </div>
                           <div>
-                            <label className="text-[11px] font-bold text-slate-600 dark:text-slate-400 block mb-1">Department Head Name</label>
+                            <label className="text-xs font-bold text-slate-600 dark:text-slate-400 block mb-1">Department Head Name</label>
                             <PremiumInput
                               value={dept.headName}
                               onChange={(e) => {
@@ -1740,7 +1740,7 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
                       <div key={st.id} className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 space-y-3">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center space-x-2">
-                            <span className="px-2 py-0.5 rounded bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300 font-mono text-[10px] font-bold">
+                            <span className="px-2 py-0.5 rounded bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300 font-mono text-xs font-bold">
                               {st.code}
                             </span>
                             <span className="text-xs font-bold text-slate-900 dark:text-white">{st.name}</span>
@@ -1860,7 +1860,7 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
                       <div key={app.id} className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 space-y-3">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center space-x-2">
-                            <span className="px-2 py-0.5 rounded bg-purple-100 text-purple-700 dark:bg-purple-500/20 dark:text-purple-300 font-mono text-[10px] font-bold">
+                            <span className="px-2 py-0.5 rounded bg-purple-100 text-purple-700 dark:bg-purple-500/20 dark:text-purple-300 font-mono text-xs font-bold">
                               {app.code}
                             </span>
                             <span className="text-xs font-bold text-slate-900 dark:text-white">{app.name}</span>
@@ -1880,7 +1880,7 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                           <div>
-                            <label className="text-[11px] font-bold text-slate-600 dark:text-slate-400 block mb-1">App Name</label>
+                            <label className="text-xs font-bold text-slate-600 dark:text-slate-400 block mb-1">App Name</label>
                             <PremiumInput
                               value={app.name}
                               onChange={(e) => {
@@ -1893,7 +1893,7 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
                             />
                           </div>
                           <div>
-                            <label className="text-[11px] font-bold text-slate-600 dark:text-slate-400 block mb-1">Owner</label>
+                            <label className="text-xs font-bold text-slate-600 dark:text-slate-400 block mb-1">Owner</label>
                             <PremiumInput
                               value={app.owner}
                               onChange={(e) => {
@@ -1906,7 +1906,7 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
                             />
                           </div>
                           <div>
-                            <label className="text-[11px] font-bold text-slate-600 dark:text-slate-400 block mb-1">Hosting Model</label>
+                            <label className="text-xs font-bold text-slate-600 dark:text-slate-400 block mb-1">Hosting Model</label>
                             <PremiumSelect
                               value={app.hostingModel}
                               onChange={(e) => {
@@ -1985,7 +1985,7 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
                       <div key={ast.id} className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 space-y-3">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center space-x-2">
-                            <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300 font-mono text-[10px] font-bold">
+                            <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300 font-mono text-xs font-bold">
                               {ast.code}
                             </span>
                             <span className="text-xs font-bold text-slate-900 dark:text-white">{ast.name}</span>
@@ -2018,7 +2018,7 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
                       <div key={dat.id} className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 space-y-2">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center space-x-2">
-                            <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300 font-mono text-[10px] font-bold">
+                            <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300 font-mono text-xs font-bold">
                               {dat.code}
                             </span>
                             <span className="text-xs font-bold text-slate-900 dark:text-white">{dat.name}</span>
@@ -2057,7 +2057,7 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
                       <div key={vnd.id} className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 space-y-2">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center space-x-2">
-                            <span className="px-2 py-0.5 rounded bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300 font-mono text-[10px] font-bold">
+                            <span className="px-2 py-0.5 rounded bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300 font-mono text-xs font-bold">
                               {vnd.code}
                             </span>
                             <span className="text-xs font-bold text-slate-900 dark:text-white">{vnd.name}</span>
@@ -2120,7 +2120,7 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
                       <div key={cbs.id} className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 space-y-3">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center space-x-2">
-                            <span className="px-2 py-0.5 rounded bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-300 font-mono text-[10px] font-bold">
+                            <span className="px-2 py-0.5 rounded bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-300 font-mono text-xs font-bold">
                               {cbs.code}
                             </span>
                             <span className="text-xs font-bold text-slate-900 dark:text-white">{cbs.serviceName}</span>
@@ -2196,13 +2196,13 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
                     {questions.map((q) => (
                       <div key={q.id} className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 space-y-2">
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded bg-blue-100 text-blue-800 dark:bg-blue-500/20 dark:text-blue-300">
+                          <span className="text-xs font-bold font-mono px-2 py-0.5 rounded bg-blue-100 text-blue-800 dark:bg-blue-500/20 dark:text-blue-300">
                             FIELD {q.id}
                           </span>
-                          <span className="text-[10px] text-slate-400">{q.section}</span>
+                          <span className="text-xs text-slate-400">{q.section}</span>
                         </div>
                         <div className="text-xs font-bold text-slate-800 dark:text-slate-200">{q.question}</div>
-                        {q.description && <div className="text-[11px] text-slate-500 dark:text-slate-400">{q.description}</div>}
+                        {q.description && <div className="text-xs text-slate-500 dark:text-slate-400">{q.description}</div>}
 
                         {/* Question Input Type Renderers */}
                         {q.type === 'TEXT' && (
@@ -2356,7 +2356,7 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
                           </div>
                           <button
                             onClick={() => goToStep(item.step)}
-                            className="text-[11px] text-blue-600 hover:text-blue-800 dark:text-blue-400 font-semibold cursor-pointer"
+                            className="text-xs text-blue-600 hover:text-blue-800 dark:text-blue-400 font-semibold cursor-pointer"
                           >
                             Jump to Step {item.step} →
                           </button>
@@ -2379,7 +2379,7 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
                           <div key={gap.id} className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-900/40 text-xs flex items-center justify-between gap-2">
                             <div className="space-y-0.5">
                               <div className="font-bold text-slate-800 dark:text-slate-200">{gap.title}</div>
-                              <div className="text-[11px] text-slate-500">{gap.issue}</div>
+                              <div className="text-xs text-slate-500">{gap.issue}</div>
                             </div>
                             <PremiumBadge variant={gap.severity === 'HIGH' ? 'critical' : 'warning'} size="sm">
                               {gap.severity}
@@ -2426,27 +2426,27 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
                   <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
                     <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-1">
                       <div className="text-xl font-bold text-slate-900 dark:text-white">{discoveryData.businessProcesses.length}</div>
-                      <div className="text-[11px] text-slate-500 font-medium">Processes</div>
+                      <div className="text-xs text-slate-500 font-medium">Processes</div>
                     </div>
                     <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-1">
                       <div className="text-xl font-bold text-slate-900 dark:text-white">{discoveryData.applications.length}</div>
-                      <div className="text-[11px] text-slate-500 font-medium">Applications</div>
+                      <div className="text-xs text-slate-500 font-medium">Applications</div>
                     </div>
                     <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-1">
                       <div className="text-xl font-bold text-slate-900 dark:text-white">{discoveryData.assets.length}</div>
-                      <div className="text-[11px] text-slate-500 font-medium">Assets</div>
+                      <div className="text-xs text-slate-500 font-medium">Assets</div>
                     </div>
                     <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-1">
                       <div className="text-xl font-bold text-slate-900 dark:text-white">{discoveryData.dataAssets.length}</div>
-                      <div className="text-[11px] text-slate-500 font-medium">Data Categories</div>
+                      <div className="text-xs text-slate-500 font-medium">Data Categories</div>
                     </div>
                     <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-1">
                       <div className="text-xl font-bold text-slate-900 dark:text-white">{discoveryData.vendors.length}</div>
-                      <div className="text-[11px] text-slate-500 font-medium">Vendors</div>
+                      <div className="text-xs text-slate-500 font-medium">Vendors</div>
                     </div>
                     <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-1">
                       <div className="text-xl font-bold text-slate-900 dark:text-white">{discoveryData.criticalServices.length}</div>
-                      <div className="text-[11px] text-slate-500 font-medium">Critical Services</div>
+                      <div className="text-xs text-slate-500 font-medium">Critical Services</div>
                     </div>
                   </div>
 
@@ -2629,14 +2629,14 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
                   <div className="flex items-center space-x-2">
                     <span className="font-bold text-slate-900 dark:text-white">{cmt.authorName}</span>
                     <PremiumBadge variant="info" size="sm">{cmt.authorRole}</PremiumBadge>
-                    <span className="text-[10px] text-slate-400">
+                    <span className="text-xs text-slate-400">
                       {new Date(cmt.createdAt).toLocaleTimeString()}
                     </span>
                   </div>
                   {!cmt.isResolved && (
                     <button
                       onClick={() => handleResolveComment(cmt.id)}
-                      className="text-[11px] text-emerald-600 hover:text-emerald-700 font-semibold cursor-pointer"
+                      className="text-xs text-emerald-600 hover:text-emerald-700 font-semibold cursor-pointer"
                     >
                       Resolve ✓
                     </button>
@@ -2678,7 +2678,7 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
                     <PremiumBadge variant="info" size="sm">{tmpl.category}</PremiumBadge>
                     <PremiumBadge variant="critical" size="sm">{tmpl.criticality}</PremiumBadge>
                   </div>
-                  <div className="text-[11px] text-slate-500">{tmpl.description}</div>
+                  <div className="text-xs text-slate-500">{tmpl.description}</div>
                 </div>
                 <PremiumButton
                   variant="secondary"
@@ -2735,7 +2735,7 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
                 <span className="text-red-600">❌ Invalid: {importPreview.invalidCount}</span>
               </div>
               {importPreview.validRecords.length > 0 && (
-                <div className="text-[11px] text-slate-500">
+                <div className="text-xs text-slate-500">
                   Previewing first {importPreview.validRecords.length} valid records ready to commit.
                 </div>
               )}
@@ -2865,7 +2865,7 @@ export const EnterpriseOnboardingWizard: React.FC = () => {
 
           <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs space-y-1.5">
             <div className="font-bold text-slate-900 dark:text-white">Entities to Commit:</div>
-            <div className="grid grid-cols-2 gap-1 text-[11px] text-slate-600 dark:text-slate-300">
+            <div className="grid grid-cols-2 gap-1 text-xs text-slate-600 dark:text-slate-300">
               <div>• {discoveryData.businessProcesses.length} Business Processes</div>
               <div>• {discoveryData.applications.length} Applications</div>
               <div>• {discoveryData.assets.length} Assets & DBs</div>

@@ -315,7 +315,7 @@ export const ClauseRequirementProgressTracker: React.FC<ClauseRequirementProgres
           <div className="flex items-center space-x-1.5">
             <FileCheck2 className={`w-3.5 h-3.5 ${metrics.readinessColor.text}`} />
             <span className="font-semibold text-slate-200">Evidence Presence:</span>
-            <span className="font-mono text-slate-400 text-[11px]">
+            <span className="font-mono text-slate-400 text-xs">
               ({metrics.verifiedCount}/{metrics.totalRequired} Verified)
             </span>
           </div>
@@ -352,11 +352,11 @@ export const ClauseRequirementProgressTracker: React.FC<ClauseRequirementProgres
               <span className="text-xs font-bold text-slate-200 tracking-tight">
                 Audit Evidence Presence
               </span>
-              <span className="text-[10px] text-slate-400 font-mono">
+              <span className="text-xs text-slate-400 font-mono">
                 ({metrics.verifiedCount}/{metrics.totalRequired} Artifacts on File)
               </span>
             </div>
-            <div className="text-[10px] text-slate-400">
+            <div className="text-xs text-slate-400">
               Assesses verified documentation against ISO 27001:2022 Clause {requirement.code}
             </div>
           </div>
@@ -365,7 +365,7 @@ export const ClauseRequirementProgressTracker: React.FC<ClauseRequirementProgres
         {/* Readiness Pill & Large Percentage */}
         <div className="flex items-center space-x-2.5">
           <span
-            className={`px-2 py-0.5 rounded text-[10px] font-semibold border ${metrics.readinessColor.pillBg}`}
+            className={`px-2 py-0.5 rounded text-xs font-semibold border ${metrics.readinessColor.pillBg}`}
           >
             {metrics.readinessLabel}
           </span>
@@ -406,7 +406,7 @@ export const ClauseRequirementProgressTracker: React.FC<ClauseRequirementProgres
         </div>
 
         {/* Breakdown Chips: Quick overview of artifacts */}
-        <div className="flex flex-wrap items-center justify-between text-[10px] text-slate-400 pt-0.5">
+        <div className="flex flex-wrap items-center justify-between text-xs text-slate-400 pt-0.5">
           <div className="flex flex-wrap items-center gap-2">
             {metrics.verifiedCount > 0 && (
               <span className="flex items-center space-x-1 text-emerald-400 font-medium">
@@ -443,9 +443,9 @@ export const ClauseRequirementProgressTracker: React.FC<ClauseRequirementProgres
       {/* Expandable Mandatory Artifacts Breakdown List */}
       {isExpanded && (
         <div className="pt-2 border-t border-slate-800/80 space-y-2.5 animate-in fade-in duration-150">
-          <div className="text-[11px] font-semibold text-slate-300 flex items-center justify-between">
+          <div className="text-xs font-semibold text-slate-300 flex items-center justify-between">
             <span>Mandatory Evidence Proof Points & Audit Artifacts:</span>
-            <span className="text-[10px] text-slate-500 font-normal">
+            <span className="text-xs text-slate-500 font-normal">
               ISO/IEC 27001:2022 Stage 1 & Stage 2 Checklist
             </span>
           </div>
@@ -478,7 +478,7 @@ export const ClauseRequirementProgressTracker: React.FC<ClauseRequirementProgres
                         <div className="font-semibold text-slate-200 text-xs flex items-center space-x-1.5">
                           <span>{art.artifactTitle}</span>
                         </div>
-                        <div className="text-[10px] text-slate-400">
+                        <div className="text-xs text-slate-400">
                           {isVerified
                             ? 'Auditor verified documented information on file'
                             : isUnderReview
@@ -491,7 +491,7 @@ export const ClauseRequirementProgressTracker: React.FC<ClauseRequirementProgres
                     {/* Status Pill & Action Button */}
                     <div className="flex items-center space-x-1.5 shrink-0">
                       <span
-                        className={`px-2 py-0.5 rounded text-[10px] font-semibold border ${
+                        className={`px-2 py-0.5 rounded text-xs font-semibold border ${
                           isVerified
                             ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                             : isUnderReview
@@ -510,7 +510,7 @@ export const ClauseRequirementProgressTracker: React.FC<ClauseRequirementProgres
                             setUploadModalArtifact(art.artifactTitle);
                             setUploadFileName(`${requirement.code}_${art.artifactTitle.replace(/[^a-zA-Z0-9]/g, '_')}_v1.pdf`);
                           }}
-                          className="px-2 py-0.5 rounded bg-sky-600/20 hover:bg-sky-600/30 text-sky-300 border border-sky-500/40 text-[10px] font-semibold flex items-center space-x-1 transition-colors"
+                          className="px-2 py-0.5 rounded bg-sky-600/20 hover:bg-sky-600/30 text-sky-300 border border-sky-500/40 text-xs font-semibold flex items-center space-x-1 transition-colors"
                           title="Attach evidence artifact for this requirement"
                         >
                           <Upload className="w-3 h-3" />
@@ -526,20 +526,20 @@ export const ClauseRequirementProgressTracker: React.FC<ClauseRequirementProgres
                       {art.matchedEvidence.map(ev => (
                         <div
                           key={ev.id}
-                          className="flex items-center justify-between text-[11px] bg-slate-950/80 px-2 py-1.5 rounded border border-slate-800"
+                          className="flex items-center justify-between text-xs bg-slate-950/80 px-2 py-1.5 rounded border border-slate-800"
                         >
                           <div className="flex items-center space-x-2 truncate">
                             <FileText className="w-3.5 h-3.5 text-sky-400 shrink-0" />
                             <span className="text-white font-medium truncate" title={ev.title}>
                               {ev.fileName || ev.title}
                             </span>
-                            <span className="text-[10px] text-slate-500 font-mono shrink-0">
+                            <span className="text-xs text-slate-500 font-mono shrink-0">
                               ({ev.fileSize || 'PDF'})
                             </span>
                           </div>
 
                           <div className="flex items-center space-x-2 shrink-0">
-                            <span className="text-[10px] text-slate-400">
+                            <span className="text-xs text-slate-400">
                               {ev.uploadedDate?.slice(0, 10) || 'Active'}
                             </span>
                             <button
@@ -560,7 +560,7 @@ export const ClauseRequirementProgressTracker: React.FC<ClauseRequirementProgres
           </div>
 
           {/* Footer Action Row: Link to Evidence Centre */}
-          <div className="flex items-center justify-between pt-1 text-[10px] text-slate-400">
+          <div className="flex items-center justify-between pt-1 text-xs text-slate-400">
             <span className="flex items-center space-x-1">
               <Shield className="w-3 h-3 text-sky-400" />
               <span>
@@ -606,11 +606,11 @@ export const ClauseRequirementProgressTracker: React.FC<ClauseRequirementProgres
 
             <form onSubmit={handleQuickUploadSubmit} className="p-5 space-y-4 text-xs">
               <div className="p-3 rounded-lg bg-sky-950/40 border border-sky-800/60 space-y-1">
-                <span className="text-[10px] uppercase font-bold text-sky-400 tracking-wider">
+                <span className="text-xs uppercase font-bold text-sky-400 tracking-wider">
                   Target Mandatory Proof Point:
                 </span>
                 <p className="font-semibold text-white text-xs">{uploadModalArtifact}</p>
-                <div className="text-[10px] text-slate-400">
+                <div className="text-xs text-slate-400">
                   Requirement: {requirement.name} (Mapped Annex A: {requirement.linkedControls.join(', ')})
                 </div>
               </div>
@@ -666,7 +666,7 @@ export const ClauseRequirementProgressTracker: React.FC<ClauseRequirementProgres
                 />
               </div>
 
-              <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-800 flex items-center justify-between text-[10px] text-slate-400">
+              <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-800 flex items-center justify-between text-xs text-slate-400">
                 <span className="flex items-center space-x-1">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
                   <span>SHA-256 Checksum will be calculated & timestamped</span>
@@ -715,7 +715,7 @@ export const ClauseRequirementProgressTracker: React.FC<ClauseRequirementProgres
 
             <div className="p-5 space-y-3.5 text-xs">
               <div>
-                <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider block">
+                <span className="text-xs uppercase font-bold text-slate-400 tracking-wider block">
                   Document Title
                 </span>
                 <h4 className="text-sm font-bold text-white mt-0.5">{selectedEvidenceForPreview.title}</h4>
@@ -723,29 +723,29 @@ export const ClauseRequirementProgressTracker: React.FC<ClauseRequirementProgres
 
               <div className="grid grid-cols-2 gap-3 p-3 rounded-lg bg-slate-950 border border-slate-800">
                 <div>
-                  <span className="text-[10px] text-slate-400 block">Control Code:</span>
+                  <span className="text-xs text-slate-400 block">Control Code:</span>
                   <span className="font-mono font-bold text-sky-400">{selectedEvidenceForPreview.controlCode}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-slate-400 block">Status:</span>
+                  <span className="text-xs text-slate-400 block">Status:</span>
                   <span className="font-semibold text-emerald-400">{selectedEvidenceForPreview.status}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-slate-400 block">Uploaded Date:</span>
+                  <span className="text-xs text-slate-400 block">Uploaded Date:</span>
                   <span className="text-slate-300">{selectedEvidenceForPreview.uploadedDate?.slice(0, 10)}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-slate-400 block">Custodian:</span>
+                  <span className="text-xs text-slate-400 block">Custodian:</span>
                   <span className="text-slate-300">{selectedEvidenceForPreview.uploadedBy || 'System Lead'}</span>
                 </div>
               </div>
 
               {selectedEvidenceForPreview.documentExcerpt && (
                 <div className="space-y-1">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">
+                  <span className="text-xs uppercase font-bold text-slate-400 tracking-wider">
                     Executive Summary / Excerpt:
                   </span>
-                  <p className="p-2.5 rounded bg-slate-950 border border-slate-800/80 text-slate-300 leading-relaxed text-[11px]">
+                  <p className="p-2.5 rounded bg-slate-950 border border-slate-800/80 text-slate-300 leading-relaxed text-xs">
                     "{selectedEvidenceForPreview.documentExcerpt}"
                   </p>
                 </div>
@@ -753,16 +753,16 @@ export const ClauseRequirementProgressTracker: React.FC<ClauseRequirementProgres
 
               {selectedEvidenceForPreview.reviewNotes && (
                 <div className="space-y-1">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">
+                  <span className="text-xs uppercase font-bold text-slate-400 tracking-wider">
                     Auditor Review Notes:
                   </span>
-                  <p className="p-2.5 rounded bg-slate-950 border border-slate-800/80 text-slate-300 leading-relaxed text-[11px]">
+                  <p className="p-2.5 rounded bg-slate-950 border border-slate-800/80 text-slate-300 leading-relaxed text-xs">
                     {selectedEvidenceForPreview.reviewNotes}
                   </p>
                 </div>
               )}
 
-              <div className="p-2.5 rounded bg-slate-950 border border-slate-800 flex items-center justify-between font-mono text-[10px] text-slate-400">
+              <div className="p-2.5 rounded bg-slate-950 border border-slate-800 flex items-center justify-between font-mono text-xs text-slate-400">
                 <span>SHA-256 Checksum:</span>
                 <span className="text-emerald-400">
                   {selectedEvidenceForPreview.sha256Hash?.slice(0, 24) || 'e3b0c44298fc1c149afbf4c8'}...

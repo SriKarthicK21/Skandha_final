@@ -143,10 +143,10 @@ const RoadmapCustomTooltip: React.FC<{
       <div className="flex items-start justify-between gap-2 border-b border-slate-800 pb-2.5">
         <div className="space-y-1">
           <div className="flex items-center space-x-2">
-            <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-400 border border-sky-800">
+            <span className="text-xs font-bold font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-400 border border-sky-800">
               {data.month} • {data.phase}
             </span>
-            <span className="text-[10px] font-mono text-slate-400 truncate max-w-[170px]">
+            <span className="text-xs font-mono text-slate-400 truncate max-w-[170px]">
               {data.clause}
             </span>
           </div>
@@ -156,7 +156,7 @@ const RoadmapCustomTooltip: React.FC<{
         </div>
 
         <span
-          className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border shrink-0 flex items-center space-x-1 ${
+          className={`text-xs font-bold px-2.5 py-0.5 rounded-full border shrink-0 flex items-center space-x-1 ${
             data.status === 'Completed'
               ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
               : data.status === 'In Progress'
@@ -202,17 +202,17 @@ const RoadmapCustomTooltip: React.FC<{
         </div>
 
         {/* 3 Micro Stats */}
-        <div className="grid grid-cols-3 gap-2 pt-1 text-[11px] border-t border-slate-800/60">
+        <div className="grid grid-cols-3 gap-2 pt-1 text-xs border-t border-slate-800/60">
           <div>
-            <div className="text-[9px] uppercase font-bold text-slate-400">Readiness Impact</div>
+            <div className="text-xs uppercase font-bold text-slate-400">Readiness Impact</div>
             <div className="font-bold text-emerald-400">+{data.readinessContribution}% Weight</div>
           </div>
           <div>
-            <div className="text-[9px] uppercase font-bold text-slate-400">Target Baseline</div>
+            <div className="text-xs uppercase font-bold text-slate-400">Target Baseline</div>
             <div className="font-bold text-slate-200">{data.targetReadiness}% Target</div>
           </div>
           <div>
-            <div className="text-[9px] uppercase font-bold text-slate-400">
+            <div className="text-xs uppercase font-bold text-slate-400">
               {data.actualReadiness !== null ? 'Actual Readiness' : 'Projected Readiness'}
             </div>
             <div className="font-bold text-sky-400">
@@ -225,11 +225,11 @@ const RoadmapCustomTooltip: React.FC<{
       {/* Contributing Tasks Section */}
       <div className="space-y-2">
         <div className="flex items-center justify-between text-xs">
-          <span className="text-[11px] uppercase font-bold tracking-wider text-slate-300 flex items-center space-x-1.5">
+          <span className="text-xs uppercase font-bold tracking-wider text-slate-300 flex items-center space-x-1.5">
             <CheckSquare className="w-3.5 h-3.5 text-sky-400" />
             <span>Contributing Tasks ({totalTasksCount})</span>
           </span>
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+          <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
             {completedTasksCount}/{totalTasksCount} Done {inProgressTasksCount > 0 ? `• ${inProgressTasksCount} Active` : ''}
           </span>
         </div>
@@ -282,7 +282,7 @@ const RoadmapCustomTooltip: React.FC<{
                         <div className={`text-xs font-semibold leading-tight ${isMatchedBySearch ? 'text-sky-300 font-bold' : isTaskDone ? 'text-slate-200' : 'text-white'}`}>
                           {task.title}
                         </div>
-                        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10px] text-slate-400 mt-0.5">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-400 mt-0.5">
                           <span className="truncate max-w-[120px]">👤 {task.assignedTo}</span>
                           <span>•</span>
                           <span className="truncate max-w-[140px]">{task.department}</span>
@@ -293,7 +293,7 @@ const RoadmapCustomTooltip: React.FC<{
                             </>
                           )}
                           {isMatchedBySearch && (
-                            <span className="ml-1 text-[9px] px-1 py-0.2 rounded bg-sky-500 text-slate-950 font-bold">
+                            <span className="ml-1 text-xs px-1 py-0.2 rounded bg-sky-500 text-slate-950 font-bold">
                               Matched
                             </span>
                           )}
@@ -303,7 +303,7 @@ const RoadmapCustomTooltip: React.FC<{
 
                     <div className="flex flex-col items-end shrink-0 space-y-1">
                       <span
-                        className={`text-[9px] font-bold px-1.5 py-0.5 rounded font-mono ${
+                        className={`text-xs font-bold px-1.5 py-0.5 rounded font-mono ${
                           isTaskDone
                             ? 'bg-emerald-950 text-emerald-300 border border-emerald-800'
                             : isInProgress
@@ -313,7 +313,7 @@ const RoadmapCustomTooltip: React.FC<{
                       >
                         +{task.weight}% wt
                       </span>
-                      <span className="text-[9px] font-mono text-slate-400">
+                      <span className="text-xs font-mono text-slate-400">
                         {task.progress}% done
                       </span>
                     </div>
@@ -330,14 +330,14 @@ const RoadmapCustomTooltip: React.FC<{
       {/* Deliverables / Footer */}
       {data.deliverables && data.deliverables.length > 0 && (
         <div className="pt-2 border-t border-slate-800/80 space-y-1.5">
-          <div className="text-[9px] uppercase font-bold text-slate-400 tracking-wider">
+          <div className="text-xs uppercase font-bold text-slate-400 tracking-wider">
             Key Deliverables & Artifacts
           </div>
           <div className="flex flex-wrap gap-1">
             {data.deliverables.map((item, idx) => (
               <span
                 key={idx}
-                className="text-[9px] px-2 py-0.5 rounded bg-slate-800/80 text-slate-300 border border-slate-700 flex items-center space-x-1"
+                className="text-xs px-2 py-0.5 rounded bg-slate-800/80 text-slate-300 border border-slate-700 flex items-center space-x-1"
               >
                 <FileText className="w-2.5 h-2.5 text-sky-400" />
                 <span>{item}</span>
@@ -348,7 +348,7 @@ const RoadmapCustomTooltip: React.FC<{
       )}
 
       {/* Owner & Target Date */}
-      <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[10px] text-slate-400">
+      <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
         <span className="truncate max-w-[220px]">
           Lead Owner: <strong className="text-slate-200">{data.owner}</strong>
         </span>
@@ -405,7 +405,7 @@ const RoadmapSvgTimeline: React.FC<RoadmapSvgTimelineProps> = ({
           </p>
         </div>
 
-        <div className="flex items-center space-x-3 text-[11px] text-slate-300 shrink-0">
+        <div className="flex items-center space-x-3 text-xs text-slate-300 shrink-0">
           <span className="flex items-center space-x-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block shadow-sm" />
             <span>Completed ({completedCount})</span>
@@ -752,11 +752,11 @@ const DomainCustomTooltip: React.FC<{
     <div className="bg-slate-900/98 backdrop-blur-md border border-slate-700/80 shadow-2xl rounded-2xl p-4 max-w-xs sm:max-w-sm w-[300px] text-white space-y-2.5 z-50 select-none">
       <div className="flex items-start justify-between gap-2 border-b border-slate-800 pb-2">
         <div>
-          <div className="text-[10px] font-mono text-sky-400 uppercase font-bold">Domain Analytics</div>
+          <div className="text-xs font-mono text-sky-400 uppercase font-bold">Domain Analytics</div>
           <h4 className="text-xs font-bold text-white mt-0.5">{data.domain}</h4>
         </div>
         <span
-          className={`text-[9px] font-bold px-2 py-0.5 rounded-full border shrink-0 ${
+          className={`text-xs font-bold px-2 py-0.5 rounded-full border shrink-0 ${
             isAuditReady
               ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
               : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
@@ -766,26 +766,26 @@ const DomainCustomTooltip: React.FC<{
         </span>
       </div>
 
-      <div className="grid grid-cols-2 gap-2 text-[11px] bg-slate-950/80 p-2 rounded-xl border border-slate-800/80">
+      <div className="grid grid-cols-2 gap-2 text-xs bg-slate-950/80 p-2 rounded-xl border border-slate-800/80">
         <div>
-          <span className="text-slate-400 text-[9px] uppercase block">Implemented</span>
+          <span className="text-slate-400 text-xs uppercase block">Implemented</span>
           <span className="font-bold text-sky-400 text-sm">{data.implemented}%</span>
         </div>
         <div>
-          <span className="text-slate-400 text-[9px] uppercase block">Audit Benchmark</span>
+          <span className="text-slate-400 text-xs uppercase block">Audit Benchmark</span>
           <span className="font-bold text-emerald-400 text-sm">{data.benchmark}%</span>
         </div>
         <div>
-          <span className="text-slate-400 text-[9px] uppercase block">In Progress</span>
+          <span className="text-slate-400 text-xs uppercase block">In Progress</span>
           <span className="font-bold text-amber-400 text-sm">{data.inProgress}%</span>
         </div>
         <div>
-          <span className="text-slate-400 text-[9px] uppercase block">Controls Scope</span>
+          <span className="text-slate-400 text-xs uppercase block">Controls Scope</span>
           <span className="font-bold text-slate-200 text-sm">{data.totalControls} Controls</span>
         </div>
       </div>
 
-      <div className="text-[10px] text-slate-400 flex items-center justify-between pt-1 border-t border-slate-800">
+      <div className="text-xs text-slate-400 flex items-center justify-between pt-1 border-t border-slate-800">
         <span>Verified Evidence: <strong className="text-slate-200">{data.evidenceCount} Files</strong></span>
         <span className={data.implemented >= data.benchmark ? 'text-emerald-400 font-bold' : 'text-amber-400 font-bold'}>
           {data.implemented >= data.benchmark ? `+${data.implemented - data.benchmark}% Target Ahead` : `${data.implemented - data.benchmark}% Gap`}
@@ -807,14 +807,14 @@ const DeadlineCustomTooltip: React.FC<{
   return (
     <div className="bg-slate-900/98 backdrop-blur-md border border-slate-700/80 shadow-2xl rounded-2xl p-3.5 max-w-xs w-[280px] text-white space-y-2 z-50 select-none">
       <div className="flex items-center justify-between border-b border-slate-800 pb-1.5">
-        <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+        <span className="text-xs font-bold font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
           Horizon: {data.range}
         </span>
         <span className="text-xs font-bold text-rose-400">
           {data.count} Action Items
         </span>
       </div>
-      <div className="text-[11px] text-slate-300">
+      <div className="text-xs text-slate-300">
         Urgency window requiring review and task resolution before target external audit milestones.
       </div>
     </div>
@@ -2114,7 +2114,7 @@ export const ReportsAnalyticsModule: React.FC = () => {
           </div>
           <div>
             <h4 className="text-xs font-bold text-white">Roadmap GRC Report Downloaded</h4>
-            <p className="text-[11px] text-slate-300">ISO/IEC 27001:2022 Executive Roadmap PDF saved successfully.</p>
+            <p className="text-xs text-slate-300">ISO/IEC 27001:2022 Executive Roadmap PDF saved successfully.</p>
           </div>
           <button
             onClick={() => setExportSuccessToast(false)}
@@ -2134,11 +2134,11 @@ export const ReportsAnalyticsModule: React.FC = () => {
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800 flex items-center space-x-1">
+                <span className="text-xs font-bold uppercase tracking-wider text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800 flex items-center space-x-1">
                   <Milestone className="w-3.5 h-3.5 mr-1" />
                   <span>SKANDA • ISO/IEC 27001:2022 Compliance Roadmap</span>
                 </span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
+                <span className="text-xs font-bold px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
                   Audit Readiness: {currentReadinessScore}%
                 </span>
               </div>
@@ -2224,7 +2224,7 @@ export const ReportsAnalyticsModule: React.FC = () => {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Overall Audit Readiness</span>
+            <span className="text-xs uppercase font-bold text-slate-400 tracking-wider">Overall Audit Readiness</span>
             <TrendingUp className="w-4 h-4 text-emerald-400" />
           </div>
           <div className="text-2xl font-black text-emerald-400">{currentReadinessScore}%</div>
@@ -2236,12 +2236,12 @@ export const ReportsAnalyticsModule: React.FC = () => {
               className="h-full bg-emerald-500 rounded-full"
             />
           </div>
-          <div className="text-[11px] text-slate-400">Target for Stage 1: &ge; 85%</div>
+          <div className="text-xs text-slate-400">Target for Stage 1: &ge; 85%</div>
         </div>
 
         <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Milestones Completed</span>
+            <span className="text-xs uppercase font-bold text-slate-400 tracking-wider">Milestones Completed</span>
             <CheckCircle2 className="w-4 h-4 text-sky-400" />
           </div>
           <div className="text-2xl font-black text-sky-400">
@@ -2255,20 +2255,20 @@ export const ReportsAnalyticsModule: React.FC = () => {
               className="h-full bg-sky-500 rounded-full"
             />
           </div>
-          <div className="text-[11px] text-slate-400">
+          <div className="text-xs text-slate-400">
             {Math.round((milestones.filter(m => m.status === 'Completed').length / milestones.length) * 100)}% Journey Complete
           </div>
         </div>
 
         <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Next Major Milestone</span>
+            <span className="text-xs uppercase font-bold text-slate-400 tracking-wider">Next Major Milestone</span>
             <Clock className="w-4 h-4 text-amber-400" />
           </div>
           <div className="text-sm font-bold text-amber-300 truncate">
             {milestones.find(m => m.status === 'In Progress' || m.status === 'Upcoming')?.title || 'Stage 1 Audit'}
           </div>
-          <div className="text-[11px] text-slate-400 flex items-center space-x-1">
+          <div className="text-xs text-slate-400 flex items-center space-x-1">
             <Calendar className="w-3 h-3 text-slate-400" />
             <span>Target: {milestones.find(m => m.status === 'In Progress' || m.status === 'Upcoming')?.targetDate}</span>
           </div>
@@ -2276,13 +2276,13 @@ export const ReportsAnalyticsModule: React.FC = () => {
 
         <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Upcoming Deadlines</span>
+            <span className="text-xs uppercase font-bold text-slate-400 tracking-wider">Upcoming Deadlines</span>
             <AlertTriangle className="w-4 h-4 text-rose-400" />
           </div>
           <div className="text-2xl font-black text-white">
             {upcomingDeadlines.length} <span className="text-xs font-normal text-rose-400">({upcomingDeadlines.filter(d => d.daysRemaining <= 14).length} urgent)</span>
           </div>
-          <div className="text-[11px] text-slate-400">Next due in {upcomingDeadlines[0]?.daysRemaining || 0} days</div>
+          <div className="text-xs text-slate-400">Next due in {upcomingDeadlines[0]?.daysRemaining || 0} days</div>
         </div>
       </div>
 
@@ -2311,7 +2311,7 @@ export const ReportsAnalyticsModule: React.FC = () => {
           >
             <Compass className="w-4 h-4 text-sky-400" />
             <span>Maturity Scorecard (Radar)</span>
-            <span className="px-1.5 py-0.5 rounded bg-sky-950 text-[10px] text-sky-300 border border-sky-800 font-mono">
+            <span className="px-1.5 py-0.5 rounded bg-sky-950 text-xs text-sky-300 border border-sky-800 font-mono">
               27001 & 42001
             </span>
           </button>
@@ -2338,7 +2338,7 @@ export const ReportsAnalyticsModule: React.FC = () => {
           >
             <Activity className="w-4 h-4 text-sky-400" />
             <span>Maturity Trends (12M)</span>
-            <span className="px-1.5 py-0.5 rounded bg-sky-950 text-[10px] text-sky-300 border border-sky-800 font-mono">
+            <span className="px-1.5 py-0.5 rounded bg-sky-950 text-xs text-sky-300 border border-sky-800 font-mono">
               D3
             </span>
           </button>
@@ -2382,7 +2382,7 @@ export const ReportsAnalyticsModule: React.FC = () => {
           >
             <Sparkles className="w-4 h-4 text-indigo-400 animate-pulse" />
             <span>AI Executive Briefing & Key Risks</span>
-            <span className="px-1.5 py-0.5 rounded bg-indigo-950 text-[10px] text-indigo-300 border border-indigo-800 font-mono">
+            <span className="px-1.5 py-0.5 rounded bg-indigo-950 text-xs text-indigo-300 border border-indigo-800 font-mono">
               Gemini 3.8
             </span>
           </button>
@@ -2406,7 +2406,7 @@ export const ReportsAnalyticsModule: React.FC = () => {
           </button>
         </div>
 
-        <span className="text-[11px] text-slate-400 font-mono">
+        <span className="text-xs text-slate-400 font-mono">
           Tenant: <strong className="text-slate-200">{currentTenant?.name}</strong>
         </span>
       </div>
@@ -2459,7 +2459,7 @@ export const ReportsAnalyticsModule: React.FC = () => {
             {/* Quick Tag Chips & Count Summary */}
             <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/80 text-xs">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px] text-slate-400 font-medium flex items-center space-x-1 mr-1">
+                <span className="text-xs text-slate-400 font-medium flex items-center space-x-1 mr-1">
                   <Tag className="w-3 h-3 text-sky-400" />
                   <span>Quick filters:</span>
                 </span>
@@ -2469,7 +2469,7 @@ export const ReportsAnalyticsModule: React.FC = () => {
                     <button
                       key={tag}
                       onClick={() => setRoadmapSearchQuery(isActive ? '' : tag)}
-                      className={`text-[11px] px-2.5 py-1 rounded-lg border transition-all ${
+                      className={`text-xs px-2.5 py-1 rounded-lg border transition-all ${
                         isActive
                           ? 'bg-sky-500/20 text-sky-300 border-sky-500/50 font-bold'
                           : 'bg-slate-950/40 text-slate-400 hover:text-slate-200 border-slate-800 hover:border-slate-700'
@@ -2482,7 +2482,7 @@ export const ReportsAnalyticsModule: React.FC = () => {
               </div>
 
               {/* Live Result Count & Download PDF */}
-              <div className="flex items-center space-x-2 text-[11px] font-mono text-slate-400">
+              <div className="flex items-center space-x-2 text-xs font-mono text-slate-400">
                 <span className="px-2 py-0.5 rounded-md bg-slate-950 border border-slate-800 text-sky-400 font-bold">
                   {filteredRoadmapTrajectoryData.length} / {roadmapTrajectoryData.length} Milestones
                 </span>
@@ -2494,7 +2494,7 @@ export const ReportsAnalyticsModule: React.FC = () => {
                 <button
                   onClick={handleDownloadPDF}
                   disabled={isExportingPDF}
-                  className="flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-sky-600/90 hover:bg-sky-500 active:bg-sky-700 text-white font-sans text-[11px] font-semibold transition disabled:opacity-50 border border-sky-500/50 ml-1"
+                  className="flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-sky-600/90 hover:bg-sky-500 active:bg-sky-700 text-white font-sans text-xs font-semibold transition disabled:opacity-50 border border-sky-500/50 ml-1"
                   title="Export Current Filtered Roadmap View to PDF"
                 >
                   {isExportingPDF ? (
@@ -2525,7 +2525,7 @@ export const ReportsAnalyticsModule: React.FC = () => {
                       Tasks Matching "{roadmapSearchQuery}" ({allMatchingTasks.length})
                     </h4>
                   </div>
-                  <span className="text-[11px] text-slate-400">
+                  <span className="text-xs text-slate-400">
                     Click any card to focus milestone stage-gate
                   </span>
                 </div>
@@ -2549,7 +2549,7 @@ export const ReportsAnalyticsModule: React.FC = () => {
                         }}
                         className="p-3 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-sky-500/70 hover:bg-slate-850 cursor-pointer transition-all space-y-1.5 group shadow-sm"
                       >
-                        <div className="flex items-center justify-between text-[10px]">
+                        <div className="flex items-center justify-between text-xs">
                           <span className="font-mono font-bold text-sky-400 px-1.5 py-0.5 rounded bg-slate-950 border border-slate-800">
                             {phase} • {month}
                           </span>
@@ -2572,7 +2572,7 @@ export const ReportsAnalyticsModule: React.FC = () => {
                           {task.title}
                         </h5>
 
-                        <div className="flex items-center justify-between text-[10px] text-slate-400 pt-1 border-t border-slate-800/60">
+                        <div className="flex items-center justify-between text-xs text-slate-400 pt-1 border-t border-slate-800/60">
                           <span className="truncate max-w-[130px]">👤 {task.assignedTo}</span>
                           <span className="font-mono text-sky-400 font-bold">+{task.weight}% wt ({task.progress}%)</span>
                         </div>
@@ -2617,10 +2617,10 @@ export const ReportsAnalyticsModule: React.FC = () => {
                 </p>
               </div>
 
-              <div className="flex items-center space-x-3 text-[11px]">
+              <div className="flex items-center space-x-3 text-xs">
                 <button
                   onClick={() => setActiveTab('maturity_trends')}
-                  className="hidden sm:flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-sky-950/80 text-sky-300 border border-sky-800 hover:bg-sky-900 transition font-mono text-[10px]"
+                  className="hidden sm:flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-sky-950/80 text-sky-300 border border-sky-800 hover:bg-sky-900 transition font-mono text-xs"
                   title="Switch to D3 Vector Line Chart with 12-Month Snapshots"
                 >
                   <Activity className="w-3 h-3 text-sky-400" />
@@ -2801,11 +2801,11 @@ export const ReportsAnalyticsModule: React.FC = () => {
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-sky-400">
+                        <span className="font-mono text-xs font-bold px-1.5 py-0.5 rounded bg-slate-800 text-sky-400">
                           {m.phase}
                         </span>
                         <span
-                          className={`text-[10px] px-2 py-0.5 rounded-full font-bold border ${
+                          className={`text-xs px-2 py-0.5 rounded-full font-bold border ${
                             m.status === 'Completed'
                               ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                               : m.status === 'In Progress'
@@ -2819,12 +2819,12 @@ export const ReportsAnalyticsModule: React.FC = () => {
 
                       <div>
                         <h4 className="text-xs font-bold text-white line-clamp-1">{m.title}</h4>
-                        <p className="text-[11px] text-slate-400 font-mono mt-0.5">{m.clause}</p>
+                        <p className="text-xs text-slate-400 font-mono mt-0.5">{m.clause}</p>
                       </div>
 
                       {/* Animated Milestone Progress Bar */}
                       <div className="space-y-1">
-                        <div className="flex items-center justify-between text-[10px]">
+                        <div className="flex items-center justify-between text-xs">
                           <span className="text-slate-400">Progress</span>
                           <span className="font-mono font-bold text-sky-400">{progressPercent}%</span>
                         </div>
@@ -2845,13 +2845,13 @@ export const ReportsAnalyticsModule: React.FC = () => {
                       </div>
 
                       {matchingTaskCount > 0 && (
-                        <div className="text-[10px] font-semibold text-sky-300 bg-sky-950/60 border border-sky-800/60 px-2 py-0.5 rounded-md flex items-center space-x-1">
+                        <div className="text-xs font-semibold text-sky-300 bg-sky-950/60 border border-sky-800/60 px-2 py-0.5 rounded-md flex items-center space-x-1">
                           <Sparkles className="w-3 h-3 text-sky-400" />
                           <span>{matchingTaskCount} matching task{matchingTaskCount > 1 ? 's' : ''}</span>
                         </div>
                       )}
 
-                      <div className="pt-1 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+                      <div className="pt-1 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
                         <span className="flex items-center space-x-1">
                           <Calendar className="w-3 h-3 text-slate-500" />
                           <span>{m.completedDate || m.targetDate}</span>
@@ -2896,11 +2896,11 @@ export const ReportsAnalyticsModule: React.FC = () => {
                   {selectedMilestone.contributingTasks && selectedMilestone.contributingTasks.length > 0 && (
                     <div className="space-y-2 pt-2 border-t border-slate-800/80">
                       <div className="flex items-center justify-between">
-                        <div className="text-[11px] uppercase font-bold text-slate-300 tracking-wider flex items-center space-x-1.5">
+                        <div className="text-xs uppercase font-bold text-slate-300 tracking-wider flex items-center space-x-1.5">
                           <CheckSquare className="w-3.5 h-3.5 text-sky-400" />
                           <span>Contributing Tasks & Action Items ({selectedMilestone.contributingTasks.length})</span>
                         </div>
-                        <span className="text-[10px] font-mono text-slate-400">
+                        <span className="text-xs font-mono text-slate-400">
                           Readiness contribution: +{selectedMilestone.readinessContribution}%
                         </span>
                       </div>
@@ -2947,7 +2947,7 @@ export const ReportsAnalyticsModule: React.FC = () => {
                                     <div className={`text-xs font-semibold ${isMatch ? 'text-sky-300 font-bold' : isDone ? 'text-slate-200' : 'text-white'}`}>
                                       {t.title}
                                     </div>
-                                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10px] text-slate-400 mt-1">
+                                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-400 mt-1">
                                       <span>👤 {t.assignedTo}</span>
                                       <span>•</span>
                                       <span>{t.department}</span>
@@ -2963,7 +2963,7 @@ export const ReportsAnalyticsModule: React.FC = () => {
 
                                 <div className="flex flex-col items-end shrink-0 space-y-1">
                                   <span
-                                    className={`text-[9px] font-bold px-1.5 py-0.5 rounded font-mono ${
+                                    className={`text-xs font-bold px-1.5 py-0.5 rounded font-mono ${
                                       isDone
                                         ? 'bg-emerald-950 text-emerald-300 border border-emerald-800'
                                         : isInProg
@@ -2973,7 +2973,7 @@ export const ReportsAnalyticsModule: React.FC = () => {
                                   >
                                     {t.status}
                                   </span>
-                                  <span className="text-[10px] font-mono text-sky-400 font-bold">
+                                  <span className="text-xs font-mono text-sky-400 font-bold">
                                     +{t.weight}% wt
                                   </span>
                                 </div>
@@ -2987,7 +2987,7 @@ export const ReportsAnalyticsModule: React.FC = () => {
 
                   {/* Deliverables */}
                   <div>
-                    <div className="text-[11px] uppercase font-bold text-slate-400 tracking-wider mb-1.5">
+                    <div className="text-xs uppercase font-bold text-slate-400 tracking-wider mb-1.5">
                       Mandatory Audit Deliverables:
                     </div>
                     <div className="flex flex-wrap gap-2">
@@ -3003,7 +3003,7 @@ export const ReportsAnalyticsModule: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="text-[11px] text-slate-400 pt-1 border-t border-slate-800/60 flex items-center justify-between">
+                  <div className="text-xs text-slate-400 pt-1 border-t border-slate-800/60 flex items-center justify-between">
                     <span>Responsible Owner: <strong className="text-slate-200">{selectedMilestone.owner}</strong></span>
                     <span>Target Date: <strong className="text-slate-200">{selectedMilestone.targetDate}</strong></span>
                   </div>
@@ -3124,7 +3124,7 @@ export const ReportsAnalyticsModule: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-slate-800 text-slate-400 text-[11px] uppercase">
+                  <tr className="border-b border-slate-800 text-slate-400 text-xs uppercase">
                     <th className="py-2.5 px-3">Security Domain</th>
                     <th className="py-2.5 px-3">Total Controls</th>
                     <th className="py-2.5 px-3">Evidence Files</th>
@@ -3143,7 +3143,7 @@ export const ReportsAnalyticsModule: React.FC = () => {
                       <td className="py-3 px-3 text-slate-400">{d.benchmark}%</td>
                       <td className="py-3 px-3">
                         <span
-                          className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                          className={`px-2 py-0.5 rounded-full text-xs font-bold border ${
                             d.implemented >= d.benchmark
                               ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                               : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
@@ -3175,7 +3175,7 @@ export const ReportsAnalyticsModule: React.FC = () => {
                   <div>
                     <div className="flex items-center space-x-2">
                       <h4 className="text-sm font-bold text-white">Gemini Predictive Maturity Horizon Activated</h4>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                      <span className="px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
                         {predictiveMaturityData?.aiAnalysis?.modelUsed || 'Gemini 3.8 Flash'}
                       </span>
                     </div>
@@ -3204,14 +3204,14 @@ export const ReportsAnalyticsModule: React.FC = () => {
                           <Calendar className="w-3.5 h-3.5 text-purple-400" />
                           <span>{pSnap.monthLabel}</span>
                         </span>
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded text-xs font-bold font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                           {pSnap.overallMaturity}% Target
                         </span>
                       </div>
-                      <p className="text-[11px] text-slate-400 leading-snug line-clamp-1">
+                      <p className="text-xs text-slate-400 leading-snug line-clamp-1">
                         {pSnap.milestoneTitle}
                       </p>
-                      <div className="text-[10px] text-purple-300/80 font-mono">
+                      <div className="text-xs text-purple-300/80 font-mono">
                         Stage 1 Readiness: {pSnap.auditReadinessVerdict.replace('_', ' ')}
                       </div>
                     </div>
@@ -3242,7 +3242,7 @@ export const ReportsAnalyticsModule: React.FC = () => {
                   <div>
                     <h3 className="text-sm font-bold text-white flex items-center space-x-2">
                       <span>Executive Predictive Compliance Intelligence</span>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-950 text-purple-300 border border-purple-800">
+                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-purple-950 text-purple-300 border border-purple-800">
                         Confidence: {predictiveMaturityData.aiAnalysis.confidenceScore}%
                       </span>
                     </h3>
@@ -3262,7 +3262,7 @@ export const ReportsAnalyticsModule: React.FC = () => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                 {/* Drivers */}
                 <div className="p-4 rounded-xl bg-slate-950 border border-slate-800/80 space-y-3">
-                  <div className="flex items-center space-x-2 text-emerald-400 font-bold uppercase tracking-wider text-[11px]">
+                  <div className="flex items-center space-x-2 text-emerald-400 font-bold uppercase tracking-wider text-xs">
                     <TrendingUp className="w-4 h-4" />
                     <span>Key Trajectory Acceleration Drivers</span>
                   </div>
@@ -3271,7 +3271,7 @@ export const ReportsAnalyticsModule: React.FC = () => {
                       <div key={i} className="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800 flex items-center justify-between gap-2">
                         <div>
                           <div className="text-white font-semibold text-xs">{d.driver}</div>
-                          <div className="text-[10px] text-slate-400">{d.domain}</div>
+                          <div className="text-xs text-slate-400">{d.domain}</div>
                         </div>
                         <span className="px-2 py-0.5 rounded font-mono font-bold text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 text-xs shrink-0">
                           {d.impact}
@@ -3283,7 +3283,7 @@ export const ReportsAnalyticsModule: React.FC = () => {
 
                 {/* Risk Headwinds */}
                 <div className="p-4 rounded-xl bg-slate-950 border border-slate-800/80 space-y-3">
-                  <div className="flex items-center space-x-2 text-amber-400 font-bold uppercase tracking-wider text-[11px]">
+                  <div className="flex items-center space-x-2 text-amber-400 font-bold uppercase tracking-wider text-xs">
                     <AlertTriangle className="w-4 h-4" />
                     <span>Projected Risk Headwinds &amp; Mitigations</span>
                   </div>
@@ -3292,13 +3292,13 @@ export const ReportsAnalyticsModule: React.FC = () => {
                       <div key={i} className="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800 space-y-1">
                         <div className="flex items-center justify-between">
                           <span className="text-white font-semibold text-xs">{r.risk}</span>
-                          <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold font-mono border ${
+                          <span className={`px-1.5 py-0.5 rounded text-xs font-bold font-mono border ${
                             r.severity === 'HIGH' ? 'bg-rose-500/20 text-rose-300 border-rose-500/30' : 'bg-amber-500/20 text-amber-300 border-amber-500/30'
                           }`}>
                             {r.severity}
                           </span>
                         </div>
-                        <p className="text-[11px] text-slate-400 leading-snug">
+                        <p className="text-xs text-slate-400 leading-snug">
                           <strong className="text-slate-300">Mitigation:</strong> {r.mitigation}
                         </p>
                       </div>
@@ -3380,27 +3380,27 @@ export const ReportsAnalyticsModule: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
                 <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-                  <div className="text-[10px] uppercase font-bold text-slate-400">Required Weekly Evidence</div>
+                  <div className="text-xs uppercase font-bold text-slate-400">Required Weekly Evidence</div>
                   <div className="text-lg font-black text-sky-400">
                     {Math.ceil((totalEvidence - verifiedEvidence) / simulatedWeeks)} Artifacts/wk
                   </div>
-                  <div className="text-[10px] text-slate-400">To clear evidence queue</div>
+                  <div className="text-xs text-slate-400">To clear evidence queue</div>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-                  <div className="text-[10px] uppercase font-bold text-slate-400">Required CAPA Closure</div>
+                  <div className="text-xs uppercase font-bold text-slate-400">Required CAPA Closure</div>
                   <div className="text-lg font-black text-emerald-400">
                     {Math.ceil(openFindings.length / simulatedWeeks) || 1} Closures/wk
                   </div>
-                  <div className="text-[10px] text-slate-400">To resolve all open findings</div>
+                  <div className="text-xs text-slate-400">To resolve all open findings</div>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-                  <div className="text-[10px] uppercase font-bold text-slate-400">Audit Readiness Velocity</div>
+                  <div className="text-xs uppercase font-bold text-slate-400">Audit Readiness Velocity</div>
                   <div className="text-lg font-black text-indigo-400">
                     +{((100 - currentReadinessScore) / simulatedWeeks).toFixed(1)}% /wk
                   </div>
-                  <div className="text-[10px] text-slate-400">Targeting 100% readiness</div>
+                  <div className="text-xs text-slate-400">Targeting 100% readiness</div>
                 </div>
               </div>
             </div>
@@ -3419,7 +3419,7 @@ export const ReportsAnalyticsModule: React.FC = () => {
                   <button
                     key={f}
                     onClick={() => setDeadlineFilter(f)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
+                    className={`px-2.5 py-1 rounded-lg text-xs font-bold transition ${
                       deadlineFilter === f
                         ? 'bg-sky-600 text-white'
                         : 'bg-slate-800 text-slate-400 hover:text-white'
@@ -3450,7 +3450,7 @@ export const ReportsAnalyticsModule: React.FC = () => {
                     <div className="space-y-1">
                       <div className="flex items-center space-x-2">
                         <span
-                          className={`text-[10px] px-2 py-0.5 rounded font-bold uppercase ${
+                          className={`text-xs px-2 py-0.5 rounded font-bold uppercase ${
                             d.category === 'AUDIT'
                               ? 'bg-indigo-950 text-indigo-300 border border-indigo-800'
                               : d.category === 'CAPA'
@@ -3464,7 +3464,7 @@ export const ReportsAnalyticsModule: React.FC = () => {
                         </span>
                         <h4 className="text-xs font-bold text-white">{d.title}</h4>
                       </div>
-                      <div className="text-[11px] text-slate-400 flex items-center space-x-3">
+                      <div className="text-xs text-slate-400 flex items-center space-x-3">
                         <span>Owner: <strong className="text-slate-300">{d.owner}</strong></span>
                         <span>•</span>
                         <span>Due: <strong className="text-slate-300">{d.dueDate}</strong></span>
@@ -3505,13 +3505,13 @@ export const ReportsAnalyticsModule: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
               <div className="p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10px] font-bold text-sky-400 bg-sky-950 px-2 py-0.5 rounded border border-sky-800">
+                  <span className="font-mono text-xs font-bold text-sky-400 bg-sky-950 px-2 py-0.5 rounded border border-sky-800">
                     EXECUTIVE-01
                   </span>
                   <Award className="w-4 h-4 text-sky-400" />
                 </div>
                 <h4 className="text-xs font-bold text-white">Clause 9.3 Management Review Pack</h4>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-xs text-slate-400">
                   Comprehensive leadership governance summary including risk changes, internal audit results, and resource commitments.
                 </p>
                 <button
@@ -3524,13 +3524,13 @@ export const ReportsAnalyticsModule: React.FC = () => {
 
               <div className="p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10px] font-bold text-indigo-400 bg-indigo-950 px-2 py-0.5 rounded border border-indigo-800">
+                  <span className="font-mono text-xs font-bold text-indigo-400 bg-indigo-950 px-2 py-0.5 rounded border border-indigo-800">
                     SOA-BASELINE
                   </span>
                   <ShieldCheck className="w-4 h-4 text-indigo-400" />
                 </div>
                 <h4 className="text-xs font-bold text-white">Statement of Applicability (SoA)</h4>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-xs text-slate-400">
                   Formal 93 Annex A control baseline with locked SHA-256 cryptographic signature and exclusion rationales.
                 </p>
                 <button
@@ -3543,13 +3543,13 @@ export const ReportsAnalyticsModule: React.FC = () => {
 
               <div className="p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10px] font-bold text-emerald-400 bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800">
+                  <span className="font-mono text-xs font-bold text-emerald-400 bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800">
                     AUDIT-TRAIL
                   </span>
                   <CheckSquare className="w-4 h-4 text-emerald-400" />
                 </div>
                 <h4 className="text-xs font-bold text-white">Cryptographic Audit Ledger</h4>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-xs text-slate-400">
                   Non-repudiation event ledger recording all policy modifications, evidence uploads, and digital sign-offs.
                 </p>
                 <button
@@ -3562,14 +3562,14 @@ export const ReportsAnalyticsModule: React.FC = () => {
 
               <div className="p-5 rounded-2xl bg-gradient-to-br from-slate-950 via-slate-950 to-indigo-950/50 border border-indigo-900/60 space-y-3 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10px] font-bold text-indigo-400 bg-indigo-950 px-2 py-0.5 rounded border border-indigo-800 flex items-center space-x-1">
+                  <span className="font-mono text-xs font-bold text-indigo-400 bg-indigo-950 px-2 py-0.5 rounded border border-indigo-800 flex items-center space-x-1">
                     <Sparkles className="w-3 h-3 text-indigo-400 mr-1 animate-pulse" />
                     <span>AI-BRIEFING</span>
                   </span>
                   <Award className="w-4 h-4 text-indigo-400" />
                 </div>
                 <h4 className="text-xs font-bold text-white">Gemini 3.8 AI Executive Briefing & Key Risks</h4>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-xs text-slate-400">
                   Autonomous lead auditor evaluation synthesized from live controls, telemetry, evidence decay, and CAPAs for Clause 9.3 reviews.
                 </p>
                 <button

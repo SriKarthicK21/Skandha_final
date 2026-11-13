@@ -441,7 +441,7 @@ export const PolicyImplementationRemediationHub: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-300 px-3 py-0.5 rounded-full bg-indigo-950/80 border border-indigo-700/50 flex items-center space-x-1.5">
+              <span className="text-xs font-bold uppercase tracking-wider text-indigo-300 px-3 py-0.5 rounded-full bg-indigo-950/80 border border-indigo-700/50 flex items-center space-x-1.5">
                 <Sparkles className="w-3 h-3 text-indigo-400" />
                 <span>Chief ISO Implementer & Auditor Remediation Engine</span>
               </span>
@@ -499,12 +499,12 @@ export const PolicyImplementationRemediationHub: React.FC = () => {
         <div className="p-4.5 rounded-xl bg-[#0D1527] border border-[#1E293B] flex flex-col justify-between h-full shadow-xs hover:border-slate-700/60 transition">
           <div className="space-y-2">
             <div className="flex items-center justify-between text-slate-400 text-xs font-semibold">
-              <span className="uppercase tracking-wider text-[11px]">Operationalization Score</span>
+              <span className="uppercase tracking-wider text-xs">Operationalization Score</span>
               <ShieldCheck className="w-4 h-4 text-indigo-400" />
             </div>
             <div className="flex items-baseline space-x-2">
               <span className="text-3xl font-black text-white font-mono">{stats.overallImplementationScore}%</span>
-              <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full border ${
+              <span className={`text-xs font-bold px-2 py-0.5 rounded-full border ${
                 stats.overallImplementationScore >= 85
                   ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
                   : 'bg-indigo-500/10 text-indigo-400 border-indigo-500/30'
@@ -522,7 +522,7 @@ export const PolicyImplementationRemediationHub: React.FC = () => {
                 style={{ width: `${stats.overallImplementationScore}%` }}
               />
             </div>
-            <div className="text-[11px] text-slate-400">Weighted score across policies, SOPs & automation</div>
+            <div className="text-xs text-slate-400">Weighted score across policies, SOPs & automation</div>
           </div>
         </div>
 
@@ -530,14 +530,14 @@ export const PolicyImplementationRemediationHub: React.FC = () => {
         <div className="p-4.5 rounded-xl bg-[#0D1527] border border-[#1E293B] flex flex-col justify-between h-full shadow-xs hover:border-slate-700/60 transition">
           <div className="space-y-2">
             <div className="flex items-center justify-between text-slate-400 text-xs font-semibold">
-              <span className="uppercase tracking-wider text-[11px]">Technical Guardrails Enforced</span>
+              <span className="uppercase tracking-wider text-xs">Technical Guardrails Enforced</span>
               <Cpu className="w-4 h-4 text-sky-400" />
             </div>
             <div className="flex items-baseline space-x-2">
               <span className="text-3xl font-black text-sky-400 font-mono">
                 {stats.activeGuardrails} / {stats.totalGuardrails}
               </span>
-              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/30">
+              <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/30">
                 {stats.guardrailRate}% Live
               </span>
             </div>
@@ -549,7 +549,7 @@ export const PolicyImplementationRemediationHub: React.FC = () => {
                 style={{ width: `${stats.guardrailRate}%` }}
               />
             </div>
-            <div className="text-[11px] text-slate-400">Zero-honor system software enforcement</div>
+            <div className="text-xs text-slate-400">Zero-honor system software enforcement</div>
           </div>
         </div>
 
@@ -557,14 +557,14 @@ export const PolicyImplementationRemediationHub: React.FC = () => {
         <div className="p-4.5 rounded-xl bg-[#0D1527] border border-[#1E293B] flex flex-col justify-between h-full shadow-xs hover:border-slate-700/60 transition">
           <div className="space-y-2">
             <div className="flex items-center justify-between text-slate-400 text-xs font-semibold">
-              <span className="uppercase tracking-wider text-[11px]">Department SOP Coverage</span>
+              <span className="uppercase tracking-wider text-xs">Department SOP Coverage</span>
               <Building2 className="w-4 h-4 text-emerald-400" />
             </div>
             <div className="flex items-baseline space-x-2">
               <span className="text-3xl font-black text-emerald-400 font-mono">
                 {stats.compliantReqs} / {stats.totalReqs}
               </span>
-              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
+              <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
                 Policies Approved
               </span>
             </div>
@@ -576,7 +576,7 @@ export const PolicyImplementationRemediationHub: React.FC = () => {
                 style={{ width: `${stats.totalReqs > 0 ? (stats.compliantReqs / stats.totalReqs) * 100 : 100}%` }}
               />
             </div>
-            <div className="text-[11px] text-slate-400">
+            <div className="text-xs text-slate-400">
               {stats.gapReqs > 0 ? (
                 <span className="text-rose-400 font-semibold">{stats.gapReqs} actionable gaps remaining</span>
               ) : (
@@ -590,12 +590,12 @@ export const PolicyImplementationRemediationHub: React.FC = () => {
         <div className="p-4.5 rounded-xl bg-[#0D1527] border border-[#1E293B] flex flex-col justify-between h-full shadow-xs hover:border-slate-700/60 transition">
           <div className="space-y-2">
             <div className="flex items-center justify-between text-slate-400 text-xs font-semibold">
-              <span className="uppercase tracking-wider text-[11px]">Attestation & Audit Freshness</span>
+              <span className="uppercase tracking-wider text-xs">Attestation & Audit Freshness</span>
               <FileCheck className="w-4 h-4 text-purple-400" />
             </div>
             <div className="flex items-baseline space-x-2">
               <span className="text-3xl font-black text-purple-400 font-mono">{stats.tenantAcksCount}</span>
-              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/30">
+              <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/30">
                 Sign-offs
               </span>
             </div>
@@ -607,7 +607,7 @@ export const PolicyImplementationRemediationHub: React.FC = () => {
                 style={{ width: `${inScopeDepts.length > 0 ? Math.min(100, Math.round((stats.tenantAcksCount / Math.max(1, inScopeDepts.length * 2)) * 100)) : 100}%` }}
               />
             </div>
-            <div className="text-[11px] text-slate-400">Clause 7.3 verified awareness logs</div>
+            <div className="text-xs text-slate-400">Clause 7.3 verified awareness logs</div>
           </div>
         </div>
       </div>
@@ -667,7 +667,7 @@ export const PolicyImplementationRemediationHub: React.FC = () => {
             }`}
           >
             <span>The 6 SOP Workbenches</span>
-            <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-slate-800 text-slate-300 font-mono">
+            <span className="px-1.5 py-0.2 rounded-full text-xs bg-slate-800 text-slate-300 font-mono">
               {coreSOPs.length}
             </span>
           </button>
@@ -737,19 +737,19 @@ export const PolicyImplementationRemediationHub: React.FC = () => {
                 <Layers className="w-4 h-4 text-indigo-400" />
                 <span>The 3-Tier Lean ISMS Architecture (Why Implementation Fails & How to Fix It)</span>
               </h3>
-              <span className="text-[11px] text-slate-400">ISO 27001:2022 Clause 5.2 / 7.5</span>
+              <span className="text-xs text-slate-400">ISO 27001:2022 Clause 5.2 / 7.5</span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-indigo-400">Tier 1: Governance Policies</span>
-                  <span className="text-[10px] px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800">Board / CISO</span>
+                  <span className="text-xs px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800">Board / CISO</span>
                 </div>
                 <p className="text-xs text-slate-300 leading-relaxed">
                   2–4 page strategic mandate outlining high-level principles (e.g. <em>Information Security Policy</em>, <em>Access Governance</em>).
                 </p>
-                <div className="pt-2 border-t border-slate-800 text-[11px] text-slate-400">
+                <div className="pt-2 border-t border-slate-800 text-xs text-slate-400">
                   <strong>Auditor Expectation:</strong> Board approval, annual review timestamp, published in central library.
                 </div>
               </div>
@@ -757,12 +757,12 @@ export const PolicyImplementationRemediationHub: React.FC = () => {
               <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-sky-400">Tier 2: Operational Standards</span>
-                  <span className="text-[10px] px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800">Engineering Rules</span>
+                  <span className="text-xs px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800">Engineering Rules</span>
                 </div>
                 <p className="text-xs text-slate-300 leading-relaxed">
                   Concrete technical baselines (e.g. <em>16-character passwords + MFA</em>, <em>AES-256 GCM encryption</em>, <em>7-day critical patch SLA</em>).
                 </p>
-                <div className="pt-2 border-t border-slate-800 text-[11px] text-slate-400">
+                <div className="pt-2 border-t border-slate-800 text-xs text-slate-400">
                   <strong>Auditor Expectation:</strong> Codified in config files, Terraform scripts, and MDM policy templates.
                 </div>
               </div>
@@ -770,12 +770,12 @@ export const PolicyImplementationRemediationHub: React.FC = () => {
               <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-emerald-400">Tier 3: Step-by-Step SOPs</span>
-                  <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">Living Runbooks</span>
+                  <span className="text-xs px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">Living Runbooks</span>
                 </div>
                 <p className="text-xs text-slate-300 leading-relaxed">
                   Executable checklists of who does what, when, and where (e.g. <em>JML Offboarding Runbook</em>, <em>Emergency CAB Review SOP</em>).
                 </p>
-                <div className="pt-2 border-t border-slate-800 text-[11px] text-slate-400">
+                <div className="pt-2 border-t border-slate-800 text-xs text-slate-400">
                   <strong>Auditor Expectation:</strong> 90 days of completed execution tickets and automated log artifacts.
                 </div>
               </div>
@@ -811,11 +811,11 @@ export const PolicyImplementationRemediationHub: React.FC = () => {
                   <div key={dept.id} className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
                     <div className="flex items-start justify-between">
                       <div>
-                        <span className="text-[10px] font-mono text-sky-400 uppercase font-semibold">{dept.category}</span>
+                        <span className="text-xs font-mono text-sky-400 uppercase font-semibold">{dept.category}</span>
                         <h4 className="text-xs font-bold text-white">{dept.name}</h4>
-                        <div className="text-[11px] text-slate-400">Lead: {dept.leadOwner}</div>
+                        <div className="text-xs text-slate-400">Lead: {dept.leadOwner}</div>
                       </div>
-                      <span className={`text-[11px] px-2 py-0.5 rounded-full font-bold border ${
+                      <span className={`text-xs px-2 py-0.5 rounded-full font-bold border ${
                         rate >= 90
                           ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
                           : 'bg-amber-500/10 text-amber-400 border-amber-500/30'
@@ -825,7 +825,7 @@ export const PolicyImplementationRemediationHub: React.FC = () => {
                     </div>
 
                     <div className="space-y-1">
-                      <div className="flex justify-between text-[10px] text-slate-400">
+                      <div className="flex justify-between text-xs text-slate-400">
                         <span>SOP Enforcement</span>
                         <span>{compliant} / {reqs.length} Approved</span>
                       </div>
@@ -835,12 +835,12 @@ export const PolicyImplementationRemediationHub: React.FC = () => {
                     </div>
 
                     {gaps > 0 ? (
-                      <div className="text-[11px] text-rose-400 flex items-center space-x-1 font-medium">
+                      <div className="text-xs text-rose-400 flex items-center space-x-1 font-medium">
                         <AlertTriangle className="w-3 h-3 shrink-0" />
                         <span>{gaps} SOP gaps need operationalization</span>
                       </div>
                     ) : (
-                      <div className="text-[11px] text-emerald-400 flex items-center space-x-1 font-medium">
+                      <div className="text-xs text-emerald-400 flex items-center space-x-1 font-medium">
                         <CheckCircle2 className="w-3 h-3 shrink-0" />
                         <span>All department SOPs operational</span>
                       </div>
@@ -861,7 +861,7 @@ export const PolicyImplementationRemediationHub: React.FC = () => {
               <h3 className="text-xs font-bold text-white uppercase tracking-wider">
                 The 6 Essential Operational SOP Workbenches
               </h3>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-xs text-slate-400">
                 Auditors focus 80% of their sampling on these 6 procedures. Each card pairs the written requirement with an enforceable technical guardrail.
               </p>
             </div>
@@ -892,7 +892,7 @@ export const PolicyImplementationRemediationHub: React.FC = () => {
                           {sop.code}
                         </span>
                         <h4 className="text-sm font-bold text-white">{sop.title}</h4>
-                        <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                        <span className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300">
                           {sop.department}
                         </span>
                       </div>
@@ -936,30 +936,30 @@ export const PolicyImplementationRemediationHub: React.FC = () => {
                       {/* Left: Written Rule vs Reality Breakdown (6 Cols) */}
                       <div className="lg:col-span-6 space-y-3">
                         <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 space-y-1.5">
-                          <div className="text-[11px] font-bold text-rose-400 flex items-center space-x-1">
+                          <div className="text-xs font-bold text-rose-400 flex items-center space-x-1">
                             <AlertTriangle className="w-3.5 h-3.5" />
                             <span>The Shelfware Breakdown (Why Manual Fails)</span>
                           </div>
-                          <p className="text-slate-300 text-[11px] leading-relaxed">
+                          <p className="text-slate-300 text-xs leading-relaxed">
                             {sop.shelfwareRisk}
                           </p>
                         </div>
 
                         <div className="p-3 rounded-lg bg-indigo-950/40 border border-indigo-800/60 space-y-1.5">
-                          <div className="text-[11px] font-bold text-indigo-300 flex items-center space-x-1">
+                          <div className="text-xs font-bold text-indigo-300 flex items-center space-x-1">
                             <Cpu className="w-3.5 h-3.5 text-indigo-400" />
                             <span>The Technical Guardrail Solution</span>
                           </div>
-                          <p className="text-slate-200 text-[11px] leading-relaxed">
+                          <p className="text-slate-200 text-xs leading-relaxed">
                             {sop.technicalGuardrail}
                           </p>
-                          <div className="text-[10px] text-indigo-300 font-mono">
+                          <div className="text-xs text-indigo-300 font-mono">
                             Tooling: {sop.guardrailTool}
                           </div>
                         </div>
 
                         <div className="space-y-1.5">
-                          <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                          <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">
                             Operating Standard Rules
                           </div>
                           <ul className="space-y-1">
@@ -976,20 +976,20 @@ export const PolicyImplementationRemediationHub: React.FC = () => {
                       {/* Right: Step-by-Step Execution Runbook (6 Cols) */}
                       <div className="lg:col-span-6 space-y-3">
                         <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 space-y-2">
-                          <div className="text-[11px] font-bold text-emerald-400 flex items-center space-x-1">
+                          <div className="text-xs font-bold text-emerald-400 flex items-center space-x-1">
                             <ListChecks className="w-3.5 h-3.5" />
                             <span>Step-by-Step Operational Runbook</span>
                           </div>
                           <div className="space-y-1.5">
                             {sop.runbookSteps.map((step, idx) => (
-                              <div key={idx} className="p-2 rounded bg-slate-900 border border-slate-800/80 text-[11px] text-slate-300">
+                              <div key={idx} className="p-2 rounded bg-slate-900 border border-slate-800/80 text-xs text-slate-300">
                                 {step}
                               </div>
                             ))}
                           </div>
                         </div>
 
-                        <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-800 flex items-center justify-between text-[11px]">
+                        <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-800 flex items-center justify-between text-xs">
                           <span className="text-slate-400">Required Audit Evidence:</span>
                           <span className="text-sky-300 font-medium font-mono">{sop.evidenceArtifact}</span>
                         </div>
@@ -1031,14 +1031,14 @@ export const PolicyImplementationRemediationHub: React.FC = () => {
                   <GitBranch className="w-4 h-4 text-sky-400" />
                   <span>GitHub Branch Protection (Annex A.8.32)</span>
                 </span>
-                <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 text-[10px] font-bold">
+                <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 text-xs font-bold">
                   Enforced
                 </span>
               </div>
               <p className="text-xs text-slate-300 leading-relaxed">
                 Prevents unreviewed code from reaching production. Requires 2 peer code reviews, CodeOwner approval, and passing security linters.
               </p>
-              <div className="p-3 rounded-lg bg-slate-950 font-mono text-[11px] text-slate-300 border border-slate-800 overflow-x-auto">
+              <div className="p-3 rounded-lg bg-slate-950 font-mono text-xs text-slate-300 border border-slate-800 overflow-x-auto">
                 <pre>{`branch_protection_rule:
   pattern: "main"
   required_approving_review_count: 2
@@ -1057,14 +1057,14 @@ export const PolicyImplementationRemediationHub: React.FC = () => {
                   <KeyRound className="w-4 h-4 text-indigo-400" />
                   <span>IdP Root Authentication Gate (Annex A.5.15 / A.8.5)</span>
                 </span>
-                <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 text-[10px] font-bold">
+                <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 text-xs font-bold">
                   Enforced
                 </span>
               </div>
               <p className="text-xs text-slate-300 leading-relaxed">
                 Mandates TOTP / FIDO2 hardware keys across all company Google / Okta accounts. Blocks insecure SMS 2FA.
               </p>
-              <div className="p-3 rounded-lg bg-slate-950 font-mono text-[11px] text-slate-300 border border-slate-800 overflow-x-auto">
+              <div className="p-3 rounded-lg bg-slate-950 font-mono text-xs text-slate-300 border border-slate-800 overflow-x-auto">
                 <pre>{`authentication_policy:
   mfa_required: true
   allowed_factors: ["webauthn", "totp", "fido2"]
@@ -1082,14 +1082,14 @@ export const PolicyImplementationRemediationHub: React.FC = () => {
                   <Lock className="w-4 h-4 text-amber-400" />
                   <span>Pre-Commit Automated Secret Scanning (Annex A.8.24)</span>
                 </span>
-                <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 text-[10px] font-bold">
+                <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 text-xs font-bold">
                   Enforced
                 </span>
               </div>
               <p className="text-xs text-slate-300 leading-relaxed">
                 Blocks developers from accidentally committing AWS secrets, API keys, or private SSH certificates to git.
               </p>
-              <div className="p-3 rounded-lg bg-slate-950 font-mono text-[11px] text-slate-300 border border-slate-800 overflow-x-auto">
+              <div className="p-3 rounded-lg bg-slate-950 font-mono text-xs text-slate-300 border border-slate-800 overflow-x-auto">
                 <pre>{`- repo: https://github.com/gitleaks/gitleaks
   rev: v8.18.2
   hooks:
@@ -1105,14 +1105,14 @@ export const PolicyImplementationRemediationHub: React.FC = () => {
                   <Server className="w-4 h-4 text-emerald-400" />
                   <span>MDM Hardware Endpoint Lockdown (Annex A.8.1)</span>
                 </span>
-                <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 text-[10px] font-bold">
+                <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 text-xs font-bold">
                   Enforced
                 </span>
               </div>
               <p className="text-xs text-slate-300 leading-relaxed">
                 Pushes FileVault/BitLocker encryption keys and locks the screen automatically after 5 minutes of inactivity.
               </p>
-              <div className="p-3 rounded-lg bg-slate-950 font-mono text-[11px] text-slate-300 border border-slate-800 overflow-x-auto">
+              <div className="p-3 rounded-lg bg-slate-950 font-mono text-xs text-slate-300 border border-slate-800 overflow-x-auto">
                 <pre>{`profile: "Endpoint Security Baseline"
 payload:
   full_disk_encryption: "FileVault_Escrowed"
@@ -1177,19 +1177,19 @@ payload:
             <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-white">Test 1: Policy Awareness (Clause 7.3)</span>
-                <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 text-[10px] font-bold">
+                <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 text-xs font-bold">
                   PASS (96%)
                 </span>
               </div>
               <p className="text-xs text-slate-400 leading-relaxed">
                 Auditor asks random staff where policies are located and verifies digital signature timestamps in Skanda GRC.
               </p>
-              <div className="p-3 rounded-lg bg-slate-950 text-[11px] text-slate-300 space-y-1">
+              <div className="p-3 rounded-lg bg-slate-950 text-xs text-slate-300 space-y-1">
                 <div>Sample Size: <strong>15 Employees</strong></div>
                 <div>Digital Attestations Found: <strong className="text-emerald-400">15 of 15 (100%)</strong></div>
                 <div>Average Sign-off Time: <strong>2.4 days after onboarding</strong></div>
               </div>
-              <div className="text-[11px] text-emerald-400 flex items-center space-x-1 font-medium">
+              <div className="text-xs text-emerald-400 flex items-center space-x-1 font-medium">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>Auditor Verdict: Full Compliance</span>
               </div>
@@ -1199,21 +1199,21 @@ payload:
             <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-white">Test 2: Leaver Deprovisioning (A.6.5)</span>
-                <span className="px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-800 text-[10px] font-bold">
+                <span className="px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-800 text-xs font-bold">
                   MINOR GAP DETECTED
                 </span>
               </div>
               <p className="text-xs text-slate-400 leading-relaxed">
                 Auditor cross-references HR termination dates against Okta/GitHub deactivation timestamps.
               </p>
-              <div className="p-3 rounded-lg bg-slate-950 text-[11px] text-slate-300 space-y-1">
+              <div className="p-3 rounded-lg bg-slate-950 text-xs text-slate-300 space-y-1">
                 <div>Sample Size: <strong>5 Terminated Staff (Last 90d)</strong></div>
                 <div>Timely Deprovisioning (&lt;24h): <strong className="text-amber-400">4 of 5 (80%)</strong></div>
                 <div className="text-rose-400">1 Contractor account deactivated 36h after contract end.</div>
               </div>
 
               {sampleFindingsLogged['fnd_leaver'] ? (
-                <div className="p-2 rounded bg-emerald-950/60 border border-emerald-700 text-emerald-300 text-[11px] flex items-center space-x-1.5">
+                <div className="p-2 rounded bg-emerald-950/60 border border-emerald-700 text-emerald-300 text-xs flex items-center space-x-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                   <span>Logged in CAPA Tracker as Internal Finding</span>
                 </div>
@@ -1240,19 +1240,19 @@ payload:
             <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-white">Test 3: Change Reviews (A.8.32)</span>
-                <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 text-[10px] font-bold">
+                <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 text-xs font-bold">
                   PASS (100%)
                 </span>
               </div>
               <p className="text-xs text-slate-400 leading-relaxed">
                 Auditor inspects 10 random pull requests merged to production to ensure zero unapproved merges.
               </p>
-              <div className="p-3 rounded-lg bg-slate-950 text-[11px] text-slate-300 space-y-1">
+              <div className="p-3 rounded-lg bg-slate-950 text-xs text-slate-300 space-y-1">
                 <div>Sample Size: <strong>10 Merged PRs</strong></div>
                 <div>Peer Approved (&gt;=2 reviewers): <strong className="text-emerald-400">10 of 10 (100%)</strong></div>
                 <div>Automated SAST Checks: <strong className="text-emerald-400">100% Passed</strong></div>
               </div>
-              <div className="text-[11px] text-emerald-400 flex items-center space-x-1 font-medium">
+              <div className="text-xs text-emerald-400 flex items-center space-x-1 font-medium">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>Auditor Verdict: Full Compliance</span>
               </div>

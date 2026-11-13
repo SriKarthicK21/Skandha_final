@@ -1,0 +1,41 @@
+{
+ "landingH1": [
+  "Get compliant step by step — even if you have never done it before."
+ ],
+ "landingUrl": "http://localhost:3100/",
+ "signinUrl": "http://localhost:3100/signin",
+ "backToLanding": "Get compliant step by step — even if you have never done it before.",
+ "onboardingUrl": "http://localhost:3100/app/onboarding_survey",
+ "onboardingH1": [
+  "Welcome! Let’s set up your workspace"
+ ],
+ "demoButtonsVisible": 0,
+ "stepButtonsDisabled": 3,
+ "sidebarDuringOnboarding": 0,
+ "homeUrl": "http://localhost:3100/app/command_center",
+ "tourOpen": 1,
+ "tourSteps": [
+  "Step 1 of 11 — Welcome to SKANDA",
+  "Step 2 of 11 — The menu on the left",
+  "Step 3 of 11 — 1. Home",
+  "Step 4 of 11 — 2. My Compliance",
+  "Step 5 of 11 — 3. Organisation",
+  "Step 6 of 11 — 4. Risks & Controls",
+  "Step 7 of 11 — 5. Evidence",
+  "Step 8 of 11 — 6. Audits",
+  "Step 9 of 11 — Can’t find something?",
+  "Step 10 of 11 — Ask the assistant",
+  "Step 11 of 11 — Need help later?"
+ ],
+ "tourCompleted": "true",
+ "afterNavUrl": "http://localhost:3100/app/risk_register",
+ "afterBackUrl": "http://localhost:3100/app/command_center",
+ "deepLinkH1": [
+  "Controls & Evidence Operations",
+  "Evidence Centre & Chain-of-Custody"
+ ],
+ "legacyLinkUrl": "http://localhost:3100/app/soa",
+ "notifLabel": "Notifications: nothing needs attention",
+ "dialogsAfterCtrlK": 1,
+ "errors": []
+}

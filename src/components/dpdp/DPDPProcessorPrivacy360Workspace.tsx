@@ -116,21 +116,21 @@ export const DPDPProcessorPrivacy360Workspace: React.FC<DPDPProcessorPrivacy360W
         <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
           <div className="text-xs font-semibold text-slate-400">Total Processors</div>
           <div className="text-2xl font-bold text-white mt-1 font-mono">{processors.length}</div>
-          <div className="text-[11px] text-slate-500 mt-1">Active Third-Party Vendors</div>
+          <div className="text-xs text-slate-500 mt-1">Active Third-Party Vendors</div>
         </div>
         <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
           <div className="text-xs font-semibold text-slate-400">Executed DPAs</div>
           <div className="text-2xl font-bold text-emerald-400 mt-1 font-mono">
             {processors.filter((p) => p.dpaExecutionStatus === 'EXECUTED_VALID').length}
           </div>
-          <div className="text-[11px] text-emerald-400/80 mt-1">Contractually Governed</div>
+          <div className="text-xs text-emerald-400/80 mt-1">Contractually Governed</div>
         </div>
         <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
           <div className="text-xs font-semibold text-slate-400">High / Critical Risk</div>
           <div className="text-2xl font-bold text-rose-400 mt-1 font-mono">
             {processors.filter((p) => p.riskLevel === 'HIGH' || p.riskLevel === 'CRITICAL').length}
           </div>
-          <div className="text-[11px] text-rose-400/80 mt-1">Requires Priority Audit</div>
+          <div className="text-xs text-rose-400/80 mt-1">Requires Priority Audit</div>
         </div>
         <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
           <div className="text-xs font-semibold text-slate-400">Avg Risk Score</div>
@@ -140,7 +140,7 @@ export const DPDPProcessorPrivacy360Workspace: React.FC<DPDPProcessorPrivacy360W
               : 0}
             /100
           </div>
-          <div className="text-[11px] text-slate-500 mt-1">Composite Vendor Health</div>
+          <div className="text-xs text-slate-500 mt-1">Composite Vendor Health</div>
         </div>
       </div>
 
@@ -191,7 +191,7 @@ export const DPDPProcessorPrivacy360Workspace: React.FC<DPDPProcessorPrivacy360W
       {/* Processors Table */}
       <div className="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900/90 shadow-xl">
         <table className="w-full text-left text-xs text-slate-300">
-          <thead className="bg-slate-950 text-slate-400 font-semibold border-b border-slate-800 uppercase tracking-wider text-[10px]">
+          <thead className="bg-slate-950 text-slate-400 font-semibold border-b border-slate-800 uppercase tracking-wider text-xs">
             <tr>
               <th className="py-3 px-4">Processor & Services</th>
               <th className="py-3 px-4">Data Categories</th>
@@ -215,8 +215,8 @@ export const DPDPProcessorPrivacy360Workspace: React.FC<DPDPProcessorPrivacy360W
               >
                 <td className="py-3.5 px-4">
                   <div className="font-bold text-white text-sm">{proc.processorName}</div>
-                  <div className="text-[11px] text-indigo-400 font-mono">{proc.processorId}</div>
-                  <div className="text-[11px] text-slate-400 mt-0.5 truncate max-w-[200px]">
+                  <div className="text-xs text-indigo-400 font-mono">{proc.processorId}</div>
+                  <div className="text-xs text-slate-400 mt-0.5 truncate max-w-[200px]">
                     {proc.servicesProvided.join(', ')}
                   </div>
                 </td>
@@ -225,7 +225,7 @@ export const DPDPProcessorPrivacy360Workspace: React.FC<DPDPProcessorPrivacy360W
                     {proc.personalDataCategories.map((cat, i) => (
                       <span
                         key={i}
-                        className="px-1.5 py-0.5 rounded text-[10px] bg-slate-800 text-slate-300 border border-slate-700"
+                        className="px-1.5 py-0.5 rounded text-xs bg-slate-800 text-slate-300 border border-slate-700"
                       >
                         {cat}
                       </span>
@@ -237,19 +237,19 @@ export const DPDPProcessorPrivacy360Workspace: React.FC<DPDPProcessorPrivacy360W
                     <Globe className="w-3 h-3 text-slate-400" />
                     <span>{proc.storageLocations.join(', ')}</span>
                   </div>
-                  <div className="text-[10px] text-slate-500 font-mono mt-0.5">
+                  <div className="text-xs text-slate-500 font-mono mt-0.5">
                     Systems: {proc.systemsHosted.join(', ')}
                   </div>
                 </td>
                 <td className="py-3.5 px-4">
                   <span
-                    className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-bold border ${getDpaBadge(
+                    className={`inline-block px-2 py-0.5 rounded-full text-xs font-bold border ${getDpaBadge(
                       proc.dpaExecutionStatus
                     )}`}
                   >
                     {proc.dpaExecutionStatus.replace(/_/g, ' ')}
                   </span>
-                  <div className="text-[10px] text-slate-500 mt-1 font-mono">
+                  <div className="text-xs text-slate-500 mt-1 font-mono">
                     Valid to: {proc.dpaExpiryDate}
                   </div>
                 </td>
@@ -260,7 +260,7 @@ export const DPDPProcessorPrivacy360Workspace: React.FC<DPDPProcessorPrivacy360W
                     <span className="text-slate-500">Tier-2</span>
                   </div>
                   {proc.subProcessors.length > 0 && (
-                    <div className="text-[10px] text-slate-400 truncate max-w-[140px]">
+                    <div className="text-xs text-slate-400 truncate max-w-[140px]">
                       {proc.subProcessors.map((s) => s.subProcessorName).join(', ')}
                     </div>
                   )}
@@ -268,7 +268,7 @@ export const DPDPProcessorPrivacy360Workspace: React.FC<DPDPProcessorPrivacy360W
                 <td className="py-3.5 px-4">
                   <div className="flex items-center gap-2">
                     <span
-                      className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${getRiskBadge(
+                      className={`px-2 py-0.5 rounded-full text-xs font-bold border ${getRiskBadge(
                         proc.riskLevel
                       )}`}
                     >
@@ -279,7 +279,7 @@ export const DPDPProcessorPrivacy360Workspace: React.FC<DPDPProcessorPrivacy360W
                 </td>
                 <td className="py-3.5 px-4">
                   <span
-                    className={`text-[11px] font-semibold ${
+                    className={`text-xs font-semibold ${
                       proc.reviewStatus === 'ACTIVE_APPROVED'
                         ? 'text-emerald-400'
                         : proc.reviewStatus === 'REVIEW_OVERDUE'
@@ -289,7 +289,7 @@ export const DPDPProcessorPrivacy360Workspace: React.FC<DPDPProcessorPrivacy360W
                   >
                     {proc.reviewStatus.replace(/_/g, ' ')}
                   </span>
-                  <div className="text-[10px] text-slate-500">Next: {proc.nextAssessmentDate}</div>
+                  <div className="text-xs text-slate-500">Next: {proc.nextAssessmentDate}</div>
                 </td>
                 <td className="py-3.5 px-4 text-right">
                   <button
@@ -297,7 +297,7 @@ export const DPDPProcessorPrivacy360Workspace: React.FC<DPDPProcessorPrivacy360W
                       e.stopPropagation();
                       setSelectedProcessor(proc);
                     }}
-                    className="px-2.5 py-1 rounded-lg bg-indigo-600/20 text-indigo-300 hover:bg-indigo-600/40 border border-indigo-500/30 text-[11px] font-semibold transition-all cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg bg-indigo-600/20 text-indigo-300 hover:bg-indigo-600/40 border border-indigo-500/30 text-xs font-semibold transition-all cursor-pointer"
                   >
                     Inspect 360
                   </button>
@@ -431,7 +431,7 @@ export const DPDPProcessorPrivacy360Workspace: React.FC<DPDPProcessorPrivacy360W
                       </div>
                       <div className="text-right">
                         <span
-                          className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                          className={`px-2 py-0.5 rounded-full text-xs font-bold border ${
                             sp.fiduciaryApprovalStatus === 'APPROVED'
                               ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                               : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
@@ -439,7 +439,7 @@ export const DPDPProcessorPrivacy360Workspace: React.FC<DPDPProcessorPrivacy360W
                         >
                           {sp.fiduciaryApprovalStatus}
                         </span>
-                        <div className="text-[10px] text-slate-500 mt-1 font-mono">
+                        <div className="text-xs text-slate-500 mt-1 font-mono">
                           DPA: {sp.dpaBackToBackStatus}
                         </div>
                       </div>

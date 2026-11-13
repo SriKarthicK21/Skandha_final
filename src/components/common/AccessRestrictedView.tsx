@@ -59,7 +59,7 @@ export const AccessRestrictedView: React.FC<AccessRestrictedViewProps> = ({
               <Eye className="w-4 h-4" />
               <span>Active Simulation Mode</span>
             </div>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 font-bold border border-amber-500/30">
+            <span className="text-xs font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 font-bold border border-amber-500/30">
               Admin Impersonation
             </span>
           </div>
@@ -95,13 +95,13 @@ export const AccessRestrictedView: React.FC<AccessRestrictedViewProps> = ({
             <button
               key={m}
               onClick={() => setActiveModule(m)}
-              className="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition"
+              className="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition"
             >
               {m.replace(/_/g, ' ')}
             </button>
           ))}
           {(roleDef?.allowedModuleIds.length || 0) > 8 && (
-            <span className="text-[11px] px-2 py-1 text-slate-500">
+            <span className="text-xs px-2 py-1 text-slate-500">
               +{(roleDef?.allowedModuleIds.length || 0) - 8} more
             </span>
           )}

@@ -161,7 +161,7 @@ export const ConsultantGuidanceBar: React.FC<Props> = ({
               <Compass className="w-4 h-4" />
             </div>
             <div className="flex items-center space-x-2 flex-wrap min-w-0">
-              <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-blue-600/10 text-blue-700 dark:text-blue-300 border border-blue-300/40 dark:border-blue-700/40 shrink-0">
+              <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-blue-600/10 text-blue-700 dark:text-blue-300 border border-blue-300/40 dark:border-blue-700/40 shrink-0">
                 Skanda Consultant Guide
               </span>
               <span className="text-xs font-semibold text-[#0F172A] dark:text-white truncate">
@@ -231,18 +231,18 @@ export const ConsultantGuidanceBar: React.FC<Props> = ({
                 >
                   <div className="flex items-center space-x-1.5 text-emerald-600 dark:text-emerald-400 font-bold mb-1">
                     <CheckCircle2 className="w-3.5 h-3.5" />
-                    <span className="uppercase text-[10px] tracking-wider">Completed</span>
+                    <span className="uppercase text-xs tracking-wider">Completed</span>
                   </div>
-                  <p className="text-[11px] leading-relaxed line-clamp-2">
+                  <p className="text-xs leading-relaxed line-clamp-2">
                     {guidance.completed}
                   </p>
 
                   <div className="mt-2 pt-2 border-t border-slate-200 dark:border-slate-800">
                     <div className="flex items-center space-x-1.5 text-blue-600 dark:text-blue-400 font-bold mb-1">
                       <Clock className="w-3.5 h-3.5" />
-                      <span className="uppercase text-[10px] tracking-wider">In Progress</span>
+                      <span className="uppercase text-xs tracking-wider">In Progress</span>
                     </div>
-                    <p className="text-[11px] leading-relaxed line-clamp-2">
+                    <p className="text-xs leading-relaxed line-clamp-2">
                       {guidance.inProgress}
                     </p>
                   </div>
@@ -259,9 +259,9 @@ export const ConsultantGuidanceBar: React.FC<Props> = ({
                   <div>
                     <div className="flex items-center space-x-1.5 text-blue-700 dark:text-blue-400 font-bold mb-1">
                       <Zap className="w-3.5 h-3.5 fill-blue-600/30" />
-                      <span className="uppercase text-[10px] tracking-wider">Next Step</span>
+                      <span className="uppercase text-xs tracking-wider">Next Step</span>
                     </div>
-                    <p className="text-[11px] font-medium leading-relaxed">
+                    <p className="text-xs font-medium leading-relaxed">
                       {guidance.nextStep}
                     </p>
                   </div>
@@ -288,9 +288,9 @@ export const ConsultantGuidanceBar: React.FC<Props> = ({
                 >
                   <div className="flex items-center space-x-1.5 text-amber-600 dark:text-amber-400 font-bold mb-1">
                     <HelpCircle className="w-3.5 h-3.5" />
-                    <span className="uppercase text-[10px] tracking-wider">Why This Matters</span>
+                    <span className="uppercase text-xs tracking-wider">Why This Matters</span>
                   </div>
-                  <p className="text-[11px] leading-relaxed">
+                  <p className="text-xs leading-relaxed">
                     {guidance.whyThisMatters}
                   </p>
                 </div>
@@ -305,18 +305,18 @@ export const ConsultantGuidanceBar: React.FC<Props> = ({
                 >
                   <div className="flex items-center space-x-1.5 text-indigo-600 dark:text-indigo-400 font-bold mb-1">
                     <FileCheck className="w-3.5 h-3.5" />
-                    <span className="uppercase text-[10px] tracking-wider">What Skanda Needs</span>
+                    <span className="uppercase text-xs tracking-wider">What Skanda Needs</span>
                   </div>
-                  <p className="text-[11px] leading-relaxed line-clamp-2">
+                  <p className="text-xs leading-relaxed line-clamp-2">
                     {guidance.whatSkandaNeeds}
                   </p>
 
                   <div className="mt-2 pt-2 border-t border-slate-200 dark:border-slate-800">
                     <div className="flex items-center space-x-1.5 text-emerald-600 dark:text-emerald-400 font-bold mb-1">
                       <Sparkles className="w-3.5 h-3.5" />
-                      <span className="uppercase text-[10px] tracking-wider">Expected Output</span>
+                      <span className="uppercase text-xs tracking-wider">Expected Output</span>
                     </div>
-                    <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-2">
+                    <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-2">
                       {guidance.expectedOutput}
                     </p>
                   </div>

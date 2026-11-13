@@ -56,7 +56,7 @@ export const AIRiskIntelligenceCopilotView: React.FC<AIRiskCopilotProps> = ({ on
               <Sparkles className="w-5 h-5" />
             </div>
             <h2 className="text-base font-bold text-white">SKANDA AI Risk Intelligence Copilot</h2>
-            <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 font-mono">
+            <span className="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 font-mono">
               GROUNDED IN REPOSITORY RECORDS
             </span>
           </div>
@@ -95,13 +95,13 @@ export const AIRiskIntelligenceCopilotView: React.FC<AIRiskCopilotProps> = ({ on
 
         {/* PROMPT CHIPS */}
         <div className="flex flex-wrap items-center gap-2 pt-1">
-          <span className="text-[11px] text-slate-500">Quick Inquiries:</span>
+          <span className="text-xs text-slate-500">Quick Inquiries:</span>
           {samplePrompts.map((p, idx) => (
             <button
               key={idx}
               onClick={() => handleSend(p)}
               disabled={loading}
-              className="text-[11px] bg-slate-800/80 hover:bg-indigo-950/40 text-slate-300 hover:text-indigo-300 border border-slate-700/60 hover:border-indigo-500/30 px-3 py-1.5 rounded-lg transition-all text-left"
+              className="text-xs bg-slate-800/80 hover:bg-indigo-950/40 text-slate-300 hover:text-indigo-300 border border-slate-700/60 hover:border-indigo-500/30 px-3 py-1.5 rounded-lg transition-all text-left"
             >
               {p}
             </button>
@@ -115,7 +115,7 @@ export const AIRiskIntelligenceCopilotView: React.FC<AIRiskCopilotProps> = ({ on
           <div className="bg-slate-900/40 border border-slate-800 rounded-xl p-8 text-center text-xs text-slate-500 space-y-2">
             <Sparkles className="w-8 h-8 text-slate-600 mx-auto" />
             <p className="text-slate-400 font-medium">No inquiries in active session.</p>
-            <p className="text-slate-500 text-[11px]">
+            <p className="text-slate-500 text-xs">
               Select a quick inquiry above or enter a custom regulatory risk query.
             </p>
           </div>
@@ -141,7 +141,7 @@ export const AIRiskIntelligenceCopilotView: React.FC<AIRiskCopilotProps> = ({ on
                   <Sparkles className="w-4 h-4 text-indigo-400" />
                   Q: {resp.question}
                 </span>
-                <span className={`text-[10px] font-mono font-bold px-2.5 py-0.5 rounded border ${provenanceBadge}`}>
+                <span className={`text-xs font-mono font-bold px-2.5 py-0.5 rounded border ${provenanceBadge}`}>
                   PROVENANCE: {resp.provenance}
                 </span>
               </div>
@@ -152,7 +152,7 @@ export const AIRiskIntelligenceCopilotView: React.FC<AIRiskCopilotProps> = ({ on
               </div>
 
               {/* GRAPH CITATIONS & REFERENCED RECORDS */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 text-[11px]">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 text-xs">
                 <div className="bg-slate-800/40 p-3 rounded-lg border border-slate-700/40 space-y-1">
                   <span className="text-slate-400 font-semibold block">Referenced Canonical Entities:</span>
                   <div className="flex flex-wrap gap-1.5 mt-1">
@@ -173,7 +173,7 @@ export const AIRiskIntelligenceCopilotView: React.FC<AIRiskCopilotProps> = ({ on
                   <span className="text-slate-400 font-semibold block">Disclosed Limitations & Confidence:</span>
                   <div className="text-slate-400 space-y-0.5">
                     <div>Confidence Score: <strong className="text-white font-mono">{resp.confidenceScore}%</strong></div>
-                    <div className="text-[10px] text-slate-500">{resp.limitationsDisclosed.join('; ')}</div>
+                    <div className="text-xs text-slate-500">{resp.limitationsDisclosed.join('; ')}</div>
                   </div>
                 </div>
               </div>

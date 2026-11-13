@@ -114,7 +114,7 @@ export const ComplianceProgramCockpit: React.FC = () => {
 
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {prog.frameworkCodes.map((fw, idx) => (
-                    <span key={idx} className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800/80 text-[10px] font-semibold text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                    <span key={idx} className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800/80 text-xs font-semibold text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
                       {typeof fw === 'string' ? fw.replace(/_/g, ' ') : String(fw)}
                     </span>
                   ))}
@@ -196,16 +196,16 @@ export const ComplianceProgramCockpit: React.FC = () => {
 
               <div className="flex items-center gap-6 text-xs text-slate-600 dark:text-slate-300">
                 <div className="space-y-0.5">
-                  <span className="text-slate-400 dark:text-slate-500 block text-[11px]">Executive Sponsor</span>
+                  <span className="text-slate-400 dark:text-slate-500 block text-xs">Executive Sponsor</span>
                   <strong className="text-slate-900 dark:text-white font-medium">{selectedProgram.executiveSponsor}</strong>
                 </div>
                 <div className="space-y-0.5">
-                  <span className="text-slate-400 dark:text-slate-500 block text-[11px]">Program Lead</span>
+                  <span className="text-slate-400 dark:text-slate-500 block text-xs">Program Lead</span>
                   <strong className="text-blue-600 dark:text-cyan-400 font-medium">{selectedProgram.programLead}</strong>
                 </div>
                 {selectedProgram.targetCertificationDate && (
                   <div className="space-y-0.5">
-                    <span className="text-slate-400 dark:text-slate-500 block text-[11px]">Target Audit</span>
+                    <span className="text-slate-400 dark:text-slate-500 block text-xs">Target Audit</span>
                     <strong className="text-emerald-600 dark:text-emerald-400 font-medium">{selectedProgram.targetCertificationDate}</strong>
                   </div>
                 )}
@@ -224,7 +224,7 @@ export const ComplianceProgramCockpit: React.FC = () => {
                       <div className="font-mono text-xs font-bold text-slate-800 dark:text-slate-200">
                         {typeof fwCode === 'string' ? fwCode.replace(/_/g, ' ') : String(fwCode)}
                       </div>
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Harmonized into {selectedProgram.code}</div>
+                      <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Harmonized into {selectedProgram.code}</div>
                     </div>
                     <PremiumBadge variant="success">Harmonized</PremiumBadge>
                   </div>

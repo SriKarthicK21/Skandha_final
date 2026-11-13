@@ -305,7 +305,7 @@ export const FrameworkReadinessTable: React.FC<FrameworkReadinessTableProps> = (
         <div className="flex items-center space-x-3 flex-wrap gap-y-1">
           <h2 className="text-sm font-bold text-white tracking-tight flex items-center space-x-2">
             <span>Framework Readiness</span>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-bold border border-slate-700/60">
+            <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-bold border border-slate-700/60">
               {frameworkRows.length} Frameworks Active
             </span>
           </h2>
@@ -319,7 +319,7 @@ export const FrameworkReadinessTable: React.FC<FrameworkReadinessTableProps> = (
         <div className="flex items-center space-x-2 flex-wrap sm:flex-nowrap gap-y-2">
           {/* Audit Period Selector */}
           <div className="flex items-center space-x-1">
-            <span className="text-[11px] font-medium text-slate-400 hidden sm:inline">Compare:</span>
+            <span className="text-xs font-medium text-slate-400 hidden sm:inline">Compare:</span>
             <select
               value={selectedAuditPeriod}
               onChange={e => setSelectedAuditPeriod(e.target.value as AuditPeriodKey)}
@@ -407,7 +407,7 @@ export const FrameworkReadinessTable: React.FC<FrameworkReadinessTableProps> = (
       <div className="overflow-x-auto mt-2">
         <table className="w-full text-left text-xs border-collapse">
           <thead>
-            <tr className="text-[11px] font-bold text-slate-400 uppercase tracking-wider border-b border-slate-800/80 bg-slate-950/40">
+            <tr className="text-xs font-bold text-slate-400 uppercase tracking-wider border-b border-slate-800/80 bg-slate-950/40">
               {/* 1. Framework */}
               <th
                 onClick={() => handleSort('name')}
@@ -552,7 +552,7 @@ export const FrameworkReadinessTable: React.FC<FrameworkReadinessTableProps> = (
                         <div className="font-semibold text-white text-xs group-hover:text-indigo-300 transition truncate">
                           {row.name}
                         </div>
-                        <div className="text-[10px] text-slate-400 font-mono truncate">{row.version}</div>
+                        <div className="text-xs text-slate-400 font-mono truncate">{row.version}</div>
                       </div>
                     </div>
                   </td>
@@ -608,7 +608,7 @@ export const FrameworkReadinessTable: React.FC<FrameworkReadinessTableProps> = (
                     >
                       <div className="flex items-center space-x-1.5 cursor-help">
                         <span className="font-mono font-semibold text-slate-200">{row.controlsPct}%</span>
-                        <span className="text-[10px] text-slate-400 font-mono">
+                        <span className="text-xs text-slate-400 font-mono">
                           ({row.testedControls}/{row.totalControls})
                         </span>
                       </div>
@@ -625,7 +625,7 @@ export const FrameworkReadinessTable: React.FC<FrameworkReadinessTableProps> = (
                     >
                       <div className="flex items-center space-x-1.5 cursor-help">
                         <span className="font-mono font-semibold text-slate-200">{row.evidencePct}%</span>
-                        <span className="text-[10px] text-slate-400">valid</span>
+                        <span className="text-xs text-slate-400">valid</span>
                       </div>
                     </Tooltip>
                   </td>
@@ -669,7 +669,7 @@ export const FrameworkReadinessTable: React.FC<FrameworkReadinessTableProps> = (
                       benchmark="Upward trajectory verifies active remediation and positive audit evidence progression."
                       position="top"
                     >
-                      <div className={`h-6 px-2.5 inline-flex items-center justify-center space-x-1.5 font-mono text-[11px] font-semibold cursor-help rounded-md border whitespace-nowrap shrink-0 leading-none transition ${
+                      <div className={`h-6 px-2.5 inline-flex items-center justify-center space-x-1.5 font-mono text-xs font-semibold cursor-help rounded-md border whitespace-nowrap shrink-0 leading-none transition ${
                         row.trend === 'up'
                           ? theme === 'light' ? 'bg-emerald-50 text-emerald-800 border-emerald-300' : 'bg-emerald-950/60 text-emerald-300 border-emerald-500/30'
                           : row.trend === 'down'
@@ -740,7 +740,7 @@ export const FrameworkReadinessTable: React.FC<FrameworkReadinessTableProps> = (
             <strong className="font-mono text-amber-400 font-semibold">{totalFindings}</strong>
           </span>
         </div>
-        <div className="text-[11px] text-slate-400 font-mono">
+        <div className="text-xs text-slate-400 font-mono">
           Showing {sortedAndFilteredRows.length} of {frameworkRows.length} frameworks
         </div>
       </div>

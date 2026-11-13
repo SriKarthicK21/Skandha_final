@@ -53,7 +53,7 @@ export const TprmCommandCenter: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div className="flex items-center space-x-2 mb-2">
-              <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded border bg-sky-500/15 text-sky-400 border-sky-500/30">
+              <span className="text-xs uppercase font-bold tracking-wider px-2 py-0.5 rounded border bg-sky-500/15 text-sky-400 border-sky-500/30">
                 Continuous Assurance OS • 14-Factor Risk Engine
               </span>
               <span className="text-xs text-slate-400 font-mono">
@@ -95,9 +95,9 @@ export const TprmCommandCenter: React.FC = () => {
               isLight ? 'bg-white border-slate-200' : 'bg-slate-800/60 border-slate-700/60'
             }`}
           >
-            <span className="text-[10px] font-bold uppercase text-slate-400 block">Total Active Suppliers</span>
+            <span className="text-xs font-bold uppercase text-slate-400 block">Total Active Suppliers</span>
             <div className="text-xl font-black text-sky-500 mt-1">{vendors.length}</div>
-            <span className="text-[10px] text-slate-400">100% In Inventory</span>
+            <span className="text-xs text-slate-400">100% In Inventory</span>
           </div>
 
           <div
@@ -106,9 +106,9 @@ export const TprmCommandCenter: React.FC = () => {
               isLight ? 'bg-white border-slate-200' : 'bg-slate-800/60 border-slate-700/60'
             }`}
           >
-            <span className="text-[10px] font-bold uppercase text-slate-400 block">Tier-1 Critical Vendors</span>
+            <span className="text-xs font-bold uppercase text-slate-400 block">Tier-1 Critical Vendors</span>
             <div className="text-xl font-black text-rose-500 mt-1">{metrics.criticalTierVendorsCount}</div>
-            <span className="text-[10px] text-slate-400">Direct Core Banking</span>
+            <span className="text-xs text-slate-400">Direct Core Banking</span>
           </div>
 
           <div
@@ -117,9 +117,9 @@ export const TprmCommandCenter: React.FC = () => {
               isLight ? 'bg-white border-slate-200' : 'bg-slate-800/60 border-slate-700/60'
             }`}
           >
-            <span className="text-[10px] font-bold uppercase text-slate-400 block">Outside Risk Appetite</span>
+            <span className="text-xs font-bold uppercase text-slate-400 block">Outside Risk Appetite</span>
             <div className="text-xl font-black text-amber-500 mt-1">{metrics.vendorsOutsideAppetiteCount}</div>
-            <span className="text-[10px] text-slate-400">Threshold: Score &gt; 8</span>
+            <span className="text-xs text-slate-400">Threshold: Score &gt; 8</span>
           </div>
 
           <div
@@ -128,9 +128,9 @@ export const TprmCommandCenter: React.FC = () => {
               isLight ? 'bg-white border-slate-200' : 'bg-slate-800/60 border-slate-700/60'
             }`}
           >
-            <span className="text-[10px] font-bold uppercase text-slate-400 block">Open CAPA Findings</span>
+            <span className="text-xs font-bold uppercase text-slate-400 block">Open CAPA Findings</span>
             <div className="text-xl font-black text-indigo-400 mt-1">{metrics.openFindingsCount}</div>
-            <span className="text-[10px] text-slate-400">Retest Gate Enforced</span>
+            <span className="text-xs text-slate-400">Retest Gate Enforced</span>
           </div>
 
           <div
@@ -139,9 +139,9 @@ export const TprmCommandCenter: React.FC = () => {
               isLight ? 'bg-white border-slate-200' : 'bg-slate-800/60 border-slate-700/60'
             }`}
           >
-            <span className="text-[10px] font-bold uppercase text-slate-400 block">Renewals &le; 90 Days</span>
+            <span className="text-xs font-bold uppercase text-slate-400 block">Renewals &le; 90 Days</span>
             <div className="text-xl font-black text-emerald-500 mt-1">{metrics.activeContractsExpiringIn90Days}</div>
-            <span className="text-[10px] text-slate-400">DPA & SLA Audited</span>
+            <span className="text-xs text-slate-400">DPA & SLA Audited</span>
           </div>
 
           <div
@@ -150,9 +150,9 @@ export const TprmCommandCenter: React.FC = () => {
               isLight ? 'bg-white border-slate-200' : 'bg-slate-800/60 border-slate-700/60'
             }`}
           >
-            <span className="text-[10px] font-bold uppercase text-slate-400 block">Supply Chain Resilience</span>
+            <span className="text-xs font-bold uppercase text-slate-400 block">Supply Chain Resilience</span>
             <div className="text-xl font-black text-teal-400 mt-1">{concentrationSummary.overallSupplyChainResilienceIndex}%</div>
-            <span className="text-[10px] text-slate-400">Concentration Index</span>
+            <span className="text-xs text-slate-400">Concentration Index</span>
           </div>
         </div>
       </div>
@@ -172,7 +172,7 @@ export const TprmCommandCenter: React.FC = () => {
                 14-Factor Vendor Risk Posture Ledger
               </h3>
             </div>
-            <span className="text-[11px] font-mono text-slate-400">
+            <span className="text-xs font-mono text-slate-400">
               Avg Control Mitigating Effectiveness: <strong className="text-emerald-400">{metrics.averageControlEffectiveness}%</strong>
             </span>
           </div>
@@ -180,7 +180,7 @@ export const TprmCommandCenter: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead
-                className={`text-[11px] uppercase font-bold border-b ${
+                className={`text-xs uppercase font-bold border-b ${
                   isLight ? 'bg-slate-50 text-slate-500 border-slate-200' : 'bg-slate-800 text-slate-400 border-slate-700'
                 }`}
               >
@@ -206,11 +206,11 @@ export const TprmCommandCenter: React.FC = () => {
                   >
                     <td className="p-3">
                       <div className="font-bold text-slate-900 dark:text-white">{v.profile.legalName}</div>
-                      <span className="text-[10px] text-slate-400 font-mono">{v.profile.industryCategory} • {v.vendorCode}</span>
+                      <span className="text-xs text-slate-400 font-mono">{v.profile.industryCategory} • {v.vendorCode}</span>
                     </td>
                     <td className="p-3">
                       <span
-                        className={`text-[10px] px-2 py-0.5 rounded font-bold border ${
+                        className={`text-xs px-2 py-0.5 rounded font-bold border ${
                           v.relationship.criticalityTier === 'TIER_1_STRATEGIC_CRITICAL'
                             ? 'bg-rose-500/15 text-rose-400 border-rose-500/30'
                             : 'bg-sky-500/15 text-sky-400 border-sky-500/30'
@@ -238,12 +238,12 @@ export const TprmCommandCenter: React.FC = () => {
                     </td>
                     <td className="p-3">
                       {v.latestRiskSnapshot.isOutsideAppetite ? (
-                        <span className="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30 font-bold flex items-center space-x-1 w-max">
+                        <span className="text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30 font-bold flex items-center space-x-1 w-max">
                           <AlertTriangle className="w-3 h-3" />
                           <span>Outside Appetite</span>
                         </span>
                       ) : (
-                        <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-bold flex items-center space-x-1 w-max">
+                        <span className="text-xs px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-bold flex items-center space-x-1 w-max">
                           <ShieldCheck className="w-3 h-3" />
                           <span>Within Appetite</span>
                         </span>
@@ -276,7 +276,7 @@ export const TprmCommandCenter: React.FC = () => {
             </div>
             <button
               onClick={() => setActiveTab('fourth_party')}
-              className="text-[11px] text-sky-400 hover:underline font-semibold"
+              className="text-xs text-sky-400 hover:underline font-semibold"
             >
               View Graph
             </button>
@@ -316,7 +316,7 @@ export const TprmCommandCenter: React.FC = () => {
               <AlertTriangle className="w-3.5 h-3.5" />
               <span>Concentration Notice (MAS TRM Sec 12)</span>
             </div>
-            <p className="text-[11px] text-slate-300 leading-relaxed">
+            <p className="text-xs text-slate-300 leading-relaxed">
               6 out of {vendors.length} vendors depend downstream on AWS EMEA/US. Secondary failover plan validated in DR Runbook BCP-2026-01.
             </p>
           </div>

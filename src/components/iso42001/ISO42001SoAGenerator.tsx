@@ -467,13 +467,13 @@ Audit Status: Stage 1 Certification Ready`;
   const getRelationshipBadge = (type: string) => {
     switch (type) {
       case 'EXACT_EQUIVALENT':
-        return <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Exact ISO 27001 Eq</span>;
+        return <span className="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Exact ISO 27001 Eq</span>;
       case 'SUPERSET':
-        return <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30">AI Superset</span>;
+        return <span className="px-2 py-0.5 rounded text-xs font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30">AI Superset</span>;
       case 'SUBSET':
-        return <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30">Specialized Subset</span>;
+        return <span className="px-2 py-0.5 rounded text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30">Specialized Subset</span>;
       default:
-        return <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-700 text-slate-300 border border-slate-600">Harmonized Overlap</span>;
+        return <span className="px-2 py-0.5 rounded text-xs font-semibold bg-slate-700 text-slate-300 border border-slate-600">Harmonized Overlap</span>;
     }
   };
 
@@ -632,39 +632,39 @@ Audit Status: Stage 1 Certification Ready`;
       {/* Metrics & Crosswalk Synergy Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         <div className="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
-          <div className="text-[10px] text-slate-400 uppercase font-semibold">Total Annex A Controls</div>
+          <div className="text-xs text-slate-400 uppercase font-semibold">Total Annex A Controls</div>
           <div className="text-xl font-bold text-white mt-1">{totalCount}</div>
-          <div className="text-[10px] text-purple-400 mt-0.5">Domains A.2 to A.10</div>
+          <div className="text-xs text-purple-400 mt-0.5">Domains A.2 to A.10</div>
         </div>
 
         <div className="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
-          <div className="text-[10px] text-slate-400 uppercase font-semibold">Applicable Controls</div>
+          <div className="text-xs text-slate-400 uppercase font-semibold">Applicable Controls</div>
           <div className="text-xl font-bold text-emerald-400 mt-1">{applicableCount} <span className="text-xs font-normal text-slate-400">({applicabilityRate}%)</span></div>
-          <div className="text-[10px] text-emerald-400/80 mt-0.5">In-Scope for AIMS</div>
+          <div className="text-xs text-emerald-400/80 mt-0.5">In-Scope for AIMS</div>
         </div>
 
         <div className="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
-          <div className="text-[10px] text-slate-400 uppercase font-semibold">Excluded Controls</div>
+          <div className="text-xs text-slate-400 uppercase font-semibold">Excluded Controls</div>
           <div className="text-xl font-bold text-amber-400 mt-1">{excludedCount}</div>
-          <div className="text-[10px] text-slate-400 mt-0.5">With Documented Rationale</div>
+          <div className="text-xs text-slate-400 mt-0.5">With Documented Rationale</div>
         </div>
 
         <div className="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
-          <div className="text-[10px] text-slate-400 uppercase font-semibold">Implemented & Audited</div>
+          <div className="text-xs text-slate-400 uppercase font-semibold">Implemented & Audited</div>
           <div className="text-xl font-bold text-sky-400 mt-1">{implementedCount}</div>
-          <div className="text-[10px] text-sky-400/80 mt-0.5">{implementationRate}% of Applicable</div>
+          <div className="text-xs text-sky-400/80 mt-0.5">{implementationRate}% of Applicable</div>
         </div>
 
         <div className="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
-          <div className="text-[10px] text-slate-400 uppercase font-semibold">In Progress</div>
+          <div className="text-xs text-slate-400 uppercase font-semibold">In Progress</div>
           <div className="text-xl font-bold text-purple-300 mt-1">{inProgressCount}</div>
-          <div className="text-[10px] text-slate-400 mt-0.5">Active Sprint Milestones</div>
+          <div className="text-xs text-slate-400 mt-0.5">Active Sprint Milestones</div>
         </div>
 
         <div className="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
-          <div className="text-[10px] text-slate-400 uppercase font-semibold">ISO 27001 Reuse Synergy</div>
+          <div className="text-xs text-slate-400 uppercase font-semibold">ISO 27001 Reuse Synergy</div>
           <div className="text-xl font-bold text-indigo-400 mt-1">{ismsSynergyPercentage}%</div>
-          <div className="text-[10px] text-emerald-400 mt-0.5">Shared ISMS Evidence</div>
+          <div className="text-xs text-emerald-400 mt-0.5">Shared ISMS Evidence</div>
         </div>
       </div>
 
@@ -676,7 +676,7 @@ Audit Status: Stage 1 Certification Ready`;
           </div>
           <div>
             <span className="text-xs font-bold text-white block">Automatic ISO/IEC 27001:2022 Crosswalk Harmonization</span>
-            <span className="text-[11px] text-slate-400">
+            <span className="text-xs text-slate-400">
               {ismsSynergyControls} of 38 ISO 42001 controls directly reuse ISO 27001 policies, supplier reviews, and access matrices.
             </span>
           </div>
@@ -782,7 +782,7 @@ Audit Status: Stage 1 Certification Ready`;
       <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs text-slate-300">
-            <thead className="bg-slate-800/80 text-[11px] text-slate-400 uppercase tracking-wider border-b border-slate-800">
+            <thead className="bg-slate-800/80 text-xs text-slate-400 uppercase tracking-wider border-b border-slate-800">
               <tr>
                 <th className="p-3.5 w-24">ISO 42001</th>
                 <th className="p-3.5 w-64">Control Title & Requirement</th>
@@ -806,10 +806,10 @@ Audit Status: Stage 1 Certification Ready`;
                       <span className="font-mono font-bold text-purple-300 text-xs">
                         {ctrl.controlCode}
                       </span>
-                      <div className="text-[10px] text-slate-400 font-medium mt-0.5">
+                      <div className="text-xs text-slate-400 font-medium mt-0.5">
                         {ctrl.domainTitle}
                       </div>
-                      <span className="inline-block mt-1 text-[9px] px-1.5 py-0.2 rounded bg-slate-800 text-slate-400 border border-slate-700">
+                      <span className="inline-block mt-1 text-xs px-1.5 py-0.2 rounded bg-slate-800 text-slate-400 border border-slate-700">
                         Maturity L{ctrl.maturityLevel}
                       </span>
                     </td>
@@ -822,10 +822,10 @@ Audit Status: Stage 1 Certification Ready`;
                       >
                         <span>{ctrl.title}</span>
                       </button>
-                      <p className="text-[11px] text-slate-400 line-clamp-2 mt-1 leading-relaxed">
+                      <p className="text-xs text-slate-400 line-clamp-2 mt-1 leading-relaxed">
                         {ctrl.description}
                       </p>
-                      <div className="text-[10px] text-slate-400 mt-1">
+                      <div className="text-xs text-slate-400 mt-1">
                         Dept: <span className="text-slate-300">{ctrl.responsibleDepartment}</span>
                       </div>
                     </td>
@@ -859,7 +859,7 @@ Audit Status: Stage 1 Certification Ready`;
                           <option value="Planned">Planned</option>
                         </select>
                       ) : (
-                        <span className="px-2 py-1 rounded text-[11px] font-mono bg-slate-800 text-slate-400 border border-slate-700 block text-center">
+                        <span className="px-2 py-1 rounded text-xs font-mono bg-slate-800 text-slate-400 border border-slate-700 block text-center">
                           Not Applicable
                         </span>
                       )}
@@ -870,7 +870,7 @@ Audit Status: Stage 1 Certification Ready`;
                       {isEditing ? (
                         <div className="space-y-2">
                           <div>
-                            <span className="text-[10px] text-slate-400 font-semibold">
+                            <span className="text-xs text-slate-400 font-semibold">
                               {ctrl.applicable ? 'Inclusion Justification:' : 'Exclusion Justification:'}
                             </span>
                             <textarea
@@ -883,13 +883,13 @@ Audit Status: Stage 1 Certification Ready`;
                           <div className="flex items-center space-x-2">
                             <button
                               onClick={() => handleSaveEdit(ctrl.controlCode)}
-                              className="px-2.5 py-1 rounded bg-purple-600 hover:bg-purple-500 text-white text-[11px] font-medium"
+                              className="px-2.5 py-1 rounded bg-purple-600 hover:bg-purple-500 text-white text-xs font-medium"
                             >
                               Save
                             </button>
                             <button
                               onClick={() => setEditingControlCode(null)}
-                              className="px-2.5 py-1 rounded bg-slate-800 text-slate-300 text-[11px]"
+                              className="px-2.5 py-1 rounded bg-slate-800 text-slate-300 text-xs"
                             >
                               Cancel
                             </button>
@@ -897,11 +897,11 @@ Audit Status: Stage 1 Certification Ready`;
                         </div>
                       ) : (
                         <div className="group relative">
-                          <p className="text-[11px] text-slate-300 leading-relaxed">
+                          <p className="text-xs text-slate-300 leading-relaxed">
                             {ctrl.applicable ? ctrl.inclusionJustification : (ctrl.exclusionJustification || 'Excluded from scope.')}
                           </p>
                           {ctrl.euAiActCrosswalk && (
-                            <div className="text-[10px] text-indigo-300 mt-1 flex items-center space-x-1">
+                            <div className="text-xs text-indigo-300 mt-1 flex items-center space-x-1">
                               <span className="font-semibold text-slate-400">EU AI Act:</span>
                               <span>{ctrl.euAiActCrosswalk}</span>
                             </div>
@@ -924,12 +924,12 @@ Audit Status: Stage 1 Certification Ready`;
                       
                       <div className="flex items-center space-x-2">
                         {getRelationshipBadge(ctrl.iso27001Crosswalk.relationshipType)}
-                        <span className="text-[10px] text-emerald-400 font-mono font-bold">
+                        <span className="text-xs text-emerald-400 font-mono font-bold">
                           {ctrl.iso27001Crosswalk.confidenceScore}% Match
                         </span>
                       </div>
                       
-                      <p className="text-[10px] text-slate-400 leading-normal line-clamp-2">
+                      <p className="text-xs text-slate-400 leading-normal line-clamp-2">
                         {ctrl.iso27001Crosswalk.auditGuidance}
                       </p>
                     </td>
@@ -979,7 +979,7 @@ Audit Status: Stage 1 Certification Ready`;
                     <span className="text-xs text-slate-400 font-medium">
                       {inspectingControl.domainTitle}
                     </span>
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                    <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                       inspectingControl.applicable ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'
                     }`}>
                       {inspectingControl.applicable ? 'INCLUDED' : 'EXCLUDED'}
@@ -1004,12 +1004,12 @@ Audit Status: Stage 1 Certification Ready`;
               {/* Requirement & Guidance */}
               <div className="space-y-3">
                 <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
-                  <span className="text-[10px] text-purple-400 uppercase font-semibold">ISO/IEC 42001:2023 Requirement:</span>
+                  <span className="text-xs text-purple-400 uppercase font-semibold">ISO/IEC 42001:2023 Requirement:</span>
                   <p className="text-slate-200 text-xs leading-relaxed">{inspectingControl.description}</p>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-1">
-                  <span className="text-[10px] text-slate-400 uppercase font-semibold">Standard Implementation Guidance:</span>
+                  <span className="text-xs text-slate-400 uppercase font-semibold">Standard Implementation Guidance:</span>
                   <p className="text-slate-300 text-xs leading-relaxed">{inspectingControl.standardGuidance}</p>
                 </div>
               </div>
@@ -1023,7 +1023,7 @@ Audit Status: Stage 1 Certification Ready`;
                   </div>
                   <div className="flex items-center space-x-2">
                     {getRelationshipBadge(inspectingControl.iso27001Crosswalk.relationshipType)}
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30">
+                    <span className="px-2 py-0.5 rounded text-xs font-mono bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30">
                       {inspectingControl.iso27001Crosswalk.confidenceScore}% Confidence Match
                     </span>
                   </div>
@@ -1035,19 +1035,19 @@ Audit Status: Stage 1 Certification Ready`;
                     <span>—</span>
                     <span>{inspectingControl.iso27001Crosswalk.controlTitle}</span>
                   </div>
-                  <p className="text-[11px] text-slate-300 leading-relaxed mt-1">
+                  <p className="text-xs text-slate-300 leading-relaxed mt-1">
                     {inspectingControl.iso27001Crosswalk.auditGuidance}
                   </p>
                 </div>
 
                 {/* Statutory Crosswalks */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                   <div className="p-2 rounded-lg bg-slate-900/60 border border-slate-800">
-                    <span className="text-[10px] text-slate-400 block font-semibold">EU AI Act (2024/1689):</span>
+                    <span className="text-xs text-slate-400 block font-semibold">EU AI Act (2024/1689):</span>
                     <span className="text-indigo-300 font-medium">{inspectingControl.euAiActCrosswalk || 'General AI Governance'}</span>
                   </div>
                   <div className="p-2 rounded-lg bg-slate-900/60 border border-slate-800">
-                    <span className="text-[10px] text-slate-400 block font-semibold">MAS FEAT Principles:</span>
+                    <span className="text-xs text-slate-400 block font-semibold">MAS FEAT Principles:</span>
                     <span className="text-emerald-300 font-medium">{inspectingControl.masFeatCrosswalk || 'Accountability & Robustness'}</span>
                   </div>
                 </div>
@@ -1055,7 +1055,7 @@ Audit Status: Stage 1 Certification Ready`;
 
               {/* Justification Statement */}
               <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
-                <span className="text-[10px] text-purple-400 uppercase font-semibold">
+                <span className="text-xs text-purple-400 uppercase font-semibold">
                   {inspectingControl.applicable ? 'Documented Inclusion Justification:' : 'Documented Exclusion Justification:'}
                 </span>
                 <p className="text-slate-200 text-xs leading-relaxed">
@@ -1071,7 +1071,7 @@ Audit Status: Stage 1 Certification Ready`;
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {inspectingControl.evidenceRequirements.map((ev, idx) => (
-                    <div key={idx} className="p-2 rounded-lg bg-slate-950/80 border border-slate-800 flex items-center space-x-2 text-slate-300 text-[11px]">
+                    <div key={idx} className="p-2 rounded-lg bg-slate-950/80 border border-slate-800 flex items-center space-x-2 text-slate-300 text-xs">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                       <span>{ev}</span>
                     </div>
@@ -1082,7 +1082,7 @@ Audit Status: Stage 1 Certification Ready`;
 
             {/* Modal Footer */}
             <div className="p-4 border-t border-slate-800 flex items-center justify-between bg-slate-900/90 shrink-0">
-              <span className="text-[11px] text-slate-400 font-mono">
+              <span className="text-xs text-slate-400 font-mono">
                 Responsible Dept: {inspectingControl.responsibleDepartment}
               </span>
               <button
@@ -1108,7 +1108,7 @@ Audit Status: Stage 1 Certification Ready`;
                 </div>
                 <div>
                   <div className="flex items-center space-x-2">
-                    <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                    <span className="px-2 py-0.5 rounded text-xs font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30">
                       FORMAL AIMS ARTIFACT
                     </span>
                     <span className="text-xs text-slate-400 font-mono">{soaVersion}</span>
@@ -1142,7 +1142,7 @@ Audit Status: Stage 1 Certification Ready`;
               <div className="p-5 rounded-xl bg-gradient-to-r from-purple-950/40 via-slate-900 to-slate-900 border border-purple-500/30 space-y-3">
                 <div className="flex justify-between items-start">
                   <div>
-                    <div className="text-[11px] text-purple-300 uppercase tracking-wider font-semibold">
+                    <div className="text-xs text-purple-300 uppercase tracking-wider font-semibold">
                       Management System Document Reference: AIMS-SOA-001
                     </div>
                     <div className="text-xl font-bold text-white mt-0.5">
@@ -1156,25 +1156,25 @@ Audit Status: Stage 1 Certification Ready`;
                     <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
                       STAGE 1 AUDIT READY
                     </span>
-                    <div className="text-[10px] text-slate-400 mt-1">Effective Date: {new Date().toISOString().split('T')[0]}</div>
+                    <div className="text-xs text-slate-400 mt-1">Effective Date: {new Date().toISOString().split('T')[0]}</div>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-purple-500/20">
                   <div>
-                    <span className="text-slate-400 text-[10px]">Applicable Annex A Controls:</span>
+                    <span className="text-slate-400 text-xs">Applicable Annex A Controls:</span>
                     <div className="text-sm font-bold text-white">{applicableCount} / {totalCount} ({applicabilityRate}%)</div>
                   </div>
                   <div>
-                    <span className="text-slate-400 text-[10px]">Excluded Controls:</span>
+                    <span className="text-slate-400 text-xs">Excluded Controls:</span>
                     <div className="text-sm font-bold text-amber-400">{excludedCount} (Documented)</div>
                   </div>
                   <div>
-                    <span className="text-slate-400 text-[10px]">Fully Implemented:</span>
+                    <span className="text-slate-400 text-xs">Fully Implemented:</span>
                     <div className="text-sm font-bold text-emerald-400">{implementedCount}</div>
                   </div>
                   <div>
-                    <span className="text-slate-400 text-[10px]">ISO 27001 Crosswalks:</span>
+                    <span className="text-slate-400 text-xs">ISO 27001 Crosswalks:</span>
                     <div className="text-sm font-bold text-purple-300">100% Harmonized</div>
                   </div>
                 </div>
@@ -1184,11 +1184,11 @@ Audit Status: Stage 1 Certification Ready`;
               <div className="space-y-3">
                 <div className="font-semibold text-white text-xs uppercase tracking-wider flex items-center justify-between">
                   <span>Annex A Controls Master Ledger & Crosswalk Citations</span>
-                  <span className="text-slate-400 text-[11px] font-normal">{controls.length} controls registered</span>
+                  <span className="text-slate-400 text-xs font-normal">{controls.length} controls registered</span>
                 </div>
 
                 <div className="border border-slate-800 rounded-xl overflow-hidden">
-                  <table className="w-full text-left text-[11px]">
+                  <table className="w-full text-left text-xs">
                     <thead className="bg-slate-800 text-slate-400">
                       <tr>
                         <th className="p-2.5">Code</th>
@@ -1205,7 +1205,7 @@ Audit Status: Stage 1 Certification Ready`;
                           <td className="p-2.5 font-mono font-bold text-purple-300">{c.controlCode}</td>
                           <td className="p-2.5 text-white font-medium">{c.title}</td>
                           <td className="p-2.5">
-                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                            <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                               c.applicable ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'
                             }`}>
                               {c.applicable ? 'Applicable' : 'Excluded'}
@@ -1232,27 +1232,27 @@ Audit Status: Stage 1 Certification Ready`;
                   </div>
                   <button
                     onClick={handleRegenerateDigest}
-                    className="text-[10px] text-purple-400 hover:text-purple-300 flex items-center space-x-1"
+                    className="text-xs text-purple-400 hover:text-purple-300 flex items-center space-x-1"
                   >
                     <RefreshCw className="w-3 h-3" />
                     <span>Regenerate Seal</span>
                   </button>
                 </div>
 
-                <div className="p-2.5 rounded-lg bg-slate-950 font-mono text-[10px] text-purple-300 break-all border border-slate-800">
+                <div className="p-2.5 rounded-lg bg-slate-950 font-mono text-xs text-purple-300 break-all border border-slate-800">
                   {cryptoDigest}
                 </div>
 
                 <div className="grid grid-cols-2 gap-4 pt-2 border-t border-slate-700/60">
                   <div>
-                    <div className="text-[10px] text-slate-400">Authorized Lead AI Ethics & Compliance Officer:</div>
+                    <div className="text-xs text-slate-400">Authorized Lead AI Ethics & Compliance Officer:</div>
                     <div className="font-semibold text-white mt-0.5">Elena Rostova, PhD, CISO</div>
-                    <div className="text-[10px] text-slate-500">Date: {new Date().toISOString().split('T')[0]} (Digitally Sealed)</div>
+                    <div className="text-xs text-slate-500">Date: {new Date().toISOString().split('T')[0]} (Digitally Sealed)</div>
                   </div>
                   <div>
-                    <div className="text-[10px] text-slate-400">Designated ISO 42001 Lead Auditor:</div>
+                    <div className="text-xs text-slate-400">Designated ISO 42001 Lead Auditor:</div>
                     <div className="font-semibold text-white mt-0.5">David Vance, Lead ISO 42001 Auditor (IRCA)</div>
-                    <div className="text-[10px] text-slate-500">Certification Body: Bureau Veritas / BSI Assurance</div>
+                    <div className="text-xs text-slate-500">Certification Body: Bureau Veritas / BSI Assurance</div>
                   </div>
                 </div>
               </div>
@@ -1260,7 +1260,7 @@ Audit Status: Stage 1 Certification Ready`;
 
             {/* Modal Footer */}
             <div className="p-4 border-t border-slate-800 flex items-center justify-between bg-slate-900/90 shrink-0">
-              <span className="text-[11px] text-slate-400">
+              <span className="text-xs text-slate-400">
                 Authoritative ISO/IEC 42001:2023 Annex A Statement of Applicability
               </span>
               <div className="flex items-center space-x-2.5">

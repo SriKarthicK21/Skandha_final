@@ -423,7 +423,7 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
             </span>
             <h2 className="text-lg font-bold tracking-tight text-white flex items-center space-x-2">
               <span>Interactive Compliance Heatmap</span>
-              <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                 Multi-Dimensional Matrix
               </span>
             </h2>
@@ -530,12 +530,12 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
           theme === 'light' ? 'bg-white border-slate-200' : 'bg-slate-900 border-slate-800'
         }`}>
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold uppercase text-slate-400">Coverage Index</span>
+            <span className="text-xs font-bold uppercase text-slate-400">Coverage Index</span>
             <span className="w-2 h-2 rounded-full bg-indigo-500" />
           </div>
           <div className="mt-2">
             <span className="text-2xl font-black font-mono text-white">{metrics.averageScore}%</span>
-            <span className="text-[10px] text-slate-400 block mt-0.5">Average across scope</span>
+            <span className="text-xs text-slate-400 block mt-0.5">Average across scope</span>
           </div>
         </div>
 
@@ -551,17 +551,17 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
           }`}
         >
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold uppercase text-emerald-400 flex items-center space-x-1">
+            <span className="text-xs font-bold uppercase text-emerald-400 flex items-center space-x-1">
               <CheckCircle2 className="w-3 h-3" />
               <span>Compliant (Green)</span>
             </span>
-            <span className="text-[10px] font-mono text-emerald-400 font-bold">
+            <span className="text-xs font-mono text-emerald-400 font-bold">
               {metrics.totalNodes > 0 ? Math.round((metrics.compliantCount / metrics.totalNodes) * 100) : 0}%
             </span>
           </div>
           <div className="mt-2">
             <span className="text-2xl font-black font-mono text-emerald-400">{metrics.compliantCount}</span>
-            <span className="text-[10px] text-slate-400 block mt-0.5">Score &ge; 85% verified</span>
+            <span className="text-xs text-slate-400 block mt-0.5">Score &ge; 85% verified</span>
           </div>
         </div>
 
@@ -577,17 +577,17 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
           }`}
         >
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold uppercase text-amber-400 flex items-center space-x-1">
+            <span className="text-xs font-bold uppercase text-amber-400 flex items-center space-x-1">
               <Clock className="w-3 h-3" />
               <span>In Progress (Yellow)</span>
             </span>
-            <span className="text-[10px] font-mono text-amber-400 font-bold">
+            <span className="text-xs font-mono text-amber-400 font-bold">
               {metrics.totalNodes > 0 ? Math.round((metrics.inProgressCount / metrics.totalNodes) * 100) : 0}%
             </span>
           </div>
           <div className="mt-2">
             <span className="text-2xl font-black font-mono text-amber-400">{metrics.inProgressCount}</span>
-            <span className="text-[10px] text-slate-400 block mt-0.5">Score 50-84% underway</span>
+            <span className="text-xs text-slate-400 block mt-0.5">Score 50-84% underway</span>
           </div>
         </div>
 
@@ -603,7 +603,7 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
           }`}
         >
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold uppercase text-rose-400 flex items-center space-x-1">
+            <span className="text-xs font-bold uppercase text-rose-400 flex items-center space-x-1">
               <AlertTriangle className="w-3 h-3" />
               <span>Non-Compliant (Red)</span>
             </span>
@@ -611,7 +611,7 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
           </div>
           <div className="mt-2">
             <span className="text-2xl font-black font-mono text-rose-400">{metrics.nonCompliantCount}</span>
-            <span className="text-[10px] text-slate-400 block mt-0.5">Critical gaps (&lt;50%)</span>
+            <span className="text-xs text-slate-400 block mt-0.5">Critical gaps (&lt;50%)</span>
           </div>
         </div>
 
@@ -620,12 +620,12 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
           theme === 'light' ? 'bg-white border-slate-200' : 'bg-slate-900 border-slate-800'
         }`}>
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold uppercase text-rose-400">Critical Threats</span>
+            <span className="text-xs font-bold uppercase text-rose-400">Critical Threats</span>
             <AlertOctagon className="w-3.5 h-3.5 text-rose-500" />
           </div>
           <div className="mt-2">
             <span className="text-2xl font-black font-mono text-rose-400">{metrics.criticalRiskNodesCount}</span>
-            <span className="text-[10px] text-slate-400 block mt-0.5">High residual impact</span>
+            <span className="text-xs text-slate-400 block mt-0.5">High residual impact</span>
           </div>
         </div>
 
@@ -639,12 +639,12 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
           }`}
         >
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold uppercase text-indigo-400">Open CAPA Findings</span>
+            <span className="text-xs font-bold uppercase text-indigo-400">Open CAPA Findings</span>
             <ExternalLink className="w-3 h-3 text-indigo-400" />
           </div>
           <div className="mt-2">
             <span className="text-2xl font-black font-mono text-indigo-300">{metrics.totalOpenFindings}</span>
-            <span className="text-[10px] text-slate-400 block mt-0.5">Linked audit tickets</span>
+            <span className="text-xs text-slate-400 block mt-0.5">Linked audit tickets</span>
           </div>
         </div>
       </div>
@@ -695,7 +695,7 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
                 <span>Inherent Risk Visual Weighting</span>
               </span>
               <span
-                className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border ${
+                className={`text-xs font-mono font-bold px-2 py-0.5 rounded-full border ${
                   isInherentRiskWeighted
                     ? 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40'
                     : 'bg-slate-800 text-slate-400 border-slate-700'
@@ -704,7 +704,7 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
                 {isInherentRiskWeighted ? 'ACTIVE: 0.8x – 2.2x MULTIPLIERS' : 'OFF: RAW POSTURE SCORES'}
               </span>
             </div>
-            <p className="text-[11.5px] text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-400 mt-0.5">
               {isInherentRiskWeighted
                 ? 'Visual intensity dynamically adjusted: critical threat vectors (Annex A.8 Tech, Clause 6 Risk, Annex A.5 Org) intensify non-compliance with glowing crimson alert cues.'
                 : 'Standard unweighted scale: all ISO clauses and Annex A controls share identical visual saturation regardless of operational threat severity.'}
@@ -715,7 +715,7 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
         {/* Right: Quick Multiplier Chips & Config Button */}
         <div className="flex items-center space-x-2.5 shrink-0">
           {isInherentRiskWeighted && (
-            <div className="hidden lg:flex items-center space-x-1.5 text-[11px] font-mono bg-slate-900/90 px-3 py-1.5 rounded-lg border border-slate-800">
+            <div className="hidden lg:flex items-center space-x-1.5 text-xs font-mono bg-slate-900/90 px-3 py-1.5 rounded-lg border border-slate-800">
               <span className="text-rose-400 font-bold">A.8 Tech: 1.8x</span>
               <span className="text-slate-600">•</span>
               <span className="text-amber-400 font-bold">Cl.6 Risk: 1.5x</span>
@@ -826,7 +826,7 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
         {/* Right: Color Intensity Scale Legend & Actions */}
         <div className="flex flex-wrap items-center gap-3">
           {/* Dynamic Legend */}
-          <div className="flex items-center space-x-2 text-[11px] font-semibold bg-slate-950/80 px-3 py-1.5 rounded-lg border border-slate-800">
+          <div className="flex items-center space-x-2 text-xs font-semibold bg-slate-950/80 px-3 py-1.5 rounded-lg border border-slate-800">
             <span className="text-slate-400">Scale:</span>
             {isInherentRiskWeighted ? (
               <>
@@ -871,7 +871,7 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
           </div>
 
           {/* Assessment Trend Legend */}
-          <div className="flex items-center space-x-2 text-[11px] font-semibold bg-slate-950/80 px-3 py-1.5 rounded-lg border border-slate-800" title="Assessment Score Trend vs Prior Audit Cycle">
+          <div className="flex items-center space-x-2 text-xs font-semibold bg-slate-950/80 px-3 py-1.5 rounded-lg border border-slate-800" title="Assessment Score Trend vs Prior Audit Cycle">
             <span className="text-slate-400">Trend:</span>
             <span className="flex items-center space-x-1 text-emerald-400" title="Compliance score improved since last assessment">
               <ArrowUp className="w-3 h-3 stroke-[3]" />
@@ -912,7 +912,7 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
             <RotateCcw className={`w-3.5 h-3.5 ${hasActiveFilters ? 'text-white' : 'text-slate-400'}`} />
             <span>Clear Filters</span>
             {hasActiveFilters && (
-              <span className="ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-white/20 text-white">
+              <span className="ml-0.5 px-1.5 py-0.2 rounded-full text-xs font-bold bg-white/20 text-white">
                 Active
               </span>
             )}
@@ -944,7 +944,7 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
               <div>
                 <h3 className="text-sm font-bold text-white flex items-center space-x-2">
                   <span>Tri-Dimensional Risk Coverage Matrix</span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                  <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                     Departments × ISO Clauses × MAS Modules
                   </span>
                 </h3>
@@ -954,7 +954,7 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
               </div>
             </div>
             <div className="flex items-center space-x-2 text-xs">
-              <span className="text-[11px] text-slate-400 hidden md:inline">Click any cell to inspect controls or findings</span>
+              <span className="text-xs text-slate-400 hidden md:inline">Click any cell to inspect controls or findings</span>
             </div>
           </div>
 
@@ -963,7 +963,7 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
             <table className="w-full text-left border-collapse min-w-[1280px]">
               <thead>
                 {/* Super Header Row */}
-                <tr className="border-b border-slate-800 bg-slate-950 text-[10px] uppercase font-bold tracking-wider">
+                <tr className="border-b border-slate-800 bg-slate-950 text-xs uppercase font-bold tracking-wider">
                   <th className="p-2.5 sticky left-0 z-20 bg-slate-950 min-w-[190px] border-r border-slate-800 text-slate-400">
                     Department Entity
                   </th>
@@ -988,7 +988,7 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
                 </tr>
 
                 {/* Sub Header Row */}
-                <tr className="border-b border-slate-800 bg-slate-950/80 text-[11px] font-bold text-slate-300 uppercase tracking-wider">
+                <tr className="border-b border-slate-800 bg-slate-950/80 text-xs font-bold text-slate-300 uppercase tracking-wider">
                   <th className="p-3 sticky left-0 z-10 bg-slate-950 min-w-[190px] border-r border-slate-800">
                     Business Unit / Lead
                   </th>
@@ -1004,13 +1004,13 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
                             : ''
                         }`}
                       >
-                        <div className={`font-mono font-bold text-[10.5px] flex items-center justify-center space-x-0.5 transition-colors duration-150 ${
+                        <div className={`font-mono font-bold text-xs flex items-center justify-center space-x-0.5 transition-colors duration-150 ${
                           isColActive ? 'text-indigo-300 font-extrabold' : 'text-sky-300'
                         }`}>
                           <span>{col.code}</span>
                           {renderClauseTrendArrow(col.code, 'ISO_27001')}
                         </div>
-                        <div className={`text-[9.5px] truncate max-w-[88px] transition-colors duration-150 ${
+                        <div className={`text-xs truncate max-w-[88px] transition-colors duration-150 ${
                           isColActive ? 'text-indigo-200 font-semibold' : 'font-normal text-slate-400'
                         }`} title={col.title}>
                           {col.shortTitle}
@@ -1018,7 +1018,7 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
                         {isInherentRiskWeighted && (
                           <div className="mt-1 flex justify-center">
                             <span
-                              className={`text-[8.5px] font-mono font-bold px-1.5 py-0.2 rounded-sm border inline-flex items-center space-x-0.5 ${
+                              className={`text-xs font-mono font-bold px-1.5 py-0.2 rounded-sm border inline-flex items-center space-x-0.5 ${
                                 risk.inherentRiskLevel === 'CRITICAL'
                                   ? 'bg-rose-950/90 text-rose-300 border-rose-500/70'
                                   : risk.inherentRiskLevel === 'HIGH'
@@ -1048,13 +1048,13 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
                             : ''
                         }`}
                       >
-                        <div className={`font-mono font-bold text-[10.5px] flex items-center justify-center space-x-0.5 transition-colors duration-150 ${
+                        <div className={`font-mono font-bold text-xs flex items-center justify-center space-x-0.5 transition-colors duration-150 ${
                           isColActive ? 'text-rose-300 font-extrabold' : 'text-rose-300'
                         }`}>
                           <span>{col.code}</span>
                           {renderClauseTrendArrow(col.code, 'MAS_TRM')}
                         </div>
-                        <div className={`text-[9.5px] truncate max-w-[86px] transition-colors duration-150 ${
+                        <div className={`text-xs truncate max-w-[86px] transition-colors duration-150 ${
                           isColActive ? 'text-rose-200 font-semibold' : 'font-normal text-slate-400'
                         }`} title={col.title}>
                           {col.shortTitle}
@@ -1062,10 +1062,10 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
                       </th>
                     );
                   })}
-                  <th className="p-2 text-center font-mono text-[10.5px] text-white min-w-[85px] border-r border-slate-800/60">
+                  <th className="p-2 text-center font-mono text-xs text-white min-w-[85px] border-r border-slate-800/60">
                     {isInherentRiskWeighted ? 'Risk Wtd Avg' : 'Avg %'}
                   </th>
-                  <th className="p-2 text-center text-[10.5px] text-white min-w-[105px]">
+                  <th className="p-2 text-center text-xs text-white min-w-[105px]">
                     Risk Status
                   </th>
                 </tr>
@@ -1112,7 +1112,7 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
                             <span className={`font-bold block text-xs truncate transition-colors duration-150 ${
                               isRowActive ? 'text-indigo-300 font-extrabold' : 'text-slate-200'
                             }`}>{dept.name}</span>
-                            <span className="text-[10px] text-slate-400 block truncate">Head: {dept.head}</span>
+                            <span className="text-xs text-slate-400 block truncate">Head: {dept.head}</span>
                           </div>
                         </div>
                       </td>
@@ -1176,10 +1176,10 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
                                   {renderCellTrendArrow(cell, 'sm')}
                                 </div>
                               </div>
-                              <div className="w-full flex items-center justify-between text-[9px] opacity-85 font-mono">
+                              <div className="w-full flex items-center justify-between text-xs opacity-85 font-mono">
                                 <span>{cell.controlsImplemented}/{cell.controlsTotal}</span>
                                 {isInherentRiskWeighted ? (
-                                  <span className={`font-bold px-1 py-0.2 rounded-xs text-[8px] ${
+                                  <span className={`font-bold px-1 py-0.2 rounded-xs text-xs ${
                                     risk.inherentRiskWeight >= 1.4
                                       ? 'bg-rose-950/80 text-rose-300 border border-rose-700/60'
                                       : risk.inherentRiskWeight <= 0.95
@@ -1252,7 +1252,7 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
                                   {renderCellTrendArrow(cell, 'sm')}
                                 </div>
                               </div>
-                              <div className="w-full flex items-center justify-between text-[9px] opacity-80 font-mono">
+                              <div className="w-full flex items-center justify-between text-xs opacity-80 font-mono">
                                 <span>{cell.controlsImplemented}/{cell.controlsTotal}</span>
                                 {cell.openFindingsCount > 0 && (
                                   <span className="text-rose-400 font-bold">!{cell.openFindingsCount}</span>
@@ -1276,7 +1276,7 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
                           {renderDepartmentTrendArrow(dept.id)}
                         </span>
                         {isInherentRiskWeighted && deptScoreData.weightedAverage !== deptScoreData.rawAverage && (
-                          <span className="text-[8.5px] text-slate-400 block font-mono mt-0.5" title="Raw Unweighted Score">
+                          <span className="text-xs text-slate-400 block font-mono mt-0.5" title="Raw Unweighted Score">
                             Raw: {deptScoreData.rawAverage}%
                           </span>
                         )}
@@ -1284,7 +1284,7 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
 
                       {/* Risk Status Badge */}
                       <td className="p-2 text-center">
-                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border inline-flex items-center space-x-1 ${
+                        <span className={`px-2 py-0.5 rounded-full text-xs font-bold border inline-flex items-center space-x-1 ${
                           deptStatus === 'COMPLIANT'
                             ? 'bg-emerald-950/80 text-emerald-300 border-emerald-600'
                             : deptStatus === 'IN_PROGRESS'
@@ -1323,7 +1323,7 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
               <div>
                 <h3 className="text-sm font-bold text-white flex items-center space-x-2">
                   <span>Departmental Privacy Risk Coverage × ISO/IEC 27701:2019 PIMS Extension</span>
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                  <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                     Lead Auditor Certified
                   </span>
                 </h3>
@@ -1346,7 +1346,7 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[900px]">
               <thead>
-                <tr className="border-b border-slate-800 bg-slate-950/80 text-[11px] font-bold text-slate-300 uppercase tracking-wider">
+                <tr className="border-b border-slate-800 bg-slate-950/80 text-xs font-bold text-slate-300 uppercase tracking-wider">
                   <th className="p-3 sticky left-0 z-10 bg-slate-950 min-w-[200px] border-r border-slate-800">
                     Business Unit / Department
                   </th>
@@ -1361,20 +1361,20 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
                             : ''
                         }`}
                       >
-                        <div className={`font-mono font-bold text-[11px] flex items-center justify-center space-x-0.5 transition-colors duration-150 ${
+                        <div className={`font-mono font-bold text-xs flex items-center justify-center space-x-0.5 transition-colors duration-150 ${
                           isColActive ? 'text-emerald-300 font-extrabold' : 'text-white'
                         }`}>
                           <span>{clause.clauseCode}</span>
                           {renderClauseTrendArrow(clause.clauseCode, 'ISO_27701')}
                         </div>
-                        <div className={`text-[10px] truncate max-w-[105px] transition-colors duration-150 ${
+                        <div className={`text-xs truncate max-w-[105px] transition-colors duration-150 ${
                           isColActive ? 'text-emerald-200 font-semibold' : 'font-normal text-slate-400'
                         }`} title={clause.title}>
                           {clause.shortTitle}
                         </div>
                         <div className="mt-1 flex justify-center space-x-1">
                           <span
-                            className={`text-[9px] font-mono px-1.5 py-0.5 rounded border inline-flex items-center ${
+                            className={`text-xs font-mono px-1.5 py-0.5 rounded border inline-flex items-center ${
                               clause.roleType === 'CONTROLLER'
                                 ? 'bg-indigo-950/70 text-indigo-300 border-indigo-500/40'
                                 : clause.roleType === 'PROCESSOR'
@@ -1384,14 +1384,14 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
                           >
                             {clause.roleType === 'CONTROLLER' ? 'Annex A' : clause.roleType === 'PROCESSOR' ? 'Annex B' : 'Core'}
                           </span>
-                          <span className="text-[9px] font-mono px-1 py-0.5 rounded bg-slate-800/60 text-slate-400 border border-slate-700/50">
+                          <span className="text-xs font-mono px-1 py-0.5 rounded bg-slate-800/60 text-slate-400 border border-slate-700/50">
                             {clause.totalControls}c
                           </span>
                         </div>
                       </th>
                     );
                   })}
-                  <th className="p-3 text-center font-mono text-[11px] text-emerald-300 min-w-[95px]">
+                  <th className="p-3 text-center font-mono text-xs text-emerald-300 min-w-[95px]">
                     Dept Avg
                   </th>
                 </tr>
@@ -1427,7 +1427,7 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
                             <span className={`font-bold block text-xs transition-colors duration-150 ${
                               isRowActive ? 'text-emerald-300 font-extrabold' : 'text-slate-200'
                             }`}>{dept.name}</span>
-                            <span className="text-[10px] text-slate-400">Head: {dept.head}</span>
+                            <span className="text-xs text-slate-400">Head: {dept.head}</span>
                           </div>
                         </div>
                       </td>
@@ -1487,12 +1487,12 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
                                 </div>
                               </div>
 
-                              <div className="w-full flex items-center justify-between text-[10px] opacity-85">
-                                <span className="font-mono text-[9px]">
+                              <div className="w-full flex items-center justify-between text-xs opacity-85">
+                                <span className="font-mono text-xs">
                                   {cell.controlsImplemented}/{cell.controlsTotal} ctrl
                                 </span>
                                 {cell.openFindingsCount > 0 && (
-                                  <span className="font-mono font-bold text-[9px] px-1 py-0.2 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                                  <span className="font-mono font-bold text-xs px-1 py-0.2 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">
                                     {cell.openFindingsCount} gap
                                   </span>
                                 )}
@@ -1543,7 +1543,7 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[900px]">
               <thead>
-                <tr className="border-b border-slate-800 bg-slate-950/80 text-[11px] font-bold text-slate-300 uppercase tracking-wider">
+                <tr className="border-b border-slate-800 bg-slate-950/80 text-xs font-bold text-slate-300 uppercase tracking-wider">
                   <th className="p-3 sticky left-0 z-10 bg-slate-950 min-w-[200px] border-r border-slate-800">
                     Business Unit / Department
                   </th>
@@ -1559,13 +1559,13 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
                             : ''
                         }`}
                       >
-                        <div className={`font-mono font-bold text-[11px] flex items-center justify-center space-x-0.5 transition-colors duration-150 ${
+                        <div className={`font-mono font-bold text-xs flex items-center justify-center space-x-0.5 transition-colors duration-150 ${
                           isColActive ? 'text-indigo-300 font-extrabold' : 'text-white'
                         }`}>
                           <span>{clause.clauseCode}</span>
                           {renderClauseTrendArrow(clause.clauseCode, 'ISO_27001')}
                         </div>
-                        <div className={`text-[10px] truncate max-w-[96px] transition-colors duration-150 ${
+                        <div className={`text-xs truncate max-w-[96px] transition-colors duration-150 ${
                           isColActive ? 'text-indigo-200 font-semibold' : 'font-normal text-slate-400'
                         }`} title={clause.title}>
                           {clause.shortTitle}
@@ -1573,7 +1573,7 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
                         {isInherentRiskWeighted && (
                           <div className="mt-1 flex justify-center">
                             <span
-                              className={`text-[9px] font-mono font-bold px-1.5 py-0.2 rounded-sm border inline-flex items-center space-x-0.5 ${
+                              className={`text-xs font-mono font-bold px-1.5 py-0.2 rounded-sm border inline-flex items-center space-x-0.5 ${
                                 risk.inherentRiskLevel === 'CRITICAL'
                                   ? 'bg-rose-950/90 text-rose-300 border-rose-500/70'
                                   : risk.inherentRiskLevel === 'HIGH'
@@ -1592,7 +1592,7 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
                       </th>
                     );
                   })}
-                  <th className="p-3 text-center font-mono text-[11px] text-indigo-300 min-w-[95px]">
+                  <th className="p-3 text-center font-mono text-xs text-indigo-300 min-w-[95px]">
                     {isInherentRiskWeighted ? 'Risk Wtd Avg' : 'Dept Avg'}
                   </th>
                 </tr>
@@ -1630,7 +1630,7 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
                             <span className={`font-bold block text-xs transition-colors duration-150 ${
                               isRowActive ? 'text-indigo-300 font-extrabold' : 'text-slate-200'
                             }`}>{dept.name}</span>
-                            <span className="text-[10px] text-slate-400">Head: {dept.head}</span>
+                            <span className="text-xs text-slate-400">Head: {dept.head}</span>
                           </div>
                         </div>
                       </td>
@@ -1698,12 +1698,12 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
                               </div>
 
                               {/* Bottom: Controls breakdown & Open Findings alert */}
-                              <div className="w-full flex items-center justify-between text-[10px] opacity-85">
-                                <span className="font-mono text-[9px]">
+                              <div className="w-full flex items-center justify-between text-xs opacity-85">
+                                <span className="font-mono text-xs">
                                   {cell.controlsImplemented}/{cell.controlsTotal} ctrl
                                 </span>
                                 {isInherentRiskWeighted ? (
-                                  <span className={`px-1 rounded font-mono font-bold text-[9px] ${
+                                  <span className={`px-1 rounded font-mono font-bold text-xs ${
                                     risk.inherentRiskWeight >= 1.4
                                       ? 'bg-rose-950 text-rose-300 border border-rose-800'
                                       : 'text-amber-300'
@@ -1712,7 +1712,7 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
                                   </span>
                                 ) : (
                                   cell.openFindingsCount > 0 && (
-                                    <span className="px-1 rounded bg-rose-950 text-rose-300 font-bold text-[9px] border border-rose-800">
+                                    <span className="px-1 rounded bg-rose-950 text-rose-300 font-bold text-xs border border-rose-800">
                                       {cell.openFindingsCount} NC
                                     </span>
                                   )
@@ -1736,7 +1736,7 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
                           {renderDepartmentTrendArrow(dept.id, 'ISO_27001')}
                         </span>
                         {isInherentRiskWeighted && deptScoreData.weightedAverage !== deptScoreData.rawAverage && (
-                          <span className="text-[9px] text-slate-400 block font-mono mt-0.5" title="Raw Unweighted Score">
+                          <span className="text-xs text-slate-400 block font-mono mt-0.5" title="Raw Unweighted Score">
                             Raw: {deptScoreData.rawAverage}%
                           </span>
                         )}
@@ -1771,7 +1771,7 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[1100px]">
               <thead>
-                <tr className="border-b border-slate-800 bg-slate-950/80 text-[11px] font-bold text-slate-300 uppercase tracking-wider">
+                <tr className="border-b border-slate-800 bg-slate-950/80 text-xs font-bold text-slate-300 uppercase tracking-wider">
                   <th className="p-3 sticky left-0 z-10 bg-slate-950 min-w-[200px] border-r border-slate-800">
                     Business Unit / Department
                   </th>
@@ -1786,13 +1786,13 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
                             : ''
                         }`}
                       >
-                        <div className={`font-mono font-bold text-[11px] flex items-center justify-center space-x-0.5 transition-colors duration-150 ${
+                        <div className={`font-mono font-bold text-xs flex items-center justify-center space-x-0.5 transition-colors duration-150 ${
                           isColActive ? 'text-rose-300 font-extrabold' : 'text-white'
                         }`}>
                           <span>{mod.domainNumber}</span>
                           {renderClauseTrendArrow(mod.domainNumber, 'MAS_TRM')}
                         </div>
-                        <div className={`text-[10px] truncate max-w-[92px] transition-colors duration-150 ${
+                        <div className={`text-xs truncate max-w-[92px] transition-colors duration-150 ${
                           isColActive ? 'text-rose-200 font-semibold' : 'font-normal text-slate-400'
                         }`} title={mod.title}>
                           {mod.shortTitle}
@@ -1800,7 +1800,7 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
                       </th>
                     );
                   })}
-                  <th className="p-3 text-center font-mono text-[11px] text-rose-300 min-w-[90px]">
+                  <th className="p-3 text-center font-mono text-xs text-rose-300 min-w-[90px]">
                     MAS Avg
                   </th>
                 </tr>
@@ -1836,7 +1836,7 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
                             <span className={`font-bold block text-xs transition-colors duration-150 ${
                               isRowActive ? 'text-rose-300 font-extrabold' : 'text-slate-200'
                             }`}>{dept.name}</span>
-                            <span className="text-[10px] text-slate-400">Head: {dept.head}</span>
+                            <span className="text-xs text-slate-400">Head: {dept.head}</span>
                           </div>
                         </div>
                       </td>
@@ -1896,12 +1896,12 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
                                 </div>
                               </div>
 
-                              <div className="w-full flex items-center justify-between text-[10px] opacity-85">
-                                <span className="font-mono text-[9px]">
+                              <div className="w-full flex items-center justify-between text-xs opacity-85">
+                                <span className="font-mono text-xs">
                                   {cell.controlsImplemented}/{cell.controlsTotal} req
                                 </span>
                                 {cell.openFindingsCount > 0 && (
-                                  <span className="px-1 rounded bg-rose-950 text-rose-300 font-bold text-[9px] border border-rose-800">
+                                  <span className="px-1 rounded bg-rose-950 text-rose-300 font-bold text-xs border border-rose-800">
                                     {cell.openFindingsCount} Gap
                                   </span>
                                 )}
@@ -1973,7 +1973,7 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                    <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                       item.status === 'COMPLIANT'
                         ? 'bg-emerald-950 text-emerald-300 border border-emerald-800'
                         : item.status === 'IN_PROGRESS'
@@ -1990,20 +1990,20 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
                   {/* Dual Crosswalk Mapping */}
                   <div className="grid grid-cols-2 gap-2 mt-3 p-2.5 rounded-lg bg-slate-950/60 border border-slate-800/80 text-xs">
                     <div>
-                      <span className="text-[10px] uppercase font-bold text-sky-400 block">ISO 27001 Ref</span>
+                      <span className="text-xs uppercase font-bold text-sky-400 block">ISO 27001 Ref</span>
                       <span className="font-bold text-white block mt-0.5">{item.isoClauseCode}</span>
-                      <span className="text-[11px] text-slate-400 truncate block">{item.isoClauseTitle}</span>
+                      <span className="text-xs text-slate-400 truncate block">{item.isoClauseTitle}</span>
                     </div>
                     <div className="border-l border-slate-800 pl-2">
-                      <span className="text-[10px] uppercase font-bold text-rose-400 block">MAS TRM Domain</span>
+                      <span className="text-xs uppercase font-bold text-rose-400 block">MAS TRM Domain</span>
                       <span className="font-bold text-white block mt-0.5">{item.masDomainNumber}</span>
-                      <span className="text-[11px] text-slate-400 truncate block">{item.masDomainTitle}</span>
+                      <span className="text-xs text-slate-400 truncate block">{item.masDomainTitle}</span>
                     </div>
                   </div>
                 </div>
 
                 <div className="space-y-1.5 pt-1 border-t border-slate-800/60">
-                  <div className="flex items-center justify-between text-[11px] text-slate-400">
+                  <div className="flex items-center justify-between text-xs text-slate-400">
                     <span>{item.harmonizedControlsCount} Shared Controls</span>
                     {item.jointGapsCount > 0 ? (
                       <span className="text-rose-400 font-bold flex items-center space-x-1">
@@ -2096,7 +2096,7 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
                       <div className={`w-3.5 h-3.5 rounded-full ${dept.avatarColor}`} />
                       <div>
                         <h4 className="font-bold text-sm text-white">{dept.name}</h4>
-                        <span className="text-[11px] text-slate-400">Officer: {dept.head}</span>
+                        <span className="text-xs text-slate-400">Officer: {dept.head}</span>
                       </div>
                     </div>
                     <div className="flex items-center space-x-1">
@@ -2112,7 +2112,7 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
                   {/* Framework Score Progress Bars */}
                   <div className="space-y-2 pt-1 text-xs">
                     <div>
-                      <div className="flex justify-between text-[11px] text-slate-400 mb-1">
+                      <div className="flex justify-between text-xs text-slate-400 mb-1">
                         <span>ISO 27001 Coverage:</span>
                         <span className="font-mono text-sky-400 font-bold flex items-center space-x-0.5">
                           <span>{isoAvg}%</span>
@@ -2130,7 +2130,7 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
                     </div>
 
                     <div>
-                      <div className="flex justify-between text-[11px] text-slate-400 mb-1">
+                      <div className="flex justify-between text-xs text-slate-400 mb-1">
                         <span>MAS TRM Compliance:</span>
                         <span className="font-mono text-rose-400 font-bold flex items-center space-x-0.5">
                           <span>{masAvg}%</span>
@@ -2149,7 +2149,7 @@ export const ComplianceHeatmapView: React.FC<ComplianceHeatmapViewProps> = ({
                   </div>
 
                   {/* Summary Footer Badges */}
-                  <div className="flex items-center justify-between text-[11px] pt-2 border-t border-slate-800/60 text-slate-400">
+                  <div className="flex items-center justify-between text-xs pt-2 border-t border-slate-800/60 text-slate-400">
                     <span className="flex items-center space-x-1">
                       <span>{dept.criticalSystemsCount} Critical Systems</span>
                     </span>

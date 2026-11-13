@@ -154,7 +154,7 @@ export const DepartmentReadinessSection: React.FC<DepartmentReadinessSectionProp
             <div>
               <h3 className="text-sm font-bold text-white tracking-tight flex items-center space-x-2">
                 <span>Department Readiness</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-bold">
+                <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-bold">
                   5 Business Units
                 </span>
               </h3>
@@ -203,7 +203,7 @@ export const DepartmentReadinessSection: React.FC<DepartmentReadinessSectionProp
                   <circle cx="38" cy="88" r="3.5" fill="#6366F1" />
                 </svg>
               </div>
-              <div className="flex items-center space-x-3 text-[10px] text-slate-400 mt-1">
+              <div className="flex items-center space-x-3 text-xs text-slate-400 mt-1">
                 <span className="flex items-center space-x-1">
                   <span className="w-2 h-2 rounded-full bg-indigo-500" />
                   <span>Readiness %</span>
@@ -255,7 +255,7 @@ export const DepartmentReadinessSection: React.FC<DepartmentReadinessSectionProp
                             {dept.name}
                           </span>
                         </div>
-                        <div className="flex items-center space-x-2 text-[10px] text-slate-400">
+                        <div className="flex items-center space-x-2 text-xs text-slate-400">
                           <span className="truncate">Lead: {dept.owner}</span>
                           <span>•</span>
                           <span className="font-mono text-slate-500">Target {dept.target}%</span>
@@ -313,12 +313,12 @@ export const DepartmentReadinessSection: React.FC<DepartmentReadinessSectionProp
           <div className="space-y-2 mt-3">
             {scopeCategories.map(sc => (
               <div key={sc.label} className="flex items-center justify-between text-xs">
-                <span className="text-slate-300 font-medium text-[11px] w-36 truncate">{sc.label}</span>
+                <span className="text-slate-300 font-medium text-xs w-36 truncate">{sc.label}</span>
                 <div className="flex items-center space-x-2 flex-1 max-w-[160px]">
                   <div className="flex-1 h-1.5 bg-slate-800 rounded-full overflow-hidden">
                     <div className={`h-full ${sc.color} rounded-full`} style={{ width: `${sc.pct}%` }} />
                   </div>
-                  <span className="font-mono text-slate-300 text-[11px] w-7 text-right">{sc.pct}%</span>
+                  <span className="font-mono text-slate-300 text-xs w-7 text-right">{sc.pct}%</span>
                 </div>
               </div>
             ))}
@@ -329,7 +329,7 @@ export const DepartmentReadinessSection: React.FC<DepartmentReadinessSectionProp
               <FileCheck2 className="w-4 h-4 text-emerald-400" />
               <div>
                 <span className="font-bold text-white text-xs block">Evidence Vault</span>
-                <span className="text-[10px] text-slate-400">1,284 Valid / 1,438 Total Hashes</span>
+                <span className="text-xs text-slate-400">1,284 Valid / 1,438 Total Hashes</span>
               </div>
             </div>
             <button

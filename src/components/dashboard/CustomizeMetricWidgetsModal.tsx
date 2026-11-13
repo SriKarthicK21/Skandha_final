@@ -172,7 +172,7 @@ export const CustomizeMetricWidgetsModal: React.FC<CustomizeMetricWidgetsModalPr
           isLight ? 'bg-slate-100/60 border-slate-200' : 'bg-slate-900/60 border-slate-800'
         }`}>
           <div className="flex items-center space-x-2">
-            <span className="font-bold uppercase text-[10px] tracking-wider text-slate-400">
+            <span className="font-bold uppercase text-xs tracking-wider text-slate-400">
               Quick Priority Focus:
             </span>
             <div className="flex flex-wrap items-center gap-1.5">
@@ -244,7 +244,7 @@ export const CustomizeMetricWidgetsModal: React.FC<CustomizeMetricWidgetsModalPr
                 <div className="min-w-0">
                   <div className="flex items-center space-x-2">
                     <span className="font-bold text-xs truncate">{widget.title}</span>
-                    <span className={`text-[10px] px-1.5 py-0.5 rounded border font-semibold ${
+                    <span className={`text-xs px-1.5 py-0.5 rounded border font-semibold ${
                       widget.priorityArea === 'Risk Status'
                         ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800/50'
                         : widget.priorityArea === 'Tasks Due'
@@ -254,7 +254,7 @@ export const CustomizeMetricWidgetsModal: React.FC<CustomizeMetricWidgetsModalPr
                       {widget.priorityArea}
                     </span>
                   </div>
-                  <p className={`text-[11px] truncate ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>
+                  <p className={`text-xs truncate ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>
                     {widget.description}
                   </p>
                 </div>
@@ -263,7 +263,7 @@ export const CustomizeMetricWidgetsModal: React.FC<CustomizeMetricWidgetsModalPr
               {/* Right: Controls (Move Up/Down, Size selector, Show/Hide) */}
               <div className="flex items-center space-x-2 shrink-0">
                 {/* Size Selector */}
-                <div className={`flex items-center p-0.5 rounded-lg border text-[10px] font-mono ${
+                <div className={`flex items-center p-0.5 rounded-lg border text-xs font-mono ${
                   isLight ? 'bg-slate-100 border-slate-200' : 'bg-slate-900 border-slate-700'
                 }`}>
                   <button

@@ -72,22 +72,21 @@ export const GlobalTaskActionBar: React.FC<GlobalTaskActionBarProps> = ({
   }, [evidence, currentTenant?.id]);
 
   const criticalCount = useMemo(() => {
-    const direct = tenantFindings.filter(
-      f => (f.severity === 'Major Non-Conformity' || f.severity === 'Minor Non-Conformity') && f.status !== 'Closed Verified'
-    ).length;
-    return direct > 0 ? direct : 2;
+    // Same definition as the sidebar badge: every audit finding not yet closed and verified.
+    const direct = tenantFindings.filter(f => f.status !== 'Closed Verified').length;
+    return direct; // real count only (no invented fallback)
   }, [tenantFindings]);
 
   const dueSoonCount = useMemo(() => {
     const direct = tenantTasks.filter(
       t => t.status !== 'Done' && (t.priority === 'High' || t.priority === 'Medium')
     ).length;
-    return direct > 0 ? direct : 2;
+    return direct; // real count only (no invented fallback)
   }, [tenantTasks]);
 
   const pendingApprovalCount = useMemo(() => {
     const direct = tenantEvidence.filter(e => e.status === 'Pending Review').length;
-    return direct > 0 ? direct : 1;
+    return direct; // real count only (no invented fallback)
   }, [tenantEvidence]);
 
   const totalActions = criticalCount + dueSoonCount + pendingApprovalCount;
@@ -111,14 +110,14 @@ export const GlobalTaskActionBar: React.FC<GlobalTaskActionBarProps> = ({
               <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-500" />
             </span>
             <span className="font-semibold text-xs truncate">
-              {totalActions} Actions Require Attention
+              {totalActions === 0 ? 'Nothing needs attention right now' : `${totalActions} things need attention`}
             </span>
-            <div className="hidden sm:flex items-center space-x-2 text-[11px]">
+            <div className="hidden sm:flex items-center space-x-2 text-xs">
               <span className="px-1.5 py-0.5 rounded bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-mono font-bold">
-                {criticalCount} Critical
+                {criticalCount} open audit problems
               </span>
               <span className="px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 font-mono font-bold">
-                {dueSoonCount} Due Soon
+                {dueSoonCount} tasks due
               </span>
             </div>
           </div>
@@ -127,7 +126,7 @@ export const GlobalTaskActionBar: React.FC<GlobalTaskActionBarProps> = ({
             <button
               type="button"
               onClick={() => handleNavigate('tasks')}
-              className="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-blue-600 hover:bg-blue-700 text-white transition-colors cursor-pointer"
+              className="px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white transition-colors cursor-pointer"
             >
               View Tasks
             </button>
@@ -167,10 +166,10 @@ export const GlobalTaskActionBar: React.FC<GlobalTaskActionBarProps> = ({
             </span>
             <div className="flex flex-col">
               <span className="text-xs font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-1.5">
-                <span>{totalActions} Actions Require Attention</span>
+                <span>{totalActions === 0 ? 'Nothing needs attention right now' : `${totalActions} things need attention`}</span>
               </span>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400 hidden sm:inline leading-none mt-0.5">
-                Continuous compliance priority triaged for today
+              <span className="text-xs text-slate-500 dark:text-slate-400 hidden sm:inline leading-none mt-0.5">
+                From your tasks, evidence and audit findings
               </span>
             </div>
           </div>
@@ -182,34 +181,34 @@ export const GlobalTaskActionBar: React.FC<GlobalTaskActionBarProps> = ({
             {/* Critical */}
             <div
               onClick={() => handleNavigate('findings_capa')}
-              className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold border cursor-pointer transition-colors bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800/60 text-rose-700 dark:text-rose-300 hover:bg-rose-100"
+              className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-md text-xs font-semibold border cursor-pointer transition-colors bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800/60 text-rose-700 dark:text-rose-300 hover:bg-rose-100"
               title="Click to view critical findings and non-conformities"
             >
               <span className="w-2 h-2 rounded-full bg-rose-600" />
               <span className="font-mono font-bold">{criticalCount}</span>
-              <span>Critical</span>
+              <span>open audit problems</span>
             </div>
 
             {/* Due Soon */}
             <div
               onClick={() => handleNavigate('tasks')}
-              className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold border cursor-pointer transition-colors bg-amber-50 dark:bg-amber-950/50 border-amber-200 dark:border-amber-800/60 text-amber-700 dark:text-amber-300 hover:bg-amber-100"
+              className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-md text-xs font-semibold border cursor-pointer transition-colors bg-amber-50 dark:bg-amber-950/50 border-amber-200 dark:border-amber-800/60 text-amber-700 dark:text-amber-300 hover:bg-amber-100"
               title="Click to view scheduled tasks due soon"
             >
               <span className="w-2 h-2 rounded-full bg-amber-500" />
               <span className="font-mono font-bold">{dueSoonCount}</span>
-              <span>Due Soon</span>
+              <span>tasks due</span>
             </div>
 
             {/* Pending Approval */}
             <div
               onClick={() => handleNavigate('evidence_centre')}
-              className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold border cursor-pointer transition-colors bg-blue-50 dark:bg-blue-950/50 border-blue-200 dark:border-blue-800/60 text-blue-700 dark:text-blue-300 hover:bg-blue-100"
+              className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-md text-xs font-semibold border cursor-pointer transition-colors bg-blue-50 dark:bg-blue-950/50 border-blue-200 dark:border-blue-800/60 text-blue-700 dark:text-blue-300 hover:bg-blue-100"
               title="Click to review pending evidence uploads"
             >
               <span className="w-2 h-2 rounded-full bg-blue-500" />
               <span className="font-mono font-bold">{pendingApprovalCount}</span>
-              <span>Pending Review</span>
+              <span>waiting for review</span>
             </div>
           </div>
         </div>

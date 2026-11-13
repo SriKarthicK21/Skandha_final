@@ -266,7 +266,7 @@ export const FindingsCAPAModule: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div className="flex items-center space-x-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400 px-2.5 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-800/80 flex items-center space-x-1.5 font-mono">
+              <span className="text-xs font-bold uppercase tracking-wider text-emerald-400 px-2.5 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-800/80 flex items-center space-x-1.5 font-mono">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>ISO/IEC 27001:2022 CLAUSE 10.2 & ISO 19011</span>
               </span>
@@ -306,7 +306,7 @@ export const FindingsCAPAModule: React.FC = () => {
             <span className="font-bold text-emerald-300">
               Regulatory Invariant Enforced: Strict Zero Self-Approval Mandate
             </span>
-            <p className="text-[11px] text-slate-400 leading-relaxed">
+            <p className="text-xs text-slate-400 leading-relaxed">
               Pursuant to ISO 19011:2018 §4(e) & ISO 27001 Clause 10.2, auditees and department action owners are strictly prevented from self-closing findings. A finding cannot transition to <strong>Closed Verified</strong> until an independent auditor logs an objective <strong>Test of Operating Effectiveness (TOE)</strong> with sampling methodology, observations, and verifiable digital signature seal.
             </p>
           </div>
@@ -316,27 +316,27 @@ export const FindingsCAPAModule: React.FC = () => {
       {/* KPI Metrics Summary Row */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-          <span className="text-[11px] text-slate-400 block font-medium">Total Findings</span>
+          <span className="text-xs text-slate-400 block font-medium">Total Findings</span>
           <div className="text-xl font-bold text-white font-mono">{metrics.total}</div>
-          <span className="text-[10px] text-slate-500">Across all audits</span>
+          <span className="text-xs text-slate-500">Across all audits</span>
         </div>
 
         <div className="p-3.5 rounded-xl bg-slate-900 border border-rose-500/20 space-y-1">
-          <span className="text-[11px] text-rose-400 block font-medium">Major Non-Conformities</span>
+          <span className="text-xs text-rose-400 block font-medium">Major Non-Conformities</span>
           <div className="text-xl font-bold text-rose-300 font-mono">{metrics.major}</div>
-          <span className="text-[10px] text-slate-500">High regulatory impact</span>
+          <span className="text-xs text-slate-500">High regulatory impact</span>
         </div>
 
         <div className="p-3.5 rounded-xl bg-slate-900 border border-amber-500/20 space-y-1">
-          <span className="text-[11px] text-amber-400 block font-medium">Minor NCs & OFIs</span>
+          <span className="text-xs text-amber-400 block font-medium">Minor NCs & OFIs</span>
           <div className="text-xl font-bold text-amber-300 font-mono">{metrics.minor}</div>
-          <span className="text-[10px] text-slate-500">Procedural omissions</span>
+          <span className="text-xs text-slate-500">Procedural omissions</span>
         </div>
 
         <div className="p-3.5 rounded-xl bg-slate-900 border border-sky-500/20 space-y-1">
-          <span className="text-[11px] text-sky-400 block font-medium">In Remediation</span>
+          <span className="text-xs text-sky-400 block font-medium">In Remediation</span>
           <div className="text-xl font-bold text-sky-300 font-mono">{metrics.inProgress}</div>
-          <span className="text-[10px] text-slate-500">RCA & CAPA committed</span>
+          <span className="text-xs text-slate-500">RCA & CAPA committed</span>
         </div>
 
         <button
@@ -351,22 +351,22 @@ export const FindingsCAPAModule: React.FC = () => {
           }`}
         >
           <div className="flex items-center justify-between">
-            <span className="text-[11px] text-amber-300 font-medium">Awaiting Audit Retest</span>
+            <span className="text-xs text-amber-300 font-medium">Awaiting Audit Retest</span>
             {metrics.verificationPending > 0 && (
               <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
             )}
           </div>
           <div className="text-xl font-bold text-amber-400 font-mono">{metrics.verificationPending}</div>
-          <span className="text-[10px] text-amber-300/70 font-semibold underline">Independent sign-off queue →</span>
+          <span className="text-xs text-amber-300/70 font-semibold underline">Independent sign-off queue →</span>
         </button>
 
         <div className="p-3.5 rounded-xl bg-slate-900 border border-emerald-500/30 space-y-1">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] text-emerald-400 font-medium">Closed & Attested</span>
+            <span className="text-xs text-emerald-400 font-medium">Closed & Attested</span>
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
           </div>
           <div className="text-xl font-bold text-emerald-300 font-mono">{metrics.closed}</div>
-          <span className="text-[10px] text-emerald-400 font-mono">{metrics.closureRate}% closure rate</span>
+          <span className="text-xs text-emerald-400 font-mono">{metrics.closureRate}% closure rate</span>
         </div>
       </div>
 
@@ -414,7 +414,7 @@ export const FindingsCAPAModule: React.FC = () => {
             <UserCheck className="w-3.5 h-3.5" />
             <span>Independent Audit Queue</span>
             {metrics.verificationPending > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold font-mono">
+              <span className="px-1.5 py-0.2 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold font-mono">
                 {metrics.verificationPending}
               </span>
             )}
@@ -460,7 +460,7 @@ export const FindingsCAPAModule: React.FC = () => {
 
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex items-center space-x-1.5">
-            <span className="text-slate-400 text-[11px] uppercase font-bold">Severity:</span>
+            <span className="text-slate-400 text-xs uppercase font-bold">Severity:</span>
             <select
               value={severityFilter}
               onChange={e => setSeverityFilter(e.target.value)}
@@ -475,7 +475,7 @@ export const FindingsCAPAModule: React.FC = () => {
           </div>
 
           <div className="flex items-center space-x-1.5">
-            <span className="text-slate-400 text-[11px] uppercase font-bold">Status:</span>
+            <span className="text-slate-400 text-xs uppercase font-bold">Status:</span>
             <select
               value={statusFilter}
               onChange={e => setStatusFilter(e.target.value)}
@@ -491,7 +491,7 @@ export const FindingsCAPAModule: React.FC = () => {
           </div>
 
           <div className="flex items-center space-x-1.5">
-            <span className="text-slate-400 text-[11px] uppercase font-bold">Dept:</span>
+            <span className="text-slate-400 text-xs uppercase font-bold">Dept:</span>
             <select
               value={departmentFilter}
               onChange={e => setDepartmentFilter(e.target.value)}
@@ -563,7 +563,7 @@ export const FindingsCAPAModule: React.FC = () => {
                 <div className="flex items-center justify-between border-b border-slate-800 pb-2.5">
                   <div>
                     <h3 className={`font-bold text-xs ${lane.accent}`}>{lane.title}</h3>
-                    <span className="text-[10px] text-slate-500">{lane.desc}</span>
+                    <span className="text-xs text-slate-500">{lane.desc}</span>
                   </div>
                   <span className="px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-slate-800 text-slate-300 border border-slate-700">
                     {laneFindings.length}
@@ -572,7 +572,7 @@ export const FindingsCAPAModule: React.FC = () => {
 
                 <div className="flex-1 space-y-2.5 overflow-y-auto">
                   {laneFindings.length === 0 ? (
-                    <div className="text-center py-12 text-slate-600 text-[11px] italic">
+                    <div className="text-center py-12 text-slate-600 text-xs italic">
                       No findings in this stage
                     </div>
                   ) : (
@@ -582,10 +582,10 @@ export const FindingsCAPAModule: React.FC = () => {
                         className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-700 transition space-y-2 shadow-sm group"
                       >
                         <div className="flex items-center justify-between">
-                          <span className="font-mono text-[11px] font-bold text-sky-400 bg-sky-950/80 px-2 py-0.5 rounded border border-sky-800/80">
+                          <span className="font-mono text-xs font-bold text-sky-400 bg-sky-950/80 px-2 py-0.5 rounded border border-sky-800/80">
                             {f.findingCode}
                           </span>
-                          <span className={`text-[9px] px-2 py-0.5 rounded-full font-bold border ${getSeverityBadge(f.severity)}`}>
+                          <span className={`text-xs px-2 py-0.5 rounded-full font-bold border ${getSeverityBadge(f.severity)}`}>
                             {f.severity === 'Major Non-Conformity' ? 'Major NC' : f.severity === 'Minor Non-Conformity' ? 'Minor NC' : 'Observation'}
                           </span>
                         </div>
@@ -594,21 +594,21 @@ export const FindingsCAPAModule: React.FC = () => {
                           {f.title}
                         </h4>
 
-                        <div className="text-[10px] text-slate-400 font-mono truncate">
+                        <div className="text-xs text-slate-400 font-mono truncate">
                           Ref: {f.clauseOrControl}
                         </div>
 
                         {/* 5-Whys summary if present */}
                         {f.rootCauseAnalysis.rootCauseStatement && (
-                          <div className="p-2 rounded-lg bg-slate-900/90 border border-slate-800/80 text-[10px] text-slate-300 space-y-0.5">
-                            <span className="text-amber-400 font-bold block uppercase text-[9px]">Root Cause:</span>
+                          <div className="p-2 rounded-lg bg-slate-900/90 border border-slate-800/80 text-xs text-slate-300 space-y-0.5">
+                            <span className="text-amber-400 font-bold block uppercase text-xs">Root Cause:</span>
                             <p className="line-clamp-2 italic text-slate-300 leading-tight">
                               "{f.rootCauseAnalysis.rootCauseStatement}"
                             </p>
                           </div>
                         )}
 
-                        <div className="flex items-center justify-between text-[10px] text-slate-400 pt-1 border-t border-slate-900">
+                        <div className="flex items-center justify-between text-xs text-slate-400 pt-1 border-t border-slate-900">
                           <span className="truncate max-w-[110px]">{f.capaPlan.owner}</span>
                           <span className="font-mono text-slate-400">{f.capaPlan.targetDate}</span>
                         </div>
@@ -617,7 +617,7 @@ export const FindingsCAPAModule: React.FC = () => {
                         <div className="pt-2 flex items-center justify-between gap-1.5 border-t border-slate-900">
                           <button
                             onClick={() => setWorkflowModalFinding(f)}
-                            className="flex-1 py-1 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-[10px] flex items-center justify-center space-x-1 transition cursor-pointer"
+                            className="flex-1 py-1 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs flex items-center justify-center space-x-1 transition cursor-pointer"
                           >
                             <Sparkles className="w-3 h-3 text-amber-400" />
                             <span>CAPA Workflow</span>
@@ -626,7 +626,7 @@ export const FindingsCAPAModule: React.FC = () => {
                           {f.status === 'Verification Pending' && (
                             <button
                               onClick={() => handleTriggerAuditValidation(f)}
-                              className="py-1 px-2.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-bold text-[10px] border border-amber-500/40 flex items-center space-x-1 cursor-pointer"
+                              className="py-1 px-2.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-bold text-xs border border-amber-500/40 flex items-center space-x-1 cursor-pointer"
                               title="Conduct Independent Audit Retest"
                             >
                               <UserCheck className="w-3 h-3" />
@@ -637,7 +637,7 @@ export const FindingsCAPAModule: React.FC = () => {
                           {f.status === 'Closed Verified' && (
                             <button
                               onClick={() => setCertificateFinding(f)}
-                              className="py-1 px-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-bold text-[10px] border border-emerald-500/40 cursor-pointer"
+                              className="py-1 px-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-bold text-xs border border-emerald-500/40 cursor-pointer"
                               title="View Verification Certificate"
                             >
                               <Award className="w-3 h-3" />
@@ -664,7 +664,7 @@ export const FindingsCAPAModule: React.FC = () => {
               <UserCheck className="w-4 h-4" />
               <span>Independent Auditor Inspection & Re-Test Queue (Clause 10.2)</span>
             </div>
-            <p className="text-slate-300 text-[11px] leading-relaxed">
+            <p className="text-slate-300 text-xs leading-relaxed">
               These findings have completed remediation and are awaiting an independent audit inspection. Department action owners cannot self-close these items. Click <strong>Conduct Independent Audit Retest</strong> to inspect objective evidence, run tests of operating effectiveness (TOE), and execute the formal sign-off.
             </p>
           </div>
@@ -691,7 +691,7 @@ export const FindingsCAPAModule: React.FC = () => {
                         <span className="font-mono text-xs font-bold text-sky-400 bg-sky-950 px-2.5 py-1 rounded-lg border border-sky-800">
                           {f.findingCode}
                         </span>
-                        <span className={`text-[10px] px-2.5 py-0.5 rounded-full font-bold border ${getSeverityBadge(f.severity)}`}>
+                        <span className={`text-xs px-2.5 py-0.5 rounded-full font-bold border ${getSeverityBadge(f.severity)}`}>
                           {f.severity}
                         </span>
                         <span className="text-xs text-slate-400">
@@ -722,20 +722,20 @@ export const FindingsCAPAModule: React.FC = () => {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                       <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-                        <span className="text-[10px] font-bold uppercase text-amber-400">5-Whys Root Cause:</span>
+                        <span className="text-xs font-bold uppercase text-amber-400">5-Whys Root Cause:</span>
                         <p className="text-slate-300 leading-relaxed italic">
                           "{f.rootCauseAnalysis.rootCauseStatement}"
                         </p>
                       </div>
                       <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-                        <span className="text-[10px] font-bold uppercase text-emerald-400">Implemented CAPA Plan:</span>
+                        <span className="text-xs font-bold uppercase text-emerald-400">Implemented CAPA Plan:</span>
                         <p className="text-slate-300 leading-relaxed">
                           {f.capaPlan.correctiveAction}
                         </p>
                       </div>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+                    <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between text-xs text-slate-400">
                       <span>
                         <strong>Implementation Notes:</strong> {f.implementationNotes || 'Remediation completed by team lead.'}
                       </span>
@@ -757,7 +757,7 @@ export const FindingsCAPAModule: React.FC = () => {
         <div className="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden shadow-lg">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="border-b border-slate-800 bg-slate-950/60 text-slate-400 text-[11px] uppercase tracking-wider">
+              <tr className="border-b border-slate-800 bg-slate-950/60 text-slate-400 text-xs uppercase tracking-wider">
                 <th className="py-3 px-4 text-center font-bold w-10">#</th>
                 <th className="py-3 px-4 text-left font-bold min-w-[200px]">Finding Code & Title</th>
                 <th className="py-3 px-4 text-left font-bold min-w-[140px]">Standard Clause</th>
@@ -816,7 +816,7 @@ export const FindingsCAPAModule: React.FC = () => {
 
                         <td className="py-3 px-4 text-center align-middle">
                           <div className="flex justify-center">
-                            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${getSeverityBadge(finding.severity)}`}>
+                            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border ${getSeverityBadge(finding.severity)}`}>
                               {finding.severity}
                             </span>
                           </div>
@@ -836,7 +836,7 @@ export const FindingsCAPAModule: React.FC = () => {
 
                         <td className="py-3 px-4 text-center align-middle">
                           <div className="flex justify-center">
-                            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${getStatusBadge(finding.status)}`}>
+                            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border ${getStatusBadge(finding.status)}`}>
                               {finding.status}
                             </span>
                           </div>
@@ -846,7 +846,7 @@ export const FindingsCAPAModule: React.FC = () => {
                           <div className="flex items-center justify-center space-x-1.5">
                             <button
                               onClick={() => setWorkflowModalFinding(finding)}
-                              className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-[11px] flex items-center space-x-1 transition cursor-pointer"
+                              className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs flex items-center space-x-1 transition cursor-pointer"
                               title="Open CAPA Workflow Console"
                             >
                               <Sparkles className="w-3.5 h-3.5 text-amber-400" />
@@ -892,13 +892,13 @@ export const FindingsCAPAModule: React.FC = () => {
                           <td colSpan={9} className="py-3 px-4">
                             <div className="space-y-3 pl-8">
                               <div>
-                                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Deficiency Description:</span>
+                                <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Deficiency Description:</span>
                                 <p className="text-xs text-slate-300 mt-0.5 leading-relaxed">{finding.description}</p>
                               </div>
 
                               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                                 <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-                                  <span className="font-bold text-amber-400 text-[10px] uppercase flex items-center space-x-1">
+                                  <span className="font-bold text-amber-400 text-xs uppercase flex items-center space-x-1">
                                     <Hash className="w-3 h-3" />
                                     <span>5-Whys Root Cause Analysis</span>
                                   </span>
@@ -907,7 +907,7 @@ export const FindingsCAPAModule: React.FC = () => {
                                   </p>
                                 </div>
                                 <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-                                  <span className="font-bold text-emerald-400 text-[10px] uppercase flex items-center space-x-1">
+                                  <span className="font-bold text-emerald-400 text-xs uppercase flex items-center space-x-1">
                                     <FileCheck2 className="w-3 h-3" />
                                     <span>Corrective & Preventive Action (CAPA)</span>
                                   </span>
@@ -918,15 +918,15 @@ export const FindingsCAPAModule: React.FC = () => {
                               </div>
 
                               {finding.independentAuditValidation && (
-                                <div className="p-3 rounded-xl bg-emerald-950/30 border border-emerald-500/40 text-[11px] space-y-1">
-                                  <span className="font-bold text-emerald-300 uppercase text-[10px] flex items-center space-x-1">
+                                <div className="p-3 rounded-xl bg-emerald-950/30 border border-emerald-500/40 text-xs space-y-1">
+                                  <span className="font-bold text-emerald-300 uppercase text-xs flex items-center space-x-1">
                                     <UserCheck className="w-3.5 h-3.5" />
                                     <span>Independent Audit Attestation Record:</span>
                                   </span>
                                   <p className="text-slate-300 italic">
                                     "{finding.independentAuditValidation.auditorObservations}"
                                   </p>
-                                  <div className="font-mono text-[10px] text-slate-400 flex items-center justify-between pt-1 border-t border-emerald-500/20">
+                                  <div className="font-mono text-xs text-slate-400 flex items-center justify-between pt-1 border-t border-emerald-500/20">
                                     <span>Auditor: {finding.independentAuditValidation.auditorName} ({finding.independentAuditValidation.auditorRole})</span>
                                     <span className="text-emerald-400">TOE: {finding.independentAuditValidation.testOfOperatingEffectiveness}</span>
                                     <span>Ref: {finding.independentAuditValidation.auditProgramRef}</span>
@@ -961,14 +961,14 @@ export const FindingsCAPAModule: React.FC = () => {
                   <span className="font-mono text-xs font-bold text-sky-400 bg-sky-950 px-2 py-0.5 rounded border border-sky-800">
                     {finding.findingCode}
                   </span>
-                  <span className={`text-[10px] px-2.5 py-0.5 rounded-full font-bold border ${getSeverityBadge(finding.severity)}`}>
+                  <span className={`text-xs px-2.5 py-0.5 rounded-full font-bold border ${getSeverityBadge(finding.severity)}`}>
                     {finding.severity}
                   </span>
                   <span className="text-xs text-slate-400">
                     Source: <strong className="text-slate-300">{finding.source}</strong>
                   </span>
                   {finding.isExternalLocked && (
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-amber-950/60 text-amber-300 border border-amber-800 flex items-center space-x-1">
+                    <span className="text-xs px-2 py-0.5 rounded bg-amber-950/60 text-amber-300 border border-amber-800 flex items-center space-x-1">
                       <Lock className="w-3 h-3" />
                       <span>External Auditor Locked</span>
                     </span>
@@ -1024,21 +1024,21 @@ export const FindingsCAPAModule: React.FC = () => {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 text-xs">
                 <div className="p-3 rounded-xl bg-slate-950 border border-slate-800/80 space-y-1">
-                  <span className="font-bold text-amber-400 text-[10px] uppercase">5-Whys Root Cause Analysis</span>
+                  <span className="font-bold text-amber-400 text-xs uppercase">5-Whys Root Cause Analysis</span>
                   <p className="text-slate-300 leading-relaxed">
                     {finding.rootCauseAnalysis.rootCauseStatement || 'Root cause analysis pending.'}
                   </p>
                 </div>
 
                 <div className="p-3 rounded-xl bg-slate-950 border border-slate-800/80 space-y-1">
-                  <span className="font-bold text-emerald-400 text-[10px] uppercase">Corrective & Preventive Action (CAPA)</span>
+                  <span className="font-bold text-emerald-400 text-xs uppercase">Corrective & Preventive Action (CAPA)</span>
                   <p className="text-slate-300 leading-relaxed">
                     {finding.capaPlan.correctiveAction || 'Remediation plan in progress.'}
                   </p>
                 </div>
               </div>
 
-              <div className="pt-2 flex items-center justify-between text-[11px] text-slate-400 border-t border-slate-800">
+              <div className="pt-2 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800">
                 <span>Assignee: <strong className="text-white">{finding.capaPlan.owner}</strong></span>
                 <span>Target Closure Date: <strong className="text-white">{finding.capaPlan.targetDate}</strong></span>
               </div>

@@ -2,29 +2,21 @@
 // SKANDA ZERO TRUST NETWORK ACCESS: CONNECTOR & GATEWAY MANAGEMENT
 // Path: server/services/ztna/ZtnaConnectorService.ts
 //
-// Manages lightweight outbound-only connector agents, mTLS certificates,
-// heartbeat tracking, and connector group high availability.
+// Connector enrollment issues a one-time token (only its SHA-256 hash is stored)
+// and the connector stays PENDING_ENROLLMENT until it reports a heartbeat. No
+// fabricated certificate, IP or utilisation values (ZTNA-010).
+// NOTE: the hardened connector agent itself, mTLS issuance and heartbeat
+// authentication are not implemented in this repository (see production-readiness).
 // ============================================================================
 
 import crypto from 'crypto';
 import { ztnaRepository } from '../../repositories/ZtnaRepository.js';
 import { ZtnaConnector } from '../../../src/types/ztnaTypes.js';
 import { enterpriseAuditService } from '../EnterpriseAuditService.js';
+import { ZtnaActor } from './ZtnaErrors.js';
+import { reqString, reqEnum, optString } from './ZtnaValidation.js';
 
-export interface ConnectorEnrollmentRequest {
-  name: string;
-  deploymentLocation: string;
-  hostPlatform: 'LINUX_CONTAINER' | 'KUBERNETES_DAEMONSET' | 'WINDOWS_SERVER';
-  outboundIpAddress: string;
-}
-
-export interface ConnectorHeartbeatPayload {
-  connectorId: string;
-  activeWorkloadCount: number;
-  cpuUtilizationPercent: number;
-  memoryUtilizationPercent: number;
-  p95LatencyMs: number;
-}
+const PLATFORMS = ['LINUX_CONTAINER', 'KUBERNETES_DAEMONSET', 'WINDOWS_SERVER'] as const;
 
 export class ZtnaConnectorService {
   private static instance: ZtnaConnectorService;
@@ -42,73 +34,39 @@ export class ZtnaConnectorService {
     return ztnaRepository.getConnectors(tenantId);
   }
 
-  public enrollConnector(tenantId: string, req: ConnectorEnrollmentRequest, actorEmail: string): {
-    connector: ZtnaConnector;
-    enrollmentToken: string;
-    mtlsCertConfig: {
-      clientCertThumbprint: string;
-      validUntil: string;
-    };
-  } {
-    const thumbprint = crypto.randomBytes(20).toString('hex').toUpperCase();
-    const certExpiresAt = new Date(Date.now() + 365 * 86400000).toISOString();
-    const token = `skanda-ztna-token-${crypto.randomBytes(24).toString('base64url')}`;
-
-    const connector = ztnaRepository.createConnector(tenantId, {
-      name: req.name,
-      deploymentLocation: req.deploymentLocation,
-      hostPlatform: req.hostPlatform,
-      outboundIpAddress: req.outboundIpAddress,
-      isMutualTlsActive: true,
-      certificateThumbprint: thumbprint,
-      certificateExpiresAt: certExpiresAt,
-      status: 'ONLINE',
-      enrolledBy: actorEmail,
-    });
-
-    enterpriseAuditService.recordAuditLog({
+  /** Returns the one-time enrollment token exactly once; it is never stored or logged. */
+  public enrollConnector(tenantId: string, body: any, actor: ZtnaActor): { connector: ZtnaConnector; enrollmentToken: string; enrollmentTokenExpiresAt: string } {
+    const now = new Date();
+    const token = `skztna_${crypto.randomBytes(32).toString('base64url')}`;
+    const tokenHash = crypto.createHash('sha256').update(token).digest('hex');
+    const connector: ZtnaConnector = {
+      id: `conn-${crypto.randomUUID()}`,
       tenantId,
-      action: 'ZTNA_CONNECTOR_ENROLLED',
-      entityType: 'ZTNA_CONNECTOR',
-      entityId: connector.id,
-      actor: actorEmail,
-      details: {
-        name: req.name,
-        deploymentLocation: req.deploymentLocation,
-        thumbprint,
-      },
+      providerConnectionId: optString(body, 'providerConnectionId', 200) || '',
+      name: reqString(body, 'name', { min: 2, max: 200 }),
+      version: 'UNKNOWN',
+      deploymentLocation: reqString(body, 'deploymentLocation', { max: 200 }),
+      hostPlatform: reqEnum(body, 'hostPlatform', PLATFORMS),
+      status: 'PENDING_ENROLLMENT',
+      outboundIpAddress: null,
+      isMutualTlsActive: false,
+      certificateThumbprint: null,
+      certificateExpiresAt: null,
+      lastHeartbeatAt: null,
+      activeWorkloadCount: 0,
+      cpuUtilizationPercent: null,
+      memoryUtilizationPercent: null,
+      enrolledBy: actor.email,
+      createdAt: now.toISOString(),
+      updatedAt: now.toISOString(),
+    };
+    const saved = ztnaRepository.createConnector(tenantId, connector, tokenHash);
+    enterpriseAuditService.recordAuditLog({
+      tenantId, action: 'ZTNA_CONNECTOR_ENROLLMENT_ISSUED', entity: 'ZTNA_CONNECTOR', entityId: saved.id,
+      actor: actor.email, actorRole: 'ZTNA_CONNECTOR_ADMIN',
+      newState: { name: saved.name, hostPlatform: saved.hostPlatform, status: saved.status },
     });
-
-    return {
-      connector,
-      enrollmentToken: token,
-      mtlsCertConfig: {
-        clientCertThumbprint: thumbprint,
-        validUntil: certExpiresAt,
-      },
-    };
-  }
-
-  public processHeartbeat(tenantId: string, heartbeat: ConnectorHeartbeatPayload): {
-    status: ZtnaConnector['status'];
-    acknowledgedAt: string;
-  } {
-    const connector = ztnaRepository.getConnectorById(tenantId, heartbeat.connectorId);
-    if (!connector) {
-      throw new Error(`Connector ${heartbeat.connectorId} not found in tenant ${tenantId}`);
-    }
-
-    const now = new Date().toISOString();
-    let status: ZtnaConnector['status'] = 'ONLINE';
-
-    if (heartbeat.cpuUtilizationPercent > 90 || heartbeat.memoryUtilizationPercent > 90) {
-      status = 'DEGRADED';
-    }
-
-    return {
-      status,
-      acknowledgedAt: now,
-    };
+    return { connector: saved, enrollmentToken: token, enrollmentTokenExpiresAt: new Date(now.getTime() + 24 * 3600 * 1000).toISOString() };
   }
 }
 

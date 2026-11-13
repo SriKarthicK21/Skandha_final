@@ -195,8 +195,14 @@ export class SecureEvidenceService {
     // 3. Compute SHA-256 Integrity Hash
     const sha256IntegrityHash = crypto.createHash('sha256').update(buffer).digest('hex');
 
-    // 4. Partitioned Tenant Storage
-    const tenantDir = path.join(STORAGE_ROOT, tenantId);
+    // 4. Partitioned Tenant Storage — refuse anything that could escape the vault (finding F-03)
+    if (!/^[A-Za-z0-9_.-]{1,128}$/.test(tenantId) || tenantId.includes('..')) {
+      throw new Error('Evidence validation failed: invalid tenant identifier');
+    }
+    const tenantDir = path.resolve(STORAGE_ROOT, tenantId);
+    if (!tenantDir.startsWith(path.resolve(STORAGE_ROOT) + path.sep)) {
+      throw new Error('Evidence validation failed: storage path outside the evidence vault');
+    }
     if (!fs.existsSync(tenantDir)) {
       fs.mkdirSync(tenantDir, { recursive: true });
     }

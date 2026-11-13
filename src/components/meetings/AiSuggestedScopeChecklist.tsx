@@ -129,11 +129,11 @@ export const AiSuggestedScopeChecklist: React.FC<AiSuggestedScopeChecklistProps>
             <label className="text-xs font-bold text-white uppercase tracking-wider">
               AI-Suggested Scope Checklist (Top 3 Critical Discussion Areas)
             </label>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-900/60 text-indigo-300 border border-indigo-700/50">
+            <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-indigo-900/60 text-indigo-300 border border-indigo-700/50">
               {generationSource === 'gemini-3.8-flash' ? 'Gemini 3.8 Live AI' : 'ISO Domain Model'}
             </span>
           </div>
-          <p className="text-[11px] text-slate-400">
+          <p className="text-xs text-slate-400">
             Dynamically derived from <strong className="text-white">{framework}</strong> for{' '}
             <strong className="text-sky-300">{department}</strong> ({role.replace(/_/g, ' ')})
           </p>
@@ -216,7 +216,7 @@ export const AiSuggestedScopeChecklist: React.FC<AiSuggestedScopeChecklistProps>
                   {/* Title and Badges */}
                   <div className="flex flex-wrap items-center justify-between gap-1.5">
                     <div className="flex items-center space-x-2 min-w-0">
-                      <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-800 text-indigo-300 border border-slate-700 shrink-0">
+                      <span className="text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-slate-800 text-indigo-300 border border-slate-700 shrink-0">
                         Area #{index + 1}
                       </span>
                       <h4 className="text-xs font-bold text-white truncate">{item.topic}</h4>
@@ -224,7 +224,7 @@ export const AiSuggestedScopeChecklist: React.FC<AiSuggestedScopeChecklistProps>
 
                     <div className="flex items-center space-x-1.5 shrink-0">
                       <span
-                        className={`text-[9px] font-bold uppercase px-2 py-0.5 rounded-full border flex items-center space-x-1 ${
+                        className={`text-xs font-bold uppercase px-2 py-0.5 rounded-full border flex items-center space-x-1 ${
                           isCritical
                             ? 'bg-rose-950/80 text-rose-300 border-rose-700/60'
                             : 'bg-amber-950/80 text-amber-300 border-amber-700/60'
@@ -233,30 +233,30 @@ export const AiSuggestedScopeChecklist: React.FC<AiSuggestedScopeChecklistProps>
                         {isCritical && <Flame className="w-2.5 h-2.5 text-rose-400" />}
                         <span>{item.severityImpact} PRIORITY</span>
                       </span>
-                      <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded bg-sky-950/80 text-sky-300 border border-sky-800/60">
+                      <span className="text-xs font-mono font-medium px-2 py-0.5 rounded bg-sky-950/80 text-sky-300 border border-sky-800/60">
                         {item.mappedControlOrClause}
                       </span>
                     </div>
                   </div>
 
                   {/* Rationale */}
-                  <p className="text-[11px] text-slate-300 leading-relaxed">
+                  <p className="text-xs text-slate-300 leading-relaxed">
                     <strong className="text-indigo-300">Audit Rationale:</strong> {item.rationale}
                   </p>
 
                   {/* Suggested Probing Questions */}
                   {item.suggestedQuestions && item.suggestedQuestions.length > 0 && (
                     <div className="pt-1.5 mt-1.5 border-t border-slate-800/80 space-y-1">
-                      <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">
+                      <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">
                         Suggested Key Interview Probe Questions:
                       </span>
                       <div className="space-y-1">
                         {item.suggestedQuestions.map((sq, sqIdx) => (
                           <div
                             key={sqIdx}
-                            className="text-[11px] text-slate-400 flex items-start space-x-2 pl-1 bg-slate-950/40 py-1 px-2 rounded-lg border border-slate-800/40"
+                            className="text-xs text-slate-400 flex items-start space-x-2 pl-1 bg-slate-950/40 py-1 px-2 rounded-lg border border-slate-800/40"
                           >
-                            <span className="text-indigo-400 font-mono text-[10px] shrink-0 font-bold">
+                            <span className="text-indigo-400 font-mono text-xs shrink-0 font-bold">
                               Q{index + 1}.{sqIdx + 1}
                             </span>
                             <span className="text-slate-300">{sq}</span>
@@ -274,13 +274,13 @@ export const AiSuggestedScopeChecklist: React.FC<AiSuggestedScopeChecklistProps>
 
       {/* Footer Info */}
       <div className="pt-2 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-400 gap-2">
-        <div className="flex items-center space-x-1.5 text-[11px]">
+        <div className="flex items-center space-x-1.5 text-xs">
           <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
           <span>
             Selected areas ({selectedCount}/3) will be mapped into the meeting agenda & ISO working paper.
           </span>
         </div>
-        <span className="text-[10px] text-indigo-300 font-medium">
+        <span className="text-xs text-indigo-300 font-medium">
           ISO 19011 Clause 6.3.2 Audit Scope Alignment
         </span>
       </div>

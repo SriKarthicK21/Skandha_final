@@ -756,28 +756,28 @@ ${r.findings
     switch (status) {
       case 'Published':
         return (
-          <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-950/80 text-emerald-300 border border-emerald-800">
+          <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-950/80 text-emerald-300 border border-emerald-800">
             <CheckCircle2 className="w-3 h-3 text-emerald-400" />
             <span>Published</span>
           </span>
         );
       case 'Under Review':
         return (
-          <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-950/80 text-amber-300 border border-amber-800">
+          <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-950/80 text-amber-300 border border-amber-800">
             <Clock className="w-3 h-3 text-amber-400" />
             <span>Under Review</span>
           </span>
         );
       case 'Archived':
         return (
-          <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-700">
+          <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700">
             <HardDrive className="w-3 h-3 text-slate-400" />
             <span>Archived</span>
           </span>
         );
       case 'Superseded':
         return (
-          <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-950/70 text-rose-300 border border-rose-800">
+          <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-950/70 text-rose-300 border border-rose-800">
             <History className="w-3 h-3 text-rose-400" />
             <span>Superseded</span>
           </span>
@@ -792,13 +792,13 @@ ${r.findings
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-400 px-2.5 py-0.5 rounded bg-indigo-950/80 border border-indigo-800">
+              <span className="text-xs font-bold uppercase tracking-wider text-indigo-400 px-2.5 py-0.5 rounded bg-indigo-950/80 border border-indigo-800">
                 Audit Report Archive & Version Vault
               </span>
               <span className="text-xs text-slate-400 font-mono">
                 {reports.length} Reports Anchored
               </span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950/70 text-emerald-300 border border-emerald-800">
+              <span className="text-xs font-mono px-2 py-0.5 rounded bg-emerald-950/70 text-emerald-300 border border-emerald-800">
                 SHA-256 IMMUTABLE LEDGER
               </span>
             </div>
@@ -827,33 +827,33 @@ ${r.findings
         {/* Metrics Summary Strip */}
         <div className="mt-5 pt-4 border-t border-slate-800/80 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
           <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
-            <div className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Total Reports</div>
+            <div className="text-xs uppercase font-bold text-slate-400 tracking-wider">Total Reports</div>
             <div className="text-xl font-bold text-white mt-0.5">{archiveMetrics.total}</div>
-            <div className="text-[10px] text-slate-400 mt-0.5">Across all cycles</div>
+            <div className="text-xs text-slate-400 mt-0.5">Across all cycles</div>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
-            <div className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Published & Active</div>
+            <div className="text-xs uppercase font-bold text-slate-400 tracking-wider">Published & Active</div>
             <div className="text-xl font-bold text-emerald-400 mt-0.5">{archiveMetrics.published}</div>
-            <div className="text-[10px] text-emerald-400/80 mt-0.5">Current valid baselines</div>
+            <div className="text-xs text-emerald-400/80 mt-0.5">Current valid baselines</div>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
-            <div className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Board Endorsed</div>
+            <div className="text-xs uppercase font-bold text-slate-400 tracking-wider">Board Endorsed</div>
             <div className="text-xl font-bold text-indigo-300 mt-0.5">{archiveMetrics.boardReports}</div>
-            <div className="text-[10px] text-slate-400 mt-0.5">Audit committee level</div>
+            <div className="text-xs text-slate-400 mt-0.5">Audit committee level</div>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
-            <div className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Historical Findings</div>
+            <div className="text-xs uppercase font-bold text-slate-400 tracking-wider">Historical Findings</div>
             <div className="text-xl font-bold text-sky-400 mt-0.5">{archiveMetrics.totalFindingsAll}</div>
-            <div className="text-[10px] text-slate-400 mt-0.5">Tracked in archive</div>
+            <div className="text-xs text-slate-400 mt-0.5">Tracked in archive</div>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
-            <div className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Avg Remediation SLA</div>
+            <div className="text-xs uppercase font-bold text-slate-400 tracking-wider">Avg Remediation SLA</div>
             <div className="text-xl font-bold text-amber-400 mt-0.5">{archiveMetrics.avgRemediation}%</div>
-            <div className="text-[10px] text-slate-400 mt-0.5">Historical resolution rate</div>
+            <div className="text-xs text-slate-400 mt-0.5">Historical resolution rate</div>
           </div>
         </div>
       </div>
@@ -1026,12 +1026,12 @@ ${r.findings
                 <div className="flex items-start justify-between gap-2">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="font-mono text-[11px] font-bold text-sky-400 bg-sky-950/80 px-2 py-0.5 rounded border border-sky-800/80">
+                      <span className="font-mono text-xs font-bold text-sky-400 bg-sky-950/80 px-2 py-0.5 rounded border border-sky-800/80">
                         {report.reportRef}
                       </span>
                       {getStatusBadge(report.status)}
                       {report.pinned && (
-                        <span className="text-[10px] text-amber-300 bg-amber-950/70 border border-amber-800 px-1.5 py-0.5 rounded flex items-center space-x-0.5">
+                        <span className="text-xs text-amber-300 bg-amber-950/70 border border-amber-800 px-1.5 py-0.5 rounded flex items-center space-x-0.5">
                           <Pin className="w-2.5 h-2.5 fill-amber-300" />
                           <span>Pinned</span>
                         </span>
@@ -1053,19 +1053,19 @@ ${r.findings
 
                 {/* Audit Details */}
                 <div className="space-y-1.5 text-xs text-slate-300">
-                  <div className="flex items-center space-x-1.5 text-slate-400 text-[11.5px]">
+                  <div className="flex items-center space-x-1.5 text-slate-400 text-xs">
                     <Calendar className="w-3.5 h-3.5 text-slate-500 shrink-0" />
                     <span>Cycle: {report.auditCycle}</span>
                     <span className="text-slate-600">•</span>
                     <span>{report.generatedDate}</span>
                   </div>
 
-                  <div className="flex items-center space-x-1.5 text-slate-400 text-[11.5px]">
+                  <div className="flex items-center space-x-1.5 text-slate-400 text-xs">
                     <Users className="w-3.5 h-3.5 text-slate-500 shrink-0" />
                     <span className="truncate">Audience: {report.targetStakeholder}</span>
                   </div>
 
-                  <div className="flex items-center space-x-1.5 text-slate-400 text-[11.5px]">
+                  <div className="flex items-center space-x-1.5 text-slate-400 text-xs">
                     <ShieldCheck className="w-3.5 h-3.5 text-slate-500 shrink-0" />
                     <span className="truncate">Lead: {report.leadAuditor}</span>
                   </div>
@@ -1076,7 +1076,7 @@ ${r.findings
                   {report.frameworks.map((fw, i) => (
                     <span
                       key={i}
-                      className="text-[10px] font-medium bg-slate-950 text-slate-300 border border-slate-800 px-2 py-0.5 rounded"
+                      className="text-xs font-medium bg-slate-950 text-slate-300 border border-slate-800 px-2 py-0.5 rounded"
                     >
                       {fw}
                     </span>
@@ -1086,26 +1086,26 @@ ${r.findings
                 {/* Finding Stats Pill Strip */}
                 <div className="pt-2 border-t border-slate-800/80 grid grid-cols-4 gap-1.5 text-center text-xs">
                   <div className="p-1.5 rounded bg-slate-950 border border-slate-800/80">
-                    <div className="text-[10px] text-slate-400">Findings</div>
+                    <div className="text-xs text-slate-400">Findings</div>
                     <div className="font-bold text-white text-xs">{report.stats.totalFindings}</div>
                   </div>
                   <div className="p-1.5 rounded bg-rose-950/40 border border-rose-900/40">
-                    <div className="text-[10px] text-rose-300">Major</div>
+                    <div className="text-xs text-rose-300">Major</div>
                     <div className="font-bold text-rose-400 text-xs">{report.stats.majorNCs}</div>
                   </div>
                   <div className="p-1.5 rounded bg-amber-950/40 border border-amber-900/40">
-                    <div className="text-[10px] text-amber-300">Minor</div>
+                    <div className="text-xs text-amber-300">Minor</div>
                     <div className="font-bold text-amber-400 text-xs">{report.stats.minorNCs}</div>
                   </div>
                   <div className="p-1.5 rounded bg-emerald-950/40 border border-emerald-900/40">
-                    <div className="text-[10px] text-emerald-300">Closed</div>
+                    <div className="text-xs text-emerald-300">Closed</div>
                     <div className="font-bold text-emerald-400 text-xs">{report.stats.closedCount}</div>
                   </div>
                 </div>
 
                 {/* Remediation Progress */}
                 <div className="space-y-1">
-                  <div className="flex justify-between text-[11px]">
+                  <div className="flex justify-between text-xs">
                     <span className="text-slate-400">Remediation SLA Rate</span>
                     <span className="font-bold text-emerald-400">{report.stats.remediationRate}%</span>
                   </div>
@@ -1118,7 +1118,7 @@ ${r.findings
                 </div>
 
                 {/* SHA256 Snippet */}
-                <div className="pt-1 flex items-center justify-between text-[10px] font-mono text-slate-500 bg-slate-950 px-2 py-1 rounded border border-slate-800/70">
+                <div className="pt-1 flex items-center justify-between text-xs font-mono text-slate-500 bg-slate-950 px-2 py-1 rounded border border-slate-800/70">
                   <span className="flex items-center space-x-1">
                     <Lock className="w-2.5 h-2.5 text-emerald-400" />
                     <span>SHA-256</span>
@@ -1183,7 +1183,7 @@ ${r.findings
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-slate-950/90 text-slate-400 font-bold uppercase tracking-wider text-[10.5px] border-b border-slate-800">
+                <tr className="bg-slate-950/90 text-slate-400 font-bold uppercase tracking-wider text-xs border-b border-slate-800">
                   <th className="py-3 px-4">Ref & Title</th>
                   <th className="py-3 px-3">Cycle & Date</th>
                   <th className="py-3 px-3">Target Stakeholder</th>
@@ -1215,7 +1215,7 @@ ${r.findings
                             }`}
                           />
                         </button>
-                        <span className="font-mono text-[11px] font-bold text-sky-400">
+                        <span className="font-mono text-xs font-bold text-sky-400">
                           {report.reportRef}
                         </span>
                       </div>
@@ -1226,7 +1226,7 @@ ${r.findings
                         {report.frameworks.map((fw, i) => (
                           <span
                             key={i}
-                            className="text-[9.5px] text-slate-400 bg-slate-950 px-1.5 py-0.5 rounded border border-slate-800"
+                            className="text-xs text-slate-400 bg-slate-950 px-1.5 py-0.5 rounded border border-slate-800"
                           >
                             {fw}
                           </span>
@@ -1236,7 +1236,7 @@ ${r.findings
 
                     <td className="py-3 px-3 text-slate-300 space-y-0.5">
                       <div className="font-semibold text-white">{report.auditCycle}</div>
-                      <div className="text-[11px] text-slate-400 font-mono">{report.generatedDate}</div>
+                      <div className="text-xs text-slate-400 font-mono">{report.generatedDate}</div>
                     </td>
 
                     <td className="py-3 px-3 text-slate-300">
@@ -1249,7 +1249,7 @@ ${r.findings
 
                     <td className="py-3 px-3 text-center">
                       <div className="font-bold text-white text-xs">{report.stats.totalFindings}</div>
-                      <div className="text-[10px] text-slate-400">
+                      <div className="text-xs text-slate-400">
                         <span className="text-rose-400 font-semibold">{report.stats.majorNCs} Maj</span>
                         {' / '}
                         <span className="text-amber-400 font-semibold">{report.stats.minorNCs} Min</span>
@@ -1258,7 +1258,7 @@ ${r.findings
 
                     <td className="py-3 px-3 text-center">
                       <div className="font-bold text-emerald-400">{report.stats.remediationRate}%</div>
-                      <div className="text-[10px] text-slate-400">
+                      <div className="text-xs text-slate-400">
                         {report.stats.closedCount} of {report.stats.totalFindings} closed
                       </div>
                     </td>
@@ -1321,7 +1321,7 @@ ${r.findings
                     {inspectingReport.reportRef}
                   </span>
                   {getStatusBadge(inspectingReport.status)}
-                  <span className="text-[10px] font-mono text-slate-400">
+                  <span className="text-xs font-mono text-slate-400">
                     Cycle: {inspectingReport.auditCycle}
                   </span>
                 </div>
@@ -1401,7 +1401,7 @@ ${r.findings
 
               {/* Executive Opinion Banner */}
               <div className="p-4 rounded-xl bg-indigo-950/30 border border-indigo-900/50 space-y-2">
-                <div className="flex items-center space-x-2 text-indigo-300 font-bold uppercase tracking-wider text-[11px]">
+                <div className="flex items-center space-x-2 text-indigo-300 font-bold uppercase tracking-wider text-xs">
                   <Award className="w-4 h-4 text-indigo-400" />
                   <span>Auditor Executive Assurance Opinion</span>
                 </div>
@@ -1416,27 +1416,27 @@ ${r.findings
               {/* Stats Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                  <div className="text-[10px] uppercase font-bold text-slate-400">Total Findings</div>
+                  <div className="text-xs uppercase font-bold text-slate-400">Total Findings</div>
                   <div className="text-xl font-bold text-white mt-0.5">{inspectingReport.stats.totalFindings}</div>
-                  <div className="text-[10px] text-slate-400">Evaluated in Scope</div>
+                  <div className="text-xs text-slate-400">Evaluated in Scope</div>
                 </div>
 
                 <div className="p-3 rounded-xl bg-rose-950/20 border border-rose-900/40">
-                  <div className="text-[10px] uppercase font-bold text-rose-300">Major Non-Conformities</div>
+                  <div className="text-xs uppercase font-bold text-rose-300">Major Non-Conformities</div>
                   <div className="text-xl font-bold text-rose-400 mt-0.5">{inspectingReport.stats.majorNCs}</div>
-                  <div className="text-[10px] text-rose-400/80">Immediate Escalation</div>
+                  <div className="text-xs text-rose-400/80">Immediate Escalation</div>
                 </div>
 
                 <div className="p-3 rounded-xl bg-amber-950/20 border border-amber-900/40">
-                  <div className="text-[10px] uppercase font-bold text-amber-300">Minor Non-Conformities</div>
+                  <div className="text-xs uppercase font-bold text-amber-300">Minor Non-Conformities</div>
                   <div className="text-xl font-bold text-amber-400 mt-0.5">{inspectingReport.stats.minorNCs}</div>
-                  <div className="text-[10px] text-amber-400/80">30-60 Day SLA</div>
+                  <div className="text-xs text-amber-400/80">30-60 Day SLA</div>
                 </div>
 
                 <div className="p-3 rounded-xl bg-emerald-950/20 border border-emerald-900/40">
-                  <div className="text-[10px] uppercase font-bold text-emerald-300">Remediation Rate</div>
+                  <div className="text-xs uppercase font-bold text-emerald-300">Remediation Rate</div>
                   <div className="text-xl font-bold text-emerald-400 mt-0.5">{inspectingReport.stats.remediationRate}%</div>
-                  <div className="text-[10px] text-emerald-400/80">{inspectingReport.stats.closedCount} Closed Verified</div>
+                  <div className="text-xs text-emerald-400/80">{inspectingReport.stats.closedCount} Closed Verified</div>
                 </div>
               </div>
 
@@ -1452,7 +1452,7 @@ ${r.findings
                     <div key={idx} className="p-2.5 rounded-lg bg-slate-900 border border-slate-800/80 space-y-1">
                       <div className="flex items-center justify-between text-xs">
                         <span className="font-semibold text-white">{dept.name}</span>
-                        <div className="flex items-center space-x-2 text-[11px]">
+                        <div className="flex items-center space-x-2 text-xs">
                           <span className="text-slate-400">Total: <strong className="text-white">{dept.total}</strong></span>
                           {dept.major > 0 && <span className="text-rose-400 font-bold">{dept.major} Major</span>}
                           {dept.minor > 0 && <span className="text-amber-400 font-bold">{dept.minor} Minor</span>}
@@ -1483,7 +1483,7 @@ ${r.findings
                       <FileCheck2 className="w-3.5 h-3.5 text-indigo-400" />
                       <span>Archived Non-Conformity Sample Register</span>
                     </h4>
-                    <span className="text-[10px] text-slate-400">
+                    <span className="text-xs text-slate-400">
                       Showing {inspectingReport.findings.length} findings
                     </span>
                   </div>
@@ -1494,12 +1494,12 @@ ${r.findings
                         <div className="flex items-start justify-between gap-2">
                           <div className="space-y-0.5">
                             <div className="flex items-center space-x-2">
-                              <span className="font-mono text-[10.5px] font-bold text-sky-400">{f.findingCode}</span>
-                              <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">
+                              <span className="font-mono text-xs font-bold text-sky-400">{f.findingCode}</span>
+                              <span className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">
                                 {f.clauseOrControl}
                               </span>
                               <span
-                                className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
+                                className={`text-xs font-bold px-1.5 py-0.5 rounded ${
                                   f.severity === 'Critical' || f.severity === 'High'
                                     ? 'bg-rose-950 text-rose-300'
                                     : 'bg-amber-950 text-amber-300'
@@ -1510,12 +1510,12 @@ ${r.findings
                             </div>
                             <div className="text-xs font-bold text-white">{f.title}</div>
                           </div>
-                          <span className="text-[10px] font-semibold text-slate-400 bg-slate-950 px-2 py-0.5 rounded">
+                          <span className="text-xs font-semibold text-slate-400 bg-slate-950 px-2 py-0.5 rounded">
                             {f.status}
                           </span>
                         </div>
 
-                        <div className="text-[11px] text-slate-400 grid grid-cols-1 md:grid-cols-2 gap-2 pt-1 border-t border-slate-800/60">
+                        <div className="text-xs text-slate-400 grid grid-cols-1 md:grid-cols-2 gap-2 pt-1 border-t border-slate-800/60">
                           <div>
                             <span className="text-slate-500 font-medium">Root Cause:</span> {f.rootCause}
                           </div>
@@ -1524,7 +1524,7 @@ ${r.findings
                           </div>
                         </div>
 
-                        <div className="flex items-center justify-between text-[10px] text-slate-500 pt-1">
+                        <div className="flex items-center justify-between text-xs text-slate-500 pt-1">
                           <span>Owner: <strong className="text-slate-300">{f.owner}</strong> ({f.department})</span>
                           <span>SLA Target: <strong className="text-slate-300 font-mono">{f.targetDate}</strong></span>
                         </div>
@@ -1542,7 +1542,7 @@ ${r.findings
                       <Lock className="w-3.5 h-3.5 text-emerald-400" />
                       <span>Tamper-Proof Audit Integrity Ledger</span>
                     </h4>
-                    <p className="text-[11px] text-slate-400">
+                    <p className="text-xs text-slate-400">
                       Anchored SHA-256 digest sealing document state against unrecorded modifications.
                     </p>
                   </div>
@@ -1557,8 +1557,8 @@ ${r.findings
                   </button>
                 </div>
 
-                <div className="p-3 rounded-lg bg-slate-900 border border-slate-800 font-mono text-[11px] space-y-1">
-                  <div className="text-[10px] text-slate-500 uppercase font-bold">Document SHA-256 Digest</div>
+                <div className="p-3 rounded-lg bg-slate-900 border border-slate-800 font-mono text-xs space-y-1">
+                  <div className="text-xs text-slate-500 uppercase font-bold">Document SHA-256 Digest</div>
                   <div className="text-emerald-400 break-all">{inspectingReport.sha256Seal}</div>
                 </div>
 
@@ -1581,9 +1581,9 @@ ${r.findings
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
                     {inspectingReport.signatories.map((sig, idx) => (
                       <div key={idx} className="p-2.5 rounded-lg bg-slate-900 border border-slate-800 space-y-1">
-                        <div className="text-[10px] text-slate-400 uppercase font-bold">{sig.title}</div>
+                        <div className="text-xs text-slate-400 uppercase font-bold">{sig.title}</div>
                         <div className="font-bold text-white text-xs">{sig.name}</div>
-                        <div className="flex items-center justify-between text-[10px] pt-1 border-t border-slate-800 text-slate-400">
+                        <div className="flex items-center justify-between text-xs pt-1 border-t border-slate-800 text-slate-400">
                           <span className="text-emerald-400">{sig.status}</span>
                           <span className="font-mono">{sig.date}</span>
                         </div>
@@ -1631,7 +1631,7 @@ ${r.findings
               <strong className="text-white">"{reportToDelete.title}"</strong> from the audit report archive? This will delete the historical snapshot, SHA-256 seal record, and cached report artifacts.
             </p>
 
-            <div className="p-3 rounded-xl bg-rose-950/30 border border-rose-900/40 text-[11px] text-rose-300 flex items-center space-x-2">
+            <div className="p-3 rounded-xl bg-rose-950/30 border border-rose-900/40 text-xs text-rose-300 flex items-center space-x-2">
               <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
               <span>Governed by ISO 27001 Clause 9.3 retention policies. Action will be logged to the tenant audit trail.</span>
             </div>

@@ -97,11 +97,11 @@ export const ComplianceHeatmapWidget: React.FC<ComplianceHeatmapWidgetProps> = (
           <div>
             <h3 className="text-sm font-bold text-white flex items-center space-x-2">
               <span>Compliance & Risk Heatmap</span>
-              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-300">
+              <span className="text-xs font-mono px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-300">
                 Live Coverage
               </span>
             </h3>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-xs text-slate-400">
               Departmental coverage intensity across ISO 27001 & MAS TRM standards.
             </p>
           </div>
@@ -112,7 +112,7 @@ export const ComplianceHeatmapWidget: React.FC<ComplianceHeatmapWidgetProps> = (
           <div className="flex items-center p-0.5 rounded-lg bg-slate-950 border border-slate-800 text-xs">
             <button
               onClick={() => setSelectedStandard('UNIFIED')}
-              className={`px-2 py-1 rounded text-[11px] font-semibold transition ${
+              className={`px-2 py-1 rounded text-xs font-semibold transition ${
                 selectedStandard === 'UNIFIED' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-200'
               }`}
             >
@@ -120,7 +120,7 @@ export const ComplianceHeatmapWidget: React.FC<ComplianceHeatmapWidgetProps> = (
             </button>
             <button
               onClick={() => setSelectedStandard('ISO')}
-              className={`px-2 py-1 rounded text-[11px] font-semibold transition ${
+              className={`px-2 py-1 rounded text-xs font-semibold transition ${
                 selectedStandard === 'ISO' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-200'
               }`}
             >
@@ -128,7 +128,7 @@ export const ComplianceHeatmapWidget: React.FC<ComplianceHeatmapWidgetProps> = (
             </button>
             <button
               onClick={() => setSelectedStandard('MAS')}
-              className={`px-2 py-1 rounded text-[11px] font-semibold transition ${
+              className={`px-2 py-1 rounded text-xs font-semibold transition ${
                 selectedStandard === 'MAS' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-200'
               }`}
             >
@@ -153,19 +153,19 @@ export const ComplianceHeatmapWidget: React.FC<ComplianceHeatmapWidgetProps> = (
       {/* Mini KPI Bar */}
       <div className="grid grid-cols-4 gap-2 pt-1 text-center">
         <div className="p-2 rounded-lg bg-slate-950/60 border border-slate-800">
-          <span className="text-[10px] text-slate-400 block">Overall Score</span>
+          <span className="text-xs text-slate-400 block">Overall Score</span>
           <span className="text-base font-black font-mono text-white">{metrics.averageScore}%</span>
         </div>
         <div className="p-2 rounded-lg bg-emerald-950/20 border border-emerald-500/30">
-          <span className="text-[10px] text-emerald-400 block">Compliant (Green)</span>
+          <span className="text-xs text-emerald-400 block">Compliant (Green)</span>
           <span className="text-base font-black font-mono text-emerald-400">{metrics.compliantCount}</span>
         </div>
         <div className="p-2 rounded-lg bg-amber-950/20 border border-amber-500/30">
-          <span className="text-[10px] text-amber-400 block">In Progress (Yellow)</span>
+          <span className="text-xs text-amber-400 block">In Progress (Yellow)</span>
           <span className="text-base font-black font-mono text-amber-400">{metrics.inProgressCount}</span>
         </div>
         <div className="p-2 rounded-lg bg-rose-950/20 border border-rose-500/30">
-          <span className="text-[10px] text-rose-400 block">Critical Gaps (Red)</span>
+          <span className="text-xs text-rose-400 block">Critical Gaps (Red)</span>
           <span className="text-base font-black font-mono text-rose-400">{metrics.nonCompliantCount}</span>
         </div>
       </div>
@@ -174,7 +174,7 @@ export const ComplianceHeatmapWidget: React.FC<ComplianceHeatmapWidgetProps> = (
       <div className="overflow-x-auto">
         <table className="w-full text-xs text-left border-collapse min-w-[500px]">
           <thead>
-            <tr className="border-b border-slate-800 text-[10px] uppercase font-bold text-slate-400">
+            <tr className="border-b border-slate-800 text-xs uppercase font-bold text-slate-400">
               <th className="py-2 pr-2">Department</th>
               {displayColumns.map(col => (
                 <th key={col.id} className="py-2 px-1 text-center font-mono">
@@ -218,7 +218,7 @@ export const ComplianceHeatmapWidget: React.FC<ComplianceHeatmapWidgetProps> = (
                         <button
                           type="button"
                           onClick={onExpandToFullHeatmap}
-                          className={`w-full py-1 px-0.5 rounded text-[10px] font-mono font-bold border transition flex items-center justify-center space-x-0.5 ${getCellColor(
+                          className={`w-full py-1 px-0.5 rounded text-xs font-mono font-bold border transition flex items-center justify-center space-x-0.5 ${getCellColor(
                             score
                           )}`}
                           title={`${dept.name} × ${col.label} (${col.title}): ${score}%\nTrend: ${
@@ -248,7 +248,7 @@ export const ComplianceHeatmapWidget: React.FC<ComplianceHeatmapWidgetProps> = (
       </div>
 
       {/* Footer Banner */}
-      <div className="flex items-center justify-between pt-2 border-t border-slate-800 text-[11px] text-slate-400">
+      <div className="flex items-center justify-between pt-2 border-t border-slate-800 text-xs text-slate-400">
         <div className="flex items-center space-x-2">
           <span className="flex items-center space-x-1">
             <span className="w-2 h-2 rounded-full bg-rose-500" />

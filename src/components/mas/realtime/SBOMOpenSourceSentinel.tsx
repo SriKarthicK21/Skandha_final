@@ -168,7 +168,7 @@ export const SBOMOpenSourceSentinel: React.FC = () => {
                 <Package className="w-3.5 h-3.5 text-cyan-400" />
                 MAS TRM §5 Software Bill of Materials (SBOM) Sentinel
               </span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+              <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                 CYCLONEDX / SPDX COMPLIANT
               </span>
             </div>
@@ -197,30 +197,30 @@ export const SBOMOpenSourceSentinel: React.FC = () => {
         {/* Breakdown Metric Gauges */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6 pt-5 border-t border-slate-800/80 text-xs">
           <div className="bg-slate-950/80 border border-rose-500/30 rounded-xl p-3">
-            <span className="text-rose-400 font-bold uppercase tracking-wider text-[10px] block">CISA KEV Known Exploited</span>
+            <span className="text-rose-400 font-bold uppercase tracking-wider text-xs block">CISA KEV Known Exploited</span>
             <div className="flex items-baseline gap-1.5 mt-1">
               <span className="text-2xl font-bold font-mono text-rose-300">{cisaKevCount}</span>
               <span className="text-xs text-rose-400 font-semibold">(Weaponized in Wild)</span>
             </div>
-            <span className="text-[10px] text-slate-500 block mt-0.5">Mandatory Notice 655 &lt;14 day remediation</span>
+            <span className="text-xs text-slate-500 block mt-0.5">Mandatory Notice 655 &lt;14 day remediation</span>
           </div>
 
           <div className="bg-slate-950/80 border border-amber-500/30 rounded-xl p-3">
-            <span className="text-amber-400 font-bold uppercase tracking-wider text-[10px] block">Typosquat & Dependency Confusion</span>
+            <span className="text-amber-400 font-bold uppercase tracking-wider text-xs block">Typosquat & Dependency Confusion</span>
             <div className="flex items-baseline gap-1.5 mt-1">
               <span className="text-2xl font-bold font-mono text-amber-300">{maliciousCount}</span>
               <span className="text-xs text-slate-400">Suspicious Packages</span>
             </div>
-            <span className="text-[10px] text-slate-500 block mt-0.5">CI/CD build pipeline quarantine active</span>
+            <span className="text-xs text-slate-500 block mt-0.5">CI/CD build pipeline quarantine active</span>
           </div>
 
           <div className="bg-slate-950/80 border border-emerald-500/30 rounded-xl p-3">
-            <span className="text-emerald-400 font-bold uppercase tracking-wider text-[10px] block">Total Ingested Components</span>
+            <span className="text-emerald-400 font-bold uppercase tracking-wider text-xs block">Total Ingested Components</span>
             <div className="flex items-baseline gap-1.5 mt-1">
               <span className="text-2xl font-bold font-mono text-emerald-400">{components.length}</span>
               <span className="text-xs text-slate-400">Across 4 Repositories</span>
             </div>
-            <span className="text-[10px] text-slate-500 block mt-0.5">100% License compliance audit passed</span>
+            <span className="text-xs text-slate-500 block mt-0.5">100% License compliance audit passed</span>
           </div>
         </div>
       </div>
@@ -290,10 +290,10 @@ export const SBOMOpenSourceSentinel: React.FC = () => {
                   </span>
                   <h3 className="text-sm font-bold text-white">{pkg.name}</h3>
                   <span className="text-xs font-mono text-slate-400">v{pkg.version}</span>
-                  <span className="px-2 py-0.2 rounded text-[10px] font-mono bg-slate-800 text-slate-300">
+                  <span className="px-2 py-0.2 rounded text-xs font-mono bg-slate-800 text-slate-300">
                     {pkg.ecosystem}
                   </span>
-                  <span className="text-[10px] text-slate-500 font-mono">({pkg.license})</span>
+                  <span className="text-xs text-slate-500 font-mono">({pkg.license})</span>
                 </div>
 
                 <div className="flex items-center gap-3 text-xs pt-1 flex-wrap">
@@ -314,13 +314,13 @@ export const SBOMOpenSourceSentinel: React.FC = () => {
                     </strong>
                   </span>
                   {pkg.cisaKevKnownExploited && (
-                    <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 font-bold text-[10px] animate-pulse">
+                    <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 font-bold text-xs animate-pulse">
                       🔥 CISA KEV ACTIVE WEAPON
                     </span>
                   )}
                 </div>
 
-                <p className="text-[11.5px] text-slate-400 pt-1">
+                <p className="text-xs text-slate-400 pt-1">
                   <strong className="text-slate-300">Action:</strong> {pkg.remediationRecommendation}
                 </p>
               </div>

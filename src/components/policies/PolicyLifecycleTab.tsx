@@ -217,7 +217,7 @@ export const PolicyLifecycleTab: React.FC<PolicyLifecycleTabProps> = ({
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center space-x-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-blue-700 px-2 py-0.5 rounded bg-blue-100 border border-blue-200">
+              <span className="text-xs font-bold uppercase tracking-wider text-blue-700 px-2 py-0.5 rounded bg-blue-100 border border-blue-200">
                 ISO/IEC 27001 Cl. 7.5.3 & Cl. 5.1
               </span>
               <span className="text-xs font-semibold text-slate-500">
@@ -256,7 +256,7 @@ export const PolicyLifecycleTab: React.FC<PolicyLifecycleTabProps> = ({
               <BookOpen className="w-4 h-4 text-blue-600" />
             </div>
             <div className="text-2xl font-bold text-slate-900 mt-1.5">{metrics.total}</div>
-            <div className="text-[11px] text-slate-400 mt-0.5">ISMS Corporate Scope</div>
+            <div className="text-xs text-slate-400 mt-0.5">ISMS Corporate Scope</div>
           </div>
 
           <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-2xs">
@@ -267,7 +267,7 @@ export const PolicyLifecycleTab: React.FC<PolicyLifecycleTabProps> = ({
             <div className="text-2xl font-bold text-slate-900 mt-1.5">
               {metrics.published} <span className="text-xs font-normal text-slate-500">/ {metrics.total} Published</span>
             </div>
-            <div className="text-[11px] text-indigo-600 font-medium mt-0.5">
+            <div className="text-xs text-indigo-600 font-medium mt-0.5">
               {metrics.inReview} in Multi-Stage Review
             </div>
           </div>
@@ -280,7 +280,7 @@ export const PolicyLifecycleTab: React.FC<PolicyLifecycleTabProps> = ({
             <div className="text-2xl font-bold text-slate-900 mt-1.5">
               {metrics.signedPercent}% <span className="text-xs font-normal text-slate-500">({metrics.signedCount} Policies)</span>
             </div>
-            <div className="text-[11px] text-emerald-700 font-medium mt-0.5">
+            <div className="text-xs text-emerald-700 font-medium mt-0.5">
               SHA-256 Verified Seal
             </div>
           </div>
@@ -293,7 +293,7 @@ export const PolicyLifecycleTab: React.FC<PolicyLifecycleTabProps> = ({
             <div className="text-2xl font-bold text-slate-900 mt-1.5">
               {reviewSchedule.daysRemaining > 0 ? `${reviewSchedule.daysRemaining}d` : 'Due'}
             </div>
-            <div className="text-[11px] text-slate-500 mt-0.5">
+            <div className="text-xs text-slate-500 mt-0.5">
               Next Review: {reviewSchedule.dateString}
             </div>
           </div>
@@ -324,10 +324,10 @@ export const PolicyLifecycleTab: React.FC<PolicyLifecycleTabProps> = ({
 
             {activeDoc && (
               <div className="flex items-center space-x-2">
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200">
+                <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200">
                   v{activeDoc.version}
                 </span>
-                <span className={`px-2 py-0.5 rounded text-[10px] font-bold border ${
+                <span className={`px-2 py-0.5 rounded text-xs font-bold border ${
                   effectiveStage === 'PUBLISHED'
                     ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                     : effectiveStage === 'EXECUTIVE_CISO'
@@ -447,7 +447,7 @@ export const PolicyLifecycleTab: React.FC<PolicyLifecycleTabProps> = ({
                       }`}
                     >
                       <div className="flex items-center justify-between mb-2">
-                        <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold ${
+                        <span className={`w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold ${
                           isCompleted
                             ? 'bg-emerald-600 text-white'
                             : isCurrent
@@ -457,7 +457,7 @@ export const PolicyLifecycleTab: React.FC<PolicyLifecycleTabProps> = ({
                           {isCompleted ? <Check className="w-3 h-3" /> : idx + 1}
                         </span>
 
-                        <span className={`text-[10px] font-bold uppercase tracking-wider ${
+                        <span className={`text-xs font-bold uppercase tracking-wider ${
                           isCompleted
                             ? 'text-emerald-700'
                             : isCurrent
@@ -469,11 +469,11 @@ export const PolicyLifecycleTab: React.FC<PolicyLifecycleTabProps> = ({
                       </div>
 
                       <div className="text-xs font-bold text-slate-900">{stage.label}</div>
-                      <div className="text-[11px] text-slate-500 mt-1 line-clamp-2 leading-snug">
+                      <div className="text-xs text-slate-500 mt-1 line-clamp-2 leading-snug">
                         {stage.description}
                       </div>
 
-                      <div className="mt-3 pt-2.5 border-t border-slate-200/60 text-[10px] text-slate-500">
+                      <div className="mt-3 pt-2.5 border-t border-slate-200/60 text-xs text-slate-500">
                         {record ? (
                           <div>
                             <div className="font-semibold text-slate-800 truncate">{record.approverName}</div>
@@ -502,7 +502,7 @@ export const PolicyLifecycleTab: React.FC<PolicyLifecycleTabProps> = ({
                   Compliance Approval Audit Trail ({approvalHistory.length} Sign-Off Records)
                 </h3>
               </div>
-              <span className="text-[11px] text-slate-400">Immutable Four-Eyes Ledger</span>
+              <span className="text-xs text-slate-400">Immutable Four-Eyes Ledger</span>
             </div>
 
             <div className="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden">
@@ -519,14 +519,14 @@ export const PolicyLifecycleTab: React.FC<PolicyLifecycleTabProps> = ({
                           <span className="text-slate-300">•</span>
                           <span className="text-xs font-semibold text-slate-600">{record.approverRole}</span>
                         </div>
-                        <div className="text-[11px] text-slate-400 mt-0.5">
+                        <div className="text-xs text-slate-400 mt-0.5">
                           Stage: <span className="font-bold text-blue-700">{POLICY_STAGES.find(s => s.id === record.stage)?.label || record.stage}</span> • Action Date: {formatDateTime(record.actionDate)}
                         </div>
                       </div>
                     </div>
 
                     <div className="text-right">
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                         {record.status}
                       </span>
                     </div>
@@ -551,7 +551,7 @@ export const PolicyLifecycleTab: React.FC<PolicyLifecycleTabProps> = ({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <div className="flex items-center space-x-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-blue-700 px-2 py-0.5 rounded bg-blue-50 border border-blue-200">
+                  <span className="text-xs font-bold uppercase tracking-wider text-blue-700 px-2 py-0.5 rounded bg-blue-50 border border-blue-200">
                     ISO/IEC 27001 Clause 7.5.3
                   </span>
                   <span className="text-xs font-mono font-bold text-slate-500">{activeDoc.docCode}</span>
@@ -593,7 +593,7 @@ export const PolicyLifecycleTab: React.FC<PolicyLifecycleTabProps> = ({
                         <tr key={index} className="hover:bg-slate-50/60 transition-colors">
                           <td className="py-3.5 px-4 font-mono text-slate-500">{rev.sNo || String(index + 1).padStart(2, '0')}</td>
                           <td className="py-3.5 px-4">
-                            <span className="px-2 py-0.5 rounded font-mono font-bold text-[11px] bg-blue-50 text-blue-700 border border-blue-200">
+                            <span className="px-2 py-0.5 rounded font-mono font-bold text-xs bg-blue-50 text-blue-700 border border-blue-200">
                               v{rev.issueNo}
                             </span>
                           </td>
@@ -609,7 +609,7 @@ export const PolicyLifecycleTab: React.FC<PolicyLifecycleTabProps> = ({
                       <tr>
                         <td className="py-3.5 px-4 font-mono text-slate-500">01</td>
                         <td className="py-3.5 px-4">
-                          <span className="px-2 py-0.5 rounded font-mono font-bold text-[11px] bg-blue-50 text-blue-700 border border-blue-200">
+                          <span className="px-2 py-0.5 rounded font-mono font-bold text-xs bg-blue-50 text-blue-700 border border-blue-200">
                             v{activeDoc.version || '1.0'}
                           </span>
                         </td>
@@ -649,7 +649,7 @@ export const PolicyLifecycleTab: React.FC<PolicyLifecycleTabProps> = ({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <div className="flex items-center space-x-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200">
+                  <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200">
                     Cryptographic Audit Ledger
                   </span>
                   <span className="text-xs font-mono font-bold text-slate-500">{activeDoc.docCode}</span>
@@ -686,32 +686,32 @@ export const PolicyLifecycleTab: React.FC<PolicyLifecycleTabProps> = ({
                         </div>
                         <div>
                           <div className="text-xs font-bold text-slate-900">{sig.signerName}</div>
-                          <div className="text-[11px] text-slate-600 font-medium">{sig.signerRole}</div>
+                          <div className="text-xs text-slate-600 font-medium">{sig.signerRole}</div>
                         </div>
                       </div>
 
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                      <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
                         {sig.status}
                       </span>
                     </div>
 
                     <div className="space-y-1 text-xs">
                       <div className="text-slate-600">
-                        <span className="text-slate-400 text-[11px]">Purpose: </span>
+                        <span className="text-slate-400 text-xs">Purpose: </span>
                         <span className="font-semibold text-slate-800">{sig.signingPurpose.replace(/_/g, ' ')}</span>
                       </div>
-                      <div className="text-slate-500 text-[11px]">
+                      <div className="text-slate-500 text-xs">
                         Signed: {formatDateTime(sig.timestamp)} • Node: {sig.ipAddress}
                       </div>
                     </div>
 
                     <div className="pt-2 border-t border-emerald-200/60">
-                      <div className="text-[10px] text-slate-400 mb-1 flex items-center justify-between">
+                      <div className="text-xs text-slate-400 mb-1 flex items-center justify-between">
                         <span>SHA-256 HMAC Fingerprint</span>
-                        <span className="font-mono text-[9px] text-emerald-700">Root-01</span>
+                        <span className="font-mono text-xs text-emerald-700">Root-01</span>
                       </div>
                       <div
-                        className="font-mono text-[10px] text-emerald-800 bg-white p-2 rounded-lg border border-emerald-200 truncate select-all"
+                        className="font-mono text-xs text-emerald-800 bg-white p-2 rounded-lg border border-emerald-200 truncate select-all"
                         title={sig.verificationHash}
                       >
                         {sig.verificationHash}
@@ -727,7 +727,7 @@ export const PolicyLifecycleTab: React.FC<PolicyLifecycleTabProps> = ({
                         <ExternalLink className="w-3 h-3" />
                       </button>
 
-                      <div className="flex items-center space-x-1 text-[10px] font-bold text-emerald-700">
+                      <div className="flex items-center space-x-1 text-xs font-bold text-emerald-700">
                         <CheckCircle2 className="w-3 h-3" />
                         <span>Tamper-Evident</span>
                       </div>
@@ -829,15 +829,15 @@ export const PolicyLifecycleTab: React.FC<PolicyLifecycleTabProps> = ({
                           <td className="py-3 px-4 font-mono font-bold text-blue-700">{doc.docCode}</td>
                           <td className="py-3 px-4">
                             <div className="font-semibold text-slate-900">{doc.title}</div>
-                            <div className="text-[11px] text-slate-400">{doc.category}</div>
+                            <div className="text-xs text-slate-400">{doc.category}</div>
                           </td>
                           <td className="py-3 px-4">
-                            <span className="px-2 py-0.5 rounded font-mono font-bold text-[11px] bg-slate-100 text-slate-700 border border-slate-200">
+                            <span className="px-2 py-0.5 rounded font-mono font-bold text-xs bg-slate-100 text-slate-700 border border-slate-200">
                               v{doc.version}
                             </span>
                           </td>
                           <td className="py-3 px-4">
-                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold border ${
+                            <span className={`px-2 py-0.5 rounded text-xs font-bold border ${
                               stage === 'PUBLISHED'
                                 ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                                 : stage === 'EXECUTIVE_CISO'
@@ -849,15 +849,15 @@ export const PolicyLifecycleTab: React.FC<PolicyLifecycleTabProps> = ({
                           </td>
                           <td className="py-3 px-4">
                             {sigs.length > 0 ? (
-                              <span className="flex items-center space-x-1 text-emerald-700 font-bold text-[11px]">
+                              <span className="flex items-center space-x-1 text-emerald-700 font-bold text-xs">
                                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
                                 <span>{sigs.length} Sealed</span>
                               </span>
                             ) : (
-                              <span className="text-slate-400 text-[11px]">Unsigned</span>
+                              <span className="text-slate-400 text-xs">Unsigned</span>
                             )}
                           </td>
-                          <td className="py-3 px-4 text-slate-600 text-[11px]">
+                          <td className="py-3 px-4 text-slate-600 text-xs">
                             {nextRev.dateString}
                           </td>
                           <td className="py-3 px-4 text-right">
@@ -893,7 +893,7 @@ export const PolicyLifecycleTab: React.FC<PolicyLifecycleTabProps> = ({
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-slate-900">Advance Approval Workflow</h3>
-                  <div className="text-[11px] text-slate-500">{activeDoc.docCode} — {activeDoc.title}</div>
+                  <div className="text-xs text-slate-500">{activeDoc.docCode} — {activeDoc.title}</div>
                 </div>
               </div>
               <button
@@ -908,7 +908,7 @@ export const PolicyLifecycleTab: React.FC<PolicyLifecycleTabProps> = ({
               <div className="text-xs font-bold text-blue-900">
                 Target Stage: {nextStageConfig.label}
               </div>
-              <div className="text-[11px] text-blue-800 leading-snug">
+              <div className="text-xs text-blue-800 leading-snug">
                 {nextStageConfig.description}
               </div>
             </div>
@@ -926,7 +926,7 @@ export const PolicyLifecycleTab: React.FC<PolicyLifecycleTabProps> = ({
               />
             </div>
 
-            <div className="text-[11px] text-slate-500">
+            <div className="text-xs text-slate-500">
               Authorized User: <span className="font-semibold text-slate-800">{currentUser.name} ({currentRole})</span>
             </div>
 

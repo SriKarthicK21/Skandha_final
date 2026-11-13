@@ -202,7 +202,7 @@ export class ClientPilotLifecycleService {
         syncLatencyMs: 64,
         failureCount: 0,
         requiresCustomerCredentials: true,
-        notes: 'Streaming DLP telemetry and endpoint sensor status.'
+        notes: 'Sample data — not verified. No endpoint sensor or DLP telemetry is connected in this environment.'
       },
       {
         id: 'conn-sentinel',

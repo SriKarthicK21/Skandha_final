@@ -132,7 +132,7 @@ export const BrandGuardTakedownDetailDrawer: React.FC<BrandGuardTakedownDetailDr
         }`}>
           <div className="space-y-1.5 min-w-0 flex-1">
             <div className="flex items-center space-x-2 flex-wrap gap-y-1">
-              <span className={`px-2 py-0.5 rounded text-[10px] font-bold font-mono uppercase tracking-wider border ${
+              <span className={`px-2 py-0.5 rounded text-xs font-bold font-mono uppercase tracking-wider border ${
                 item.severity === 'CRITICAL'
                   ? 'bg-rose-500/20 text-rose-400 border-rose-500/30'
                   : 'bg-amber-500/20 text-amber-400 border-amber-500/30'
@@ -199,7 +199,7 @@ export const BrandGuardTakedownDetailDrawer: React.FC<BrandGuardTakedownDetailDr
               sla.isOverdue ? 'text-rose-400 animate-pulse' : item.currentStage === 'OFFLINE_VERIFIED' ? 'text-emerald-400' : 'text-indigo-400'
             }`} />
             <span className="font-semibold">SLA Status:</span>
-            <span className={`font-mono font-bold px-2 py-0.5 rounded text-[11px] ${
+            <span className={`font-mono font-bold px-2 py-0.5 rounded text-xs ${
               sla.isOverdue
                 ? 'bg-rose-500/30 text-rose-200 border border-rose-500/40 animate-pulse'
                 : item.currentStage === 'OFFLINE_VERIFIED'
@@ -210,7 +210,7 @@ export const BrandGuardTakedownDetailDrawer: React.FC<BrandGuardTakedownDetailDr
             </span>
           </div>
 
-          <div className="text-[11px] font-mono text-slate-400 flex items-center space-x-2">
+          <div className="text-xs font-mono text-slate-400 flex items-center space-x-2">
             <span>Target: &le; {item.slaMaxHours}h</span>
             <span>&bull;</span>
             <span>Deadline: {new Date(item.targetSlaDeadline).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', month: 'short', day: 'numeric' })}</span>
@@ -282,7 +282,7 @@ export const BrandGuardTakedownDetailDrawer: React.FC<BrandGuardTakedownDetailDr
                         }`}
                       >
                         <div className="flex items-center space-x-3">
-                          <div className={`w-6 h-6 rounded-full flex items-center justify-center font-bold text-[10px] shrink-0 ${
+                          <div className={`w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs shrink-0 ${
                             isCurrent
                               ? 'bg-indigo-600 text-white'
                               : isCompleted
@@ -293,17 +293,17 @@ export const BrandGuardTakedownDetailDrawer: React.FC<BrandGuardTakedownDetailDr
                           </div>
                           <div>
                             <span className="block">{s.label}</span>
-                            <span className="text-[10px] font-normal text-slate-400">{s.slaDesc}</span>
+                            <span className="text-xs font-normal text-slate-400">{s.slaDesc}</span>
                           </div>
                         </div>
 
                         <div className="text-right">
                           {timestamp ? (
-                            <span className="text-[10px] font-mono text-slate-400 block">
+                            <span className="text-xs font-mono text-slate-400 block">
                               {new Date(timestamp).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' })}
                             </span>
                           ) : (
-                            <span className="text-[10px] text-slate-500 italic">Pending</span>
+                            <span className="text-xs text-slate-500 italic">Pending</span>
                           )}
                         </div>
                       </div>
@@ -345,30 +345,30 @@ export const BrandGuardTakedownDetailDrawer: React.FC<BrandGuardTakedownDetailDr
               <div className={`p-4 rounded-xl border space-y-3 text-xs ${
                 theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/60 border-slate-800'
               }`}>
-                <h4 className="font-bold uppercase tracking-wider text-slate-400 text-[11px]">
+                <h4 className="font-bold uppercase tracking-wider text-slate-400 text-xs">
                   Target Perimeter Intelligence
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <span className="text-slate-400 block text-[11px]">Assigned Case Owner:</span>
+                    <span className="text-slate-400 block text-xs">Assigned Case Owner:</span>
                     <span className="font-medium">Arjun Mehta (ThreatOps Sentry)</span>
                   </div>
                   <div>
-                    <span className="text-slate-400 block text-[11px]">Detection Source:</span>
+                    <span className="text-slate-400 block text-xs">Detection Source:</span>
                     <span className="font-mono">CT Log Stream (CertStream ViT)</span>
                   </div>
                   <div>
-                    <span className="text-slate-400 block text-[11px]">Case Initiated At:</span>
+                    <span className="text-slate-400 block text-xs">Case Initiated At:</span>
                     <span className="font-mono">{new Date(item.initiatedAt).toLocaleString()}</span>
                   </div>
                   <div>
-                    <span className="text-slate-400 block text-[11px]">Last Verification Sweep:</span>
+                    <span className="text-slate-400 block text-xs">Last Verification Sweep:</span>
                     <span className="font-mono">
                       {item.lastVerificationPingAt ? new Date(item.lastVerificationPingAt).toLocaleString() : 'Just now'}
                     </span>
                   </div>
                   <div className="sm:col-span-2">
-                    <span className="text-slate-400 block text-[11px]">Target URL:</span>
+                    <span className="text-slate-400 block text-xs">Target URL:</span>
                     <span className="font-mono text-indigo-400 break-all">{item.targetUrl}</span>
                   </div>
                 </div>
@@ -427,7 +427,7 @@ export const BrandGuardTakedownDetailDrawer: React.FC<BrandGuardTakedownDetailDr
                 <div className={`p-3.5 rounded-xl border space-y-1 ${
                   theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/60 border-slate-800'
                 }`}>
-                  <span className="text-slate-400 block text-[11px]">DNS Resolution Status</span>
+                  <span className="text-slate-400 block text-xs">DNS Resolution Status</span>
                   <div className="flex items-center space-x-2">
                     <span className={`w-2.5 h-2.5 rounded-full ${
                       item.verificationResults?.dnsStatus === 'NXDOMAIN_UNRESOLVED'
@@ -440,7 +440,7 @@ export const BrandGuardTakedownDetailDrawer: React.FC<BrandGuardTakedownDetailDr
                       {item.verificationResults?.dnsStatus || 'ACTIVE_RESOLVING'}
                     </span>
                   </div>
-                  <span className="text-[10px] text-slate-400 block">
+                  <span className="text-xs text-slate-400 block">
                     Protocol: DoH RFC 8484 via Cloudflare 1.1.1.1
                   </span>
                 </div>
@@ -448,12 +448,12 @@ export const BrandGuardTakedownDetailDrawer: React.FC<BrandGuardTakedownDetailDr
                 <div className={`p-3.5 rounded-xl border space-y-1 ${
                   theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/60 border-slate-800'
                 }`}>
-                  <span className="text-slate-400 block text-[11px]">HTTP Endpoint Status</span>
+                  <span className="text-slate-400 block text-xs">HTTP Endpoint Status</span>
                   <div className="flex items-center space-x-2">
                     <span className="font-mono font-bold text-sm">
                       HTTP {item.verificationResults?.httpStatusCode || 200}
                     </span>
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                    <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                       item.verificationResults?.isSiteAlive
                         ? 'bg-rose-500/20 text-rose-400 border border-rose-500/30'
                         : 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
@@ -461,21 +461,21 @@ export const BrandGuardTakedownDetailDrawer: React.FC<BrandGuardTakedownDetailDr
                       {item.verificationResults?.isSiteAlive ? 'ONLINE (ACTIVE)' : 'DEAD (OFFLINE)'}
                     </span>
                   </div>
-                  <span className="text-[10px] text-slate-400 block">
+                  <span className="text-xs text-slate-400 block">
                     TLS Handshake: {item.verificationResults?.tlsHandshake || 'ACTIVE_VALID'}
                   </span>
                 </div>
               </div>
 
               {/* Technical Verification Probe Stream */}
-              <div className={`p-4 rounded-xl border space-y-2 font-mono text-[11px] ${
+              <div className={`p-4 rounded-xl border space-y-2 font-mono text-xs ${
                 theme === 'light' ? 'bg-slate-900 text-slate-200 border-slate-800' : 'bg-black/90 text-slate-300 border-slate-800'
               }`}>
                 <div className="flex items-center space-x-2 text-indigo-400 font-bold">
                   <Terminal className="w-3.5 h-3.5 text-indigo-400" />
                   <span>Live Probe Execution Console:</span>
                 </div>
-                <div className="space-y-1 text-slate-400 text-[10px]">
+                <div className="space-y-1 text-slate-400 text-xs">
                   <div>&gt; SEND DOH query: A {item.targetDomain} -&gt; 1.1.1.1:443 (application/dns-message)</div>
                   <div>&gt; RECV {item.verificationResults?.dnsStatus === 'NXDOMAIN_UNRESOLVED' ? 'NXDOMAIN (RCODE 3)' : 'A 185.220.101.5 (RCODE 0)'}</div>
                   <div>&gt; HTTPS CONNECT {item.targetDomain}:443 -&gt; Handshake: {item.verificationResults?.tlsHandshake}</div>
@@ -495,11 +495,11 @@ export const BrandGuardTakedownDetailDrawer: React.FC<BrandGuardTakedownDetailDr
                   <Mail className="w-4 h-4 text-indigo-400" />
                   <h4 className="font-bold">RFC 2142 Automated Registrar Communication</h4>
                 </div>
-                <p className="text-slate-400 text-[11px]">
+                <p className="text-slate-400 text-xs">
                   Tamper-evident legal complaint dispatched to {item.registrar} abuse desk with DKIM signing and RFC 2142 compliance headers.
                 </p>
 
-                <div className="space-y-2 text-[11px]">
+                <div className="space-y-2 text-xs">
                   <div className="flex justify-between border-b border-slate-800/60 pb-1.5">
                     <span className="text-slate-400">Recipient:</span>
                     <span className="font-mono text-slate-200">abuse@{item.registrar.toLowerCase().replace(/[^a-z0-9]/g, '')}.com</span>
@@ -532,50 +532,50 @@ export const BrandGuardTakedownDetailDrawer: React.FC<BrandGuardTakedownDetailDr
               <div className={`p-4 rounded-xl border space-y-3 ${
                 theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/60 border-slate-800'
               }`}>
-                <h4 className="font-bold uppercase tracking-wider text-slate-400 text-[11px]">
+                <h4 className="font-bold uppercase tracking-wider text-slate-400 text-xs">
                   Cryptographic Audit Trail (ISO 27001 A.5.7)
                 </h4>
                 <div className="space-y-2.5">
-                  <div className="flex items-start space-x-2 text-[11px]">
+                  <div className="flex items-start space-x-2 text-xs">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 mt-1 shrink-0" />
                     <div>
                       <span className="font-semibold text-slate-200">Case Created & Notice Drafted</span>
-                      <span className="block text-[10px] text-slate-400 font-mono">{new Date(item.initiatedAt).toLocaleString()}</span>
+                      <span className="block text-xs text-slate-400 font-mono">{new Date(item.initiatedAt).toLocaleString()}</span>
                     </div>
                   </div>
                   {item.stageTimestamps.submittedAt && (
-                    <div className="flex items-start space-x-2 text-[11px]">
+                    <div className="flex items-start space-x-2 text-xs">
                       <span className="w-2 h-2 rounded-full bg-indigo-400 mt-1 shrink-0" />
                       <div>
                         <span className="font-semibold text-slate-200">Dispatched RFC 2142 Notice to {item.registrar}</span>
-                        <span className="block text-[10px] text-slate-400 font-mono">{new Date(item.stageTimestamps.submittedAt).toLocaleString()}</span>
+                        <span className="block text-xs text-slate-400 font-mono">{new Date(item.stageTimestamps.submittedAt).toLocaleString()}</span>
                       </div>
                     </div>
                   )}
                   {item.stageTimestamps.hostAckAt && (
-                    <div className="flex items-start space-x-2 text-[11px]">
+                    <div className="flex items-start space-x-2 text-xs">
                       <span className="w-2 h-2 rounded-full bg-amber-400 mt-1 shrink-0" />
                       <div>
                         <span className="font-semibold text-slate-200">Hosting Provider Acknowledged Ticket</span>
-                        <span className="block text-[10px] text-slate-400 font-mono">{new Date(item.stageTimestamps.hostAckAt).toLocaleString()}</span>
+                        <span className="block text-xs text-slate-400 font-mono">{new Date(item.stageTimestamps.hostAckAt).toLocaleString()}</span>
                       </div>
                     </div>
                   )}
                   {item.stageTimestamps.dnsRevokedAt && (
-                    <div className="flex items-start space-x-2 text-[11px]">
+                    <div className="flex items-start space-x-2 text-xs">
                       <span className="w-2 h-2 rounded-full bg-purple-400 mt-1 shrink-0" />
                       <div>
                         <span className="font-semibold text-slate-200">Registrar Suspended Domain (ClientHold status verified)</span>
-                        <span className="block text-[10px] text-slate-400 font-mono">{new Date(item.stageTimestamps.dnsRevokedAt).toLocaleString()}</span>
+                        <span className="block text-xs text-slate-400 font-mono">{new Date(item.stageTimestamps.dnsRevokedAt).toLocaleString()}</span>
                       </div>
                     </div>
                   )}
                   {item.stageTimestamps.offlineVerifiedAt && (
-                    <div className="flex items-start space-x-2 text-[11px]">
+                    <div className="flex items-start space-x-2 text-xs">
                       <span className="w-2 h-2 rounded-full bg-emerald-400 mt-1 shrink-0" />
                       <div>
                         <span className="font-semibold text-emerald-400">DNS Resolution Confirmed NXDOMAIN &bull; Takedown Complete</span>
-                        <span className="block text-[10px] text-slate-400 font-mono">{new Date(item.stageTimestamps.offlineVerifiedAt).toLocaleString()}</span>
+                        <span className="block text-xs text-slate-400 font-mono">{new Date(item.stageTimestamps.offlineVerifiedAt).toLocaleString()}</span>
                       </div>
                     </div>
                   )}
@@ -589,7 +589,7 @@ export const BrandGuardTakedownDetailDrawer: React.FC<BrandGuardTakedownDetailDr
         <div className={`p-4 border-t flex items-center justify-between gap-3 ${
           theme === 'light' ? 'border-slate-200 bg-slate-50' : 'border-slate-800 bg-[#0B101D]'
         }`}>
-          <span className="text-[11px] text-slate-400 font-mono">
+          <span className="text-xs text-slate-400 font-mono">
             Control Ref: ISO 27001 A.5.7 Threat Intel / A.5.20 Supplier Security
           </span>
           <button

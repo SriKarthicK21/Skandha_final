@@ -67,7 +67,7 @@ export const VendorDueDiligenceWorkspace: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div className="flex items-center space-x-2 mb-1.5">
-              <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded border bg-emerald-500/15 text-emerald-400 border-emerald-500/30">
+              <span className="text-xs uppercase font-bold tracking-wider px-2 py-0.5 rounded border bg-emerald-500/15 text-emerald-400 border-emerald-500/30">
                 Risk-Based Due Diligence Engine
               </span>
               <span className="text-xs text-slate-400 font-mono">
@@ -110,27 +110,27 @@ export const VendorDueDiligenceWorkspace: React.FC = () => {
         {/* Score & Progress Strip */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-5 pt-4 border-t border-slate-200 dark:border-slate-800">
           <div className={`p-3 rounded-xl border ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-800/60 border-slate-700'}`}>
-            <span className="text-[10px] uppercase font-bold text-slate-400 block">Assessment Score</span>
+            <span className="text-xs uppercase font-bold text-slate-400 block">Assessment Score</span>
             <div className="text-lg font-black text-emerald-400 mt-0.5">{currentAssessment.overallScorePercent}%</div>
-            <span className="text-[10px] text-slate-400">Weighted compliance index</span>
+            <span className="text-xs text-slate-400">Weighted compliance index</span>
           </div>
 
           <div className={`p-3 rounded-xl border ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-800/60 border-slate-700'}`}>
-            <span className="text-[10px] uppercase font-bold text-slate-400 block">Questions Completed</span>
+            <span className="text-xs uppercase font-bold text-slate-400 block">Questions Completed</span>
             <div className="text-lg font-black text-sky-400 mt-0.5">{currentAssessment.answeredQuestions} / {currentAssessment.totalQuestions}</div>
-            <span className="text-[10px] text-slate-400">100% Mandatory Answered</span>
+            <span className="text-xs text-slate-400">100% Mandatory Answered</span>
           </div>
 
           <div className={`p-3 rounded-xl border ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-800/60 border-slate-700'}`}>
-            <span className="text-[10px] uppercase font-bold text-slate-400 block">Evidence Attachments</span>
+            <span className="text-xs uppercase font-bold text-slate-400 block">Evidence Attachments</span>
             <div className="text-lg font-black text-indigo-400 mt-0.5">{currentAssessment.evidenceItemsProvidedCount} Documents</div>
-            <span className="text-[10px] text-slate-400">Cryptographically Sealed</span>
+            <span className="text-xs text-slate-400">Cryptographically Sealed</span>
           </div>
 
           <div className={`p-3 rounded-xl border ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-800/60 border-slate-700'}`}>
-            <span className="text-[10px] uppercase font-bold text-slate-400 block">Assurance Status</span>
+            <span className="text-xs uppercase font-bold text-slate-400 block">Assurance Status</span>
             <div className="text-lg font-black text-teal-400 mt-0.5">{currentAssessment.status}</div>
-            <span className="text-[10px] text-slate-400">Lead Assessor: {currentAssessment.leadAssessor}</span>
+            <span className="text-xs text-slate-400">Lead Assessor: {currentAssessment.leadAssessor}</span>
           </div>
         </div>
       </div>
@@ -178,14 +178,14 @@ export const VendorDueDiligenceWorkspace: React.FC = () => {
             <div className="flex items-start justify-between gap-3">
               <div className="space-y-1">
                 <div className="flex items-center space-x-2">
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded border bg-slate-800 text-sky-300 border-slate-700">
+                  <span className="text-xs font-mono px-2 py-0.5 rounded border bg-slate-800 text-sky-300 border-slate-700">
                     {q.questionCode}
                   </span>
-                  <span className="text-[10px] uppercase font-bold text-slate-400">
+                  <span className="text-xs uppercase font-bold text-slate-400">
                     {q.category.replace(/_/g, ' ')}
                   </span>
                   {q.isMandatory && (
-                    <span className="text-[10px] px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-400 font-bold border border-rose-500/30">
+                    <span className="text-xs px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-400 font-bold border border-rose-500/30">
                       MANDATORY
                     </span>
                   )}
@@ -203,17 +203,17 @@ export const VendorDueDiligenceWorkspace: React.FC = () => {
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>YES_FULL_COMPLIANCE</span>
                 </span>
-                <span className="text-[10px] font-mono text-slate-400">Weight: {q.weight}/10</span>
+                <span className="text-xs font-mono text-slate-400">Weight: {q.weight}/10</span>
               </div>
             </div>
 
             {/* Mapped Controls & Evidence Requirements Strip */}
-            <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+            <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="flex items-center space-x-2">
                 <span className="text-slate-400 font-semibold">Mapped Controls:</span>
                 <div className="flex flex-wrap gap-1">
                   {q.mappedControlIds.map(ctrl => (
-                    <span key={ctrl} className="px-1.5 py-0.2 rounded bg-indigo-500/15 text-indigo-300 font-mono text-[10px] border border-indigo-500/30">
+                    <span key={ctrl} className="px-1.5 py-0.2 rounded bg-indigo-500/15 text-indigo-300 font-mono text-xs border border-indigo-500/30">
                       {ctrl}
                     </span>
                   ))}

@@ -440,16 +440,16 @@ export const MASIncidentResponseWorkbench: React.FC<MASIncidentResponseWorkbench
                 <AlertOctagon className="w-4 h-4 text-rose-400 animate-pulse" />
                 MAS 1-Hour Statutory Incident Notification Engine
               </span>
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-slate-800 text-slate-300 border border-slate-700">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono bg-slate-800 text-slate-300 border border-slate-700">
                 Notice 644/655 Cl. 8 • Notice PSN01 Cl. 9
               </span>
               {drillMode ? (
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center gap-1">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center gap-1">
                   <Zap className="w-3 h-3 text-amber-400" />
                   SIMULATION / TABLETOP DRILL
                 </span>
               ) : (
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
                   LIVE REGULATORY DISPATCH MODE
                 </span>
               )}
@@ -555,31 +555,31 @@ export const MASIncidentResponseWorkbench: React.FC<MASIncidentResponseWorkbench
           {/* Right: Quick Adjustment Controls & Formal Dispatch Button */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
             <div className="flex items-center gap-1.5 bg-slate-950 p-1.5 rounded-xl border border-slate-800">
-              <span className="text-[10px] text-slate-400 px-2 font-semibold">Simulate Elapsed:</span>
+              <span className="text-xs text-slate-400 px-2 font-semibold">Simulate Elapsed:</span>
               <button
                 onClick={() => handleSetDiscoveryElapsed(5)}
-                className="px-2 py-1 text-[11px] rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer"
+                className="px-2 py-1 text-xs rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer"
                 title="5m ago (55m left)"
               >
                 5m
               </button>
               <button
                 onClick={() => handleSetDiscoveryElapsed(25)}
-                className="px-2 py-1 text-[11px] rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer"
+                className="px-2 py-1 text-xs rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer"
                 title="25m ago (35m left)"
               >
                 25m
               </button>
               <button
                 onClick={() => handleSetDiscoveryElapsed(48)}
-                className="px-2 py-1 text-[11px] rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer"
+                className="px-2 py-1 text-xs rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer"
                 title="48m ago (12m left - Critical)"
               >
                 48m
               </button>
               <button
                 onClick={() => handleSetDiscoveryElapsed(65)}
-                className="px-2 py-1 text-[11px] rounded-lg bg-red-950 hover:bg-red-900 text-red-300 border border-red-800 cursor-pointer"
+                className="px-2 py-1 text-xs rounded-lg bg-red-950 hover:bg-red-900 text-red-300 border border-red-800 cursor-pointer"
                 title="65m ago (Breached)"
               >
                 65m
@@ -603,7 +603,7 @@ export const MASIncidentResponseWorkbench: React.FC<MASIncidentResponseWorkbench
 
         {/* SLA Progress Bar */}
         <div className="mt-5 space-y-1.5">
-          <div className="flex justify-between text-[11px] text-slate-400">
+          <div className="flex justify-between text-xs text-slate-400">
             <span>Progress through 60-minute window</span>
             <span>{Math.round(percentRemaining)}% time remaining</span>
           </div>
@@ -631,7 +631,7 @@ export const MASIncidentResponseWorkbench: React.FC<MASIncidentResponseWorkbench
               <strong className="font-bold text-red-300 block text-xs uppercase tracking-wide">
                 STATUTORY NOTIFICATION DEFAULT DETECTED
               </strong>
-              <p className="text-[11px] text-red-200/90 leading-relaxed">
+              <p className="text-xs text-red-200/90 leading-relaxed">
                 The 60-minute statutory window under MAS Notice 644/655 has elapsed. Immediate emergency escalation to Chief Risk Officer, General Counsel, and designated MAS Supervisory Officer is required. Detailed explanation of the delay must be documented in Section 2 of the Post-Incident Report.
               </p>
             </div>
@@ -645,7 +645,7 @@ export const MASIncidentResponseWorkbench: React.FC<MASIncidentResponseWorkbench
               <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
               <div>
                 <span className="font-bold text-emerald-300 block">Formal Notification Dispatched</span>
-                <span className="text-[11px] font-mono text-emerald-200/80">
+                <span className="text-xs font-mono text-emerald-200/80">
                   Receipt Token: {dispatchReceiptHash} • Dispatched at {new Date(dispatchTimestamp || '').toLocaleTimeString()} SGT
                 </span>
               </div>
@@ -798,7 +798,7 @@ export const MASIncidentResponseWorkbench: React.FC<MASIncidentResponseWorkbench
             <div className="space-y-2">
               <label className="text-xs font-semibold text-slate-300 flex items-center justify-between">
                 <span>1. Service Criticality & System Designation</span>
-                <span className="text-[11px] text-rose-400 font-mono">Weight: {severityResult.factorBreakdown.serviceCriticalityScore} pts</span>
+                <span className="text-xs text-rose-400 font-mono">Weight: {severityResult.factorBreakdown.serviceCriticalityScore} pts</span>
               </label>
               <select
                 value={serviceCriticality}
@@ -816,7 +816,7 @@ export const MASIncidentResponseWorkbench: React.FC<MASIncidentResponseWorkbench
             <div className="space-y-2">
               <label className="text-xs font-semibold text-slate-300 flex items-center justify-between">
                 <span>2. Outage Duration / Projected MTTR</span>
-                <span className="text-[11px] text-rose-400 font-mono">Weight: {severityResult.factorBreakdown.outageDurationScore} pts</span>
+                <span className="text-xs text-rose-400 font-mono">Weight: {severityResult.factorBreakdown.outageDurationScore} pts</span>
               </label>
               <select
                 value={outageDuration}
@@ -834,7 +834,7 @@ export const MASIncidentResponseWorkbench: React.FC<MASIncidentResponseWorkbench
             <div className="space-y-2">
               <label className="text-xs font-semibold text-slate-300 flex items-center justify-between">
                 <span>3. Customer & Transaction Impact Scope</span>
-                <span className="text-[11px] text-rose-400 font-mono">Weight: {severityResult.factorBreakdown.customerImpactScore} pts</span>
+                <span className="text-xs text-rose-400 font-mono">Weight: {severityResult.factorBreakdown.customerImpactScore} pts</span>
               </label>
               <select
                 value={customerImpact}
@@ -852,7 +852,7 @@ export const MASIncidentResponseWorkbench: React.FC<MASIncidentResponseWorkbench
             <div className="space-y-2">
               <label className="text-xs font-semibold text-slate-300 flex items-center justify-between">
                 <span>4. Cyber Compromise & Data Confidentiality</span>
-                <span className="text-[11px] text-rose-400 font-mono">Weight: {severityResult.factorBreakdown.cyberCompromiseScore} pts</span>
+                <span className="text-xs text-rose-400 font-mono">Weight: {severityResult.factorBreakdown.cyberCompromiseScore} pts</span>
               </label>
               <select
                 value={cyberCompromise}
@@ -870,7 +870,7 @@ export const MASIncidentResponseWorkbench: React.FC<MASIncidentResponseWorkbench
             <div className="space-y-2">
               <label className="text-xs font-semibold text-slate-300 flex items-center justify-between">
                 <span>5. Financial Loss & Systemic Market Risk</span>
-                <span className="text-[11px] text-rose-400 font-mono">Weight: {severityResult.factorBreakdown.financialExposureScore} pts</span>
+                <span className="text-xs text-rose-400 font-mono">Weight: {severityResult.factorBreakdown.financialExposureScore} pts</span>
               </label>
               <select
                 value={financialExposure}
@@ -887,7 +887,7 @@ export const MASIncidentResponseWorkbench: React.FC<MASIncidentResponseWorkbench
             <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 flex items-center justify-between">
               <div className="space-y-0.5">
                 <span className="text-xs font-bold text-white block">Designated Critical Information System (CIS)</span>
-                <span className="text-[11px] text-slate-400">Triggers mandatory statutory scrutiny under MAS Notice 644/655.</span>
+                <span className="text-xs text-slate-400">Triggers mandatory statutory scrutiny under MAS Notice 644/655.</span>
               </div>
               <input
                 type="checkbox"
@@ -910,14 +910,14 @@ export const MASIncidentResponseWorkbench: React.FC<MASIncidentResponseWorkbench
               <div className="flex items-center gap-4">
                 <div className="w-16 h-16 rounded-2xl bg-slate-950 border border-slate-750 flex flex-col items-center justify-center font-mono font-extrabold text-2xl text-rose-400 shrink-0 shadow-inner">
                   {severityResult.totalScore}
-                  <span className="text-[9px] text-slate-500 -mt-1 font-sans">/ 100</span>
+                  <span className="text-xs text-slate-500 -mt-1 font-sans">/ 100</span>
                 </div>
 
                 <div className="space-y-1">
                   <span className={`px-2.5 py-1 rounded-lg text-xs font-bold border inline-block ${severityResult.riskTierBadgeColor}`}>
                     {severityResult.severityLabel}
                   </span>
-                  <p className="text-[11px] text-slate-300 font-semibold">
+                  <p className="text-xs text-slate-300 font-semibold">
                     {severityResult.isMandatory1HourNotice
                       ? '⚠️ STATUTORY 1-HOUR MAS NOTIFICATION MANDATORY'
                       : 'ℹ️ DISCRETIONARY / INTERNAL RESOLUTION LOG'}
@@ -927,8 +927,8 @@ export const MASIncidentResponseWorkbench: React.FC<MASIncidentResponseWorkbench
 
               {/* Statutory Verdict Callout */}
               <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 text-xs space-y-1.5">
-                <span className="font-bold text-rose-300 block text-[11px]">Regulatory Basis:</span>
-                <p className="text-slate-300 text-[11px] leading-relaxed">
+                <span className="font-bold text-rose-300 block text-xs">Regulatory Basis:</span>
+                <p className="text-slate-300 text-xs leading-relaxed">
                   {severityResult.regulatoryNoticeReason}
                 </p>
               </div>
@@ -936,10 +936,10 @@ export const MASIncidentResponseWorkbench: React.FC<MASIncidentResponseWorkbench
               {/* Fine disclosure warning */}
               {severityResult.statutorySanctionWarning && (
                 <div className="p-3 bg-red-950/40 border border-red-500/40 rounded-xl text-xs text-red-200 space-y-1">
-                  <span className="font-bold text-red-300 block text-[11px] uppercase tracking-wider">
+                  <span className="font-bold text-red-300 block text-xs uppercase tracking-wider">
                     Statutory Sanction Disclosure:
                   </span>
-                  <p className="text-[11px] text-red-200/90 leading-relaxed">
+                  <p className="text-xs text-red-200/90 leading-relaxed">
                     {severityResult.statutorySanctionWarning}
                   </p>
                 </div>
@@ -947,8 +947,8 @@ export const MASIncidentResponseWorkbench: React.FC<MASIncidentResponseWorkbench
 
               {/* Factor Score Bar Graph */}
               <div className="space-y-2 pt-2 border-t border-slate-800 text-xs">
-                <span className="font-semibold text-slate-400 block text-[11px]">Factor Contribution:</span>
-                <div className="space-y-1 text-[11px]">
+                <span className="font-semibold text-slate-400 block text-xs">Factor Contribution:</span>
+                <div className="space-y-1 text-xs">
                   <div className="flex justify-between text-slate-400">
                     <span>Service Criticality</span>
                     <span className="font-mono text-white">{severityResult.factorBreakdown.serviceCriticalityScore} pts</span>
@@ -1143,7 +1143,7 @@ export const MASIncidentResponseWorkbench: React.FC<MASIncidentResponseWorkbench
                   <Globe className="w-4 h-4 text-indigo-400" />
                   Section 2B: Applicable MAS Circulars & Statutory Directives Linked ({linkedCirculars.length})
                 </span>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-xs text-slate-400">
                   Explicitly associate regulatory directives, circulars, and advisories to this notification for supervisory traceability.
                 </p>
               </div>
@@ -1178,13 +1178,13 @@ export const MASIncidentResponseWorkbench: React.FC<MASIncidentResponseWorkbench
                 >
                   <div className="space-y-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="font-mono font-bold text-indigo-300 px-2 py-0.5 rounded bg-slate-950 border border-indigo-900/50 text-[10px]">
+                      <span className="font-mono font-bold text-indigo-300 px-2 py-0.5 rounded bg-slate-950 border border-indigo-900/50 text-xs">
                         {cir.referenceCode}
                       </span>
                       <span className="font-bold text-white truncate max-w-md">{cir.title}</span>
                     </div>
                     {cir.relevance && (
-                      <p className="text-[11px] text-slate-400 italic">
+                      <p className="text-xs text-slate-400 italic">
                         Context: {cir.relevance}
                       </p>
                     )}
@@ -1240,7 +1240,7 @@ export const MASIncidentResponseWorkbench: React.FC<MASIncidentResponseWorkbench
                       <CheckSquare className={`w-4 h-4 ${checked ? 'text-rose-400' : 'text-slate-600'}`} />
                       <span className="font-medium truncate">{sys.systemName}</span>
                     </div>
-                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">
+                    <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">
                       RTO: {sys.rtoTargetHours}h
                     </span>
                   </div>
@@ -1304,44 +1304,44 @@ export const MASIncidentResponseWorkbench: React.FC<MASIncidentResponseWorkbench
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">
               <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono text-emerald-400 font-bold">DAY 1 - COMPLETED</span>
+                  <span className="text-xs font-mono text-emerald-400 font-bold">DAY 1 - COMPLETED</span>
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                 </div>
                 <strong className="text-white block font-semibold">1. Initial 1-Hour MAS Notification</strong>
-                <p className="text-slate-400 text-[11px]">
+                <p className="text-slate-400 text-xs">
                   Formal statutory notification dispatched to MAS TRS division with preliminary containment status.
                 </p>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono text-amber-400 font-bold">DAY 3-5 - IN MOTION</span>
+                  <span className="text-xs font-mono text-amber-400 font-bold">DAY 3-5 - IN MOTION</span>
                   <Clock className="w-4 h-4 text-amber-400" />
                 </div>
                 <strong className="text-white block font-semibold">2. Forensic Reconstruction & 5 Whys</strong>
-                <p className="text-slate-400 text-[11px]">
+                <p className="text-slate-400 text-xs">
                   Technical log forensic extraction, memory captures, database thread locks, and vendor code analysis.
                 </p>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono text-purple-400 font-bold">DAY 8-10</span>
+                  <span className="text-xs font-mono text-purple-400 font-bold">DAY 8-10</span>
                   <Layers className="w-4 h-4 text-purple-400" />
                 </div>
                 <strong className="text-white block font-semibold">3. CAPA Plan & Architecture Review</strong>
-                <p className="text-slate-400 text-[11px]">
+                <p className="text-slate-400 text-xs">
                   Draft permanent corrective and preventive actions with assigned owners and 30/60/90 day deadlines.
                 </p>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono text-rose-400 font-bold">DAY 14 - STATUTORY CUTOFF</span>
+                  <span className="text-xs font-mono text-rose-400 font-bold">DAY 14 - STATUTORY CUTOFF</span>
                   <AlertOctagon className="w-4 h-4 text-rose-400" />
                 </div>
                 <strong className="text-white block font-semibold">4. Formal Filing & Board Sign-off</strong>
-                <p className="text-slate-400 text-[11px]">
+                <p className="text-slate-400 text-xs">
                   Final submission endorsed by CISO, CTO, and presented to Board Risk Committee (BRC).
                 </p>
               </div>
@@ -1496,7 +1496,7 @@ export const MASIncidentResponseWorkbench: React.FC<MASIncidentResponseWorkbench
                       </span>
                       <strong className="text-sm text-white font-bold">{inc.title}</strong>
                     </div>
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                    <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                       inc.masNotificationStatus === 'WITHIN_SLA'
                         ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
                         : 'bg-red-500/20 text-red-300 border border-red-500/40'
@@ -1509,7 +1509,7 @@ export const MASIncidentResponseWorkbench: React.FC<MASIncidentResponseWorkbench
                     {inc.executiveSummary}
                   </p>
 
-                  <div className="flex flex-wrap items-center gap-4 text-[11px] text-slate-400 pt-1">
+                  <div className="flex flex-wrap items-center gap-4 text-xs text-slate-400 pt-1">
                     <span>Discovered: <strong>{new Date(inc.discoveryTimestamp).toLocaleString()}</strong></span>
                     <span>•</span>
                     <span>Severity: <strong className="text-rose-300">{inc.severity}</strong></span>
@@ -1581,23 +1581,23 @@ export const MASIncidentResponseWorkbench: React.FC<MASIncidentResponseWorkbench
                   >
                     <div className="space-y-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-mono font-bold text-indigo-300 px-2 py-0.5 rounded bg-slate-900 border border-indigo-900/60 text-[10px]">
+                        <span className="font-mono font-bold text-indigo-300 px-2 py-0.5 rounded bg-slate-900 border border-indigo-900/60 text-xs">
                           {c.referenceCode}
                         </span>
-                        <span className={`px-2 py-0.2 rounded text-[10px] font-bold ${
+                        <span className={`px-2 py-0.2 rounded text-xs font-bold ${
                           c.type === 'NOTICE' ? 'bg-rose-500/20 text-rose-300' : 'bg-indigo-500/20 text-indigo-300'
                         }`}>
                           {c.type}
                         </span>
                         {c.isStatutoryMandate && (
-                          <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-red-950 text-red-200 border border-red-800">
+                          <span className="px-1.5 py-0.2 rounded text-xs font-bold bg-red-950 text-red-200 border border-red-800">
                             Statutory
                           </span>
                         )}
-                        <span className="text-slate-500 text-[10px]">{c.issuanceDate}</span>
+                        <span className="text-slate-500 text-xs">{c.issuanceDate}</span>
                       </div>
                       <h4 className="font-bold text-white text-xs leading-snug">{c.title}</h4>
-                      <p className="text-[11px] text-slate-400 line-clamp-2 leading-relaxed">
+                      <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed">
                         {c.summary}
                       </p>
                     </div>

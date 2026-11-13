@@ -260,10 +260,10 @@ export const EnterpriseDataLineageModal: React.FC<EnterpriseDataLineageModalProp
                 <h3 className="text-base sm:text-lg font-bold tracking-tight">
                   End-to-End Data Lineage Model
                 </h3>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-500 border border-sky-500/20 font-bold uppercase">
+                <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-500 border border-sky-500/20 font-bold uppercase">
                   8-Hop Traceability
                 </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold flex items-center gap-1">
+                <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold flex items-center gap-1">
                   <Fingerprint className="w-3 h-3" />
                   WORM Verified
                 </span>
@@ -315,7 +315,7 @@ export const EnterpriseDataLineageModal: React.FC<EnterpriseDataLineageModalProp
                         }`}
                       >
                         <div className="flex items-center justify-between w-full">
-                          <span className="text-[10px] font-mono text-slate-400 font-bold">
+                          <span className="text-xs font-mono text-slate-400 font-bold">
                             Hop {hop.step}
                           </span>
                           <span className={`p-1 rounded-md border text-xs ${colorClasses}`}>
@@ -323,7 +323,7 @@ export const EnterpriseDataLineageModal: React.FC<EnterpriseDataLineageModalProp
                           </span>
                         </div>
                         <div>
-                          <div className="text-[9px] font-mono uppercase tracking-wider text-slate-400 font-bold truncate">
+                          <div className="text-xs font-mono uppercase tracking-wider text-slate-400 font-bold truncate">
                             {hop.type.replace('_', ' ')}
                           </div>
                           <div className="text-xs font-bold text-slate-900 dark:text-white truncate mt-0.5">
@@ -361,7 +361,7 @@ export const EnterpriseDataLineageModal: React.FC<EnterpriseDataLineageModalProp
                             Step {activeHop.step}: {activeHop.type.replace('_', ' ')}
                           </span>
                           {activeHop.status && (
-                            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-500/10 text-slate-300 border border-slate-600 font-bold">
+                            <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-500/10 text-slate-300 border border-slate-600 font-bold">
                               {activeHop.status}
                             </span>
                           )}
@@ -393,24 +393,24 @@ export const EnterpriseDataLineageModal: React.FC<EnterpriseDataLineageModalProp
                   {/* Hop Metadata Grid */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4 text-xs">
                     <div className="p-3 rounded-lg bg-slate-900/40 border border-slate-700/50">
-                      <span className="text-slate-400 font-mono text-[10px] uppercase">Entity Identifier</span>
+                      <span className="text-slate-400 font-mono text-xs uppercase">Entity Identifier</span>
                       <p className="font-bold text-slate-200 mt-0.5 font-mono">{activeHop.id}</p>
                     </div>
                     {activeHop.sourceTable && (
                       <div className="p-3 rounded-lg bg-slate-900/40 border border-slate-700/50">
-                        <span className="text-slate-400 font-mono text-[10px] uppercase">Relational Entity Table</span>
+                        <span className="text-slate-400 font-mono text-xs uppercase">Relational Entity Table</span>
                         <p className="font-bold text-slate-200 mt-0.5 font-mono">public.{activeHop.sourceTable}</p>
                       </div>
                     )}
                     {activeHop.frameworkRef && (
                       <div className="p-3 rounded-lg bg-slate-900/40 border border-slate-700/50">
-                        <span className="text-slate-400 font-mono text-[10px] uppercase">Framework Mapping</span>
+                        <span className="text-slate-400 font-mono text-xs uppercase">Framework Mapping</span>
                         <p className="font-bold text-slate-200 mt-0.5 truncate">{activeHop.frameworkRef}</p>
                       </div>
                     )}
                     {activeHop.slaDeadline && (
                       <div className="p-3 rounded-lg bg-slate-900/40 border border-slate-700/50">
-                        <span className="text-slate-400 font-mono text-[10px] uppercase">SLA Target Date</span>
+                        <span className="text-slate-400 font-mono text-xs uppercase">SLA Target Date</span>
                         <p className="font-bold text-rose-400 mt-0.5 flex items-center gap-1 font-mono">
                           <Clock className="w-3.5 h-3.5" />
                           {activeHop.slaDeadline}
@@ -419,8 +419,8 @@ export const EnterpriseDataLineageModal: React.FC<EnterpriseDataLineageModalProp
                     )}
                     {activeHop.sha256Hash && (
                       <div className="p-3 rounded-lg bg-slate-900/40 border border-slate-700/50 col-span-1 sm:col-span-2">
-                        <span className="text-slate-400 font-mono text-[10px] uppercase">SHA-256 Provenance Hash</span>
-                        <p className="font-bold text-emerald-400 mt-0.5 font-mono truncate text-[11px]">
+                        <span className="text-slate-400 font-mono text-xs uppercase">SHA-256 Provenance Hash</span>
+                        <p className="font-bold text-emerald-400 mt-0.5 font-mono truncate text-xs">
                           {activeHop.sha256Hash}
                         </p>
                       </div>
@@ -445,7 +445,7 @@ export const EnterpriseDataLineageModal: React.FC<EnterpriseDataLineageModalProp
                   <span className="text-emerald-500 font-bold">•</span>
                   <span className="text-emerald-500 font-semibold">{lineage.auditVerification.immutabilityStatus}</span>
                 </div>
-                <div className="font-mono text-[11px] truncate">
+                <div className="font-mono text-xs truncate">
                   Checksum: <span className="text-slate-300">{lineage.auditVerification.lineageIntegrityChecksum}</span>
                 </div>
               </div>

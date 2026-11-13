@@ -103,7 +103,7 @@ export const Clause52And75AuditEvidenceHub: React.FC = () => {
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200">
+                <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200">
                   Pillar 5: Audit Evidence Automation
                 </span>
                 <span className="text-xs text-slate-500">Clause 5.2 &amp; Clause 7.5 Compliance</span>
@@ -152,7 +152,7 @@ export const Clause52And75AuditEvidenceHub: React.FC = () => {
           <p>
             &ldquo;Top Management and the Board of Directors of <strong>{currentTenant?.name || 'Authorized Organization'}</strong> hereby establish the Information Security Policy suite as the definitive operating baseline for all corporate data processing, cloud infrastructure, and personnel. Information security is recognized not merely as an IT function, but as a strategic enabler of business resilience, customer trust, and regulatory compliance. Deliberate circumvention of security controls is strictly prohibited.&rdquo;
           </p>
-          <div className="pt-2 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] text-slate-500">
+          <div className="pt-2 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 font-sans text-xs text-slate-500">
             <div className="flex items-center space-x-2">
               {realSignature ? (
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
@@ -212,24 +212,24 @@ export const Clause52And75AuditEvidenceHub: React.FC = () => {
                 <tr key={d.id} className="hover:bg-slate-50/60 transition">
                   <td className="py-2.5 px-3">
                     <div className="font-bold text-slate-900">{d.title}</div>
-                    <span className="font-mono text-[10px] text-indigo-700 font-semibold">{d.docCode}</span>
+                    <span className="font-mono text-xs text-indigo-700 font-semibold">{d.docCode}</span>
                   </td>
                   <td className="py-2.5 px-3 font-mono font-bold text-slate-800">
                     {d.version || 'v2.0'}
                   </td>
                   <td className="py-2.5 px-3">
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
                       {d.status || 'PUBLISHED'}
                     </span>
                   </td>
                   <td className="py-2.5 px-3">
                     <div className="font-semibold text-slate-800">{d.owner}</div>
-                    <div className="text-[11px] text-slate-500">{d.approver}</div>
+                    <div className="text-xs text-slate-500">{d.approver}</div>
                   </td>
                   <td className="py-2.5 px-3 text-slate-600">
                     {d.reviewCycle || 'Annual'}
                   </td>
-                  <td className="py-2.5 px-3 font-mono text-[10px] text-slate-500">
+                  <td className="py-2.5 px-3 font-mono text-xs text-slate-500">
                     {d.contentSha256 ? d.contentSha256.substring(0, 24) : `sha256_${d.id.substring(0, 16)}`}...
                   </td>
                 </tr>

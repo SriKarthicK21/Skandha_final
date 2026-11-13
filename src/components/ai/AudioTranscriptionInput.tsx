@@ -91,7 +91,7 @@ export const AudioTranscriptionInput: React.FC<AudioTranscriptionInputProps> = (
         <button
           type="button"
           onClick={handleToggle}
-          className="px-2 py-0.5 rounded bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-semibold flex items-center gap-1 transition-all cursor-pointer"
+          className="px-2 py-0.5 rounded bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold flex items-center gap-1 transition-all cursor-pointer"
           title="Stop recording and transcribe using gemini-3.5-transcribe"
         >
           <Square className="w-2.5 h-2.5 fill-current" />

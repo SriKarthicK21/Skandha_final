@@ -301,11 +301,11 @@ const CompactMultiFrameworkTooltip: React.FC<CompactMultiFrameworkTooltipProps> 
           <Calendar className="w-3.5 h-3.5 text-indigo-400" />
           <span className="text-white font-bold text-xs tracking-tight">{data.month}</span>
         </div>
-        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold font-mono bg-indigo-500/25 text-indigo-200 border border-indigo-400/40 shadow-xs">
+        <span className="px-2 py-0.5 rounded-full text-xs font-bold font-mono bg-indigo-500/25 text-indigo-200 border border-indigo-400/40 shadow-xs">
           {data.overall}% Score
         </span>
       </div>
-      <div className="space-y-1.5 text-[11px]">
+      <div className="space-y-1.5 text-xs">
         {frameworksList.map(fw => {
           if (!visibleFrameworks[fw.key]) return null;
           return (
@@ -323,7 +323,7 @@ const CompactMultiFrameworkTooltip: React.FC<CompactMultiFrameworkTooltipProps> 
         })}
       </div>
       {data.keyMilestone && (
-        <div className="pt-2 border-t border-indigo-500/20 text-[10px] text-slate-400 leading-snug">
+        <div className="pt-2 border-t border-indigo-500/20 text-xs text-slate-400 leading-snug">
           <span className="text-indigo-400 font-semibold uppercase tracking-wider mr-1">Milestone:</span>
           {data.keyMilestone}
         </div>
@@ -350,11 +350,11 @@ const CompactOverallBandTooltip: React.FC<{ active?: boolean; payload?: readonly
     <div className="bg-[#0B101E]/95 backdrop-blur-xl border border-indigo-500/30 p-3.5 rounded-xl shadow-[0_12px_36px_rgba(0,0,0,0.85)] text-xs space-y-2 font-mono min-w-[220px] max-w-[260px] pointer-events-none select-none ring-1 ring-white/10">
       <div className="flex items-center justify-between border-b border-indigo-500/20 pb-2 gap-2">
         <span className="text-white font-bold text-xs tracking-tight">{data.month}</span>
-        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+        <span className="px-2 py-0.5 rounded-full text-xs font-bold font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
           {data.overall}% Score
         </span>
       </div>
-      <div className="space-y-1.5 text-[11px]">
+      <div className="space-y-1.5 text-xs">
         {metrics.map(m => (
           <div key={m.label} className="flex justify-between items-center">
             <span className="flex items-center space-x-2">
@@ -383,11 +383,11 @@ const CompactControlsVelocityTooltip: React.FC<{ active?: boolean; payload?: rea
     <div className="bg-[#0B101E]/95 backdrop-blur-xl border border-indigo-500/30 p-3.5 rounded-xl shadow-[0_12px_36px_rgba(0,0,0,0.85)] text-xs space-y-2 font-mono min-w-[210px] max-w-[240px] pointer-events-none select-none ring-1 ring-white/10">
       <div className="flex items-center justify-between border-b border-indigo-500/20 pb-2 gap-2">
         <span className="text-white font-bold text-xs tracking-tight">{data.month}</span>
-        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold font-mono bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+        <span className="px-2 py-0.5 rounded-full text-xs font-bold font-mono bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
           Velocity
         </span>
       </div>
-      <div className="space-y-1.5 text-[11px]">
+      <div className="space-y-1.5 text-xs">
         <div className="flex justify-between">
           <span className="text-slate-300">Controls Tested:</span>
           <span className="font-bold text-white font-mono">{data.activeControlsTested} / {data.totalControls}</span>
@@ -604,7 +604,7 @@ export const ComplianceMaturityTrendWidget: React.FC<ComplianceMaturityTrendWidg
             </div>
 
             {/* Live Telemetry Radar Pip */}
-            <div className="flex items-center space-x-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-mono font-medium">
+            <div className="flex items-center space-x-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono font-medium">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
@@ -621,7 +621,7 @@ export const ComplianceMaturityTrendWidget: React.FC<ComplianceMaturityTrendWidg
               +{netGain}% 6-Month Gain
             </span>
 
-            <span className={`text-[11px] font-mono px-2.5 py-0.5 rounded-full border font-semibold ${
+            <span className={`text-xs font-mono px-2.5 py-0.5 rounded-full border font-semibold ${
               isLight
                 ? 'bg-indigo-50 text-indigo-800 border-indigo-200'
                 : 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30'
@@ -743,11 +743,11 @@ export const ComplianceMaturityTrendWidget: React.FC<ComplianceMaturityTrendWidg
               <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 shadow-inner">
                 <Award className="w-4 h-4" />
               </div>
-              <span className="text-[11px] font-mono uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-mono uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">
                 Current Maturity
               </span>
             </div>
-            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md border text-emerald-400 bg-emerald-500/15 border-emerald-500/30 shadow-xs">
+            <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-md border text-emerald-400 bg-emerald-500/15 border-emerald-500/30 shadow-xs">
               Grade A+
             </span>
           </div>
@@ -791,11 +791,11 @@ export const ComplianceMaturityTrendWidget: React.FC<ComplianceMaturityTrendWidg
               <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 shadow-inner">
                 <TrendingUp className="w-4 h-4" />
               </div>
-              <span className="text-[11px] font-mono uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-mono uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">
                 6-Month Trajectory
               </span>
             </div>
-            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md border text-indigo-300 bg-indigo-500/15 border-indigo-500/30 shadow-xs">
+            <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-md border text-indigo-300 bg-indigo-500/15 border-indigo-500/30 shadow-xs">
               +{avgMonthlyVelocity}%/mo
             </span>
           </div>
@@ -837,11 +837,11 @@ export const ComplianceMaturityTrendWidget: React.FC<ComplianceMaturityTrendWidg
               <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-purple-500/15 border border-purple-500/30 text-purple-400 shadow-inner">
                 <Zap className="w-4 h-4" />
               </div>
-              <span className="text-[11px] font-mono uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-mono uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">
                 Top Advancing Std
               </span>
             </div>
-            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md border text-purple-300 bg-purple-500/15 border-purple-500/30 shadow-xs">
+            <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-md border text-purple-300 bg-purple-500/15 border-purple-500/30 shadow-xs">
               +36.5%
             </span>
           </div>
@@ -883,11 +883,11 @@ export const ComplianceMaturityTrendWidget: React.FC<ComplianceMaturityTrendWidg
               <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-teal-500/15 border border-teal-500/30 text-teal-400 shadow-inner">
                 <Target className="w-4 h-4" />
               </div>
-              <span className="text-[11px] font-mono uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-mono uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">
                 Target Benchmark
               </span>
             </div>
-            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md border text-teal-300 bg-teal-500/15 border-teal-500/30 shadow-xs">
+            <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-md border text-teal-300 bg-teal-500/15 border-teal-500/30 shadow-xs">
               Surpassed
             </span>
           </div>
@@ -1237,7 +1237,7 @@ export const ComplianceMaturityTrendWidget: React.FC<ComplianceMaturityTrendWidg
 
         {/* Floating Milestone Callout Marker on July 2026 (Benchmark Cross) */}
         <div className="absolute bottom-16 left-[58%] transform -translate-x-1/2 pointer-events-none hidden md:block">
-          <div className="flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-indigo-950/80 backdrop-blur-md border border-indigo-500/40 text-indigo-300 text-[10px] font-mono shadow-lg">
+          <div className="flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-indigo-950/80 backdrop-blur-md border border-indigo-500/40 text-indigo-300 text-xs font-mono shadow-lg">
             <ShieldCheck className="w-3.5 h-3.5 text-teal-400" />
             <span>Jul 2026: Threshold Surpassed (89.4%)</span>
           </div>
@@ -1251,11 +1251,11 @@ export const ComplianceMaturityTrendWidget: React.FC<ComplianceMaturityTrendWidg
             <span className="text-xs font-bold uppercase tracking-wider font-mono text-slate-500 dark:text-slate-400">
               6-Month Milestone Ledger (Click Month to Inspect)
             </span>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+            <span className="text-xs font-mono px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
               Interactive Scrubber
             </span>
           </div>
-          <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+          <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
             Selected:{' '}
             <strong className={isLight ? 'text-slate-900 font-bold' : 'text-white font-bold'}>
               {activeMonthData.month}
@@ -1306,7 +1306,7 @@ export const ComplianceMaturityTrendWidget: React.FC<ComplianceMaturityTrendWidg
                     {item.month}
                   </span>
                   {deltaPrev !== null && (
-                    <span className="text-[10px] font-mono font-bold text-emerald-400 bg-emerald-500/15 px-1.5 py-0.2 rounded border border-emerald-500/25">
+                    <span className="text-xs font-mono font-bold text-emerald-400 bg-emerald-500/15 px-1.5 py-0.2 rounded border border-emerald-500/25">
                       +{deltaPrev}%
                     </span>
                   )}
@@ -1320,10 +1320,10 @@ export const ComplianceMaturityTrendWidget: React.FC<ComplianceMaturityTrendWidg
                   }`}>
                     {item.overall}%
                   </span>
-                  <span className="text-[10px] font-mono text-slate-400">score</span>
+                  <span className="text-xs font-mono text-slate-400">score</span>
                 </div>
 
-                <p className={`text-[10px] line-clamp-2 mt-1.5 leading-snug font-sans ${
+                <p className={`text-xs line-clamp-2 mt-1.5 leading-snug font-sans ${
                   isSelected
                     ? isLight ? 'text-indigo-900 font-medium' : 'text-slate-300 font-medium'
                     : isLight ? 'text-slate-500' : 'text-slate-400'
@@ -1361,7 +1361,7 @@ export const ComplianceMaturityTrendWidget: React.FC<ComplianceMaturityTrendWidg
               }`}>
                 {activeMonthData.month} Governance Dossier & Audit Validation
               </h3>
-              <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full border bg-indigo-500/15 text-indigo-300 border-indigo-500/30 font-semibold">
+              <span className="text-xs font-mono px-2.5 py-0.5 rounded-full border bg-indigo-500/15 text-indigo-300 border-indigo-500/30 font-semibold">
                 {activeMonthData.dateRange}
               </span>
             </div>
@@ -1378,14 +1378,14 @@ export const ComplianceMaturityTrendWidget: React.FC<ComplianceMaturityTrendWidg
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs">
             {/* Col 1: Audit Milestone Achieved */}
             <div className="space-y-2">
-              <span className="text-[10px] uppercase font-bold tracking-wider font-mono text-slate-500 dark:text-slate-400 block">
+              <span className="text-xs uppercase font-bold tracking-wider font-mono text-slate-500 dark:text-slate-400 block">
                 Audit Milestone Achieved
               </span>
               <div className="p-3 rounded-lg bg-white/50 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-800/60">
                 <p className="font-medium leading-relaxed text-slate-700 dark:text-slate-300">
                   {activeMonthData.keyMilestone}
                 </p>
-                <div className="mt-2.5 pt-2 border-t border-slate-200/60 dark:border-slate-800/60 flex items-center justify-between text-[11px] font-mono">
+                <div className="mt-2.5 pt-2 border-t border-slate-200/60 dark:border-slate-800/60 flex items-center justify-between text-xs font-mono">
                   <span className="text-slate-500 dark:text-slate-400">Status Gate:</span>
                   <span className="text-emerald-400 font-bold flex items-center">
                     <CheckCircle2 className="w-3 h-3 mr-1" />
@@ -1397,10 +1397,10 @@ export const ComplianceMaturityTrendWidget: React.FC<ComplianceMaturityTrendWidg
 
             {/* Col 2: Operational Implementation */}
             <div className="space-y-2">
-              <span className="text-[10px] uppercase font-bold tracking-wider font-mono text-slate-500 dark:text-slate-400 block">
+              <span className="text-xs uppercase font-bold tracking-wider font-mono text-slate-500 dark:text-slate-400 block">
                 Operational Implementation
               </span>
-              <div className="p-3 rounded-lg bg-white/50 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-800/60 space-y-2 font-mono text-[11px]">
+              <div className="p-3 rounded-lg bg-white/50 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-800/60 space-y-2 font-mono text-xs">
                 <div className="flex justify-between items-center">
                   <span className="text-slate-500 dark:text-slate-400">Controls Tested:</span>
                   <span className="font-bold text-slate-900 dark:text-white">
@@ -1420,10 +1420,10 @@ export const ComplianceMaturityTrendWidget: React.FC<ComplianceMaturityTrendWidg
 
             {/* Col 3: Framework Maturity Breakdown */}
             <div className="space-y-2">
-              <span className="text-[10px] uppercase font-bold tracking-wider font-mono text-slate-500 dark:text-slate-400 block">
+              <span className="text-xs uppercase font-bold tracking-wider font-mono text-slate-500 dark:text-slate-400 block">
                 Framework Maturity Breakdown
               </span>
-              <div className="grid grid-cols-2 gap-2 font-mono text-[10px]">
+              <div className="grid grid-cols-2 gap-2 font-mono text-xs">
                 <div className="p-2 rounded-lg bg-white/70 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800/80 flex flex-col justify-between">
                   <div className="flex items-center justify-between">
                     <span className="text-sky-400 font-bold">ISO 27001</span>
@@ -1468,7 +1468,7 @@ export const ComplianceMaturityTrendWidget: React.FC<ComplianceMaturityTrendWidg
           </div>
 
           {/* Cryptographic Proof Hash Bar */}
-          <div className="mt-4 pt-3 border-t border-slate-200/60 dark:border-slate-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] font-mono">
+          <div className="mt-4 pt-3 border-t border-slate-200/60 dark:border-slate-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono">
             <div className="flex items-center space-x-2 text-slate-500 dark:text-slate-400">
               <Hash className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
               <span>Attestation Fingerprint:</span>
@@ -1497,7 +1497,7 @@ export const ComplianceMaturityTrendWidget: React.FC<ComplianceMaturityTrendWidg
 
       {/* 7. Footer CMMI Maturity Scale Benchmark Legend */}
       <div
-        className={`p-3.5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between text-[11px] gap-2.5 transition-all ${
+        className={`p-3.5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between text-xs gap-2.5 transition-all ${
           isLight
             ? 'bg-indigo-50/60 border-indigo-200/80 text-indigo-950'
             : 'bg-[#0B101E]/90 border-slate-800 text-slate-300'

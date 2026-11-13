@@ -123,7 +123,7 @@ export const ConfigurableRiskMatrix: React.FC<ConfigurableRiskMatrixProps> = ({ 
                   const likelihoodVal = dimSize - rowIdx; // 5 down to 1
                   return (
                     <div key={likelihoodVal} className="flex items-center gap-2">
-                      <div className="w-20 text-[11px] font-bold text-slate-400 text-right truncate pr-2">
+                      <div className="w-20 text-xs font-bold text-slate-400 text-right truncate pr-2">
                         L{likelihoodVal} {matrixConfig.likelihoodLevels[likelihoodVal - 1]?.label}
                       </div>
 
@@ -148,7 +148,7 @@ export const ConfigurableRiskMatrix: React.FC<ConfigurableRiskMatrixProps> = ({ 
                               )} ${isSelected ? 'ring-2 ring-white scale-105 shadow-xl z-10' : ''}`}
                             >
                               <span className="text-lg font-bold">{count}</span>
-                              <span className="text-[10px] opacity-75 font-mono">Score {likelihoodVal * impactVal}</span>
+                              <span className="text-xs opacity-75 font-mono">Score {likelihoodVal * impactVal}</span>
                             </button>
                           );
                         })}
@@ -162,7 +162,7 @@ export const ConfigurableRiskMatrix: React.FC<ConfigurableRiskMatrixProps> = ({ 
                   <div className="w-20" />
                   <div className="grid flex-1 gap-2 text-center" style={{ gridTemplateColumns: `repeat(${dimSize}, minmax(0, 1fr))` }}>
                     {Array.from({ length: dimSize }, (_, colIdx) => (
-                      <div key={colIdx} className="text-[11px] font-bold text-slate-400 truncate">
+                      <div key={colIdx} className="text-xs font-bold text-slate-400 truncate">
                         I{colIdx + 1} {matrixConfig.impactLevels[colIdx]?.label}
                       </div>
                     ))}
@@ -197,9 +197,9 @@ export const ConfigurableRiskMatrix: React.FC<ConfigurableRiskMatrixProps> = ({ 
                         </PremiumBadge>
                       </div>
                       <h4 className="text-xs font-bold text-white">{r.title}</h4>
-                      <p className="text-[11px] text-slate-400 line-clamp-2">{r.description}</p>
+                      <p className="text-xs text-slate-400 line-clamp-2">{r.description}</p>
                       
-                      <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px]">
+                      <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs">
                         <span className="text-slate-400">Treatment: <strong className="text-slate-200">{r.treatmentStrategy}</strong></span>
                         {onOpen360Drawer && (
                           <button

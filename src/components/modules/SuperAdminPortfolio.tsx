@@ -152,7 +152,7 @@ export const SuperAdminPortfolio: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center space-x-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-rose-400 px-2 py-0.5 rounded bg-rose-950 border border-rose-800">
+              <span className="text-xs font-bold uppercase tracking-wider text-rose-400 px-2 py-0.5 rounded bg-rose-950 border border-rose-800">
                 Super Admin Tier
               </span>
               <span className="text-xs text-slate-400">Multi-Tenant Governance & Risk Findings Hub</span>
@@ -237,7 +237,7 @@ export const SuperAdminPortfolio: React.FC = () => {
           <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-sm">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs text-slate-300">
-                <thead className="bg-slate-800/80 text-[11px] uppercase tracking-wider text-slate-400 font-bold border-b border-slate-700">
+                <thead className="bg-slate-800/80 text-xs uppercase tracking-wider text-slate-400 font-bold border-b border-slate-700">
                   <tr>
                     <th className="p-3.5">Organization / Tenant</th>
                     <th className="p-3.5">Industry Category</th>
@@ -274,26 +274,26 @@ export const SuperAdminPortfolio: React.FC = () => {
                           <div className="flex items-center space-x-2">
                             <span className="font-bold text-white text-xs">{t.name}</span>
                             {isSelected && (
-                              <span className="text-[10px] px-1.5 py-0.2 rounded bg-sky-500/20 text-sky-400 border border-sky-500/40">
+                              <span className="text-xs px-1.5 py-0.2 rounded bg-sky-500/20 text-sky-400 border border-sky-500/40">
                                 Current
                               </span>
                             )}
                           </div>
-                          <div className="text-[10px] text-slate-400 font-mono mt-0.5">
+                          <div className="text-xs text-slate-400 font-mono mt-0.5">
                             ID: {t.id.toUpperCase()} • {t.contactEmail}
                           </div>
                         </td>
 
                         <td className="p-3.5">
                           <div className="text-white font-medium">{t.industryType}</div>
-                          <div className="text-[10px] text-indigo-400 font-mono mt-0.5">
+                          <div className="text-xs text-indigo-400 font-mono mt-0.5">
                             {t.selectedFrameworks.join(', ')}
                           </div>
                         </td>
 
                         <td className="p-3.5 text-center">
                           <span
-                            className={`inline-block px-2.5 py-0.5 rounded-full font-bold text-[10px] border ${
+                            className={`inline-block px-2.5 py-0.5 rounded-full font-bold text-xs border ${
                               t.onboardingPhase === 5
                                 ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                                 : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
@@ -328,7 +328,7 @@ export const SuperAdminPortfolio: React.FC = () => {
                               {tenantFindingsCount} Open Findings
                             </span>
                           </div>
-                          <div className="text-[10px] text-slate-400 font-mono mt-0.5">
+                          <div className="text-xs text-slate-400 font-mono mt-0.5">
                             SoA: {t.soaBaselineLocked ? 'Locked' : 'Review Pending'}
                           </div>
                         </td>
@@ -392,7 +392,7 @@ export const SuperAdminPortfolio: React.FC = () => {
           <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3">
             <div className="flex items-center space-x-3 w-full sm:w-auto">
               <div>
-                <label className="block text-[10px] uppercase font-bold text-slate-400 mb-1">Filter by Company</label>
+                <label className="block text-xs uppercase font-bold text-slate-400 mb-1">Filter by Company</label>
                 <select
                   value={selectedTenantFilter}
                   onChange={e => setSelectedTenantFilter(e.target.value)}
@@ -405,7 +405,7 @@ export const SuperAdminPortfolio: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-[10px] uppercase font-bold text-slate-400 mb-1">Severity</label>
+                <label className="block text-xs uppercase font-bold text-slate-400 mb-1">Severity</label>
                 <select
                   value={riskSeverityFilter}
                   onChange={e => setRiskSeverityFilter(e.target.value)}
@@ -436,17 +436,17 @@ export const SuperAdminPortfolio: React.FC = () => {
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <div className="flex items-center space-x-2">
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                        <span className="text-xs font-mono px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                           {tenant?.name || finding.tenantId}
                         </span>
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                        <span className="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
                           {finding.findingCode}
                         </span>
                       </div>
                       <h4 className="text-sm font-bold text-white mt-1.5">{finding.title}</h4>
                     </div>
 
-                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded border whitespace-nowrap ${
+                    <span className={`text-xs font-bold px-2 py-0.5 rounded border whitespace-nowrap ${
                       finding.severity.includes('Major')
                         ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
                         : finding.severity.includes('Minor')
@@ -460,18 +460,18 @@ export const SuperAdminPortfolio: React.FC = () => {
                   <p className="text-xs text-slate-300">{finding.description}</p>
 
                   <div className="p-2.5 rounded-xl bg-slate-800/60 border border-slate-700 text-xs space-y-1">
-                    <div className="flex items-center justify-between text-[11px] text-slate-400">
+                    <div className="flex items-center justify-between text-xs text-slate-400">
                       <span>Clause / Control Ref:</span>
                       <span className="font-mono text-indigo-300 font-bold">{finding.clauseOrControl}</span>
                     </div>
-                    <div className="flex items-center justify-between text-[11px] text-slate-400">
+                    <div className="flex items-center justify-between text-xs text-slate-400">
                       <span>Status / Root Cause:</span>
                       <span className="text-amber-400 font-medium">{finding.status}</span>
                     </div>
                   </div>
 
                   <div className="flex items-center justify-between pt-2 border-t border-slate-800">
-                    <span className="text-[10px] text-slate-400">
+                    <span className="text-xs text-slate-400">
                       Due: {finding.capaPlan?.targetDate || '30 Days'}
                     </span>
                     <button
@@ -497,7 +497,7 @@ export const SuperAdminPortfolio: React.FC = () => {
             <h3 className="text-xs font-bold uppercase tracking-wider text-white">
               Registered Legal Categories ({masterCategories.length})
             </h3>
-            <p className="text-[11px] text-slate-400">Dropdown options for Phase 1 registration survey.</p>
+            <p className="text-xs text-slate-400">Dropdown options for Phase 1 registration survey.</p>
 
             <form onSubmit={handleAddCategory} className="space-y-2">
               <input
@@ -538,7 +538,7 @@ export const SuperAdminPortfolio: React.FC = () => {
             <h3 className="text-xs font-bold uppercase tracking-wider text-white">
               Kind of Company / Industries ({masterIndustries.length})
             </h3>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-xs text-slate-400">
               Super Admin can add, modify, or extend industry types available in Phase 1.
             </p>
 
@@ -566,7 +566,7 @@ export const SuperAdminPortfolio: React.FC = () => {
                 >
                   <div>
                     <span className="font-semibold text-white">{ind.name}</span>
-                    <div className="text-[10px] text-slate-400">{ind.description}</div>
+                    <div className="text-xs text-slate-400">{ind.description}</div>
                   </div>
                   <button
                     onClick={() => deleteMasterIndustry(ind.id)}
@@ -584,7 +584,7 @@ export const SuperAdminPortfolio: React.FC = () => {
             <h3 className="text-xs font-bold uppercase tracking-wider text-white">
               Master Department Catalogue ({masterDepartments.length})
             </h3>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-xs text-slate-400">
               Comprehensive taxonomy of up to 50 departments (HR, IT, Data Science, Power BI, Finance, etc.).
             </p>
 
@@ -623,7 +623,7 @@ export const SuperAdminPortfolio: React.FC = () => {
                 >
                   <div>
                     <div className="font-semibold text-white">{dept.name}</div>
-                    <div className="text-[10px] text-slate-400">{dept.category}</div>
+                    <div className="text-xs text-slate-400">{dept.category}</div>
                   </div>
                   <button
                     onClick={() => deleteMasterDepartment(dept.id)}
@@ -752,12 +752,12 @@ export const SuperAdminPortfolio: React.FC = () => {
                   <div key={rec.id} className="p-4 rounded-xl bg-slate-800/60 border border-slate-700 space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-xs text-white">{rec.title}</span>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-900 text-sky-400">
+                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-slate-900 text-sky-400">
                         {target?.name || rec.tenantId}
                       </span>
                     </div>
                     <p className="text-xs text-slate-300">{rec.description}</p>
-                    <div className="text-[10px] text-slate-400 flex items-center justify-between pt-1 border-t border-slate-700/50">
+                    <div className="text-xs text-slate-400 flex items-center justify-between pt-1 border-t border-slate-700/50">
                       <span className="px-2 py-0.5 rounded bg-slate-800 text-indigo-300 font-mono">
                         Type: {rec.category}
                       </span>

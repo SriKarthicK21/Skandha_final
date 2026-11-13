@@ -1,27 +1,36 @@
 // ============================================================================
-// SKANDA ZERO TRUST NETWORK ACCESS: GRC & COMPLIANCE INTEGRATION SERVICE
+// SKANDA ZERO TRUST NETWORK ACCESS: GRC EVIDENCE INTEGRATION SERVICE
 // Path: server/services/ztna/ZtnaGrcIntegrationService.ts
 //
-// Bridges ZTNA live policy decisions, CAE events, and posture telemetry into:
-// - ISO 27001:2022 (A.5.15, A.8.20, A.8.24, A.8.26)
-// - NIST SP 800-207 Zero Trust Architecture
-// - CISA Zero Trust Maturity Model v2.0
-// - SOC 2 Type II (CC6.1, CC6.2, CC6.3, CC6.6)
-// - PCI DSS v4.0.1 (Req 7, Req 8, Req 10)
-// - India DPDP Act 2023 & GDPR Art 32
+// ZTNA-010: the previous implementation returned hard-coded "100% compliant"
+// percentages and narrative claims ("100% of connector tunnels use mTLS").
+// This version reports ONLY counts observed in tenant data, labels every control
+// mapping as an EXAMPLE to be verified against the licensed standard text, and
+// never computes a compliance percentage. Control effectiveness is NOT_ASSESSED
+// until stated criteria exist (Tier P2 item 14).
 // ============================================================================
 
 import crypto from 'crypto';
 import { ztnaRepository } from '../../repositories/ZtnaRepository.js';
-import { ZtnaControlEvidenceLink } from '../../../src/types/ztnaTypes.js';
+
+export interface ZtnaEvidenceObservation {
+  controlCode: string;
+  controlTitle: string;
+  mappingStatus: 'EXAMPLE_MAPPING_UNVERIFIED';
+  observation: string;
+  dataPoints: Record<string, number | null>;
+  effectivenessStatus: 'NOT_ASSESSED';
+}
 
 export interface ZtnaComplianceFrameworkSummary {
   frameworkCode: string;
   frameworkName: string;
   mappedControlsCount: number;
-  effectiveControlsCount: number;
-  compliancePercentage: number;
-  evidenceItems: ZtnaControlEvidenceLink[];
+  effectiveControlsCount: null;
+  compliancePercentage: null;
+  disclaimer: string;
+  evidenceItems: ZtnaEvidenceObservation[];
+  generatedAt: string;
 }
 
 export class ZtnaGrcIntegrationService {
@@ -36,119 +45,52 @@ export class ZtnaGrcIntegrationService {
     return ZtnaGrcIntegrationService.instance;
   }
 
-  public getFrameworkMappings(tenantId: string): ZtnaComplianceFrameworkSummary[] {
+  private observe(tenantId: string) {
     const kpis = ztnaRepository.getOverviewKpis(tenantId);
+    const policies = ztnaRepository.getPolicies(tenantId);
+    const identities = ztnaRepository.getIdentityLinks(tenantId);
+    const decisions = ztnaRepository.getDecisions(tenantId, 500);
+    const events = ztnaRepository.getSecurityEvents(tenantId, 500);
+    const actions = ztnaRepository.getEnforcementActions(tenantId, { limit: 5000 });
+    return {
+      kpis,
+      publishedPolicies: policies.filter(p => p.status === 'PUBLISHED').length,
+      identities: identities.length,
+      identitiesWithMfa: identities.filter(i => i.mfaEnrolled).length,
+      decisionsRecorded: decisions.length,
+      denyDecisions: decisions.filter(d => d.decision === 'DENY').length,
+      signedEvents: events.filter(e => e.signatureVerified).length,
+      enforcementConfirmed: actions.filter(a => a.status === 'ENFORCEMENT_CONFIRMED').length,
+      enforcementFailedOrUnsupported: actions.filter(a => a.status === 'ENFORCEMENT_FAILED' || a.status === 'ENFORCEMENT_UNSUPPORTED').length,
+      accessRequests: ztnaRepository.getAccessRequests(tenantId).length,
+    };
+  }
+
+  public getFrameworkMappings(tenantId: string): ZtnaComplianceFrameworkSummary[] {
+    const o = this.observe(tenantId);
     const now = new Date().toISOString();
-
-    const isoEvidence: ZtnaControlEvidenceLink[] = [
-      {
-        id: `ev-iso-515-${tenantId}`,
-        tenantId,
-        controlCode: 'A.5.15',
-        frameworkCode: 'ISO_27001_2022',
-        capability: 'Access Control & Dynamic Policy Enforcement',
-        sourceEventIds: ['evt-pdp-decision-log'],
-        auditEvidenceSummary: `NIST SP 800-207 deny-overrides PDP actively evaluated ${kpis.accessRequests24h} requests; ${kpis.activeSessions} active sessions enforced with mandatory MFA and compliant posture.`,
-        verifiedAt: now,
-        collectionMethod: 'AUTOMATED_ZTNA_LEDGER',
-      },
-      {
-        id: `ev-iso-820-${tenantId}`,
-        tenantId,
-        controlCode: 'A.8.20',
-        frameworkCode: 'ISO_27001_2022',
-        capability: 'Network Security & Micro-segmentation',
-        sourceEventIds: ['evt-connector-telemetry'],
-        auditEvidenceSummary: `${kpis.connectedGateways} outbound-only mTLS service edge connectors running; 0 inbound open firewall ports into production workloads.`,
-        verifiedAt: now,
-        collectionMethod: 'AUTOMATED_ZTNA_LEDGER',
-      },
-      {
-        id: `ev-iso-824-${tenantId}`,
-        tenantId,
-        controlCode: 'A.8.24',
-        frameworkCode: 'ISO_27001_2022',
-        capability: 'Use of Cryptography & Mutual TLS',
-        sourceEventIds: ['evt-mtls-cert-validation'],
-        auditEvidenceSummary: '100% of connector tunnels and protected application proxies utilize TLS 1.3 / mTLS client certificates with SHA-256 fingerprinted certificates.',
-        verifiedAt: now,
-        collectionMethod: 'AUTOMATED_ZTNA_LEDGER',
-      },
+    const item = (controlCode: string, controlTitle: string, observation: string, dataPoints: Record<string, number | null>): ZtnaEvidenceObservation => ({
+      controlCode, controlTitle, mappingStatus: 'EXAMPLE_MAPPING_UNVERIFIED', observation, dataPoints, effectivenessStatus: 'NOT_ASSESSED',
+    });
+    const iso: ZtnaEvidenceObservation[] = [
+      item('A.5.15', 'Access control', 'Published ZTNA policies and recorded PDP decisions.', { publishedPolicies: o.publishedPolicies, decisionsRecorded: o.decisionsRecorded, denyDecisions: o.denyDecisions }),
+      item('A.5.16', 'Identity management', 'Identities linked to the ZTNA directory.', { identities: o.identities }),
+      item('A.8.5', 'Secure authentication', 'Identities with MFA enrolment recorded (enrolment, not per-session verification).', { identitiesWithMfa: o.identitiesWithMfa, identities: o.identities }),
+      item('A.5.18', 'Access rights', 'JIT access requests and revocation enforcement outcomes.', { accessRequests: o.accessRequests, enforcementConfirmed: o.enforcementConfirmed, enforcementFailedOrUnsupported: o.enforcementFailedOrUnsupported }),
+      item('A.8.16', 'Monitoring activities', 'Signed security events ingested.', { signedEvents: o.signedEvents }),
     ];
-
-    const soc2Evidence: ZtnaControlEvidenceLink[] = [
-      {
-        id: `ev-soc-cc61-${tenantId}`,
-        tenantId,
-        controlCode: 'CC6.1',
-        frameworkCode: 'SOC_2',
-        capability: 'Logical Access Controls',
-        sourceEventIds: ['evt-idp-mfa-sync'],
-        auditEvidenceSummary: '100% of corporate accounts require phishing-resistant MFA; unmanaged or non-compliant devices restricted automatically.',
-        verifiedAt: now,
-        collectionMethod: 'AUTOMATED_ZTNA_LEDGER',
-      },
-      {
-        id: `ev-soc-cc63-${tenantId}`,
-        tenantId,
-        controlCode: 'CC6.3',
-        frameworkCode: 'SOC_2',
-        capability: 'Timely Access Revocation',
-        sourceEventIds: ['evt-cae-revocation'],
-        auditEvidenceSummary: 'Continuous Access Evaluation (CAE) instantly terminates active sessions across all PEPs upon user suspension or elevated identity risk.',
-        verifiedAt: now,
-        collectionMethod: 'AUTOMATED_ZTNA_LEDGER',
-      },
-    ];
-
-    const pciEvidence: ZtnaControlEvidenceLink[] = [
-      {
-        id: `ev-pci-req7-${tenantId}`,
-        tenantId,
-        controlCode: 'Requirement 7',
-        frameworkCode: 'PCI_DSS_V4',
-        capability: 'Restrict Access to System Components and Cardholder Data',
-        sourceEventIds: ['evt-pci-jit-log'],
-        auditEvidenceSummary: 'Cardholder data environments isolated behind ZTNA service edge; access granted solely on just-in-time, dual-sponsor approved basis.',
-        verifiedAt: now,
-        collectionMethod: 'AUTOMATED_ZTNA_LEDGER',
-      },
-    ];
-
-    return [
-      {
-        frameworkCode: 'ISO_27001_2022',
-        frameworkName: 'ISO/IEC 27001:2022 Information Security',
-        mappedControlsCount: 4,
-        effectiveControlsCount: 4,
-        compliancePercentage: 100,
-        evidenceItems: isoEvidence,
-      },
-      {
-        frameworkCode: 'SOC_2',
-        frameworkName: 'AICPA SOC 2 Type II (Trust Services Criteria)',
-        mappedControlsCount: 3,
-        effectiveControlsCount: 3,
-        compliancePercentage: 100,
-        evidenceItems: soc2Evidence,
-      },
-      {
-        frameworkCode: 'PCI_DSS_V4',
-        frameworkName: 'PCI DSS v4.0.1 (Cardholder Data Protection)',
-        mappedControlsCount: 3,
-        effectiveControlsCount: 3,
-        compliancePercentage: 100,
-        evidenceItems: pciEvidence,
-      },
-      {
-        frameworkCode: 'NIST_SP_800_207',
-        frameworkName: 'NIST SP 800-207 Zero Trust Architecture',
-        mappedControlsCount: 7,
-        effectiveControlsCount: 7,
-        compliancePercentage: 100,
-        evidenceItems: [],
-      },
-    ];
+    const disclaimer = 'Control mappings are examples and must be verified against the licensed standard text. ' +
+      'No compliance percentage or effectiveness rating is computed: maturity or tool coverage is not compliance.';
+    return [{
+      frameworkCode: 'ISO_27001_2022',
+      frameworkName: 'ISO/IEC 27001:2022 Annex A (example mapping)',
+      mappedControlsCount: iso.length,
+      effectiveControlsCount: null,
+      compliancePercentage: null,
+      disclaimer,
+      evidenceItems: iso,
+      generatedAt: now,
+    }];
   }
 
   public generateComplianceAuditPackage(tenantId: string, framework: string): {
@@ -159,21 +101,24 @@ export class ZtnaGrcIntegrationService {
     integritySha256: string;
     recordCount: number;
     summary: string;
+    content: ZtnaComplianceFrameworkSummary;
   } {
     const mappings = this.getFrameworkMappings(tenantId);
-    const selected = mappings.find(m => m.frameworkCode === framework) || mappings[0];
+    const selected = mappings.find(m => m.frameworkCode === framework);
+    if (!selected) {
+      throw Object.assign(new Error(`Framework '${framework}' has no ZTNA evidence mapping`), { code: 'NOT_FOUND' });
+    }
     const now = new Date().toISOString();
-    const payload = JSON.stringify({ tenantId, selected, generatedAt: now });
-    const hash = crypto.createHash('sha256').update(payload).digest('hex');
-
+    const hash = crypto.createHash('sha256').update(JSON.stringify({ tenantId, selected, generatedAt: now })).digest('hex');
     return {
-      packageId: `audit-pkg-${crypto.randomUUID()}`,
+      packageId: `ztna-evidence-${crypto.randomUUID()}`,
       tenantId,
       framework: selected.frameworkName,
       generatedAt: now,
       integritySha256: hash,
       recordCount: selected.evidenceItems.length,
-      summary: `Automated ZTNA evidence attestation package cryptographically sealed with SHA-256 for ${selected.frameworkName}.`,
+      summary: 'SHA-256 digest of the evidence snapshot content. This is an integrity digest, not WORM storage or a compliance attestation.',
+      content: selected,
     };
   }
 }

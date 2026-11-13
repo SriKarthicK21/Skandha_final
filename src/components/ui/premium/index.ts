@@ -17,3 +17,4 @@ export * from './PremiumStat';
 export * from './PremiumTimeline';
 export * from './PremiumPageTransition';
 export * from './PremiumTabs';
+export * from './PageLayout';

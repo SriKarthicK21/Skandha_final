@@ -53,7 +53,7 @@ export const CrossFrameworkCrosswalkModule: React.FC = () => {
 
             <div className="flex items-center gap-3">
               <div className="p-4 rounded-xl bg-slate-800/80 border border-slate-700/80 text-center">
-                <span className="text-[11px] text-slate-400 block">Overall Evidence Reuse</span>
+                <span className="text-xs text-slate-400 block">Overall Evidence Reuse</span>
                 <strong className="text-2xl font-extrabold text-emerald-400">{stats.overallReusePercentage}%</strong>
               </div>
             </div>
@@ -64,10 +64,10 @@ export const CrossFrameworkCrosswalkModule: React.FC = () => {
             {stats.supportedFrameworks.map(fw => (
               <div key={fw.code} className="bg-slate-800/50 p-2.5 rounded-lg border border-slate-700/60 text-center">
                 <strong className="text-xs text-white block truncate">{fw.name}</strong>
-                <span className="text-[11px] text-emerald-400 font-bold block mt-0.5">
+                <span className="text-xs text-emerald-400 font-bold block mt-0.5">
                   {fw.reusePercentage}% Reused
                 </span>
-                <span className="text-[10px] text-slate-400">{fw.controlsCount} Controls</span>
+                <span className="text-xs text-slate-400">{fw.controlsCount} Controls</span>
               </div>
             ))}
           </div>
@@ -104,7 +104,7 @@ export const CrossFrameworkCrosswalkModule: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-slate-800/60 text-[11px] font-semibold text-slate-300 border-b border-slate-700 uppercase tracking-wider">
+                <tr className="bg-slate-800/60 text-xs font-semibold text-slate-300 border-b border-slate-700 uppercase tracking-wider">
                   <th className="p-3.5">Security / Risk Capability</th>
                   <th className="p-3.5 text-rose-300">MAS TRM 2021</th>
                   <th className="p-3.5 text-sky-300">ISO 27001:2022</th>
@@ -120,23 +120,23 @@ export const CrossFrameworkCrosswalkModule: React.FC = () => {
                       {row.capability}
                     </td>
                     <td className="p-3.5 text-slate-200">
-                      <span className="px-2 py-0.5 rounded bg-rose-500/10 text-rose-300 border border-rose-500/20 font-mono text-[11px]">
+                      <span className="px-2 py-0.5 rounded bg-rose-500/10 text-rose-300 border border-rose-500/20 font-mono text-xs">
                         {row.masTrm}
                       </span>
                     </td>
                     <td className="p-3.5 text-slate-200">
-                      <span className="px-2 py-0.5 rounded bg-sky-500/10 text-sky-300 border border-sky-500/20 font-mono text-[11px]">
+                      <span className="px-2 py-0.5 rounded bg-sky-500/10 text-sky-300 border border-sky-500/20 font-mono text-xs">
                         {row.iso27001}
                       </span>
                     </td>
-                    <td className="p-3.5 text-slate-200 font-mono text-[11px]">
+                    <td className="p-3.5 text-slate-200 font-mono text-xs">
                       {row.soc2}
                     </td>
-                    <td className="p-3.5 text-slate-200 font-mono text-[11px]">
+                    <td className="p-3.5 text-slate-200 font-mono text-xs">
                       {row.nistCsf}
                     </td>
                     <td className="p-3.5 text-slate-200">
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1 w-fit">
+                      <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1 w-fit">
                         <CheckCircle2 className="w-3 h-3" />
                         {row.reuseStatus}
                       </span>

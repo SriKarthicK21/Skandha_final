@@ -370,7 +370,7 @@ export const DPDPRetentionPurgeManager: React.FC = () => {
                 <span>Section 8(7) Retention & Purpose Fulfillment</span>
               </span>
               <span className="text-xs text-slate-400">Automated Expiry Monitor & Statutory Destruction Register</span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-slate-800 text-slate-300 border border-slate-700">
+              <span className="px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-slate-800 text-slate-300 border border-slate-700">
                 NIST SP 800-88 Compliant
               </span>
             </div>
@@ -417,47 +417,47 @@ export const DPDPRetentionPurgeManager: React.FC = () => {
         {/* Executive Metrics Bar */}
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-6 pt-5 border-t border-slate-800/80">
           <div className="p-3 rounded-2xl bg-slate-950/70 border border-slate-800">
-            <div className="text-[11px] text-slate-400 font-medium">Retention Policies</div>
+            <div className="text-xs text-slate-400 font-medium">Retention Policies</div>
             <div className="text-xl font-bold font-mono text-white mt-0.5 flex items-baseline gap-1.5">
               <span>{policies.length} Policies</span>
             </div>
-            <div className="text-[10px] text-amber-400 font-semibold mt-0.5">100% DPO Approved</div>
+            <div className="text-xs text-amber-400 font-semibold mt-0.5">100% DPO Approved</div>
           </div>
 
           <div className="p-3 rounded-2xl bg-slate-950/70 border border-slate-800">
-            <div className="text-[11px] text-slate-400 font-medium">Monitored Batches</div>
+            <div className="text-xs text-slate-400 font-medium">Monitored Batches</div>
             <div className="text-xl font-bold font-mono text-indigo-300 mt-0.5 flex items-baseline gap-1.5">
               <span>{batches.length} Batches</span>
             </div>
-            <div className="text-[10px] text-slate-400 mt-0.5">3.7 TB in scope</div>
+            <div className="text-xs text-slate-400 mt-0.5">3.7 TB in scope</div>
           </div>
 
           <div className="p-3 rounded-2xl bg-slate-950/70 border border-slate-800">
-            <div className="text-[11px] text-slate-400 font-medium">Flagged for Purge</div>
+            <div className="text-xs text-slate-400 font-medium">Flagged for Purge</div>
             <div className={`text-xl font-bold font-mono mt-0.5 flex items-baseline gap-1.5 ${
               expiredCount > 0 ? 'text-rose-400' : 'text-emerald-400'
             }`}>
               <span>{expiredCount} Expired</span>
             </div>
-            <div className="text-[10px] text-rose-300/80 font-semibold mt-0.5">
+            <div className="text-xs text-rose-300/80 font-semibold mt-0.5">
               {expiredCount > 0 ? 'Action Required' : 'All Cleared'}
             </div>
           </div>
 
           <div className="p-3 rounded-2xl bg-slate-950/70 border border-slate-800">
-            <div className="text-[11px] text-slate-400 font-medium">Legal Hold Overrides</div>
+            <div className="text-xs text-slate-400 font-medium">Legal Hold Overrides</div>
             <div className="text-xl font-bold font-mono text-purple-400 mt-0.5 flex items-baseline gap-1.5">
               <span>{legalHoldCount} Frozen</span>
             </div>
-            <div className="text-[10px] text-purple-300/80 font-semibold mt-0.5">PMLA / ED Statutory</div>
+            <div className="text-xs text-purple-300/80 font-semibold mt-0.5">PMLA / ED Statutory</div>
           </div>
 
           <div className="p-3 rounded-2xl bg-slate-950/70 border border-slate-800">
-            <div className="text-[11px] text-slate-400 font-medium">Certified Disposals</div>
+            <div className="text-xs text-slate-400 font-medium">Certified Disposals</div>
             <div className="text-xl font-bold font-mono text-emerald-400 mt-0.5 flex items-baseline gap-1.5">
               <span>{disposalLog.length} Purges</span>
             </div>
-            <div className="text-[10px] text-slate-400 mt-0.5">{totalPurgedRecords.toLocaleString()} records</div>
+            <div className="text-xs text-slate-400 mt-0.5">{totalPurgedRecords.toLocaleString()} records</div>
           </div>
         </div>
 
@@ -476,7 +476,7 @@ export const DPDPRetentionPurgeManager: React.FC = () => {
               <Clock className="w-3.5 h-3.5" />
               <span>1. Automated Expiry & Purge Queue</span>
               {expiredCount > 0 && (
-                <span className="px-1.5 py-0.2 rounded-full text-[9px] font-mono bg-rose-600 text-white font-bold">
+                <span className="px-1.5 py-0.2 rounded-full text-xs font-mono bg-rose-600 text-white font-bold">
                   {expiredCount}
                 </span>
               )}
@@ -653,28 +653,28 @@ export const DPDPRetentionPurgeManager: React.FC = () => {
                     {/* Timeline & Metadata Grid */}
                     <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
                       <div className="space-y-0.5">
-                        <span className="text-slate-400 text-[11px] block">Storage System:</span>
+                        <span className="text-slate-400 text-xs block">Storage System:</span>
                         <span className="text-slate-200 font-mono font-medium truncate block" title={batch.storageSystem}>
                           {batch.storageSystem}
                         </span>
                       </div>
 
                       <div className="space-y-0.5">
-                        <span className="text-slate-400 text-[11px] block">Ingestion & Trigger:</span>
+                        <span className="text-slate-400 text-xs block">Ingestion & Trigger:</span>
                         <span className="text-slate-200 font-medium">
                           {batch.ingestionDate} → {batch.triggerEventDate}
                         </span>
                       </div>
 
                       <div className="space-y-0.5">
-                        <span className="text-slate-400 text-[11px] block">Scheduled Expiry:</span>
+                        <span className="text-slate-400 text-xs block">Scheduled Expiry:</span>
                         <span className={`font-medium font-mono ${isExpired ? 'text-rose-400 font-bold' : 'text-slate-200'}`}>
                           {batch.scheduledExpiryDate}
                         </span>
                       </div>
 
                       <div className="space-y-0.5">
-                        <span className="text-slate-400 text-[11px] block">Lifecycle Countdown:</span>
+                        <span className="text-slate-400 text-xs block">Lifecycle Countdown:</span>
                         {isLegalHold ? (
                           <span className="text-purple-300 font-bold flex items-center gap-1">
                             <Lock className="w-3 h-3" />
@@ -705,7 +705,7 @@ export const DPDPRetentionPurgeManager: React.FC = () => {
 
                     {/* Action Bar */}
                     <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/60">
-                      <div className="text-[11px] text-slate-400 flex items-center space-x-1.5">
+                      <div className="text-xs text-slate-400 flex items-center space-x-1.5">
                         <span>Processors in Scope:</span>
                         <span className="text-slate-300 font-medium">{batch.processorsInvolved.join(', ')}</span>
                       </div>
@@ -796,7 +796,7 @@ export const DPDPRetentionPurgeManager: React.FC = () => {
                     <span className="text-xs text-slate-400 mt-1 block">{pol.applicableDepartment}</span>
                   </div>
 
-                  <span className={`px-2 py-0.5 rounded text-[10px] font-bold border ${
+                  <span className={`px-2 py-0.5 rounded text-xs font-bold border ${
                     pol.classification === 'CRITICAL_SENSITIVE'
                       ? 'bg-rose-500/20 text-rose-300 border-rose-500/30'
                       : pol.classification === 'HIGH'
@@ -809,27 +809,27 @@ export const DPDPRetentionPurgeManager: React.FC = () => {
 
                 <div className="grid grid-cols-2 gap-3 text-xs">
                   <div className="space-y-0.5">
-                    <span className="text-slate-400 text-[11px] block">Retention Limit:</span>
+                    <span className="text-slate-400 text-xs block">Retention Limit:</span>
                     <span className="font-bold text-amber-400">{pol.retentionDurationDisplay}</span>
                   </div>
 
                   <div className="space-y-0.5">
-                    <span className="text-slate-400 text-[11px] block">Trigger Event:</span>
+                    <span className="text-slate-400 text-xs block">Trigger Event:</span>
                     <span className="font-mono text-slate-200 font-semibold">{pol.triggerEvent.replace(/_/g, ' ')}</span>
                   </div>
 
                   <div className="col-span-2 space-y-0.5">
-                    <span className="text-slate-400 text-[11px] block">Statutory Basis & Legal Authority:</span>
+                    <span className="text-slate-400 text-xs block">Statutory Basis & Legal Authority:</span>
                     <span className="text-slate-300">{pol.statutoryBasis}</span>
                   </div>
 
                   <div className="col-span-2 space-y-0.5">
-                    <span className="text-slate-400 text-[11px] block">Sanitization Standard:</span>
+                    <span className="text-slate-400 text-xs block">Sanitization Standard:</span>
                     <span className="font-mono text-indigo-300 font-semibold">{pol.disposalMethod.replace(/_/g, ' ')}</span>
                   </div>
                 </div>
 
-                <div className="pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-[11px]">
+                <div className="pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-xs">
                   <span className="text-slate-400 truncate max-w-[200px]" title={pol.storageTarget}>
                     {pol.storageTarget}
                   </span>
@@ -890,7 +890,7 @@ export const DPDPRetentionPurgeManager: React.FC = () => {
 
                     <td className="py-3 pr-4">
                       <div className="font-bold text-white">{log.datasetName}</div>
-                      <div className="text-[10px] font-mono text-slate-400">{log.batchCode} • {log.storageSystem}</div>
+                      <div className="text-xs font-mono text-slate-400">{log.batchCode} • {log.storageSystem}</div>
                     </td>
 
                     <td className="py-3 pr-4 text-slate-300">
@@ -902,7 +902,7 @@ export const DPDPRetentionPurgeManager: React.FC = () => {
                     </td>
 
                     <td className="py-3 pr-4">
-                      <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-950 border border-slate-800 text-indigo-300">
+                      <span className="px-2 py-0.5 rounded text-xs font-mono bg-slate-950 border border-slate-800 text-indigo-300">
                         {log.disposalMethod.replace(/_/g, ' ')}
                       </span>
                     </td>
@@ -913,7 +913,7 @@ export const DPDPRetentionPurgeManager: React.FC = () => {
 
                     <td className="py-3 pr-4">
                       <div className="text-white font-medium">{log.authorizedByOfficer}</div>
-                      <div className="text-[10px] text-slate-400">{log.officerRole}</div>
+                      <div className="text-xs text-slate-400">{log.officerRole}</div>
                     </td>
 
                     <td className="py-3 text-right">
@@ -1068,7 +1068,7 @@ export const DPDPRetentionPurgeManager: React.FC = () => {
               </div>
               <div className="space-y-1 pt-1">
                 <span className="text-slate-400 block font-medium">Non-Repudiation Audit Seal (SHA-256):</span>
-                <span className="font-mono text-[10px] text-slate-300 bg-slate-900 p-2 rounded-lg block break-all border border-slate-800">
+                <span className="font-mono text-xs text-slate-300 bg-slate-900 p-2 rounded-lg block break-all border border-slate-800">
                   {activeCertificate.verificationProofHash}
                 </span>
               </div>
@@ -1077,12 +1077,12 @@ export const DPDPRetentionPurgeManager: React.FC = () => {
             {/* Officer Attestation */}
             <div className="p-3.5 rounded-2xl bg-emerald-950/30 border border-emerald-800/60 flex items-center justify-between text-xs">
               <div className="space-y-0.5">
-                <span className="text-slate-400 text-[10px] uppercase font-bold block">Authorizing Officer:</span>
+                <span className="text-slate-400 text-xs uppercase font-bold block">Authorizing Officer:</span>
                 <span className="font-bold text-white">{activeCertificate.authorizedByOfficer}</span>
-                <span className="text-[10px] text-slate-400 block">{activeCertificate.officerRole}</span>
+                <span className="text-xs text-slate-400 block">{activeCertificate.officerRole}</span>
               </div>
               <div className="text-right">
-                <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
+                <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
                   <CheckCircle2 className="w-3 h-3" />
                   <span>Legally Certified</span>
                 </span>

@@ -540,7 +540,7 @@ export const D3ComplianceHeatmap: React.FC<D3ComplianceHeatmapProps> = ({
         .attr('x', 6)
         .attr('y', 0)
         .attr('text-anchor', 'start')
-        .attr('class', 'text-[11px] font-mono font-semibold fill-slate-700 dark:fill-slate-300 hover:fill-indigo-600 dark:hover:fill-indigo-400')
+        .attr('class', 'text-xs font-mono font-semibold fill-slate-700 dark:fill-slate-300 hover:fill-indigo-600 dark:hover:fill-indigo-400')
         .text(ctrl.code);
     });
 
@@ -576,11 +576,11 @@ export const D3ComplianceHeatmap: React.FC<D3ComplianceHeatmapProps> = ({
         .attr('x', 0)
         .attr('y', 11)
         .attr('text-anchor', 'end')
-        .attr('class', 'text-[10px] font-sans fill-slate-500 dark:fill-slate-400');
+        .attr('class', 'text-xs font-sans fill-slate-500 dark:fill-slate-400');
 
       if (deptUrgentCount > 0) {
         subG.text(`${deptUrgentCount} Urgent`);
-        subG.attr('class', 'text-[10px] font-semibold font-mono fill-rose-600 dark:fill-rose-400');
+        subG.attr('class', 'text-xs font-semibold font-mono fill-rose-600 dark:fill-rose-400');
       } else {
         subG.text(`${dept.head.split(' ')[0]}`);
       }
@@ -709,7 +709,7 @@ export const D3ComplianceHeatmap: React.FC<D3ComplianceHeatmapProps> = ({
               .attr('x', cellW - 6)
               .attr('y', 9)
               .attr('text-anchor', 'middle')
-              .attr('class', 'text-[8px] font-black fill-white pointer-events-none')
+              .attr('class', 'text-xs font-black fill-white pointer-events-none')
               .text('!');
           }
         }
@@ -720,7 +720,7 @@ export const D3ComplianceHeatmap: React.FC<D3ComplianceHeatmapProps> = ({
             .attr('x', cellW / 2)
             .attr('y', cellH / 2 + 4)
             .attr('text-anchor', 'middle')
-            .attr('class', 'text-[11px] font-mono font-bold fill-white pointer-events-none drop-shadow-xs')
+            .attr('class', 'text-xs font-mono font-bold fill-white pointer-events-none drop-shadow-xs')
             .text(`${cell.adherenceScore}%`);
         }
 
@@ -748,14 +748,14 @@ export const D3ComplianceHeatmap: React.FC<D3ComplianceHeatmapProps> = ({
 
           const trendCompactBadge =
             riskTrend.direction === 'INCREASED'
-              ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-rose-500/15 text-rose-700 dark:text-rose-400 border border-rose-500/30">
+              ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-xs font-mono font-bold bg-rose-500/15 text-rose-700 dark:text-rose-400 border border-rose-500/30">
                   <span class="text-rose-600 dark:text-rose-400 font-black">&uarr;</span> Risk Increased
                 </span>`
               : riskTrend.direction === 'DECREASED'
-              ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
+              ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-xs font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
                   <span class="text-emerald-600 dark:text-emerald-400 font-black">&darr;</span> Risk Decreased
                 </span>`
-              : `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-500/15 text-slate-700 dark:text-slate-300 border border-slate-500/30">
+              : `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-xs font-mono font-bold bg-slate-500/15 text-slate-700 dark:text-slate-300 border border-slate-500/30">
                   <span class="text-slate-500">&rarr;</span> Risk Stable
                 </span>`;
 
@@ -763,14 +763,14 @@ export const D3ComplianceHeatmap: React.FC<D3ComplianceHeatmapProps> = ({
             <div class="p-3.5 space-y-2 text-xs" data-testid="d3-heatmap-cell-tooltip" role="tooltip">
               <div class="flex items-start justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-2">
                 <div>
-                  <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                  <span class="text-xs font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
                     Control ID: ${ctrl.code} · ${ctrl.theme}
                   </span>
                   <h4 class="text-sm font-bold text-slate-900 dark:text-white leading-tight mt-0.5">
                     ${ctrl.title}
                   </h4>
                 </div>
-                <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold ${
+                <span class="px-2 py-0.5 rounded text-xs font-mono font-bold ${
                   cell.status === 'COMPLIANT'
                     ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
                     : cell.status === 'IN_PROGRESS'
@@ -781,29 +781,29 @@ export const D3ComplianceHeatmap: React.FC<D3ComplianceHeatmapProps> = ({
                 </span>
               </div>
 
-              <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-600 dark:text-slate-300">
+              <div class="grid grid-cols-2 gap-2 text-xs text-slate-600 dark:text-slate-300">
                 <div>
-                  <span class="text-slate-400 block text-[10px]">Department:</span>
+                  <span class="text-slate-400 block text-xs">Department:</span>
                   <strong class="text-slate-900 dark:text-white">${dept.name}</strong>
                 </div>
                 <div>
-                  <span class="text-slate-400 block text-[10px]">Current Status:</span>
-                  <span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-mono font-bold border ${statusColor}">
+                  <span class="text-slate-400 block text-xs">Current Status:</span>
+                  <span class="inline-block px-1.5 py-0.5 rounded text-xs font-mono font-bold border ${statusColor}">
                     ${cell.status.replace(/_/g, ' ')}
                   </span>
                 </div>
               </div>
 
-              <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-600 dark:text-slate-300 pt-1">
+              <div class="grid grid-cols-2 gap-2 text-xs text-slate-600 dark:text-slate-300 pt-1">
                 <div>
-                  <span class="text-slate-400 block text-[10px]">Inherent Risk:</span>
+                  <span class="text-slate-400 block text-xs">Inherent Risk:</span>
                   <div class="flex items-center gap-1.5 mt-0.5 flex-wrap">
                     <strong class="text-slate-900 dark:text-white font-mono">${ctrl.inherentRisk}</strong>
                     ${trendCompactBadge}
                   </div>
                 </div>
                 <div>
-                  <span class="text-slate-400 block text-[10px]">CMMI Maturity:</span>
+                  <span class="text-slate-400 block text-xs">CMMI Maturity:</span>
                   <strong class="text-slate-900 dark:text-white mt-0.5 block">Level ${cell.cmmiLevel} / 5</strong>
                 </div>
               </div>
@@ -813,19 +813,19 @@ export const D3ComplianceHeatmap: React.FC<D3ComplianceHeatmapProps> = ({
                 <div class="flex items-center gap-1.5 min-w-0">
                   ${trendArrowIcon}
                   <div class="min-w-0">
-                    <span class="text-[9px] uppercase font-bold tracking-wider block opacity-75">
+                    <span class="text-xs uppercase font-bold tracking-wider block opacity-75">
                       Since Prior Audit Cycle
                     </span>
-                    <span class="font-bold text-[11px] truncate block">
+                    <span class="font-bold text-xs truncate block">
                       ${riskTrend.label}
                     </span>
                   </div>
                 </div>
                 <div class="text-right shrink-0">
-                  <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/70 dark:bg-slate-900/70 font-semibold border border-current/20 block">
+                  <span class="text-xs font-mono px-1.5 py-0.5 rounded bg-white/70 dark:bg-slate-900/70 font-semibold border border-current/20 block">
                     ${riskTrend.scoreDelta >= 0 ? `+${riskTrend.scoreDelta}%` : `${riskTrend.scoreDelta}%`}
                   </span>
-                  <span class="text-[9px] opacity-70 block mt-0.5">adherence shift</span>
+                  <span class="text-xs opacity-70 block mt-0.5">adherence shift</span>
                 </div>
               </div>
 
@@ -833,14 +833,14 @@ export const D3ComplianceHeatmap: React.FC<D3ComplianceHeatmapProps> = ({
                 cell.isUrgentRemediation
                   ? `
                 <div class="mt-2 p-2.5 rounded-lg bg-rose-50 dark:bg-rose-950/70 border border-rose-200 dark:border-rose-800/80 text-rose-900 dark:text-rose-200 space-y-1">
-                  <div class="flex items-center gap-1.5 font-bold text-rose-700 dark:text-rose-300 text-[11px]">
+                  <div class="flex items-center gap-1.5 font-bold text-rose-700 dark:text-rose-300 text-xs">
                     <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 2L1 21h22L12 2zm0 3.8L20.2 19H3.8L12 5.8zM11 10h2v4h-2v-4zm0 6h2v2h-2v-2z"/></svg>
                     <span>URGENT REMEDIATION REQUIRED</span>
                   </div>
-                  <p class="text-[11px] leading-relaxed text-rose-800 dark:text-rose-300">
+                  <p class="text-xs leading-relaxed text-rose-800 dark:text-rose-300">
                     ${cell.urgentReason || 'Critical non-compliance detected. SLA breached.'}
                   </p>
-                  <div class="flex items-center justify-between text-[10px] pt-1 font-mono text-rose-700 dark:text-rose-400 border-t border-rose-200/60 dark:border-rose-900/60">
+                  <div class="flex items-center justify-between text-xs pt-1 font-mono text-rose-700 dark:text-rose-400 border-t border-rose-200/60 dark:border-rose-900/60">
                     <span>SLA: ${cell.slaStatus || 'BREACHED'}</span>
                     <span>Overdue: ${cell.overdueDays || 0} days</span>
                     <span>CAPA: ${cell.capaTicketId || 'PENDING'}</span>
@@ -850,7 +850,7 @@ export const D3ComplianceHeatmap: React.FC<D3ComplianceHeatmapProps> = ({
                   : ''
               }
 
-              <div class="pt-1.5 flex items-center justify-between text-[10px] text-slate-400 border-t border-slate-100 dark:border-slate-800">
+              <div class="pt-1.5 flex items-center justify-between text-xs text-slate-400 border-t border-slate-100 dark:border-slate-800">
                 <span>Owner: ${cell.assignedLead}</span>
                 <span class="text-indigo-600 dark:text-indigo-400 font-semibold flex items-center gap-1">
                   Click or press Enter to inspect detailed history &amp; evidence &rarr;
@@ -1280,41 +1280,41 @@ export const D3ComplianceHeatmap: React.FC<D3ComplianceHeatmapProps> = ({
             {/* Quick Metrics Ribbon */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
               <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
-                <span className="text-[10px] text-slate-400 font-medium block">Adherence Rate</span>
+                <span className="text-xs text-slate-400 font-medium block">Adherence Rate</span>
                 <span className="text-base font-bold font-mono text-slate-900 dark:text-white">
                   {metrics.averageAdherence}%
                 </span>
-                <span className="text-[10px] text-slate-500 ml-1">Avg Score</span>
+                <span className="text-xs text-slate-500 ml-1">Avg Score</span>
               </div>
 
               <div className="p-2.5 rounded-lg bg-rose-50/80 dark:bg-rose-950/40 border border-rose-200/80 dark:border-rose-900/60">
-                <span className="text-[10px] text-rose-600 dark:text-rose-400 font-medium block">
+                <span className="text-xs text-rose-600 dark:text-rose-400 font-medium block">
                   Urgent Remediation
                 </span>
                 <div className="flex items-center gap-1.5">
                   <span className="text-base font-bold font-mono text-rose-700 dark:text-rose-300">
                     {metrics.urgentRemediationCount}
                   </span>
-                  <span className="text-[10px] font-semibold px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-700 dark:text-rose-300">
+                  <span className="text-xs font-semibold px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-700 dark:text-rose-300">
                     Critical
                   </span>
                 </div>
               </div>
 
               <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
-                <span className="text-[10px] text-slate-400 font-medium block">CMMI Maturity</span>
+                <span className="text-xs text-slate-400 font-medium block">CMMI Maturity</span>
                 <span className="text-base font-bold font-mono text-emerald-600 dark:text-emerald-400">
                   L{metrics.averageCmmiLevel}
                 </span>
-                <span className="text-[10px] text-slate-500 ml-1">Managed</span>
+                <span className="text-xs text-slate-500 ml-1">Managed</span>
               </div>
 
               <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
-                <span className="text-[10px] text-slate-400 font-medium block">SLA Breaches</span>
+                <span className="text-xs text-slate-400 font-medium block">SLA Breaches</span>
                 <span className="text-base font-bold font-mono text-amber-600 dark:text-amber-400">
                   {metrics.slaBreachedCount}
                 </span>
-                <span className="text-[10px] text-slate-500 ml-1">Overdue</span>
+                <span className="text-xs text-slate-500 ml-1">Overdue</span>
               </div>
             </div>
           </div>
@@ -1334,11 +1334,11 @@ export const D3ComplianceHeatmap: React.FC<D3ComplianceHeatmapProps> = ({
                   <h3 className="text-xs sm:text-sm font-bold text-rose-900 dark:text-rose-100">
                     {urgentRemediationCells.length} Areas Require Urgent Remediation
                   </h3>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-800 dark:text-rose-200">
+                  <span className="text-xs font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-800 dark:text-rose-200">
                     SLA Breached
                   </span>
                 </div>
-                <p className="text-[11px] text-rose-700 dark:text-rose-300 mt-0.5">
+                <p className="text-xs text-rose-700 dark:text-rose-300 mt-0.5">
                   Critical compliance deficits directly threaten upcoming ISO 27001 Stage 2 certification readiness. Click an item to inspect:
                 </p>
               </div>
@@ -1350,11 +1350,11 @@ export const D3ComplianceHeatmap: React.FC<D3ComplianceHeatmapProps> = ({
                 <button
                   key={u.id}
                   onClick={() => handleFocusUrgentCell(u)}
-                  className="px-2 py-1 rounded-md text-[11px] font-mono font-bold bg-white dark:bg-slate-900 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/80 hover:bg-rose-100/60 dark:hover:bg-rose-900/40 transition cursor-pointer flex items-center gap-1 shadow-2xs"
+                  className="px-2 py-1 rounded-md text-xs font-mono font-bold bg-white dark:bg-slate-900 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/80 hover:bg-rose-100/60 dark:hover:bg-rose-900/40 transition cursor-pointer flex items-center gap-1 shadow-2xs"
                   title={`${u.departmentName} - ${u.controlTitle}`}
                 >
                   <span>{u.controlCode}</span>
-                  <span className="text-[10px] font-sans font-normal text-rose-500">
+                  <span className="text-xs font-sans font-normal text-rose-500">
                     ({u.departmentName.split(' ')[0]})
                   </span>
                 </button>
@@ -1362,7 +1362,7 @@ export const D3ComplianceHeatmap: React.FC<D3ComplianceHeatmapProps> = ({
               {urgentRemediationCells.length > 4 && (
                 <button
                   onClick={() => setUrgentOnly(!urgentOnly)}
-                  className="px-2 py-1 rounded-md text-[11px] font-bold text-rose-800 dark:text-rose-200 hover:underline cursor-pointer"
+                  className="px-2 py-1 rounded-md text-xs font-bold text-rose-800 dark:text-rose-200 hover:underline cursor-pointer"
                 >
                   +{urgentRemediationCells.length - 4} more
                 </button>
@@ -1436,7 +1436,7 @@ export const D3ComplianceHeatmap: React.FC<D3ComplianceHeatmapProps> = ({
           <div className="flex flex-wrap items-center gap-2">
             {/* Control Filter Dropdown: All Controls vs High Risk vs Requires Urgent Remediation */}
             <div className="flex items-center gap-1.5 p-1 rounded-lg bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80">
-              <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 pl-1.5 pr-0.5 uppercase tracking-wider flex items-center gap-1">
+              <span className="text-xs font-bold text-slate-500 dark:text-slate-400 pl-1.5 pr-0.5 uppercase tracking-wider flex items-center gap-1">
                 <ShieldAlert className="w-3.5 h-3.5 text-amber-500" />
                 <span>Controls:</span>
               </span>
@@ -1457,7 +1457,7 @@ export const D3ComplianceHeatmap: React.FC<D3ComplianceHeatmapProps> = ({
             {controlFilterMode !== 'ALL' && (
               <button
                 onClick={() => handleControlFilterChange('ALL')}
-                className="px-2 py-1 text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer flex items-center gap-1"
+                className="px-2 py-1 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer flex items-center gap-1"
                 title="Reset control filter to All Controls"
               >
                 <RotateCcw className="w-3 h-3" />
@@ -1526,7 +1526,7 @@ export const D3ComplianceHeatmap: React.FC<D3ComplianceHeatmapProps> = ({
               >
                 <ZoomOut className="w-3.5 h-3.5" />
               </button>
-              <span className="text-[10px] font-mono px-1 text-slate-400">
+              <span className="text-xs font-mono px-1 text-slate-400">
                 {Math.round(zoomLevel * 100)}%
               </span>
               <button
@@ -1589,35 +1589,35 @@ export const D3ComplianceHeatmap: React.FC<D3ComplianceHeatmapProps> = ({
 
       {/* Keyboard Navigation Helper & Shortcut Bar */}
       <div
-        className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800"
+        className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800"
         data-testid="heatmap-keyboard-navigation-bar"
       >
         <div className="flex items-center gap-1.5 flex-wrap">
           <span className="font-bold text-slate-700 dark:text-slate-200">Keyboard Controls:</span>
-          <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-[10px] font-mono font-bold shadow-2xs">← ↑ ↓ →</kbd>
+          <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono font-bold shadow-2xs">← ↑ ↓ →</kbd>
           <span>Move</span>
           <span className="text-slate-300 dark:text-slate-600">·</span>
-          <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-[10px] font-mono font-bold shadow-2xs">Enter</kbd>
+          <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono font-bold shadow-2xs">Enter</kbd>
           <span>/</span>
-          <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-[10px] font-mono font-bold shadow-2xs">Space</kbd>
+          <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono font-bold shadow-2xs">Space</kbd>
           <span>History &amp; Evidence</span>
           <span className="text-slate-300 dark:text-slate-600">·</span>
-          <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-[10px] font-mono font-bold shadow-2xs">C</kbd>
+          <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono font-bold shadow-2xs">C</kbd>
           <span>Compliant</span>
-          <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-[10px] font-mono font-bold shadow-2xs">I</kbd>
+          <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono font-bold shadow-2xs">I</kbd>
           <span>In Progress</span>
-          <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-[10px] font-mono font-bold shadow-2xs">N</kbd>
+          <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono font-bold shadow-2xs">N</kbd>
           <span>Non-Compliant</span>
-          <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-[10px] font-mono font-bold shadow-2xs">U</kbd>
+          <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono font-bold shadow-2xs">U</kbd>
           <span>Urgent</span>
           <span className="text-slate-300 dark:text-slate-600">·</span>
-          <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-[10px] font-mono font-bold shadow-2xs">Home</kbd>
+          <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono font-bold shadow-2xs">Home</kbd>
           <span>/</span>
-          <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-[10px] font-mono font-bold shadow-2xs">End</kbd>
+          <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono font-bold shadow-2xs">End</kbd>
           <span>Start/End</span>
         </div>
         {focusedCellCoord && (
-          <span className="font-mono text-[10px] text-indigo-600 dark:text-indigo-400 font-semibold">
+          <span className="font-mono text-xs text-indigo-600 dark:text-indigo-400 font-semibold">
             Active: Row {focusedCellCoord.row + 1} of {activeDepartments.length}, Col {focusedCellCoord.col + 1} of {filteredControls.length}
           </span>
         )}
@@ -1642,7 +1642,7 @@ export const D3ComplianceHeatmap: React.FC<D3ComplianceHeatmapProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
           {/* Adherence scale */}
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-slate-400 font-semibold uppercase tracking-wider text-[10px]">
+            <span className="text-slate-400 font-semibold uppercase tracking-wider text-xs">
               Adherence Scale:
             </span>
             <div className="flex items-center gap-1.5">
@@ -1665,8 +1665,8 @@ export const D3ComplianceHeatmap: React.FC<D3ComplianceHeatmapProps> = ({
           <div className="flex items-center gap-2">
             <div className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-rose-50 dark:bg-rose-950/60 border border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300 font-medium">
               <span className="w-2.5 h-2.5 rounded-full bg-rose-600 animate-ping"></span>
-              <span className="font-bold font-mono text-[11px]">! Red Glow</span>
-              <span className="text-[10px]">= Urgent Remediation Required</span>
+              <span className="font-bold font-mono text-xs">! Red Glow</span>
+              <span className="text-xs">= Urgent Remediation Required</span>
             </div>
           </div>
         </div>
@@ -1716,7 +1716,7 @@ export const D3ComplianceHeatmap: React.FC<D3ComplianceHeatmapProps> = ({
                       <AlertOctagon className="w-4 h-4" />
                       CRITICAL REMEDIATION MANDATE
                     </span>
-                    <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-rose-600 text-white">
+                    <span className="text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-rose-600 text-white">
                       {selectedCell.slaStatus || 'BREACHED'}
                     </span>
                   </div>
@@ -1728,13 +1728,13 @@ export const D3ComplianceHeatmap: React.FC<D3ComplianceHeatmapProps> = ({
 
                   <div className="grid grid-cols-2 gap-2 text-xs pt-2 border-t border-rose-200 dark:border-rose-900">
                     <div>
-                      <span className="text-[10px] text-rose-600 dark:text-rose-400 block">
+                      <span className="text-xs text-rose-600 dark:text-rose-400 block">
                         Days Overdue:
                       </span>
                       <strong className="font-mono text-sm">{selectedCell.overdueDays} Days</strong>
                     </div>
                     <div>
-                      <span className="text-[10px] text-rose-600 dark:text-rose-400 block">
+                      <span className="text-xs text-rose-600 dark:text-rose-400 block">
                         CAPA Ticket:
                       </span>
                       <strong className="font-mono text-sm">{selectedCell.capaTicketId || 'CAPA-2026-PENDING'}</strong>
@@ -1743,10 +1743,10 @@ export const D3ComplianceHeatmap: React.FC<D3ComplianceHeatmapProps> = ({
 
                   {selectedCell.capaAction && (
                     <div className="text-xs pt-1">
-                      <span className="text-[10px] text-rose-600 dark:text-rose-400 font-semibold block">
+                      <span className="text-xs text-rose-600 dark:text-rose-400 font-semibold block">
                         Corrective Action Plan:
                       </span>
-                      <p className="text-[11px] font-mono bg-white/70 dark:bg-slate-900/60 p-2 rounded border border-rose-200 dark:border-rose-800 mt-1">
+                      <p className="text-xs font-mono bg-white/70 dark:bg-slate-900/60 p-2 rounded border border-rose-200 dark:border-rose-800 mt-1">
                         {selectedCell.capaAction}
                       </p>
                     </div>
@@ -1789,7 +1789,7 @@ export const D3ComplianceHeatmap: React.FC<D3ComplianceHeatmapProps> = ({
                   className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-indigo-600"
                 />
 
-                <div className="flex justify-between text-[10px] text-slate-400 font-mono">
+                <div className="flex justify-between text-xs text-slate-400 font-mono">
                   <span>0% Non-Compliant</span>
                   <span>50% In Progress</span>
                   <span>85% Compliant</span>
@@ -1802,14 +1802,14 @@ export const D3ComplianceHeatmap: React.FC<D3ComplianceHeatmapProps> = ({
                 <h4 className="font-bold text-slate-900 dark:text-white">
                   Audit Verification Context
                 </h4>
-                <div className="p-3 rounded-lg border border-slate-200 dark:border-slate-800 space-y-2 text-[11px] text-slate-600 dark:text-slate-300">
+                <div className="p-3 rounded-lg border border-slate-200 dark:border-slate-800 space-y-2 text-xs text-slate-600 dark:text-slate-300">
                   <div>
-                    <span className="text-slate-400 block text-[10px]">Lead Auditor Procedure:</span>
+                    <span className="text-slate-400 block text-xs">Lead Auditor Procedure:</span>
                     <p className="mt-0.5 leading-relaxed">
                       Sample operational test workpapers and verify automated policy enforcement controls in CI/CD and IAM.
                     </p>
                   </div>
-                  <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-[10px]">
+                  <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
                     <span>Evidence Integrity: <strong className="text-slate-900 dark:text-white">{selectedCell.evidenceStatus}</strong></span>
                     <span>Last Audit: <strong className="text-slate-900 dark:text-white">{selectedCell.lastAssessedAt}</strong></span>
                   </div>

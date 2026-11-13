@@ -40,7 +40,7 @@ export const DataCollectionRequired: React.FC<DataCollectionRequiredProps> = ({
   if (variant === 'badge') {
     return (
       <span
-        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium tracking-tight border ${
+        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium tracking-tight border ${
           theme === 'light'
             ? 'bg-amber-50 text-amber-700 border-amber-200'
             : 'bg-amber-500/10 text-amber-300 border-amber-500/30'
@@ -55,7 +55,7 @@ export const DataCollectionRequired: React.FC<DataCollectionRequiredProps> = ({
 
   if (variant === 'table-cell') {
     return (
-      <div className={`inline-flex items-center gap-1.5 px-2 py-1 rounded bg-amber-500/10 border border-amber-500/20 text-[11px] text-amber-300 font-mono ${className}`}>
+      <div className={`inline-flex items-center gap-1.5 px-2 py-1 rounded bg-amber-500/10 border border-amber-500/20 text-xs text-amber-300 font-mono ${className}`}>
         <AlertCircle className="w-3 h-3 text-amber-400 shrink-0" />
         <span className="truncate">{title}</span>
       </div>
@@ -79,7 +79,7 @@ export const DataCollectionRequired: React.FC<DataCollectionRequiredProps> = ({
             <div className="text-xs font-bold text-amber-300 flex items-center gap-1.5">
               <span>{title}</span>
             </div>
-            <p className="text-[11px] text-amber-400/80 leading-relaxed mt-0.5">
+            <p className="text-xs text-amber-400/80 leading-relaxed mt-0.5">
               {description}
             </p>
           </div>
@@ -150,7 +150,7 @@ export const DataCollectionRequired: React.FC<DataCollectionRequiredProps> = ({
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <span className="text-sm font-bold text-slate-100">{title}</span>
-            <span className="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[10px] font-mono font-medium">
+            <span className="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-mono font-medium">
               Zero Fake Scores
             </span>
           </div>

@@ -108,7 +108,7 @@ export const TprmPlatformMasterWorkspace: React.FC = () => {
               <span>{item.label}</span>
               {item.badge !== undefined && (
                 <span
-                  className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full ${
+                  className={`text-xs font-mono px-1.5 py-0.2 rounded-full ${
                     item.badgeColor || (isLight ? 'bg-slate-200 text-slate-700' : 'bg-slate-800 text-slate-300')
                   }`}
                 >

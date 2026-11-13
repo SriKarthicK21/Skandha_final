@@ -103,7 +103,7 @@ export const DataInfoModule: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center space-x-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800">
+              <span className="text-xs font-bold uppercase tracking-wider text-sky-400 px-2 py-0.5 rounded bg-sky-950 border border-sky-800">
                 Privacy & Data Governance (GDPR Art. 30 & ISO 27701)
               </span>
               <span className="text-xs text-slate-400">Total Processing Activities: {records.length}</span>
@@ -142,7 +142,7 @@ export const DataInfoModule: React.FC = () => {
       <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs text-slate-300">
-            <thead className="bg-slate-800/80 text-[11px] uppercase tracking-wider text-slate-400 font-bold border-b border-slate-700">
+            <thead className="bg-slate-800/80 text-xs uppercase tracking-wider text-slate-400 font-bold border-b border-slate-700">
               <tr>
                 <th className="p-3.5">Processing Purpose & Activity</th>
                 <th className="p-3.5">Category</th>
@@ -157,19 +157,19 @@ export const DataInfoModule: React.FC = () => {
                 <tr key={r.id} className="hover:bg-slate-800/40 transition-colors">
                   <td className="p-3.5">
                     <div className="font-bold text-white text-xs">{r.activityName}</div>
-                    <div className="text-[10px] text-slate-400 mt-0.5">Controls: {r.securityControls}</div>
+                    <div className="text-xs text-slate-400 mt-0.5">Controls: {r.securityControls}</div>
                   </td>
                   <td className="p-3.5 text-slate-300">{r.category}</td>
                   <td className="p-3.5">
                     <div className="text-white font-medium">{r.dataSubjects}</div>
-                    <div className="text-[10px] text-slate-400 mt-0.5">{r.personalDataTypes}</div>
+                    <div className="text-xs text-slate-400 mt-0.5">{r.personalDataTypes}</div>
                   </td>
                   <td className="p-3.5">
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-sky-950 text-sky-400 border border-sky-800 font-mono">
+                    <span className="text-xs px-2 py-0.5 rounded-full bg-sky-950 text-sky-400 border border-sky-800 font-mono">
                       {r.lawfulBasis}
                     </span>
                   </td>
-                  <td className="p-3.5 text-slate-400 font-mono text-[11px]">{r.retentionPeriod}</td>
+                  <td className="p-3.5 text-slate-400 font-mono text-xs">{r.retentionPeriod}</td>
                   <td className="p-3.5 text-right">
                     <button
                       onClick={() => setRecords(prev => prev.filter(item => item.id !== r.id))}

@@ -1,4 +1,4 @@
-import jsPDF from 'jspdf';
+// jsPDF is loaded only when a PDF is exported (keeps it out of the first page load).
 import {
   EvidenceRecord,
   ControlItem,
@@ -285,6 +285,7 @@ export function compileAuditDossierPackage(params: {
  * Exports the compiled Audit Dossier to a multi-page PDF using jsPDF
  */
 export async function exportExternalAuditDossierPDF(dossier: AuditDossierPackage): Promise<void> {
+  const { default: jsPDF } = await import('jspdf');
   const doc = new jsPDF({
     orientation: 'portrait',
     unit: 'mm',

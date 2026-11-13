@@ -370,11 +370,11 @@ export const MASLiveRegulatoryIntelligenceWorkspace: React.FC<Props> = ({
             {/* Sync Frequency Disclosure & Trigger */}
             <div className="bg-slate-800/80 backdrop-blur-sm border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-slate-300 flex items-center gap-3">
               <div>
-                <div className="text-[10px] uppercase text-slate-400 font-semibold tracking-wider">Sync Mechanism</div>
+                <div className="text-xs uppercase text-slate-400 font-semibold tracking-wider">Sync Mechanism</div>
                 <div className="font-medium text-white flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5 text-indigo-400" />
                   <span>Periodic 6h Cycle</span>
-                  <span className="text-emerald-400 text-[11px]">(Last synced 12m ago)</span>
+                  <span className="text-emerald-400 text-xs">(Last synced 12m ago)</span>
                 </div>
               </div>
               <button
@@ -401,47 +401,47 @@ export const MASLiveRegulatoryIntelligenceWorkspace: React.FC<Props> = ({
         {/* Executive Posture KPIs Strip */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-6 pt-5 border-t border-slate-800">
           <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-3 border border-slate-700/60">
-            <div className="text-[11px] text-slate-400 uppercase font-semibold">Applicable Notices</div>
+            <div className="text-xs text-slate-400 uppercase font-semibold">Applicable Notices</div>
             <div className="text-xl font-bold text-white mt-1">
               {postureStats.applicableCount} <span className="text-xs font-normal text-slate-400">/ {postureStats.totalNotices}</span>
             </div>
-            <div className="text-[10px] text-emerald-400 mt-0.5">Scoping Active Profile</div>
+            <div className="text-xs text-emerald-400 mt-0.5">Scoping Active Profile</div>
           </div>
 
           <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-3 border border-slate-700/60">
-            <div className="text-[11px] text-slate-400 uppercase font-semibold">High Impact Changes</div>
+            <div className="text-xs text-slate-400 uppercase font-semibold">High Impact Changes</div>
             <div className="text-xl font-bold text-rose-400 mt-1">{postureStats.highImpactChanges}</div>
-            <div className="text-[10px] text-rose-300/80 mt-0.5">Requires immediate review</div>
+            <div className="text-xs text-rose-300/80 mt-0.5">Requires immediate review</div>
           </div>
 
           <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-3 border border-slate-700/60">
-            <div className="text-[11px] text-slate-400 uppercase font-semibold">Affected Controls</div>
+            <div className="text-xs text-slate-400 uppercase font-semibold">Affected Controls</div>
             <div className="text-xl font-bold text-amber-300 mt-1">{postureStats.totalAffectedControls}</div>
-            <div className="text-[10px] text-amber-200/80 mt-0.5">Canonical GRC Controls</div>
+            <div className="text-xs text-amber-200/80 mt-0.5">Canonical GRC Controls</div>
           </div>
 
           <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-3 border border-slate-700/60">
-            <div className="text-[11px] text-slate-400 uppercase font-semibold">Pending Actions</div>
+            <div className="text-xs text-slate-400 uppercase font-semibold">Pending Actions</div>
             <div className="text-xl font-bold text-indigo-300 mt-1">{postureStats.pendingActions}</div>
-            <div className="text-[10px] text-indigo-200/80 mt-0.5">{postureStats.totalActions} total remediation tasks</div>
+            <div className="text-xs text-indigo-200/80 mt-0.5">{postureStats.totalActions} total remediation tasks</div>
           </div>
 
           <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-3 border border-slate-700/60">
-            <div className="text-[11px] text-slate-400 uppercase font-semibold">Regulatory Posture</div>
+            <div className="text-xs text-slate-400 uppercase font-semibold">Regulatory Posture</div>
             <div className="text-sm font-bold text-amber-400 mt-2 flex items-center gap-1">
               <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />
               <span>ACTION REQUIRED</span>
             </div>
-            <div className="text-[10px] text-slate-400 mt-0.5">14d to FSM-N05 target</div>
+            <div className="text-xs text-slate-400 mt-0.5">14d to FSM-N05 target</div>
           </div>
 
           <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-3 border border-slate-700/60">
-            <div className="text-[11px] text-slate-400 uppercase font-semibold">Source Integrity</div>
+            <div className="text-xs text-slate-400 uppercase font-semibold">Source Integrity</div>
             <div className="text-sm font-bold text-emerald-400 mt-2 flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
               <span>100% SHA-256 MATCH</span>
             </div>
-            <div className="text-[10px] text-slate-400 mt-0.5">MAS Official Gazette</div>
+            <div className="text-xs text-slate-400 mt-0.5">MAS Official Gazette</div>
           </div>
         </div>
       </div>
@@ -457,10 +457,10 @@ export const MASLiveRegulatoryIntelligenceWorkspace: React.FC<Props> = ({
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-sm font-bold text-slate-900 dark:text-white">{customerProfile.institutionName}</h2>
-              <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300">
+              <span className="px-2 py-0.5 rounded text-xs font-semibold bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300">
                 {customerProfile.licenceType}
               </span>
-              <span className="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+              <span className="px-2 py-0.5 rounded text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
                 Tenant: {customerProfile.tenantId}
               </span>
             </div>
@@ -529,7 +529,7 @@ export const MASLiveRegulatoryIntelligenceWorkspace: React.FC<Props> = ({
                   <span>{tab.label}</span>
                   {tab.badge && (
                     <span
-                      className={`text-[10px] px-1.5 py-0.2 rounded-full ${
+                      className={`text-xs px-1.5 py-0.2 rounded-full ${
                         isActive ? 'bg-indigo-700 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300'
                       }`}
                     >
@@ -610,10 +610,10 @@ export const MASLiveRegulatoryIntelligenceWorkspace: React.FC<Props> = ({
                         <span className="px-2 py-0.5 text-xs font-bold font-mono rounded bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700">
                           {event.noticeNumber}
                         </span>
-                        <span className={`px-2 py-0.5 text-[11px] font-semibold rounded border ${getStatusBadge(event.eventType === 'NEW_NOTICE' ? 'ACTIVE' : 'AMENDED')}`}>
+                        <span className={`px-2 py-0.5 text-xs font-semibold rounded border ${getStatusBadge(event.eventType === 'NEW_NOTICE' ? 'ACTIVE' : 'AMENDED')}`}>
                           {event.eventType.replace(/_/g, ' ')}
                         </span>
-                        <span className={`px-2 py-0.5 text-[11px] rounded font-bold ${getImpactBadge(event.impactLevel)}`}>
+                        <span className={`px-2 py-0.5 text-xs rounded font-bold ${getImpactBadge(event.impactLevel)}`}>
                           IMPACT: {event.impactLevel}
                         </span>
                         <span className="text-xs text-slate-400 font-mono">
@@ -629,14 +629,14 @@ export const MASLiveRegulatoryIntelligenceWorkspace: React.FC<Props> = ({
                         {event.changeSummary}
                       </p>
 
-                      <div className="flex flex-wrap items-center gap-3 pt-1 text-[11px] text-slate-500 dark:text-slate-400">
+                      <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-slate-500 dark:text-slate-400">
                         <span>Published: <strong className="text-slate-700 dark:text-slate-200">{event.publishedDate}</strong></span>
                         <span>•</span>
                         <span>Effective: <strong className="text-rose-600 dark:text-rose-400">{event.effectiveDate}</strong></span>
                         <span>•</span>
                         <span>Affected Requirements: <strong className="text-indigo-600 dark:text-indigo-400">{event.requirementDiffs.length}</strong></span>
                         <span>•</span>
-                        <span>SHA-256: <code className="text-[10px] text-slate-400">{event.documentSha256.substring(0, 12)}...</code></span>
+                        <span>SHA-256: <code className="text-xs text-slate-400">{event.documentSha256.substring(0, 12)}...</code></span>
                       </div>
                     </div>
 
@@ -682,7 +682,7 @@ export const MASLiveRegulatoryIntelligenceWorkspace: React.FC<Props> = ({
                             <span>Acknowledge</span>
                           </button>
                         ) : (
-                          <span className="px-2 py-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 rounded flex items-center gap-1">
+                          <span className="px-2 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 rounded flex items-center gap-1">
                             <CheckCircle2 className="w-3 h-3" />
                             <span>Acknowledged</span>
                           </span>
@@ -739,7 +739,7 @@ export const MASLiveRegulatoryIntelligenceWorkspace: React.FC<Props> = ({
                 </div>
 
                 {/* Criteria Match Details */}
-                <div className="grid grid-cols-2 gap-2 text-[11px]">
+                <div className="grid grid-cols-2 gap-2 text-xs">
                   <div className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
                     {app.evaluatedCriteria.institutionTypeMatched ? (
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
@@ -852,7 +852,7 @@ export const MASLiveRegulatoryIntelligenceWorkspace: React.FC<Props> = ({
                     </span>
                     <h5 className="text-xs font-bold text-slate-900 dark:text-white">{diff.title}</h5>
                     <span
-                      className={`px-2 py-0.5 text-[10px] font-bold rounded ${
+                      className={`px-2 py-0.5 text-xs font-bold rounded ${
                         diff.diffType === 'ADDED'
                           ? 'bg-emerald-600 text-white'
                           : diff.diffType === 'MODIFIED'
@@ -866,7 +866,7 @@ export const MASLiveRegulatoryIntelligenceWorkspace: React.FC<Props> = ({
                     </span>
                   </div>
 
-                  <span className={`px-2 py-0.5 text-[10px] rounded font-bold ${getImpactBadge(diff.impactLevel)}`}>
+                  <span className={`px-2 py-0.5 text-xs rounded font-bold ${getImpactBadge(diff.impactLevel)}`}>
                     IMPACT: {diff.impactLevel}
                   </span>
                 </div>
@@ -879,7 +879,7 @@ export const MASLiveRegulatoryIntelligenceWorkspace: React.FC<Props> = ({
                           <XCircle className="w-3.5 h-3.5" />
                           <span>Version 2024 Baseline Requirement</span>
                         </div>
-                        <p className="text-slate-700 dark:text-slate-300 font-mono text-[11px] leading-relaxed">
+                        <p className="text-slate-700 dark:text-slate-300 font-mono text-xs leading-relaxed">
                           {diff.oldText}
                         </p>
                       </div>
@@ -889,7 +889,7 @@ export const MASLiveRegulatoryIntelligenceWorkspace: React.FC<Props> = ({
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           <span>Version 2026 Amended Requirement</span>
                         </div>
-                        <p className="text-slate-700 dark:text-slate-300 font-mono text-[11px] leading-relaxed">
+                        <p className="text-slate-700 dark:text-slate-300 font-mono text-xs leading-relaxed">
                           {diff.newText}
                         </p>
                       </div>
@@ -902,7 +902,7 @@ export const MASLiveRegulatoryIntelligenceWorkspace: React.FC<Props> = ({
                         <Sparkles className="w-3.5 h-3.5 text-emerald-500" />
                         <span>Newly Promulgated Statutory Requirement (Version 2026)</span>
                       </div>
-                      <p className="text-slate-700 dark:text-slate-300 font-mono text-[11px] leading-relaxed">
+                      <p className="text-slate-700 dark:text-slate-300 font-mono text-xs leading-relaxed">
                         {diff.newText}
                       </p>
                     </div>
@@ -913,7 +913,7 @@ export const MASLiveRegulatoryIntelligenceWorkspace: React.FC<Props> = ({
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-semibold text-slate-700 dark:text-slate-300">Canonical Controls Impacted:</span>
                       {diff.affectedControls.map(c => (
-                        <span key={c} className="px-2 py-0.5 font-mono text-[10px] font-bold rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-300 dark:border-indigo-800">
+                        <span key={c} className="px-2 py-0.5 font-mono text-xs font-bold rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-300 dark:border-indigo-800">
                           {c}
                         </span>
                       ))}
@@ -922,7 +922,7 @@ export const MASLiveRegulatoryIntelligenceWorkspace: React.FC<Props> = ({
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-semibold text-slate-700 dark:text-slate-300">Policies to Update:</span>
                       {diff.affectedPolicies.map(p => (
-                        <span key={p} className="px-2 py-0.5 font-mono text-[10px] font-medium rounded bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 border border-purple-300 dark:border-purple-800">
+                        <span key={p} className="px-2 py-0.5 font-mono text-xs font-medium rounded bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 border border-purple-300 dark:border-purple-800">
                           {p}
                         </span>
                       ))}
@@ -983,7 +983,7 @@ export const MASLiveRegulatoryIntelligenceWorkspace: React.FC<Props> = ({
 
                   <div className="flex items-center gap-3">
                     <div className="text-right">
-                      <div className="text-[10px] uppercase text-slate-400 font-semibold">Post-Change Assurance</div>
+                      <div className="text-xs uppercase text-slate-400 font-semibold">Post-Change Assurance</div>
                       <div className="text-xs font-bold text-amber-600 dark:text-amber-400">{assessment.regulatoryAssurancePosture}</div>
                     </div>
                   </div>
@@ -992,27 +992,27 @@ export const MASLiveRegulatoryIntelligenceWorkspace: React.FC<Props> = ({
                 {/* Blast Radius Counts */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <div className="bg-slate-50 dark:bg-slate-800/60 p-3 rounded-lg border border-slate-200 dark:border-slate-700">
-                    <div className="text-[11px] text-slate-500 dark:text-slate-400 uppercase font-semibold">Controls Requiring Review</div>
+                    <div className="text-xs text-slate-500 dark:text-slate-400 uppercase font-semibold">Controls Requiring Review</div>
                     <div className="text-lg font-bold text-indigo-600 dark:text-indigo-400 mt-0.5">{assessment.affectedControlsCount}</div>
-                    <div className="text-[10px] text-slate-400">{assessment.affectedControlCodes.join(', ')}</div>
+                    <div className="text-xs text-slate-400">{assessment.affectedControlCodes.join(', ')}</div>
                   </div>
 
                   <div className="bg-slate-50 dark:bg-slate-800/60 p-3 rounded-lg border border-slate-200 dark:border-slate-700">
-                    <div className="text-[11px] text-slate-500 dark:text-slate-400 uppercase font-semibold">Policies to Update</div>
+                    <div className="text-xs text-slate-500 dark:text-slate-400 uppercase font-semibold">Policies to Update</div>
                     <div className="text-lg font-bold text-purple-600 dark:text-purple-400 mt-0.5">{assessment.affectedPoliciesCount}</div>
-                    <div className="text-[10px] text-slate-400">{assessment.affectedPolicyCodes.join(', ')}</div>
+                    <div className="text-xs text-slate-400">{assessment.affectedPolicyCodes.join(', ')}</div>
                   </div>
 
                   <div className="bg-slate-50 dark:bg-slate-800/60 p-3 rounded-lg border border-slate-200 dark:border-slate-700">
-                    <div className="text-[11px] text-slate-500 dark:text-slate-400 uppercase font-semibold">Risks to Reassess</div>
+                    <div className="text-xs text-slate-500 dark:text-slate-400 uppercase font-semibold">Risks to Reassess</div>
                     <div className="text-lg font-bold text-rose-600 dark:text-rose-400 mt-0.5">{assessment.affectedRisksCount}</div>
-                    <div className="text-[10px] text-slate-400">{assessment.affectedRiskCodes.join(', ')}</div>
+                    <div className="text-xs text-slate-400">{assessment.affectedRiskCodes.join(', ')}</div>
                   </div>
 
                   <div className="bg-slate-50 dark:bg-slate-800/60 p-3 rounded-lg border border-slate-200 dark:border-slate-700">
-                    <div className="text-[11px] text-slate-500 dark:text-slate-400 uppercase font-semibold">Evidence Items Refresh</div>
+                    <div className="text-xs text-slate-500 dark:text-slate-400 uppercase font-semibold">Evidence Items Refresh</div>
                     <div className="text-lg font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">{assessment.affectedEvidenceCount}</div>
-                    <div className="text-[10px] text-slate-400">SOC2, ISO, MAS Vault</div>
+                    <div className="text-xs text-slate-400">SOC2, ISO, MAS Vault</div>
                   </div>
                 </div>
 
@@ -1020,7 +1020,7 @@ export const MASLiveRegulatoryIntelligenceWorkspace: React.FC<Props> = ({
                 <div className="space-y-2">
                   <div className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider flex items-center justify-between">
                     <span>Generated Remediation Actions ({assessment.requiredRemediationActions.length})</span>
-                    <span className="text-[11px] text-slate-500 normal-case font-normal">Mapped to Canonical Action Model</span>
+                    <span className="text-xs text-slate-500 normal-case font-normal">Mapped to Canonical Action Model</span>
                   </div>
 
                   <div className="border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden">
@@ -1042,19 +1042,19 @@ export const MASLiveRegulatoryIntelligenceWorkspace: React.FC<Props> = ({
                             <td className="p-2.5 font-mono font-semibold text-slate-900 dark:text-slate-100">{action.actionId}</td>
                             <td className="p-2.5 font-medium text-slate-900 dark:text-white">{action.title}</td>
                             <td className="p-2.5">
-                              <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                              <span className="px-1.5 py-0.5 rounded text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                                 {action.targetType}
                               </span>
                             </td>
                             <td className="p-2.5 font-medium">{action.assignedRole}</td>
                             <td className="p-2.5">
-                              <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${getImpactBadge(action.priority as ImpactLevel)}`}>
+                              <span className={`px-2 py-0.5 rounded text-xs font-bold ${getImpactBadge(action.priority as ImpactLevel)}`}>
                                 {action.priority}
                               </span>
                             </td>
                             <td className="p-2.5 font-mono text-rose-600 dark:text-rose-400 font-semibold">{action.dueDate}</td>
                             <td className="p-2.5">
-                              <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">
+                              <span className="px-2 py-0.5 rounded text-xs font-semibold bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">
                                 {action.status}
                               </span>
                             </td>
@@ -1094,7 +1094,7 @@ export const MASLiveRegulatoryIntelligenceWorkspace: React.FC<Props> = ({
                     <span className="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/80 px-2 py-0.5 rounded">
                       {notice.noticeNumber}
                     </span>
-                    <span className={`px-2 py-0.5 text-[11px] font-semibold rounded border ${getStatusBadge(notice.currentStatus)}`}>
+                    <span className={`px-2 py-0.5 text-xs font-semibold rounded border ${getStatusBadge(notice.currentStatus)}`}>
                       {notice.currentStatus}
                     </span>
                   </div>
@@ -1107,7 +1107,7 @@ export const MASLiveRegulatoryIntelligenceWorkspace: React.FC<Props> = ({
                     Governing Act: <span className="font-semibold text-slate-700 dark:text-slate-300">{notice.governingAct}</span>
                   </p>
 
-                  <div className="text-[11px] text-slate-500 space-y-1 bg-slate-50 dark:bg-slate-800/50 p-2 rounded-lg">
+                  <div className="text-xs text-slate-500 space-y-1 bg-slate-50 dark:bg-slate-800/50 p-2 rounded-lg">
                     <div>Sector: <strong>{notice.targetSector}</strong></div>
                     <div>Requirements: <strong>{notice.totalRequirementsCount} ({notice.mandatoryRequirementsCount} mandatory)</strong></div>
                     <div>Controls Mapped: <strong>{notice.mappedCanonicalControlsCount}</strong></div>
@@ -1289,7 +1289,7 @@ export const MASLiveRegulatoryIntelligenceWorkspace: React.FC<Props> = ({
                 <div className="text-xs text-slate-600 dark:text-slate-300 pl-5 leading-relaxed">
                   {faq.a}
                 </div>
-                <div className="pl-5 pt-1 text-[11px] text-slate-400 font-medium">
+                <div className="pl-5 pt-1 text-xs text-slate-400 font-medium">
                   Authoritative Reference: <strong className="text-slate-700 dark:text-slate-300">{faq.ref}</strong>
                 </div>
               </div>
@@ -1411,7 +1411,7 @@ export const MASLiveRegulatoryIntelligenceWorkspace: React.FC<Props> = ({
                 <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-xl shadow-sm space-y-1">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-mono font-bold text-indigo-600 dark:text-indigo-400">{t.date}</span>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                    <span className="px-2 py-0.5 rounded text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                       {t.type}
                     </span>
                   </div>
@@ -1445,7 +1445,7 @@ export const MASLiveRegulatoryIntelligenceWorkspace: React.FC<Props> = ({
                     <div className="text-xs font-bold text-slate-900 dark:text-white">
                       Active Subscription: {sub.subscribedBy}
                     </div>
-                    <div className="text-[11px] text-slate-400">Created: {new Date(sub.createdAt).toLocaleDateString()}</div>
+                    <div className="text-xs text-slate-400">Created: {new Date(sub.createdAt).toLocaleDateString()}</div>
                   </div>
                   <div className="flex items-center gap-2 text-xs">
                     <span className="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 font-semibold">
@@ -1543,7 +1543,7 @@ export const MASLiveRegulatoryIntelligenceWorkspace: React.FC<Props> = ({
               <p className="text-xs text-slate-500 leading-relaxed">
                 Every regulatory version ingested by SKANDA is crytographically hashed via SHA-256 upon retrieval from the MAS official repository. The hash is immutably sealed into the regulatory graph.
               </p>
-              <div className="bg-slate-50 dark:bg-slate-800/60 p-3 rounded-lg font-mono text-[11px] text-slate-700 dark:text-slate-300 space-y-1 border border-slate-200 dark:border-slate-700">
+              <div className="bg-slate-50 dark:bg-slate-800/60 p-3 rounded-lg font-mono text-xs text-slate-700 dark:text-slate-300 space-y-1 border border-slate-200 dark:border-slate-700">
                 <div>FSM-N05 (2026): <code>d84f93a1c876b4e...</code></div>
                 <div>MAS Notice 658: <code>e7b9201f8413a9c...</code></div>
                 <div>MAS Notice 655: <code>b381a9947c01fe2...</code></div>
@@ -1599,7 +1599,7 @@ export const MASLiveRegulatoryIntelligenceWorkspace: React.FC<Props> = ({
                 <div>Authority: <strong className="text-slate-900 dark:text-white">{selectedNotice.authority}</strong></div>
                 <div>Sector: <strong className="text-slate-900 dark:text-white">{selectedNotice.targetSector}</strong></div>
               </div>
-              <div className="pt-1 text-[11px] text-slate-500">
+              <div className="pt-1 text-xs text-slate-500">
                 Official SHA-256 Hash: <code className="text-slate-700 dark:text-slate-300">{selectedNotice.currentVersion.documentHash}</code>
               </div>
             </div>
@@ -1624,14 +1624,14 @@ export const MASLiveRegulatoryIntelligenceWorkspace: React.FC<Props> = ({
                         </span>
                         <span className="font-bold text-slate-900 dark:text-white">{req.title}</span>
                       </div>
-                      <span className="px-2 py-0.5 text-[10px] font-bold rounded bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300">
+                      <span className="px-2 py-0.5 text-xs font-bold rounded bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300">
                         {req.mandatory ? 'MANDATORY' : 'RECOMMENDED'}
                       </span>
                     </div>
 
                     <p className="text-slate-600 dark:text-slate-300 leading-relaxed">{req.description}</p>
 
-                    <div className="flex flex-wrap items-center gap-3 pt-1 border-t border-slate-100 dark:border-slate-700/60 text-[11px]">
+                    <div className="flex flex-wrap items-center gap-3 pt-1 border-t border-slate-100 dark:border-slate-700/60 text-xs">
                       <div className="flex items-center gap-1 text-slate-500">
                         <span>Mapped Controls:</span>
                         {req.mappedControlCodes.map(c => (
@@ -1692,7 +1692,7 @@ export const MASLiveRegulatoryIntelligenceWorkspace: React.FC<Props> = ({
                   </div>
                   <div>
                     <h3 className="text-sm font-bold text-slate-900 dark:text-white">MAS Regulatory AI Copilot</h3>
-                    <p className="text-[11px] text-emerald-500 font-semibold flex items-center gap-1">
+                    <p className="text-xs text-emerald-500 font-semibold flex items-center gap-1">
                       <ShieldCheck className="w-3 h-3" />
                       <span>Zero-Hallucination Source Grounded</span>
                     </p>
@@ -1709,7 +1709,7 @@ export const MASLiveRegulatoryIntelligenceWorkspace: React.FC<Props> = ({
 
               {/* Sample Queries */}
               <div className="space-y-1.5">
-                <div className="text-[11px] font-bold text-slate-400 uppercase">Suggested MAS Regulatory Inquiries:</div>
+                <div className="text-xs font-bold text-slate-400 uppercase">Suggested MAS Regulatory Inquiries:</div>
                 <div className="flex flex-wrap gap-1.5 text-xs">
                   {[
                     'What is the maximum unscheduled downtime allowed under Notice 658?',
@@ -1722,7 +1722,7 @@ export const MASLiveRegulatoryIntelligenceWorkspace: React.FC<Props> = ({
                       onClick={() => {
                         setCopilotQuery(s);
                       }}
-                      className="px-2.5 py-1 text-left rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-slate-700 dark:text-slate-300 text-[11px] border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
+                      className="px-2.5 py-1 text-left rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-slate-700 dark:text-slate-300 text-xs border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
                     >
                       {s}
                     </button>
@@ -1745,7 +1745,7 @@ export const MASLiveRegulatoryIntelligenceWorkspace: React.FC<Props> = ({
                       <Award className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                       <span>Authoritative MAS Grounded Answer</span>
                     </span>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-600 text-white">
+                    <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-600 text-white">
                       Confidence: {(copilotResponse.confidenceScore * 100).toFixed(0)}%
                     </span>
                   </div>
@@ -1754,13 +1754,13 @@ export const MASLiveRegulatoryIntelligenceWorkspace: React.FC<Props> = ({
                     {copilotResponse.answer}
                   </p>
 
-                  <div className="bg-white dark:bg-slate-900 rounded-lg p-3 border border-indigo-100 dark:border-indigo-900/60 text-[11px] space-y-1.5">
+                  <div className="bg-white dark:bg-slate-900 rounded-lg p-3 border border-indigo-100 dark:border-indigo-900/60 text-xs space-y-1.5">
                     <div className="font-bold text-slate-900 dark:text-white">Strict Citation Provenance:</div>
                     <div>Source Instrument: <strong className="text-indigo-600 dark:text-indigo-400">{copilotResponse.sourceNoticeNumber}</strong> ({copilotResponse.sourceNoticeTitle})</div>
                     <div>Section Reference: <strong>{copilotResponse.sectionReference}</strong></div>
                     <div>Tenant Applicability: <strong className="text-emerald-600 dark:text-emerald-400">{copilotResponse.applicabilityStatus}</strong></div>
                     <div>Mapped Canonical Controls: <code className="text-indigo-600 dark:text-indigo-400 font-bold">{copilotResponse.relatedCanonicalControls.join(', ') || 'N/A'}</code></div>
-                    <div className="text-[10px] text-slate-400 pt-1">
+                    <div className="text-xs text-slate-400 pt-1">
                       SHA-256 Hash: <code>{copilotResponse.documentHash.substring(0, 16)}...</code>
                     </div>
                   </div>

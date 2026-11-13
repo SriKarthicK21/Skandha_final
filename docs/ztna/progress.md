@@ -1,3 +1,88 @@
+# SKANDA ZTNA — Progress Ledger
+
+**Last updated:** 2026-11-12 (Enhancement Programme v2, session 1)
+**Current status:** P0 items 1, 2 DONE; items 4, 5 PARTIAL (provider-agnostic parts done); item 3 BLOCKED. **Not pilot-ready** (see `production-readiness.md`).
+**Git:** all changes below are in the working tree, **uncommitted** (you chose "No commits": git cannot remove its lock files in this folder without delete permission). Suggested commit split is in section 5.
+
+---
+
+## 1. Resume here (next session)
+
+1. Read `04-defect-register.md` §4 and `production-readiness.md` §2 for open decisions.
+2. If `PILOT_IDP`, `PILOT_ZTNA_PROVIDER`, `PILOT_DEVICE_SOURCE` are now set, start **P0 item 3**: replace the relevant `UnimplementedProviderAdapter` subclass with a real implementation; record the vendor doc URL + date in the manifest; add recorded-response contract tests and a live-sandbox suite that reports BLOCKED without credentials. The enforcement loop (`ZtnaEnforcementService`) and the test double show the contract the adapter must satisfy (`revokeSession`, `confirmSessionRevocation`, `getActiveSessions`).
+3. Then finish items 4/5 against the real provider (confirmation latency, drift against real provider state) and re-run `tests/ztna-load.bench.ts`.
+4. Do not start P1 until P0 passes, unless approved.
+
+How to run (Linux/macOS/WSL; the checked-in `node_modules` is Windows-built — use a platform-native install):
+```
+npm run test:ztna            # 3 ZTNA suites, 64 tests
+npm test                     # full regression (8 existing suites + ZTNA)
+npx tsx tests/ztna-load.bench.ts
+npm run build
+```
+
+## 2. Item status
+
+| Tier | Item | Status | Summary |
+|:--|:--|:-:|:--|
+| P0 | 1. Close verification defects | DONE | 7 Critical + 8 High fixed with regression tests (ZTNA-001…016, 019); 3 High remain OPEN and need decisions (ZTNA-011 operational, 017, 018). DB layer: ZTNA writes fail closed when `node:sqlite` is unavailable (ZTNA-013); schema changes are additive and idempotent (`ZtnaRepository.ensureSchema`). |
+| P0 | 2. Security test completeness | DONE | HTTP suite over the real router: 401 / forged-token 401 / 403 / feature-flag 403 on all 39 routes (inventory-checked), step-up on 9 routes × 3 cases, cross-tenant 404 on every `:id` route + list isolation, body tenant injection, webhook signature/timestamp/replay, self-approval. |
+| P0 | 3. Real end-to-end integration | BLOCKED | Pilot IdP / ZTNA provider / device source not chosen (you selected "Decide later"). All adapters now truthfully `NOT_IMPLEMENTED`. |
+| P0 | 4. Verified enforcement loop | PARTIAL | `ZtnaEnforcementService` (ADR-006): REQUESTED → CONFIRMED / FAILED / UNSUPPORTED, timeout ⇒ FAILED, follow-up read, reconciliation job with drift findings; proven with a test double. Real provider confirmation BLOCKED by item 3. |
+| P0 | 5. Measured SLOs | PARTIAL | Timestamps recorded per enforcement action; `/slo` API; UI panel; `slo-report.md` with benchmark. Real-provider latency BLOCKED; PDP-with-ledger-write p95 35 ms > proposed 25 ms. |
+
+## 3. Files changed
+
+**New:** `server/services/ztna/{ZtnaEnforcementService,ZtnaPolicyService,ZtnaSloService,ZtnaStepUpService,ZtnaBackgroundJobs,ZtnaErrors,ZtnaValidation}.ts`, `server/services/ztna/adapters/UnimplementedProviderAdapter.ts`, `tests/ztna/{env,harness,helpers}.ts`, `tests/ztna-load.bench.ts`, `docs/ztna/04-defect-register.md`, `docs/ztna/slo-report.md`, `docs/ztna/adr/ADR-006-verified-enforcement-loop.md`.
+
+**Rewritten:** `server/ztnaRoutes.ts`, `server/repositories/ZtnaRepository.ts`, `server/services/ztna/{ZtnaPolicyEngine,ZtnaSessionService,ZtnaContinuousAccessEvaluationService,ZtnaSecurityEventPipeline,ZtnaThirdPartyAccessService,ZtnaFeatureFlagService,ZtnaDeviceTrustService,ZtnaApplicationService,ZtnaConnectorService,ZtnaGrcIntegrationService}.ts`, all 5 provider adapters, `tests/ztna-{policy-engine,cae-pipeline,security-verification}.test.ts`, `docs/ztna/production-readiness.md`.
+
+**Edited:** `server/services/ztna/ZtnaIdentityService.ts` (validated sync, verified lifecycle), `src/types/ztnaTypes.ts` (additive fields/enums), `src/components/ztna/ZtnaCommandCenter.tsx` (truthful outcomes, error codes, not-enabled/error banners, no fabricated initial KPIs, SLO panel, compliance card without percentages), `server/db/sqliteManager.ts` (additive `isSqliteBackendAvailable()` + loud warning; no behaviour change for other modules), `src/utils/navigationMapping.ts` (`'ztna'` nav area type), `package.json` (`test:ztna`, included in `npm test`), correction notices on `03-verification-report.md`, `02-threat-model.md`, `docs/verification/09-defect-register.md`.
+
+**Schema (additive, ZTNA tables only):** columns `record_json` (+ `status`, `provider_type`, `enforcement_status`) on ZTNA tables; new tables `ztna_policy_versions`, `ztna_feature_flags`, `ztna_enforcement_actions`, `ztna_drift_findings`. No existing tenant data is migrated or rewritten; legacy rows are read as `LEGACY_UNVERIFIED` (never evaluated as policy, never shown as healthy).
+
+**Behaviour changes to be aware of:**
+- ZTNA is OFF for every tenant until enabled via `PUT /api/v1/ztna/flags` (integration admin + step-up).
+- Sample data is no longer seeded; empty tenants show zero / "No data".
+- Webhooks require `ZTNA_WEBHOOK_SECRET` and signed `X-ZTNA-Timestamp`, `Idempotency-Key`, `X-ZTNA-Signature` (HMAC-SHA256 of `timestamp.key.body`).
+- High-impact actions require OIDC `amr` + `auth_time` ≤ 300 s, which SKANDA login does not yet issue.
+
+## 4. Test and build results (this session)
+
+| Check | Before | After |
+|:--|:--|:--|
+| `npm test` | 8 suites, exit 0 (ZTNA suites not included) | 11 suites, exit 0 |
+| ZTNA tests | 3 files, 35 checks passing, but asserting defective behaviour (e.g. Entra adapter "confirmed") | 3 files, 64 tests, 64 pass; mutation checks confirm detection |
+| `tsc --noEmit` | 236 errors (76 ZTNA) | 152 errors (0 ZTNA) |
+| `npm run build` | exit 0 (4 228 modules) | exit 0 (4 228 modules) |
+| `npm audit` (prod deps) | 2 high | 2 high (no dependency changes) |
+
+## 5. Suggested commits (one logical change each)
+
+1. `fix(ztna): deny-by-default monotonic PDP with decision trace` — ZtnaPolicyEngine, ZtnaPolicyService, tests/ztna-policy-engine
+2. `fix(ztna): truthful provider adapters (NOT_IMPLEMENTED) and verified enforcement loop` — adapters, ZtnaEnforcementService, ZtnaSessionService, ADR-006
+3. `fix(ztna): signed-only webhooks with replay protection; CAE via verified enforcement` — pipeline, CAE
+4. `fix(ztna): JIT state machine and separation of duties` — ZtnaThirdPartyAccessService
+5. `fix(ztna): remove seeded and fabricated data; fail-closed persistence` — repository, services, GRC, sqliteManager flag
+6. `feat(ztna): step-up gate, persisted feature flags, hardened routes` — routes, step-up, flags, errors, validation
+7. `feat(ztna): measured SLO instrumentation, API and UI panel` — SLO service, UI, bench, slo-report
+8. `test(ztna): HTTP route security suite; add ZTNA suites to npm test`
+9. `docs(ztna): defect register, readiness reassessment, correction notices`
+
+## 6. Open issues and blockers
+
+| Blocker | Unblocks |
+|:--|:--|
+| Choose `PILOT_IDP`, `PILOT_ZTNA_PROVIDER`, `PILOT_DEVICE_SOURCE` (+ sandbox tenants and credentials) | P0 item 3; real-provider parts of items 4–5; C11, C13, C14, C16 |
+| Decide ZTNA-017 (SQLite single-instance pilot vs PostgreSQL repository) | C10 |
+| Approve shared-module change for durable audit (ZTNA-018) | C15 |
+| Approve shared `server.ts` change for raw-body webhook signing (ZTNA-020) | Medium hardening |
+| Confirm SLO targets | C16 status |
+
+---
+
+## Historical record (previous sessions — claims below were superseded on 2026-11-12)
+
 # SKANDA ZTNA — Implementation Progress & Tracking Ledger
 
 **Module:** SKANDA ZTNA (Zero Trust Access Intelligence, Policy Decision & Governance)  

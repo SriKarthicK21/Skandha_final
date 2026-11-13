@@ -193,7 +193,7 @@ export const MASBoardRiskCommitteeDeck: React.FC = () => {
           <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-sm space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
               <div>
-                <span className="text-[10px] font-mono text-rose-400 uppercase tracking-wider font-semibold">
+                <span className="text-xs font-mono text-rose-400 uppercase tracking-wider font-semibold">
                   Board Executive Briefing — Slide 1 of 6
                 </span>
                 <h2 className="text-xl font-bold text-white mt-0.5">
@@ -202,14 +202,14 @@ export const MASBoardRiskCommitteeDeck: React.FC = () => {
               </div>
               <div className="flex items-center gap-3">
                 <div className="text-right">
-                  <div className="text-[10px] text-slate-400 uppercase">Board Target Appetite</div>
+                  <div className="text-xs text-slate-400 uppercase">Board Target Appetite</div>
                   <div className="text-xs font-mono font-bold text-slate-200">
                     &ge; {brcData.overallTargetAppetite}%
                   </div>
                 </div>
                 <div className="h-8 w-px bg-slate-800" />
                 <div className="text-right">
-                  <div className="text-[10px] text-slate-400 uppercase">Overall Compliance</div>
+                  <div className="text-xs text-slate-400 uppercase">Overall Compliance</div>
                   <div className="text-lg font-mono font-bold text-emerald-400">
                     {brcData.overallComplianceScore}%
                   </div>
@@ -222,22 +222,22 @@ export const MASBoardRiskCommitteeDeck: React.FC = () => {
               <div className="p-4 bg-slate-950 rounded-lg border border-slate-800 space-y-1">
                 <span className="text-slate-400 text-xs">Statutory Baseline</span>
                 <div className="text-xl font-bold text-white">MAS TRM 2021</div>
-                <span className="text-[10px] text-emerald-400 block">57-Page Standard Fully Ingested</span>
+                <span className="text-xs text-emerald-400 block">57-Page Standard Fully Ingested</span>
               </div>
               <div className="p-4 bg-slate-950 rounded-lg border border-slate-800 space-y-1">
                 <span className="text-slate-400 text-xs">Notice 655 Hygiene</span>
                 <div className="text-xl font-bold text-amber-400">5 / 6 Green</div>
-                <span className="text-[10px] text-amber-300 block">1 Active BRC Dispensation</span>
+                <span className="text-xs text-amber-300 block">1 Active BRC Dispensation</span>
               </div>
               <div className="p-4 bg-slate-950 rounded-lg border border-slate-800 space-y-1">
                 <span className="text-slate-400 text-xs">CIS 12-Mo Max Outage</span>
                 <div className="text-xl font-bold text-emerald-400">45 mins / 240</div>
-                <span className="text-[10px] text-slate-400 block">18.75% Burned (81% Safety)</span>
+                <span className="text-xs text-slate-400 block">18.75% Burned (81% Safety)</span>
               </div>
               <div className="p-4 bg-slate-950 rounded-lg border border-slate-800 space-y-1">
                 <span className="text-slate-400 text-xs">Active Red Team AASE</span>
                 <div className="text-xl font-bold text-sky-400">CREST Pass</div>
-                <span className="text-[10px] text-sky-300 block">0 Critical Findings Open</span>
+                <span className="text-xs text-sky-300 block">0 Critical Findings Open</span>
               </div>
             </div>
 
@@ -251,7 +251,7 @@ export const MASBoardRiskCommitteeDeck: React.FC = () => {
                   <div key={d.domainId} className="p-3.5 bg-slate-950/80 rounded-lg border border-slate-800/80 space-y-1.5">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-1.5">
-                        <span className="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-slate-800 text-rose-400">
+                        <span className="px-1.5 py-0.2 rounded text-xs font-mono font-bold bg-slate-800 text-rose-400">
                           {d.domainNumber}
                         </span>
                         <span className="text-xs font-bold text-white truncate max-w-[170px]">{d.name}</span>
@@ -272,7 +272,7 @@ export const MASBoardRiskCommitteeDeck: React.FC = () => {
                       />
                     </div>
 
-                    <div className="text-[11px] text-slate-400 truncate pt-1">
+                    <div className="text-xs text-slate-400 truncate pt-1">
                       {d.primaryDriver}
                     </div>
                   </div>
@@ -287,7 +287,7 @@ export const MASBoardRiskCommitteeDeck: React.FC = () => {
           <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-sm space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
               <div>
-                <span className="text-[10px] font-mono text-rose-400 uppercase tracking-wider font-semibold">
+                <span className="text-xs font-mono text-rose-400 uppercase tracking-wider font-semibold">
                   Board Executive Briefing — Slide 2 of 6
                 </span>
                 <h2 className="text-xl font-bold text-white mt-0.5">
@@ -321,7 +321,7 @@ export const MASBoardRiskCommitteeDeck: React.FC = () => {
                       }`}>
                         {ctrl.compliancePercentage}% Compliant
                       </span>
-                      <span className={`px-2 py-0.5 rounded text-[11px] font-semibold ${
+                      <span className={`px-2 py-0.5 rounded text-xs font-semibold ${
                         ctrl.status === 'COMPLIANT_GREEN' ? 'bg-emerald-950/60 text-emerald-400' :
                         'bg-amber-950/60 text-amber-400'
                       }`}>
@@ -362,7 +362,7 @@ export const MASBoardRiskCommitteeDeck: React.FC = () => {
           <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-sm space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
               <div>
-                <span className="text-[10px] font-mono text-rose-400 uppercase tracking-wider font-semibold">
+                <span className="text-xs font-mono text-rose-400 uppercase tracking-wider font-semibold">
                   Board Executive Briefing — Slide 3 of 6
                 </span>
                 <h2 className="text-xl font-bold text-white mt-0.5">
@@ -385,7 +385,7 @@ export const MASBoardRiskCommitteeDeck: React.FC = () => {
                       <span className="font-mono text-xs font-bold text-rose-400">{cis.systemId}</span>
                       <h3 className="text-sm font-bold text-white mt-0.5">{cis.name}</h3>
                     </div>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-950 text-emerald-300 border border-emerald-800">
+                    <span className="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-950 text-emerald-300 border border-emerald-800">
                       {cis.status}
                     </span>
                   </div>
@@ -407,13 +407,13 @@ export const MASBoardRiskCommitteeDeck: React.FC = () => {
                         style={{ width: `${Math.max(4, cis.outagePercentageBurned)}%` }}
                       />
                     </div>
-                    <div className="flex justify-between text-[11px] text-slate-500">
+                    <div className="flex justify-between text-xs text-slate-500">
                       <span>Safety Buffer Remaining: <strong className="text-emerald-400 font-mono">{cis.safetyBufferRemainingMins} mins</strong></span>
                       <span>Target RTO: &le; {cis.rtoTargetHours}h | RPO: &le; {cis.rpoTargetHours}h</span>
                     </div>
                   </div>
 
-                  <div className="pt-2 border-t border-slate-900 flex items-center justify-between text-[11px] text-slate-400">
+                  <div className="pt-2 border-t border-slate-900 flex items-center justify-between text-xs text-slate-400">
                     <span>Last DR Test: <strong className="text-slate-200">{cis.lastDrTestDate}</strong></span>
                     <span className="text-emerald-400 flex items-center gap-1 font-semibold">
                       <CheckCircle2 className="w-3 h-3" />
@@ -431,7 +431,7 @@ export const MASBoardRiskCommitteeDeck: React.FC = () => {
           <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-sm space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
               <div>
-                <span className="text-[10px] font-mono text-rose-400 uppercase tracking-wider font-semibold">
+                <span className="text-xs font-mono text-rose-400 uppercase tracking-wider font-semibold">
                   Board Executive Briefing — Slide 4 of 6
                 </span>
                 <h2 className="text-xl font-bold text-white mt-0.5">
@@ -454,13 +454,13 @@ export const MASBoardRiskCommitteeDeck: React.FC = () => {
                       <h3 className="text-xs font-bold text-white">{risk.title}</h3>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-rose-950 text-rose-300 border border-rose-800">
+                      <span className="px-2 py-0.5 rounded text-xs font-semibold bg-rose-950 text-rose-300 border border-rose-800">
                         Inherent: {risk.inherentRating}
                       </span>
-                      <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-950 text-emerald-300 border border-emerald-800">
+                      <span className="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-950 text-emerald-300 border border-emerald-800">
                         Residual: {risk.residualRating}
                       </span>
-                      <span className={`px-2 py-0.5 rounded text-[11px] font-semibold ${
+                      <span className={`px-2 py-0.5 rounded text-xs font-semibold ${
                         risk.appetiteStatus === 'WITHIN_APPETITE' ? 'bg-emerald-950/60 text-emerald-400' :
                         'bg-amber-950/60 text-amber-400'
                       }`}>
@@ -471,15 +471,15 @@ export const MASBoardRiskCommitteeDeck: React.FC = () => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
                     <div>
-                      <span className="text-slate-400 text-[10px] uppercase block">KRI Metric</span>
+                      <span className="text-slate-400 text-xs uppercase block">KRI Metric</span>
                       <span className="text-slate-200 font-medium">{risk.kriMetric}</span>
                     </div>
                     <div>
-                      <span className="text-slate-400 text-[10px] uppercase block">Current Value vs Threshold</span>
+                      <span className="text-slate-400 text-xs uppercase block">Current Value vs Threshold</span>
                       <span className="font-mono text-emerald-400">{risk.kriValue}</span> <span className="text-slate-500 font-mono">({risk.kriThreshold})</span>
                     </div>
                     <div>
-                      <span className="text-slate-400 text-[10px] uppercase block">Owner & Target Date</span>
+                      <span className="text-slate-400 text-xs uppercase block">Owner & Target Date</span>
                       <span className="text-slate-200">{risk.actionPlanOwner} ({risk.targetResolutionDate})</span>
                     </div>
                   </div>
@@ -499,7 +499,7 @@ export const MASBoardRiskCommitteeDeck: React.FC = () => {
           <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-sm space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
               <div>
-                <span className="text-[10px] font-mono text-rose-400 uppercase tracking-wider font-semibold">
+                <span className="text-xs font-mono text-rose-400 uppercase tracking-wider font-semibold">
                   Board Executive Briefing — Slide 5 of 6
                 </span>
                 <h2 className="text-xl font-bold text-white mt-0.5">
@@ -533,11 +533,11 @@ export const MASBoardRiskCommitteeDeck: React.FC = () => {
 
                   <div className="space-y-2 text-xs bg-slate-900/60 p-3 rounded-lg border border-slate-800">
                     <div>
-                      <span className="text-slate-400 font-semibold block text-[10px] uppercase">Reason for Delay</span>
+                      <span className="text-slate-400 font-semibold block text-xs uppercase">Reason for Delay</span>
                       <span className="text-slate-200">{finding.delayReason}</span>
                     </div>
                     <div>
-                      <span className="text-slate-400 font-semibold block text-[10px] uppercase">Compensatory Control Active</span>
+                      <span className="text-slate-400 font-semibold block text-xs uppercase">Compensatory Control Active</span>
                       <span className="text-emerald-300">{finding.compensatingControl}</span>
                     </div>
                   </div>
@@ -557,7 +557,7 @@ export const MASBoardRiskCommitteeDeck: React.FC = () => {
           <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-sm space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
               <div>
-                <span className="text-[10px] font-mono text-rose-400 uppercase tracking-wider font-semibold">
+                <span className="text-xs font-mono text-rose-400 uppercase tracking-wider font-semibold">
                   Board Executive Briefing — Slide 6 of 6
                 </span>
                 <h2 className="text-xl font-bold text-white mt-0.5">
@@ -578,10 +578,10 @@ export const MASBoardRiskCommitteeDeck: React.FC = () => {
                       <h3 className="text-xs font-bold text-white">{v.vendorName}</h3>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-800 text-slate-200">
+                      <span className="px-2 py-0.5 rounded text-xs font-semibold bg-slate-800 text-slate-200">
                         Share: {v.concentrationSharePercent}%
                       </span>
-                      <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-950 text-emerald-300 border border-emerald-800">
+                      <span className="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-950 text-emerald-300 border border-emerald-800">
                         {v.cloudMateriality}
                       </span>
                     </div>
@@ -589,15 +589,15 @@ export const MASBoardRiskCommitteeDeck: React.FC = () => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
                     <div>
-                      <span className="text-slate-400 text-[10px] uppercase block">Data Sovereignty (Section 43 MAS Act)</span>
+                      <span className="text-slate-400 text-xs uppercase block">Data Sovereignty (Section 43 MAS Act)</span>
                       <span className="text-emerald-400 font-semibold">{v.dataSovereigntyStatus}</span>
                     </div>
                     <div>
-                      <span className="text-slate-400 text-[10px] uppercase block">Right to Audit Verification</span>
+                      <span className="text-slate-400 text-xs uppercase block">Right to Audit Verification</span>
                       <span className="text-slate-200 font-mono">{v.rightToAuditStatus}</span>
                     </div>
                     <div>
-                      <span className="text-slate-400 text-[10px] uppercase block">Exit Strategy Testing</span>
+                      <span className="text-slate-400 text-xs uppercase block">Exit Strategy Testing</span>
                       <span className="text-slate-200">Tested {v.lastExitStrategyTestDate}</span>
                     </div>
                   </div>
@@ -631,7 +631,7 @@ export const MASBoardRiskCommitteeDeck: React.FC = () => {
                       className="bg-slate-900 border border-slate-700 rounded px-2 py-0.5 font-mono text-white text-xs ml-1"
                     />
                   </div>
-                  <div className="text-slate-400 text-[11px]">
+                  <div className="text-slate-400 text-xs">
                     CISO Submission: {brcData.cisoSignatory} on {brcData.boardMeetingDate}
                   </div>
                 </div>

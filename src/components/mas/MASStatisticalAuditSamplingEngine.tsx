@@ -253,12 +253,12 @@ export const MASStatisticalAuditSamplingEngine: React.FC = () => {
               >
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs font-bold text-sky-400">{profile.controlId}</span>
-                  <span className="px-1.5 py-0.2 rounded text-[10px] bg-slate-800 text-slate-300 font-mono">
+                  <span className="px-1.5 py-0.2 rounded text-xs bg-slate-800 text-slate-300 font-mono">
                     N = {profile.totalPopulationCount}
                   </span>
                 </div>
                 <div className="text-xs font-bold text-white mt-1 truncate">{profile.name}</div>
-                <div className="text-[11px] text-slate-400 truncate mt-0.5">{profile.controlTitle}</div>
+                <div className="text-xs text-slate-400 truncate mt-0.5">{profile.controlTitle}</div>
               </button>
             ))}
           </div>
@@ -272,7 +272,7 @@ export const MASStatisticalAuditSamplingEngine: React.FC = () => {
           <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-4 shadow-sm">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
               <div>
-                <span className="text-[10px] font-mono text-sky-400 uppercase tracking-wider font-semibold">
+                <span className="text-xs font-mono text-sky-400 uppercase tracking-wider font-semibold">
                   {activeProfile.masChapterRef}
                 </span>
                 <h3 className="text-base font-bold text-white mt-0.5">
@@ -287,7 +287,7 @@ export const MASStatisticalAuditSamplingEngine: React.FC = () => {
             {/* Sampling Formula Configuration */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
               <div className="p-3 bg-slate-950 rounded-lg border border-slate-800 space-y-1">
-                <label className="text-slate-400 block text-[10px] uppercase font-semibold">
+                <label className="text-slate-400 block text-xs uppercase font-semibold">
                   Confidence Level (1 - α)
                 </label>
                 <select
@@ -299,11 +299,11 @@ export const MASStatisticalAuditSamplingEngine: React.FC = () => {
                   <option value={95}>95% (Standard MAS Statutory)</option>
                   <option value={99}>99% (High-Risk Critical System)</option>
                 </select>
-                <span className="text-[10px] text-slate-500 block">AICPA standard default is 95%.</span>
+                <span className="text-xs text-slate-500 block">AICPA standard default is 95%.</span>
               </div>
 
               <div className="p-3 bg-slate-950 rounded-lg border border-slate-800 space-y-1">
-                <label className="text-slate-400 block text-[10px] uppercase font-semibold">
+                <label className="text-slate-400 block text-xs uppercase font-semibold">
                   Tolerable Deviation Rate (TDR)
                 </label>
                 <select
@@ -315,11 +315,11 @@ export const MASStatisticalAuditSamplingEngine: React.FC = () => {
                   <option value={5}>5% (Standard Internal Audit)</option>
                   <option value={10}>10% (Non-Critical Operational)</option>
                 </select>
-                <span className="text-[10px] text-slate-500 block">Maximum acceptable error rate.</span>
+                <span className="text-xs text-slate-500 block">Maximum acceptable error rate.</span>
               </div>
 
               <div className="p-3 bg-slate-950 rounded-lg border border-slate-800 space-y-1">
-                <label className="text-slate-400 block text-[10px] uppercase font-semibold">
+                <label className="text-slate-400 block text-xs uppercase font-semibold">
                   Selection Strategy & Seed
                 </label>
                 <div className="flex items-center gap-1.5">
@@ -339,7 +339,7 @@ export const MASStatisticalAuditSamplingEngine: React.FC = () => {
                     <RefreshCw className="w-3.5 h-3.5" />
                   </button>
                 </div>
-                <span className="text-[10px] text-slate-500 block">Seed: #{auditSeed}</span>
+                <span className="text-xs text-slate-500 block">Seed: #{auditSeed}</span>
               </div>
             </div>
 
@@ -363,7 +363,7 @@ export const MASStatisticalAuditSamplingEngine: React.FC = () => {
               <span className="text-xs font-bold text-slate-300 uppercase tracking-wider">
                 Auditor Testing Verdict
               </span>
-              <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-800 text-slate-300">
+              <span className="px-2 py-0.5 rounded text-xs font-mono bg-slate-800 text-slate-300">
                 {testStats.completed} / {testStats.totalSamples} Completed
               </span>
             </div>
@@ -392,15 +392,15 @@ export const MASStatisticalAuditSamplingEngine: React.FC = () => {
               {/* Stat Counters */}
               <div className="grid grid-cols-3 gap-2 text-center text-xs pt-1">
                 <div className="bg-slate-950 p-2 rounded border border-slate-800">
-                  <div className="text-[10px] text-emerald-400 font-semibold">Passed</div>
+                  <div className="text-xs text-emerald-400 font-semibold">Passed</div>
                   <div className="text-base font-bold text-white font-mono">{testStats.passed}</div>
                 </div>
                 <div className="bg-slate-950 p-2 rounded border border-slate-800">
-                  <div className="text-[10px] text-rose-400 font-semibold">Exceptions</div>
+                  <div className="text-xs text-rose-400 font-semibold">Exceptions</div>
                   <div className="text-base font-bold text-rose-300 font-mono">{testStats.exceptions}</div>
                 </div>
                 <div className="bg-slate-950 p-2 rounded border border-slate-800">
-                  <div className="text-[10px] text-slate-400 font-semibold">Untested</div>
+                  <div className="text-xs text-slate-400 font-semibold">Untested</div>
                   <div className="text-base font-bold text-slate-400 font-mono">{testStats.untested}</div>
                 </div>
               </div>
@@ -433,7 +433,7 @@ export const MASStatisticalAuditSamplingEngine: React.FC = () => {
                   <CheckCircle2 className="w-4 h-4" />
                   CONTROL EFFECTIVE (PASS)
                 </div>
-                <div className="text-[11px] text-slate-300">
+                <div className="text-xs text-slate-300">
                   Statistically sound assurance for MAS Section 15 audit defense.
                 </div>
               </div>
@@ -443,7 +443,7 @@ export const MASStatisticalAuditSamplingEngine: React.FC = () => {
                   <AlertOctagon className="w-4 h-4" />
                   CONTROL DEFICIENT (FAIL)
                 </div>
-                <div className="text-[11px] text-slate-300">
+                <div className="text-xs text-slate-300">
                   Deviation rate exceeded tolerable threshold. CAPA required.
                 </div>
               </div>
@@ -465,7 +465,7 @@ export const MASStatisticalAuditSamplingEngine: React.FC = () => {
               <select
                 value={filterRisk}
                 onChange={(e) => setFilterRisk(e.target.value as any)}
-                className="bg-slate-950 border border-slate-700 rounded px-2 py-0.5 text-[11px] text-slate-200"
+                className="bg-slate-950 border border-slate-700 rounded px-2 py-0.5 text-xs text-slate-200"
               >
                 <option value="ALL">All Risks</option>
                 <option value="CRITICAL">Critical</option>
@@ -509,7 +509,7 @@ export const MASStatisticalAuditSamplingEngine: React.FC = () => {
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-xs font-bold text-white">{sample.recordIdentifier}</span>
                       <div className="flex items-center gap-1.5">
-                        <span className={`px-1.5 py-0.2 rounded text-[10px] font-semibold ${
+                        <span className={`px-1.5 py-0.2 rounded text-xs font-semibold ${
                           sample.riskTier === 'CRITICAL' ? 'bg-rose-950 text-rose-300 border border-rose-800' :
                           sample.riskTier === 'HIGH' ? 'bg-orange-950 text-orange-300 border border-orange-800' :
                           'bg-slate-800 text-slate-300'
@@ -524,11 +524,11 @@ export const MASStatisticalAuditSamplingEngine: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="text-[11px] text-slate-300 truncate">
+                    <div className="text-xs text-slate-300 truncate">
                       {sample.summary}
                     </div>
 
-                    <div className="flex items-center justify-between text-[10px] text-slate-400 pt-1 border-t border-slate-900">
+                    <div className="flex items-center justify-between text-xs text-slate-400 pt-1 border-t border-slate-900">
                       <span className="truncate">{sample.primaryActor}</span>
                       <span className="font-mono">{sample.timestamp.slice(0, 10)}</span>
                     </div>
@@ -548,7 +548,7 @@ export const MASStatisticalAuditSamplingEngine: React.FC = () => {
                     <span className="font-mono text-sm font-bold text-sky-400">
                       {activeSampleItem.recordIdentifier}
                     </span>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-800 text-slate-200">
+                    <span className="px-2 py-0.5 rounded text-xs font-semibold bg-slate-800 text-slate-200">
                       Target: {activeSampleItem.systemOrAsset}
                     </span>
                   </div>
@@ -586,7 +586,7 @@ export const MASStatisticalAuditSamplingEngine: React.FC = () => {
 
               {/* Control Expectation */}
               <div className="p-3 bg-slate-950 rounded-lg border border-slate-800 text-xs">
-                <span className="text-[10px] uppercase font-bold text-slate-400 block mb-1">
+                <span className="text-xs uppercase font-bold text-slate-400 block mb-1">
                   Mandatory MAS Control Expectation:
                 </span>
                 <span className="text-slate-200">
@@ -728,7 +728,7 @@ export const MASStatisticalAuditSamplingEngine: React.FC = () => {
 
               {/* Auditor Final Remarks */}
               <div className="space-y-1 text-xs">
-                <label className="font-semibold text-slate-400 block text-[10px] uppercase">
+                <label className="font-semibold text-slate-400 block text-xs uppercase">
                   Lead Auditor Workpaper Conclusions & Sample Sign-off
                 </label>
                 <input

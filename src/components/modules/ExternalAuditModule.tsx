@@ -357,7 +357,7 @@ export const ExternalAuditModule: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-amber-400 px-2 py-0.5 rounded bg-amber-950 border border-amber-800 flex items-center space-x-1">
+              <span className="text-xs font-bold uppercase tracking-wider text-amber-400 px-2 py-0.5 rounded bg-amber-950 border border-amber-800 flex items-center space-x-1">
                 <Zap className="w-3 h-3 mr-1" />
                 Priority 1 Action Item
               </span>
@@ -427,7 +427,7 @@ export const ExternalAuditModule: React.FC = () => {
             <Activity className="w-3.5 h-3.5" />
             <span>Evidence Freshness Engine (Cl. 9.1 & A.5.37)</span>
             {freshnessSummary.expiredCount > 0 && (
-              <span className="ml-1.5 px-1.5 py-0.2 rounded-full text-[10px] bg-rose-500 text-white font-mono">
+              <span className="ml-1.5 px-1.5 py-0.2 rounded-full text-xs bg-rose-500 text-white font-mono">
                 {freshnessSummary.expiredCount}
               </span>
             )}
@@ -464,7 +464,7 @@ export const ExternalAuditModule: React.FC = () => {
           >
             <CheckSquare className="w-3.5 h-3.5 text-indigo-300" />
             <span>Department PBC & Auditor Checklists (All Depts)</span>
-            <span className="ml-1 px-1.5 py-0.2 rounded-full text-[10px] bg-indigo-500/30 text-indigo-200 border border-indigo-500/40 font-mono">
+            <span className="ml-1 px-1.5 py-0.2 rounded-full text-xs bg-indigo-500/30 text-indigo-200 border border-indigo-500/40 font-mono">
               20 Depts
             </span>
           </button>
@@ -484,7 +484,7 @@ export const ExternalAuditModule: React.FC = () => {
                 <span className="text-xs font-bold text-white block group-hover:text-amber-300">
                   CB Auditor Portal
                 </span>
-                <span className="text-[10px] text-slate-400 block">
+                <span className="text-xs text-slate-400 block">
                   Read-only mode & observation logger
                 </span>
               </div>
@@ -504,7 +504,7 @@ export const ExternalAuditModule: React.FC = () => {
                 <span className="text-xs font-bold text-white block group-hover:text-emerald-300">
                   Stage 1 vs 2 Gate Verifier
                 </span>
-                <span className="text-[10px] text-slate-400 block">
+                <span className="text-xs text-slate-400 block">
                   Certification body gating checklists
                 </span>
               </div>
@@ -524,7 +524,7 @@ export const ExternalAuditModule: React.FC = () => {
                 <span className="text-xs font-bold text-white block group-hover:text-sky-300">
                   ISO 19011 Sampling Tool
                 </span>
-                <span className="text-[10px] text-slate-400 block">
+                <span className="text-xs text-slate-400 block">
                   Population-based sample calculator
                 </span>
               </div>
@@ -556,47 +556,47 @@ export const ExternalAuditModule: React.FC = () => {
           {/* Executive Overview Cards */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-              <div className="text-[10px] uppercase font-bold text-slate-400 flex items-center justify-between">
+              <div className="text-xs uppercase font-bold text-slate-400 flex items-center justify-between">
                 <span>ISMS Readiness Score</span>
                 <ShieldCheck className="w-4 h-4 text-emerald-400" />
               </div>
               <div className="text-2xl font-bold text-emerald-400">{compiledDossier.readinessScore}%</div>
-              <div className="text-[11px] text-slate-400">
+              <div className="text-xs text-slate-400">
                 {compiledDossier.readinessScore >= 80 ? 'Fully certification ready' : 'Pre-audit actions needed'}
               </div>
             </div>
 
             <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-              <div className="text-[10px] uppercase font-bold text-slate-400 flex items-center justify-between">
+              <div className="text-xs uppercase font-bold text-slate-400 flex items-center justify-between">
                 <span>Evidence Freshness Health</span>
                 <Activity className="w-4 h-4 text-sky-400" />
               </div>
               <div className="text-2xl font-bold text-sky-400">{freshnessSummary.overallHealthScore}%</div>
-              <div className="text-[11px] text-slate-400">
+              <div className="text-xs text-slate-400">
                 {freshnessSummary.freshCount} fresh • {freshnessSummary.agingCount} aging • {freshnessSummary.expiredCount} expired
               </div>
             </div>
 
             <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-              <div className="text-[10px] uppercase font-bold text-slate-400 flex items-center justify-between">
+              <div className="text-xs uppercase font-bold text-slate-400 flex items-center justify-between">
                 <span>Statement of Applicability</span>
                 <Layers className="w-4 h-4 text-amber-400" />
               </div>
               <div className="text-2xl font-bold text-white">{compiledDossier.totalControlsInScope}</div>
-              <div className="text-[11px] text-slate-400">
+              <div className="text-xs text-slate-400">
                 Controls in-scope ({currentTenant?.soaBaselineLocked ? 'Baseline Locked' : 'Draft Mode'})
               </div>
             </div>
 
             <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-              <div className="text-[10px] uppercase font-bold text-slate-400 flex items-center justify-between">
+              <div className="text-xs uppercase font-bold text-slate-400 flex items-center justify-between">
                 <span>Digital MoU Status</span>
                 <UserCheck className="w-4 h-4 text-indigo-400" />
               </div>
               <div className="text-sm font-bold text-white mt-1">
                 {currentTenant?.mou.executed ? 'Executed & Sealed' : 'Pending MoU'}
               </div>
-              <div className="text-[11px] text-slate-400 truncate">
+              <div className="text-xs text-slate-400 truncate">
                 {currentTenant?.mou.executed ? `Signatory: ${currentTenant.mou.signatoryName}` : 'Requires Phase 4 Signoff'}
               </div>
             </div>
@@ -663,7 +663,7 @@ export const ExternalAuditModule: React.FC = () => {
 
                   {/* Key Artefacts Grid */}
                   <div className="pt-2 border-t border-slate-700/60">
-                    <div className="text-[11px] font-bold text-slate-400 mb-1.5 uppercase tracking-wide">
+                    <div className="text-xs font-bold text-slate-400 mb-1.5 uppercase tracking-wide">
                       Key Evaluation Artefacts & Registers
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
@@ -673,18 +673,18 @@ export const ExternalAuditModule: React.FC = () => {
                           className="p-2 rounded-lg bg-slate-900/80 border border-slate-700/60 text-xs space-y-0.5"
                         >
                           <div className="flex items-center justify-between">
-                            <span className="font-mono text-[10px] text-amber-400 font-bold">{art.code}</span>
-                            <span className="text-[10px] text-emerald-400 font-medium">{art.status}</span>
+                            <span className="font-mono text-xs text-amber-400 font-bold">{art.code}</span>
+                            <span className="text-xs text-emerald-400 font-medium">{art.status}</span>
                           </div>
                           <div className="font-semibold text-slate-200 truncate">{art.title}</div>
-                          <div className="text-[10px] text-slate-400">{art.type}</div>
+                          <div className="text-xs text-slate-400">{art.type}</div>
                         </div>
                       ))}
                     </div>
                   </div>
 
                   {section.auditorNotes && (
-                    <div className="p-2 rounded-lg bg-slate-900/50 text-[11px] text-slate-400 italic flex items-center space-x-1.5">
+                    <div className="p-2 rounded-lg bg-slate-900/50 text-xs text-slate-400 italic flex items-center space-x-1.5">
                       <ShieldCheck className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                       <span>Auditor Note: {section.auditorNotes}</span>
                     </div>
@@ -704,7 +704,7 @@ export const ExternalAuditModule: React.FC = () => {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center space-x-2">
-                  <span className="px-2 py-0.5 text-[10px] uppercase font-bold rounded bg-sky-950 text-sky-400 border border-sky-800">
+                  <span className="px-2 py-0.5 text-xs uppercase font-bold rounded bg-sky-950 text-sky-400 border border-sky-800">
                     ISO/IEC 27001:2022 Clause 9.1 & Annex A 5.37
                   </span>
                   <span className="text-xs text-slate-400">Continuous Monitoring Telemetry</span>
@@ -728,24 +728,24 @@ export const ExternalAuditModule: React.FC = () => {
             {/* Metrics Dashboard */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
               <div className="p-3.5 rounded-xl bg-slate-800/70 border border-slate-700">
-                <div className="text-[10px] uppercase font-bold text-emerald-400">Fresh (Active SLA)</div>
+                <div className="text-xs uppercase font-bold text-emerald-400">Fresh (Active SLA)</div>
                 <div className="text-2xl font-bold text-white mt-0.5">{freshnessSummary.freshCount}</div>
-                <div className="text-[10px] text-slate-400 mt-0.5">High confidence</div>
+                <div className="text-xs text-slate-400 mt-0.5">High confidence</div>
               </div>
               <div className="p-3.5 rounded-xl bg-slate-800/70 border border-slate-700">
-                <div className="text-[10px] uppercase font-bold text-amber-400">Aging (&gt;50% SLA)</div>
+                <div className="text-xs uppercase font-bold text-amber-400">Aging (&gt;50% SLA)</div>
                 <div className="text-2xl font-bold text-white mt-0.5">{freshnessSummary.agingCount}</div>
-                <div className="text-[10px] text-slate-400 mt-0.5">Valid, upcoming refresh</div>
+                <div className="text-xs text-slate-400 mt-0.5">Valid, upcoming refresh</div>
               </div>
               <div className="p-3.5 rounded-xl bg-slate-800/70 border border-slate-700">
-                <div className="text-[10px] uppercase font-bold text-orange-400">Stale (&gt;80% SLA)</div>
+                <div className="text-xs uppercase font-bold text-orange-400">Stale (&gt;80% SLA)</div>
                 <div className="text-2xl font-bold text-white mt-0.5">{freshnessSummary.staleCount}</div>
-                <div className="text-[10px] text-slate-400 mt-0.5">Urgent renewal required</div>
+                <div className="text-xs text-slate-400 mt-0.5">Urgent renewal required</div>
               </div>
               <div className="p-3.5 rounded-xl bg-slate-800/70 border border-slate-700">
-                <div className="text-[10px] uppercase font-bold text-rose-400">Expired Past SLA</div>
+                <div className="text-xs uppercase font-bold text-rose-400">Expired Past SLA</div>
                 <div className="text-2xl font-bold text-white mt-0.5">{freshnessSummary.expiredCount}</div>
-                <div className="text-[10px] text-rose-300 mt-0.5">Non-conformity trigger</div>
+                <div className="text-xs text-rose-300 mt-0.5">Non-conformity trigger</div>
               </div>
             </div>
 
@@ -762,7 +762,7 @@ export const ExternalAuditModule: React.FC = () => {
                     style={{ width: `${freshnessSummary.annexA537AdherenceRate}%` }}
                   />
                 </div>
-                <div className="text-[10px] text-slate-400">
+                <div className="text-xs text-slate-400">
                   Requires verified operating procedures, clear configuration specs, and active review within the last 12 months.
                 </div>
               </div>
@@ -778,7 +778,7 @@ export const ExternalAuditModule: React.FC = () => {
                     style={{ width: `${freshnessSummary.slaComplianceRate}%` }}
                   />
                 </div>
-                <div className="text-[10px] text-slate-400">
+                <div className="text-xs text-slate-400">
                   Average evidence age: {freshnessSummary.decayVelocityDays} days across all in-scope Annex A controls.
                 </div>
               </div>
@@ -819,7 +819,7 @@ export const ExternalAuditModule: React.FC = () => {
             {/* Evidence Table */}
             <div className="overflow-x-auto rounded-xl border border-slate-800">
               <table className="w-full text-left text-xs text-slate-300">
-                <thead className="bg-slate-950 text-slate-400 uppercase font-bold text-[10px] border-b border-slate-800">
+                <thead className="bg-slate-950 text-slate-400 uppercase font-bold text-xs border-b border-slate-800">
                   <tr>
                     <th className="px-4 py-3">Control Code</th>
                     <th className="px-4 py-3">Evidence Artefact</th>
@@ -836,22 +836,22 @@ export const ExternalAuditModule: React.FC = () => {
                       <td className="px-4 py-3 font-mono font-bold text-amber-400">{item.controlCode}</td>
                       <td className="px-4 py-3">
                         <div className="font-semibold text-white">{item.title}</div>
-                        <div className="text-[10px] text-slate-400">{item.department} • {item.fileName}</div>
+                        <div className="text-xs text-slate-400">{item.department} • {item.fileName}</div>
                       </td>
                       <td className="px-4 py-3">
-                        <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px] font-mono">
+                        <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-xs font-mono">
                           {item.collectionFrequency}
                         </span>
                       </td>
                       <td className="px-4 py-3 font-mono">
                         <div>{item.ageInDays}d / {item.slaMaxDays}d</div>
-                        <div className="text-[10px] text-slate-500">
+                        <div className="text-xs text-slate-500">
                           {item.slaRemainingDays > 0 ? `${item.slaRemainingDays}d remaining` : 'SLA exceeded'}
                         </div>
                       </td>
                       <td className="px-4 py-3">
                         <span
-                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                          className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
                             item.freshnessStatus === 'Fresh'
                               ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30'
                               : item.freshnessStatus === 'Aging'
@@ -866,18 +866,18 @@ export const ExternalAuditModule: React.FC = () => {
                       </td>
                       <td className="px-4 py-3">
                         {item.annexA537Compliant ? (
-                          <span className="text-emerald-400 text-[11px] font-medium flex items-center space-x-1">
+                          <span className="text-emerald-400 text-xs font-medium flex items-center space-x-1">
                             <Check className="w-3.5 h-3.5" />
                             <span>Compliant</span>
                           </span>
                         ) : (
-                          <span className="text-rose-400 text-[11px] font-medium flex items-center space-x-1">
+                          <span className="text-rose-400 text-xs font-medium flex items-center space-x-1">
                             <ShieldAlert className="w-3.5 h-3.5" />
                             <span>Action Required</span>
                           </span>
                         )}
                       </td>
-                      <td className="px-4 py-3 font-mono text-[10px] text-slate-400 text-right">
+                      <td className="px-4 py-3 font-mono text-xs text-slate-400 text-right">
                         {item.sha256Hash.substring(0, 12)}...
                       </td>
                     </tr>
@@ -990,7 +990,7 @@ export const ExternalAuditModule: React.FC = () => {
                       <span>Formal Verdict Cryptographically Sealed</span>
                     </div>
                     <div>Signed By: Elena Rostova (ISO/IEC 27001 Lead Auditor)</div>
-                    <div className="font-mono text-[10px] text-slate-400">
+                    <div className="font-mono text-xs text-slate-400">
                       Seal Hash: VER-SHA256-{currentTenant?.id.toUpperCase()}-7A8F9C01B2
                     </div>
                   </div>
@@ -1005,7 +1005,7 @@ export const ExternalAuditModule: React.FC = () => {
                     </button>
                   </div>
                 ) : (
-                  <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-[11px] text-slate-400 flex items-center space-x-2">
+                  <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-400 flex items-center space-x-2">
                     <Lock className="w-4 h-4 text-amber-400 shrink-0" />
                     <span>
                       Client View: Only authorized Platform External Auditors (usr_ext_auditor) or Super Admins can
@@ -1027,7 +1027,7 @@ export const ExternalAuditModule: React.FC = () => {
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-300 px-2 py-0.5 rounded bg-indigo-950 border border-indigo-700/80 flex items-center space-x-1">
+                  <span className="text-xs font-bold uppercase tracking-wider text-indigo-300 px-2 py-0.5 rounded bg-indigo-950 border border-indigo-700/80 flex items-center space-x-1">
                     <Shield className="w-3 h-3 text-indigo-400" />
                     <span>ISO 19011 Auditor Collaboration Suite</span>
                   </span>
@@ -1057,11 +1057,11 @@ export const ExternalAuditModule: React.FC = () => {
             {/* Quick Metrics Bar */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-2 border-t border-slate-800/80">
               <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
-                <span className="text-[10px] text-slate-400 font-bold uppercase block">Audit Target Scope</span>
+                <span className="text-xs text-slate-400 font-bold uppercase block">Audit Target Scope</span>
                 <span className="text-sm font-bold text-white">{currentTenant?.name}</span>
               </div>
               <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
-                <span className="text-[10px] text-slate-400 font-bold uppercase block">Verified Artefacts</span>
+                <span className="text-xs text-slate-400 font-bold uppercase block">Verified Artefacts</span>
                 <span className="text-sm font-bold text-emerald-400 font-mono">
                   {tenantEvidence.filter(e => e.verificationState === 'Verified').length} of {tenantEvidence.length} (
                   {tenantEvidence.length > 0
@@ -1071,11 +1071,11 @@ export const ExternalAuditModule: React.FC = () => {
                 </span>
               </div>
               <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
-                <span className="text-[10px] text-slate-400 font-bold uppercase block">Four-Eyes Custody</span>
+                <span className="text-xs text-slate-400 font-bold uppercase block">Four-Eyes Custody</span>
                 <span className="text-sm font-bold text-sky-400">100% Segregation Enforced</span>
               </div>
               <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
-                <span className="text-[10px] text-slate-400 font-bold uppercase block">Hash Algorithm</span>
+                <span className="text-xs text-slate-400 font-bold uppercase block">Hash Algorithm</span>
                 <span className="text-sm font-bold text-purple-400 font-mono">SHA-256 (FIPS 180-4)</span>
               </div>
             </div>
@@ -1090,7 +1090,7 @@ export const ExternalAuditModule: React.FC = () => {
                   <h3 className="text-sm font-bold text-white">
                     Cryptographic Integrity Manifest (MANIFEST.sha256)
                   </h3>
-                  <span className="text-[10px] font-mono bg-emerald-950 text-emerald-300 px-2 py-0.5 rounded border border-emerald-800">
+                  <span className="text-xs font-mono bg-emerald-950 text-emerald-300 px-2 py-0.5 rounded border border-emerald-800">
                     {zipManifest.length} Files Sealed
                   </span>
                 </div>
@@ -1115,7 +1115,7 @@ export const ExternalAuditModule: React.FC = () => {
 
               <div className="overflow-x-auto rounded-xl border border-slate-800">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-950/80 text-slate-400 uppercase font-semibold text-[10px]">
+                  <thead className="bg-slate-950/80 text-slate-400 uppercase font-semibold text-xs">
                     <tr>
                       <th className="p-3">File Path in ZIP</th>
                       <th className="p-3">Size</th>
@@ -1130,9 +1130,9 @@ export const ExternalAuditModule: React.FC = () => {
                           <FileText className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
                           <span>{entry.filename}</span>
                         </td>
-                        <td className="p-3 text-slate-400 font-mono text-[11px]">{entry.size}</td>
+                        <td className="p-3 text-slate-400 font-mono text-xs">{entry.size}</td>
                         <td className="p-3">
-                          <span className="font-mono text-[11px] text-emerald-400 bg-slate-950 px-2 py-0.5 rounded border border-slate-800 block truncate max-w-[280px]">
+                          <span className="font-mono text-xs text-emerald-400 bg-slate-950 px-2 py-0.5 rounded border border-slate-800 block truncate max-w-[280px]">
                             {entry.sha256}
                           </span>
                         </td>
@@ -1143,7 +1143,7 @@ export const ExternalAuditModule: React.FC = () => {
                               setCopiedHash(entry.filename);
                               setTimeout(() => setCopiedHash(null), 2500);
                             }}
-                            className="text-[11px] px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700"
+                            className="text-xs px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700"
                             title="Copy file SHA-256"
                           >
                             {copiedHash === entry.filename ? 'Copied!' : 'Copy Hash'}
@@ -1222,11 +1222,11 @@ export const ExternalAuditModule: React.FC = () => {
                     >
                       <div className="space-y-2">
                         <div className="flex items-start justify-between gap-2">
-                          <span className="font-mono text-[11px] font-bold text-sky-400 bg-sky-950/60 px-1.5 py-0.5 rounded border border-sky-800/60">
+                          <span className="font-mono text-xs font-bold text-sky-400 bg-sky-950/60 px-1.5 py-0.5 rounded border border-sky-800/60">
                             {item.controlCode}
                           </span>
                           <span
-                            className={`px-2 py-0.5 rounded-full text-[10px] font-bold border shrink-0 ${
+                            className={`px-2 py-0.5 rounded-full text-xs font-bold border shrink-0 ${
                               isVerified
                                 ? 'bg-emerald-950/80 text-emerald-300 border-emerald-800/60'
                                 : isPending
@@ -1239,11 +1239,11 @@ export const ExternalAuditModule: React.FC = () => {
                         </div>
 
                         <h4 className="font-bold text-white text-xs leading-snug line-clamp-2">{item.title}</h4>
-                        <p className="text-slate-400 text-[11px]">{item.department}</p>
+                        <p className="text-slate-400 text-xs">{item.department}</p>
                       </div>
 
                       {/* Four-Eyes Custody Card */}
-                      <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800 space-y-1 text-[11px]">
+                      <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800 space-y-1 text-xs">
                         <div className="flex items-center justify-between text-slate-300">
                           <span className="text-slate-500">Author (Step 1):</span>
                           <span className="font-mono text-slate-200">{item.uploadedBy}</span>
@@ -1255,7 +1255,7 @@ export const ExternalAuditModule: React.FC = () => {
                           </span>
                         </div>
                         {item.reviewNotes && (
-                          <div className="pt-1 text-[10px] text-slate-400 italic line-clamp-1 border-t border-slate-800/60">
+                          <div className="pt-1 text-xs text-slate-400 italic line-clamp-1 border-t border-slate-800/60">
                             "{item.reviewNotes}"
                           </div>
                         )}
@@ -1318,7 +1318,7 @@ export const ExternalAuditModule: React.FC = () => {
                   </div>
 
                   <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-                    <span className="text-[10px] font-bold text-slate-400 uppercase">
+                    <span className="text-xs font-bold text-slate-400 uppercase">
                       Four-Eyes Dual-Custody Audit Record:
                     </span>
                     <div className="flex items-center justify-between text-slate-300">
@@ -1348,12 +1348,12 @@ export const ExternalAuditModule: React.FC = () => {
                     </div>
                   )}
 
-                  <div className="p-3 rounded-xl bg-indigo-950/30 border border-indigo-800/40 text-[11px] text-indigo-300 flex items-center justify-between">
+                  <div className="p-3 rounded-xl bg-indigo-950/30 border border-indigo-800/40 text-xs text-indigo-300 flex items-center justify-between">
                     <span className="flex items-center space-x-1.5">
                       <Shield className="w-4 h-4 text-indigo-400 shrink-0" />
                       <span>Cryptographic integrity verified in MANIFEST.sha256</span>
                     </span>
-                    <span className="font-mono text-[10px] text-emerald-400 bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800">
+                    <span className="font-mono text-xs text-emerald-400 bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800">
                       VERIFIED
                     </span>
                   </div>

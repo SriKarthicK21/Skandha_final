@@ -546,25 +546,25 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
     switch (level) {
       case 'CRITICAL':
         return (
-          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-950 text-rose-300 border border-rose-800">
+          <span className="px-2 py-0.5 rounded text-xs font-bold bg-rose-950 text-rose-300 border border-rose-800">
             Critical Risk
           </span>
         );
       case 'HIGH':
         return (
-          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-950 text-amber-300 border border-amber-800">
+          <span className="px-2 py-0.5 rounded text-xs font-bold bg-amber-950 text-amber-300 border border-amber-800">
             High Risk
           </span>
         );
       case 'MEDIUM':
         return (
-          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-950 text-blue-300 border border-blue-800">
+          <span className="px-2 py-0.5 rounded text-xs font-bold bg-blue-950 text-blue-300 border border-blue-800">
             Medium Risk
           </span>
         );
       default:
         return (
-          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-300 border border-slate-700">
+          <span className="px-2 py-0.5 rounded text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700">
             Low Risk
           </span>
         );
@@ -574,13 +574,13 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
   const getPriorityBadge = (priority: HeatmapCellTask['priority']) => {
     switch (priority) {
       case 'CRITICAL':
-        return <span className="px-1.5 py-0.2 rounded text-[9px] font-black bg-rose-950 text-rose-300 border border-rose-800">CRITICAL</span>;
+        return <span className="px-1.5 py-0.2 rounded text-xs font-black bg-rose-950 text-rose-300 border border-rose-800">CRITICAL</span>;
       case 'HIGH':
-        return <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-amber-950 text-amber-300 border border-amber-800">HIGH</span>;
+        return <span className="px-1.5 py-0.2 rounded text-xs font-bold bg-amber-950 text-amber-300 border border-amber-800">HIGH</span>;
       case 'MEDIUM':
-        return <span className="px-1.5 py-0.2 rounded text-[9px] font-semibold bg-sky-950 text-sky-300 border border-sky-800">MEDIUM</span>;
+        return <span className="px-1.5 py-0.2 rounded text-xs font-semibold bg-sky-950 text-sky-300 border border-sky-800">MEDIUM</span>;
       default:
-        return <span className="px-1.5 py-0.2 rounded text-[9px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">LOW</span>;
+        return <span className="px-1.5 py-0.2 rounded text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">LOW</span>;
     }
   };
 
@@ -641,7 +641,7 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
                   </span>
                 )}
               </div>
-              <span className="text-[10px] text-slate-400">
+              <span className="text-xs text-slate-400">
                 {activeCell.scoreDelta !== undefined && activeCell.scoreDelta !== 0
                   ? `${activeCell.scoreDelta > 0 ? '+' : ''}${activeCell.scoreDelta}% vs prior`
                   : 'Score'}
@@ -675,12 +675,12 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
                 <span className="text-indigo-300">
                   {overlayData.maturityScore}% ({overlayData.maturityLevel}) • Benchmark: {overlayData.domainBenchmark}%
                 </span>
-                <span className="ml-2 text-[11px] opacity-80">
+                <span className="ml-2 text-xs opacity-80">
                   (Raw Risk: {activeCell?.score}%, Delta: {overlayData.variance >= 0 ? '+' : ''}{overlayData.variance}%)
                 </span>
               </div>
             </div>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 shrink-0">
+            <span className="px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 shrink-0">
               {overlayData.reportsDomainTitle}
             </span>
           </div>
@@ -723,7 +723,7 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
           </div>
 
           <div className="flex items-center space-x-2 shrink-0">
-            <span className="text-[11px] font-mono text-slate-400 hidden sm:inline">
+            <span className="text-xs font-mono text-slate-400 hidden sm:inline">
               Owner: <strong className="text-slate-200">{activeCell.controlOwner}</strong>
             </span>
           </div>
@@ -746,7 +746,7 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
           >
             <FileCheck2 className="w-3.5 h-3.5 text-emerald-400" />
             <span>Specific Evidence Logs</span>
-            <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-emerald-500/20 text-emerald-400 font-bold">
+            <span className="px-1.5 py-0.2 rounded-full text-xs bg-emerald-500/20 text-emerald-400 font-bold">
               {evidenceLogs.length}
             </span>
           </button>
@@ -762,7 +762,7 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
           >
             <History className="w-3.5 h-3.5 text-indigo-400" />
             <span>Detailed Audit History</span>
-            <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-indigo-500/20 text-indigo-300 font-bold">
+            <span className="px-1.5 py-0.2 rounded-full text-xs bg-indigo-500/20 text-indigo-300 font-bold">
               {auditHistoryCycles.length} Cycles
             </span>
           </button>
@@ -778,7 +778,7 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
             <AlertTriangle className="w-3.5 h-3.5" />
             <span>Non-Compliant Controls</span>
             {nonCompliantControls.length > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-rose-500/20 text-rose-300 font-bold">
+              <span className="px-1.5 py-0.2 rounded-full text-xs bg-rose-500/20 text-rose-300 font-bold">
                 {nonCompliantControls.length}
               </span>
             )}
@@ -795,11 +795,11 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
             <CheckSquare className="w-3.5 h-3.5" />
             <span>Action Tasks</span>
             {pendingTasksCount > 0 ? (
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-500/20 text-amber-300 font-bold">
+              <span className="px-1.5 py-0.2 rounded-full text-xs bg-amber-500/20 text-amber-300 font-bold">
                 {pendingTasksCount}
               </span>
             ) : (
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-slate-800 text-slate-400">
+              <span className="px-1.5 py-0.2 rounded-full text-xs bg-slate-800 text-slate-400">
                 {tasksList.length}
               </span>
             )}
@@ -815,7 +815,7 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
           >
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>All Scope Controls</span>
-            <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-slate-800 text-slate-400">
+            <span className="px-1.5 py-0.2 rounded-full text-xs bg-slate-800 text-slate-400">
               {activeCell.keyControls?.length || 0}
             </span>
           </button>
@@ -830,7 +830,7 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
           >
             <span>CAPA / Findings</span>
             {activeCell.openFindingsCount > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-rose-500/20 text-rose-300 font-bold">
+              <span className="px-1.5 py-0.2 rounded-full text-xs bg-rose-500/20 text-rose-300 font-bold">
                 {activeCell.openFindingsCount}
               </span>
             )}
@@ -859,7 +859,7 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
                     <AlertTriangle className="w-3.5 h-3.5" />
                     <span>Non-Compliant & In-Progress Controls ({deficientControls.length})</span>
                   </h4>
-                  <p className="text-[11px] text-slate-400 mt-0.5">
+                  <p className="text-xs text-slate-400 mt-0.5">
                     Specific statutory control deficiencies identified during audit evaluation for {activeCell.departmentName}.
                   </p>
                 </div>
@@ -890,12 +890,12 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
                           <div className="flex items-center space-x-2 flex-wrap gap-y-1">
                             <span className="font-mono text-xs font-bold text-indigo-400">{ctrl.code}</span>
                             {ctrl.mandatory && (
-                              <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-rose-950 text-rose-300 border border-rose-800">
+                              <span className="px-1.5 py-0.2 rounded text-xs font-bold bg-rose-950 text-rose-300 border border-rose-800">
                                 Mandatory Statutory Requirement
                               </span>
                             )}
                             {ctrl.remediationSlaDays && (
-                              <span className="px-1.5 py-0.2 rounded text-[9px] font-semibold bg-slate-800 text-amber-300 border border-amber-900/60 flex items-center space-x-1">
+                              <span className="px-1.5 py-0.2 rounded text-xs font-semibold bg-slate-800 text-amber-300 border border-amber-900/60 flex items-center space-x-1">
                                 <Clock className="w-2.5 h-2.5" />
                                 <span>{ctrl.remediationSlaDays}-Day Remediation SLA</span>
                               </span>
@@ -904,7 +904,7 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
 
                           <h5 className="text-xs font-bold text-slate-100 mt-1">{ctrl.title}</h5>
                           {ctrl.description && (
-                            <p className="text-[11px] text-slate-400 mt-0.5">{ctrl.description}</p>
+                            <p className="text-xs text-slate-400 mt-0.5">{ctrl.description}</p>
                           )}
                         </div>
 
@@ -917,10 +917,10 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
                           <div className="flex items-start space-x-2">
                             <AlertCircle className="w-3.5 h-3.5 text-rose-400 shrink-0 mt-0.5" />
                             <div>
-                              <span className="font-bold text-rose-300 text-[11px] block">
+                              <span className="font-bold text-rose-300 text-xs block">
                                 Identified Deficiency & Root Cause:
                               </span>
-                              <p className="text-slate-300 text-[11px] mt-0.5 leading-relaxed">
+                              <p className="text-slate-300 text-xs mt-0.5 leading-relaxed">
                                 {ctrl.nonComplianceReason}
                               </p>
                             </div>
@@ -930,7 +930,7 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
 
                       {/* Quick Action Remediations */}
                       <div className="mt-3 pt-2.5 border-t border-slate-800/60 flex items-center justify-between text-xs">
-                        <span className="text-[10px] text-slate-400">
+                        <span className="text-xs text-slate-400">
                           Accountable Lead: <strong className="text-slate-300">{ctrl.assignedLead || activeCell.controlOwner}</strong>
                         </span>
 
@@ -939,7 +939,7 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
                             <button
                               type="button"
                               onClick={() => handleSetControlStatus(ctrl.code, 'IN_PROGRESS')}
-                              className="px-2.5 py-1 rounded text-[11px] font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 transition cursor-pointer"
+                              className="px-2.5 py-1 rounded text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 transition cursor-pointer"
                             >
                               Mark Remediation In Progress
                             </button>
@@ -947,7 +947,7 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
                           <button
                             type="button"
                             onClick={() => handleSetControlStatus(ctrl.code, 'COMPLIANT')}
-                            className="px-2.5 py-1 rounded text-[11px] font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition cursor-pointer flex items-center space-x-1"
+                            className="px-2.5 py-1 rounded text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition cursor-pointer flex items-center space-x-1"
                           >
                             <CheckCircle2 className="w-3 h-3" />
                             <span>Attest as Compliant</span>
@@ -961,7 +961,7 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
                 <div className="p-8 text-center rounded-xl border border-slate-800 bg-slate-950/40 text-slate-400 text-xs">
                   <CheckCircle2 className="w-10 h-10 text-emerald-400 mx-auto mb-2" />
                   <p className="font-bold text-sm text-slate-200">Zero Non-Compliant Controls</p>
-                  <p className="text-[11px] text-slate-400 mt-1 max-w-sm mx-auto">
+                  <p className="text-xs text-slate-400 mt-1 max-w-sm mx-auto">
                     All evaluated statutory controls in this department and standard clause currently meet or exceed ISO/MAS compliance criteria.
                   </p>
                 </div>
@@ -979,13 +979,13 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
                     <CheckSquare className="w-3.5 h-3.5" />
                     <span>Remediation Action Tasks ({tasksList.length})</span>
                   </h4>
-                  <p className="text-[11px] text-slate-400 mt-0.5">
+                  <p className="text-xs text-slate-400 mt-0.5">
                     Specific actionable tasks to resolve compliance gaps in {activeCell.departmentName}.
                   </p>
                 </div>
 
                 <div className="flex items-center space-x-2">
-                  <div className="inline-flex rounded-lg border border-slate-800 p-0.5 bg-slate-950 text-[11px]">
+                  <div className="inline-flex rounded-lg border border-slate-800 p-0.5 bg-slate-950 text-xs">
                     <button
                       type="button"
                       onClick={() => setTaskFilter('open')}
@@ -1059,7 +1059,7 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
                     <div className="sm:col-span-2">
-                      <label className="block text-[11px] font-semibold text-slate-400 mb-1">
+                      <label className="block text-xs font-semibold text-slate-400 mb-1">
                         Task Action Title:
                       </label>
                       <input
@@ -1077,7 +1077,7 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-semibold text-slate-400 mb-1">
+                      <label className="block text-xs font-semibold text-slate-400 mb-1">
                         Priority Level:
                       </label>
                       <select
@@ -1097,7 +1097,7 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-semibold text-slate-400 mb-1">
+                      <label className="block text-xs font-semibold text-slate-400 mb-1">
                         Assignee:
                       </label>
                       <input
@@ -1114,7 +1114,7 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
                     </div>
 
                     <div className="sm:col-span-2">
-                      <label className="block text-[11px] font-semibold text-slate-400 mb-1">
+                      <label className="block text-xs font-semibold text-slate-400 mb-1">
                         Remediation Description / Technical Scope:
                       </label>
                       <textarea
@@ -1190,15 +1190,15 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
                               </span>
                               {getPriorityBadge(task.priority)}
                               {task.relatedControlCode && (
-                                <span className="font-mono text-[9px] px-1.5 py-0.2 rounded bg-indigo-950/70 text-indigo-300 border border-indigo-800/50">
+                                <span className="font-mono text-xs px-1.5 py-0.2 rounded bg-indigo-950/70 text-indigo-300 border border-indigo-800/50">
                                   Ref: {task.relatedControlCode}
                                 </span>
                               )}
                             </div>
 
-                            <p className="text-[11px] text-slate-400 leading-relaxed">{task.description}</p>
+                            <p className="text-xs text-slate-400 leading-relaxed">{task.description}</p>
 
-                            <div className="flex items-center space-x-3 text-[10px] text-slate-400 pt-1">
+                            <div className="flex items-center space-x-3 text-xs text-slate-400 pt-1">
                               <span className="flex items-center space-x-1">
                                 <User className="w-3 h-3 text-slate-500" />
                                 <span>{task.assignee}</span>
@@ -1223,7 +1223,7 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
                           <button
                             type="button"
                             onClick={() => handleToggleTask(task.id, task.status)}
-                            className={`px-2 py-0.5 rounded text-[10px] font-semibold transition cursor-pointer ${
+                            className={`px-2 py-0.5 rounded text-xs font-semibold transition cursor-pointer ${
                               isCompleted
                                 ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
                                 : task.status === 'IN_PROGRESS'
@@ -1242,7 +1242,7 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
                 <div className="p-8 text-center rounded-xl border border-slate-800 bg-slate-950/40 text-slate-400 text-xs">
                   <CheckCircle2 className="w-8 h-8 text-emerald-400 mx-auto mb-2" />
                   <p className="font-semibold text-slate-200">No Action Tasks In This Filter</p>
-                  <p className="text-[11px] text-slate-400 mt-1">
+                  <p className="text-xs text-slate-400 mt-1">
                     {taskFilter === 'open'
                       ? 'All outstanding tasks for this node have been completed!'
                       : 'No tasks registered under this criteria.'}
@@ -1272,7 +1272,7 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
                   />
                 </div>
 
-                <div className="flex items-center space-x-1 text-[11px]">
+                <div className="flex items-center space-x-1 text-xs">
                   <button
                     type="button"
                     onClick={() => setControlFilter('all')}
@@ -1325,22 +1325,22 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
                       <div className="flex items-center space-x-2 flex-wrap gap-y-1">
                         <span className="font-mono text-xs font-bold text-indigo-400">{ctrl.code}</span>
                         {ctrl.mandatory && (
-                          <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-amber-950 text-amber-300 border border-amber-800">
+                          <span className="px-1.5 py-0.2 rounded text-xs font-bold bg-amber-950 text-amber-300 border border-amber-800">
                             Mandatory
                           </span>
                         )}
                       </div>
                       <p className="text-xs font-medium text-slate-200">{ctrl.title}</p>
                       {ctrl.description && (
-                        <p className="text-[11px] text-slate-400">{ctrl.description}</p>
+                        <p className="text-xs text-slate-400">{ctrl.description}</p>
                       )}
                       {ctrl.evidenceRef && (
-                        <span className="text-[10px] text-slate-400 font-mono block">
+                        <span className="text-xs text-slate-400 font-mono block">
                           Artifact Ref: {ctrl.evidenceRef}
                         </span>
                       )}
                       {ctrl.nonComplianceReason && (
-                        <p className="text-[11px] text-rose-400 font-medium mt-1">
+                        <p className="text-xs text-rose-400 font-medium mt-1">
                           Deficiency: {ctrl.nonComplianceReason}
                         </p>
                       )}
@@ -1377,12 +1377,12 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-mono text-xs font-bold text-rose-400">{f.code}</span>
-                        <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-rose-950 text-rose-300 border border-rose-800">
+                        <span className="px-1.5 py-0.2 rounded text-xs font-bold bg-rose-950 text-rose-300 border border-rose-800">
                           {f.severity}
                         </span>
                       </div>
                       <p className="text-xs font-semibold text-rose-200">{f.title}</p>
-                      <div className="flex items-center justify-between text-[11px] text-rose-300/80 pt-1">
+                      <div className="flex items-center justify-between text-xs text-rose-300/80 pt-1">
                         <span>Open for {f.daysOpen} days</span>
                         <span className="font-mono">{f.capaStatus}</span>
                       </div>
@@ -1393,7 +1393,7 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
                 <div className="p-8 text-center rounded-xl border border-slate-800 bg-slate-950/40 text-slate-400 text-xs">
                   <CheckCircle2 className="w-8 h-8 text-emerald-400 mx-auto mb-2" />
                   <p className="font-semibold text-slate-200">No Open Non-Conformities</p>
-                  <p className="text-[11px] text-slate-400 mt-1">
+                  <p className="text-xs text-slate-400 mt-1">
                     This department has zero active audit findings on this control clause.
                   </p>
                 </div>
@@ -1407,39 +1407,39 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
               {/* Evidence Overview Strip */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div className={`p-3 rounded-xl border ${theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/60 border-slate-800'}`}>
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Verified Evidence Logs</span>
+                  <span className="text-xs uppercase font-bold text-slate-400 block">Verified Evidence Logs</span>
                   <div className="flex items-center space-x-1.5 mt-1">
                     <CheckCircle2 className="w-4 h-4 text-emerald-500" />
                     <span className="text-xl font-black font-mono text-emerald-500">{evidenceLogs.length}</span>
-                    <span className="text-[10px] text-slate-400">entries</span>
+                    <span className="text-xs text-slate-400">entries</span>
                   </div>
                 </div>
 
                 <div className={`p-3 rounded-xl border ${theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/60 border-slate-800'}`}>
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Cryptographic Hash</span>
+                  <span className="text-xs uppercase font-bold text-slate-400 block">Cryptographic Hash</span>
                   <div className="flex items-center space-x-1.5 mt-1">
                     <Hash className="w-4 h-4 text-indigo-400" />
                     <span className="text-sm font-bold text-slate-200 font-mono">SHA-256 WORM</span>
                   </div>
-                  <span className="text-[10px] text-emerald-400 font-medium">100% Immutable</span>
+                  <span className="text-xs text-emerald-400 font-medium">100% Immutable</span>
                 </div>
 
                 <div className={`p-3 rounded-xl border ${theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/60 border-slate-800'}`}>
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Evidence Retention</span>
+                  <span className="text-xs uppercase font-bold text-slate-400 block">Evidence Retention</span>
                   <div className="flex items-center space-x-1.5 mt-1">
                     <Clock className="w-4 h-4 text-sky-400" />
                     <span className="text-sm font-bold text-slate-200 font-mono">365 Days Statutory</span>
                   </div>
-                  <span className="text-[10px] text-slate-400">Cold storage archive</span>
+                  <span className="text-xs text-slate-400">Cold storage archive</span>
                 </div>
 
                 <div className={`p-3 rounded-xl border ${theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/60 border-slate-800'}`}>
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Evidence Integrity</span>
+                  <span className="text-xs uppercase font-bold text-slate-400 block">Evidence Integrity</span>
                   <div className="flex items-center space-x-1.5 mt-1">
                     <Shield className="w-4 h-4 text-indigo-500" />
                     <span className="text-sm font-bold text-slate-200">ISO 27001 / MAS</span>
                   </div>
-                  <span className="text-[10px] text-indigo-400 font-medium">TÜV SÜD Validated</span>
+                  <span className="text-xs text-indigo-400 font-medium">TÜV SÜD Validated</span>
                 </div>
               </div>
 
@@ -1520,16 +1520,16 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
                         {/* Header: Timestamp, Source Pill, Verification Status */}
                         <div className="flex items-start sm:items-center justify-between gap-2 flex-wrap">
                           <div className="flex items-center space-x-2 flex-wrap gap-y-1">
-                            <span className="font-mono text-[10px] px-2 py-0.5 rounded font-bold bg-indigo-500/15 text-indigo-400 border border-indigo-500/20">
+                            <span className="font-mono text-xs px-2 py-0.5 rounded font-bold bg-indigo-500/15 text-indigo-400 border border-indigo-500/20">
                               {log.source}
                             </span>
-                            <span className="text-[10px] font-mono text-slate-400">{log.timestamp}</span>
-                            <span className="text-[10px] font-mono text-slate-500">ID: {log.id}</span>
+                            <span className="text-xs font-mono text-slate-400">{log.timestamp}</span>
+                            <span className="text-xs font-mono text-slate-500">ID: {log.id}</span>
                           </div>
 
                           <div className="flex items-center space-x-1.5">
                             <span
-                              className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold flex items-center space-x-1 border ${
+                              className={`px-2 py-0.5 rounded text-xs font-mono font-bold flex items-center space-x-1 border ${
                                 log.status === 'VERIFIED'
                                   ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
                                   : 'bg-amber-500/15 text-amber-400 border-amber-500/30'
@@ -1545,13 +1545,13 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
                         <div>
                           <h5 className="text-xs font-bold text-slate-100 flex items-center space-x-1.5">
                             <span>{log.eventType}</span>
-                            <span className="text-[10px] font-normal text-slate-400 font-mono">({log.evidenceType})</span>
+                            <span className="text-xs font-normal text-slate-400 font-mono">({log.evidenceType})</span>
                           </h5>
                           <p className="text-xs text-slate-300 mt-0.5 leading-relaxed">{log.payloadSummary}</p>
                         </div>
 
                         {/* SHA-256 Digest Bar & Actions */}
-                        <div className={`p-2 rounded-lg border font-mono text-[10px] flex items-center justify-between gap-2 ${
+                        <div className={`p-2 rounded-lg border font-mono text-xs flex items-center justify-between gap-2 ${
                           theme === 'light' ? 'bg-white border-slate-200 text-slate-600' : 'bg-slate-900 border-slate-800 text-slate-400'
                         }`}>
                           <div className="flex items-center space-x-1.5 truncate">
@@ -1591,12 +1591,12 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
 
                         {/* Expanded JSON Parameters */}
                         {isExpanded && (
-                          <div className="p-3 rounded-lg border border-slate-800 bg-slate-950 font-mono text-[11px] space-y-1 text-slate-300">
-                            <div className="flex items-center justify-between text-[10px] text-slate-500 border-b border-slate-800 pb-1 mb-1.5">
+                          <div className="p-3 rounded-lg border border-slate-800 bg-slate-950 font-mono text-xs space-y-1 text-slate-300">
+                            <div className="flex items-center justify-between text-xs text-slate-500 border-b border-slate-800 pb-1 mb-1.5">
                               <span>Inspector: {log.inspector}</span>
                               <span>Format: JSON Evidence Log Payload</span>
                             </div>
-                            <pre className="overflow-x-auto text-[10px] text-emerald-400/90 leading-relaxed font-mono">
+                            <pre className="overflow-x-auto text-xs text-emerald-400/90 leading-relaxed font-mono">
                               {JSON.stringify(log.parameters, null, 2)}
                             </pre>
                           </div>
@@ -1622,7 +1622,7 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
                           <span className="font-mono font-bold text-indigo-400 text-xs mr-2">{ctrl.code}</span>
                           <span className="text-slate-200 font-medium">{ctrl.title}</span>
                           {ctrl.evidenceRef && (
-                            <span className="text-[10px] text-slate-400 font-mono block mt-0.5">
+                            <span className="text-xs text-slate-400 font-mono block mt-0.5">
                               Attached Workpaper Ref: <strong>{ctrl.evidenceRef}</strong>
                             </span>
                           )}
@@ -1657,7 +1657,7 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
 
                 <div className="flex items-center space-x-4 shrink-0">
                   <div className="text-right">
-                    <span className="text-[10px] text-slate-400 block uppercase font-semibold">Current Score</span>
+                    <span className="text-xs text-slate-400 block uppercase font-semibold">Current Score</span>
                     <span className={`text-2xl font-black font-mono ${
                       currentScore >= 85 ? 'text-emerald-400' : currentScore >= 50 ? 'text-amber-400' : 'text-rose-400'
                     }`}>
@@ -1666,7 +1666,7 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
                   </div>
 
                   <div className="pl-4 border-l border-slate-800">
-                    <span className="text-[10px] text-slate-400 block uppercase font-semibold">5-Cycle Trend</span>
+                    <span className="text-xs text-slate-400 block uppercase font-semibold">5-Cycle Trend</span>
                     <MaturitySparkline
                       scores={activeCell.historicalScores}
                       currentScore={currentScore}
@@ -1716,14 +1716,14 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
                             </span>
                             <span className="text-xs font-bold text-slate-100">{cycle.cycleName}</span>
                             {isCurrent && (
-                              <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                              <span className="px-1.5 py-0.2 rounded text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                                 Current Active
                               </span>
                             )}
                           </div>
 
                           <div className="flex items-center space-x-2">
-                            <span className="text-[11px] font-mono text-slate-400">{cycle.date}</span>
+                            <span className="text-xs font-mono text-slate-400">{cycle.date}</span>
                             <span className={`font-mono text-xs font-extrabold ${
                               cycle.score >= 85 ? 'text-emerald-400' : cycle.score >= 50 ? 'text-amber-400' : 'text-rose-400'
                             }`}>
@@ -1739,7 +1739,7 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
                         </p>
 
                         {/* Procedure & Record ID */}
-                        <div className="mt-2 pt-2 border-t border-slate-800/80 flex items-center justify-between text-[10px] text-slate-400 flex-wrap gap-1">
+                        <div className="mt-2 pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400 flex-wrap gap-1">
                           <span>Evaluator: <strong className="text-slate-200">{cycle.leadAuditor}</strong></span>
                           <span>Procedure: <em>{cycle.verificationProcedure}</em></span>
                           <span className="font-mono text-indigo-400">{cycle.auditRecordId}</span>
@@ -1758,25 +1758,25 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                   <div>
-                    <span className="text-slate-400 block text-[10px] uppercase font-semibold">Accountable Lead</span>
+                    <span className="text-slate-400 block text-xs uppercase font-semibold">Accountable Lead</span>
                     <strong className="text-slate-100">{activeCell.controlOwner || 'Assigned Lead'}</strong>
                   </div>
                   <div>
-                    <span className="text-slate-400 block text-[10px] uppercase font-semibold">Sign-off Status</span>
+                    <span className="text-slate-400 block text-xs uppercase font-semibold">Sign-off Status</span>
                     <span className="text-emerald-400 font-semibold flex items-center space-x-1">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       <span>{activeCell.auditorSignoff ? 'Signed & Attested' : 'Attested by CISO Office'}</span>
                     </span>
                   </div>
                   <div>
-                    <span className="text-slate-400 block text-[10px] uppercase font-semibold">Last Assessed</span>
+                    <span className="text-slate-400 block text-xs uppercase font-semibold">Last Assessed</span>
                     <span className="font-mono text-slate-300">{activeCell.lastAssessedAt || '2026-09-28'}</span>
                   </div>
                 </div>
 
                 {activeCell.complianceNotes && (
                   <div className="mt-3 pt-2.5 border-t border-slate-800 text-xs text-slate-300">
-                    <span className="text-[10px] uppercase font-semibold text-slate-400 block mb-1">
+                    <span className="text-xs uppercase font-semibold text-slate-400 block mb-1">
                       Lead Auditor Notes:
                     </span>
                     <p className="italic bg-slate-900/60 p-2.5 rounded-lg border border-slate-800 text-slate-300">
@@ -1798,7 +1798,7 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
                     theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/40 border-slate-800'
                   }`}
                 >
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Compliance Score</span>
+                  <span className="text-xs uppercase font-bold text-slate-400 block">Compliance Score</span>
                   <div className="flex items-baseline space-x-1 mt-1">
                     <span
                       className={`text-2xl font-black font-mono ${
@@ -1812,7 +1812,7 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
                       {currentScore}%
                     </span>
                   </div>
-                  <span className="text-[10px] text-slate-400">Calculated score</span>
+                  <span className="text-xs text-slate-400">Calculated score</span>
                 </div>
 
                 <div
@@ -1820,7 +1820,7 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
                     theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/40 border-slate-800'
                   }`}
                 >
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Assessment Trend</span>
+                  <span className="text-xs uppercase font-bold text-slate-400 block">Assessment Trend</span>
                   <div className="flex items-center space-x-2 mt-1">
                     <MaturitySparkline
                       scores={activeCell.historicalScores}
@@ -1834,7 +1834,7 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
                       showDeltaText={true}
                     />
                   </div>
-                  <span className="text-[10px] text-slate-400 block truncate mt-1" title={`Prior Assessment: ${activeCell.previousScore ?? currentScore}%`}>
+                  <span className="text-xs text-slate-400 block truncate mt-1" title={`Prior Assessment: ${activeCell.previousScore ?? currentScore}%`}>
                     Prior: {activeCell.previousScore ?? currentScore}% &bull; 5-Cycle Hist
                   </span>
                 </div>
@@ -1844,9 +1844,9 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
                     theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/40 border-slate-800'
                   }`}
                 >
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Risk Rating</span>
+                  <span className="text-xs uppercase font-bold text-slate-400 block">Risk Rating</span>
                   <div className="mt-1.5">{getRiskBadge(activeCell.riskLevel)}</div>
-                  <span className="text-[10px] text-slate-400 block mt-1">Residual exposure</span>
+                  <span className="text-xs text-slate-400 block mt-1">Residual exposure</span>
                 </div>
 
                 <div
@@ -1854,13 +1854,13 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
                     theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/40 border-slate-800'
                   }`}
                 >
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Controls Coverage</span>
+                  <span className="text-xs uppercase font-bold text-slate-400 block">Controls Coverage</span>
                   <div className="flex items-baseline space-x-1 mt-1">
                     <span className="text-xl font-bold font-mono text-white">
                       {activeCell.controlsImplemented}/{activeCell.controlsTotal}
                     </span>
                   </div>
-                  <span className="text-[10px] text-slate-400">Controls verified</span>
+                  <span className="text-xs text-slate-400">Controls verified</span>
                 </div>
 
                 <div
@@ -1868,12 +1868,12 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
                     theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/40 border-slate-800'
                   }`}
                 >
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Department Lead</span>
+                  <span className="text-xs uppercase font-bold text-slate-400 block">Department Lead</span>
                   <div className="flex items-center space-x-1 mt-1.5 truncate">
                     <User className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
                     <span className="text-xs font-semibold text-slate-200 truncate">{activeCell.controlOwner}</span>
                   </div>
-                  <span className="text-[10px] text-slate-400">Accountable Officer</span>
+                  <span className="text-xs text-slate-400">Accountable Officer</span>
                 </div>
               </div>
 
@@ -1891,7 +1891,7 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
                 <div className="space-y-3">
                   {/* Status Button Toggle */}
                   <div>
-                    <label className="text-[11px] font-semibold text-slate-400 block mb-1.5">
+                    <label className="text-xs font-semibold text-slate-400 block mb-1.5">
                       Attested Status:
                     </label>
                     <div className="grid grid-cols-3 gap-2">
@@ -1947,7 +1947,7 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
 
                   {/* Score Slider */}
                   <div>
-                    <div className="flex items-center justify-between text-[11px] font-semibold text-slate-400 mb-1">
+                    <div className="flex items-center justify-between text-xs font-semibold text-slate-400 mb-1">
                       <span>Adjust Implementation Coverage Score:</span>
                       <span className="font-mono text-indigo-400 font-bold">{currentScore}%</span>
                     </div>
@@ -1969,7 +1969,7 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
 
                   {/* Notes / Auditor Comments */}
                   <div>
-                    <label className="text-[11px] font-semibold text-slate-400 block mb-1">
+                    <label className="text-xs font-semibold text-slate-400 block mb-1">
                       Auditor Justification & Compliance Notes:
                     </label>
                     <textarea
@@ -1996,7 +1996,7 @@ export const ComplianceHeatmapDetailModal: React.FC<ComplianceHeatmapDetailModal
             theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/80 border-slate-800'
           }`}
         >
-          <div className="text-[11px] text-slate-400">
+          <div className="text-xs text-slate-400">
             Last assessed: <span className="font-mono text-slate-300">{activeCell.lastAssessedAt}</span>
           </div>
 

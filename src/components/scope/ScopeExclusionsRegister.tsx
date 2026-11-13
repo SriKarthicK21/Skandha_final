@@ -137,7 +137,7 @@ export const ScopeExclusionsRegister: React.FC<ScopeExclusionsRegisterProps> = (
           >
             <div className="space-y-1.5 max-w-3xl">
               <div className="flex items-center space-x-2">
-                <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/30">
+                <span className="px-2 py-0.5 rounded text-xs font-bold bg-amber-500/10 text-amber-400 border border-amber-500/30">
                   Control Exclusion
                 </span>
                 <h3 className="text-[14px] font-semibold text-white">{ex.controlOrProcess}</h3>
@@ -148,7 +148,7 @@ export const ScopeExclusionsRegister: React.FC<ScopeExclusionsRegisterProps> = (
             </div>
 
             <div className="flex items-center space-x-3 shrink-0">
-              <span className="inline-flex items-center space-x-1 text-[11px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 rounded">
+              <span className="inline-flex items-center space-x-1 text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 rounded">
                 <CheckCircle2 className="w-3 h-3" />
                 <span>Auditor Validated</span>
               </span>
@@ -174,7 +174,7 @@ export const ScopeExclusionsRegister: React.FC<ScopeExclusionsRegisterProps> = (
           >
             <div className="space-y-1.5 max-w-3xl">
               <div className="flex items-center space-x-2">
-                <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-slate-800 text-slate-400 border border-slate-700">
+                <span className="px-2 py-0.5 rounded text-xs font-bold bg-slate-800 text-slate-400 border border-slate-700">
                   Department Boundary Exclusion
                 </span>
                 <h3 className="text-[14px] font-semibold text-white">{dept.name}</h3>
@@ -186,7 +186,7 @@ export const ScopeExclusionsRegister: React.FC<ScopeExclusionsRegisterProps> = (
             </div>
 
             <div className="flex items-center space-x-3 shrink-0">
-              <span className="inline-flex items-center space-x-1 text-[11px] text-slate-400 bg-slate-800/80 border border-slate-700 px-2 py-0.5 rounded">
+              <span className="inline-flex items-center space-x-1 text-xs text-slate-400 bg-slate-800/80 border border-slate-700 px-2 py-0.5 rounded">
                 <span>Excluded from ISMS</span>
               </span>
             </div>

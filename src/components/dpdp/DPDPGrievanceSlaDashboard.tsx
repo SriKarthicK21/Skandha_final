@@ -373,12 +373,12 @@ export const DPDPGrievanceSlaDashboard: React.FC<DPDPGrievanceSlaDashboardProps>
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center gap-1">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center gap-1">
                 <Timer className="w-3 h-3" />
                 <span>Statutory SLA Command Deck</span>
               </span>
               <span className="text-xs text-slate-400">Sections 6(4), 6(6), 9 & 13 DPDP Act 2023</span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-slate-800 text-slate-300 border border-slate-700">
+              <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-slate-800 text-slate-300 border border-slate-700">
                 Live 1s Ticker Active
               </span>
             </div>
@@ -420,14 +420,14 @@ export const DPDPGrievanceSlaDashboard: React.FC<DPDPGrievanceSlaDashboardProps>
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         {/* Total Active */}
         <div className="p-3.5 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm">
-          <div className="flex items-center justify-between text-[11px] text-slate-400">
+          <div className="flex items-center justify-between text-xs text-slate-400">
             <span>Pending In Queue</span>
             <Layers className="w-3.5 h-3.5 text-slate-400" />
           </div>
           <div className="text-2xl font-bold font-mono text-white mt-1">
             {kpiSummary.totalActive}
           </div>
-          <div className="text-[10px] text-slate-500 mt-0.5">Aggregated active requests</div>
+          <div className="text-xs text-slate-500 mt-0.5">Aggregated active requests</div>
         </div>
 
         {/* Breached / Overdue */}
@@ -436,14 +436,14 @@ export const DPDPGrievanceSlaDashboard: React.FC<DPDPGrievanceSlaDashboardProps>
             ? 'bg-rose-950/40 border-rose-800 text-rose-300'
             : 'bg-slate-900 border-slate-800 text-slate-400'
         }`}>
-          <div className="flex items-center justify-between text-[11px]">
+          <div className="flex items-center justify-between text-xs">
             <span className="font-semibold text-rose-400">SLA Breached</span>
             <AlertOctagon className="w-3.5 h-3.5 text-rose-400 animate-pulse" />
           </div>
           <div className="text-2xl font-bold font-mono text-rose-400 mt-1">
             {kpiSummary.breachedCount}
           </div>
-          <div className="text-[10px] text-rose-300/80 mt-0.5">Statutory cap exceeded</div>
+          <div className="text-xs text-rose-300/80 mt-0.5">Statutory cap exceeded</div>
         </div>
 
         {/* Critical <24h */}
@@ -452,50 +452,50 @@ export const DPDPGrievanceSlaDashboard: React.FC<DPDPGrievanceSlaDashboardProps>
             ? 'bg-amber-950/30 border-amber-800'
             : 'bg-slate-900 border-slate-800'
         }`}>
-          <div className="flex items-center justify-between text-[11px] text-amber-400 font-semibold">
+          <div className="flex items-center justify-between text-xs text-amber-400 font-semibold">
             <span>Expiring &lt; 24h</span>
             <Clock className="w-3.5 h-3.5 text-amber-400" />
           </div>
           <div className="text-2xl font-bold font-mono text-amber-400 mt-1">
             {kpiSummary.critical24hCount}
           </div>
-          <div className="text-[10px] text-amber-300/80 mt-0.5">Imminent breach window</div>
+          <div className="text-xs text-amber-300/80 mt-0.5">Imminent breach window</div>
         </div>
 
         {/* Consent Withdrawals */}
         <div className="p-3.5 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm">
-          <div className="flex items-center justify-between text-[11px] text-sky-400 font-semibold">
+          <div className="flex items-center justify-between text-xs text-sky-400 font-semibold">
             <span>Sec 6(4) Withdrawals</span>
             <Zap className="w-3.5 h-3.5 text-sky-400" />
           </div>
           <div className="text-2xl font-bold font-mono text-sky-400 mt-1">
             {kpiSummary.consentWithdrawalCount}
           </div>
-          <div className="text-[10px] text-slate-500 mt-0.5">One-click cessation clock</div>
+          <div className="text-xs text-slate-500 mt-0.5">One-click cessation clock</div>
         </div>
 
         {/* Children VPC Disputes */}
         <div className="p-3.5 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm">
-          <div className="flex items-center justify-between text-[11px] text-purple-400 font-semibold">
+          <div className="flex items-center justify-between text-xs text-purple-400 font-semibold">
             <span>Sec 9 Children VPC</span>
             <Baby className="w-3.5 h-3.5 text-purple-400" />
           </div>
           <div className="text-2xl font-bold font-mono text-purple-400 mt-1">
             {kpiSummary.childrenDisputeCount}
           </div>
-          <div className="text-[10px] text-slate-500 mt-0.5">Expedited 7-day clock</div>
+          <div className="text-xs text-slate-500 mt-0.5">Expedited 7-day clock</div>
         </div>
 
         {/* DPBI Direct Escalation Risk */}
         <div className="p-3.5 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm">
-          <div className="flex items-center justify-between text-[11px] text-rose-300 font-semibold">
+          <div className="flex items-center justify-between text-xs text-rose-300 font-semibold">
             <span>DPBI Action Risk</span>
             <ShieldAlert className="w-3.5 h-3.5 text-rose-400" />
           </div>
           <div className="text-2xl font-bold font-mono text-rose-300 mt-1">
             {kpiSummary.dpbiAtRiskCount}
           </div>
-          <div className="text-[10px] text-slate-500 mt-0.5">Section 13(3) eligible</div>
+          <div className="text-xs text-slate-500 mt-0.5">Section 13(3) eligible</div>
         </div>
       </div>
 
@@ -587,7 +587,7 @@ export const DPDPGrievanceSlaDashboard: React.FC<DPDPGrievanceSlaDashboardProps>
 
           {/* Sorting Dropdown */}
           <div className="flex items-center space-x-2">
-            <span className="text-[11px] text-slate-400">Sort By:</span>
+            <span className="text-xs text-slate-400">Sort By:</span>
             <select
               value={sortBy}
               onChange={e => setSortBy(e.target.value as any)}
@@ -673,7 +673,7 @@ export const DPDPGrievanceSlaDashboard: React.FC<DPDPGrievanceSlaDashboardProps>
                       </span>
 
                       {/* Request Type Badge */}
-                      <span className="px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-slate-800 text-slate-300 border border-slate-700">
+                      <span className="px-2.5 py-0.5 rounded-md text-xs font-bold uppercase tracking-wider bg-slate-800 text-slate-300 border border-slate-700">
                         {item.sourceType === 'CONSENT_WITHDRAWAL' && '⚡ Consent Withdrawal'}
                         {item.sourceType === 'GRIEVANCE_COMPLAINT' && '🛡️ Grievance Redressal'}
                         {item.sourceType === 'CHILDREN_VPC_DISPUTE' && '👶 Minor VPC Dispute'}
@@ -682,7 +682,7 @@ export const DPDPGrievanceSlaDashboard: React.FC<DPDPGrievanceSlaDashboardProps>
                       </span>
 
                       {/* Priority Badge */}
-                      <span className={`px-2 py-0.5 rounded-md text-[10px] font-extrabold ${
+                      <span className={`px-2 py-0.5 rounded-md text-xs font-extrabold ${
                         item.priority === 'CRITICAL'
                           ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
                           : item.priority === 'HIGH'
@@ -693,12 +693,12 @@ export const DPDPGrievanceSlaDashboard: React.FC<DPDPGrievanceSlaDashboardProps>
                       </span>
 
                       {/* Statutory Clause */}
-                      <span className="text-[11px] font-mono text-amber-400/90 font-medium">
+                      <span className="text-xs font-mono text-amber-400/90 font-medium">
                         {item.statutoryClause}
                       </span>
 
                       {item.dpbiEscalationRisk && !isResolved && (
-                        <span className="px-2 py-0.5 rounded text-[9px] font-bold bg-rose-950 text-rose-300 border border-rose-800 flex items-center gap-1">
+                        <span className="px-2 py-0.5 rounded text-xs font-bold bg-rose-950 text-rose-300 border border-rose-800 flex items-center gap-1">
                           <AlertTriangle className="w-2.5 h-2.5 text-rose-400" />
                           <span>DPBI Escalation Risk</span>
                         </span>
@@ -720,7 +720,7 @@ export const DPDPGrievanceSlaDashboard: React.FC<DPDPGrievanceSlaDashboardProps>
                       )}
                       <span>{isResolved ? 'RESOLVED' : metrics.formattedCountdown}</span>
                     </span>
-                    <span className="text-[10px] text-slate-400 mt-1">
+                    <span className="text-xs text-slate-400 mt-1">
                       Statutory Cap: {item.totalSlaHours}h ({item.totalSlaHours >= 24 ? `${Math.round(item.totalSlaHours / 24)}d` : `${item.totalSlaHours}h`})
                     </span>
                   </div>
@@ -728,7 +728,7 @@ export const DPDPGrievanceSlaDashboard: React.FC<DPDPGrievanceSlaDashboardProps>
 
                 {/* VISUAL TIME-TO-EXPIRY COUNTDOWN BAR */}
                 <div className="py-3 space-y-1.5">
-                  <div className="flex items-center justify-between text-[11px]">
+                  <div className="flex items-center justify-between text-xs">
                     <div className="flex items-center space-x-1.5 text-slate-300">
                       <Timer className="w-3.5 h-3.5 text-amber-400" />
                       <span className="font-semibold text-slate-200">Statutory Window Elapsed:</span>
@@ -737,7 +737,7 @@ export const DPDPGrievanceSlaDashboard: React.FC<DPDPGrievanceSlaDashboardProps>
                       </span>
                     </div>
 
-                    <div className="text-[11px] font-mono text-slate-400">
+                    <div className="text-xs font-mono text-slate-400">
                       <span>Submitted: {new Date(item.submissionDate).toLocaleDateString()}</span>
                       <span className="mx-1.5">•</span>
                       <span>Deadline: {new Date(item.deadlineDate).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' })}</span>
@@ -754,7 +754,7 @@ export const DPDPGrievanceSlaDashboard: React.FC<DPDPGrievanceSlaDashboardProps>
                     />
                   </div>
 
-                  <div className="flex items-center justify-between text-[10px] text-slate-400 pt-0.5">
+                  <div className="flex items-center justify-between text-xs text-slate-400 pt-0.5">
                     <span className="text-slate-500">0% (Inflow)</span>
                     <span className={`font-semibold ${
                       metrics.isBreached ? 'text-rose-400' : metrics.urgencyBand === 'CRITICAL_24H' ? 'text-amber-400' : 'text-slate-400'
@@ -768,30 +768,30 @@ export const DPDPGrievanceSlaDashboard: React.FC<DPDPGrievanceSlaDashboardProps>
                 {/* Citizen Details & Description */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3 py-2 text-xs bg-slate-950/60 p-3 rounded-xl border border-slate-800/80">
                   <div className="space-y-1">
-                    <div className="text-[11px] text-slate-400 flex items-center gap-1">
+                    <div className="text-xs text-slate-400 flex items-center gap-1">
                       <User className="w-3 h-3 text-slate-400" />
                       <span>Data Principal:</span>
                     </div>
                     <div className="font-semibold text-white">{item.principalName}</div>
-                    <div className="text-[11px] text-slate-400">{item.principalEmail}</div>
-                    <div className="text-[10px] font-mono text-slate-500">{item.dataPrincipalId} • {item.jurisdictionState}</div>
+                    <div className="text-xs text-slate-400">{item.principalEmail}</div>
+                    <div className="text-xs font-mono text-slate-500">{item.dataPrincipalId} • {item.jurisdictionState}</div>
                   </div>
 
                   <div className="md:col-span-2 space-y-1">
-                    <div className="text-[11px] text-slate-400 flex items-center gap-1">
+                    <div className="text-xs text-slate-400 flex items-center gap-1">
                       <FileText className="w-3 h-3 text-slate-400" />
                       <span>Request Summary:</span>
                     </div>
-                    <p className="text-slate-300 leading-relaxed text-[11px]">
+                    <p className="text-slate-300 leading-relaxed text-xs">
                       {item.description}
                     </p>
                     {item.downstreamProcessorsAffected && item.downstreamProcessorsAffected.length > 0 && (
                       <div className="flex flex-wrap items-center gap-1 pt-1">
-                        <span className="text-[10px] text-slate-500">Downstream Stop:</span>
+                        <span className="text-xs text-slate-500">Downstream Stop:</span>
                         {item.downstreamProcessorsAffected.map(proc => (
                           <span
                             key={proc}
-                            className="px-1.5 py-0.5 rounded text-[9px] bg-slate-900 border border-slate-800 text-slate-300 font-mono"
+                            className="px-1.5 py-0.5 rounded text-xs bg-slate-900 border border-slate-800 text-slate-300 font-mono"
                           >
                             {proc}
                           </span>
@@ -804,17 +804,17 @@ export const DPDPGrievanceSlaDashboard: React.FC<DPDPGrievanceSlaDashboardProps>
                 {/* Resolution Note if resolved */}
                 {isResolved && item.resolutionSummary && (
                   <div className="mt-3 p-2.5 rounded-xl bg-emerald-950/20 border border-emerald-900/40 text-xs text-emerald-300 space-y-0.5">
-                    <div className="font-bold text-[11px] flex items-center gap-1">
+                    <div className="font-bold text-xs flex items-center gap-1">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                       <span>Statutory Redressal Recorded on {item.resolutionDate ? new Date(item.resolutionDate).toLocaleDateString() : 'Today'}</span>
                     </div>
-                    <p className="text-[11px] text-slate-300 pl-4">{item.resolutionSummary}</p>
+                    <p className="text-xs text-slate-300 pl-4">{item.resolutionSummary}</p>
                   </div>
                 )}
 
                 {/* Card Actions Footer */}
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-3 mt-3 border-t border-slate-800/80 text-xs">
-                  <div className="text-[11px] text-slate-400">
+                  <div className="text-xs text-slate-400">
                     Assigned Officer: <span className="text-slate-200 font-medium">{item.assignedOfficer}</span>
                   </div>
 
@@ -882,7 +882,7 @@ export const DPDPGrievanceSlaDashboard: React.FC<DPDPGrievanceSlaDashboardProps>
         <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs text-slate-300">
-              <thead className="bg-slate-950 text-[11px] uppercase tracking-wider text-slate-400 border-b border-slate-800">
+              <thead className="bg-slate-950 text-xs uppercase tracking-wider text-slate-400 border-b border-slate-800">
                 <tr>
                   <th className="py-3 px-4">Ticket / Type</th>
                   <th className="py-3 px-4">Citizen Principal</th>
@@ -901,19 +901,19 @@ export const DPDPGrievanceSlaDashboard: React.FC<DPDPGrievanceSlaDashboardProps>
                     <tr key={item.id} className="hover:bg-slate-800/40 transition-colors">
                       <td className="py-3 px-4">
                         <div className="font-mono font-bold text-white">{item.ticketId}</div>
-                        <div className="text-[10px] text-slate-400">
+                        <div className="text-xs text-slate-400">
                           {item.sourceType === 'CONSENT_WITHDRAWAL' ? '⚡ Consent Withdrawal' : '🛡️ Grievance Ticket'}
                         </div>
                       </td>
                       <td className="py-3 px-4">
                         <div className="font-semibold text-white">{item.principalName}</div>
-                        <div className="text-[10px] font-mono text-slate-500">{item.dataPrincipalId}</div>
+                        <div className="text-xs font-mono text-slate-500">{item.dataPrincipalId}</div>
                       </td>
-                      <td className="py-3 px-4 font-mono text-amber-400 text-[11px]">
+                      <td className="py-3 px-4 font-mono text-amber-400 text-xs">
                         {item.statutoryClause}
                       </td>
                       <td className="py-3 px-4">
-                        <span className={`px-2.5 py-1 rounded-md text-[11px] font-mono font-bold ${
+                        <span className={`px-2.5 py-1 rounded-md text-xs font-mono font-bold ${
                           isResolved
                             ? 'bg-slate-800 text-slate-400'
                             : metrics.isBreached
@@ -940,25 +940,25 @@ export const DPDPGrievanceSlaDashboard: React.FC<DPDPGrievanceSlaDashboardProps>
                             style={{ width: `${metrics.elapsedPercent}%` }}
                           />
                         </div>
-                        <div className="text-[10px] text-slate-400 pt-1 font-mono">
+                        <div className="text-xs text-slate-400 pt-1 font-mono">
                           {Math.round(metrics.elapsedPercent)}% of {item.totalSlaHours}h window
                         </div>
                       </td>
                       <td className="py-3 px-4">
                         <div className="flex items-center gap-1.5">
-                          <span className={`px-1.5 py-0.5 rounded text-[10px] font-extrabold ${
+                          <span className={`px-1.5 py-0.5 rounded text-xs font-extrabold ${
                             item.priority === 'CRITICAL' ? 'bg-rose-500/20 text-rose-300' : 'bg-slate-800 text-slate-300'
                           }`}>
                             {item.priority}
                           </span>
-                          <span className="text-[10px] text-slate-400">{item.status}</span>
+                          <span className="text-xs text-slate-400">{item.status}</span>
                         </div>
                       </td>
                       <td className="py-3 px-4 text-right space-x-1.5">
                         <button
                           type="button"
                           onClick={() => setSelectedTicket(item)}
-                          className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-semibold cursor-pointer"
+                          className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold cursor-pointer"
                         >
                           View
                         </button>
@@ -969,7 +969,7 @@ export const DPDPGrievanceSlaDashboard: React.FC<DPDPGrievanceSlaDashboardProps>
                               setTicketToResolve(item);
                               setShowResolveModal(true);
                             }}
-                            className="px-2 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold cursor-pointer"
+                            className="px-2 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer"
                           >
                             Resolve
                           </button>
@@ -1008,25 +1008,25 @@ export const DPDPGrievanceSlaDashboard: React.FC<DPDPGrievanceSlaDashboardProps>
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3 text-xs">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <span className="text-slate-500 block text-[10px]">Data Principal:</span>
+                  <span className="text-slate-500 block text-xs">Data Principal:</span>
                   <span className="text-white font-semibold">{selectedTicket.principalName}</span>
                 </div>
                 <div>
-                  <span className="text-slate-500 block text-[10px]">Principal Email & ID:</span>
+                  <span className="text-slate-500 block text-xs">Principal Email & ID:</span>
                   <span className="text-slate-300 font-mono">{selectedTicket.principalEmail} ({selectedTicket.dataPrincipalId})</span>
                 </div>
                 <div>
-                  <span className="text-slate-500 block text-[10px]">Statutory Deadline:</span>
+                  <span className="text-slate-500 block text-xs">Statutory Deadline:</span>
                   <span className="text-amber-400 font-mono">{new Date(selectedTicket.deadlineDate).toLocaleString()}</span>
                 </div>
                 <div>
-                  <span className="text-slate-500 block text-[10px]">Assigned Grievance Officer:</span>
+                  <span className="text-slate-500 block text-xs">Assigned Grievance Officer:</span>
                   <span className="text-slate-300">{selectedTicket.assignedOfficer}</span>
                 </div>
               </div>
 
               <div className="pt-2 border-t border-slate-800">
-                <span className="text-slate-500 block text-[10px] mb-1">Request Description & Grounds:</span>
+                <span className="text-slate-500 block text-xs mb-1">Request Description & Grounds:</span>
                 <p className="text-slate-200 text-xs leading-relaxed bg-slate-900 p-2.5 rounded-lg">
                   {selectedTicket.description}
                 </p>
@@ -1034,10 +1034,10 @@ export const DPDPGrievanceSlaDashboard: React.FC<DPDPGrievanceSlaDashboardProps>
 
               {selectedTicket.downstreamProcessorsAffected && (
                 <div className="pt-2 border-t border-slate-800">
-                  <span className="text-slate-500 block text-[10px] mb-1">Downstream Processing Nodes Requiring Cessation (Sec 6(6)):</span>
+                  <span className="text-slate-500 block text-xs mb-1">Downstream Processing Nodes Requiring Cessation (Sec 6(6)):</span>
                   <div className="flex flex-wrap gap-1.5">
                     {selectedTicket.downstreamProcessorsAffected.map(proc => (
-                      <span key={proc} className="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-300">
+                      <span key={proc} className="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-xs font-mono text-slate-300">
                         {proc}
                       </span>
                     ))}
@@ -1048,7 +1048,7 @@ export const DPDPGrievanceSlaDashboard: React.FC<DPDPGrievanceSlaDashboardProps>
 
             <div className="p-3 rounded-xl bg-amber-950/20 border border-amber-900/40 text-xs text-amber-300 flex items-start gap-2.5">
               <ShieldAlert className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-              <p className="text-[11px] text-slate-300 leading-relaxed">
+              <p className="text-xs text-slate-300 leading-relaxed">
                 Section 13(3) of the DPDP Act 2023 grants the Data Principal the non-derogable right to directly lodge a complaint with the Data Protection Board of India (DPBI) if no satisfactory resolution or cessation acknowledgement is tendered within the statutory time window.
               </p>
             </div>

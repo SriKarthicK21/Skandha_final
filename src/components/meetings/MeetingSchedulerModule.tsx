@@ -543,7 +543,7 @@ export const MeetingSchedulerModule: React.FC = () => {
           >
             <FileDown className="w-4 h-4 text-emerald-100" />
             <span>Export Meeting Report</span>
-            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/20 text-white font-bold">PDF</span>
+            <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-white/20 text-white font-bold">PDF</span>
           </button>
           <button
             onClick={() => setIsBookingModalOpen(true)}
@@ -570,7 +570,7 @@ export const MeetingSchedulerModule: React.FC = () => {
               <span className="text-2xl font-black text-white">{metrics.total}</span>
               <span className="text-xs text-sky-400 font-semibold">{metrics.scheduled} Upcoming</span>
             </div>
-            <div className="mt-2 flex items-center justify-between text-[11px] text-slate-400 border-t border-slate-800/80 pt-2">
+            <div className="mt-2 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800/80 pt-2">
               <span>Conducted / Completed:</span>
               <span className="font-bold text-emerald-400">{metrics.completed} Verified</span>
             </div>
@@ -588,7 +588,7 @@ export const MeetingSchedulerModule: React.FC = () => {
               <span className="text-2xl font-black text-white">{metrics.distinctClausesCount}</span>
               <span className="text-xs text-indigo-400 font-semibold">Standard Clauses</span>
             </div>
-            <div className="mt-2 flex items-center justify-between text-[11px] text-slate-400 border-t border-slate-800/80 pt-2">
+            <div className="mt-2 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800/80 pt-2">
               <span>Annex A Controls Tested:</span>
               <span className="font-bold text-indigo-300">14 Security Domains</span>
             </div>
@@ -606,9 +606,9 @@ export const MeetingSchedulerModule: React.FC = () => {
               <span className="text-2xl font-black text-emerald-400">{metrics.consentRate}%</span>
               <span className="text-xs text-emerald-400 font-semibold">Attestation Rate</span>
             </div>
-            <div className="mt-2 flex items-center justify-between text-[11px] text-slate-400 border-t border-slate-800/80 pt-2">
+            <div className="mt-2 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800/80 pt-2">
               <span>Cryptographic Signatures:</span>
-              <span className="font-mono text-white text-[10px]">SHA-256 Verified</span>
+              <span className="font-mono text-white text-xs">SHA-256 Verified</span>
             </div>
           </div>
 
@@ -626,7 +626,7 @@ export const MeetingSchedulerModule: React.FC = () => {
               </span>
               <span className="text-xs text-slate-400">BSI Stage 1 Readiness</span>
             </div>
-            <div className="mt-2 flex items-center justify-between text-[11px] text-slate-400 border-t border-slate-800/80 pt-2">
+            <div className="mt-2 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800/80 pt-2">
               <span>Audit Target:</span>
               <span className="font-bold text-sky-400 font-mono">Nov 2026</span>
             </div>
@@ -647,7 +647,7 @@ export const MeetingSchedulerModule: React.FC = () => {
               <Calendar className="w-3.5 h-3.5" />
               <span>Active Pipeline</span>
               <span
-                className={`text-[10px] font-mono px-1.5 py-0.2 rounded font-bold ${
+                className={`text-xs font-mono px-1.5 py-0.2 rounded font-bold ${
                   archiveTab === 'ACTIVE'
                     ? 'bg-sky-700 text-white'
                     : 'bg-slate-800 text-slate-400'
@@ -668,7 +668,7 @@ export const MeetingSchedulerModule: React.FC = () => {
               <Archive className="w-3.5 h-3.5 text-amber-200" />
               <span>Audit Archive Vault</span>
               <span
-                className={`text-[10px] font-mono px-1.5 py-0.2 rounded font-bold ${
+                className={`text-xs font-mono px-1.5 py-0.2 rounded font-bold ${
                   archiveTab === 'ARCHIVED'
                     ? 'bg-amber-700 text-white'
                     : 'bg-slate-800 text-amber-400/90'
@@ -689,7 +689,7 @@ export const MeetingSchedulerModule: React.FC = () => {
               <ListFilter className="w-3.5 h-3.5" />
               <span>All Sessions</span>
               <span
-                className={`text-[10px] font-mono px-1.5 py-0.2 rounded font-bold ${
+                className={`text-xs font-mono px-1.5 py-0.2 rounded font-bold ${
                   archiveTab === 'ALL'
                     ? 'bg-slate-600 text-white'
                     : 'bg-slate-800 text-slate-400'
@@ -864,7 +864,7 @@ export const MeetingSchedulerModule: React.FC = () => {
                 title="Live Real-Time AI Transcript & Identified Entities View"
               >
                 <Radio className="w-3.5 h-3.5 text-rose-500 animate-pulse" />
-                <span className="text-[11px] font-bold">Live</span>
+                <span className="text-xs font-bold">Live</span>
               </button>
             </div>
           </div>
@@ -927,7 +927,7 @@ export const MeetingSchedulerModule: React.FC = () => {
                             {m.meetingCode}
                           </span>
                           <span
-                            className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider ${
+                            className={`text-xs font-bold px-2 py-0.5 rounded uppercase tracking-wider ${
                               m.status === 'Completed & Mapped'
                                 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
                                 : m.status === 'In Progress'
@@ -940,7 +940,7 @@ export const MeetingSchedulerModule: React.FC = () => {
                             {m.status}
                           </span>
                           {m.isArchived && (
-                            <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center space-x-1">
+                            <span className="text-xs font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center space-x-1">
                               <Archive className="w-2.5 h-2.5" />
                               <span>ARCHIVED</span>
                             </span>
@@ -979,7 +979,7 @@ export const MeetingSchedulerModule: React.FC = () => {
                             setSelectedRoleForPrep(m.stakeholderRole);
                             setPrepContextStakeholder({ name: m.stakeholder.name, dept: m.department });
                           }}
-                          className={`text-[10px] font-bold px-2 py-0.5 rounded border transition hover:brightness-125 cursor-pointer flex items-center space-x-1 ${roleDef?.badge || 'bg-slate-800 text-slate-300'}`}
+                          className={`text-xs font-bold px-2 py-0.5 rounded border transition hover:brightness-125 cursor-pointer flex items-center space-x-1 ${roleDef?.badge || 'bg-slate-800 text-slate-300'}`}
                           title="Click to view Role Preparation Summary and required documentation for this role"
                         >
                           <span>{roleDef?.label || m.stakeholderRole}</span>
@@ -989,18 +989,18 @@ export const MeetingSchedulerModule: React.FC = () => {
 
                       <div className="flex items-center justify-between pt-1 border-t border-slate-900">
                         <span className="font-bold text-white">{m.stakeholder.name}</span>
-                        <span className="text-slate-400 font-mono text-[11px]">{m.stakeholder.email}</span>
+                        <span className="text-slate-400 font-mono text-xs">{m.stakeholder.email}</span>
                       </div>
                     </div>
 
                     {/* ISO Project & Clauses Mapping */}
                     <div className="space-y-1.5 text-xs">
-                      <div className="flex items-center justify-between text-[11px]">
+                      <div className="flex items-center justify-between text-xs">
                         <span className="text-slate-400 font-medium">Mapped Project:</span>
                         <span className="text-indigo-300 font-bold truncate max-w-[220px]">{m.projectName}</span>
                       </div>
 
-                      <div className="flex items-center justify-between text-[11px]">
+                      <div className="flex items-center justify-between text-xs">
                         <span className="text-slate-400 font-medium">Frameworks:</span>
                         <div className="flex flex-wrap gap-1 items-center">
                           {m.frameworks.map(fw => (
@@ -1010,7 +1010,7 @@ export const MeetingSchedulerModule: React.FC = () => {
                                 e.stopPropagation();
                                 setSelectedFrameworkForPreview(fw);
                               }}
-                              className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-950/70 hover:bg-indigo-900 text-indigo-300 border border-indigo-800 transition cursor-pointer flex items-center space-x-1"
+                              className="font-mono text-xs font-bold px-1.5 py-0.5 rounded bg-indigo-950/70 hover:bg-indigo-900 text-indigo-300 border border-indigo-800 transition cursor-pointer flex items-center space-x-1"
                               title={`Preview ${fw} Interview Scope & Focus Areas`}
                             >
                               <span>{fw.split(' ')[0]}</span>
@@ -1020,27 +1020,27 @@ export const MeetingSchedulerModule: React.FC = () => {
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between text-[11px]">
+                      <div className="flex items-center justify-between text-xs">
                         <span className="text-slate-400 font-medium">ISO Standard Clauses:</span>
                         <div className="flex flex-wrap gap-1">
                           {m.isoProjectMapping.mappedClauses.map(c => (
-                            <span key={c} className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-950 text-sky-300 border border-slate-800">
+                            <span key={c} className="font-mono text-xs font-bold px-1.5 py-0.5 rounded bg-slate-950 text-sky-300 border border-slate-800">
                               {c}
                             </span>
                           ))}
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between text-[11px]">
+                      <div className="flex items-center justify-between text-xs">
                         <span className="text-slate-400 font-medium">Annex A Controls:</span>
                         <div className="flex flex-wrap gap-1">
                           {m.isoProjectMapping.mappedAnnexAControls.slice(0, 3).map(c => (
-                            <span key={c} className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-950 text-emerald-300 border border-slate-800">
+                            <span key={c} className="font-mono text-xs font-bold px-1.5 py-0.5 rounded bg-slate-950 text-emerald-300 border border-slate-800">
                               {c}
                             </span>
                           ))}
                           {m.isoProjectMapping.mappedAnnexAControls.length > 3 && (
-                            <span className="text-[10px] text-slate-500 font-mono">
+                            <span className="text-xs text-slate-500 font-mono">
                               +{m.isoProjectMapping.mappedAnnexAControls.length - 3}
                             </span>
                           )}
@@ -1049,7 +1049,7 @@ export const MeetingSchedulerModule: React.FC = () => {
                     </div>
 
                     {/* Consents & Deliverable strip */}
-                    <div className="flex items-center justify-between text-[11px] pt-2 border-t border-slate-800">
+                    <div className="flex items-center justify-between text-xs pt-2 border-t border-slate-800">
                       <span className="text-emerald-400 font-medium flex items-center space-x-1">
                         <Lock className="w-3 h-3 text-emerald-400" />
                         <span>Clause 7.5 Consents Attested</span>
@@ -1062,15 +1062,15 @@ export const MeetingSchedulerModule: React.FC = () => {
 
                     {/* Archived Session Audit Strip */}
                     {m.isArchived && (
-                      <div className="p-2.5 rounded-xl bg-amber-950/40 border border-amber-700/50 text-[11px] text-amber-200/90 space-y-1">
+                      <div className="p-2.5 rounded-xl bg-amber-950/40 border border-amber-700/50 text-xs text-amber-200/90 space-y-1">
                         <div className="flex items-center justify-between">
                           <span className="font-bold flex items-center gap-1 text-amber-300">
                             <Archive className="w-3 h-3" />
                             <span>ISO 19011 Archived Working Paper</span>
                           </span>
-                          <span className="font-mono text-[10px] text-slate-400">By {m.archivedBy || 'Auditor'}</span>
+                          <span className="font-mono text-xs text-slate-400">By {m.archivedBy || 'Auditor'}</span>
                         </div>
-                        <div className="text-[10px] text-slate-300">
+                        <div className="text-xs text-slate-300">
                           Retention until <strong className="text-emerald-400 font-mono">{m.retentionExpiryDate || 'Default Policy'}</strong> • <em>{m.archiveReason || 'Audit cycle closed'}</em>
                         </div>
                       </div>
@@ -1158,7 +1158,7 @@ export const MeetingSchedulerModule: React.FC = () => {
           <div className="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden shadow-sm">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-950 text-slate-400 uppercase text-[10px] font-bold border-b border-slate-800 tracking-wider">
+                <thead className="bg-slate-950 text-slate-400 uppercase text-xs font-bold border-b border-slate-800 tracking-wider">
                   <tr>
                     <th className="px-4 py-3">Code & Status</th>
                     <th className="px-4 py-3">Date & Time</th>
@@ -1178,14 +1178,14 @@ export const MeetingSchedulerModule: React.FC = () => {
                           <div className="flex items-center space-x-1.5">
                             <span className="font-mono font-bold text-sky-400 text-xs">{m.meetingCode}</span>
                             {m.isArchived && (
-                              <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 inline-flex items-center gap-0.5">
+                              <span className="text-xs font-bold px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 inline-flex items-center gap-0.5">
                                 <Archive className="w-2.5 h-2.5" />
                                 <span>ARCHIVED</span>
                               </span>
                             )}
                           </div>
                           <span
-                            className={`text-[9px] font-bold px-1.5 py-0.5 rounded uppercase mt-0.5 inline-block ${
+                            className={`text-xs font-bold px-1.5 py-0.5 rounded uppercase mt-0.5 inline-block ${
                               m.status === 'Completed & Mapped'
                                 ? 'bg-emerald-500/20 text-emerald-300'
                                 : m.status === 'In Progress'
@@ -1199,7 +1199,7 @@ export const MeetingSchedulerModule: React.FC = () => {
 
                         <td className="px-4 py-3 text-slate-300">
                           <div className="font-bold text-white">{m.scheduledDate}</div>
-                          <div className="text-slate-400 text-[11px] font-mono">{m.scheduledTime} ({m.durationMinutes}m)</div>
+                          <div className="text-slate-400 text-xs font-mono">{m.scheduledTime} ({m.durationMinutes}m)</div>
                         </td>
 
                         <td className="px-4 py-3">
@@ -1209,7 +1209,7 @@ export const MeetingSchedulerModule: React.FC = () => {
                               setSelectedRoleForPrep(m.stakeholderRole);
                               setPrepContextStakeholder({ name: m.stakeholder.name, dept: m.department });
                             }}
-                            className="text-[11px] text-indigo-400 hover:text-indigo-300 hover:underline flex items-center space-x-1 cursor-pointer transition text-left"
+                            className="text-xs text-indigo-400 hover:text-indigo-300 hover:underline flex items-center space-x-1 cursor-pointer transition text-left"
                             title="Click to view Role Preparation Summary and required documentation"
                           >
                             <span>{roleDef?.label || m.stakeholderRole}</span>
@@ -1224,7 +1224,7 @@ export const MeetingSchedulerModule: React.FC = () => {
                         <td className="px-4 py-3">
                           <div className="font-bold text-white truncate max-w-[200px]">{m.projectName}</div>
                           <div className="flex items-center space-x-1.5 mt-0.5">
-                            <span className="text-[10px] text-slate-400">{m.isoProjectMapping.projectPhase}</span>
+                            <span className="text-xs text-slate-400">{m.isoProjectMapping.projectPhase}</span>
                             <div className="flex flex-wrap gap-1">
                               {m.frameworks.map(fw => (
                                 <button
@@ -1233,7 +1233,7 @@ export const MeetingSchedulerModule: React.FC = () => {
                                     e.stopPropagation();
                                     setSelectedFrameworkForPreview(fw);
                                   }}
-                                  className="text-[9px] font-mono font-bold px-1 py-0.2 rounded bg-indigo-950 text-indigo-300 border border-indigo-800 hover:bg-indigo-900 cursor-pointer"
+                                  className="text-xs font-mono font-bold px-1 py-0.2 rounded bg-indigo-950 text-indigo-300 border border-indigo-800 hover:bg-indigo-900 cursor-pointer"
                                   title={`Preview ${fw}`}
                                 >
                                   {fw.split(' ')[0]}
@@ -1246,7 +1246,7 @@ export const MeetingSchedulerModule: React.FC = () => {
                         <td className="px-4 py-3">
                           <div className="flex flex-wrap gap-1 max-w-[200px]">
                             {m.isoProjectMapping.mappedAnnexAControls.slice(0, 2).map(c => (
-                              <span key={c} className="font-mono text-[9px] font-bold px-1 py-0.5 rounded bg-slate-950 text-emerald-300 border border-slate-800">
+                              <span key={c} className="font-mono text-xs font-bold px-1 py-0.5 rounded bg-slate-950 text-emerald-300 border border-slate-800">
                                 {c}
                               </span>
                             ))}
@@ -1343,9 +1343,9 @@ export const MeetingSchedulerModule: React.FC = () => {
                     </div>
 
                     <div className="text-right shrink-0">
-                      <div className="text-[11px] font-bold text-indigo-300">{project.currentPhase}</div>
-                      <div className="text-[10px] text-slate-400">Target Audit: {project.targetAuditDate}</div>
-                      <div className="text-[10px] text-emerald-400">{sessions.length} Interviews Linked</div>
+                      <div className="text-xs font-bold text-indigo-300">{project.currentPhase}</div>
+                      <div className="text-xs text-slate-400">Target Audit: {project.targetAuditDate}</div>
+                      <div className="text-xs text-emerald-400">{sessions.length} Interviews Linked</div>
                     </div>
                   </div>
 
@@ -1363,16 +1363,16 @@ export const MeetingSchedulerModule: React.FC = () => {
                           onClick={() => setSelectedMeetingForDetail(s)}
                         >
                           <div className="flex items-center justify-between">
-                            <span className="font-mono font-bold text-sky-400 text-[11px]">{s.meetingCode}</span>
-                            <span className="text-[10px] text-slate-400">{s.scheduledDate}</span>
+                            <span className="font-mono font-bold text-sky-400 text-xs">{s.meetingCode}</span>
+                            <span className="text-xs text-slate-400">{s.scheduledDate}</span>
                           </div>
 
                           <div className="font-bold text-white text-xs truncate">{s.title}</div>
-                          <div className="text-slate-400 text-[11px]">
+                          <div className="text-slate-400 text-xs">
                             {s.stakeholder.name} ({s.department})
                           </div>
 
-                          <div className="pt-1.5 border-t border-slate-900 flex items-center justify-between text-[10px]">
+                          <div className="pt-1.5 border-t border-slate-900 flex items-center justify-between text-xs">
                             <span className="font-mono text-emerald-400 font-semibold">
                               {s.isoProjectMapping.mappedClauses[0]}
                             </span>
@@ -1423,7 +1423,7 @@ export const MeetingSchedulerModule: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                 {/* Framework Selector */}
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold text-slate-300 flex items-center space-x-1.5">
+                  <label className="text-xs font-bold text-slate-300 flex items-center space-x-1.5">
                     <ShieldCheck className="w-3.5 h-3.5 text-sky-400" />
                     <span>Regulatory / ISO Framework</span>
                   </label>
@@ -1442,7 +1442,7 @@ export const MeetingSchedulerModule: React.FC = () => {
 
                 {/* Department Selector */}
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold text-slate-300 flex items-center space-x-1.5">
+                  <label className="text-xs font-bold text-slate-300 flex items-center space-x-1.5">
                     <Building className="w-3.5 h-3.5 text-indigo-400" />
                     <span>Audited Department / Scope</span>
                   </label>
@@ -1470,7 +1470,7 @@ export const MeetingSchedulerModule: React.FC = () => {
 
                 {/* Session Duration Selector */}
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold text-slate-300 flex items-center space-x-1.5">
+                  <label className="text-xs font-bold text-slate-300 flex items-center space-x-1.5">
                     <Clock className="w-3.5 h-3.5 text-emerald-400" />
                     <span>Session Duration</span>
                   </label>
@@ -1516,7 +1516,7 @@ export const MeetingSchedulerModule: React.FC = () => {
                 <div>
                   <h3 className="text-xs font-bold uppercase tracking-wider text-slate-200 flex items-center gap-2">
                     <span>Live AI Interview & Transcription Studio</span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-rose-950 text-rose-300 border border-rose-800/60 font-bold">
+                    <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-rose-950 text-rose-300 border border-rose-800/60 font-bold">
                       REAL-TIME NER ACTIVE
                     </span>
                   </h3>

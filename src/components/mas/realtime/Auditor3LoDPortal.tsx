@@ -444,11 +444,11 @@ export const Auditor3LoDPortal: React.FC = () => {
                 <ShieldCheck className="w-3.5 h-3.5 text-indigo-400" />
                 INDEPENDENT 3LOD AUDITOR PORTAL
               </span>
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 flex items-center gap-1">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 flex items-center gap-1">
                 <Fingerprint className="w-3 h-3 text-cyan-400" />
                 IMMUTABLE EVIDENCE MANIFEST ACTIVE
               </span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+              <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
                 Read-Only Non-Repudiable Scoped View
               </span>
             </div>
@@ -508,11 +508,11 @@ export const Auditor3LoDPortal: React.FC = () => {
             <Hash className="w-4 h-4 text-indigo-300" />
             <span>1. Immutable Evidence Manifest (SHA-256)</span>
             {tamperedCount > 0 ? (
-              <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-rose-500/30 text-rose-300 border border-rose-500/50">
+              <span className="px-1.5 py-0.2 rounded text-xs font-mono bg-rose-500/30 text-rose-300 border border-rose-500/50">
                 {tamperedCount} Tampered
               </span>
             ) : (
-              <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+              <span className="px-1.5 py-0.2 rounded text-xs font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
                 100% Match
               </span>
             )}
@@ -573,7 +573,7 @@ export const Auditor3LoDPortal: React.FC = () => {
       {/* 4 Inspection Integrity Metric Blocks */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-md space-y-1.5">
-          <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">
+          <span className="text-xs uppercase font-bold text-slate-400 block tracking-wider">
             Manifest Integrity State
           </span>
           <div className="flex items-baseline gap-2">
@@ -588,7 +588,7 @@ export const Auditor3LoDPortal: React.FC = () => {
               {tamperedCount === 0 ? 'verified match' : 'integrity alert'}
             </span>
           </div>
-          <span className="text-[10.5px] text-slate-400 block">
+          <span className="text-xs text-slate-400 block">
             {tamperedCount === 0
               ? 'Zero hash drift against known baseline'
               : `⚠️ ${tamperedCount} artifact(s) failed hash verification`}
@@ -596,7 +596,7 @@ export const Auditor3LoDPortal: React.FC = () => {
         </div>
 
         <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-md space-y-1.5">
-          <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">
+          <span className="text-xs uppercase font-bold text-slate-400 block tracking-wider">
             Cumulative Merkle Root
           </span>
           <div className="flex items-center gap-1.5 pt-1">
@@ -605,26 +605,26 @@ export const Auditor3LoDPortal: React.FC = () => {
               {merkleRootHash.substring(0, 18)}...
             </span>
           </div>
-          <span className="text-[10.5px] text-slate-400 block">
+          <span className="text-xs text-slate-400 block">
             Unified tree hash over {evidenceItems.length} documents
           </span>
         </div>
 
         <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-md space-y-1.5">
-          <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">
+          <span className="text-xs uppercase font-bold text-slate-400 block tracking-wider">
             Dual-Custody Consensus
           </span>
           <div className="flex items-baseline gap-2">
             <span className="text-3xl font-bold font-mono text-emerald-400">100%</span>
             <span className="text-xs text-slate-400">co-signed</span>
           </div>
-          <span className="text-[10.5px] text-slate-400 block">
+          <span className="text-xs text-slate-400 block">
             1st Line Engineering &amp; 2nd Line CISO
           </span>
         </div>
 
         <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-md space-y-1.5">
-          <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">
+          <span className="text-xs uppercase font-bold text-slate-400 block tracking-wider">
             Auditor Sampling Confirmed
           </span>
           <div className="flex items-baseline gap-2">
@@ -633,7 +633,7 @@ export const Auditor3LoDPortal: React.FC = () => {
             </span>
             <span className="text-xs text-slate-400">items</span>
           </div>
-          <span className="text-[10.5px] text-slate-400 block">
+          <span className="text-xs text-slate-400 block">
             Sampled across all 15 MAS TRM domains
           </span>
         </div>
@@ -653,7 +653,7 @@ export const Auditor3LoDPortal: React.FC = () => {
                   <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
                     Active Pack Merkle Root Notarization Hash
                   </span>
-                  <span className="px-2 py-0.2 rounded text-[10px] font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                  <span className="px-2 py-0.2 rounded text-xs font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                     RFC 3161 TIMESTAMPED
                   </span>
                 </div>
@@ -768,11 +768,11 @@ export const Auditor3LoDPortal: React.FC = () => {
               <div className="space-y-1">
                 <div className="text-xs font-bold text-rose-300 flex items-center gap-2">
                   <span>CRYPTO INTEGRITY BREACH: {tamperedCount} DOCUMENT(S) HAVE DIVERGED FROM BASELINE HASH</span>
-                  <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                  <span className="px-1.5 py-0.2 rounded text-xs font-mono bg-rose-500/20 text-rose-300 border border-rose-500/30">
                     MAS NOTICE 655 §5 ALERT
                   </span>
                 </div>
-                <p className="text-[11px] text-rose-200/90 leading-relaxed">
+                <p className="text-xs text-rose-200/90 leading-relaxed">
                   The live cryptographic SHA-256 digest does not match the notarized dual-custody baseline.
                   The document has been modified after 1st and 2nd line sign-off. External Big 4 auditors should flag this as an exception.
                 </p>
@@ -800,7 +800,7 @@ export const Auditor3LoDPortal: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-800 bg-slate-950/80 text-[10.5px] uppercase font-semibold tracking-wider text-slate-400">
+                  <tr className="border-b border-slate-800 bg-slate-950/80 text-xs uppercase font-semibold tracking-wider text-slate-400">
                     <th className="py-3 px-4">Artifact ID &amp; File</th>
                     <th className="py-3 px-4">Requirement &amp; Domain</th>
                     <th className="py-3 px-4">Known Baseline SHA-256 Hash</th>
@@ -827,7 +827,7 @@ export const Auditor3LoDPortal: React.FC = () => {
                             </span>
                             <span className="font-bold text-white line-clamp-1">{item.title}</span>
                           </div>
-                          <div className="flex items-center gap-1.5 text-[11px] text-slate-400 font-mono">
+                          <div className="flex items-center gap-1.5 text-xs text-slate-400 font-mono">
                             <FileText className="w-3 h-3 text-slate-500" />
                             <span className="text-slate-300">{item.fileName}</span>
                             <span className="text-slate-600">•</span>
@@ -839,17 +839,17 @@ export const Auditor3LoDPortal: React.FC = () => {
                       {/* Requirement & Domain */}
                       <td className="py-3.5 px-4">
                         <div className="space-y-0.5">
-                          <span className="font-mono text-[11px] font-bold text-sky-400 bg-slate-950 px-1.5 py-0.5 rounded border border-slate-800">
+                          <span className="font-mono text-xs font-bold text-sky-400 bg-slate-950 px-1.5 py-0.5 rounded border border-slate-800">
                             {item.requirementCode}
                           </span>
-                          <p className="text-[11px] text-slate-400 mt-1">{item.domainName}</p>
+                          <p className="text-xs text-slate-400 mt-1">{item.domainName}</p>
                         </div>
                       </td>
 
                       {/* Known Baseline Hash */}
                       <td className="py-3.5 px-4">
                         <div className="space-y-1">
-                          <div className="flex items-center gap-1.5 font-mono text-[11px] text-slate-300 max-w-xs">
+                          <div className="flex items-center gap-1.5 font-mono text-xs text-slate-300 max-w-xs">
                             <button
                               type="button"
                               onClick={() => handleCopyHash(item.artifactHash)}
@@ -866,7 +866,7 @@ export const Auditor3LoDPortal: React.FC = () => {
                               {item.artifactHash}
                             </span>
                           </div>
-                          <span className="text-[10px] text-slate-500 block">
+                          <span className="text-xs text-slate-500 block">
                             Notarized: {item.cryptographicTimestamp}
                           </span>
                         </div>
@@ -875,7 +875,7 @@ export const Auditor3LoDPortal: React.FC = () => {
                       {/* Live Calculated Hash */}
                       <td className="py-3.5 px-4">
                         <div className="space-y-1">
-                          <div className="flex items-center gap-1.5 font-mono text-[11px] max-w-xs">
+                          <div className="flex items-center gap-1.5 font-mono text-xs max-w-xs">
                             <button
                               type="button"
                               onClick={() => handleCopyHash(item.currentCalculatedHash)}
@@ -899,7 +899,7 @@ export const Auditor3LoDPortal: React.FC = () => {
                               {item.currentCalculatedHash}
                             </span>
                           </div>
-                          <span className="text-[10px] text-slate-500 block">
+                          <span className="text-xs text-slate-500 block">
                             Key ID: {item.notaryKeyId}
                           </span>
                         </div>
@@ -908,12 +908,12 @@ export const Auditor3LoDPortal: React.FC = () => {
                       {/* Integrity Status */}
                       <td className="py-3.5 px-4 text-center">
                         {item.integrityStatus === 'VERIFIED_MATCH' ? (
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-sm">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-sm">
                             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                             <span>MATCH: 100% IDENTICAL</span>
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/50 animate-pulse">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/50 animate-pulse">
                             <AlertTriangle className="w-3.5 h-3.5 text-rose-400" />
                             <span>TAMPER DETECTED</span>
                           </span>
@@ -923,11 +923,11 @@ export const Auditor3LoDPortal: React.FC = () => {
                       {/* Dual Custody */}
                       <td className="py-3.5 px-4 text-center">
                         <div className="space-y-0.5">
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                             <CheckCircle2 className="w-3 h-3 text-emerald-400" />
                             <span>1st &amp; 2nd Line Signed</span>
                           </span>
-                          <span className="text-[9.5px] text-slate-500 block truncate max-w-[130px]" title={item.secondLineSigner}>
+                          <span className="text-xs text-slate-500 block truncate max-w-[130px]" title={item.secondLineSigner}>
                             {item.secondLineSigner}
                           </span>
                         </div>
@@ -1003,7 +1003,7 @@ export const Auditor3LoDPortal: React.FC = () => {
                     setVerifierMatchResult(null);
                     setCalculatedCustomHash('');
                   }}
-                  className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer text-[11px] font-mono"
+                  className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer text-xs font-mono"
                 >
                   {item.requirementCode} ({item.fileName.substring(0, 15)}...)
                 </button>
@@ -1017,7 +1017,7 @@ export const Auditor3LoDPortal: React.FC = () => {
                   <FileText className="w-3.5 h-3.5 text-indigo-400" />
                   <span>Document Stream / Payload:</span>
                 </label>
-                <span className="text-slate-500 font-mono text-[11px]">
+                <span className="text-slate-500 font-mono text-xs">
                   {customFileText.length} characters ({customFileText.length * 8} bytes)
                 </span>
               </div>
@@ -1085,13 +1085,13 @@ export const Auditor3LoDPortal: React.FC = () => {
                 <div className="space-y-1 flex-1">
                   <div className="text-xs font-bold flex items-center gap-2">
                     <span>{verifierMatchResult.matched ? 'AUTHENTIC EVIDENCE VERIFIED' : 'UNMATCHED INTEGRITY ALERT'}</span>
-                    <span className="px-2 py-0.2 rounded text-[10px] font-mono bg-slate-900 border border-current">
+                    <span className="px-2 py-0.2 rounded text-xs font-mono bg-slate-900 border border-current">
                       {verifierMatchResult.matched ? 'BASELINE MATCH CONFIRMED' : 'NON-BASELINED PAYLOAD'}
                     </span>
                   </div>
-                  <p className="text-[11.5px] opacity-90 leading-relaxed">{verifierMatchResult.message}</p>
+                  <p className="text-xs opacity-90 leading-relaxed">{verifierMatchResult.message}</p>
                   {verifierMatchResult.matchedItem && (
-                    <div className="text-[11px] pt-1 border-t border-emerald-500/30 font-mono text-emerald-300 flex items-center gap-3 flex-wrap">
+                    <div className="text-xs pt-1 border-t border-emerald-500/30 font-mono text-emerald-300 flex items-center gap-3 flex-wrap">
                       <span>Requirement: {verifierMatchResult.matchedItem.requirementCode}</span>
                       <span>•</span>
                       <span>Notary Key: {verifierMatchResult.matchedItem.notaryKeyId}</span>
@@ -1138,7 +1138,7 @@ export const Auditor3LoDPortal: React.FC = () => {
                       </span>
                       <span className="text-xs font-bold text-white">{item.title}</span>
                     </div>
-                    <span className="text-[11px] font-mono text-slate-500">
+                    <span className="text-xs font-mono text-slate-500">
                       Notarized: {item.cryptographicTimestamp}
                     </span>
                   </div>
@@ -1146,13 +1146,13 @@ export const Auditor3LoDPortal: React.FC = () => {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
                     <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
                       <div className="space-y-0.5">
-                        <span className="text-[10px] text-slate-500 uppercase tracking-wider block font-bold">
+                        <span className="text-xs text-slate-500 uppercase tracking-wider block font-bold">
                           1st Line Sign-Off (IT / Engineering)
                         </span>
                         <span className="text-xs font-bold text-slate-200">{item.firstLineSigner}</span>
-                        <span className="text-[10px] text-slate-500 block">Uploaded by {item.uploadedBy}</span>
+                        <span className="text-xs text-slate-500 block">Uploaded by {item.uploadedBy}</span>
                       </div>
-                      <span className="px-2 py-1 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center gap-1">
+                      <span className="px-2 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center gap-1">
                         <Check className="w-3 h-3" />
                         <span>Certified</span>
                       </span>
@@ -1160,13 +1160,13 @@ export const Auditor3LoDPortal: React.FC = () => {
 
                     <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
                       <div className="space-y-0.5">
-                        <span className="text-[10px] text-slate-500 uppercase tracking-wider block font-bold">
+                        <span className="text-xs text-slate-500 uppercase tracking-wider block font-bold">
                           2nd Line Sign-Off (Risk / CISO)
                         </span>
                         <span className="text-xs font-bold text-slate-200">{item.secondLineSigner}</span>
-                        <span className="text-[10px] text-slate-500 block">Notary Key: {item.notaryKeyId}</span>
+                        <span className="text-xs text-slate-500 block">Notary Key: {item.notaryKeyId}</span>
                       </div>
-                      <span className="px-2 py-1 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center gap-1">
+                      <span className="px-2 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center gap-1">
                         <Check className="w-3 h-3" />
                         <span>Approved</span>
                       </span>
@@ -1204,7 +1204,7 @@ export const Auditor3LoDPortal: React.FC = () => {
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs font-bold text-indigo-400">{selectedInspectItem.id}</span>
                   <span
-                    className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold ${
+                    className={`px-2 py-0.5 rounded text-xs font-mono font-bold ${
                       selectedInspectItem.integrityStatus === 'VERIFIED_MATCH'
                         ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
                         : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
@@ -1214,15 +1214,15 @@ export const Auditor3LoDPortal: React.FC = () => {
                   </span>
                 </div>
                 <h5 className="font-bold text-white text-sm">{selectedInspectItem.title}</h5>
-                <p className="text-slate-400 text-[11px]">
+                <p className="text-slate-400 text-xs">
                   File: <strong className="text-slate-300 font-mono">{selectedInspectItem.fileName}</strong> (
                   {(selectedInspectItem.fileSizeBytes / 1024).toFixed(1)} KB)
                 </p>
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-slate-400 font-semibold block text-[11px]">Known Baseline SHA-256 Hash:</label>
-                <div className="p-2.5 rounded-lg bg-slate-950 font-mono text-[11px] text-slate-300 border border-slate-800 break-all select-all flex items-center justify-between">
+                <label className="text-slate-400 font-semibold block text-xs">Known Baseline SHA-256 Hash:</label>
+                <div className="p-2.5 rounded-lg bg-slate-950 font-mono text-xs text-slate-300 border border-slate-800 break-all select-all flex items-center justify-between">
                   <span>{selectedInspectItem.artifactHash}</span>
                   <button
                     type="button"
@@ -1235,9 +1235,9 @@ export const Auditor3LoDPortal: React.FC = () => {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-slate-400 font-semibold block text-[11px]">Live Recalculated Hash:</label>
+                <label className="text-slate-400 font-semibold block text-xs">Live Recalculated Hash:</label>
                 <div
-                  className={`p-2.5 rounded-lg bg-slate-950 font-mono text-[11px] border break-all select-all flex items-center justify-between ${
+                  className={`p-2.5 rounded-lg bg-slate-950 font-mono text-xs border break-all select-all flex items-center justify-between ${
                     selectedInspectItem.integrityStatus === 'VERIFIED_MATCH'
                       ? 'text-cyan-300 border-slate-800'
                       : 'text-rose-400 border-rose-500/40 font-bold'
@@ -1254,7 +1254,7 @@ export const Auditor3LoDPortal: React.FC = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 pt-1 text-[11px]">
+              <div className="grid grid-cols-2 gap-3 pt-1 text-xs">
                 <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-800">
                   <span className="text-slate-500 block">Notarized Timestamp:</span>
                   <span className="font-mono text-slate-200 font-semibold">{selectedInspectItem.cryptographicTimestamp}</span>
@@ -1266,8 +1266,8 @@ export const Auditor3LoDPortal: React.FC = () => {
               </div>
 
               <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 space-y-1">
-                <span className="text-slate-500 text-[10px] uppercase font-bold block">Document Content Excerpt:</span>
-                <p className="font-mono text-slate-300 text-[11px] leading-relaxed">
+                <span className="text-slate-500 text-xs uppercase font-bold block">Document Content Excerpt:</span>
+                <p className="font-mono text-slate-300 text-xs leading-relaxed">
                   {selectedInspectItem.sampleContent}
                 </p>
               </div>
@@ -1372,7 +1372,7 @@ export const Auditor3LoDPortal: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-3 pt-1">
                 <div className="space-y-1">
-                  <label className="text-slate-400 text-[11px]">1st Line Signer:</label>
+                  <label className="text-slate-400 text-xs">1st Line Signer:</label>
                   <input
                     type="text"
                     value={newDoc1stLine}
@@ -1381,7 +1381,7 @@ export const Auditor3LoDPortal: React.FC = () => {
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-slate-400 text-[11px]">2nd Line CISO Signer:</label>
+                  <label className="text-slate-400 text-xs">2nd Line CISO Signer:</label>
                   <input
                     type="text"
                     value={newDoc2ndLine}

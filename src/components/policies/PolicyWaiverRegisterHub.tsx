@@ -172,7 +172,7 @@ export const PolicyWaiverRegisterHub: React.FC = () => {
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-rose-800 px-2 py-0.5 rounded bg-rose-50 border border-rose-200">
+                <span className="text-xs font-bold uppercase tracking-wider text-rose-800 px-2 py-0.5 rounded bg-rose-50 border border-rose-200">
                   Pillar 6: Exception Management &amp; Policy Waivers
                 </span>
                 <span className="text-xs text-slate-500">ISO 27001 Clause 6.1.3 &amp; 8.1</span>
@@ -201,29 +201,29 @@ export const PolicyWaiverRegisterHub: React.FC = () => {
         {/* Quick Metric Bar */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
           <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-            <div className="text-[11px] text-slate-500 font-medium">Active Policy Waivers</div>
+            <div className="text-xs text-slate-500 font-medium">Active Policy Waivers</div>
             <div className="text-lg font-bold text-slate-900 mt-0.5">
               {waivers.filter(w => w.status === 'ACTIVE').length} Active
             </div>
-            <div className="text-[10px] text-emerald-600 font-semibold mt-0.5">Time-bound &amp; approved</div>
+            <div className="text-xs text-emerald-600 font-semibold mt-0.5">Time-bound &amp; approved</div>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-            <div className="text-[11px] text-slate-500 font-medium">Auditor Compliance Status</div>
+            <div className="text-xs text-slate-500 font-medium">Auditor Compliance Status</div>
             <div className="text-lg font-bold text-emerald-600 mt-0.5">100% Controlled</div>
-            <div className="text-[10px] text-slate-500 mt-0.5">Zero unmanaged bypasses</div>
+            <div className="text-xs text-slate-500 mt-0.5">Zero unmanaged bypasses</div>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-            <div className="text-[11px] text-slate-500 font-medium">Compensating Controls</div>
+            <div className="text-xs text-slate-500 font-medium">Compensating Controls</div>
             <div className="text-lg font-bold text-indigo-600 mt-0.5">8 Active Controls</div>
-            <div className="text-[10px] text-indigo-700 font-semibold mt-0.5">Bastions, IP Whitelists &amp; DPAs</div>
+            <div className="text-xs text-indigo-700 font-semibold mt-0.5">Bastions, IP Whitelists &amp; DPAs</div>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-            <div className="text-[11px] text-slate-500 font-medium">Expiring within 30 Days</div>
+            <div className="text-xs text-slate-500 font-medium">Expiring within 30 Days</div>
             <div className="text-lg font-bold text-amber-600 mt-0.5">0 Urgent</div>
-            <div className="text-[10px] text-slate-500 mt-0.5">Auto-renewal triggers set</div>
+            <div className="text-xs text-slate-500 mt-0.5">Auto-renewal triggers set</div>
           </div>
         </div>
       </div>
@@ -276,7 +276,7 @@ export const PolicyWaiverRegisterHub: React.FC = () => {
                       {w.waiverCode}
                     </span>
                     <h4 className="text-sm font-bold text-slate-900">{w.systemOrAsset}</h4>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800">
+                    <span className="text-xs px-2 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800">
                       {w.status}
                     </span>
                   </div>
@@ -296,7 +296,7 @@ export const PolicyWaiverRegisterHub: React.FC = () => {
                       <Clock className="w-3.5 h-3.5 text-amber-600" />
                       <span>{daysRemaining > 0 ? `${daysRemaining} Days Left` : 'Expired'}</span>
                     </div>
-                    <div className="text-[10px] text-slate-500">Expires: {w.expirationDate}</div>
+                    <div className="text-xs text-slate-500">Expires: {w.expirationDate}</div>
                   </div>
                 </div>
               </div>
@@ -305,14 +305,14 @@ export const PolicyWaiverRegisterHub: React.FC = () => {
               <div className="grid grid-cols-1 md:grid-cols-12 gap-4 text-xs">
                 <div className="md:col-span-7 space-y-3">
                   <div>
-                    <span className="text-[11px] font-bold text-slate-700 block mb-1">Business Justification:</span>
+                    <span className="text-xs font-bold text-slate-700 block mb-1">Business Justification:</span>
                     <p className="text-slate-600 leading-relaxed bg-slate-50 p-2.5 rounded-lg border border-slate-200">
                       {w.businessJustification}
                     </p>
                   </div>
 
                   <div>
-                    <span className="text-[11px] font-bold text-slate-700 block mb-1">
+                    <span className="text-xs font-bold text-slate-700 block mb-1">
                       Enforced Compensating Controls:
                     </span>
                     <ul className="space-y-1">
@@ -328,8 +328,8 @@ export const PolicyWaiverRegisterHub: React.FC = () => {
 
                 <div className="md:col-span-5 space-y-3">
                   <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-                    <span className="text-[11px] font-bold text-slate-700 block">Risk Evaluation</span>
-                    <div className="grid grid-cols-2 gap-2 text-[11px]">
+                    <span className="text-xs font-bold text-slate-700 block">Risk Evaluation</span>
+                    <div className="grid grid-cols-2 gap-2 text-xs">
                       <div>
                         <span className="text-slate-500">Inherent Risk:</span>
                         <span className="font-bold text-rose-600 ml-1">{w.riskAssessment.inherentRisk}</span>
@@ -342,12 +342,12 @@ export const PolicyWaiverRegisterHub: React.FC = () => {
                   </div>
 
                   {w.status === 'PENDING_APPROVAL' ? (
-                    <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-950 space-y-2">
+                    <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 space-y-2">
                       <div className="font-bold flex items-center space-x-1 text-amber-800">
                         <Clock className="w-3.5 h-3.5" />
                         <span>Pending Independent Review</span>
                       </div>
-                      <div className="text-amber-800 text-[10px]">
+                      <div className="text-amber-800 text-xs">
                         Requires independent CISO or Compliance Lead sign-off (Four-Eyes segregation).
                       </div>
                       <button
@@ -359,14 +359,14 @@ export const PolicyWaiverRegisterHub: React.FC = () => {
                       </button>
                     </div>
                   ) : (
-                    <div className="p-3 rounded-xl bg-indigo-50/60 border border-indigo-200 text-[11px] text-indigo-950 space-y-1">
+                    <div className="p-3 rounded-xl bg-indigo-50/60 border border-indigo-200 text-xs text-indigo-950 space-y-1">
                       <div className="font-bold flex items-center space-x-1 text-indigo-800">
                         <UserCheck className="w-3.5 h-3.5" />
                         <span>Executive Sign-Off Recorded</span>
                       </div>
                       <div>Approved by: <strong>{w.approverName || 'Authorized Officer'}</strong> ({w.approverRole || 'CISO'})</div>
                       <div>Approved Date: <strong>{w.approvedDate || '—'}</strong></div>
-                      <div className="pt-1 text-[10px] text-indigo-700 italic border-t border-indigo-200">
+                      <div className="pt-1 text-xs text-indigo-700 italic border-t border-indigo-200">
                         {w.auditorNotes}
                       </div>
                     </div>

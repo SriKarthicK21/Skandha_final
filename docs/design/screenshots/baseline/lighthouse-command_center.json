@@ -1,0 +1,14 @@
+{
+ "command_center": {
+  "perf": 31,
+  "a11y": 84,
+  "bp": 0,
+  "FCP": "1.4 s",
+  "LCP": "32.0 s",
+  "TBT": "17,820 ms",
+  "CLS": "0.05",
+  "TTI": "32.0 s",
+  "unusedJS": "Est savings of 4,636 KiB",
+  "totalBytes": "Total size was 4,801 KiB"
+ }
+}

@@ -80,7 +80,7 @@ export const EnterpriseRiskHeatmapCard: React.FC<EnterpriseRiskHeatmapCardProps>
                 <Flame className="w-4 h-4 text-rose-500" />
                 <span>Enterprise Risk (5×5 Matrix)</span>
               </h3>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+              <span className="text-xs font-mono px-2 py-0.5 rounded-full font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                 In Appetite
               </span>
               <MetricInfoTooltip
@@ -98,7 +98,7 @@ export const EnterpriseRiskHeatmapCard: React.FC<EnterpriseRiskHeatmapCardProps>
           </div>
 
           {/* Perspective Toggle */}
-          <div className="flex items-center p-0.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950 text-[11px]">
+          <div className="flex items-center p-0.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950 text-xs">
             <button
               onClick={() => {
                 setPerspective('residual');
@@ -131,26 +131,26 @@ export const EnterpriseRiskHeatmapCard: React.FC<EnterpriseRiskHeatmapCardProps>
         {/* Risk Distribution Summary Strip */}
         <div className="grid grid-cols-4 gap-2 mt-3.5 text-center">
           <div className="p-2 rounded-lg bg-rose-50/70 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/40">
-            <span className="text-[9px] uppercase font-bold text-rose-700 dark:text-rose-400 block">Critical</span>
+            <span className="text-xs uppercase font-bold text-rose-700 dark:text-rose-400 block">Critical</span>
             <span className="text-lg font-black font-mono text-rose-700 dark:text-rose-400">{riskDist.critical}</span>
           </div>
           <div className="p-2 rounded-lg bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/40">
-            <span className="text-[9px] uppercase font-bold text-amber-700 dark:text-amber-400 block">High</span>
+            <span className="text-xs uppercase font-bold text-amber-700 dark:text-amber-400 block">High</span>
             <span className="text-lg font-black font-mono text-amber-700 dark:text-amber-400">{riskDist.high}</span>
           </div>
           <div className="p-2 rounded-lg bg-yellow-50/70 dark:bg-yellow-950/20 border border-yellow-200 dark:border-yellow-900/40">
-            <span className="text-[9px] uppercase font-bold text-yellow-800 dark:text-yellow-400 block">Medium</span>
+            <span className="text-xs uppercase font-bold text-yellow-800 dark:text-yellow-400 block">Medium</span>
             <span className="text-lg font-black font-mono text-yellow-800 dark:text-yellow-400">{riskDist.medium}</span>
           </div>
           <div className="p-2 rounded-lg bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/40">
-            <span className="text-[9px] uppercase font-bold text-emerald-700 dark:text-emerald-400 block">Low</span>
+            <span className="text-xs uppercase font-bold text-emerald-700 dark:text-emerald-400 block">Low</span>
             <span className="text-lg font-black font-mono text-emerald-700 dark:text-emerald-400">{riskDist.low}</span>
           </div>
         </div>
 
         {/* Interactive 5x5 Matrix Compact Grid */}
         <div className="mt-3.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60">
-          <div className="flex items-center justify-between text-[11px] font-mono mb-2 text-slate-500">
+          <div className="flex items-center justify-between text-xs font-mono mb-2 text-slate-500">
             <span>Likelihood (5=High, 1=Low)</span>
             <span>Impact (1=Low, 5=Severe)</span>
           </div>
@@ -158,7 +158,7 @@ export const EnterpriseRiskHeatmapCard: React.FC<EnterpriseRiskHeatmapCardProps>
           <div className="space-y-1">
             {[5, 4, 3, 2, 1].map(l => (
               <div key={l} className="flex items-center space-x-1">
-                <span className="w-5 text-[9px] font-mono text-slate-400 text-right shrink-0">L{l}</span>
+                <span className="w-5 text-xs font-mono text-slate-400 text-right shrink-0">L{l}</span>
                 <div className="grid grid-cols-5 gap-1 flex-1">
                   {[1, 2, 3, 4, 5].map(i => {
                     const score = l * i;
@@ -189,7 +189,7 @@ export const EnterpriseRiskHeatmapCard: React.FC<EnterpriseRiskHeatmapCardProps>
                         key={i}
                         type="button"
                         onClick={() => setSelectedCell(isSelected ? null : { l, i })}
-                        className={`h-7 rounded text-[11px] font-mono font-bold border transition-all cursor-pointer flex items-center justify-center ${bgClass} ${
+                        className={`h-7 rounded text-xs font-mono font-bold border transition-all cursor-pointer flex items-center justify-center ${bgClass} ${
                           isSelected ? 'ring-2 ring-indigo-500 scale-105 z-10' : ''
                         }`}
                         title={`L:${l} × I:${i} = Score ${score} (${count} risks)`}
@@ -207,7 +207,7 @@ export const EnterpriseRiskHeatmapCard: React.FC<EnterpriseRiskHeatmapCardProps>
 
       {/* Footer */}
       <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
-        <span className="text-slate-500 dark:text-slate-400 font-mono text-[11px]">
+        <span className="text-slate-500 dark:text-slate-400 font-mono text-xs">
           Risk Reduction Factor: <strong className="text-emerald-500">-58%</strong>
         </span>
         <button

@@ -166,7 +166,7 @@ export const DPDPAComTrainingAcademy: React.FC = () => {
                 href="https://www.dpdpa.com/"
                 target="_blank"
                 rel="noreferrer"
-                className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-slate-800 text-amber-400 border border-slate-700 flex items-center gap-1 hover:border-amber-500/50 transition-colors"
+                className="px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-slate-800 text-amber-400 border border-slate-700 flex items-center gap-1 hover:border-amber-500/50 transition-colors"
               >
                 <span>dpdpa.com</span>
                 <ExternalLink className="w-2.5 h-2.5" />
@@ -216,7 +216,7 @@ export const DPDPAComTrainingAcademy: React.FC = () => {
         {/* Progress & Stat Strip */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-5 border-t border-slate-800/80">
           <div className="p-3 rounded-2xl bg-slate-950/70 border border-slate-800">
-            <div className="text-[11px] text-slate-400 font-medium">Curriculum Progress</div>
+            <div className="text-xs text-slate-400 font-medium">Curriculum Progress</div>
             <div className="text-xl font-bold font-mono text-amber-400 mt-0.5">
               {completedModuleIds.length} / {DPDPA_TRAINING_MODULES.length} Modules
             </div>
@@ -231,27 +231,27 @@ export const DPDPAComTrainingAcademy: React.FC = () => {
           </div>
 
           <div className="p-3 rounded-2xl bg-slate-950/70 border border-slate-800">
-            <div className="text-[11px] text-slate-400 font-medium">Industry Toolkits</div>
+            <div className="text-xs text-slate-400 font-medium">Industry Toolkits</div>
             <div className="text-xl font-bold font-mono text-emerald-400 mt-0.5">
               5 Sectors
             </div>
-            <div className="text-[10px] text-slate-400 mt-0.5">BFSI, Health, EdTech, E-Com, SaaS</div>
+            <div className="text-xs text-slate-400 mt-0.5">BFSI, Health, EdTech, E-Com, SaaS</div>
           </div>
 
           <div className="p-3 rounded-2xl bg-slate-950/70 border border-slate-800">
-            <div className="text-[11px] text-slate-400 font-medium">Standardized Templates</div>
+            <div className="text-xs text-slate-400 font-medium">Standardized Templates</div>
             <div className="text-xl font-bold font-mono text-indigo-300 mt-0.5">
               {DPDPA_DOC_TEMPLATES.length} Formats
             </div>
-            <div className="text-[10px] text-slate-400 mt-0.5">Notices, DPAs, VPC, DPBI Breach</div>
+            <div className="text-xs text-slate-400 mt-0.5">Notices, DPAs, VPC, DPBI Breach</div>
           </div>
 
           <div className="p-3 rounded-2xl bg-slate-950/70 border border-slate-800">
-            <div className="text-[11px] text-slate-400 font-medium">Certification Status</div>
+            <div className="text-xs text-slate-400 font-medium">Certification Status</div>
             <div className={`text-xl font-bold font-mono mt-0.5 ${examSubmitted && isPassed ? 'text-emerald-400' : 'text-slate-400'}`}>
               {examSubmitted ? (isPassed ? 'Certified 🏆' : 'Not Certified') : 'Ready for Exam'}
             </div>
-            <div className="text-[10px] text-amber-400/90 font-semibold mt-0.5">Passing Score: 70%</div>
+            <div className="text-xs text-amber-400/90 font-semibold mt-0.5">Passing Score: 70%</div>
           </div>
         </div>
 
@@ -362,19 +362,19 @@ export const DPDPAComTrainingAcademy: React.FC = () => {
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-mono font-bold text-amber-400">
+                    <span className="text-xs font-mono font-bold text-amber-400">
                       Module {mod.moduleNumber}
                     </span>
-                    <span className="text-[10px] text-slate-400 flex items-center gap-1">
+                    <span className="text-xs text-slate-400 flex items-center gap-1">
                       <Clock className="w-3 h-3" />
                       <span>{mod.estimatedMinutes}m</span>
                     </span>
                   </div>
 
                   <h4 className="text-xs font-bold leading-snug">{mod.title}</h4>
-                  <p className="text-[11px] text-slate-400 line-clamp-1">{mod.subtitle}</p>
+                  <p className="text-xs text-slate-400 line-clamp-1">{mod.subtitle}</p>
 
-                  <div className="flex items-center justify-between pt-1 border-t border-slate-800/60 text-[10px]">
+                  <div className="flex items-center justify-between pt-1 border-t border-slate-800/60 text-xs">
                     <span className="text-slate-400">{mod.statutoryBasis}</span>
                     {isDone ? (
                       <span className="text-emerald-400 font-bold flex items-center gap-1">
@@ -477,7 +477,7 @@ export const DPDPAComTrainingAcademy: React.FC = () => {
                   <p className="text-rose-200/90">{selectedModule.dpbiEnforcementRisk}</p>
                 </div>
                 <div className="shrink-0 text-right sm:border-l sm:border-rose-900/60 sm:pl-4">
-                  <span className="text-[10px] text-rose-300 block uppercase font-bold">Max Statutory Penalty:</span>
+                  <span className="text-xs text-rose-300 block uppercase font-bold">Max Statutory Penalty:</span>
                   <span className="font-mono font-black text-rose-400 text-sm">{selectedModule.maxPenalty}</span>
                 </div>
               </div>
@@ -508,7 +508,7 @@ export const DPDPAComTrainingAcademy: React.FC = () => {
                 >
                   <div className="flex items-center justify-between border-b border-slate-800 pb-2.5">
                     <h4 className="text-sm font-bold text-white">{ind.industry}</h4>
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold border ${ind.badgeColor}`}>
+                    <span className={`px-2 py-0.5 rounded text-xs font-bold border ${ind.badgeColor}`}>
                       {ind.riskProfile} RISK
                     </span>
                   </div>
@@ -523,9 +523,9 @@ export const DPDPAComTrainingAcademy: React.FC = () => {
                       >
                         <div className="flex items-center justify-between">
                           <span className="font-bold text-amber-300">{ob.rule}</span>
-                          <span className="text-[10px] font-mono text-slate-400">{ob.statutoryRef}</span>
+                          <span className="text-xs font-mono text-slate-400">{ob.statutoryRef}</span>
                         </div>
-                        <p className="text-slate-300 text-[11px] leading-relaxed">{ob.description}</p>
+                        <p className="text-slate-300 text-xs leading-relaxed">{ob.description}</p>
                       </div>
                     ))}
                   </div>
@@ -553,12 +553,12 @@ export const DPDPAComTrainingAcademy: React.FC = () => {
                       : 'bg-slate-900 border-slate-800 hover:border-slate-700 text-slate-300'
                   }`}
                 >
-                  <div className="flex items-center justify-between text-[10px]">
+                  <div className="flex items-center justify-between text-xs">
                     <span className="font-mono text-amber-400">{tmpl.statutoryClause}</span>
                     <span className="text-slate-400">{tmpl.format}</span>
                   </div>
                   <h4 className="text-xs font-bold leading-snug">{tmpl.title}</h4>
-                  <p className="text-[11px] text-slate-400 line-clamp-1">{tmpl.description}</p>
+                  <p className="text-xs text-slate-400 line-clamp-1">{tmpl.description}</p>
                 </div>
               );
             })}
@@ -705,7 +705,7 @@ export const DPDPAComTrainingAcademy: React.FC = () => {
                           </span>
                           <h4 className="text-sm font-bold text-white leading-snug">{q.question}</h4>
                         </div>
-                        <span className="text-[10px] font-mono text-slate-500 shrink-0">
+                        <span className="text-xs font-mono text-slate-500 shrink-0">
                           {q.statutoryRef}
                         </span>
                       </div>
@@ -758,7 +758,7 @@ export const DPDPAComTrainingAcademy: React.FC = () => {
                               </>
                             )}
                           </div>
-                          <p className="text-[11px] text-slate-300 leading-relaxed">{q.explanation}</p>
+                          <p className="text-xs text-slate-300 leading-relaxed">{q.explanation}</p>
                         </div>
                       )}
                     </div>
@@ -836,7 +836,7 @@ export const DPDPAComTrainingAcademy: React.FC = () => {
               </p>
             </div>
             <div className="text-right">
-              <span className="text-[10px] text-slate-400 uppercase block font-bold">Total Max Exposure:</span>
+              <span className="text-xs text-slate-400 uppercase block font-bold">Total Max Exposure:</span>
               <span className="text-xl font-black font-mono text-rose-400">
                 ₹{totalEstimatedPenaltyCrores} Crores
               </span>
@@ -858,7 +858,7 @@ export const DPDPAComTrainingAcademy: React.FC = () => {
                   <span className="font-bold text-white">Failure to take reasonable security safeguards (Sec 8(5))</span>
                   <span className="font-mono font-bold text-rose-400 text-xs">Up to ₹250 Cr</span>
                 </div>
-                <p className="text-slate-400 text-[11px]">
+                <p className="text-slate-400 text-xs">
                   Breach in observing reasonable technical safeguards to prevent personal data breach under Section 8(5).
                 </p>
               </div>
@@ -878,7 +878,7 @@ export const DPDPAComTrainingAcademy: React.FC = () => {
                   <span className="font-bold text-white">Failure to notify DPBI or Data Principal (Sec 8(6))</span>
                   <span className="font-mono font-bold text-rose-400 text-xs">Up to ₹200 Cr</span>
                 </div>
-                <p className="text-slate-400 text-[11px]">
+                <p className="text-slate-400 text-xs">
                   Failure to notify the Board and affected data principals upon occurrence of a personal data breach.
                 </p>
               </div>
@@ -898,7 +898,7 @@ export const DPDPAComTrainingAcademy: React.FC = () => {
                   <span className="font-bold text-white">Violation of Children Data Obligations (Sec 9)</span>
                   <span className="font-mono font-bold text-rose-400 text-xs">Up to ₹200 Cr</span>
                 </div>
-                <p className="text-slate-400 text-[11px]">
+                <p className="text-slate-400 text-xs">
                   Processing child data without verifiable parental consent, behavioral tracking, or targeted advertising.
                 </p>
               </div>
@@ -918,7 +918,7 @@ export const DPDPAComTrainingAcademy: React.FC = () => {
                   <span className="font-bold text-white">Significant Data Fiduciary Non-Compliance (Sec 10)</span>
                   <span className="font-mono font-bold text-rose-400 text-xs">Up to ₹150 Cr</span>
                 </div>
-                <p className="text-slate-400 text-[11px]">
+                <p className="text-slate-400 text-xs">
                   Failure to appoint Indian resident DPO, conduct periodic DPIAs, or appoint independent auditor.
                 </p>
               </div>
@@ -987,8 +987,8 @@ export const DPDPAComTrainingAcademy: React.FC = () => {
                 <span className="text-slate-200">{new Date().toISOString().split('T')[0]}</span>
               </div>
               <div className="space-y-1 pt-1 border-t border-slate-800/80">
-                <span className="text-slate-400 text-[10px] block">Cryptographic Non-Repudiation Proof Hash:</span>
-                <span className="font-mono text-[9px] text-slate-300 bg-slate-900 p-2 rounded block break-all border border-slate-800">
+                <span className="text-slate-400 text-xs block">Cryptographic Non-Repudiation Proof Hash:</span>
+                <span className="font-mono text-xs text-slate-300 bg-slate-900 p-2 rounded block break-all border border-slate-800">
                   {generateCertificationHash(candidateName, score, 'DPDPA-CERT-2026-9041')}
                 </span>
               </div>
@@ -998,11 +998,11 @@ export const DPDPAComTrainingAcademy: React.FC = () => {
             <div className="pt-2 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800">
               <div className="text-left">
                 <span className="font-bold text-white block">Elena Rostova</span>
-                <span className="text-[10px]">Chief Data Protection Officer</span>
+                <span className="text-xs">Chief Data Protection Officer</span>
               </div>
               <div className="text-right">
                 <span className="font-bold text-white block">dpdpa.com Standards</span>
-                <span className="text-[10px]">Verified Regulatory Curriculum</span>
+                <span className="text-xs">Verified Regulatory Curriculum</span>
               </div>
             </div>
 

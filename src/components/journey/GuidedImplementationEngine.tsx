@@ -162,7 +162,7 @@ export const GuidedImplementationEngine: React.FC<GuidedImplementationEngineProp
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center space-x-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+              <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
                 Mode 1 • Guided Implementation Partner
               </span>
               <span className="text-xs text-slate-400">•</span>
@@ -345,7 +345,7 @@ export const GuidedImplementationEngine: React.FC<GuidedImplementationEngineProp
 
             {/* Organizational Hierarchy Preview */}
             <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40">
-              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-2">
+              <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-2">
                 Unified Multi-Tier Hierarchy Model
               </span>
               <div className="font-mono text-xs text-slate-700 dark:text-slate-300 space-y-1">
@@ -397,7 +397,7 @@ export const GuidedImplementationEngine: React.FC<GuidedImplementationEngineProp
                   >
                     <div>
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                        <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                           {prog.category}
                         </span>
                         <div
@@ -472,7 +472,7 @@ export const GuidedImplementationEngine: React.FC<GuidedImplementationEngineProp
                   {criticalProcesses.map(proc => (
                     <div key={proc} className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 flex items-center justify-between">
                       <span className="font-semibold text-slate-900 dark:text-white">{proc}</span>
-                      <span className="text-[10px] font-mono text-emerald-600 bg-emerald-50 dark:bg-emerald-950 px-2 py-0.5 rounded">RTO &lt; 4h</span>
+                      <span className="text-xs font-mono text-emerald-600 bg-emerald-50 dark:bg-emerald-950 px-2 py-0.5 rounded">RTO &lt; 4h</span>
                     </div>
                   ))}
                 </div>
@@ -520,7 +520,7 @@ export const GuidedImplementationEngine: React.FC<GuidedImplementationEngineProp
                 >
                   <div>
                     <p className="text-xs font-bold text-slate-900 dark:text-white">{item.q}</p>
-                    <span className="text-[11px] text-blue-600 dark:text-blue-400 font-medium">{item.tag}</span>
+                    <span className="text-xs text-blue-600 dark:text-blue-400 font-medium">{item.tag}</span>
                   </div>
 
                   <div className="flex items-center space-x-2 shrink-0">
@@ -569,7 +569,7 @@ export const GuidedImplementationEngine: React.FC<GuidedImplementationEngineProp
             <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 flex items-center justify-between">
               <div>
                 <span className="text-xs font-bold text-slate-900 dark:text-white block">Formal Scope Approval</span>
-                <span className="text-[11px] text-slate-500">
+                <span className="text-xs text-slate-500">
                   Version 1.0 (Draft) • Prepared for CISO sign-off
                 </span>
               </div>
@@ -610,30 +610,30 @@ export const GuidedImplementationEngine: React.FC<GuidedImplementationEngineProp
                 <span className="text-xs font-bold text-slate-900 dark:text-white">
                   Example: Identity & Access Management (MFA, RBAC, Quarterly Reviews)
                 </span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
                   5 Standards Satisfied
                 </span>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
                 <div className="p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
-                  <span className="text-[10px] font-bold text-blue-600 block">ISO 27001</span>
+                  <span className="text-xs font-bold text-blue-600 block">ISO 27001</span>
                   <span className="font-semibold text-slate-900 dark:text-white">A.5.15 / A.5.18</span>
                 </div>
                 <div className="p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
-                  <span className="text-[10px] font-bold text-purple-600 block">MAS TRM</span>
+                  <span className="text-xs font-bold text-purple-600 block">MAS TRM</span>
                   <span className="font-semibold text-slate-900 dark:text-white">Section 8.1 - 8.3</span>
                 </div>
                 <div className="p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
-                  <span className="text-[10px] font-bold text-emerald-600 block">DPDP Act</span>
+                  <span className="text-xs font-bold text-emerald-600 block">DPDP Act</span>
                   <span className="font-semibold text-slate-900 dark:text-white">Section 8(5)</span>
                 </div>
                 <div className="p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
-                  <span className="text-[10px] font-bold text-amber-600 block">SOC 2</span>
+                  <span className="text-xs font-bold text-amber-600 block">SOC 2</span>
                   <span className="font-semibold text-slate-900 dark:text-white">CC6.1 / CC6.2</span>
                 </div>
                 <div className="p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
-                  <span className="text-[10px] font-bold text-rose-600 block">NIST CSF</span>
+                  <span className="text-xs font-bold text-rose-600 block">NIST CSF</span>
                   <span className="font-semibold text-slate-900 dark:text-white">PR.AC-1 to AC-7</span>
                 </div>
               </div>
@@ -699,7 +699,7 @@ export const GuidedImplementationEngine: React.FC<GuidedImplementationEngineProp
             <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 space-y-2">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-bold text-slate-900 dark:text-white">Finding #F-1024: Quarterly IAM Access Review Missing</span>
-                <span className="px-2 py-0.5 rounded bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 text-[10px] font-bold">
+                <span className="px-2 py-0.5 rounded bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 text-xs font-bold">
                   SLA: 14 Days Remaining
                 </span>
               </div>

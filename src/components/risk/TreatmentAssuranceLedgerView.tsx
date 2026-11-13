@@ -27,7 +27,7 @@ export const TreatmentAssuranceLedgerView: React.FC<TreatmentAssuranceLedgerView
           <div className="flex items-center gap-2">
             <SlidersHorizontal className="w-5 h-5 text-indigo-400" />
             <h2 className="text-base font-bold text-white">Autonomous Treatment Assurance & Retest Ledger</h2>
-            <span className="text-[10px] font-bold text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-500/20 font-mono">
+            <span className="text-xs font-bold text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-500/20 font-mono">
               CLOSED-LOOP VERIFICATION
             </span>
           </div>
@@ -75,11 +75,11 @@ export const TreatmentAssuranceLedgerView: React.FC<TreatmentAssuranceLedgerView
                     <span className="font-mono text-xs text-slate-400 bg-slate-800 px-2 py-0.5 rounded">
                       Linked: {v.riskId}
                     </span>
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold font-mono border ${badgeStyle}`}>
+                    <span className={`px-2 py-0.5 rounded text-xs font-bold font-mono border ${badgeStyle}`}>
                       {v.status}
                     </span>
                     {v.requiresBoardWaiver && (
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-purple-500/10 text-purple-400 border border-purple-500/30 flex items-center gap-1">
+                      <span className="px-2 py-0.5 rounded text-xs font-bold font-mono bg-purple-500/10 text-purple-400 border border-purple-500/30 flex items-center gap-1">
                         <ShieldAlert className="w-3 h-3" /> WAIVER REQUIRED
                       </span>
                     )}
@@ -90,12 +90,12 @@ export const TreatmentAssuranceLedgerView: React.FC<TreatmentAssuranceLedgerView
                 {/* SCORE DELTA BOX */}
                 <div className="flex items-center gap-3 bg-slate-800/60 p-2.5 rounded-xl border border-slate-700/50 text-center shrink-0">
                   <div>
-                    <span className="text-[10px] text-slate-500 block">Pre-Score</span>
+                    <span className="text-xs text-slate-500 block">Pre-Score</span>
                     <span className="text-xs font-mono font-bold text-rose-400">{v.preTreatmentResidualScore}/25</span>
                   </div>
                   <ArrowRight className="w-4 h-4 text-slate-500" />
                   <div>
-                    <span className="text-[10px] text-slate-500 block">Post-Score</span>
+                    <span className="text-xs text-slate-500 block">Post-Score</span>
                     <span className="text-xs font-mono font-bold text-emerald-400">{v.postTreatmentResidualScore}/25</span>
                   </div>
                 </div>
@@ -104,16 +104,16 @@ export const TreatmentAssuranceLedgerView: React.FC<TreatmentAssuranceLedgerView
               {/* DETAILS GRID */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs bg-slate-800/40 p-3.5 rounded-xl border border-slate-700/40">
                 <div>
-                  <span className="text-slate-400 font-semibold block text-[11px] mb-1">Independent Retest Criteria:</span>
-                  <p className="text-slate-300 text-[11px] leading-relaxed">{v.retestCriteria}</p>
+                  <span className="text-slate-400 font-semibold block text-xs mb-1">Independent Retest Criteria:</span>
+                  <p className="text-slate-300 text-xs leading-relaxed">{v.retestCriteria}</p>
                 </div>
                 <div>
-                  <span className="text-slate-400 font-semibold block text-[11px] mb-1">Financial Loss Reduction (ALE):</span>
+                  <span className="text-slate-400 font-semibold block text-xs mb-1">Financial Loss Reduction (ALE):</span>
                   <div className="flex items-center gap-2 mt-0.5">
                     <span className="text-rose-400 font-mono font-semibold">${v.preTreatmentALEUSD.toLocaleString()}</span>
                     <span className="text-slate-500">→</span>
                     <span className="text-emerald-400 font-mono font-semibold">${v.postTreatmentALEUSD.toLocaleString()}</span>
-                    <span className="text-[10px] text-emerald-400 font-mono font-bold bg-emerald-500/10 px-1.5 py-0.5 rounded ml-1">
+                    <span className="text-xs text-emerald-400 font-mono font-bold bg-emerald-500/10 px-1.5 py-0.5 rounded ml-1">
                       -${(v.preTreatmentALEUSD - v.postTreatmentALEUSD).toLocaleString()} USD/yr
                     </span>
                   </div>
@@ -121,7 +121,7 @@ export const TreatmentAssuranceLedgerView: React.FC<TreatmentAssuranceLedgerView
               </div>
 
               {/* FOOTER */}
-              <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-2 pt-2 border-t border-slate-800 text-[11px] text-slate-400">
+              <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-2 pt-2 border-t border-slate-800 text-xs text-slate-400">
                 <div className="flex items-center gap-2">
                   <UserCheck className="w-3.5 h-3.5 text-slate-500" />
                   <span>Verified By: <strong className="text-slate-300">{v.verifiedBy}</strong></span>

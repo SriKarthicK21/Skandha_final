@@ -114,7 +114,7 @@ export const SensorHealthDetailsDrawer: React.FC<SensorHealthDetailsDrawerProps>
                   <h2 className="text-base font-bold text-white tracking-wide">
                     Compliance Sensors Health & Diagnostic Fleet
                   </h2>
-                  <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                  <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
                     {sensors.length} Connectors Cataloged
                   </span>
                 </div>
@@ -151,7 +151,7 @@ export const SensorHealthDetailsDrawer: React.FC<SensorHealthDetailsDrawerProps>
               <CheckCircle2 className="w-4 h-4" />
               <div>
                 <span className="text-sm font-bold block">{streamingCount}</span>
-                <span className="text-[10px] uppercase text-emerald-300/80">Streaming</span>
+                <span className="text-xs uppercase text-emerald-300/80">Streaming</span>
               </div>
             </div>
 
@@ -159,7 +159,7 @@ export const SensorHealthDetailsDrawer: React.FC<SensorHealthDetailsDrawerProps>
               <AlertTriangle className="w-4 h-4" />
               <div>
                 <span className="text-sm font-bold block">{warningCount}</span>
-                <span className="text-[10px] uppercase text-amber-300/80">Latency Warning</span>
+                <span className="text-xs uppercase text-amber-300/80">Latency Warning</span>
               </div>
             </div>
 
@@ -167,7 +167,7 @@ export const SensorHealthDetailsDrawer: React.FC<SensorHealthDetailsDrawerProps>
               <WifiOff className="w-4 h-4" />
               <div>
                 <span className="text-sm font-bold block">{disconnectedCount}</span>
-                <span className="text-[10px] uppercase text-rose-300/80">Disconnected</span>
+                <span className="text-xs uppercase text-rose-300/80">Disconnected</span>
               </div>
             </div>
 
@@ -175,7 +175,7 @@ export const SensorHealthDetailsDrawer: React.FC<SensorHealthDetailsDrawerProps>
               <Server className="w-4 h-4 text-slate-400" />
               <div>
                 <span className="text-sm font-bold block">{notConfiguredCount}</span>
-                <span className="text-[10px] uppercase text-slate-400">Not Configured</span>
+                <span className="text-xs uppercase text-slate-400">Not Configured</span>
               </div>
             </div>
           </div>
@@ -293,7 +293,7 @@ export const SensorHealthDetailsDrawer: React.FC<SensorHealthDetailsDrawerProps>
                           </span>
 
                           {/* Operational Status Pill */}
-                          <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border flex items-center space-x-1 ${
+                          <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded-full border flex items-center space-x-1 ${
                             sensor.status === 'HEALTHY'
                               ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
                               : sensor.status === 'WARNING'
@@ -309,12 +309,12 @@ export const SensorHealthDetailsDrawer: React.FC<SensorHealthDetailsDrawerProps>
                           </span>
 
                           {/* Auth status tag */}
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                          <span className="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
                             Auth: {sensor.authStatus.replace('_', ' ')}
                           </span>
 
                           {/* Data Freshness */}
-                          <span className={`text-[10px] font-mono px-2 py-0.5 rounded border ${
+                          <span className={`text-xs font-mono px-2 py-0.5 rounded border ${
                             sensor.dataFreshness === 'FRESH'
                               ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20'
                               : sensor.dataFreshness === 'AGING'
@@ -346,7 +346,7 @@ export const SensorHealthDetailsDrawer: React.FC<SensorHealthDetailsDrawerProps>
 
                         {/* Last successful event display */}
                         {sensor.lastSuccessfulEvent && (
-                          <div className="text-[11px] font-mono text-slate-400 pt-1 flex items-center space-x-2">
+                          <div className="text-xs font-mono text-slate-400 pt-1 flex items-center space-x-2">
                             <span className="text-slate-500">Last Event:</span>
                             <span className="text-slate-300 truncate max-w-md">{sensor.lastSuccessfulEvent.summary}</span>
                           </div>
@@ -357,14 +357,14 @@ export const SensorHealthDetailsDrawer: React.FC<SensorHealthDetailsDrawerProps>
                       <div className="flex sm:flex-col items-end justify-between sm:justify-center shrink-0 border-t sm:border-t-0 sm:border-l border-slate-800 pt-2 sm:pt-0 sm:pl-4 space-y-1 text-right font-mono text-xs">
                         <div className="flex items-center space-x-3 sm:space-x-0 sm:flex-col sm:items-end">
                           <div>
-                            <span className="text-[10px] text-slate-500 uppercase block">Intake</span>
+                            <span className="text-xs text-slate-500 uppercase block">Intake</span>
                             <span className="font-bold text-white">
                               {sensor.packetsPerMin !== null ? `${sensor.packetsPerMin} pkts/m` : 'Unavailable'}
                             </span>
                           </div>
 
                           <div className="mt-0 sm:mt-1">
-                            <span className="text-[10px] text-slate-500 uppercase block">Latency</span>
+                            <span className="text-xs text-slate-500 uppercase block">Latency</span>
                             <span className={`font-bold ${
                               sensor.latencyMs !== null && sensor.latencyMs > 50
                                 ? 'text-amber-400'
@@ -375,8 +375,8 @@ export const SensorHealthDetailsDrawer: React.FC<SensorHealthDetailsDrawerProps>
                           </div>
 
                           <div className="mt-0 sm:mt-1">
-                            <span className="text-[10px] text-slate-500 uppercase block">Heartbeat</span>
-                            <span className="text-slate-300 text-[11px]">
+                            <span className="text-xs text-slate-500 uppercase block">Heartbeat</span>
+                            <span className="text-slate-300 text-xs">
                               {sensor.lastHeartbeatSecondsAgo >= 0 ? formatTimeAgo(sensor.lastHeartbeatSecondsAgo) : 'Never'}
                             </span>
                           </div>
@@ -399,7 +399,7 @@ export const SensorHealthDetailsDrawer: React.FC<SensorHealthDetailsDrawerProps>
                               <span>{isReconnecting ? 'Reconnecting...' : sensor.status === 'DISCONNECTED' ? 'Reconnect' : 'Probe'}</span>
                             </button>
                           ) : (
-                            <span className="text-[10px] text-slate-500 italic block">
+                            <span className="text-xs text-slate-500 italic block">
                               Requires API Key
                             </span>
                           )}

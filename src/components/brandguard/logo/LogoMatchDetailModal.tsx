@@ -199,10 +199,10 @@ export const LogoMatchDetailModal: React.FC<LogoMatchDetailModalProps> = ({
             <div>
               <div className="flex items-center space-x-2">
                 <span className="font-mono text-xs font-black text-indigo-400">{match.matchCode}</span>
-                <span className={`px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider border ${getRiskColor(match.riskAssessment.riskLevel)}`}>
+                <span className={`px-2 py-0.5 rounded-md text-xs font-black uppercase tracking-wider border ${getRiskColor(match.riskAssessment.riskLevel)}`}>
                   {match.riskAssessment.riskLevel} RISK ({match.riskAssessment.riskScore}/100)
                 </span>
-                <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-800 text-slate-300 border border-slate-700">
+                <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700">
                   {match.status.replace(/_/g, ' ')}
                 </span>
               </div>
@@ -280,7 +280,7 @@ export const LogoMatchDetailModal: React.FC<LogoMatchDetailModalProps> = ({
                         Official Registered Brand Asset
                       </span>
                     </div>
-                    <span className="text-[11px] font-mono text-slate-400">{match.brandAssetName}</span>
+                    <span className="text-xs font-mono text-slate-400">{match.brandAssetName}</span>
                   </div>
 
                   <div className="h-56 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center p-4 relative overflow-hidden group">
@@ -290,12 +290,12 @@ export const LogoMatchDetailModal: React.FC<LogoMatchDetailModalProps> = ({
                       className="max-h-full max-w-full object-contain filter drop-shadow-md"
                       referrerPolicy="no-referrer"
                     />
-                    <div className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/70 text-[10px] font-mono text-emerald-400 border border-emerald-500/30">
+                    <div className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/70 text-xs font-mono text-emerald-400 border border-emerald-500/30">
                       Verified Genuine
                     </div>
                   </div>
 
-                  <div className="mt-3 pt-3 border-t border-slate-800/60 text-[11px] text-slate-400 space-y-1 font-mono">
+                  <div className="mt-3 pt-3 border-t border-slate-800/60 text-xs text-slate-400 space-y-1 font-mono">
                     <div className="flex justify-between">
                       <span>Source Identity:</span>
                       <span className="text-slate-200 font-bold">{organizationService.getOrganizationName(null, 'Enterprise Vault')} Master Vault</span>
@@ -316,7 +316,7 @@ export const LogoMatchDetailModal: React.FC<LogoMatchDetailModalProps> = ({
                         Discovered Impersonating Logo
                       </span>
                     </div>
-                    <span className="text-[11px] font-mono font-bold text-rose-400">
+                    <span className="text-xs font-mono font-bold text-rose-400">
                       {match.similarityScore}% Resemblance
                     </span>
                   </div>
@@ -338,17 +338,17 @@ export const LogoMatchDetailModal: React.FC<LogoMatchDetailModalProps> = ({
                         height: `${Math.min(90, match.detectedRegionCoordinates.height)}px`
                       }}
                     >
-                      <span className="absolute -top-4 left-0 text-[9px] font-mono bg-rose-600 text-white px-1 rounded">
+                      <span className="absolute -top-4 left-0 text-xs font-mono bg-rose-600 text-white px-1 rounded">
                         Vector Match {match.similarityScore}%
                       </span>
                     </div>
 
-                    <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/70 text-[10px] font-mono text-rose-400 border border-rose-500/30">
+                    <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/70 text-xs font-mono text-rose-400 border border-rose-500/30">
                       Detected on {match.sourceType}
                     </div>
                   </div>
 
-                  <div className="mt-3 pt-3 border-t border-slate-800/60 text-[11px] text-slate-400 space-y-1 font-mono">
+                  <div className="mt-3 pt-3 border-t border-slate-800/60 text-xs text-slate-400 space-y-1 font-mono">
                     <div className="flex justify-between">
                       <span>Discovered URL:</span>
                       <a
@@ -376,7 +376,7 @@ export const LogoMatchDetailModal: React.FC<LogoMatchDetailModalProps> = ({
                     <Sparkles className="w-4 h-4 text-indigo-400" />
                     <span>Adversarial Transformation & Obfuscation Diagnostics</span>
                   </h3>
-                  <span className="text-[11px] text-slate-400">
+                  <span className="text-xs text-slate-400">
                     Engine: <strong className="text-indigo-300">{match.aiVisionProvider}</strong> (Confidence: {match.aiConfidence}%)
                   </span>
                 </div>
@@ -411,7 +411,7 @@ export const LogoMatchDetailModal: React.FC<LogoMatchDetailModalProps> = ({
                         <span className={`font-bold block ${item.active ? 'text-white' : 'text-slate-400'}`}>
                           {item.label}
                         </span>
-                        <span className="text-[10px] text-slate-400 block leading-tight mt-0.5">
+                        <span className="text-xs text-slate-400 block leading-tight mt-0.5">
                           {item.note}
                         </span>
                       </div>
@@ -625,13 +625,13 @@ export const LogoMatchDetailModal: React.FC<LogoMatchDetailModalProps> = ({
                       {match.riskAssessment.riskLevel} SEVERITY
                     </span>
                   </div>
-                  <span className="text-[11px] text-slate-400 mt-1 block">
+                  <span className="text-xs text-slate-400 mt-1 block">
                     Evaluated via model {match.riskAssessment.modelVersion} at {new Date(match.riskAssessment.calculatedAt).toLocaleString()}
                   </span>
                 </div>
 
                 <div className="text-right">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block mb-1">Primary Decision Drivers</span>
+                  <span className="text-xs uppercase font-bold text-slate-400 block mb-1">Primary Decision Drivers</span>
                   <div className="space-y-1">
                     {match.riskAssessment.topDrivers.map((driver, idx) => (
                       <span key={idx} className="block text-xs font-bold text-rose-300">
@@ -660,13 +660,13 @@ export const LogoMatchDetailModal: React.FC<LogoMatchDetailModalProps> = ({
                       <div className="space-y-0.5">
                         <div className="flex items-center space-x-2">
                           <span className="text-xs font-bold text-white">{factor.name}</span>
-                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 font-mono">
+                          <span className="text-xs px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 font-mono">
                             {factor.category}
                           </span>
                         </div>
                         <p className="text-xs text-slate-400">{factor.description}</p>
                         {factor.rawEvidence && (
-                          <span className="text-[10px] font-mono text-indigo-300 block">
+                          <span className="text-xs font-mono text-indigo-300 block">
                             Evidence: {factor.rawEvidence}
                           </span>
                         )}
@@ -679,7 +679,7 @@ export const LogoMatchDetailModal: React.FC<LogoMatchDetailModalProps> = ({
                           </span>
                           <span className="text-xs text-slate-600">/ {factor.maxPoints}</span>
                         </div>
-                        <span className="text-[10px] text-slate-500 block">
+                        <span className="text-xs text-slate-500 block">
                           {factor.isTriggered ? 'Triggered' : 'Not Triggered'}
                         </span>
                       </div>
@@ -716,7 +716,7 @@ export const LogoMatchDetailModal: React.FC<LogoMatchDetailModalProps> = ({
                 <form onSubmit={handleAddEvidenceSubmit} className="p-4 rounded-xl bg-slate-950/80 border border-indigo-500/40 space-y-3">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="text-[11px] font-bold text-slate-400 block mb-1">Artifact Type</label>
+                      <label className="text-xs font-bold text-slate-400 block mb-1">Artifact Type</label>
                       <select
                         value={evidenceType}
                         onChange={(e) => setEvidenceType(e.target.value as any)}
@@ -729,7 +729,7 @@ export const LogoMatchDetailModal: React.FC<LogoMatchDetailModalProps> = ({
                       </select>
                     </div>
                     <div>
-                      <label className="text-[11px] font-bold text-slate-400 block mb-1">Evidence Value or URI</label>
+                      <label className="text-xs font-bold text-slate-400 block mb-1">Evidence Value or URI</label>
                       <input
                         type="text"
                         placeholder="https://... or base64..."
@@ -769,19 +769,19 @@ export const LogoMatchDetailModal: React.FC<LogoMatchDetailModalProps> = ({
                     <div key={item.id} className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 space-y-2">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center space-x-2">
-                          <span className="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-mono text-[10px] font-bold">
+                          <span className="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-mono text-xs font-bold">
                             {item.evidenceType}
                           </span>
                           <span className="text-xs font-bold text-white">{item.source}</span>
                         </div>
-                        <span className="text-[11px] text-slate-400 font-mono">
+                        <span className="text-xs text-slate-400 font-mono">
                           {new Date(item.collectedAt).toLocaleString()}
                         </span>
                       </div>
-                      <div className="p-2 rounded bg-black/50 border border-slate-800/80 font-mono text-[10px] text-slate-400 break-all">
+                      <div className="p-2 rounded bg-black/50 border border-slate-800/80 font-mono text-xs text-slate-400 break-all">
                         SHA-256: {item.sha256Hash}
                       </div>
-                      <div className="text-[11px] text-slate-400 flex justify-between">
+                      <div className="text-xs text-slate-400 flex justify-between">
                         <span>Immutable S3 Reference:</span>
                         <span className="font-mono text-indigo-300">{item.immutableReference}</span>
                       </div>
@@ -823,7 +823,7 @@ export const LogoMatchDetailModal: React.FC<LogoMatchDetailModalProps> = ({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="text-[11px] font-bold text-slate-400 block mb-1">Target Lifecycle State</label>
+                    <label className="text-xs font-bold text-slate-400 block mb-1">Target Lifecycle State</label>
                     <select
                       value={targetStatus}
                       onChange={(e) => setTargetStatus(e.target.value as any)}
@@ -838,7 +838,7 @@ export const LogoMatchDetailModal: React.FC<LogoMatchDetailModalProps> = ({
                   </div>
 
                   <div>
-                    <label className="text-[11px] font-bold text-slate-400 block mb-1">
+                    <label className="text-xs font-bold text-slate-400 block mb-1">
                       Compliance Audit Rationale (Mandatory)
                     </label>
                     <input
@@ -852,7 +852,7 @@ export const LogoMatchDetailModal: React.FC<LogoMatchDetailModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-bold text-slate-400 block mb-1">
+                  <label className="text-xs font-bold text-slate-400 block mb-1">
                     Internal Analyst Notes / Case Reference (Optional)
                   </label>
                   <textarea
@@ -894,17 +894,17 @@ export const LogoMatchDetailModal: React.FC<LogoMatchDetailModalProps> = ({
                             <span className="font-bold text-white">
                               {event.fromStatus.replace(/_/g, ' ')} → {event.toStatus.replace(/_/g, ' ')}
                             </span>
-                            <span className="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] text-slate-400">
+                            <span className="px-1.5 py-0.5 rounded bg-slate-800 text-xs text-slate-400">
                               {event.actor} ({event.actorRole})
                             </span>
                           </div>
-                          <span className="text-[10px] text-slate-500 font-mono">
+                          <span className="text-xs text-slate-500 font-mono">
                             {new Date(event.timestamp).toLocaleString()}
                           </span>
                         </div>
                         <p className="text-slate-300">{event.reason}</p>
                         {event.comments && (
-                          <p className="text-[11px] text-slate-400 italic">Notes: {event.comments}</p>
+                          <p className="text-xs text-slate-400 italic">Notes: {event.comments}</p>
                         )}
                       </div>
                     </div>

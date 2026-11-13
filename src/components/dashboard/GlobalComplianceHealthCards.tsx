@@ -296,7 +296,7 @@ const SleekSparklineChart: React.FC<SparklineChartProps> = ({
       {/* Floating Hover Tooltip */}
       {activePoint && (
         <div
-          className="absolute pointer-events-none z-20 px-2.5 py-1.5 rounded-md shadow-2xl text-[10px] font-mono whitespace-nowrap transform -translate-x-1/2 -translate-y-full transition-transform duration-75 border"
+          className="absolute pointer-events-none z-20 px-2.5 py-1.5 rounded-md shadow-2xl text-xs font-mono whitespace-nowrap transform -translate-x-1/2 -translate-y-full transition-transform duration-75 border"
           style={{
             backgroundColor: 'var(--skanda-bg-elevated, #0D1424)',
             borderColor: 'var(--skanda-border, #1B2639)',
@@ -308,7 +308,7 @@ const SleekSparklineChart: React.FC<SparklineChartProps> = ({
           <div className="flex items-center space-x-1.5 font-bold">
             <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: theme.stroke }} />
             <span style={{ color: 'var(--skanda-text-heading, #FFFFFF)' }}>{activePoint.data.value}{unit}</span>
-            <span className="text-[9px]" style={{ color: 'var(--skanda-text-muted, #94A3B8)' }}>({activePoint.data.date})</span>
+            <span className="text-xs" style={{ color: 'var(--skanda-text-muted, #94A3B8)' }}>({activePoint.data.date})</span>
           </div>
         </div>
       )}
@@ -703,7 +703,7 @@ export const GlobalComplianceHealthCards: React.FC<{
               }`}>
                 <span>Global Compliance Health</span>
               </h2>
-              <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold font-mono border shadow-2xs ${
+              <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold font-mono border shadow-2xs ${
                 isLight
                   ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
                   : 'bg-emerald-950/80 text-emerald-300 border-emerald-700/60'
@@ -863,7 +863,7 @@ export const GlobalComplianceHealthCards: React.FC<{
                   </div>
 
                   <span
-                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full border whitespace-nowrap ${
+                    className={`text-xs font-bold px-2 py-0.5 rounded-full border whitespace-nowrap ${
                       card.statusType === 'success'
                         ? isLight ? 'bg-emerald-50 text-emerald-800 border-emerald-300' : 'bg-emerald-950/80 text-emerald-300 border-emerald-700/60'
                         : card.statusType === 'warning'
@@ -900,7 +900,7 @@ export const GlobalComplianceHealthCards: React.FC<{
                         <TrendingDown className="w-3.5 h-3.5 shrink-0 stroke-[2.5]" />
                       )}
                     </span>
-                    <span className={`text-[11px] font-bold font-mono shrink-0 ${
+                    <span className={`text-xs font-bold font-mono shrink-0 ${
                       isLight ? 'text-slate-700' : 'text-slate-200'
                     }`}>
                       {card.id === 'open_findings' ? 'Open Items' : 'Index'}
@@ -909,7 +909,7 @@ export const GlobalComplianceHealthCards: React.FC<{
 
                   {/* Percentage-Based Trend Delta Pill with explicit improving/declining status */}
                   <div
-                    className={`h-5.5 px-2 inline-flex items-center justify-center space-x-1 rounded-md text-[10px] font-bold font-mono border whitespace-nowrap shrink-0 leading-none justify-self-end ${
+                    className={`h-5.5 px-2 inline-flex items-center justify-center space-x-1 rounded-md text-xs font-bold font-mono border whitespace-nowrap shrink-0 leading-none justify-self-end ${
                       card.trendIsPositive
                         ? isLight ? 'bg-emerald-50 text-emerald-900 border-emerald-300 shadow-2xs' : 'bg-emerald-500/15 text-emerald-200 border-emerald-500/30'
                         : isLight ? 'bg-rose-50 text-rose-900 border-rose-300 shadow-2xs' : 'bg-rose-500/15 text-rose-200 border-rose-500/30'
@@ -922,7 +922,7 @@ export const GlobalComplianceHealthCards: React.FC<{
                       <TrendingDown className="w-3 h-3 shrink-0 text-rose-500" />
                     )}
                     <span className="whitespace-nowrap leading-none font-bold">{card.trendValue}</span>
-                    <span className={`text-[9px] font-medium hidden sm:inline ${
+                    <span className={`text-xs font-medium hidden sm:inline ${
                       card.trendIsPositive
                         ? isLight ? 'text-emerald-700' : 'text-emerald-300/80'
                         : isLight ? 'text-rose-700' : 'text-rose-300/80'
@@ -936,11 +936,11 @@ export const GlobalComplianceHealthCards: React.FC<{
                 <div className={`my-2.5 pt-1 border-t ${
                   isLight ? 'border-slate-200/80' : 'border-slate-800/40'
                 }`}>
-                  <div className={`flex items-center justify-between text-[9px] font-mono mb-1 ${
+                  <div className={`flex items-center justify-between text-xs font-mono mb-1 ${
                     isLight ? 'text-slate-700 font-bold' : 'text-slate-300 font-bold'
                   }`}>
                     <span>{sparkData[0]?.date}</span>
-                    <span className="text-[9px] uppercase tracking-wider font-bold">
+                    <span className="text-xs uppercase tracking-wider font-bold">
                       {timeRange} Trendline
                     </span>
                     <span>{sparkData[sparkData.length - 1]?.date}</span>
@@ -968,7 +968,7 @@ export const GlobalComplianceHealthCards: React.FC<{
                           : 'bg-slate-950/70 border-slate-800/60 text-white'
                       }`}
                     >
-                      <div className={`text-[11px] font-bold font-mono ${
+                      <div className={`text-xs font-bold font-mono ${
                         sm.accentColor
                           ? isLight && sm.accentColor.includes('emerald') ? 'text-emerald-700 font-black'
                           : isLight && sm.accentColor.includes('rose') ? 'text-rose-700 font-black'
@@ -980,7 +980,7 @@ export const GlobalComplianceHealthCards: React.FC<{
                       }`}>
                         {sm.value}
                       </div>
-                      <div className={`text-[9px] truncate mt-0.5 font-semibold ${
+                      <div className={`text-xs truncate mt-0.5 font-semibold ${
                         isLight ? 'text-slate-700' : 'text-slate-300'
                       }`}>
                         {sm.label}
@@ -990,14 +990,14 @@ export const GlobalComplianceHealthCards: React.FC<{
                 </div>
 
                 {/* Target & Benchmarking Footer */}
-                <div className={`flex items-center justify-between text-[10px] pt-1.5 px-0.5 ${
+                <div className={`flex items-center justify-between text-xs pt-1.5 px-0.5 ${
                   isLight ? 'text-slate-700' : 'text-slate-300'
                 }`}>
                   <span className="flex items-center space-x-1 truncate font-medium">
                     <span>Target:</span>
                     <strong className={`font-mono ${isLight ? 'text-slate-950 font-black' : 'text-white font-black'}`}>{card.targetBenchmark}</strong>
                   </span>
-                  <div className={`flex items-center space-x-1 font-bold text-[10px] ${
+                  <div className={`flex items-center space-x-1 font-bold text-xs ${
                     isLight ? 'text-indigo-700 group-hover:text-indigo-900' : 'text-indigo-300 group-hover:text-white'
                   }`}>
                     <span>Inspect</span>
@@ -1031,7 +1031,7 @@ export const GlobalComplianceHealthCards: React.FC<{
                     {activeModalCard.id === 'harmonization_freshness' && <Layers className="w-5 h-5" />}
                   </div>
                   <div>
-                    <span className="text-[10px] font-bold font-mono tracking-wider text-slate-400 uppercase">
+                    <span className="text-xs font-bold font-mono tracking-wider text-slate-400 uppercase">
                       Global Compliance Health Telemetry Deep Dive
                     </span>
                     <h3 className="text-base sm:text-lg font-black text-white tracking-tight">
@@ -1070,7 +1070,7 @@ export const GlobalComplianceHealthCards: React.FC<{
                       )}
                     </span>
                     <span
-                      className={`inline-flex items-center space-x-1 px-2 py-0.5 rounded-md text-[11px] font-bold font-mono border ${
+                      className={`inline-flex items-center space-x-1 px-2 py-0.5 rounded-md text-xs font-bold font-mono border ${
                         activeModalCard.trendIsPositive
                           ? 'bg-emerald-950/80 text-emerald-300 border-emerald-600/50'
                           : 'bg-rose-950/80 text-rose-300 border-rose-600/50'
@@ -1083,7 +1083,7 @@ export const GlobalComplianceHealthCards: React.FC<{
                         <TrendingDown className="w-3 h-3 shrink-0 text-rose-400" />
                       )}
                       <span>{activeModalCard.trendValue}</span>
-                      <span className="text-[10px] font-medium text-slate-300">
+                      <span className="text-xs font-medium text-slate-300">
                         ({activeModalCard.trendIsPositive ? 'improving' : 'declining'})
                       </span>
                     </span>
@@ -1110,7 +1110,7 @@ export const GlobalComplianceHealthCards: React.FC<{
                     <BarChart3 className="w-3.5 h-3.5 text-indigo-400" />
                     <span>Historical Telemetry Curve ({timeRange} Window)</span>
                   </h4>
-                  <div className="flex items-center space-x-1 bg-slate-900 rounded-lg p-0.5 border border-slate-800 text-[11px] font-mono">
+                  <div className="flex items-center space-x-1 bg-slate-900 rounded-lg p-0.5 border border-slate-800 text-xs font-mono">
                     {(['7D', '30D', '90D', '1Y'] as HealthTimeRange[]).map((r) => (
                       <button
                         key={r}
@@ -1140,19 +1140,19 @@ export const GlobalComplianceHealthCards: React.FC<{
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-800/60 text-xs">
                   <div className="p-2 rounded-lg bg-slate-900 border border-slate-800">
-                    <span className="text-[10px] text-slate-400">Target Benchmark</span>
+                    <span className="text-xs text-slate-400">Target Benchmark</span>
                     <p className="font-bold text-white font-mono">{activeModalCard.targetBenchmark}</p>
                   </div>
                   <div className="p-2 rounded-lg bg-slate-900 border border-slate-800">
-                    <span className="text-[10px] text-slate-400">Industry Standard</span>
+                    <span className="text-xs text-slate-400">Industry Standard</span>
                     <p className="font-bold text-slate-300 font-mono">{activeModalCard.industryAverage}</p>
                   </div>
                   <div className="p-2 rounded-lg bg-slate-900 border border-slate-800">
-                    <span className="text-[10px] text-slate-400">Current Velocity</span>
+                    <span className="text-xs text-slate-400">Current Velocity</span>
                     <p className="font-bold text-emerald-400 font-mono">{activeModalCard.deltaText}</p>
                   </div>
                   <div className="p-2 rounded-lg bg-slate-900 border border-slate-800">
-                    <span className="text-[10px] text-slate-400">Freshness SLA</span>
+                    <span className="text-xs text-slate-400">Freshness SLA</span>
                     <p className="font-bold text-cyan-400 font-mono">Real-Time</p>
                   </div>
                 </div>
@@ -1160,7 +1160,7 @@ export const GlobalComplianceHealthCards: React.FC<{
 
               {/* Action Buttons */}
               <div className="flex items-center justify-between pt-2 border-t border-slate-800">
-                <span className="text-[11px] text-slate-400">
+                <span className="text-xs text-slate-400">
                   Continuous multi-tenant monitoring synchronized with Phoenix GRC engine.
                 </span>
 
@@ -1207,7 +1207,7 @@ export const GlobalComplianceHealthCards: React.FC<{
                   </div>
                   <div>
                     <h3 className="text-sm font-bold text-white">Global Compliance Health Diagnostics</h3>
-                    <p className="text-[11px] text-slate-400 font-mono">Ran automated telemetry scan on {new Date().toLocaleTimeString()}</p>
+                    <p className="text-xs text-slate-400 font-mono">Ran automated telemetry scan on {new Date().toLocaleTimeString()}</p>
                   </div>
                 </div>
                 <button onClick={() => setShowDiagnosticsModal(false)} className="text-slate-400 hover:text-white">

@@ -212,7 +212,7 @@ export const ISO27001ControlDrillDownDetailView: React.FC<ISO27001ControlDrillDo
       <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-[#1E293B]">
         {/* Control Selector Combobox */}
         <div className="relative flex-1 min-w-[280px] max-w-xl">
-          <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+          <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
             Target ISO/IEC 27001:2022 Control (SQLite Master Catalog)
           </label>
           <div className="relative">
@@ -281,7 +281,7 @@ export const ISO27001ControlDrillDownDetailView: React.FC<ISO27001ControlDrillDo
                         }`}
                       >
                         <div className="flex items-center space-x-2 truncate">
-                          <span className={`px-1.5 py-0.5 rounded font-mono font-bold text-[11px] ${
+                          <span className={`px-1.5 py-0.5 rounded font-mono font-bold text-xs ${
                             isSelected
                               ? 'bg-white/20 text-white'
                               : 'bg-indigo-500/15 text-indigo-400'
@@ -290,7 +290,7 @@ export const ISO27001ControlDrillDownDetailView: React.FC<ISO27001ControlDrillDo
                           </span>
                           <span className="truncate">{c.title}</span>
                         </div>
-                        <span className={`text-[10px] ml-2 shrink-0 ${isSelected ? 'text-indigo-100' : 'text-slate-400'}`}>
+                        <span className={`text-xs ml-2 shrink-0 ${isSelected ? 'text-indigo-100' : 'text-slate-400'}`}>
                           {c.theme}
                         </span>
                       </button>
@@ -310,13 +310,13 @@ export const ISO27001ControlDrillDownDetailView: React.FC<ISO27001ControlDrillDo
         {/* Database Engine Status & Action Controls */}
         <div className="flex items-center space-x-2 self-end">
           {/* Database Telemetry Badge */}
-          <div className={`px-3 py-1.5 rounded-lg border flex items-center space-x-2 text-[11px] font-mono ${
+          <div className={`px-3 py-1.5 rounded-lg border flex items-center space-x-2 text-xs font-mono ${
             isLight ? 'bg-slate-50 border-slate-200 text-slate-600' : 'bg-[#121E33] border-[#1E2E4A] text-slate-300'
           }`}>
             <Database className="w-3.5 h-3.5 text-emerald-400" />
             <span>SQLite Relational</span>
             {controlData && (
-              <span className="px-1.5 py-0.2 rounded text-[10px] bg-emerald-500/20 text-emerald-400 font-bold">
+              <span className="px-1.5 py-0.2 rounded text-xs bg-emerald-500/20 text-emerald-400 font-bold">
                 {controlData.databaseTelemetry.queryLatencyMs}ms
               </span>
             )}
@@ -411,7 +411,7 @@ export const ISO27001ControlDrillDownDetailView: React.FC<ISO27001ControlDrillDo
                   Authoritative ISO 27001 Status Breakdown (SQLite Engine)
                 </h3>
               </div>
-              <span className="text-[11px] text-slate-400 font-mono">
+              <span className="text-xs text-slate-400 font-mono">
                 Framework Total: {controlData.breakdownCounts.framework.total} Controls (100%)
               </span>
             </div>
@@ -427,7 +427,7 @@ export const ISO27001ControlDrillDownDetailView: React.FC<ISO27001ControlDrillDo
                     <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                     <span className="font-bold text-xs text-emerald-400">Verified</span>
                   </div>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300">
+                  <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300">
                     {controlData.breakdownCounts.framework.verifiedPercentage}%
                   </span>
                 </div>
@@ -435,9 +435,9 @@ export const ISO27001ControlDrillDownDetailView: React.FC<ISO27001ControlDrillDo
                   <span className="text-2xl font-bold font-mono text-emerald-400">
                     {controlData.breakdownCounts.framework.verified}
                   </span>
-                  <span className="text-[11px] text-slate-400">controls verified</span>
+                  <span className="text-xs text-slate-400">controls verified</span>
                 </div>
-                <p className="text-[10px] text-slate-400 mt-1.5 leading-snug">
+                <p className="text-xs text-slate-400 mt-1.5 leading-snug">
                   Operational tests pass with validated SHA-256 evidence; zero open non-conformities.
                 </p>
               </div>
@@ -451,7 +451,7 @@ export const ISO27001ControlDrillDownDetailView: React.FC<ISO27001ControlDrillDo
                     <AlertTriangle className="w-4 h-4 text-amber-400" />
                     <span className="font-bold text-xs text-amber-400">Remediating</span>
                   </div>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300">
+                  <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-amber-500/20 text-amber-300">
                     {controlData.breakdownCounts.framework.remediatingPercentage}%
                   </span>
                 </div>
@@ -459,9 +459,9 @@ export const ISO27001ControlDrillDownDetailView: React.FC<ISO27001ControlDrillDo
                   <span className="text-2xl font-bold font-mono text-amber-400">
                     {controlData.breakdownCounts.framework.remediating}
                   </span>
-                  <span className="text-[11px] text-slate-400">controls in progress</span>
+                  <span className="text-xs text-slate-400">controls in progress</span>
                 </div>
-                <p className="text-[10px] text-slate-400 mt-1.5 leading-snug">
+                <p className="text-xs text-slate-400 mt-1.5 leading-snug">
                   Active CAPA ticket, draft telemetry or minor operating gap under remedial schedule.
                 </p>
               </div>
@@ -475,7 +475,7 @@ export const ISO27001ControlDrillDownDetailView: React.FC<ISO27001ControlDrillDo
                     <XCircle className="w-4 h-4 text-rose-400" />
                     <span className="font-bold text-xs text-rose-400">Failed</span>
                   </div>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-rose-500/20 text-rose-300">
+                  <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-rose-500/20 text-rose-300">
                     {controlData.breakdownCounts.framework.failedPercentage}%
                   </span>
                 </div>
@@ -483,9 +483,9 @@ export const ISO27001ControlDrillDownDetailView: React.FC<ISO27001ControlDrillDo
                   <span className="text-2xl font-bold font-mono text-rose-400">
                     {controlData.breakdownCounts.framework.failed}
                   </span>
-                  <span className="text-[11px] text-slate-400">controls deficient</span>
+                  <span className="text-xs text-slate-400">controls deficient</span>
                 </div>
-                <p className="text-[10px] text-slate-400 mt-1.5 leading-snug">
+                <p className="text-xs text-slate-400 mt-1.5 leading-snug">
                   Audit non-conformity logged, missing mandatory evidence, or SLA expired.
                 </p>
               </div>
@@ -519,12 +519,12 @@ export const ISO27001ControlDrillDownDetailView: React.FC<ISO27001ControlDrillDo
                 <span className="font-semibold text-slate-300">
                   Domain Context: <span className="text-white font-bold">{controlData.breakdownCounts.category.categoryName} Theme</span>
                 </span>
-                <span className="text-slate-400 text-[11px]">
+                <span className="text-slate-400 text-xs">
                   ({controlData.breakdownCounts.category.total} Controls)
                 </span>
               </div>
 
-              <div className="flex items-center space-x-3 text-[11px] font-mono">
+              <div className="flex items-center space-x-3 text-xs font-mono">
                 <span className="text-emerald-400">
                   ● Verified: {controlData.breakdownCounts.category.verified}
                 </span>
@@ -555,19 +555,19 @@ export const ISO27001ControlDrillDownDetailView: React.FC<ISO27001ControlDrillDo
                   <span className="px-2.5 py-1 rounded-md font-mono text-sm font-bold bg-black/40 border border-white/10 text-white">
                     {controlData.control.controlCode}
                   </span>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                  <span className="px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                     {controlData.control.category}
                   </span>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-slate-800 text-slate-300">
+                  <span className="px-2 py-0.5 rounded text-xs font-medium bg-slate-800 text-slate-300">
                     {controlData.control.controlType}
                   </span>
                   {controlData.control.isNewIn2022 && (
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                    <span className="px-2 py-0.5 rounded text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
                       New in 2022
                     </span>
                   )}
                   {controlData.control.iso2013Mapping && (
-                    <span className="text-[10px] text-slate-400 font-mono">
+                    <span className="text-xs text-slate-400 font-mono">
                       (2013: {controlData.control.iso2013Mapping})
                     </span>
                   )}
@@ -592,7 +592,7 @@ export const ISO27001ControlDrillDownDetailView: React.FC<ISO27001ControlDrillDo
                 <span className="text-xs uppercase tracking-wide">
                   {controlData.control.breakdownStatus}
                 </span>
-                <span className="text-[10px] font-mono opacity-80 pl-1 border-l border-current">
+                <span className="text-xs font-mono opacity-80 pl-1 border-l border-current">
                   L{controlData.control.maturityLevel} Maturity
                 </span>
               </div>
@@ -610,7 +610,7 @@ export const ISO27001ControlDrillDownDetailView: React.FC<ISO27001ControlDrillDo
             <div className={`p-3 rounded-lg border text-xs leading-relaxed ${
               isLight ? 'bg-white border-slate-200 text-slate-700' : 'bg-[#0E1726] border-[#1E2E48] text-slate-300'
             }`}>
-              <span className="font-bold text-slate-400 uppercase tracking-wider text-[10px] block mb-1">
+              <span className="font-bold text-slate-400 uppercase tracking-wider text-xs block mb-1">
                 ISO/IEC 27001:2022 Annex A Specification
               </span>
               {controlData.control.description}
@@ -621,13 +621,13 @@ export const ISO27001ControlDrillDownDetailView: React.FC<ISO27001ControlDrillDo
               <div className={`p-2 rounded-lg border ${
                 isLight ? 'bg-slate-100/60 border-slate-200' : 'bg-[#121E33] border-[#1C2C46]'
               }`}>
-                <span className="text-[10px] text-slate-400 block font-medium">Implementation Status</span>
+                <span className="text-xs text-slate-400 block font-medium">Implementation Status</span>
                 <span className="font-semibold text-white">{controlData.control.implementationStatus}</span>
               </div>
               <div className={`p-2 rounded-lg border ${
                 isLight ? 'bg-slate-100/60 border-slate-200' : 'bg-[#121E33] border-[#1C2C46]'
               }`}>
-                <span className="text-[10px] text-slate-400 block font-medium">Operating Effectiveness</span>
+                <span className="text-xs text-slate-400 block font-medium">Operating Effectiveness</span>
                 <span className={`font-semibold ${
                   controlData.control.effectiveness === 'Effective'
                     ? 'text-emerald-400'
@@ -641,13 +641,13 @@ export const ISO27001ControlDrillDownDetailView: React.FC<ISO27001ControlDrillDo
               <div className={`p-2 rounded-lg border ${
                 isLight ? 'bg-slate-100/60 border-slate-200' : 'bg-[#121E33] border-[#1C2C46]'
               }`}>
-                <span className="text-[10px] text-slate-400 block font-medium">Responsible Unit</span>
+                <span className="text-xs text-slate-400 block font-medium">Responsible Unit</span>
                 <span className="font-semibold text-white truncate block">{controlData.control.responsibleDepartment}</span>
               </div>
               <div className={`p-2 rounded-lg border ${
                 isLight ? 'bg-slate-100/60 border-slate-200' : 'bg-[#121E33] border-[#1C2C46]'
               }`}>
-                <span className="text-[10px] text-slate-400 block font-medium">Collection SLA / Cadence</span>
+                <span className="text-xs text-slate-400 block font-medium">Collection SLA / Cadence</span>
                 <span className="font-semibold text-white">
                   {controlData.control.evidenceCollectionSlaDays}d / {controlData.control.monitoringFrequency}
                 </span>
@@ -671,7 +671,7 @@ export const ISO27001ControlDrillDownDetailView: React.FC<ISO27001ControlDrillDo
                 >
                   <CheckSquare className="w-3.5 h-3.5" />
                   <span>Verification Criteria Breakdown</span>
-                  <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-black/30">
+                  <span className="px-1.5 py-0.2 rounded text-xs font-mono bg-black/30">
                     {controlData.breakdownCounts.checklistCounts.total}
                   </span>
                 </button>
@@ -688,7 +688,7 @@ export const ISO27001ControlDrillDownDetailView: React.FC<ISO27001ControlDrillDo
                 >
                   <FileCheck className="w-3.5 h-3.5" />
                   <span>Evidence &amp; Findings</span>
-                  <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-black/30">
+                  <span className="px-1.5 py-0.2 rounded text-xs font-mono bg-black/30">
                     {controlData.control.evidenceCount} Evd / {controlData.control.openFindingCount} NC
                   </span>
                 </button>
@@ -724,7 +724,7 @@ export const ISO27001ControlDrillDownDetailView: React.FC<ISO27001ControlDrillDo
 
               {/* Checklist Filter Controls (Only visible on checklist tab) */}
               {activeTab === 'checklist' && (
-                <div className="flex items-center space-x-1 text-[11px]">
+                <div className="flex items-center space-x-1 text-xs">
                   <span className="text-slate-400 mr-1 flex items-center">
                     <ListFilter className="w-3 h-3 mr-1" /> Filter:
                   </span>
@@ -733,7 +733,7 @@ export const ISO27001ControlDrillDownDetailView: React.FC<ISO27001ControlDrillDo
                       key={f}
                       type="button"
                       onClick={() => setChecklistFilter(f)}
-                      className={`px-2 py-0.5 rounded text-[10px] font-semibold transition cursor-pointer ${
+                      className={`px-2 py-0.5 rounded text-xs font-semibold transition cursor-pointer ${
                         checklistFilter === f
                           ? f === 'Verified' ? 'bg-emerald-600 text-white' :
                             f === 'Remediating' ? 'bg-amber-600 text-white' :
@@ -779,13 +779,13 @@ export const ISO27001ControlDrillDownDetailView: React.FC<ISO27001ControlDrillDo
                       <p className="text-xs text-slate-300 leading-relaxed pl-6">
                         {item.details}
                       </p>
-                      <div className="text-[11px] text-slate-400 pl-6 pt-1 flex items-center space-x-2 font-mono">
+                      <div className="text-xs text-slate-400 pl-6 pt-1 flex items-center space-x-2 font-mono">
                         <span>Method: {item.auditorMethod}</span>
                       </div>
                     </div>
 
                     <div className="flex sm:flex-col items-end justify-between sm:justify-start gap-1 shrink-0">
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${
+                      <span className={`px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider ${
                         item.status === 'Verified'
                           ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
                           : item.status === 'Remediating'
@@ -794,7 +794,7 @@ export const ISO27001ControlDrillDownDetailView: React.FC<ISO27001ControlDrillDo
                       }`}>
                         {item.status}
                       </span>
-                      <span className="text-[10px] text-slate-400 font-mono">
+                      <span className="text-xs text-slate-400 font-mono">
                         Audited: {item.lastChecked}
                       </span>
                     </div>
@@ -832,7 +832,7 @@ export const ISO27001ControlDrillDownDetailView: React.FC<ISO27001ControlDrillDo
                             <FileText className="w-4 h-4 text-indigo-400" />
                             <span className="font-semibold text-white">{ev.title}</span>
                           </div>
-                          <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                          <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                             ev.status === 'Verified'
                               ? 'bg-emerald-500/20 text-emerald-300'
                               : 'bg-amber-500/20 text-amber-300'
@@ -841,13 +841,13 @@ export const ISO27001ControlDrillDownDetailView: React.FC<ISO27001ControlDrillDo
                           </span>
                         </div>
 
-                        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-400">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-400">
                           <span>File: {ev.fileName}</span>
                           <span>Uploaded: {ev.uploadedDate}</span>
                         </div>
 
                         {/* SHA-256 Hash */}
-                        <div className="flex items-center justify-between p-2 rounded bg-black/40 border border-white/5 text-[11px] font-mono">
+                        <div className="flex items-center justify-between p-2 rounded bg-black/40 border border-white/5 text-xs font-mono">
                           <div className="flex items-center space-x-2 truncate">
                             <Lock className="w-3 h-3 text-emerald-400 shrink-0" />
                             <span className="text-slate-400">SHA-256:</span>
@@ -864,7 +864,7 @@ export const ISO27001ControlDrillDownDetailView: React.FC<ISO27001ControlDrillDo
                             ) : (
                               <Copy className="w-3.5 h-3.5" />
                             )}
-                            <span className="text-[10px]">{copiedHash === ev.id ? 'Copied' : 'Copy'}</span>
+                            <span className="text-xs">{copiedHash === ev.id ? 'Copied' : 'Copy'}</span>
                           </button>
                         </div>
                       </div>
@@ -892,12 +892,12 @@ export const ISO27001ControlDrillDownDetailView: React.FC<ISO27001ControlDrillDo
                       >
                         <div className="flex items-center justify-between">
                           <div className="flex items-center space-x-2">
-                            <span className="px-1.5 py-0.5 rounded font-mono font-bold text-[10px] bg-rose-500/20 text-rose-300">
+                            <span className="px-1.5 py-0.5 rounded font-mono font-bold text-xs bg-rose-500/20 text-rose-300">
                               {f.findingCode}
                             </span>
                             <span className="font-semibold text-white">{f.title}</span>
                           </div>
-                          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300">
+                          <span className="px-2 py-0.5 rounded text-xs font-bold bg-rose-500/20 text-rose-300">
                             {f.severity} Severity
                           </span>
                         </div>
@@ -916,7 +916,7 @@ export const ISO27001ControlDrillDownDetailView: React.FC<ISO27001ControlDrillDo
                           </div>
                         )}
 
-                        <div className="text-[11px] font-mono text-slate-400 flex items-center justify-between">
+                        <div className="text-xs font-mono text-slate-400 flex items-center justify-between">
                           <span>Status: {f.status}</span>
                           <span>Target Resolution: {f.targetRemediationDate}</span>
                         </div>
@@ -951,28 +951,28 @@ export const ISO27001ControlDrillDownDetailView: React.FC<ISO27001ControlDrillDo
                   </button>
                 </div>
 
-                <div className={`p-3 rounded-lg border font-mono text-[11px] grid grid-cols-2 sm:grid-cols-4 gap-2 ${
+                <div className={`p-3 rounded-lg border font-mono text-xs grid grid-cols-2 sm:grid-cols-4 gap-2 ${
                   isLight ? 'bg-slate-50 border-slate-200' : 'bg-[#101A2C] border-[#1C2C46]'
                 }`}>
                   <div>
-                    <span className="text-slate-400 block text-[10px]">Storage Engine</span>
+                    <span className="text-slate-400 block text-xs">Storage Engine</span>
                     <span className="text-emerald-400 font-bold">{controlData.databaseTelemetry.storageEngine}</span>
                   </div>
                   <div>
-                    <span className="text-slate-400 block text-[10px]">Database Host</span>
+                    <span className="text-slate-400 block text-xs">Database Host</span>
                     <span className="text-white truncate block">{controlData.databaseTelemetry.databaseHost.replace(/^.*@/, '')}</span>
                   </div>
                   <div>
-                    <span className="text-slate-400 block text-[10px]">Active Schema</span>
+                    <span className="text-slate-400 block text-xs">Active Schema</span>
                     <span className="text-white font-bold">{controlData.databaseTelemetry.databaseSchema}</span>
                   </div>
                   <div>
-                    <span className="text-slate-400 block text-[10px]">Query Latency</span>
+                    <span className="text-slate-400 block text-xs">Query Latency</span>
                     <span className="text-indigo-400 font-bold">{controlData.databaseTelemetry.queryLatencyMs} ms</span>
                   </div>
                 </div>
 
-                <div className="relative rounded-xl overflow-hidden border border-slate-700 bg-black/80 p-3 font-mono text-[11px] text-indigo-300">
+                <div className="relative rounded-xl overflow-hidden border border-slate-700 bg-black/80 p-3 font-mono text-xs text-indigo-300">
                   <pre className="overflow-x-auto whitespace-pre-wrap leading-relaxed">
                     {controlData.databaseTelemetry.executedSqlQuery}
                   </pre>
@@ -999,7 +999,7 @@ export const ISO27001ControlDrillDownDetailView: React.FC<ISO27001ControlDrillDo
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
                       Assigned Breakdown Status
                     </label>
                     <select
@@ -1018,7 +1018,7 @@ export const ISO27001ControlDrillDownDetailView: React.FC<ISO27001ControlDrillDo
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
                       Operational Effectiveness
                     </label>
                     <select
@@ -1038,7 +1038,7 @@ export const ISO27001ControlDrillDownDetailView: React.FC<ISO27001ControlDrillDo
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
                     Auditor Review Assessment &amp; Rationale Note
                   </label>
                   <textarea
@@ -1078,7 +1078,7 @@ export const ISO27001ControlDrillDownDetailView: React.FC<ISO27001ControlDrillDo
               <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">
                 Peer Controls in {controlData.control.category} Domain ({controlData.relatedControls.length})
               </h4>
-              <span className="text-[11px] text-slate-400">
+              <span className="text-xs text-slate-400">
                 Click any peer control to drill down
               </span>
             </div>
@@ -1097,7 +1097,7 @@ export const ISO27001ControlDrillDownDetailView: React.FC<ISO27001ControlDrillDo
                 >
                   <div className="truncate mr-2">
                     <div className="flex items-center space-x-1.5">
-                      <span className="font-mono font-bold text-[11px] text-indigo-400">
+                      <span className="font-mono font-bold text-xs text-indigo-400">
                         {rel.controlCode}
                       </span>
                     </div>
@@ -1106,7 +1106,7 @@ export const ISO27001ControlDrillDownDetailView: React.FC<ISO27001ControlDrillDo
                     </span>
                   </div>
 
-                  <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold shrink-0 ${
+                  <span className={`px-1.5 py-0.5 rounded text-xs font-bold shrink-0 ${
                     rel.breakdownStatus === 'Verified'
                       ? 'bg-emerald-500/20 text-emerald-300'
                       : rel.breakdownStatus === 'Remediating'

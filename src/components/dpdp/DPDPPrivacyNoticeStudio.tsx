@@ -78,7 +78,7 @@ export const DPDPPrivacyNoticeStudio: React.FC<DPDPPrivacyNoticeStudioProps> = (
             <Globe className="w-4 h-4 text-indigo-600" />
             <span>Multilingual Privacy Notice Studio</span>
           </h2>
-          <p className="text-[11px] text-slate-500">
+          <p className="text-xs text-slate-500">
             Author, version, and certify plain-language privacy notices under Section 5 & Rule 4 across Indian languages.
           </p>
         </div>
@@ -110,9 +110,9 @@ export const DPDPPrivacyNoticeStudio: React.FC<DPDPPrivacyNoticeStudioProps> = (
               >
                 <div className="flex items-center justify-between">
                   <span>{n.title}</span>
-                  <span className="font-mono text-[10px]">v{n.currentVersion}</span>
+                  <span className="font-mono text-xs">v{n.currentVersion}</span>
                 </div>
-                <div className="text-[10px] text-slate-400 mt-1">{n.supportedLanguages.length} Languages Supported</div>
+                <div className="text-xs text-slate-400 mt-1">{n.supportedLanguages.length} Languages Supported</div>
               </div>
             ))}
           </div>
@@ -125,7 +125,7 @@ export const DPDPPrivacyNoticeStudio: React.FC<DPDPPrivacyNoticeStudioProps> = (
                 <span>Flesch Reading Ease:</span>
                 <span>{selectedNotice.readabilityScore?.fleschReadingEase || 74}/100</span>
               </div>
-              <div className="text-[11px] text-emerald-700 dark:text-emerald-300">
+              <div className="text-xs text-emerald-700 dark:text-emerald-300">
                 ✓ Rule 4 Plain Language Certified (Clear, concise & non-technical)
               </div>
             </div>
@@ -139,9 +139,9 @@ export const DPDPPrivacyNoticeStudio: React.FC<DPDPPrivacyNoticeStudioProps> = (
                 <div key={i} className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
                   <div className="flex items-center justify-between font-mono font-bold text-indigo-600">
                     <span>v{vh.version}</span>
-                    <span className="text-slate-400 text-[10px] font-sans">{vh.effectiveDate}</span>
+                    <span className="text-slate-400 text-xs font-sans">{vh.effectiveDate}</span>
                   </div>
-                  <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">{vh.changeSummary}</p>
+                  <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">{vh.changeSummary}</p>
                 </div>
               ))}
             </div>
@@ -168,7 +168,7 @@ export const DPDPPrivacyNoticeStudio: React.FC<DPDPPrivacyNoticeStudioProps> = (
                   </button>
                 ))}
               </div>
-              <span className="text-[10px] font-mono text-slate-400">Notice Code: {selectedNotice.noticeCode}</span>
+              <span className="text-xs font-mono text-slate-400">Notice Code: {selectedNotice.noticeCode}</span>
             </div>
 
             {/* Rendered Notice Content */}
@@ -178,7 +178,7 @@ export const DPDPPrivacyNoticeStudio: React.FC<DPDPPrivacyNoticeStudioProps> = (
               </h1>
 
               <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
-                <h4 className="font-bold text-slate-900 dark:text-white uppercase text-[11px]">1. Itemised Personal Data Elements Collected:</h4>
+                <h4 className="font-bold text-slate-900 dark:text-white uppercase text-xs">1. Itemised Personal Data Elements Collected:</h4>
                 <ul className="list-disc pl-4 space-y-0.5 text-slate-700 dark:text-slate-300">
                   {selectedNotice.itemizedDataElements?.map((item, idx) => (
                     <li key={idx}>{item}</li>
@@ -187,7 +187,7 @@ export const DPDPPrivacyNoticeStudio: React.FC<DPDPPrivacyNoticeStudioProps> = (
               </div>
 
               <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
-                <h4 className="font-bold text-slate-900 dark:text-white uppercase text-[11px]">2. Specified Purposes of Processing:</h4>
+                <h4 className="font-bold text-slate-900 dark:text-white uppercase text-xs">2. Specified Purposes of Processing:</h4>
                 <ul className="list-disc pl-4 space-y-0.5 text-slate-700 dark:text-slate-300">
                   {selectedNotice.specifiedPurposes?.map((purp, idx) => (
                     <li key={idx}>{purp}</li>
@@ -196,14 +196,14 @@ export const DPDPPrivacyNoticeStudio: React.FC<DPDPPrivacyNoticeStudioProps> = (
               </div>
 
               <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
-                <h4 className="font-bold text-slate-900 dark:text-white uppercase text-[11px]">3. Rights of Data Principal & Consent Withdrawal:</h4>
+                <h4 className="font-bold text-slate-900 dark:text-white uppercase text-xs">3. Rights of Data Principal & Consent Withdrawal:</h4>
                 <p className="text-slate-700 dark:text-slate-300 leading-relaxed">{selectedNotice.rightsInformationText}</p>
                 <p className="text-slate-700 dark:text-slate-300 leading-relaxed">{selectedNotice.withdrawalMechanismText}</p>
               </div>
 
               <div className="p-3.5 rounded-lg bg-indigo-50/60 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 space-y-1.5">
-                <h4 className="font-bold text-indigo-900 dark:text-indigo-200 uppercase text-[11px]">4. Statutory Data Protection Officer & Grievance Contact:</h4>
-                <div className="text-[11px] text-slate-700 dark:text-slate-300 space-y-0.5 font-sans">
+                <h4 className="font-bold text-indigo-900 dark:text-indigo-200 uppercase text-xs">4. Statutory Data Protection Officer & Grievance Contact:</h4>
+                <div className="text-xs text-slate-700 dark:text-slate-300 space-y-0.5 font-sans">
                   <div><strong>Name:</strong> {selectedNotice.grievanceRedressalOfficerContact?.name}</div>
                   <div><strong>Email:</strong> {selectedNotice.grievanceRedressalOfficerContact?.email} • <strong>Phone:</strong> {selectedNotice.grievanceRedressalOfficerContact?.phone}</div>
                   <div><strong>Statutory SLA:</strong> Formal response within {selectedNotice.grievanceRedressalOfficerContact?.responseSlaDays} days.</div>
@@ -233,7 +233,7 @@ export const DPDPPrivacyNoticeStudio: React.FC<DPDPPrivacyNoticeStudioProps> = (
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Change Summary & Regulatory Reason *
               </label>
               <textarea

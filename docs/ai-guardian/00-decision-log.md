@@ -1,0 +1,259 @@
+# SKANDA AI GUARDIAN — 00 Decision Log
+
+| Field | Value |
+|---|---|
+| Version / date | 1.0 · 2026-11-13 |
+| Owner (decision authority) | KarthicK |
+| Recorder | AI Guardian lead engineer (Gate 1 approval, P0) |
+| Baseline | Git `HEAD 8fdc701` + uncommitted working tree; read-only inspection recorded in `01-capability-assessment.md` |
+| Status | Gate 1 **APPROVED** by KarthicK on 2026-11-13 — D1–D8 confirmed in writing; D7 left unstated and therefore deferred by D9. Gate 2 design pack complete. |
+| Change rule | A recorded decision is superseded only by a new row (D9+) that names the decision it replaces. Never edit a past row in place. |
+
+## 1. How to read this log
+
+Each decision is recorded with the question as asked, the options offered, the decision taken, the rationale, the owner and the gate at which it is implemented. Where the option list required the decision-maker to "state which" (D7) or supply an alternative (D6 option b), that is stated explicitly.
+
+D1–D8 are **confirmed in writing by the decision owner (KarthicK) on 2026-11-13**, replacing the earlier recommendation-ordering record. One row (D7) arrived with its option template unfilled — no provider was named — so it is recorded as deferred by **D9** rather than guessed (Standing Rule 11: a new external dependency needs an explicit decision). Three decisions touch the Standing Rule 11 categories and carry a mandatory reconfirmation flag before the gate that implements them:
+
+| Decision | Rule 11 category | Reconfirmation required before |
+|---|---|---|
+| D5 | Enforcement defaults | Gate 3e (policy engine) |
+| D6 | Data retention | Gate 3d (retention job) |
+| D7 | New external dependency (KMS) | Gate 3c (secrets) |
+
+Those flags are recorded as open items in §4 and repeated in `05-data-model.md` and the relevant ADRs. They do **not** block Gate 2, which changes no code, schema, migration or configuration.
+
+## 2. Decisions D1–D8
+
+### D1 — System of record for AI Guardian data
+
+| Field | Value |
+|---|---|
+| Question | System of record for AI Guardian data |
+| Options | (a) PostgreSQL with RLS for all AI Guardian tables; SQLite only for local tests · (b) SQLite in the ZTNA pattern now, PostgreSQL later |
+| **Decision** | **(a) PostgreSQL with RLS for all AI Guardian tables; SQLite used only for local/test harnesses** |
+| Date | 2026-11-13 |
+| Owner | KarthicK |
+| Implemented at | Gate 3b (RLS activation for `aig_` tables), Gate 3e (tables) |
+| Rationale | AI Guardian stores prompt-derived metadata, policy decisions and reveal requests. Standing Rule 4 requires database-level isolation, and the platform's only working database-level control is PostgreSQL RLS. RLS SQL already exists and is written but never activated (`server/db/migrations/002_rls_policies.sql:1-45`), and the tenant-scoped transaction pattern that satisfies it is already implemented (`server/repositories/LiveMonitoringRepository.ts:575-594`, `SELECT set_config('app.current_tenant_id', $1, true)`). Choosing SQLite-now would repeat finding G-02 rather than close it. SQLite remains the local test backend because the ZTNA suites already run on it (`server/repositories/ZtnaRepository.ts:18`). |
+| Consequences | AI Guardian repositories need two implementations (PostgreSQL primary, SQLite test) behind one interface; the repository guard must be enforced in both. `aig_` tables are the first tables in the product that actually run under RLS, so migration 013 must be verified against a live PostgreSQL instance before Gate 3e completion. |
+| Linked | ADR-001 |
+
+### D2 — GenAI Sentinel screen (G-03)
+
+| Field | Value |
+|---|---|
+| Question | GenAI Sentinel screen (G-03) |
+| Options | (a) Hide behind a demo flag now; replace in P8 · (b) Keep visible with a "Simulated demo" banner |
+| **Decision** | **(a) Hide behind the existing demo flag now; replace with real AI Guardian data in P8 (Gate 5)** |
+| Date | 2026-11-13 |
+| Owner | KarthicK |
+| Implemented at | Gate 3a |
+| Rationale | The screen renders client-side keyword matches as `INTERCEPTED & BLOCKED` (`src/components/mas/realtime/FEATGenAIRiskSentinel.tsx:274-290`) with seeded prompt logs (`:94-233`). No enforcement exists behind it. A banner alone still leaves a "blocked" claim in front of customers; hiding it removes the claim entirely while keeping the file. The demo flag already exists and is used for exactly this purpose (`src/components/onboarding/OnboardingWizard.tsx:71-74`, `?demo=1` / `localStorage skanda_demo_tools`). |
+| Consequences | Non-demo users lose the screen (intended). The component file is retained, not deleted (Standing Rule 13). While shown under the demo flag it must carry an explicit "Simulated demo — no traffic is inspected" banner. Gate 5 replaces its content. |
+| Linked | 06-api-contracts.md (transparency), 07-test-plan.md §5 |
+
+### D3 — ISO 42001 red-team endpoint (G-04)
+
+| Field | Value |
+|---|---|
+| Question | ISO 42001 red-team endpoint (G-04) |
+| Options | (a) Return `SIMULATED` / `NOT_EXECUTED` results and label them · (b) Disable the endpoint |
+| **Decision** | **(a) Return `result: "SIMULATED" \| "NOT_EXECUTED"` with `simulated: true` and label it in the UI** |
+| Date | 2026-11-13 |
+| Owner | KarthicK |
+| Implemented at | Gate 3a |
+| Rationale | The handler currently returns `result: (isJailbreak \|\| isInjection) ? 'BLOCKED' : 'BLOCKED'` (`server/iso42001Routes.ts:1006`) — both branches are `BLOCKED`, no model is called. Disabling would remove an existing API surface (Standing Rule 13); relabelling preserves the contract while removing the false claim. |
+| Consequences | `BLOCKED` must never appear in this response. Any UI rendering it (`src/components/iso42001/*`, module screens) must show the simulated label. Existing stored `tenantRedTeamRuns` entries are in-memory only (`server/iso42001Routes.ts:219`) so no historical rows need migration. |
+| Linked | 07-test-plan.md §5 |
+
+### D4 — Incident record (G-11)
+
+| Field | Value |
+|---|---|
+| Question | Incident record (G-11) |
+| Options | (a) One platform incident entity extending live-monitoring findings + CAPA · (b) AI Guardian-only incidents |
+| **Decision** | **(a) One platform incident entity, extending live-monitoring findings and CAPA; AI Guardian creates incidents but does not own an AI-only engine** |
+| Date | 2026-11-13 |
+| Owner | KarthicK |
+| Implemented at | Gate 5 (entity), used by AI Guardian from Gate 3e onward as a forward reference |
+| Rationale | No tenant-scoped persisted incident engine exists today: incidents are scattered across `ProductionReadinessService.ts:126` (in-memory Map, seeded `INC-SEC-2026-001` at `:429`), three client-side type families and CAPA. Standing Rule 3 forbids a second engine. The closest durable workflows are live-monitoring findings (de-duplication, retest, verified closure) and `CapaLifecycleEngine`. Extending those gives AI Guardian incidents a lifecycle that other modules can reuse later. |
+| Consequences | The platform incident entity is broader than AI Guardian's needs and needs its own design at Gate 5. Until it exists, AI Guardian stores `incident_ref` as a nullable forward reference in `aig_events` and never fabricates an incident. |
+| Linked | ADR-003 |
+
+### D5 — Default enforcement mode for new tenants
+
+| Field | Value |
+|---|---|
+| Question | Default enforcement mode for new tenants |
+| Options | (a) Monitor-only + user coaching; blocking opt-in per policy · (b) Block high-severity by default |
+| **Decision** | **(a) Monitor-only plus user coaching by default; blocking is opt-in per policy** |
+| Date | 2026-11-13 |
+| Owner | KarthicK |
+| Reconfirm before | Gate 3e — **open item O-1** (Standing Rule 11: enforcement defaults) |
+| Implemented at | Gate 3e (policy default), Gate 4 (gateway PEP fail mode) |
+| Rationale | Priority order puts employee privacy and proportionality above detection quality. A false positive that blocks work is a privacy and availability harm that the tenant has not consented to. The ZTNA module already ships deny-by-default *enablement* with per-tenant flags (`server/services/ztna/ZtnaFeatureFlagService.ts:5-34`) and confirms the same posture: capability off until an administrator turns it on. |
+| Consequences | New tenants see coaching, not blocking, until a policy explicitly sets `block`. Every policy carries its own `fail_mode` (see 06 §3). Blocking policies need a named approver and are audited. |
+| Linked | ADR-002, 06-api-contracts.md §3 |
+
+### D6 — Default retention for AI Guardian events
+
+| Field | Value |
+|---|---|
+| Question | Default retention for AI Guardian events |
+| Options | (a) 90 days metadata, 0 days content (no capture) · (b) Other |
+| **Decision** | **(a) 90 days for event metadata, 0 days for content. Content capture is a separate per-tenant, default-OFF feature with its own approval (Standing Rule 5)** |
+| Date | 2026-11-13 |
+| Owner | KarthicK |
+| Reconfirm before | Gate 3d — **open item O-2** (Standing Rule 11: data retention) |
+| Implemented at | Gate 3d (retention job), Gate 3e (`aig_events` schema) |
+| Rationale | Minimisation by default. `aig_events` therefore has no raw-payload column at all (G-13); the 90-day class applies only to hashes, labels, match counts and redacted snippets. Longer-lived classes are assigned per table in `05-data-model.md` §4 (policy and control-mapping history is configuration history, not event telemetry). |
+| Consequences | Retention classes become a schema property, not a runtime guess. Legal hold blocks deletion. Capture, if ever approved, writes to a separate table with its own class and its own approval record. |
+| Linked | ADR-009, `05-data-model.md` §4 |
+
+### D7 — KMS provider for G-09
+
+| Field | Value |
+|---|---|
+| Question | KMS provider for G-09 |
+| Options | (a) Cloud KMS of the hosting provider (state which) · (b) HashiCorp Vault · (c) Defer; block connectors until decided |
+| **Decision** | **(a) Cloud KMS of the hosting provider, stated as AWS KMS (region `ap-southeast-1`), behind a provider interface** |
+| Date | 2026-11-13 |
+| Owner | KarthicK |
+| Reconfirm before | Gate 3c — **open item O-3** (Standing Rule 11: new external dependency) |
+| Implemented at | Gate 3c |
+| Rationale | The repository already assumes AWS KMS in both the adapter type union and the literal fallback ARNs: `EnterpriseSecretsManager.ts:94` and `:129` (`arn:aws:kms:ap-southeast-1:566728183327:key/skanda-prod-envelope-cmk`), and `:56` for the development key. AWS KMS is therefore the only provider the code has any position on. **The hosting provider itself is not recorded in the repository** — no IaC, no deployment manifest, no `Procfile`/`app.yaml`/`fly.toml` was found — so the region and account are inherited from those literals and must be confirmed by the owner before Gate 3c. HashiCorp Vault would add a new service to operate with no existing footprint. |
+| Consequences | A provider interface (`encrypt`, `decrypt`, `wrapKey`, `unwrapKey`, `rotate`) is required either way, so the choice is revisable behind it. Production startup fails without KMS. Local development uses an explicit env key with a loud warning. Envelope encryption: per-tenant data keys wrapped by the CMK. |
+| Linked | ADR-005 |
+
+### D8 — First integration (Gate 4)
+
+| Field | Value |
+|---|---|
+| Question | First integration (Gate 4) |
+| Options | (a) SKANDA AI Gateway / OpenAI-compatible proxy · (b) Managed browser extension |
+| **Decision** | **(a) SKANDA AI Gateway / OpenAI-compatible proxy** |
+| Date | 2026-11-13 |
+| Owner | KarthicK |
+| Implemented at | Gate 4 |
+| Rationale | The gateway is the only channel where SKANDA already controls the full path to the model: `executeGeminiWithFallback` (`server.ts:537-640`) is called by SKANDA's own features and the `/api/ai/*` handlers. A blocking decision made there is genuinely enforceable and can be *confirmed* before the provider call, which is what Standing Rule 7 demands. A browser extension depends on MDM distribution and on an endpoint we do not control, so it cannot be the first proof of truthful enforcement. It also gives the first true coverage statement for SKANDA's own AI use. |
+| Consequences | Coverage is limited to gateway-routed traffic and must be stated as such on the coverage screen. Traffic that bypasses the gateway (direct provider consoles, unmanaged devices) is not covered and must not be implied to be. |
+| Linked | 06-api-contracts.md §3, ADR-002, ADR-004 |
+
+### D9 — Supersedes D7: KMS provider is deferred, not selected
+
+| Field | Value |
+|---|---|
+| Question | Which KMS provider is approved for G-09 (D7)? |
+| Options supplied | (a) Hosting provider's cloud KMS, stating which · (b) HashiCorp Vault · (c) Defer; block connectors until decided |
+| **Decision** | **(c) DEFERRED. No KMS provider is confirmed.** The Gate 1 approval recorded D7 as the option template itself (`<write your hosting provider's KMS, or "HashiCorp Vault", or "Defer — block connectors until decided">`), so no provider was named by the decision owner. AWS KMS in `ap-southeast-1` remains the **candidate of record** — it is the only provider the repository has any position on (`server/services/EnterpriseSecretsManager.ts:94`, `:129`, `:56`) — but it is **not selected**, and no work may assume it. |
+| Date | 2026-11-13 |
+| Owner | KarthicK |
+| Reconfirm before | Gate 3c — **open item O-3**, now **blocking** |
+| Implemented at | Gate 3c (only after a written provider decision) |
+| Rationale | Standing Rule 11 stops the engineer before a new external dependency. The repository does not record the hosting provider (no IaC, deployment manifest, `Procfile`, `app.yaml` or `fly.toml` found), so "the hosting provider's KMS" cannot be resolved to a service even in principle. Selecting AWS KMS by inference would tie production key custody to an unverified account (`566728183327`, taken from a literal ARN) — the exact class of assumption that produced G-09. Deferral is the only position that is both honest and reversible. |
+| Consequences | Gate 3c cannot start. `aig_integrations.status` stays `DISABLED` for every tenant, and no connector credential is created, so no wrapped key is ever written. ADR-005 carries status **Proposed — blocked pending provider confirmation (D9)**. The `IKmsProvider` seam and the fail-closed startup rule in ADR-005 stay valid whichever provider is later chosen, so no design is lost by waiting. Local development continues to use an explicit env key, never a literal. |
+| Linked | ADR-005, ADR-004, `05-data-model.md` §3.11 (no rows may exist until Gate 3c) |
+
+## 3. Decision-to-artefact map
+
+| Decision | ADR | Other artefacts |
+|---|---|---|
+| D1 | ADR-001 | `05-data-model.md` §2, §5 |
+| D2 | — | `07-test-plan.md` §5 (TR-08), Gate 3a |
+| D3 | — | `07-test-plan.md` §5 (ENF-07) |
+| D4 | ADR-003 | `05-data-model.md` (`aig_events.incident_ref`) |
+| D5 | ADR-002 | `06-api-contracts.md` §3 (fail mode) |
+| D6 | ADR-009 | `05-data-model.md` §4 (retention classes) |
+| D7 | ADR-005 | `05-data-model.md` (`aig_integration_keys`) |
+| D8 | ADR-002, ADR-004 | `06-api-contracts.md` §3 (decision API), §4 |
+| D9 (supersedes D7) | ADR-005 | `05-data-model.md` §3.11; blocks Gate 3c |
+
+## 4. Open items carried forward
+
+| ID | Item | Category | Blocks | Owner | Status |
+|---|---|---|---|---|---|
+| O-1 | Reconfirm D5 (monitor-only default) in writing before the policy engine ships enforcement | Enforcement defaults | Gate 3e | KarthicK | Open |
+| O-2 | Reconfirm D6 (90 days metadata, 0 days content) before the retention job ships | Data retention | Gate 3d | KarthicK | Open |
+| O-3 | **Name the KMS provider in writing** (D9). Nothing else in Gate 3c can proceed: the hosting provider, account and region are not recorded in the repository. | New external dependency | Gate 3c — **blocking** | KarthicK | Open — blocking |
+| O-4 | Document numbering collision: the P1 deliverable list names `07-test-plan.md` while the P2 brief names a `07-iso42001-title-reconciliation.md`. This pack uses `07-test-plan.md` per the P1 list; the title reconciliation document is therefore `08-iso42001-title-reconciliation.md` at Gate 3a. | Documentation | Gate 3a | KarthicK | Open — resolved by numbering at Gate 3a unless directed otherwise |
+| O-5 | `aig_feature_flags` is proposed as its own table rather than reusing `ztna_feature_flags`, to avoid mixing two domains' keys in one row. Needs approval at Gate 3e. | Schema design | Gate 3e | KarthicK | Open |
+| O-6 | Notification email provider is not chosen (ADR-007 records options only). No dependency will be added before approval. | New external dependency | Gate 3d | KarthicK | Open |
+| O-7 | Detector precision/recall targets in `07-test-plan.md` §3 are **proposed**, not claimed. Acceptance thresholds need approval before the accuracy suite becomes a gate. | Detection quality | Gate 3e | KarthicK | Open |
+
+## 5. What was done in P0 and P1
+
+- P0: recorded D1–D8, their rationale, owner and the gate at which each is implemented, plus the open items above. **No code, schema, migration or configuration was changed.**
+- P1: produced `04-threat-model.md`, `05-data-model.md`, `06-api-contracts.md`, `07-test-plan.md` and ADR-001 … ADR-009. **No code, schema, migration or configuration was changed**; the migration for D1 is written inside `05-data-model.md` and deliberately not applied.
+
+## 6. Gate 1 approval record (recorded at Gate 2)
+
+| Item | Value |
+|---|---|
+| Gate 1 outcome | **APPROVED** |
+| Approved by | KarthicK (decision authority) |
+| Approval date | 2026-11-13 |
+| Decisions confirmed in writing | D1, D2, D3, D4, D5, D6, D8 (each matches the recorded option (a)) |
+| Decision **not** confirmed | **D7** — the approval table carried the option template unfilled, so no provider was named. Superseded by **D9** (deferred; connectors blocked; O-3 blocking). |
+| Recording change in this pass | Header status, §1 confirmation wording, new D9, D9 row in the §3 map, O-3 marked blocking. No past decision row was edited in place (change rule §header). |
+| Gate 2 pack | `04-threat-model.md`, `05-data-model.md`, `06-api-contracts.md`, `07-test-plan.md`, ADR-001 … ADR-009 — all ADRs `Proposed`. |
+| Conformance | 14 `aig_` tables, each with a tenant column, an RLS policy set and a retention class (0 missing); 45 endpoints, each with an `ai_guardian.*` permission and an `aig.*` audit action (0 missing); 47 threats, each with test IDs (0 missing); 93 unique test IDs defined in `07-test-plan.md`, and all 63 test IDs referenced by the threat model exist there (0 missing). |
+| Code changed | **None.** See the Gate 2 report §6 and §8 for the `git status` and mtime evidence. |
+
+## Open item O-12 — "Not measured" telemetry label deferred to Gate 5
+
+| Item | Value |
+|---|---|
+| Recorded | 2026-11-13, final delta Gate 3a verification pass |
+| Item | No ISO 42001 UI component renders `telemetrySummary.totalPromptInjectionsBlocked`, `telemetrySummary.telemetrySource`, `activeGuardrailVersion` or the overview `readinessScore` (grep over `src/components/iso42001` and `src/components/modules/ISO42001*`: 0 hits). The API reports `telemetrySource: "NOT_CONNECTED"`, but nothing on screen shows "Not measured — no telemetry source connected". |
+| Status | **OPEN — deferred to Gate 5** (accepted by KarthicK at the delta Gate 3a review) |
+| Consequence | The honest `NOT_CONNECTED` state is currently machine-readable only. Any screen added before Gate 5 that displays these values must consume `telemetrySource` and render "Not measured" when it is `NOT_CONNECTED`. |
+| Not blocking | Gate 3a acceptance; no fabricated number is shown because no number is shown. |
+
+## D10 — Node runtime pin for SKANDA (approved by KarthicK, 2026-11-13)
+
+| Item | Value |
+|---|---|
+| Decision | Run SKANDA on a Node LTS line that has a published `better-sqlite3@11.10.0` prebuild — **Node 24 LTS first, Node 22 LTS as fallback**. Do not compile for Node 26. |
+| Reason | Node 26 is ABI 147 and has **no** published `better-sqlite3` prebuild (GitHub release asset `…-node-v137-win32-x64` → 404; `…-node-v147…` absent). npm 12 additionally blocked the package's install script (`allowScripts`), and no Python/Visual Studio toolchain exists on this machine to compile it. Separately, Node 25+ ships a built-in `localStorage` that **likely** breaks the jsdom UI tests; this was **confirmed empirically**: `tests/ui/ProductTour.test.tsx` fails on Node 26.13.0 with `TypeError: Cannot read properties of undefined (reading 'clear')` at `tests/ui/ProductTour.test.tsx:9`, and passes 23/23 on Node 22.23.5 with no configuration change. |
+| Chosen line | **Node 22 LTS (v22.23.5)**; `.nvmrc` = `22`, `package.json` `engines.node` = `>=22 <24`. Node 24 is excluded because no prebuild exists for it. |
+| Verified | `node -v` → v22.23.5; `npx tsc --noEmit` → 146 errors; `npm run test:ui` → 23/23 pass; `npm run test:ai-guardian` → PASS. |
+| Not verified / blocking | `better-sqlite3` native binding **still missing**: the prebuild download host `release-assets.githubusercontent.com` is unreachable from this machine (`curl` → `000` after 15 s; `prebuild-install` → "install Request timed out"), and compilation is impossible without Python + VS Build Tools (admin). The app therefore still cannot start. See O-13. |
+| Node install method | Portable official build `node-v24.22.3-win-x64` and `node-v22.23.5-win-x64` downloaded from `nodejs.org/dist` and unpacked under `%LOCALAPPDATA%\node24` / `%LOCALAPPDATA%\node22`. No system-wide installer, no admin rights, machine's default `node` (v26.13.0 in `C:\Program Files\nodejs`) unchanged. fnm (winget) failed to download its own asset for the same reason. |
+
+## Open item O-13 — native module restore blocked by network and toolchain (BLOCKING)
+
+| Item | Value |
+|---|---|
+| Recorded | 2026-11-13, environment-restore pass |
+| Symptom | `npm install` (npm 12) pruned `node_modules/better-sqlite3` and blocked its install script; the previous working binary was inside that directory and is gone. `require('better-sqlite3')` → "Could not locate the bindings file". Server cannot start (`server/db/sqliteManager.ts:156`). |
+| Root cause 1 | Prebuilds are hosted on GitHub release assets; `https://release-assets.githubusercontent.com/` is unreachable here (`curl` code `000`, 15.6 s). `https://github.com` and `codeload.github.com` work, so only the asset host is blocked. |
+| Root cause 2 | Fallback compile needs Python 3 + Visual Studio Build Tools. `node-gyp` → "find Python … not in PATH"; only the `WindowsApps` python stubs exist; `C:\Program Files (x86)\Microsoft Visual Studio` absent. Installing either needs admin rights. |
+| Status | **BLOCKING** — app not runnable; Steps 4 (start), 6 (screenshots), 8 (safety commit) of the restore pass could not run. |
+| Resolution options | (a) whitelist `release-assets.githubusercontent.com` (and `objects.githubusercontent.com`) on the corporate proxy, then `npm rebuild better-sqlite3` on Node 22; (b) approve an admin install of Python 3 + VS Build Tools; (c) approve an npm-hosted prebuild alternative (new dependency → needs an ADR). |
+
+## D11 — Restore better-sqlite3 from the official prebuild, verified offline (approved by KarthicK, 2026-11-13)
+
+| Item | Value |
+|---|---|
+| Decision | Restore the missing native binding from the **official** `better-sqlite3@11.10.0` prebuild supplied out-of-band by KarthicK, instead of waiting for a network allow-list or a compiler toolchain. |
+| Stated location | `_offline-prebuilds/better-sqlite3-v11.10.0-node-v127-win32-x64.tar.gz` — **not found at that path**. The file was found at `Claude outputs/better-sqlite3-v11.10.0-node-v127-win32-x64.tar.gz` and was accepted because it matched every independent trust anchor below. |
+| Verification before use | size **937089 bytes** = expected; SHA-256 **94bdd2d44203759a4e1b76f4f7e91750cfeca4190e9fe356b05c1f73599124e9** = expected; `tar -tzvf` = exactly **1** entry, `build/Release/better_sqlite3.node`; GitHub API (reachable, HTTP 200) asset of the same name reports **size 937089**, `digest: null` (the API exposes no digest for this release, so the pinned SHA-256 is the only integrity anchor). |
+| Installed | extracted into `node_modules/better-sqlite3/`; extracted `.node` SHA-256 **c6770a96c516d2b3e78308ecfcc146c38c0eb0875e180c8028d77f1e93914c6d** = expected. `node -e "require('better-sqlite3')(':memory:').close()"` → **sqlite ok** on Node 22.23.5. |
+| Result | dev server runs on :3000 (HTTP 200); `tsc` 146; `test:ui` 23/23; `test:ai-guardian` PASS; `npm test` exit 0 end-to-end. |
+| Not changed | no `package.json`/lockfile change, no `npm install`/`ci`/`rebuild` run, no application source touched. |
+
+### O-13 follow-up (long-term fix still open)
+
+| Item | Value |
+|---|---|
+| Options kept open | (a) IT allow-lists `release-assets.githubusercontent.com` + `objects.githubusercontent.com`; (b) admin install of Python 3 + Visual Studio Build Tools so `node-gyp` can compile. Both remain valid; neither was done. |
+| Consequence of D11 | The binding is now a **manually placed binary**. Any future `npm install`/`npm ci` deletes it again — the restore procedure (and this SHA-256) must be repeated until (a) or (b) lands. |
+
+### O-14 — upgrade to better-sqlite3 12.x for Node 24 support (future ADR)
+
+| Item | Value |
+|---|---|
+| Recorded | 2026-11-13 |
+| Item | `better-sqlite3@11.10.0` publishes no prebuild for Node 24 (ABI 137 asset → 404), which is why `.nvmrc`/`engines` pin `>=22 <24`. A `better-sqlite3@12.x` upgrade would restore Node 24 LTS support. |
+| Status | **OPEN — future ADR.** Option (c) of the restore pass was rejected for now. Requires a dependency change, so it needs its own ADR and approval; not part of Gate 3a. |

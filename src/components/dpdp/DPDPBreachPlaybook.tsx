@@ -196,7 +196,7 @@ Contact our designated Data Protection Officer (DPO) directly at dpo@apexfintech
 
           {/* Live Drill Simulator Box */}
           <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 shrink-0 flex flex-col items-center justify-center space-y-2 min-w-[240px]">
-            <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+            <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
               {drillActive ? 'Active Breach Drill Countdown' : '6-Hour Escalation Benchmark'}
             </div>
             <div
@@ -243,7 +243,7 @@ Contact our designated Data Protection Officer (DPO) directly at dpo@apexfintech
             <CheckCircle2 className="w-4 h-4 text-emerald-400" />
           </div>
           <div className="font-bold text-white">Detection & Scoping</div>
-          <p className="text-[11px] text-slate-400">Classify breach severity and quantify affected Indian Data Principals.</p>
+          <p className="text-xs text-slate-400">Classify breach severity and quantify affected Indian Data Principals.</p>
         </div>
 
         <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
@@ -252,7 +252,7 @@ Contact our designated Data Protection Officer (DPO) directly at dpo@apexfintech
             <CheckCircle2 className="w-4 h-4 text-emerald-400" />
           </div>
           <div className="font-bold text-white">Containment & Freeze</div>
-          <p className="text-[11px] text-slate-400">Seal compromised endpoints, revoke tokens, freeze forensic evidence.</p>
+          <p className="text-xs text-slate-400">Seal compromised endpoints, revoke tokens, freeze forensic evidence.</p>
         </div>
 
         <div className="p-3.5 rounded-xl bg-slate-900 border border-rose-500/30 bg-rose-950/10 space-y-1">
@@ -261,7 +261,7 @@ Contact our designated Data Protection Officer (DPO) directly at dpo@apexfintech
             <Clock className="w-4 h-4 text-rose-400" />
           </div>
           <div className="font-bold text-white">DPBI Notice Prep</div>
-          <p className="text-[11px] text-slate-300">Generate formal intimation under Section 8(6) for Board submission.</p>
+          <p className="text-xs text-slate-300">Generate formal intimation under Section 8(6) for Board submission.</p>
         </div>
 
         <div className="p-3.5 rounded-xl bg-slate-900 border border-rose-500/30 bg-rose-950/10 space-y-1">
@@ -270,7 +270,7 @@ Contact our designated Data Protection Officer (DPO) directly at dpo@apexfintech
             <Clock className="w-4 h-4 text-rose-400" />
           </div>
           <div className="font-bold text-white">CERT-In 6h Dispatch</div>
-          <p className="text-[11px] text-slate-300">Submit Annexure 1 cyber incident format to incident@cert-in.org.in.</p>
+          <p className="text-xs text-slate-300">Submit Annexure 1 cyber incident format to incident@cert-in.org.in.</p>
         </div>
 
         <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
@@ -279,7 +279,7 @@ Contact our designated Data Protection Officer (DPO) directly at dpo@apexfintech
             <FileText className="w-4 h-4 text-sky-400" />
           </div>
           <div className="font-bold text-white">Principal Warning</div>
-          <p className="text-[11px] text-slate-400">Issue direct notice to affected citizens with actionable remedy steps.</p>
+          <p className="text-xs text-slate-400">Issue direct notice to affected citizens with actionable remedy steps.</p>
         </div>
       </div>
 

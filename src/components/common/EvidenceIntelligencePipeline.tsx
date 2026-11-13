@@ -108,7 +108,7 @@ export const EvidenceIntelligencePipeline: React.FC<EvidenceIntelligencePipeline
           <div>
             <h2 className="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
               <span>Evidence Intelligence Pipeline</span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/60 font-semibold">
+              <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/60 font-semibold">
                 Automated OCR & Mapping
               </span>
             </h2>
@@ -150,20 +150,20 @@ export const EvidenceIntelligencePipeline: React.FC<EvidenceIntelligencePipeline
                   }`}>
                     <Icon className="w-3.5 h-3.5" />
                   </div>
-                  <span className="text-[10px] font-mono text-slate-400">Step {step.stepNum}</span>
+                  <span className="text-xs font-mono text-slate-400">Step {step.stepNum}</span>
                 </div>
 
                 <div>
                   <span className={`text-xs font-bold truncate block ${isLight ? 'text-slate-900' : 'text-slate-100'}`}>
                     {step.title}
                   </span>
-                  <span className="text-[10px] text-slate-500 dark:text-slate-400 truncate block mt-0.5">
+                  <span className="text-xs text-slate-500 dark:text-slate-400 truncate block mt-0.5">
                     {step.sub}
                   </span>
                 </div>
 
                 <div className="mt-2.5 pt-2 border-t border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between">
-                  <span className="text-[10px] font-mono font-bold text-slate-700 dark:text-slate-300">
+                  <span className="text-xs font-mono font-bold text-slate-700 dark:text-slate-300">
                     {step.metric}
                   </span>
                   <ArrowRight className="w-3 h-3 text-slate-400 group-hover:translate-x-0.5 transition-transform" />

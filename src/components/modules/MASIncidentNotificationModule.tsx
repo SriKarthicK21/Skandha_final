@@ -43,7 +43,7 @@ export const MASIncidentNotificationModule: React.FC = () => {
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-lg">
         <div className="space-y-1">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wide uppercase bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center gap-1.5">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold tracking-wide uppercase bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center gap-1.5">
               <Sparkles className="w-3 h-3 text-rose-400" />
               MAS TRM Statutory Directive
             </span>
@@ -51,7 +51,7 @@ export const MASIncidentNotificationModule: React.FC = () => {
               Notice 644 (Banking Act) & Notice 655 (Payment Services Act) Section 8
             </span>
             {linkedCircularForDispatcher && (
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 font-mono">
+              <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 font-mono">
                 Linked: {linkedCircularForDispatcher.referenceCode}
               </span>
             )}

@@ -1,150 +1,187 @@
 // ============================================================================
-// SKANDA ZTNA UNIT & INTEGRATION TEST SUITE: NIST SP 800-207 POLICY ENGINE
-// Path: tests/ztna-policy-engine.test.ts
+// SKANDA ZTNA — POLICY DECISION POINT TESTS (unit + regression)
+// Regression IDs refer to docs/ztna/04-defect-register.md.
 // ============================================================================
-
-import assert from 'node:assert';
+import './ztna/env.js';
+import assert from 'node:assert/strict';
+import { test, run } from './ztna/harness.js';
+import { newTenant, enableZtna, addIdentity, addDevice, addApp, publishPolicy, ALLOW_MANAGED_RULE, ADMIN, ADMIN2 } from './ztna/helpers.js';
+import { ztnaPolicyEngine, mostRestrictive, evaluateConditions, ipInCidr, validatePolicyRules } from '../server/services/ztna/ZtnaPolicyEngine.js';
+import { ztnaPolicyService } from '../server/services/ztna/ZtnaPolicyService.js';
 import { ztnaRepository } from '../server/repositories/ZtnaRepository.js';
-import { ztnaPolicyEngine } from '../server/services/ztna/ZtnaPolicyEngine.js';
-import { ztnaDeviceTrustService } from '../server/services/ztna/ZtnaDeviceTrustService.js';
 import { ztnaIdentityService } from '../server/services/ztna/ZtnaIdentityService.js';
+import { sqliteManager } from '../server/db/sqliteManager.js';
 
-console.log('--- [ZTNA TEST SUITE] Starting NIST SP 800-207 Policy Engine Verification ---');
-
-const testTenant = `test-tenant-${Date.now()}`;
-
-// Seed initial test data
-ztnaRepository.seedDefaultTenantData(testTenant);
-
-async function runTests() {
-  // Test 1: Baseline Deny by Default for Unregistered User
-  console.log('1. Testing Deny-by-Default on unregistered user...');
-  const resUnknownUser = await ztnaPolicyEngine.evaluateAccess({
-    tenantId: testTenant,
-    userId: 'usr-nonexistent',
-    applicationId: `app-aws-prod-${testTenant}`,
-    sourceIp: '1.2.3.4',
-  });
-  assert.strictEqual(resUnknownUser.decision, 'DENY', 'Unregistered user must be DENIED access');
-  assert(resUnknownUser.reasons.some(r => r.includes('Identity not registered')), 'Reason must state identity not registered');
-  console.log('   ✓ Deny-by-default on unregistered user verified.');
-
-  // Test 2: Suspended User Account Must Immediately be Denied
-  console.log('2. Testing Deny on suspended user account...');
-  const suspendedUser = ztnaIdentityService.syncUserFromIdp(testTenant, {
-    userId: 'usr-suspended-test',
-    email: 'suspended@acme.com',
-    idpProvider: 'ENTRA_ID',
-    externalSubjectId: 'ext-susp-1',
-    mfaEnrolled: true,
-    assignedRoles: ['GRC_ANALYST'],
-    groups: ['grp-all-employees'],
-  });
-  ztnaIdentityService.suspendOrDeprovisionUser(testTenant, suspendedUser.userId, 'SUSPEND', 'ciso@acme.com');
-
-  const resSuspended = await ztnaPolicyEngine.evaluateAccess({
-    tenantId: testTenant,
-    userId: suspendedUser.userId,
-    applicationId: `app-aws-prod-${testTenant}`,
-    sourceIp: '1.2.3.4',
-  });
-  assert.strictEqual(resSuspended.decision, 'DENY', 'Suspended user must be DENIED access');
-  assert(resSuspended.reasons.some(r => r.includes('suspended')), 'Reason must cite suspended account status');
-  console.log('   ✓ Suspended user denial verified.');
-
-  // Test 3: Device Posture Deterministic Classification & Stale Telemetry
-  console.log('3. Testing device posture evaluation and TTL freshness...');
-  const nonCompliantDev = ztnaDeviceTrustService.ingestDeviceTelemetry(testTenant, {
-    deviceId: 'dev-unencrypted-01',
-    deviceHostname: 'laptop-test.local',
-    osName: 'WINDOWS',
-    osVersion: '11.0.22631',
-    deviceType: 'BYOD',
-    telemetrySource: 'DEFENDER_FOR_ENDPOINT',
-    isEncrypted: false, // Fails mandatory condition
-    endpointProtectionActive: true,
-    edrAgentVersion: '7.12',
-    edrDefinitionFresh: true,
-    patchLevelDaysOld: 5,
-    jailbrokenOrRooted: false,
-    freshnessTtlSeconds: 3600,
-  });
-
-  assert.strictEqual(nonCompliantDev.postureStatus, 'NON_COMPLIANT', 'Unencrypted device must be classified as NON_COMPLIANT');
-  assert(nonCompliantDev.failedConditions.some(c => c.includes('Disk encryption')), 'Failed conditions must cite disk encryption');
-
-  const resUnencrypted = await ztnaPolicyEngine.evaluateAccess({
-    tenantId: testTenant,
-    userId: 'usr-arjun-ciso',
-    deviceId: nonCompliantDev.deviceId,
-    applicationId: `app-aws-prod-${testTenant}`,
-    sourceIp: '1.2.3.4',
-  });
-  assert.strictEqual(resUnencrypted.decision, 'REQUIRE_DEVICE_REMEDIATION', 'Access from non-compliant device must require remediation');
-  console.log('   ✓ Device posture non-compliance requirement verified.');
-
-  // Test 4: Quarantined Device (Jailbreak / Root)
-  console.log('4. Testing quarantined device denial...');
-  const rootedDev = ztnaDeviceTrustService.ingestDeviceTelemetry(testTenant, {
-    deviceId: 'dev-rooted-01',
-    deviceHostname: 'rooted-device.local',
-    osName: 'ANDROID',
-    osVersion: '14.0',
-    deviceType: 'BYOD',
-    telemetrySource: 'DEFENDER_FOR_ENDPOINT',
-    isEncrypted: true,
-    endpointProtectionActive: false,
-    edrAgentVersion: '1.0',
-    edrDefinitionFresh: false,
-    patchLevelDaysOld: 45,
-    jailbrokenOrRooted: true, // Malicious
-  });
-
-  assert.strictEqual(rootedDev.postureStatus, 'QUARANTINED', 'Rooted device must be QUARANTINED');
-  const resRooted = await ztnaPolicyEngine.evaluateAccess({
-    tenantId: testTenant,
-    userId: 'usr-arjun-ciso',
-    deviceId: rootedDev.deviceId,
-    applicationId: `app-aws-prod-${testTenant}`,
-    sourceIp: '1.2.3.4',
-  });
-  assert.strictEqual(resRooted.decision, 'DENY', 'Quarantined device access must be strictly DENIED');
-  console.log('   ✓ Quarantined device strictly denied verified.');
-
-  // Test 5: Compliant Device & Authenticated Identity Allows with Obligations
-  console.log('5. Testing fully compliant access grant and obligations...');
-  const resCompliant = await ztnaPolicyEngine.evaluateAccess({
-    tenantId: testTenant,
-    userId: 'usr-arjun-ciso',
-    deviceId: 'dev-mac-arjun-01',
-    applicationId: `app-aws-prod-${testTenant}`,
-    sourceIp: '118.200.12.98',
-    country: 'SG',
-  });
-  assert.strictEqual(resCompliant.decision, 'ALLOW', 'Fully compliant user and device must be ALLOWED');
-  assert(resCompliant.obligations.maxSessionDurationMinutes > 0, 'Decision must return session duration obligations');
-  assert(resCompliant.evaluationLatencyMs >= 0, 'Evaluation latency must be tracked');
-  console.log(`   ✓ Compliant access allowed (latency: ${resCompliant.evaluationLatencyMs}ms).`);
-
-  // Test 6: What-If Policy Simulation Sandbox
-  console.log('6. Testing What-If policy simulation sandbox...');
-  const simRes = await ztnaPolicyEngine.simulateAccess({
-    tenantId: testTenant,
-    userId: 'usr-arjun-ciso',
-    deviceId: 'dev-mac-arjun-01',
-    applicationId: `app-aws-prod-${testTenant}`,
-    sourceIp: '118.200.12.98',
-    country: 'SG',
-  });
-  assert.strictEqual(simRes.simulation, true, 'Simulation flag must be true');
-  assert.strictEqual(simRes.decision.decision, 'ALLOW', 'Simulation must yield evaluation decision');
-  assert(simRes.policyImpactSummary.includes('Simulation completed'), 'Summary must explicitly state simulation');
-  console.log('   ✓ Policy simulation sandbox verified.');
-
-  console.log('--- [ZTNA TEST SUITE] All Policy Engine Tests Passed Successfully! ---');
+function setup(opts: { publish?: boolean } = {}) {
+  const t = newTenant('pdp');
+  enableZtna(t);
+  addIdentity(t, 'u1');
+  addDevice(t, 'd1', 'u1');
+  const app = addApp(t);
+  if (opts.publish !== false) publishPolicy(t, [app.id]);
+  return { t, app };
 }
 
-runTests().catch(err => {
-  console.error('Test Suite Failed:', err);
-  process.exit(1);
+test('ZTNA-001: no published policy ⇒ DENY (deny by default)', async () => {
+  const { t, app } = setup({ publish: false });
+  const d = await ztnaPolicyEngine.evaluateAccess({ tenantId: t, userId: 'u1', applicationId: app.id, deviceId: 'd1', country: 'IN' });
+  assert.equal(d.decision, 'DENY');
+  assert.ok(d.reasons.some(r => r.includes('deny by default')));
 });
+
+test('ZTNA-001: published policy whose rule does not match ⇒ DENY', async () => {
+  const { t, app } = setup({ publish: false });
+  publishPolicy(t, [app.id], [{ ...ALLOW_MANAGED_RULE, conditions: { allowedUserGroups: ['grp-finance-only'] } }]);
+  const d = await ztnaPolicyEngine.evaluateAccess({ tenantId: t, userId: 'u1', applicationId: app.id, deviceId: 'd1' });
+  assert.equal(d.decision, 'DENY');
+});
+
+test('Healthy user + compliant bound device + matching rule ⇒ ALLOW with obligations and trace', async () => {
+  const { t, app } = setup();
+  const d = await ztnaPolicyEngine.evaluateAccess({ tenantId: t, userId: 'u1', applicationId: app.id, deviceId: 'd1', country: 'IN' });
+  assert.equal(d.decision, 'ALLOW', d.reasons.join(' | '));
+  assert.equal(d.obligations.maxSessionDurationMinutes, 240);
+  assert.ok(d.trace && d.trace.length > 5);
+  assert.ok(d.trace!.every(e => ['PASS', 'FAIL', 'NOT_EVALUATED', 'INFO'].includes(e.result)));
+  assert.equal(d.policyVersion, 1);
+});
+
+test('ZTNA-002: suspended account with HIGH risk stays DENY (no downgrade to STEP_UP)', async () => {
+  const { t, app } = setup();
+  const idn = ztnaRepository.getIdentityLinkByUserId(t, 'u1')!;
+  ztnaRepository.upsertIdentityLink(t, { ...idn, accountStatus: 'SUSPENDED', identityRiskLevel: 'HIGH', currentRiskScore: 80 });
+  const d = await ztnaPolicyEngine.evaluateAccess({ tenantId: t, userId: 'u1', applicationId: app.id, deviceId: 'd1' });
+  assert.equal(d.decision, 'DENY');
+});
+
+test('ZTNA-002: unknown identity + stale device stays DENY (no downgrade to REMEDIATION)', async () => {
+  const { t, app } = setup();
+  const dev = ztnaRepository.getDevicePostureByDeviceId(t, 'd1')!;
+  ztnaRepository.upsertDevicePosture(t, { ...dev, sourceAttestationTimestamp: new Date(Date.now() - 10 * 3600e3).toISOString() });
+  const d = await ztnaPolicyEngine.evaluateAccess({ tenantId: t, userId: 'ghost', applicationId: app.id, deviceId: 'd1' });
+  assert.equal(d.decision, 'DENY');
+});
+
+test('Stale device telemetry ⇒ REQUIRE_DEVICE_REMEDIATION for a known user', async () => {
+  const { t, app } = setup();
+  const dev = ztnaRepository.getDevicePostureByDeviceId(t, 'd1')!;
+  ztnaRepository.upsertDevicePosture(t, { ...dev, sourceAttestationTimestamp: new Date(Date.now() - 10 * 3600e3).toISOString() });
+  const d = await ztnaPolicyEngine.evaluateAccess({ tenantId: t, userId: 'u1', applicationId: app.id, deviceId: 'd1' });
+  assert.equal(d.decision, 'REQUIRE_DEVICE_REMEDIATION');
+});
+
+test('Missing device for non-public app ⇒ DENY; device bound to another user ⇒ DENY', async () => {
+  const { t, app } = setup();
+  addIdentity(t, 'u2');
+  assert.equal((await ztnaPolicyEngine.evaluateAccess({ tenantId: t, userId: 'u1', applicationId: app.id })).decision, 'DENY');
+  assert.equal((await ztnaPolicyEngine.evaluateAccess({ tenantId: t, userId: 'u2', applicationId: app.id, deviceId: 'd1' })).decision, 'DENY');
+});
+
+test('HIGH identity risk with otherwise-permitted request ⇒ STEP_UP_AUTHENTICATION', async () => {
+  const { t, app } = setup({ publish: false });
+  publishPolicy(t, [app.id], [{ ...ALLOW_MANAGED_RULE, conditions: { requireDiskEncryption: true } }]);
+  const idn = ztnaRepository.getIdentityLinkByUserId(t, 'u1')!;
+  ztnaRepository.upsertIdentityLink(t, { ...idn, identityRiskLevel: 'HIGH', currentRiskScore: 80 });
+  const d = await ztnaPolicyEngine.evaluateAccess({ tenantId: t, userId: 'u1', applicationId: app.id, deviceId: 'd1' });
+  assert.equal(d.decision, 'STEP_UP_AUTHENTICATION');
+});
+
+test('DENY rule overrides ALLOW rule (deny-overrides); DENY rule semantics = deny unless conditions met', async () => {
+  const { t, app } = setup({ publish: false });
+  publishPolicy(t, [app.id], [
+    ALLOW_MANAGED_RULE,
+    { ruleId: 'r-geo', name: 'Block outside IN', description: '', priority: 1, effect: 'DENY', conditions: { allowedCountries: ['IN'] } },
+  ]);
+  assert.equal((await ztnaPolicyEngine.evaluateAccess({ tenantId: t, userId: 'u1', applicationId: app.id, deviceId: 'd1', country: 'IN' })).decision, 'ALLOW');
+  assert.equal((await ztnaPolicyEngine.evaluateAccess({ tenantId: t, userId: 'u1', applicationId: app.id, deviceId: 'd1', country: 'US' })).decision, 'DENY');
+  // Unknown country fails closed for the DENY rule's predicate.
+  assert.equal((await ztnaPolicyEngine.evaluateAccess({ tenantId: t, userId: 'u1', applicationId: app.id, deviceId: 'd1' })).decision, 'DENY');
+});
+
+test('Old evaluateRule bug: disallowedCountries on an ALLOW rule no longer matches the disallowed country', () => {
+  const r = evaluateConditions({ disallowedCountries: ['RU'] }, { identity: null, device: null, app: null, sourceIp: null, country: 'RU', deviceFreshnessSeconds: null });
+  assert.equal(r[0].satisfied, false);
+});
+
+test('Condition predicates fail closed on unknown values (risk, patch age, IP)', () => {
+  const ctx = { identity: null, device: null, app: null, sourceIp: null, country: null, deviceFreshnessSeconds: null };
+  const r = evaluateConditions({ maxIdentityRiskScore: 50, maxPatchAgeDays: 30, allowedIpRanges: ['10.0.0.0/8'] }, ctx);
+  assert.ok(r.every(p => !p.satisfied));
+  assert.equal(ipInCidr('10.1.2.3', '10.0.0.0/8'), true);
+  assert.equal(ipInCidr('11.1.2.3', '10.0.0.0/8'), false);
+  assert.equal(ipInCidr('not-an-ip', '10.0.0.0/8'), false);
+});
+
+test('mostRestrictive is monotonic', () => {
+  assert.equal(mostRestrictive('ALLOW', 'DENY'), 'DENY');
+  assert.equal(mostRestrictive('DENY', 'ALLOW'), 'DENY');
+  assert.equal(mostRestrictive('STEP_UP_AUTHENTICATION', 'REQUIRE_DEVICE_REMEDIATION'), 'REQUIRE_DEVICE_REMEDIATION');
+});
+
+test('Simulation uses the same path, is labelled, and is NOT written to the decision ledger', async () => {
+  const { t, app } = setup();
+  const before = ztnaRepository.getDecisions(t).length;
+  const sim = await ztnaPolicyEngine.simulateAccess({ tenantId: t, userId: 'u1', applicationId: app.id, deviceId: 'd1' });
+  assert.equal(sim.simulation, true);
+  assert.equal(sim.decision.isSimulation, true);
+  assert.ok(sim.decision.machineReadableCode.endsWith('_SIMULATED'));
+  assert.equal(ztnaRepository.getDecisions(t).length, before);
+  assert.throws(() => ztnaRepository.recordDecision(t, sim.decision), /Simulated decisions/);
+});
+
+test('ZTNA-008: authored rules are persisted exactly and hashed; publish creates an immutable version', async () => {
+  const { t, app } = setup({ publish: false });
+  const draft = ztnaPolicyService.createDraft(t, { name: 'Exact rules', applicationIds: [app.id], rules: [ALLOW_MANAGED_RULE] }, ADMIN);
+  const reloaded = ztnaRepository.getPolicyById(t, draft.id)!;
+  assert.deepEqual(reloaded.rules[0].conditions, ALLOW_MANAGED_RULE.conditions);
+  assert.equal(reloaded.status, 'DRAFT');
+  assert.match(reloaded.hashSignature, /^[0-9a-f]{64}$/);
+  const pub = ztnaPolicyService.publish(t, draft.id, ADMIN2);
+  assert.equal(pub.status, 'PUBLISHED');
+  const versions = ztnaRepository.getPolicyVersions(t, draft.id);
+  assert.equal(versions.length, 1);
+  assert.equal(versions[0].hashSignature, reloaded.hashSignature);
+});
+
+test('ZTNA-008: legacy policy rows (no persisted rules) are surfaced but never evaluated or publishable', async () => {
+  const { t, app } = setup({ publish: false });
+  sqliteManager.execute(
+    `INSERT INTO ztna_policies (id, tenant_id, name, is_active, target_application_ids, decision, created_by, created_at, updated_at)
+     VALUES (?, ?, 'legacy', 1, '["*"]', 'ALLOW', 'someone', ?, ?)`,
+    [`pol-legacy-${t}`, t, new Date().toISOString(), new Date().toISOString()]
+  );
+  const legacy = ztnaRepository.getPolicyById(t, `pol-legacy-${t}`)!;
+  assert.equal(legacy.legacyUnverified, true);
+  assert.equal(legacy.rules.length, 0);
+  assert.equal((await ztnaPolicyEngine.evaluateAccess({ tenantId: t, userId: 'u1', applicationId: app.id, deviceId: 'd1' })).decision, 'DENY');
+  assert.throws(() => ztnaPolicyService.publish(t, legacy.id, ADMIN2), /Legacy policy/);
+});
+
+test('Separation of duties: policy author cannot publish own policy; empty or invalid rules rejected', () => {
+  const { t, app } = setup({ publish: false });
+  const draft = ztnaPolicyService.createDraft(t, { name: 'SoD', applicationIds: [app.id], rules: [ALLOW_MANAGED_RULE] }, ADMIN);
+  assert.throws(() => ztnaPolicyService.publish(t, draft.id, ADMIN), /Separation of duties/);
+  const empty = ztnaPolicyService.createDraft(t, { name: 'Empty', applicationIds: [app.id], rules: [] }, ADMIN);
+  assert.throws(() => ztnaPolicyService.publish(t, empty.id, ADMIN2), /at least one rule/);
+  assert.ok(validatePolicyRules([{ ruleId: 'x', name: 'x', priority: 1, effect: 'MAYBE', conditions: { bogus: 1 } }]).length >= 2);
+  assert.throws(() => ztnaPolicyService.createDraft(t, { name: 'Bad app', applicationIds: ['app-other-tenant'], rules: [] }, ADMIN), /not registered/);
+});
+
+test('ZTNA-016: TERMINATED identity reads back as TERMINATED and is denied', async () => {
+  const { t, app } = setup();
+  const idn = ztnaRepository.getIdentityLinkByUserId(t, 'u1')!;
+  ztnaRepository.upsertIdentityLink(t, { ...idn, accountStatus: 'TERMINATED' });
+  assert.equal(ztnaIdentityService.getIdentity(t, 'u1')!.accountStatus, 'TERMINATED');
+  assert.equal((await ztnaPolicyEngine.evaluateAccess({ tenantId: t, userId: 'u1', applicationId: app.id, deviceId: 'd1' })).decision, 'DENY');
+});
+
+test('Cross-tenant: tenant B cannot evaluate against tenant A objects', async () => {
+  const a = setup();
+  const b = newTenant('pdp-b');
+  enableZtna(b);
+  const d = await ztnaPolicyEngine.evaluateAccess({ tenantId: b, userId: 'u1', applicationId: a.app.id, deviceId: 'd1' });
+  assert.equal(d.decision, 'DENY');
+  assert.equal(ztnaRepository.getDecisions(a.t).some(x => x.decisionId === d.decisionId), false);
+});
+
+run('ZTNA Policy Decision Point');

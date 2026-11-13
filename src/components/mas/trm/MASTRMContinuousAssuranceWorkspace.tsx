@@ -208,7 +208,7 @@ export const MASTRMContinuousAssuranceWorkspace: React.FC<Props> = ({
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-2xl font-black tracking-tight text-white">MAS TRM Continuous Assurance OS</h1>
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/30">
+                <span className="px-2 py-0.5 rounded text-xs font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/30">
                   PHASE 25
                 </span>
                 {getPostureBadge(commandCenter.overallPosture)}
@@ -246,7 +246,7 @@ export const MASTRMContinuousAssuranceWorkspace: React.FC<Props> = ({
             <TrendingUp className="w-4 h-4 text-emerald-400" />
           </div>
           <div className="text-2xl font-black text-white mt-1.5">{commandCenter.overallPostureScore}%</div>
-          <div className="text-[11px] text-emerald-400 mt-0.5 flex items-center gap-1 font-medium">
+          <div className="text-xs text-emerald-400 mt-0.5 flex items-center gap-1 font-medium">
             <CheckCircle2 className="w-3 h-3" /> Continuous Assurance
           </div>
         </div>
@@ -257,7 +257,7 @@ export const MASTRMContinuousAssuranceWorkspace: React.FC<Props> = ({
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
           </div>
           <div className="text-2xl font-black text-emerald-400 mt-1.5">{commandCenter.fullAssuranceControlsCount}</div>
-          <div className="text-[11px] text-slate-400 mt-0.5">Controls fully verified</div>
+          <div className="text-xs text-slate-400 mt-0.5">Controls fully verified</div>
         </div>
 
         <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800/80 shadow-sm">
@@ -266,7 +266,7 @@ export const MASTRMContinuousAssuranceWorkspace: React.FC<Props> = ({
             <AlertTriangle className="w-4 h-4 text-rose-400" />
           </div>
           <div className="text-2xl font-black text-rose-400 mt-1.5">{commandCenter.atRiskControlsCount}</div>
-          <div className="text-[11px] text-slate-400 mt-0.5">Deficiencies detected</div>
+          <div className="text-xs text-slate-400 mt-0.5">Deficiencies detected</div>
         </div>
 
         <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800/80 shadow-sm">
@@ -275,7 +275,7 @@ export const MASTRMContinuousAssuranceWorkspace: React.FC<Props> = ({
             <FileCheck className="w-4 h-4 text-blue-400" />
           </div>
           <div className="text-2xl font-black text-blue-400 mt-1.5">{Math.round(commandCenter.evidenceFreshnessRate * 100)}%</div>
-          <div className="text-[11px] text-slate-400 mt-0.5">SHA-256 Validated</div>
+          <div className="text-xs text-slate-400 mt-0.5">SHA-256 Validated</div>
         </div>
 
         <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800/80 shadow-sm">
@@ -284,7 +284,7 @@ export const MASTRMContinuousAssuranceWorkspace: React.FC<Props> = ({
             <Activity className="w-4 h-4 text-purple-400" />
           </div>
           <div className="text-2xl font-black text-purple-400 mt-1.5">{Math.round(commandCenter.testingCurrentRate * 100)}%</div>
-          <div className="text-[11px] text-slate-400 mt-0.5">ISO 19011 Fieldwork</div>
+          <div className="text-xs text-slate-400 mt-0.5">ISO 19011 Fieldwork</div>
         </div>
 
         <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800/80 shadow-sm">
@@ -293,7 +293,7 @@ export const MASTRMContinuousAssuranceWorkspace: React.FC<Props> = ({
             <Cpu className="w-4 h-4 text-emerald-400" />
           </div>
           <div className="text-2xl font-black text-emerald-400 mt-1.5">PASS</div>
-          <div className="text-[11px] text-slate-400 mt-0.5">Core Banking & FAST</div>
+          <div className="text-xs text-slate-400 mt-0.5">Core Banking & FAST</div>
         </div>
       </div>
 
@@ -342,12 +342,12 @@ export const MASTRMContinuousAssuranceWorkspace: React.FC<Props> = ({
               <div className="h-40 flex items-end gap-6 px-4 pt-4 border-b border-slate-800">
                 {commandCenter.trends30Days.map((t, idx) => (
                   <div key={idx} className="flex-1 flex flex-col items-center gap-2 h-full justify-end">
-                    <div className="text-[11px] font-bold text-slate-300">{t.postureScore}%</div>
+                    <div className="text-xs font-bold text-slate-300">{t.postureScore}%</div>
                     <div
                       className="w-full rounded-t-lg bg-gradient-to-t from-indigo-600 to-blue-500 transition-all duration-500"
                       style={{ height: `${t.postureScore}%` }}
                     />
-                    <div className="text-[10px] text-slate-500">{t.date.slice(5)}</div>
+                    <div className="text-xs text-slate-500">{t.date.slice(5)}</div>
                   </div>
                 ))}
               </div>
@@ -364,12 +364,12 @@ export const MASTRMContinuousAssuranceWorkspace: React.FC<Props> = ({
                   <div key={idx} className="p-3 rounded-lg bg-slate-950 border border-slate-800">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-indigo-400">{m.noticeNumber}</span>
-                      <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/30">
+                      <span className="px-2 py-0.5 rounded text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/30">
                         {m.daysRemaining} days remaining
                       </span>
                     </div>
                     <p className="text-xs text-slate-300 font-medium mt-1">{m.title}</p>
-                    <div className="text-[10px] text-slate-500 mt-1">Effective Date: {m.effectiveDate}</div>
+                    <div className="text-xs text-slate-500 mt-1">Effective Date: {m.effectiveDate}</div>
                   </div>
                 ))}
               </div>
@@ -387,8 +387,8 @@ export const MASTRMContinuousAssuranceWorkspace: React.FC<Props> = ({
                 <div key={idx} className="p-4 rounded-lg bg-slate-950 border border-slate-800 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-[10px] font-mono text-slate-500">{a.id} • Clause {a.relatedClause}</span>
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                      <span className="text-xs font-mono text-slate-500">{a.id} • Clause {a.relatedClause}</span>
+                      <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                         a.priority === 'CRITICAL' ? 'bg-rose-500/10 text-rose-400' : 'bg-amber-500/10 text-amber-400'
                       }`}>
                         {a.priority}
@@ -396,7 +396,7 @@ export const MASTRMContinuousAssuranceWorkspace: React.FC<Props> = ({
                     </div>
                     <p className="text-xs font-bold text-white">{a.title}</p>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+                  <div className="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
                     <span>Owner: {a.owner}</span>
                     <span>Deadline: {a.deadline}</span>
                   </div>
@@ -530,31 +530,31 @@ export const MASTRMContinuousAssuranceWorkspace: React.FC<Props> = ({
 
                 <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3 text-xs mb-3">
                   <div className="p-2 rounded bg-slate-950 border border-slate-800/80">
-                    <span className="text-[10px] text-slate-500 block">Design Effectiveness</span>
+                    <span className="text-xs text-slate-500 block">Design Effectiveness</span>
                     <span className="font-semibold text-emerald-400">{ctrl.designEffectiveness}</span>
                   </div>
                   <div className="p-2 rounded bg-slate-950 border border-slate-800/80">
-                    <span className="text-[10px] text-slate-500 block">Operating Effectiveness</span>
+                    <span className="text-xs text-slate-500 block">Operating Effectiveness</span>
                     <span className={`font-semibold ${ctrl.operatingEffectiveness === 'EFFECTIVE' ? 'text-emerald-400' : 'text-rose-400'}`}>
                       {ctrl.operatingEffectiveness}
                     </span>
                   </div>
                   <div className="p-2 rounded bg-slate-950 border border-slate-800/80">
-                    <span className="text-[10px] text-slate-500 block">Evidence Freshness</span>
+                    <span className="text-xs text-slate-500 block">Evidence Freshness</span>
                     <span className="font-semibold text-blue-400">{ctrl.evidenceFreshness} ({ctrl.evidenceCount} artifacts)</span>
                   </div>
                   <div className="p-2 rounded bg-slate-950 border border-slate-800/80">
-                    <span className="text-[10px] text-slate-500 block">Last Fieldwork Test</span>
+                    <span className="text-xs text-slate-500 block">Last Fieldwork Test</span>
                     <span className="font-semibold text-slate-200">{ctrl.lastTestedAt.slice(0, 10)} ({ctrl.lastTestResult})</span>
                   </div>
                   <div className="p-2 rounded bg-slate-950 border border-slate-800/80">
-                    <span className="text-[10px] text-slate-500 block">Open Findings / CAPA</span>
+                    <span className="text-xs text-slate-500 block">Open Findings / CAPA</span>
                     <span className={`font-semibold ${ctrl.openFindingsCount > 0 ? 'text-rose-400' : 'text-slate-400'}`}>
                       {ctrl.openFindingsCount} Findings / {ctrl.overdueCapasCount} Overdue
                     </span>
                   </div>
                   <div className="p-2 rounded bg-slate-950 border border-slate-800/80">
-                    <span className="text-[10px] text-slate-500 block">Signal Connector</span>
+                    <span className="text-xs text-slate-500 block">Signal Connector</span>
                     <span className="font-semibold text-indigo-400 flex items-center gap-1">
                       <Cpu className="w-3 h-3" /> {ctrl.signalConnectorStatus}
                     </span>
@@ -571,7 +571,7 @@ export const MASTRMContinuousAssuranceWorkspace: React.FC<Props> = ({
                 )}
 
                 <div className="flex items-center justify-between pt-2 border-t border-slate-800/60">
-                  <div className="text-[11px] text-slate-400 italic">
+                  <div className="text-xs text-slate-400 italic">
                     {ctrl.confidenceRationale}
                   </div>
                   <div className="flex items-center gap-2">
@@ -649,10 +649,10 @@ export const MASTRMContinuousAssuranceWorkspace: React.FC<Props> = ({
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-xs font-bold text-indigo-400">{t.code}</span>
-                    <span className="px-1.5 py-0.5 rounded text-[10px] bg-slate-800 text-slate-300">{t.freq}</span>
+                    <span className="px-1.5 py-0.5 rounded text-xs bg-slate-800 text-slate-300">{t.freq}</span>
                   </div>
                   <h4 className="text-xs font-bold text-white mt-1">{t.name}</h4>
-                  <div className="text-[10px] text-slate-500 mt-1">Source: {t.source} • Latency: {t.latency}</div>
+                  <div className="text-xs text-slate-500 mt-1">Source: {t.source} • Latency: {t.latency}</div>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
@@ -689,7 +689,7 @@ export const MASTRMContinuousAssuranceWorkspace: React.FC<Props> = ({
 
           <div className="p-4 rounded-lg bg-slate-950 border border-slate-800 mb-6">
             <div className="text-xs font-bold text-indigo-400 mb-2">Canonical 14-Stage Governance Chain:</div>
-            <div className="flex items-center gap-2 overflow-x-auto py-2 text-[11px] text-slate-300 font-mono">
+            <div className="flex items-center gap-2 overflow-x-auto py-2 text-xs text-slate-300 font-mono">
               <span className="px-2 py-1 bg-slate-900 rounded border border-slate-800">MAS Source</span>
               <span>→</span>
               <span className="px-2 py-1 bg-slate-900 rounded border border-slate-800">Version</span>
@@ -724,13 +724,13 @@ export const MASTRMContinuousAssuranceWorkspace: React.FC<Props> = ({
             <div className="p-5 rounded-xl bg-slate-950 border border-slate-800">
               <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
                 <div>
-                  <span className="text-[10px] font-mono text-slate-500">Report ID: {boardReport.reportId}</span>
+                  <span className="text-xs font-mono text-slate-500">Report ID: {boardReport.reportId}</span>
                   <h4 className="text-base font-black text-white mt-0.5">MAS TRM Board Assurance Report</h4>
                   <p className="text-xs text-slate-400">Reporting Period: {boardReport.reportingPeriod}</p>
                 </div>
                 <div className="text-right">
                   {getPostureBadge(boardReport.overallPosture)}
-                  <div className="text-[10px] font-mono text-slate-500 mt-1">SHA-256: {boardReport.cryptographicSignature.slice(0, 16)}...</div>
+                  <div className="text-xs font-mono text-slate-500 mt-1">SHA-256: {boardReport.cryptographicSignature.slice(0, 16)}...</div>
                 </div>
               </div>
 
@@ -745,7 +745,7 @@ export const MASTRMContinuousAssuranceWorkspace: React.FC<Props> = ({
                   <p className="text-slate-400 leading-relaxed">{boardReport.resilience4HourRtoPosture} {boardReport.materialTechRisksSummary}</p>
                 </div>
 
-                <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[11px]">
+                <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs">
                   <span className="font-bold">Assurance Limitation Notice:</span> {boardReport.assuranceLimitationNotice}
                 </div>
               </div>
@@ -789,14 +789,14 @@ export const MASTRMContinuousAssuranceWorkspace: React.FC<Props> = ({
             <div className="p-5 rounded-xl bg-slate-950 border border-slate-800 space-y-4">
               <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded text-[10px] font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/30">
+                  <span className="px-2.5 py-0.5 rounded text-xs font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/30">
                     Classification: {copilotResponse.sourceClassification}
                   </span>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                  <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                     Confidence: {copilotResponse.confidenceLevel} ({Math.round(copilotResponse.confidenceScore * 100)}%)
                   </span>
                 </div>
-                <div className="text-[10px] font-mono text-slate-500">Hash: {copilotResponse.documentHash.slice(0, 16)}...</div>
+                <div className="text-xs font-mono text-slate-500">Hash: {copilotResponse.documentHash.slice(0, 16)}...</div>
               </div>
 
               <div>
@@ -806,7 +806,7 @@ export const MASTRMContinuousAssuranceWorkspace: React.FC<Props> = ({
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-[11px]">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                 <div className="p-3 rounded-lg bg-slate-900/60 border border-slate-800">
                   <span className="text-slate-500 block font-semibold">Official Citation</span>
                   <span className="text-slate-300">{copilotResponse.officialCitation}</span>
@@ -846,37 +846,37 @@ export const MASTRMContinuousAssuranceWorkspace: React.FC<Props> = ({
 
             <div className="p-6 overflow-y-auto space-y-4 text-xs">
               <div className="p-4 rounded-xl bg-slate-950 border border-slate-800">
-                <span className="text-[10px] font-mono text-indigo-400 font-bold block mb-1">STAGE 1 & 2: REGULATORY SOURCE & STATUTORY VERSION</span>
+                <span className="text-xs font-mono text-indigo-400 font-bold block mb-1">STAGE 1 & 2: REGULATORY SOURCE & STATUTORY VERSION</span>
                 <p className="text-slate-200 font-medium">{showMeWhyTrace.stage1_regulatorySource.authority} — {showMeWhyTrace.stage1_regulatorySource.documentTitle}</p>
-                <div className="text-[10px] text-slate-500 mt-1">Act: {showMeWhyTrace.stage2_regulatoryVersion.statutoryAct} • SHA-256: {showMeWhyTrace.stage1_regulatorySource.sha256Digest.slice(0, 16)}...</div>
+                <div className="text-xs text-slate-500 mt-1">Act: {showMeWhyTrace.stage2_regulatoryVersion.statutoryAct} • SHA-256: {showMeWhyTrace.stage1_regulatorySource.sha256Digest.slice(0, 16)}...</div>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-950 border border-slate-800">
-                <span className="text-[10px] font-mono text-indigo-400 font-bold block mb-1">STAGE 3 & 4: CLAUSE & MANDATORY REQUIREMENT</span>
+                <span className="text-xs font-mono text-indigo-400 font-bold block mb-1">STAGE 3 & 4: CLAUSE & MANDATORY REQUIREMENT</span>
                 <p className="text-slate-200 font-medium">Clause {showMeWhyTrace.stage3_clause.clauseNumber}: {showMeWhyTrace.stage3_clause.clauseTitle} ({showMeWhyTrace.stage3_clause.officialPageRange})</p>
                 <p className="text-slate-400 mt-1 italic">"{showMeWhyTrace.stage4_requirement.statutoryText}"</p>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-950 border border-slate-800">
-                <span className="text-[10px] font-mono text-indigo-400 font-bold block mb-1">STAGE 5 & 6: OBJECTIVE & CANONICAL CONTROL 360</span>
+                <span className="text-xs font-mono text-indigo-400 font-bold block mb-1">STAGE 5 & 6: OBJECTIVE & CANONICAL CONTROL 360</span>
                 <p className="text-slate-200 font-medium">{showMeWhyTrace.stage6_canonicalControl.canonicalCode} — {showMeWhyTrace.stage6_canonicalControl.title}</p>
                 <p className="text-slate-400 mt-1">{showMeWhyTrace.stage5_controlObjective.statement}</p>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-950 border border-slate-800">
-                <span className="text-[10px] font-mono text-indigo-400 font-bold block mb-1">STAGE 10: EVIDENCE VALIDATION & CRYPTOGRAPHIC INTEGRITY</span>
+                <span className="text-xs font-mono text-indigo-400 font-bold block mb-1">STAGE 10: EVIDENCE VALIDATION & CRYPTOGRAPHIC INTEGRITY</span>
                 <p className="text-slate-200 font-medium">{showMeWhyTrace.stage10_evidence.title} ({showMeWhyTrace.stage10_evidence.evidenceId})</p>
-                <div className="text-[10px] text-slate-500 mt-1">Freshness: {showMeWhyTrace.stage10_evidence.freshnessStatus} • SHA-256: {showMeWhyTrace.stage10_evidence.sha256Digest.slice(0, 16)}...</div>
+                <div className="text-xs text-slate-500 mt-1">Freshness: {showMeWhyTrace.stage10_evidence.freshnessStatus} • SHA-256: {showMeWhyTrace.stage10_evidence.sha256Digest.slice(0, 16)}...</div>
               </div>
 
               <div className="p-4 rounded-xl bg-slate-950 border border-slate-800">
-                <span className="text-[10px] font-mono text-indigo-400 font-bold block mb-1">STAGE 11 & 12: EMPIRICAL TEST FIELDWORK & EFFECTIVENESS</span>
+                <span className="text-xs font-mono text-indigo-400 font-bold block mb-1">STAGE 11 & 12: EMPIRICAL TEST FIELDWORK & EFFECTIVENESS</span>
                 <p className="text-slate-200 font-medium">Method: {showMeWhyTrace.stage11_controlTest.testMethod} • Sample: {showMeWhyTrace.stage11_controlTest.sampleSize}</p>
                 <div className="text-emerald-400 font-bold mt-1">Design: {showMeWhyTrace.stage12_testResult.designEffectiveness} | Operating: {showMeWhyTrace.stage12_testResult.operatingEffectiveness}</div>
               </div>
 
               <div className="p-4 rounded-xl bg-emerald-950/40 border border-emerald-800">
-                <span className="text-[10px] font-mono text-emerald-400 font-bold block mb-1">STAGE 14: DETERMINISTIC CONTINUOUS ASSURANCE CONCLUSION</span>
+                <span className="text-xs font-mono text-emerald-400 font-bold block mb-1">STAGE 14: DETERMINISTIC CONTINUOUS ASSURANCE CONCLUSION</span>
                 <div className="text-base font-bold text-white flex items-center gap-2">
                   <ShieldCheck className="w-5 h-5 text-emerald-400" />
                   {showMeWhyTrace.stage14_finalAssurance.assuranceState} (Confidence: {showMeWhyTrace.stage14_finalAssurance.confidenceLevel})
@@ -914,18 +914,18 @@ export const MASTRMContinuousAssuranceWorkspace: React.FC<Props> = ({
                 showWhatChangedDiffs.filter(d => d.controlCode === selectedDiffControl).map((d, idx) => (
                   <div key={idx} className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-[10px] text-slate-500">{d.timestamp} • {d.triggerCategory}</span>
+                      <span className="font-mono text-xs text-slate-500">{d.timestamp} • {d.triggerCategory}</span>
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] text-slate-400">{d.previousAssurance}</span>
+                        <span className="text-xs text-slate-400">{d.previousAssurance}</span>
                         <span>→</span>
-                        <span className="text-[10px] font-bold text-white">{d.currentAssurance}</span>
+                        <span className="text-xs font-bold text-white">{d.currentAssurance}</span>
                       </div>
                     </div>
                     <p className="text-slate-200 font-medium">{d.transitionReason}</p>
-                    <div className="text-[11px] text-slate-400 bg-slate-900/60 p-2.5 rounded border border-slate-850">
+                    <div className="text-xs text-slate-400 bg-slate-900/60 p-2.5 rounded border border-slate-850">
                       {d.deltaDetails}
                     </div>
-                    <div className="text-[11px] text-indigo-400 font-semibold">
+                    <div className="text-xs text-indigo-400 font-semibold">
                       Required Action: {d.actionRequired}
                     </div>
                   </div>

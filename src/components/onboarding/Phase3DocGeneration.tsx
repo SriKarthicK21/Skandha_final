@@ -173,7 +173,7 @@ export const Phase3DocGeneration: React.FC<Props> = ({ onComplete, onBack }) => 
       <div className="p-6 rounded-2xl bg-white dark:bg-gradient-to-r dark:from-slate-900 dark:via-indigo-950/40 dark:to-slate-900 border border-slate-200 dark:border-slate-700 shadow-xs">
         <div className="flex items-start justify-between">
           <div className="space-y-1">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400 px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-800">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400 px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-800">
               Phase 3 of 4: Framework Scoping & Operational Requirements
             </span>
             <h2 className="text-xl font-bold text-slate-900 dark:text-white mt-1">
@@ -231,7 +231,7 @@ export const Phase3DocGeneration: React.FC<Props> = ({ onComplete, onBack }) => 
         <div className="flex items-center justify-between px-1">
           <h3 className="text-xs font-bold text-white uppercase tracking-wider flex items-center space-x-2">
             <span>Available Frameworks & Specific Requirements</span>
-            <span className="text-[10px] text-slate-400 font-normal">
+            <span className="text-xs text-slate-400 font-normal">
               (Click card to toggle framework; expand to customize specific granular requirements)
             </span>
           </h3>
@@ -256,12 +256,12 @@ export const Phase3DocGeneration: React.FC<Props> = ({ onComplete, onBack }) => 
                 <div className="flex items-start justify-between gap-3">
                   <div className="space-y-1.5 flex-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-md border ${spec.badgeColor}`}>
+                      <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded-md border ${spec.badgeColor}`}>
                         {spec.badge}
                       </span>
                       <span className="font-mono text-xs font-bold text-white">{spec.code}</span>
                       {spec.isPrimary && (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">
+                        <span className="text-xs font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">
                           Recommended Base
                         </span>
                       )}
@@ -274,7 +274,7 @@ export const Phase3DocGeneration: React.FC<Props> = ({ onComplete, onBack }) => 
                     <button
                       type="button"
                       onClick={(e) => toggleExpand(spec.key, e)}
-                      className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition flex items-center space-x-1 text-[11px]"
+                      className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition flex items-center space-x-1 text-xs"
                       title="Inspect actual requirements"
                     >
                       <span>{isExpanded ? 'Hide Details' : 'View Requirements'}</span>
@@ -297,13 +297,13 @@ export const Phase3DocGeneration: React.FC<Props> = ({ onComplete, onBack }) => 
                   <div className="mt-4 pt-4 border-t border-slate-800 space-y-4 text-xs">
                     {/* What this framework actually requires overview */}
                     <div className="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 space-y-2">
-                      <div className="font-semibold text-slate-200 flex items-center space-x-1.5 text-[11px]">
+                      <div className="font-semibold text-slate-200 flex items-center space-x-1.5 text-xs">
                         <Shield className="w-3.5 h-3.5 text-indigo-400" />
                         <span>What {spec.shortTitle} Actually Requires from Your Organization:</span>
                       </div>
                       <ul className="space-y-1.5 pl-1">
                         {spec.whatIsActuallyRequired.map((req, idx) => (
-                          <li key={idx} className="flex items-start space-x-2 text-[11px] text-slate-300">
+                          <li key={idx} className="flex items-start space-x-2 text-xs text-slate-300">
                             <span className="text-indigo-400 mt-0.5">•</span>
                             <span>{req}</span>
                           </li>
@@ -315,11 +315,11 @@ export const Phase3DocGeneration: React.FC<Props> = ({ onComplete, onBack }) => 
                     {selected && spec.granularRequirements.length > 0 && (
                       <div className="p-3.5 rounded-xl bg-slate-950/90 border border-indigo-900/40 space-y-2.5">
                         <div className="flex items-center justify-between">
-                          <div className="font-semibold text-slate-200 flex items-center space-x-1.5 text-[11px]">
+                          <div className="font-semibold text-slate-200 flex items-center space-x-1.5 text-xs">
                             <Sliders className="w-3.5 h-3.5 text-sky-400" />
                             <span>Select Specific Requirements for {spec.shortTitle}:</span>
                           </div>
-                          <span className="text-[10px] text-slate-400">
+                          <span className="text-xs text-slate-400">
                             Unchecking an item hides its associated modules from your sidebar
                           </span>
                         </div>
@@ -347,14 +347,14 @@ export const Phase3DocGeneration: React.FC<Props> = ({ onComplete, onBack }) => 
                                 </div>
                                 <div className="space-y-0.5 min-w-0 flex-1 text-left">
                                   <div className="flex items-center space-x-1.5">
-                                    <span className="font-mono text-[10px] font-bold px-1.5 py-0.2 rounded bg-indigo-950/70 text-indigo-300 border border-indigo-800/60">
+                                    <span className="font-mono text-xs font-bold px-1.5 py-0.2 rounded bg-indigo-950/70 text-indigo-300 border border-indigo-800/60">
                                       {req.code}
                                     </span>
-                                    <span className="font-semibold text-[11px] truncate">
+                                    <span className="font-semibold text-xs truncate">
                                       {req.title}
                                     </span>
                                   </div>
-                                  <p className="text-[10px] text-slate-400 leading-tight">
+                                  <p className="text-xs text-slate-400 leading-tight">
                                     {req.description}
                                   </p>
                                 </div>
@@ -367,7 +367,7 @@ export const Phase3DocGeneration: React.FC<Props> = ({ onComplete, onBack }) => 
 
                     {/* Unlocked modules tags */}
                     <div className="space-y-1.5">
-                      <div className="text-[11px] font-semibold text-slate-400 flex items-center justify-between">
+                      <div className="text-xs font-semibold text-slate-400 flex items-center justify-between">
                         <span>Associated Workbenches & Navigation Items ({spec.unlockedModules.length}):</span>
                         <span className={selected ? 'text-emerald-400 font-bold' : 'text-slate-500'}>
                           {selected ? '✓ Dynamic filtering active in sidebar' : 'Hidden from sidebar when framework unselected'}
@@ -380,7 +380,7 @@ export const Phase3DocGeneration: React.FC<Props> = ({ onComplete, onBack }) => 
                           return (
                             <span
                               key={mod.id}
-                              className={`text-[10px] px-2 py-0.5 rounded-md font-mono transition-colors ${
+                              className={`text-xs px-2 py-0.5 rounded-md font-mono transition-colors ${
                                 isModVisible
                                   ? 'bg-indigo-950/60 text-indigo-300 border border-indigo-700/50'
                                   : 'bg-slate-800/30 text-slate-600 border border-slate-800 line-through'
@@ -409,7 +409,7 @@ export const Phase3DocGeneration: React.FC<Props> = ({ onComplete, onBack }) => 
               <h3 className="text-xs font-bold text-white">
                 Generated Compliance Artefacts Pack ({docs.length} Documents)
               </h3>
-              <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+              <span className="text-xs px-2 py-0.5 rounded-full font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                 Auditor-Grade (Standards and Training Rigor)
               </span>
             </div>
@@ -433,14 +433,14 @@ export const Phase3DocGeneration: React.FC<Props> = ({ onComplete, onBack }) => 
                     <div className="flex items-start justify-between gap-2">
                       <div className="space-y-0.5 flex-1 min-w-0">
                         <div className="flex items-center space-x-2">
-                          <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-950 border border-sky-800 text-sky-400">
+                          <span className="font-mono text-xs font-bold px-1.5 py-0.5 rounded bg-sky-950 border border-sky-800 text-sky-400">
                             {doc.docCode}
                           </span>
                           <span className="text-xs font-semibold text-white truncate">
                             {doc.title}
                           </span>
                         </div>
-                        <div className="text-[10px] text-slate-400 flex items-center space-x-2">
+                        <div className="text-xs text-slate-400 flex items-center space-x-2">
                           <span>v{doc.version}</span>
                           <span>•</span>
                           <span>{doc.effectiveDate}</span>
@@ -467,11 +467,11 @@ export const Phase3DocGeneration: React.FC<Props> = ({ onComplete, onBack }) => 
                           {activePreviewDoc.title}
                         </span>
                       </div>
-                      <div className="text-[10px] text-slate-400 mt-0.5">
+                      <div className="text-xs text-slate-400 mt-0.5">
                         Category: {activePreviewDoc.category} | Effective Date: {activePreviewDoc.effectiveDate}
                       </div>
                     </div>
-                    <div className="flex items-center space-x-1.5 px-2 py-0.5 rounded bg-amber-950/80 border border-amber-800 text-amber-400 text-[10px] font-semibold">
+                    <div className="flex items-center space-x-1.5 px-2 py-0.5 rounded bg-amber-950/80 border border-amber-800 text-amber-400 text-xs font-semibold">
                       <Lock className="w-3 h-3" />
                       <span>{activePreviewDoc.status}</span>
                     </div>
@@ -481,7 +481,7 @@ export const Phase3DocGeneration: React.FC<Props> = ({ onComplete, onBack }) => 
                     {activePreviewDoc.content}
                   </div>
 
-                  <div className="pt-2 border-t border-slate-800 text-[11px] text-slate-400 flex items-center justify-between">
+                  <div className="pt-2 border-t border-slate-800 text-xs text-slate-400 flex items-center justify-between">
                     <span>Approver: {activePreviewDoc.approver}</span>
                     <span className="text-amber-400">Locked until MoU signed</span>
                   </div>

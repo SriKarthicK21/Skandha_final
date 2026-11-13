@@ -159,27 +159,27 @@ export const BrandGuardDefensiveMatrix: React.FC<BrandGuardDefensiveMatrixProps>
         {/* 4 Summary Stats */}
         <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-800 text-xs">
           <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
-            <span className="text-slate-400 block text-[11px]">Permutations Evaluated</span>
+            <span className="text-slate-400 block text-xs">Permutations Evaluated</span>
             <span className="text-base font-bold text-slate-200 mt-0.5 block">{matrix.length} Permutations</span>
-            <span className="text-[10px] text-slate-400">Algorithmic coverage</span>
+            <span className="text-xs text-slate-400">Algorithmic coverage</span>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
-            <span className="text-slate-400 block text-[11px]">Critical Defensive Priority</span>
+            <span className="text-slate-400 block text-xs">Critical Defensive Priority</span>
             <span className="text-base font-bold text-rose-400 mt-0.5 block">{criticalCount} Domains</span>
-            <span className="text-[10px] text-rose-300">High deception probability</span>
+            <span className="text-xs text-rose-300">High deception probability</span>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
-            <span className="text-slate-400 block text-[11px]">Available to Defensively Buy</span>
+            <span className="text-slate-400 block text-xs">Available to Defensively Buy</span>
             <span className="text-base font-bold text-emerald-400 mt-0.5 block">{availableCount} Unregistered</span>
-            <span className="text-[10px] text-emerald-300">Low-cost defensive protection</span>
+            <span className="text-xs text-emerald-300">Low-cost defensive protection</span>
           </div>
 
           <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
-            <span className="text-slate-400 block text-[11px]">Active External Squatters</span>
+            <span className="text-slate-400 block text-xs">Active External Squatters</span>
             <span className="text-base font-bold text-amber-400 mt-0.5 block">{squattedCount} Already Taken</span>
-            <span className="text-[10px] text-amber-300">Tracked in continuous monitoring</span>
+            <span className="text-xs text-amber-300">Tracked in continuous monitoring</span>
           </div>
         </div>
 
@@ -277,27 +277,27 @@ export const BrandGuardDefensiveMatrix: React.FC<BrandGuardDefensiveMatrixProps>
                         {variant.domain}
                       </span>
                       {isHomoglyph && (
-                        <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                        <span className="px-1.5 py-0.5 rounded text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
                           CYRILLIC
                         </span>
                       )}
                     </div>
                     {isHomoglyph && (
-                      <span className="text-[11px] font-mono text-indigo-400 block mt-0.5">
+                      <span className="text-xs font-mono text-indigo-400 block mt-0.5">
                         IDN Punycode: {variant.punycode}
                       </span>
                     )}
                   </div>
 
                   <div className="shrink-0 text-right">
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold border ${
+                    <span className={`px-2 py-0.5 rounded text-xs font-bold border ${
                       variant.priorityTier === 'CRITICAL_DEFENSE'
                         ? 'bg-rose-500/20 text-rose-300 border-rose-500/30'
                         : 'bg-amber-500/20 text-amber-300 border-amber-500/30'
                     }`}>
                       {variant.priorityTier.replace(/_/g, ' ')}
                     </span>
-                    <span className="text-[10px] font-mono text-slate-400 block mt-1">
+                    <span className="text-xs font-mono text-slate-400 block mt-1">
                       Risk Score: {variant.deceptionScore}/100
                     </span>
                   </div>
@@ -326,7 +326,7 @@ export const BrandGuardDefensiveMatrix: React.FC<BrandGuardDefensiveMatrixProps>
 
               {/* Action Buttons */}
               <div className="mt-3.5 pt-3 border-t border-slate-800 flex items-center justify-between text-xs">
-                <span className="text-[11px] text-slate-500 font-mono">
+                <span className="text-xs text-slate-500 font-mono">
                   Technique: {variant.technique.replace(/_/g, ' ')}
                 </span>
 
@@ -353,7 +353,7 @@ export const BrandGuardDefensiveMatrix: React.FC<BrandGuardDefensiveMatrixProps>
                       )}
                     </button>
                   ) : (
-                    <span className="px-2.5 py-1 rounded bg-slate-800 text-slate-400 text-[11px] font-semibold flex items-center space-x-1">
+                    <span className="px-2.5 py-1 rounded bg-slate-800 text-slate-400 text-xs font-semibold flex items-center space-x-1">
                       <Lock className="w-3 h-3 text-amber-400" />
                       <span>Monitored in CT Feed</span>
                     </span>

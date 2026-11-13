@@ -254,7 +254,7 @@ export const CountryFlag: React.FC<CountryFlagProps> = ({
       }
       return (
         <span
-          className={`inline-flex items-center justify-center font-mono font-bold text-[9px] px-1 py-0.5 rounded-[2px] bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 ring-1 ring-indigo-500/20 shrink-0 ${className}`}
+          className={`inline-flex items-center justify-center font-mono font-bold text-xs px-1 py-0.5 rounded-[2px] bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 ring-1 ring-indigo-500/20 shrink-0 ${className}`}
           title={title || code}
         >
           {code}

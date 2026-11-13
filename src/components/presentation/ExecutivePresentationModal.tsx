@@ -167,7 +167,7 @@ For live demo inquiries and executive access, contact: compliance@skanda.io
                 <h2 className="text-base sm:text-lg font-bold text-white tracking-tight">
                   Executive Presentation & Client Pitch Deck
                 </h2>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40">
+                <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40">
                   16:9 Widescreen Master
                 </span>
               </div>
@@ -248,7 +248,7 @@ For live demo inquiries and executive access, contact: compliance@skanda.io
               <button
                 key={aud}
                 onClick={() => setSelectedAudience(aud)}
-                className={`px-2.5 py-1 rounded-md transition font-medium text-[11px] cursor-pointer ${
+                className={`px-2.5 py-1 rounded-md transition font-medium text-xs cursor-pointer ${
                   selectedAudience === aud
                     ? 'bg-indigo-600 text-white shadow-xs'
                     : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700'
@@ -259,13 +259,13 @@ For live demo inquiries and executive access, contact: compliance@skanda.io
             ))}
           </div>
 
-          <div className="flex items-center space-x-2 text-[11px] text-slate-400">
+          <div className="flex items-center space-x-2 text-xs text-slate-400">
             <span>Presenter:</span>
             <input
               type="text"
               value={leadPresenter}
               onChange={e => setLeadPresenter(e.target.value)}
-              className="bg-slate-800 border border-slate-700 rounded px-2 py-0.5 text-white text-[11px] focus:outline-hidden focus:border-indigo-500 w-44"
+              className="bg-slate-800 border border-slate-700 rounded px-2 py-0.5 text-white text-xs focus:outline-hidden focus:border-indigo-500 w-44"
               placeholder="Presenter Name / Title"
             />
           </div>
@@ -280,7 +280,7 @@ For live demo inquiries and executive access, contact: compliance@skanda.io
             {/* Slide Header */}
             <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[11px] font-bold tracking-wider uppercase text-sky-400 bg-sky-950/80 border border-sky-800/60 px-2.5 py-0.5 rounded-full">
+                <span className="text-xs font-bold tracking-wider uppercase text-sky-400 bg-sky-950/80 border border-sky-800/60 px-2.5 py-0.5 rounded-full">
                   {activeSlide.category}
                 </span>
                 <span className="text-xs font-mono text-slate-400">
@@ -352,12 +352,12 @@ For live demo inquiries and executive access, contact: compliance@skanda.io
                         >
                           {m.value}
                         </span>
-                        <span className="text-[10px] uppercase tracking-wider font-semibold text-slate-400">
+                        <span className="text-xs uppercase tracking-wider font-semibold text-slate-400">
                           Verified
                         </span>
                       </div>
                       <div className="text-xs font-bold text-white mt-0.5">{m.label}</div>
-                      <div className="text-[11px] text-slate-400 mt-0.5">{m.detail}</div>
+                      <div className="text-xs text-slate-400 mt-0.5">{m.detail}</div>
                     </div>
                   ))}
                 </div>
@@ -365,7 +365,7 @@ For live demo inquiries and executive access, contact: compliance@skanda.io
             </div>
 
             {/* Slide Footer */}
-            <div className="mt-4 pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between text-[11px] text-slate-400 gap-2">
+            <div className="mt-4 pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between text-xs text-slate-400 gap-2">
               <div className="flex items-center space-x-2">
                 <ShieldCheck className="w-4 h-4 text-indigo-400" />
                 <span>Skanda 5 High-Level GRC Platform • {metadata.organizationName}</span>
@@ -387,7 +387,7 @@ For live demo inquiries and executive access, contact: compliance@skanda.io
               </div>
               <button
                 onClick={() => setShowSpeakerNotes(!showSpeakerNotes)}
-                className="text-[11px] text-indigo-400 hover:text-indigo-300 font-semibold cursor-pointer"
+                className="text-xs text-indigo-400 hover:text-indigo-300 font-semibold cursor-pointer"
               >
                 {showSpeakerNotes ? 'Hide Script' : 'Show Script'}
               </button>

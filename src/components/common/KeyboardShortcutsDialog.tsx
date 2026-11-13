@@ -164,7 +164,7 @@ export const KeyboardShortcutsDialog: React.FC<KeyboardShortcutsDialogProps> = (
                 className="text-base font-bold tracking-tight text-slate-900 dark:text-slate-100 flex items-center gap-2"
               >
                 Keyboard Shortcuts
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full border bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300">
+                <span className="text-xs font-mono px-2 py-0.5 rounded-full border bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300">
                   {shortcuts.length} Hotkeys
                 </span>
               </h2>
@@ -225,7 +225,7 @@ export const KeyboardShortcutsDialog: React.FC<KeyboardShortcutsDialogProps> = (
             <button
               type="button"
               onClick={() => setSelectedCategory('all')}
-              className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition cursor-pointer shrink-0 ${
+              className={`px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer shrink-0 ${
                 selectedCategory === 'all'
                   ? isLight
                     ? 'bg-indigo-600 text-white'
@@ -242,7 +242,7 @@ export const KeyboardShortcutsDialog: React.FC<KeyboardShortcutsDialogProps> = (
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition cursor-pointer shrink-0 ${
+                className={`px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer shrink-0 ${
                   selectedCategory === cat
                     ? isLight
                       ? 'bg-indigo-600 text-white'
@@ -274,10 +274,10 @@ export const KeyboardShortcutsDialog: React.FC<KeyboardShortcutsDialogProps> = (
             groupedShortcuts.map(([category, items]) => (
               <div key={category} className="space-y-2">
                 <div className="flex items-center justify-between pb-1 border-b border-slate-200/80 dark:border-slate-800/80">
-                  <h3 className="text-[11px] font-bold font-mono tracking-wider uppercase text-slate-500 dark:text-slate-400">
+                  <h3 className="text-xs font-bold font-mono tracking-wider uppercase text-slate-500 dark:text-slate-400">
                     {category}
                   </h3>
-                  <span className="text-[10px] text-slate-400 font-mono">
+                  <span className="text-xs text-slate-400 font-mono">
                     {items.length} {items.length === 1 ? 'action' : 'actions'}
                   </span>
                 </div>
@@ -304,7 +304,7 @@ export const KeyboardShortcutsDialog: React.FC<KeyboardShortcutsDialogProps> = (
                           {sc.keyBadges.map((badge, idx) => (
                             <React.Fragment key={idx}>
                               <kbd
-                                className={`inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-md border text-[11px] font-mono font-semibold tracking-tight shadow-xs select-none ${
+                                className={`inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-md border text-xs font-mono font-semibold tracking-tight shadow-xs select-none ${
                                   isLight
                                     ? 'bg-white border-slate-300 text-slate-800 shadow-slate-200'
                                     : 'bg-slate-800 border-slate-700 text-slate-200 shadow-slate-950'
@@ -321,7 +321,7 @@ export const KeyboardShortcutsDialog: React.FC<KeyboardShortcutsDialogProps> = (
                                   : badge}
                               </kbd>
                               {idx < sc.keyBadges.length - 1 && (
-                                <span className="text-[10px] text-slate-400 font-mono">+</span>
+                                <span className="text-xs text-slate-400 font-mono">+</span>
                               )}
                             </React.Fragment>
                           ))}
@@ -341,7 +341,7 @@ export const KeyboardShortcutsDialog: React.FC<KeyboardShortcutsDialogProps> = (
                             }, 100);
                           }}
                           title={`Execute ${sc.description}`}
-                          className={`opacity-0 group-hover:opacity-100 p-1 rounded-md text-[10px] font-semibold transition cursor-pointer flex items-center space-x-1 ${
+                          className={`opacity-0 group-hover:opacity-100 p-1 rounded-md text-xs font-semibold transition cursor-pointer flex items-center space-x-1 ${
                             isLight
                               ? 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700'
                               : 'bg-indigo-950/70 hover:bg-indigo-900/90 text-indigo-300'
@@ -367,17 +367,17 @@ export const KeyboardShortcutsDialog: React.FC<KeyboardShortcutsDialogProps> = (
               : 'bg-slate-900/80 border-slate-800 text-slate-400'
           }`}
         >
-          <div className="flex items-center space-x-2 text-[11px]">
+          <div className="flex items-center space-x-2 text-xs">
             <Laptop className="w-3.5 h-3.5 text-slate-400" />
             <span>
               Platform: <strong className="font-semibold text-slate-700 dark:text-slate-300">{isMac ? 'macOS (⌘ Command)' : 'Windows / Linux (Ctrl)'}</strong>
             </span>
           </div>
 
-          <div className="flex items-center space-x-3 mt-2 sm:mt-0 text-[11px]">
+          <div className="flex items-center space-x-3 mt-2 sm:mt-0 text-xs">
             <span className="flex items-center space-x-1">
               <span>Press</span>
-              <kbd className="px-1.5 py-0.5 rounded border text-[10px] font-mono bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700">
+              <kbd className="px-1.5 py-0.5 rounded border text-xs font-mono bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700">
                 ?
               </kbd>
               <span>anywhere to toggle</span>
@@ -385,7 +385,7 @@ export const KeyboardShortcutsDialog: React.FC<KeyboardShortcutsDialogProps> = (
             <span className="text-slate-300 dark:text-slate-700">|</span>
             <span className="flex items-center space-x-1">
               <span>Press</span>
-              <kbd className="px-1.5 py-0.5 rounded border text-[10px] font-mono bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700">
+              <kbd className="px-1.5 py-0.5 rounded border text-xs font-mono bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700">
                 Esc
               </kbd>
               <span>to dismiss</span>

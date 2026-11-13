@@ -169,13 +169,13 @@ export const EnterpriseTenantAdminWorkspace: React.FC<EnterpriseTenantAdminWorks
       <div className="p-6 bg-gradient-to-r from-slate-900 via-blue-950/40 to-slate-900 border border-blue-500/30 rounded-2xl shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30 uppercase tracking-wider flex items-center gap-1">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30 uppercase tracking-wider flex items-center gap-1">
               <Building2 className="w-3 h-3" /> Tenant Administration
             </span>
-            <span className="px-2 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+            <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
               {tenant.tier} Plan Active
             </span>
-            <span className="px-2 py-0.5 rounded-full text-[11px] font-mono bg-purple-500/10 text-purple-400 border border-purple-500/20">
+            <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-purple-500/10 text-purple-400 border border-purple-500/20">
               {tenant.region}
             </span>
           </div>
@@ -298,7 +298,7 @@ export const EnterpriseTenantAdminWorkspace: React.FC<EnterpriseTenantAdminWorks
 
           <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-lg">
             <table className="w-full text-left text-xs text-slate-300">
-              <thead className="bg-slate-800/80 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
+              <thead className="bg-slate-800/80 text-slate-400 uppercase text-xs tracking-wider border-b border-slate-800">
                 <tr>
                   <th className="px-4 py-3">Name & Email</th>
                   <th className="px-4 py-3">Role</th>
@@ -313,22 +313,22 @@ export const EnterpriseTenantAdminWorkspace: React.FC<EnterpriseTenantAdminWorks
                   <tr key={u.id} className="hover:bg-slate-800/30">
                     <td className="px-4 py-3">
                       <div className="font-bold text-white">{u.name}</div>
-                      <div className="text-slate-500 text-[11px] font-mono">{u.email}</div>
+                      <div className="text-slate-500 text-xs font-mono">{u.email}</div>
                     </td>
                     <td className="px-4 py-3">
-                      <span className="px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20 font-mono text-[11px]">
+                      <span className="px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20 font-mono text-xs">
                         {u.role}
                       </span>
                     </td>
                     <td className="px-4 py-3 text-slate-400">{u.authMethod}</td>
                     <td className="px-4 py-3">
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-semibold ${
+                      <span className={`px-2 py-0.5 rounded text-xs font-semibold ${
                         u.status === 'ACTIVE' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-slate-700 text-slate-300'
                       }`}>
                         {u.status}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-slate-400 font-mono text-[11px]">
+                    <td className="px-4 py-3 text-slate-400 font-mono text-xs">
                       {u.lastLoginAt ? u.lastLoginAt.replace('T', ' ').substring(0, 16) : 'Never'}
                     </td>
                     <td className="px-4 py-3 text-right">
@@ -363,7 +363,7 @@ export const EnterpriseTenantAdminWorkspace: React.FC<EnterpriseTenantAdminWorks
                 <div className="text-xs text-slate-400">Lead: <span className="text-slate-200">{t.leadEmail}</span></div>
                 <div className="text-xs text-slate-400">Members: <span className="text-slate-200">{t.memberEmails.length} Users</span></div>
                 {t.ownedControlIds && (
-                  <div className="text-[11px] text-blue-400 mt-2 font-mono">
+                  <div className="text-xs text-blue-400 mt-2 font-mono">
                     Owned Controls: {t.ownedControlIds.join(', ')}
                   </div>
                 )}
@@ -406,7 +406,7 @@ export const EnterpriseTenantAdminWorkspace: React.FC<EnterpriseTenantAdminWorks
               <div key={conn.connectorId} className="p-4 bg-slate-800/40 border border-slate-700/60 rounded-xl space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-white text-sm">{conn.name}</span>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                  <span className="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                     {conn.status}
                   </span>
                 </div>
@@ -441,12 +441,12 @@ export const EnterpriseTenantAdminWorkspace: React.FC<EnterpriseTenantAdminWorks
                     <span className="font-mono text-xs font-bold text-blue-400">{c.id}</span>
                     <span className="font-bold text-white text-sm">{c.subject}</span>
                   </div>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-blue-500/20 text-blue-400 border border-blue-500/30">
+                  <span className="px-2 py-0.5 rounded text-xs font-semibold bg-blue-500/20 text-blue-400 border border-blue-500/30">
                     {c.status}
                   </span>
                 </div>
                 <p className="text-xs text-slate-400">{c.description}</p>
-                <div className="flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-slate-800">
+                <div className="flex items-center justify-between text-xs text-slate-500 pt-2 border-t border-slate-800">
                   <span>Target SLA: {c.targetSlaHours <= 0.25 ? '15 mins' : `${c.targetSlaHours} hours`}</span>
                   <span>Created: {c.createdAt.split('T')[0]}</span>
                 </div>

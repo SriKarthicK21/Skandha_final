@@ -315,7 +315,7 @@ export const GlobalCommandPalette: React.FC<GlobalCommandPaletteProps> = ({
             placeholder="Search any GRC object (e.g. A.8.12, MAS 8.1, CTRL-001, RSK-001)..."
             className="w-full bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none"
           />
-          <kbd className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-mono text-slate-400 bg-slate-800 border border-slate-700 rounded-md">
+          <kbd className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 text-xs font-mono text-slate-400 bg-slate-800 border border-slate-700 rounded-md">
             ESC
           </kbd>
         </div>
@@ -365,7 +365,7 @@ export const GlobalCommandPalette: React.FC<GlobalCommandPaletteProps> = ({
         </div>
 
         {/* Footer shortcuts */}
-        <div className="flex items-center justify-between px-4 py-2.5 bg-slate-950/80 border-t border-slate-800 text-[11px] text-slate-500">
+        <div className="flex items-center justify-between px-4 py-2.5 bg-slate-950/80 border-t border-slate-800 text-xs text-slate-500">
           <div className="flex items-center gap-4">
             <span>Use <kbd className="px-1 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-slate-300">↑</kbd> <kbd className="px-1 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-slate-300">↓</kbd> to navigate</span>
             <span><kbd className="px-1 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-slate-300">↵</kbd> to select</span>

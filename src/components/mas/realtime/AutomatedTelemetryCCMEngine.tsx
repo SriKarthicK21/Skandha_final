@@ -298,10 +298,10 @@ export const AutomatedTelemetryCCMEngine: React.FC<{
                 <Zap className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
                 MAS TRM §3.1 & NOTICE 655 TELEMETRY ENGINE
               </span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+              <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
                 Zero-Touch Continuous Evidence
               </span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono text-slate-400">
+              <span className="px-2 py-0.5 rounded text-xs font-mono text-slate-400">
                 4 Active Connectors &bull; 77,790 Events/Day
               </span>
             </div>
@@ -346,29 +346,29 @@ export const AutomatedTelemetryCCMEngine: React.FC<{
             className="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-md space-y-3 relative overflow-hidden"
           >
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-cyan-300 border border-slate-700">
+              <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-800 text-cyan-300 border border-slate-700">
                 {feed.source}
               </span>
               <div className="flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="text-[10.5px] font-semibold text-emerald-400">Live Stream</span>
+                <span className="text-xs font-semibold text-emerald-400">Live Stream</span>
               </div>
             </div>
 
             <div>
               <h4 className="text-sm font-bold text-white truncate">{feed.name}</h4>
-              <p className="text-[11px] text-slate-400 mt-0.5">{feed.masNoticeRef}</p>
+              <p className="text-xs text-slate-400 mt-0.5">{feed.masNoticeRef}</p>
             </div>
 
             <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800/80 text-xs">
               <div>
-                <span className="text-[9.5px] text-slate-500 uppercase block font-semibold">Events / Day</span>
+                <span className="text-xs text-slate-500 uppercase block font-semibold">Events / Day</span>
                 <span className="font-mono font-bold text-white text-sm">
                   {feed.eventsIngestedToday.toLocaleString()}
                 </span>
               </div>
               <div>
-                <span className="text-[9.5px] text-slate-500 uppercase block font-semibold">Heartbeat</span>
+                <span className="text-xs text-slate-500 uppercase block font-semibold">Heartbeat</span>
                 <span className="font-mono text-cyan-300 text-xs">{feed.lastHeartbeat}</span>
               </div>
             </div>
@@ -396,7 +396,7 @@ export const AutomatedTelemetryCCMEngine: React.FC<{
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* Gauge 1: Critical MTTR */}
           <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-2">
-            <span className="text-[10.5px] uppercase font-bold text-rose-400 block tracking-wider">
+            <span className="text-xs uppercase font-bold text-rose-400 block tracking-wider">
               Critical CVE MTTR
             </span>
             <div className="flex items-baseline gap-2">
@@ -411,14 +411,14 @@ export const AutomatedTelemetryCCMEngine: React.FC<{
                 style={{ width: `${(patchMetrics.criticalMttrDays / patchMetrics.masCriticalThresholdDays) * 100}%` }}
               />
             </div>
-            <span className="text-[10px] text-slate-400 block">
+            <span className="text-xs text-slate-400 block">
               MAS Limit: ≤ {patchMetrics.masCriticalThresholdDays} days (Buffer: +{(patchMetrics.masCriticalThresholdDays - patchMetrics.criticalMttrDays).toFixed(1)} days)
             </span>
           </div>
 
           {/* Gauge 2: High MTTR */}
           <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-2">
-            <span className="text-[10.5px] uppercase font-bold text-amber-400 block tracking-wider">
+            <span className="text-xs uppercase font-bold text-amber-400 block tracking-wider">
               High Severity MTTR
             </span>
             <div className="flex items-baseline gap-2">
@@ -433,7 +433,7 @@ export const AutomatedTelemetryCCMEngine: React.FC<{
                 style={{ width: `${(patchMetrics.highMttrDays / patchMetrics.masHighThresholdDays) * 100}%` }}
               />
             </div>
-            <span className="text-[10px] text-slate-400 block">
+            <span className="text-xs text-slate-400 block">
               Internal SLA: ≤ {patchMetrics.masHighThresholdDays} days
             </span>
           </div>
@@ -444,7 +444,7 @@ export const AutomatedTelemetryCCMEngine: React.FC<{
               ? 'bg-rose-950/30 border-rose-500/50'
               : 'bg-slate-950/70 border-slate-800'
           }`}>
-            <span className="text-[10.5px] uppercase font-bold text-slate-400 block tracking-wider">
+            <span className="text-xs uppercase font-bold text-slate-400 block tracking-wider">
               Open Critical CVEs
             </span>
             <div className="flex items-baseline gap-2">
@@ -455,7 +455,7 @@ export const AutomatedTelemetryCCMEngine: React.FC<{
               </span>
               <span className="text-xs text-slate-400">in scope</span>
             </div>
-            <span className="text-[10px] text-slate-400 block">
+            <span className="text-xs text-slate-400 block">
               {patchMetrics.openCriticalVulnerabilities > 0
                 ? 'Immediate remediation ticket active!'
                 : '100% of production critical systems clear'}
@@ -464,7 +464,7 @@ export const AutomatedTelemetryCCMEngine: React.FC<{
 
           {/* Gauge 4: Total Scanned Assets */}
           <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-2">
-            <span className="text-[10.5px] uppercase font-bold text-cyan-400 block tracking-wider">
+            <span className="text-xs uppercase font-bold text-cyan-400 block tracking-wider">
               Scanned Endpoints
             </span>
             <div className="flex items-baseline gap-2">
@@ -473,7 +473,7 @@ export const AutomatedTelemetryCCMEngine: React.FC<{
               </span>
               <span className="text-xs text-slate-400">assets</span>
             </div>
-            <span className="text-[10px] text-slate-400 block">
+            <span className="text-xs text-slate-400 block">
               Daily telemetry cadence: {patchMetrics.lastFullScanDate}
             </span>
           </div>
@@ -500,7 +500,7 @@ export const AutomatedTelemetryCCMEngine: React.FC<{
         <div className="overflow-x-auto rounded-xl border border-slate-800">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b border-slate-800 bg-slate-950/80 text-[10.5px] uppercase font-semibold tracking-wider text-slate-400">
+              <tr className="border-b border-slate-800 bg-slate-950/80 text-xs uppercase font-semibold tracking-wider text-slate-400">
                 <th className="py-3 px-4">Control & Title</th>
                 <th className="py-3 px-4">Domain</th>
                 <th className="py-3 px-4">Continuous Assertion Condition</th>
@@ -528,12 +528,12 @@ export const AutomatedTelemetryCCMEngine: React.FC<{
                     </div>
                   </td>
                   <td className="py-3 px-4 text-slate-300">{rule.domainName}</td>
-                  <td className="py-3 px-4 text-slate-400 max-w-md text-[11px] leading-relaxed">
+                  <td className="py-3 px-4 text-slate-400 max-w-md text-xs leading-relaxed">
                     {rule.condition}
                   </td>
                   <td className="py-3 px-4 text-center">
                     <span
-                      className={`px-2.5 py-0.5 rounded text-[10px] font-bold uppercase inline-flex items-center gap-1 ${
+                      className={`px-2.5 py-0.5 rounded text-xs font-bold uppercase inline-flex items-center gap-1 ${
                         rule.currentStatus === 'COMPLIANT'
                           ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
                           : rule.currentStatus === 'DRIFT_ACTIVE'
@@ -554,7 +554,7 @@ export const AutomatedTelemetryCCMEngine: React.FC<{
                       <button
                         type="button"
                         onClick={() => onNavigateToRequirement(rule.controlCode)}
-                        className="px-2.5 py-1 rounded text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition-colors inline-flex items-center gap-1 cursor-pointer"
+                        className="px-2.5 py-1 rounded text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition-colors inline-flex items-center gap-1 cursor-pointer"
                       >
                         <span>Inspect</span>
                         <ArrowRight className="w-3 h-3" />
@@ -589,7 +589,7 @@ export const AutomatedTelemetryCCMEngine: React.FC<{
               }`}
             >
               <div className="space-y-1">
-                <div className="flex items-center gap-2 flex-wrap text-[11px]">
+                <div className="flex items-center gap-2 flex-wrap text-xs">
                   <span className="text-cyan-400 font-bold">{evt.timestamp}</span>
                   <span className="text-slate-500">&bull;</span>
                   <span className="text-amber-300">{evt.feedSource}</span>
@@ -601,7 +601,7 @@ export const AutomatedTelemetryCCMEngine: React.FC<{
                 </div>
                 <p className="text-xs font-sans text-slate-200">{evt.details}</p>
                 {evt.remediationAction && (
-                  <p className="text-[11px] font-sans text-amber-300/90 font-medium">
+                  <p className="text-xs font-sans text-amber-300/90 font-medium">
                     &rarr; {evt.remediationAction}
                   </p>
                 )}
@@ -609,7 +609,7 @@ export const AutomatedTelemetryCCMEngine: React.FC<{
 
               <div className="shrink-0 self-start md:self-auto">
                 <span
-                  className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                  className={`px-2 py-0.5 rounded text-xs font-bold ${
                     evt.complianceVerdict === 'COMPLIANT'
                       ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
                       : 'bg-rose-500/20 text-rose-300 border border-rose-500/50 animate-pulse'

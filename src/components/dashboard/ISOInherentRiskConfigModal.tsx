@@ -128,27 +128,27 @@ export const ISOInherentRiskConfigModal: React.FC<ISOInherentRiskConfigModalProp
     switch (level) {
       case 'CRITICAL':
         return (
-          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40 flex items-center space-x-1">
+          <span className="px-2 py-0.5 rounded text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40 flex items-center space-x-1">
             <Flame className="w-3 h-3 text-rose-400" />
             <span>CRITICAL RISK</span>
           </span>
         );
       case 'HIGH':
         return (
-          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center space-x-1">
+          <span className="px-2 py-0.5 rounded text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center space-x-1">
             <AlertTriangle className="w-3 h-3 text-amber-400" />
             <span>HIGH RISK</span>
           </span>
         );
       case 'MEDIUM':
         return (
-          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-500/20 text-blue-300 border border-blue-500/40">
+          <span className="px-2 py-0.5 rounded text-xs font-bold bg-blue-500/20 text-blue-300 border border-blue-500/40">
             MEDIUM RISK
           </span>
         );
       case 'LOW':
         return (
-          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-500/20 text-slate-300 border border-slate-500/40">
+          <span className="px-2 py-0.5 rounded text-xs font-bold bg-slate-500/20 text-slate-300 border border-slate-500/40">
             LOW RISK
           </span>
         );
@@ -171,7 +171,7 @@ export const ISOInherentRiskConfigModal: React.FC<ISOInherentRiskConfigModalProp
             <div>
               <h2 className="text-base font-bold text-white flex items-center space-x-2">
                 <span>ISO 27001 Inherent Risk Weighting Configuration</span>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                   Visual Intensity Engine
                 </span>
               </h2>
@@ -198,19 +198,19 @@ export const ISOInherentRiskConfigModal: React.FC<ISOInherentRiskConfigModalProp
           <div className="flex items-center space-x-2">
             <button
               onClick={() => handleApplyPreset('DEFAULT')}
-              className="px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold transition cursor-pointer"
+              className="px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition cursor-pointer"
             >
               Authoritative Baseline (Default)
             </button>
             <button
               onClick={() => handleApplyPreset('TECH_HEAVY')}
-              className="px-2.5 py-1 rounded-lg border border-indigo-500/40 bg-indigo-950/40 hover:bg-indigo-900/50 text-indigo-300 text-[11px] font-semibold transition cursor-pointer"
+              className="px-2.5 py-1 rounded-lg border border-indigo-500/40 bg-indigo-950/40 hover:bg-indigo-900/50 text-indigo-300 text-xs font-semibold transition cursor-pointer"
             >
               Tech Exploit Heavy (2.2x A.8)
             </button>
             <button
               onClick={() => handleApplyPreset('EQUALIZED')}
-              className="px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-semibold transition cursor-pointer"
+              className="px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition cursor-pointer"
             >
               Equalized (1.0x Flat)
             </button>
@@ -262,7 +262,7 @@ export const ISOInherentRiskConfigModal: React.FC<ISOInherentRiskConfigModalProp
 
                     {/* Interactive Range Slider */}
                     <div className="flex items-center space-x-3 pt-1">
-                      <span className="text-[10px] text-slate-500 font-mono">0.8x</span>
+                      <span className="text-xs text-slate-500 font-mono">0.8x</span>
                       <input
                         type="range"
                         min="0.8"
@@ -272,7 +272,7 @@ export const ISOInherentRiskConfigModal: React.FC<ISOInherentRiskConfigModalProp
                         onChange={(e) => handleWeightChange(item.clauseCode, parseFloat(e.target.value))}
                         className="flex-1 accent-indigo-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg"
                       />
-                      <span className="text-[10px] text-slate-500 font-mono">2.5x</span>
+                      <span className="text-xs text-slate-500 font-mono">2.5x</span>
                     </div>
                   </div>
                 );
@@ -287,7 +287,7 @@ export const ISOInherentRiskConfigModal: React.FC<ISOInherentRiskConfigModalProp
             }`}>
               <div className="flex items-start justify-between gap-2 border-b border-slate-800 pb-3">
                 <div>
-                  <span className="text-[10px] font-mono text-indigo-400 uppercase font-bold tracking-wider">
+                  <span className="text-xs font-mono text-indigo-400 uppercase font-bold tracking-wider">
                     Inherent Threat Profile
                   </span>
                   <h3 className="text-sm font-bold text-white mt-0.5">{selectedRisk.clauseCode}</h3>
@@ -304,7 +304,7 @@ export const ISOInherentRiskConfigModal: React.FC<ISOInherentRiskConfigModalProp
                     {selectedRisk.inherentRiskWeight.toFixed(1)}x Multiplier
                   </span>
                 </div>
-                <div className="text-[11px] text-slate-300 space-y-1">
+                <div className="text-xs text-slate-300 space-y-1">
                   <p>
                     • <strong className="text-rose-400">Non-Compliant Gaps (&lt;50%):</strong>
                     {selectedRisk.inherentRiskWeight >= 1.3
@@ -330,7 +330,7 @@ export const ISOInherentRiskConfigModal: React.FC<ISOInherentRiskConfigModalProp
 
               {/* Threat Category */}
               <div>
-                <span className="text-[10px] uppercase font-bold text-slate-400 block">Threat Classification</span>
+                <span className="text-xs uppercase font-bold text-slate-400 block">Threat Classification</span>
                 <span className="text-xs font-semibold text-slate-200 mt-0.5 block">
                   {selectedRisk.threatCategory}
                 </span>
@@ -338,13 +338,13 @@ export const ISOInherentRiskConfigModal: React.FC<ISOInherentRiskConfigModalProp
 
               {/* Audit Scrutiny */}
               <div>
-                <span className="text-[10px] uppercase font-bold text-slate-400 block">External Audit Scrutiny</span>
+                <span className="text-xs uppercase font-bold text-slate-400 block">External Audit Scrutiny</span>
                 <span className="text-xs text-slate-300 mt-0.5 block">{selectedRisk.auditSeverity}</span>
               </div>
 
               {/* Rationale & Threat Description */}
               <div>
-                <span className="text-[10px] uppercase font-bold text-slate-400 block">Exposure Rationale</span>
+                <span className="text-xs uppercase font-bold text-slate-400 block">Exposure Rationale</span>
                 <p className="text-xs text-slate-400 leading-relaxed mt-0.5">{selectedRisk.threatDescription}</p>
               </div>
             </div>

@@ -224,7 +224,7 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
           id="active-theme-indicator"
           data-testid="active-theme-indicator"
           aria-hidden="true"
-          className={`hidden sm:inline-flex items-center space-x-1.5 px-2 py-1 rounded-md border text-[11px] font-mono font-medium tracking-tight select-none transition-colors duration-200 ${
+          className={`hidden sm:inline-flex items-center space-x-1.5 px-2 py-1 rounded-md border text-xs font-mono font-medium tracking-tight select-none transition-colors duration-200 ${
             theme === 'light'
               ? 'bg-slate-50/90 text-slate-600 border-slate-200 shadow-2xs'
               : 'bg-slate-900/90 text-slate-300 border-slate-800 shadow-2xs'

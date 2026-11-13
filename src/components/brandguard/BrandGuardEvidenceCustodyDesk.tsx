@@ -401,11 +401,11 @@ export const BrandGuardEvidenceCustodyDesk: React.FC<BrandGuardEvidenceCustodyDe
               <h2 className="text-xl font-bold tracking-tight text-white flex items-center space-x-2">
                 <span>Evidence Chain-of-Custody & Forensic Sealing Tool</span>
               </h2>
-              <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center space-x-1">
+              <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center space-x-1">
                 <CheckCircle2 className="w-3 h-3" />
                 <span>ISO/IEC 27037:2012 COMPLIANT</span>
               </span>
-              <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                 FRE RULE 902(14) SELF-AUTHENTICATING
               </span>
             </div>
@@ -447,39 +447,39 @@ export const BrandGuardEvidenceCustodyDesk: React.FC<BrandGuardEvidenceCustodyDe
         {/* 4 Forensic Telemetry KPI Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 mt-6 pt-5 border-t border-slate-800/80">
           <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800/80">
-            <span className="text-[11px] text-slate-400 block font-medium">Vaulted Evidence Packages</span>
+            <span className="text-xs text-slate-400 block font-medium">Vaulted Evidence Packages</span>
             <div className="flex items-baseline space-x-2 mt-1">
               <span className="text-2xl font-bold font-mono text-white">{bundles.length}</span>
-              <span className="text-[10px] text-emerald-400 font-bold">100% Sealed</span>
+              <span className="text-xs text-emerald-400 font-bold">100% Sealed</span>
             </div>
-            <span className="text-[10px] text-slate-500 block mt-0.5">Write-Once Read-Many (WORM)</span>
+            <span className="text-xs text-slate-500 block mt-0.5">Write-Once Read-Many (WORM)</span>
           </div>
 
           <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800/80">
-            <span className="text-[11px] text-slate-400 block font-medium">Capture Execution Latency</span>
+            <span className="text-xs text-slate-400 block font-medium">Capture Execution Latency</span>
             <div className="flex items-baseline space-x-2 mt-1">
               <span className="text-2xl font-bold font-mono text-indigo-400">1.8s</span>
-              <span className="text-[10px] text-indigo-300 font-bold">Parallelized</span>
+              <span className="text-xs text-indigo-300 font-bold">Parallelized</span>
             </div>
-            <span className="text-[10px] text-slate-500 block mt-0.5">DNS + TLS + Headless + HAR</span>
+            <span className="text-xs text-slate-500 block mt-0.5">DNS + TLS + Headless + HAR</span>
           </div>
 
           <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800/80">
-            <span className="text-[11px] text-slate-400 block font-medium">Cryptographic Integrity Rate</span>
+            <span className="text-xs text-slate-400 block font-medium">Cryptographic Integrity Rate</span>
             <div className="flex items-baseline space-x-2 mt-1">
               <span className="text-2xl font-bold font-mono text-emerald-400">100.0%</span>
-              <span className="text-[10px] text-emerald-300 font-bold">Zero Tampering</span>
+              <span className="text-xs text-emerald-300 font-bold">Zero Tampering</span>
             </div>
-            <span className="text-[10px] text-slate-500 block mt-0.5">All Merkle proofs intact</span>
+            <span className="text-xs text-slate-500 block mt-0.5">All Merkle proofs intact</span>
           </div>
 
           <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800/80">
-            <span className="text-[11px] text-slate-400 block font-medium">Legal Admissibility Standards</span>
+            <span className="text-xs text-slate-400 block font-medium">Legal Admissibility Standards</span>
             <div className="flex items-baseline space-x-2 mt-1">
               <span className="text-2xl font-bold font-mono text-amber-300">4/4</span>
-              <span className="text-[10px] text-amber-400 font-bold">Certified</span>
+              <span className="text-xs text-amber-400 font-bold">Certified</span>
             </div>
-            <span className="text-[10px] text-slate-500 block mt-0.5">ISO 27037 • FRE 902 • UDRP • RFC 3161</span>
+            <span className="text-xs text-slate-500 block mt-0.5">ISO 27037 • FRE 902 • UDRP • RFC 3161</span>
           </div>
         </div>
 
@@ -495,7 +495,7 @@ export const BrandGuardEvidenceCustodyDesk: React.FC<BrandGuardEvidenceCustodyDe
             </div>
             <button
               onClick={() => setAuditResult(null)}
-              className="text-slate-400 hover:text-white text-[11px] font-mono px-2 py-0.5 rounded hover:bg-slate-800"
+              className="text-slate-400 hover:text-white text-xs font-mono px-2 py-0.5 rounded hover:bg-slate-800"
             >
               Dismiss
             </button>
@@ -514,7 +514,7 @@ export const BrandGuardEvidenceCustodyDesk: React.FC<BrandGuardEvidenceCustodyDe
             </div>
             <div>
               <h3 className="text-sm font-bold text-white">Automated Capture Engine & Sandboxed Acquisition</h3>
-              <p className="text-[11px] text-slate-400">Select an active flagged domain from findings or enter an arbitrary URL to trigger an automated cryptographic freeze.</p>
+              <p className="text-xs text-slate-400">Select an active flagged domain from findings or enter an arbitrary URL to trigger an automated cryptographic freeze.</p>
             </div>
           </div>
 
@@ -626,7 +626,7 @@ export const BrandGuardEvidenceCustodyDesk: React.FC<BrandGuardEvidenceCustodyDe
             </div>
 
             {/* 5 Pipeline Stages Indicator */}
-            <div className="grid grid-cols-5 gap-1 pt-1 text-[10px] font-mono text-center">
+            <div className="grid grid-cols-5 gap-1 pt-1 text-xs font-mono text-center">
               {[
                 { id: 'DNS_TREE', label: '1. DNS Tree' },
                 { id: 'TLS_HANDSHAKE', label: '2. TLS Handshake' },
@@ -660,7 +660,7 @@ export const BrandGuardEvidenceCustodyDesk: React.FC<BrandGuardEvidenceCustodyDe
             </div>
 
             {/* Terminal Log Console */}
-            <div className="mt-2 p-2.5 rounded-lg bg-black/80 border border-slate-800/80 font-mono text-[10px] text-slate-400 max-h-32 overflow-y-auto space-y-0.5">
+            <div className="mt-2 p-2.5 rounded-lg bg-black/80 border border-slate-800/80 font-mono text-xs text-slate-400 max-h-32 overflow-y-auto space-y-0.5">
               {captureStatus.logs.map((log, idx) => (
                 <div key={idx} className="leading-tight truncate">
                   {log}
@@ -700,7 +700,7 @@ export const BrandGuardEvidenceCustodyDesk: React.FC<BrandGuardEvidenceCustodyDe
               <FileCheck className="w-4 h-4 text-emerald-400" />
               <span>Immutable Chain-of-Custody Vault Ledger</span>
             </h3>
-            <p className="text-[11px] text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-400 mt-0.5">
               Certified forensic bundles preserved in write-once tamper-evident storage with verified Merkle roots.
             </p>
           </div>
@@ -745,7 +745,7 @@ export const BrandGuardEvidenceCustodyDesk: React.FC<BrandGuardEvidenceCustodyDe
         {/* Table Content */}
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className={`border-b text-[11px] font-bold uppercase tracking-wider text-slate-400 ${
+            <thead className={`border-b text-xs font-bold uppercase tracking-wider text-slate-400 ${
               theme === 'light' ? 'bg-slate-100/60 border-slate-200' : 'bg-slate-950/40 border-slate-800'
             }`}>
               <tr>
@@ -785,7 +785,7 @@ export const BrandGuardEvidenceCustodyDesk: React.FC<BrandGuardEvidenceCustodyDe
                             {copiedKey === `dom_${b.bundleId}` ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
                           </button>
                         </div>
-                        <span className="text-[10px] text-amber-400/90 block">
+                        <span className="text-xs text-amber-400/90 block">
                           {b.bundleId}
                         </span>
                       </div>
@@ -793,15 +793,15 @@ export const BrandGuardEvidenceCustodyDesk: React.FC<BrandGuardEvidenceCustodyDe
 
                     {/* Threat Category */}
                     <td className="px-4 py-3.5 font-sans">
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 border border-slate-700 text-indigo-300">
+                      <span className="px-2 py-0.5 rounded text-xs font-bold bg-slate-800 border border-slate-700 text-indigo-300">
                         {b.threatCategory?.replace(/_/g, ' ') || 'BRAND IMPERSONATION'}
                       </span>
                     </td>
 
                     {/* Captured At */}
-                    <td className="px-4 py-3.5 text-slate-400 text-[11px]">
+                    <td className="px-4 py-3.5 text-slate-400 text-xs">
                       <div>{new Date(b.capturedAtIso).toLocaleDateString()}</div>
-                      <div className="text-[10px] text-slate-500">{new Date(b.capturedAtIso).toLocaleTimeString()} UTC</div>
+                      <div className="text-xs text-slate-500">{new Date(b.capturedAtIso).toLocaleTimeString()} UTC</div>
                     </td>
 
                     {/* Master Merkle Digest */}
@@ -818,7 +818,7 @@ export const BrandGuardEvidenceCustodyDesk: React.FC<BrandGuardEvidenceCustodyDe
                           {copiedKey === `sha_${b.bundleId}` ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
                         </button>
                       </div>
-                      <span className="text-[9px] text-emerald-400 font-bold block mt-0.5">
+                      <span className="text-xs text-emerald-400 font-bold block mt-0.5">
                         ✓ VERIFIED UNALTERED
                       </span>
                     </td>
@@ -826,13 +826,13 @@ export const BrandGuardEvidenceCustodyDesk: React.FC<BrandGuardEvidenceCustodyDe
                     {/* Legal Standards Compliance */}
                     <td className="px-4 py-3.5 font-sans">
                       <div className="flex flex-wrap gap-1">
-                        <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                        <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                           ISO 27037
                         </span>
-                        <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
+                        <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
                           RFC 3161
                         </span>
-                        <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                        <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">
                           FRE 902(14)
                         </span>
                       </div>

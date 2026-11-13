@@ -80,7 +80,7 @@ export const MultiFrameworkHarmonizer: React.FC<MultiFrameworkHarmonizerProps> =
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div className="flex items-center space-x-2">
-              <span className="text-[10px] font-mono uppercase font-bold text-indigo-400 bg-indigo-950 px-2.5 py-0.5 rounded-lg border border-indigo-800 flex items-center space-x-1">
+              <span className="text-xs font-mono uppercase font-bold text-indigo-400 bg-indigo-950 px-2.5 py-0.5 rounded-lg border border-indigo-800 flex items-center space-x-1">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Tri-Framework Crosswalk Harmonizer</span>
               </span>
@@ -102,13 +102,13 @@ export const MultiFrameworkHarmonizer: React.FC<MultiFrameworkHarmonizerProps> =
           <div className="flex items-center space-x-3 shrink-0">
             <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
               <div className="text-xl font-bold font-mono text-indigo-400">{tripleMappedCount} / {totalRisks}</div>
-              <div className="text-[10px] text-slate-400">Triple-Mapped Risks</div>
+              <div className="text-xs text-slate-400">Triple-Mapped Risks</div>
             </div>
             <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
               <div className="text-xl font-bold font-mono text-emerald-400">
                 {totalRisks > 0 ? Math.round((tripleMappedCount / totalRisks) * 100) : 0}%
               </div>
-              <div className="text-[10px] text-slate-400">Unified Synergy</div>
+              <div className="text-xs text-slate-400">Unified Synergy</div>
             </div>
           </div>
         </div>
@@ -121,7 +121,7 @@ export const MultiFrameworkHarmonizer: React.FC<MultiFrameworkHarmonizerProps> =
             </div>
             <div>
               <div className="text-xs font-bold text-white">ISO/IEC 27001:2022 Annex A</div>
-              <div className="text-[11px] text-sky-400 font-mono font-semibold">{iso27001Count} of {totalRisks} Risks Mapped ({totalRisks > 0 ? Math.round((iso27001Count / totalRisks) * 100) : 0}%)</div>
+              <div className="text-xs text-sky-400 font-mono font-semibold">{iso27001Count} of {totalRisks} Risks Mapped ({totalRisks > 0 ? Math.round((iso27001Count / totalRisks) * 100) : 0}%)</div>
             </div>
           </div>
 
@@ -131,7 +131,7 @@ export const MultiFrameworkHarmonizer: React.FC<MultiFrameworkHarmonizerProps> =
             </div>
             <div>
               <div className="text-xs font-bold text-white">ISO/IEC 42001:2023 AIMS AI</div>
-              <div className="text-[11px] text-purple-400 font-mono font-semibold">{iso42001Count} of {totalRisks} Risks Mapped ({totalRisks > 0 ? Math.round((iso42001Count / totalRisks) * 100) : 0}%)</div>
+              <div className="text-xs text-purple-400 font-mono font-semibold">{iso42001Count} of {totalRisks} Risks Mapped ({totalRisks > 0 ? Math.round((iso42001Count / totalRisks) * 100) : 0}%)</div>
             </div>
           </div>
 
@@ -141,7 +141,7 @@ export const MultiFrameworkHarmonizer: React.FC<MultiFrameworkHarmonizerProps> =
             </div>
             <div>
               <div className="text-xs font-bold text-white">MAS TRM 2021 & Notice 644</div>
-              <div className="text-[11px] text-emerald-400 font-mono font-semibold">{masTrmCount} of {totalRisks} Risks Mapped ({totalRisks > 0 ? Math.round((masTrmCount / totalRisks) * 100) : 0}%)</div>
+              <div className="text-xs text-emerald-400 font-mono font-semibold">{masTrmCount} of {totalRisks} Risks Mapped ({totalRisks > 0 ? Math.round((masTrmCount / totalRisks) * 100) : 0}%)</div>
             </div>
           </div>
         </div>
@@ -237,7 +237,7 @@ export const MultiFrameworkHarmonizer: React.FC<MultiFrameworkHarmonizerProps> =
                       <h3 className="text-sm font-bold text-white group-hover:text-sky-300 transition-colors">
                         {risk.title}
                       </h3>
-                      <div className="flex items-center space-x-2 text-[11px] text-slate-400 mt-1">
+                      <div className="flex items-center space-x-2 text-xs text-slate-400 mt-1">
                         <span>{risk.category}</span>
                         <span>•</span>
                         <span>{risk.department}</span>
@@ -249,7 +249,7 @@ export const MultiFrameworkHarmonizer: React.FC<MultiFrameworkHarmonizerProps> =
 
                   <div className="flex items-center space-x-3 shrink-0">
                     <div className="text-right">
-                      <div className="text-[11px] text-slate-400 font-semibold">Control Effectiveness</div>
+                      <div className="text-xs text-slate-400 font-semibold">Control Effectiveness</div>
                       <div className="text-xs font-mono font-bold text-emerald-400 flex items-center justify-end space-x-1">
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         <span>{effectiveness}% Effective</span>
@@ -267,21 +267,21 @@ export const MultiFrameworkHarmonizer: React.FC<MultiFrameworkHarmonizerProps> =
                   {/* ISO 27001 Mapping */}
                   <div className="p-3 rounded-xl bg-slate-950/80 border border-sky-950 flex flex-col justify-between">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-sky-400 flex items-center space-x-1">
+                      <span className="text-xs font-bold uppercase tracking-wider text-sky-400 flex items-center space-x-1">
                         <Shield className="w-3 h-3" />
                         <span>ISO 27001:2022</span>
                       </span>
-                      <span className="text-[10px] font-mono text-slate-400">{iso27.length} Controls</span>
+                      <span className="text-xs font-mono text-slate-400">{iso27.length} Controls</span>
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {iso27.length > 0 ? (
                         iso27.map(c => (
-                          <span key={c} className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-sky-950 text-sky-300 border border-sky-800">
+                          <span key={c} className="text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-sky-950 text-sky-300 border border-sky-800">
                             {c}
                           </span>
                         ))
                       ) : (
-                        <span className="text-[10px] text-slate-500 italic">Not explicitly mapped</span>
+                        <span className="text-xs text-slate-500 italic">Not explicitly mapped</span>
                       )}
                     </div>
                   </div>
@@ -289,21 +289,21 @@ export const MultiFrameworkHarmonizer: React.FC<MultiFrameworkHarmonizerProps> =
                   {/* ISO 42001 Mapping */}
                   <div className="p-3 rounded-xl bg-slate-950/80 border border-purple-950 flex flex-col justify-between">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-purple-400 flex items-center space-x-1">
+                      <span className="text-xs font-bold uppercase tracking-wider text-purple-400 flex items-center space-x-1">
                         <Cpu className="w-3 h-3" />
                         <span>ISO 42001:2023 AIMS</span>
                       </span>
-                      <span className="text-[10px] font-mono text-slate-400">{iso42.length} Controls</span>
+                      <span className="text-xs font-mono text-slate-400">{iso42.length} Controls</span>
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {iso42.length > 0 ? (
                         iso42.map(c => (
-                          <span key={c} className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-purple-950 text-purple-300 border border-purple-800">
+                          <span key={c} className="text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-purple-950 text-purple-300 border border-purple-800">
                             {c}
                           </span>
                         ))
                       ) : (
-                        <span className="text-[10px] text-slate-500 italic">General IT Control</span>
+                        <span className="text-xs text-slate-500 italic">General IT Control</span>
                       )}
                     </div>
                   </div>
@@ -311,25 +311,25 @@ export const MultiFrameworkHarmonizer: React.FC<MultiFrameworkHarmonizerProps> =
                   {/* MAS TRM Mapping */}
                   <div className="p-3 rounded-xl bg-slate-950/80 border border-indigo-950 flex flex-col justify-between">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-400 flex items-center space-x-1">
+                      <span className="text-xs font-bold uppercase tracking-wider text-indigo-400 flex items-center space-x-1">
                         <Building2 className="w-3 h-3" />
                         <span>MAS TRM (Singapore)</span>
                       </span>
-                      <span className="text-[10px] font-mono text-slate-400">{masReqs.length + mas.length} Linked</span>
+                      <span className="text-xs font-mono text-slate-400">{masReqs.length + mas.length} Linked</span>
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {masReqs.map(c => (
-                        <span key={c} className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-indigo-950 text-indigo-300 border border-indigo-800" title={`Mapped MAS TRM Requirement: ${c}`}>
+                        <span key={c} className="text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-indigo-950 text-indigo-300 border border-indigo-800" title={`Mapped MAS TRM Requirement: ${c}`}>
                           {c}
                         </span>
                       ))}
                       {mas.map(c => (
-                        <span key={c} className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-emerald-950 text-emerald-300 border border-emerald-800" title={`MAS Section Tag: ${c}`}>
+                        <span key={c} className="text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-emerald-950 text-emerald-300 border border-emerald-800" title={`MAS Section Tag: ${c}`}>
                           {c}
                         </span>
                       ))}
                       {masReqs.length === 0 && mas.length === 0 && (
-                        <span className="text-[10px] text-slate-500 italic">Standard Baseline</span>
+                        <span className="text-xs text-slate-500 italic">Standard Baseline</span>
                       )}
                     </div>
                   </div>
@@ -340,7 +340,7 @@ export const MultiFrameworkHarmonizer: React.FC<MultiFrameworkHarmonizerProps> =
                   <span className="truncate pr-2">
                     <strong className="text-slate-300">Mitigation Control:</strong> {risk.mitigationControl}
                   </span>
-                  <span className="text-[10px] font-semibold text-indigo-400 shrink-0 flex items-center space-x-0.5 group-hover:underline">
+                  <span className="text-xs font-semibold text-indigo-400 shrink-0 flex items-center space-x-0.5 group-hover:underline">
                     <span>Inspect Evidence</span>
                     <ArrowUpRight className="w-3 h-3" />
                   </span>

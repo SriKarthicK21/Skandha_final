@@ -270,12 +270,12 @@ export const ISO27001DashboardModule: React.FC = () => {
                   <span className="text-xs text-slate-400">Global Gold Standard for ISMS</span>
 
                   {/* PostgreSQL Live Sync Status Indicator */}
-                  <div className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-500/30 text-[11px] text-emerald-300">
+                  <div className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-500/30 text-xs text-emerald-300">
                     <Database className="w-3 h-3 text-emerald-400" />
                     <span className="font-semibold">PostgreSQL Relational DB</span>
                     <span className="text-emerald-500/70">•</span>
                     <span>Live Sync</span>
-                    <span className="text-[10px] text-emerald-400/80 font-mono">({liveStats.queryLatencyMs}ms)</span>
+                    <span className="text-xs text-emerald-400/80 font-mono">({liveStats.queryLatencyMs}ms)</span>
                   </div>
                 </div>
                 <h1 className="text-2xl font-bold text-white tracking-tight mt-1">
@@ -371,7 +371,7 @@ export const ISO27001DashboardModule: React.FC = () => {
             <span className="text-xs font-bold text-slate-200 uppercase tracking-wider">
               Real-Time Status Counts Breakdown
             </span>
-            <span className="text-[11px] text-slate-400">
+            <span className="text-xs text-slate-400">
               (Live PostgreSQL Telemetry • {liveStats.total} In-Scope Controls)
             </span>
           </div>
@@ -384,7 +384,7 @@ export const ISO27001DashboardModule: React.FC = () => {
             >
               <CheckCircle className="w-3.5 h-3.5" />
               <span className="font-semibold">{liveStats.verified} Verified</span>
-              <span className="text-[10px] text-emerald-500 font-mono">({liveStats.verifiedPct}%)</span>
+              <span className="text-xs text-emerald-500 font-mono">({liveStats.verifiedPct}%)</span>
             </button>
 
             <button
@@ -394,7 +394,7 @@ export const ISO27001DashboardModule: React.FC = () => {
             >
               <AlertTriangle className="w-3.5 h-3.5" />
               <span className="font-semibold">{liveStats.remediating} Remediating</span>
-              <span className="text-[10px] text-amber-500 font-mono">({liveStats.remediatingPct}%)</span>
+              <span className="text-xs text-amber-500 font-mono">({liveStats.remediatingPct}%)</span>
             </button>
 
             <button
@@ -404,7 +404,7 @@ export const ISO27001DashboardModule: React.FC = () => {
             >
               <XCircle className="w-3.5 h-3.5" />
               <span className="font-semibold">{liveStats.failed} Failed</span>
-              <span className="text-[10px] text-rose-500 font-mono">({liveStats.failedPct}%)</span>
+              <span className="text-xs text-rose-500 font-mono">({liveStats.failedPct}%)</span>
             </button>
           </div>
         </div>
@@ -467,10 +467,10 @@ export const ISO27001DashboardModule: React.FC = () => {
             <div className="bg-sky-500 h-full rounded-full transition-all duration-500" style={{ width: `${liveStats.complianceScore}%` }} />
           </div>
           <div className="flex items-center justify-between mt-2">
-            <span className="text-[11px] text-slate-400">
+            <span className="text-xs text-slate-400">
               {liveStats.verified} verified • {liveStats.remediating} remediating
             </span>
-            <span className="text-[10px] text-sky-400 font-medium group-hover:underline flex items-center">
+            <span className="text-xs text-sky-400 font-medium group-hover:underline flex items-center">
               Breakdown <ArrowRight className="w-3 h-3 ml-0.5" />
             </span>
           </div>
@@ -505,7 +505,7 @@ export const ISO27001DashboardModule: React.FC = () => {
               {liveStats.failed} Failed
             </span>
           </div>
-          <span className="text-[11px] text-slate-500 mt-2 block">
+          <span className="text-xs text-slate-500 mt-2 block">
             Across 4 standardized ISO 27001:2022 themes
           </span>
         </div>
@@ -535,7 +535,7 @@ export const ISO27001DashboardModule: React.FC = () => {
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
             <span>Stage 1 & Stage 2 Audit Ready</span>
           </div>
-          <span className="text-[11px] text-slate-500 mt-2 block">
+          <span className="text-xs text-slate-500 mt-2 block">
             Auditor: David Vance (Lead Auditor) • View Deadlines →
           </span>
         </div>
@@ -562,7 +562,7 @@ export const ISO27001DashboardModule: React.FC = () => {
               {liveStats.failed} Open Non-Conformities
             </span>
           </div>
-          <span className="text-[11px] text-slate-500 mt-2 block">
+          <span className="text-xs text-slate-500 mt-2 block">
             Zero overdue Stage 1 critical audit items
           </span>
         </div>
@@ -577,7 +577,7 @@ export const ISO27001DashboardModule: React.FC = () => {
           <div>
             <div className="flex items-center space-x-2">
               <h2 className="text-base font-bold text-white">ISO/IEC 27001:2022 Annex A Control Themes</h2>
-              <span className="px-2 py-0.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-[10px] text-sky-400 font-semibold">
+              <span className="px-2 py-0.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-xs text-sky-400 font-semibold">
                 Live PostgreSQL Engine
               </span>
             </div>
@@ -611,11 +611,11 @@ export const ISO27001DashboardModule: React.FC = () => {
                   <span className="text-sm font-bold text-white font-mono">{theme.complianceScore}%</span>
                 </div>
                 <div>
-                  <span className="text-[10px] font-bold text-sky-400 tracking-wider uppercase">{theme.code}</span>
+                  <span className="text-xs font-bold text-sky-400 tracking-wider uppercase">{theme.code}</span>
                   <h3 className="text-sm font-bold text-slate-200 group-hover:text-sky-300 transition mt-0.5">
                     {theme.name}
                   </h3>
-                  <div className="flex items-center space-x-2 mt-1.5 text-[11px]">
+                  <div className="flex items-center space-x-2 mt-1.5 text-xs">
                     <span className="text-emerald-400 font-medium">{theme.verified} Verified</span>
                     <span className="text-slate-600">•</span>
                     <span className="text-amber-400 font-medium">{theme.remediating} Remediating</span>
@@ -652,8 +652,8 @@ export const ISO27001DashboardModule: React.FC = () => {
           {ismsClauses.map((clause) => (
             <div key={clause.num} className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800">
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[10px] font-bold text-sky-400 uppercase tracking-wider">Clause {clause.num}</span>
-                <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-emerald-500/20 text-emerald-300">
+                <span className="text-xs font-bold text-sky-400 uppercase tracking-wider">Clause {clause.num}</span>
+                <span className="px-2 py-0.5 rounded text-xs font-medium bg-emerald-500/20 text-emerald-300">
                   {clause.status}
                 </span>
               </div>

@@ -366,7 +366,7 @@ export const StageGatesReadinessVerifier: React.FC<StageGatesReadinessVerifierPr
             <span className="text-xs font-bold text-white tracking-tight">
               Stage Gate Readiness Verifier
             </span>
-            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 border ${
+            <span className={`text-xs font-bold px-2 py-0.5 rounded-full flex items-center gap-1 border ${
               isStageFullyPassed
                 ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
                 : blockers.length > 0
@@ -397,7 +397,7 @@ export const StageGatesReadinessVerifier: React.FC<StageGatesReadinessVerifierPr
                 </>
               )}
             </span>
-            <span className="text-[11px] font-mono text-slate-300 font-semibold">
+            <span className="text-xs font-mono text-slate-300 font-semibold">
               Gating Tasks: {passedGatesCount}/{totalGatesCount} ({gatingTasksPercentage}%)
             </span>
           </div>
@@ -409,7 +409,7 @@ export const StageGatesReadinessVerifier: React.FC<StageGatesReadinessVerifierPr
                 e.stopPropagation();
                 setIsExpanded(prev => !prev);
               }}
-              className="px-2 py-1 rounded text-[11px] font-medium text-slate-300 hover:text-white bg-slate-800/80 hover:bg-slate-800 border border-slate-700 flex items-center gap-1 transition"
+              className="px-2 py-1 rounded text-xs font-medium text-slate-300 hover:text-white bg-slate-800/80 hover:bg-slate-800 border border-slate-700 flex items-center gap-1 transition"
             >
               <span>{isExpanded ? 'Hide Gate Details' : 'Verify Gate Details'}</span>
               {isExpanded ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
@@ -422,7 +422,7 @@ export const StageGatesReadinessVerifier: React.FC<StageGatesReadinessVerifierPr
                   advanceWorkflowStage(stage.id);
                   showToast({ title: 'Stage Gate Certified', message: `Stage ${stage.stageNumber} certified and gate cleared.`, type: 'success' });
                 }}
-                className="px-2.5 py-1 rounded bg-emerald-600/90 hover:bg-emerald-500 text-white text-[11px] font-bold flex items-center gap-1 transition shadow-sm"
+                className="px-2.5 py-1 rounded bg-emerald-600/90 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1 transition shadow-sm"
               >
                 <Check className="w-3 h-3" />
                 <span>Certify Gate</span>
@@ -433,10 +433,10 @@ export const StageGatesReadinessVerifier: React.FC<StageGatesReadinessVerifierPr
 
         {/* Visual Progress Bar for Gating Tasks within Current Stage */}
         <div className="space-y-1.5 pt-0.5">
-          <div className="flex items-center justify-between text-[11px]">
+          <div className="flex items-center justify-between text-xs">
             <span className="font-medium text-slate-300 flex items-center gap-1.5">
               <span>Gating Tasks Progress</span>
-              <span className="text-[10px] text-slate-400">({passedGatesCount} of {totalGatesCount} completed)</span>
+              <span className="text-xs text-slate-400">({passedGatesCount} of {totalGatesCount} completed)</span>
             </span>
             <span className={`font-mono text-xs font-bold ${
               gatingTasksPercentage === 100
@@ -465,11 +465,11 @@ export const StageGatesReadinessVerifier: React.FC<StageGatesReadinessVerifierPr
         {/* Quick Blockers Alert (Always rendered if blockers exist) */}
         {blockers.length > 0 && !isStageFullyPassed && (
           <div className="p-2.5 rounded-lg bg-rose-950/30 border border-rose-900/50 text-xs text-rose-300 space-y-1">
-            <div className="flex items-center gap-1.5 font-bold text-rose-400 text-[11px] uppercase tracking-wider">
+            <div className="flex items-center gap-1.5 font-bold text-rose-400 text-xs uppercase tracking-wider">
               <AlertTriangle className="w-3.5 h-3.5 text-rose-400 shrink-0" />
               <span>Gating Blockers Derived from Stage Logic ({blockers.length}):</span>
             </div>
-            <ul className="space-y-1 pl-4 list-disc text-[11px] text-rose-200/90">
+            <ul className="space-y-1 pl-4 list-disc text-xs text-rose-200/90">
               {blockers.map((b, idx) => (
                 <li key={idx} className="leading-snug">{b}</li>
               ))}
@@ -480,7 +480,7 @@ export const StageGatesReadinessVerifier: React.FC<StageGatesReadinessVerifierPr
         {/* Expandable Gating Criteria Checklist & Auditor Guidance */}
         {isExpanded && (
           <div className="p-3 bg-slate-950/90 rounded-lg border border-slate-800 space-y-3 mt-2 text-xs">
-            <div className="flex items-center justify-between text-slate-400 text-[11px] pb-2 border-b border-slate-800/80">
+            <div className="flex items-center justify-between text-slate-400 text-xs pb-2 border-b border-slate-800/80">
               <span className="font-semibold text-slate-300">Stage {stage.stageNumber} Gate Verification Matrix</span>
               <span>Designated SPOC: <strong className="text-slate-200">{stage.owner}</strong></span>
             </div>
@@ -500,18 +500,18 @@ export const StageGatesReadinessVerifier: React.FC<StageGatesReadinessVerifierPr
                     <div className="flex items-start justify-between gap-2">
                       <div className="space-y-1">
                         <div className="flex items-center space-x-2 flex-wrap gap-y-0.5">
-                          <span className="font-mono text-[10px] font-bold text-indigo-400 bg-indigo-950 px-1.5 py-0.5 rounded border border-indigo-800">
+                          <span className="font-mono text-xs font-bold text-indigo-400 bg-indigo-950 px-1.5 py-0.5 rounded border border-indigo-800">
                             {gate.clauseRef}
                           </span>
                           <span className="text-xs font-bold text-white">
                             {gate.title}
                           </span>
                         </div>
-                        <p className="text-[11px] text-slate-300 leading-relaxed">
+                        <p className="text-xs text-slate-300 leading-relaxed">
                           {gate.description}
                         </p>
                       </div>
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold shrink-0 flex items-center gap-1 ${
+                      <span className={`px-2 py-0.5 rounded text-xs font-bold shrink-0 flex items-center gap-1 ${
                         isPassed
                           ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
                           : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
@@ -522,13 +522,13 @@ export const StageGatesReadinessVerifier: React.FC<StageGatesReadinessVerifierPr
                     </div>
 
                     {gate.blockingReason && (
-                      <div className="mt-2 p-1.5 rounded bg-amber-950/40 border border-amber-800/40 text-[11px] text-amber-300 flex items-start gap-1.5">
+                      <div className="mt-2 p-1.5 rounded bg-amber-950/40 border border-amber-800/40 text-xs text-amber-300 flex items-start gap-1.5">
                         <AlertTriangle className="w-3 h-3 text-amber-400 shrink-0 mt-0.5" />
                         <span><strong>Action to Clear Gate:</strong> {gate.blockingReason}</span>
                       </div>
                     )}
 
-                    <div className="mt-2 pt-2 border-t border-slate-800/60 grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px] text-slate-400">
+                    <div className="mt-2 pt-2 border-t border-slate-800/60 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-400">
                       <div>
                         <span className="font-semibold text-slate-300">Mandatory Evidence:</span>
                         <ul className="list-disc pl-3 text-slate-400 space-y-0.5 mt-0.5">
@@ -549,7 +549,7 @@ export const StageGatesReadinessVerifier: React.FC<StageGatesReadinessVerifierPr
               })}
             </div>
 
-            <div className="pt-2 flex items-center justify-between text-[11px]">
+            <div className="pt-2 flex items-center justify-between text-xs">
               <button
                 type="button"
                 onClick={(e) => {
@@ -592,7 +592,7 @@ export const StageGatesReadinessVerifier: React.FC<StageGatesReadinessVerifierPr
                 <ShieldCheck className="w-3.5 h-3.5 text-indigo-400" />
                 Stage {stage.stageNumber} Readiness Verifier
               </span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-slate-800 text-slate-300 border border-slate-700">
+              <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-slate-800 text-slate-300 border border-slate-700">
                 {stage.category}
               </span>
             </div>
@@ -632,7 +632,7 @@ export const StageGatesReadinessVerifier: React.FC<StageGatesReadinessVerifierPr
         {/* Progress & Gating Status Summary */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="p-3 rounded-lg bg-slate-950 border border-slate-800/80 space-y-1">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Gate Verification Status</span>
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Gate Verification Status</span>
             <div className="flex items-center space-x-1.5">
               {isStageFullyPassed ? (
                 <span className="text-sm font-bold text-emerald-400 flex items-center gap-1.5">
@@ -651,12 +651,12 @@ export const StageGatesReadinessVerifier: React.FC<StageGatesReadinessVerifierPr
                 </span>
               )}
             </div>
-            <span className="text-[11px] text-slate-400">{passedGatesCount} of {totalGatesCount} Criteria Satisfied</span>
+            <span className="text-xs text-slate-400">{passedGatesCount} of {totalGatesCount} Criteria Satisfied</span>
           </div>
 
           <div className="p-3 rounded-lg bg-slate-950 border border-slate-800/80 space-y-1">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Gating Tasks Progress</span>
+              <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Gating Tasks Progress</span>
               <span className="text-xs font-mono font-bold text-sky-400">{gatingTasksPercentage}%</span>
             </div>
             <div className="text-sm font-bold text-white">{passedGatesCount} of {totalGatesCount} Gating Tasks Completed</div>
@@ -673,16 +673,16 @@ export const StageGatesReadinessVerifier: React.FC<StageGatesReadinessVerifierPr
                 style={{ width: `${gatingTasksPercentage}%` }}
               />
             </div>
-            <div className="text-[10px] text-slate-400 pt-0.5 flex justify-between">
+            <div className="text-xs text-slate-400 pt-0.5 flex justify-between">
               <span>Deliverables: {stage.completionPct}%</span>
               <span>{isStageFullyPassed ? 'Gate Cleared' : 'Verification In-Flight'}</span>
             </div>
           </div>
 
           <div className="p-3 rounded-lg bg-slate-950 border border-slate-800/80 space-y-1">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Designated Owner / SPOC</span>
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Designated Owner / SPOC</span>
             <div className="text-xs font-bold text-slate-200 truncate">{stage.owner}</div>
-            <span className="text-[11px] text-slate-400">{stage.isoClauses?.[0] || 'ISO 27001 ISMS'}</span>
+            <span className="text-xs text-slate-400">{stage.isoClauses?.[0] || 'ISO 27001 ISMS'}</span>
           </div>
         </div>
 
@@ -693,7 +693,7 @@ export const StageGatesReadinessVerifier: React.FC<StageGatesReadinessVerifierPr
               <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
               <span>Active Stage Gating Blockers ({blockers.length})</span>
             </div>
-            <p className="text-[11px] text-rose-200/80">
+            <p className="text-xs text-rose-200/80">
               The following prerequisite items are preventing stage completion or downstream promotion:
             </p>
             <ul className="space-y-1.5 pl-5 list-disc text-xs text-rose-200">
@@ -709,7 +709,7 @@ export const StageGatesReadinessVerifier: React.FC<StageGatesReadinessVerifierPr
           <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-400 px-1 font-semibold gap-1">
             <div className="flex items-center gap-2">
               <span>Stage Gate Verification Criteria</span>
-              <span className="font-mono text-[10px] font-bold text-indigo-300 bg-indigo-950 px-2 py-0.5 rounded border border-indigo-800">
+              <span className="font-mono text-xs font-bold text-indigo-300 bg-indigo-950 px-2 py-0.5 rounded border border-indigo-800">
                 {gatingTasksPercentage}% Gating Tasks Passed ({passedGatesCount}/{totalGatesCount})
               </span>
             </div>
@@ -776,7 +776,7 @@ export const StageGatesReadinessVerifier: React.FC<StageGatesReadinessVerifierPr
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs bg-slate-900/70 p-2.5 rounded-lg border border-slate-800/80">
                     <div>
                       <span className="font-semibold text-slate-400 block mb-1">Mandatory Evidence:</span>
-                      <ul className="list-disc pl-4 text-slate-300 space-y-0.5 text-[11px]">
+                      <ul className="list-disc pl-4 text-slate-300 space-y-0.5 text-xs">
                         {gate.evidenceRequired.map((ev, i) => (
                           <li key={i}>{ev}</li>
                         ))}
@@ -784,7 +784,7 @@ export const StageGatesReadinessVerifier: React.FC<StageGatesReadinessVerifierPr
                     </div>
                     <div className="sm:border-l border-slate-800/80 sm:pl-3">
                       <span className="font-semibold text-slate-400 block mb-1">Auditor Verification:</span>
-                      <p className="text-slate-300 text-[11px] leading-relaxed">
+                      <p className="text-slate-300 text-xs leading-relaxed">
                         {gate.auditorVerificationCriteria}
                       </p>
                     </div>
@@ -811,7 +811,7 @@ export const StageGatesReadinessVerifier: React.FC<StageGatesReadinessVerifierPr
                 <ShieldCheck className="w-3.5 h-3.5" />
                 ISO/IEC 27001:2022 Stage Gates
               </span>
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-indigo-950 text-indigo-300 border border-indigo-800">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono bg-indigo-950 text-indigo-300 border border-indigo-800">
                 BSI • TÜV • PECB Audit Prerequisite Engine
               </span>
             </div>
@@ -860,7 +860,7 @@ export const StageGatesReadinessVerifier: React.FC<StageGatesReadinessVerifierPr
           >
             <FileCheck2 className="w-4 h-4" />
             <span>Stage 1: Documentation & Governance Gates (6 Gates)</span>
-            <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-mono">
+            <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-mono">
               6/6 Ready
             </span>
           </button>
@@ -875,7 +875,7 @@ export const StageGatesReadinessVerifier: React.FC<StageGatesReadinessVerifierPr
           >
             <Award className="w-4 h-4" />
             <span>Stage 2: Operational Effectiveness Gates (4 Gates)</span>
-            <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-mono">
+            <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-xs font-mono">
               3/4 Passed
             </span>
           </button>
@@ -893,7 +893,7 @@ export const StageGatesReadinessVerifier: React.FC<StageGatesReadinessVerifierPr
               <h3 className="text-base font-bold text-white">
                 {activeStage} Status: {compliantCount} of {currentStageGates.length} Verification Gates Satisfied
               </h3>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-mono">
+              <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-mono">
                 {Math.round((compliantCount / currentStageGates.length) * 100)}% Gating Tasks Completed
               </span>
             </div>
@@ -950,7 +950,7 @@ export const StageGatesReadinessVerifier: React.FC<StageGatesReadinessVerifierPr
                     {gate.title}
                   </span>
                   {gate.isMandatoryPrerequisite && (
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-950 text-rose-300 border border-rose-800">
+                    <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-rose-950 text-rose-300 border border-rose-800">
                       Mandatory Prerequisite
                     </span>
                   )}
@@ -1003,7 +1003,7 @@ export const StageGatesReadinessVerifier: React.FC<StageGatesReadinessVerifierPr
                   <p className="text-slate-300 leading-relaxed pl-5">
                     {gate.auditorVerificationCriteria}
                   </p>
-                  <div className="text-[11px] text-slate-400 pl-5 pt-1">
+                  <div className="text-xs text-slate-400 pl-5 pt-1">
                     Designated SPOC: <strong className="text-slate-200">{gate.spoc}</strong>
                   </div>
                 </div>

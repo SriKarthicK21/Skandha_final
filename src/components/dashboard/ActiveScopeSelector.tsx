@@ -239,7 +239,7 @@ export const ActiveScopeSelector: React.FC<ActiveScopeSelectorProps> = ({
         <button
           type="button"
           onClick={handleConfigureClick}
-          className="ml-2 px-2 py-0.5 rounded text-[11px] font-bold bg-amber-600 text-white hover:bg-amber-700 transition cursor-pointer flex items-center space-x-1"
+          className="ml-2 px-2 py-0.5 rounded text-xs font-bold bg-amber-600 text-white hover:bg-amber-700 transition cursor-pointer flex items-center space-x-1"
         >
           <PlusCircle className="w-3 h-3" />
           <span>Configure Compliance</span>
@@ -259,7 +259,7 @@ export const ActiveScopeSelector: React.FC<ActiveScopeSelectorProps> = ({
       role="group"
       aria-label="Active In-Scope Compliance Programs"
     >
-      <div className="px-2 py-1 text-[10px] font-mono uppercase tracking-wider text-slate-400 font-bold shrink-0 flex items-center space-x-1">
+      <div className="px-2 py-1 text-xs font-mono uppercase tracking-wider text-slate-400 font-bold shrink-0 flex items-center space-x-1">
         <span>Active Scope:</span>
       </div>
 

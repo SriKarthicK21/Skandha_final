@@ -222,7 +222,7 @@ export const CompositeHealthIndexCard: React.FC<CompositeHealthIndexCardProps> =
               {/* Clickable Gaps Pill Indicator */}
               <button
                 onClick={() => setActiveViewTab('gaps')}
-                className={`inline-flex items-center space-x-1 text-[11px] font-bold px-2 py-0.5 rounded-full border transition cursor-pointer ${
+                className={`inline-flex items-center space-x-1 text-xs font-bold px-2 py-0.5 rounded-full border transition cursor-pointer ${
                   activeViewTab === 'gaps'
                     ? 'bg-amber-500/30 text-amber-300 border-amber-500/60 shadow-xs'
                     : 'bg-amber-500/15 text-amber-300/90 border-amber-500/30 hover:bg-amber-500/25'
@@ -234,7 +234,7 @@ export const CompositeHealthIndexCard: React.FC<CompositeHealthIndexCardProps> =
               </button>
 
               {/* Trajectory Badge */}
-              <span className="h-6 px-2.5 inline-flex items-center justify-center space-x-1 text-[11px] font-bold text-emerald-300 bg-emerald-500/20 rounded-full border border-emerald-500/30 font-mono leading-none shrink-0 whitespace-nowrap">
+              <span className="h-6 px-2.5 inline-flex items-center justify-center space-x-1 text-xs font-bold text-emerald-300 bg-emerald-500/20 rounded-full border border-emerald-500/30 font-mono leading-none shrink-0 whitespace-nowrap">
                 <TrendingUp className="w-3 h-3 shrink-0 text-emerald-400" />
                 <span className="whitespace-nowrap leading-none">+5.4% QoQ</span>
               </span>
@@ -310,7 +310,7 @@ export const CompositeHealthIndexCard: React.FC<CompositeHealthIndexCardProps> =
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
                 <ShieldCheck className="w-5 h-5 text-emerald-400" />
-                <span className="text-[10px] font-mono font-bold text-[var(--skanda-text-secondary)] mt-0.5">Audited</span>
+                <span className="text-xs font-mono font-bold text-[var(--skanda-text-secondary)] mt-0.5">Audited</span>
               </div>
             </div>
           </div>
@@ -373,12 +373,12 @@ export const CompositeHealthIndexCard: React.FC<CompositeHealthIndexCardProps> =
                     <div className="flex items-center justify-between text-xs font-semibold mb-1">
                       <div className="flex items-center space-x-1.5 truncate pr-2">
                         <span className="text-[var(--skanda-text-primary)] truncate">{pillar.title}</span>
-                        <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-[var(--skanda-bg-elevated)] text-[var(--skanda-text-secondary)] border border-[var(--skanda-border)]">
+                        <span className="text-xs font-mono px-1.5 py-0.2 rounded bg-[var(--skanda-bg-elevated)] text-[var(--skanda-text-secondary)] border border-[var(--skanda-border)]">
                           {pillar.weight}% wt
                         </span>
                       </div>
                       <div className="flex items-center space-x-2 shrink-0">
-                        <span className="text-[10px] text-[var(--skanda-text-muted)] hidden sm:inline">{pillar.details.split(';')[0]}</span>
+                        <span className="text-xs text-[var(--skanda-text-muted)] hidden sm:inline">{pillar.details.split(';')[0]}</span>
                         <span className={`font-mono font-bold ${pillar.color}`}>{pillar.score}%</span>
                       </div>
                     </div>
@@ -413,7 +413,7 @@ export const CompositeHealthIndexCard: React.FC<CompositeHealthIndexCardProps> =
                   <span className="text-amber-300 font-medium">
                     3 Identified Gaps deducting <strong className="font-mono text-amber-400">{totalGapDeduction}%</strong> from full perfection:
                   </span>
-                  <span className="text-[10px] font-mono text-amber-400 bg-amber-500/20 px-2 py-0.5 rounded-full font-bold">
+                  <span className="text-xs font-mono text-amber-400 bg-amber-500/20 px-2 py-0.5 rounded-full font-bold">
                     0 Critical
                   </span>
                 </div>
@@ -434,7 +434,7 @@ export const CompositeHealthIndexCard: React.FC<CompositeHealthIndexCardProps> =
                           <div className="text-xs font-bold text-[var(--skanda-text-primary)] transition-colors line-clamp-1">
                             {gap.title}
                           </div>
-                          <div className="flex items-center space-x-2 text-[10px] text-[var(--skanda-text-muted)] mt-0.5 font-mono">
+                          <div className="flex items-center space-x-2 text-xs text-[var(--skanda-text-muted)] mt-0.5 font-mono">
                             <span className="text-indigo-400">{gap.framework}</span>
                             <span>•</span>
                             <span className="text-amber-400">-{gap.scoreImpact}% impact</span>
@@ -449,7 +449,7 @@ export const CompositeHealthIndexCard: React.FC<CompositeHealthIndexCardProps> =
                           e.stopPropagation();
                           handleNavigate(gap.targetModuleId);
                         }}
-                        className="px-2 py-1 rounded-md bg-indigo-600/30 hover:bg-indigo-600 text-indigo-300 hover:text-white text-[10px] font-semibold transition shrink-0 inline-flex items-center space-x-1"
+                        className="px-2 py-1 rounded-md bg-indigo-600/30 hover:bg-indigo-600 text-indigo-300 hover:text-white text-xs font-semibold transition shrink-0 inline-flex items-center space-x-1"
                         title="Jump to remediation workbench"
                       >
                         <span>Fix</span>
@@ -479,24 +479,24 @@ export const CompositeHealthIndexCard: React.FC<CompositeHealthIndexCardProps> =
 
                   <div className="grid grid-cols-3 gap-2 text-center font-mono">
                     <div className="p-2 rounded-lg bg-[var(--skanda-bg-elevated)] border border-[var(--skanda-border)]">
-                      <span className="text-[10px] text-[var(--skanda-text-muted)] block font-sans">H2 2025 Initial</span>
+                      <span className="text-xs text-[var(--skanda-text-muted)] block font-sans">H2 2025 Initial</span>
                       <strong className="text-[var(--skanda-text-primary)] text-sm">82.0%</strong>
-                      <span className="text-[10px] text-[var(--skanda-text-muted)] block">Baseline</span>
+                      <span className="text-xs text-[var(--skanda-text-muted)] block">Baseline</span>
                     </div>
                     <div className="p-2 rounded-lg bg-[var(--skanda-bg-elevated)] border border-[var(--skanda-border)]">
-                      <span className="text-[10px] text-[var(--skanda-text-muted)] block font-sans">Q2 2026 Audit</span>
+                      <span className="text-xs text-[var(--skanda-text-muted)] block font-sans">Q2 2026 Audit</span>
                       <strong className="text-[var(--skanda-text-primary)] text-sm">91.0%</strong>
-                      <span className="text-[10px] text-emerald-400 block">+9.0%</span>
+                      <span className="text-xs text-emerald-400 block">+9.0%</span>
                     </div>
                     <div className="p-2 rounded-lg bg-indigo-500/10 border border-indigo-500/50">
-                      <span className="text-[10px] text-indigo-400 block font-sans font-bold">Q3 2026 (Now)</span>
+                      <span className="text-xs text-indigo-400 block font-sans font-bold">Q3 2026 (Now)</span>
                       <strong className="text-[var(--skanda-text-primary)] text-sm">{overallScore.toFixed(1)}%</strong>
-                      <span className="text-[10px] text-emerald-400 block font-bold">+5.4% QoQ</span>
+                      <span className="text-xs text-emerald-400 block font-bold">+5.4% QoQ</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between text-[11px] text-[var(--skanda-text-muted)] px-1 pt-1">
+                <div className="flex items-center justify-between text-xs text-[var(--skanda-text-muted)] px-1 pt-1">
                   <span>Accreditation Target: <strong>≥ 90.0% Grade A+</strong></span>
                   <span className="text-emerald-400 font-semibold font-mono">Passed (+6.4% headroom)</span>
                 </div>
@@ -545,7 +545,7 @@ export const CompositeHealthIndexCard: React.FC<CompositeHealthIndexCardProps> =
                     <Target className="w-5 h-5 text-indigo-400" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-bold font-mono tracking-wider text-indigo-400 uppercase">
+                    <span className="text-xs font-bold font-mono tracking-wider text-indigo-400 uppercase">
                       Architecture & Algorithm Specification
                     </span>
                     <h3 className="text-lg font-black text-[var(--skanda-text-primary)] tracking-tight">
@@ -579,7 +579,7 @@ export const CompositeHealthIndexCard: React.FC<CompositeHealthIndexCardProps> =
                   <span className="text-xl font-bold font-mono text-amber-400">
                     -{totalGapDeduction}% to 100%
                   </span>
-                  <p className="text-[10px] text-[var(--skanda-text-muted)]">Zero critical non-conformities identified</p>
+                  <p className="text-xs text-[var(--skanda-text-muted)]">Zero critical non-conformities identified</p>
                 </div>
               </div>
 
@@ -595,9 +595,9 @@ export const CompositeHealthIndexCard: React.FC<CompositeHealthIndexCardProps> =
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-xs">
                   {governancePillars.map(p => (
                     <div key={p.id} className="p-2 rounded-xl bg-[var(--skanda-bg-card)] border border-[var(--skanda-border)]">
-                      <span className="text-[10px] text-[var(--skanda-text-muted)] block truncate">{p.title}</span>
+                      <span className="text-xs text-[var(--skanda-text-muted)] block truncate">{p.title}</span>
                       <strong className={`font-mono text-sm block mt-0.5 ${p.color}`}>{p.score}%</strong>
-                      <span className="text-[9px] font-mono text-[var(--skanda-text-muted)]">Weight: {p.weight}%</span>
+                      <span className="text-xs font-mono text-[var(--skanda-text-muted)]">Weight: {p.weight}%</span>
                     </div>
                   ))}
                 </div>
@@ -610,7 +610,7 @@ export const CompositeHealthIndexCard: React.FC<CompositeHealthIndexCardProps> =
                     <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />
                     <span>Prioritized Gap Remediation Pathway (3 Items)</span>
                   </h4>
-                  <span className="text-[10px] text-emerald-400 font-mono font-semibold">+3.6% Recovery Potential</span>
+                  <span className="text-xs text-emerald-400 font-mono font-semibold">+3.6% Recovery Potential</span>
                 </div>
 
                 <div className="space-y-2">
@@ -619,21 +619,21 @@ export const CompositeHealthIndexCard: React.FC<CompositeHealthIndexCardProps> =
                       <div className="flex items-start justify-between gap-2">
                         <div>
                           <div className="flex items-center space-x-2">
-                            <span className="font-mono text-[10px] font-bold text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded border border-amber-500/20">
+                            <span className="font-mono text-xs font-bold text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded border border-amber-500/20">
                               {gap.severity}
                             </span>
                             <span className="text-xs font-bold text-[var(--skanda-text-primary)]">{gap.title}</span>
                           </div>
-                          <p className="text-[11px] text-[var(--skanda-text-secondary)] mt-1">{gap.remediationSummary}</p>
+                          <p className="text-xs text-[var(--skanda-text-secondary)] mt-1">{gap.remediationSummary}</p>
                         </div>
 
                         <div className="text-right shrink-0">
                           <span className="text-xs font-bold font-mono text-emerald-400 block">+{gap.scoreImpact}%</span>
-                          <span className="text-[10px] text-[var(--skanda-text-muted)] block">{gap.slaRemainingDays}d remaining</span>
+                          <span className="text-xs text-[var(--skanda-text-muted)] block">{gap.slaRemainingDays}d remaining</span>
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between pt-1.5 border-t border-[var(--skanda-border)] text-[10px] text-[var(--skanda-text-muted)]">
+                      <div className="flex items-center justify-between pt-1.5 border-t border-[var(--skanda-border)] text-xs text-[var(--skanda-text-muted)]">
                         <span>Lead: <strong className="text-[var(--skanda-text-primary)]">{gap.owner}</strong></span>
                         <button
                           onClick={() => handleNavigate(gap.targetModuleId)}
@@ -650,7 +650,7 @@ export const CompositeHealthIndexCard: React.FC<CompositeHealthIndexCardProps> =
 
               {/* Modal Footer */}
               <div className="flex items-center justify-between pt-2 border-t border-[var(--skanda-border)]">
-                <span className="text-[11px] text-[var(--skanda-text-muted)] font-mono">
+                <span className="text-xs text-[var(--skanda-text-muted)] font-mono">
                   ISO 27001 / MAS TRM / SOC 2 Continuous Telemetry Engine
                 </span>
 

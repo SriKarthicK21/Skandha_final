@@ -213,7 +213,7 @@ export const DraggableMetricWidget: React.FC<DraggableMetricWidgetProps> = ({
                         title="30-Day Residual Risk Velocity (4.4 → 3.2, -1.2 decrease)"
                       />
                       <span
-                        className={`inline-flex items-center space-x-0.5 px-1.5 py-0.5 rounded font-mono text-[10.5px] font-bold border leading-none shrink-0 ${
+                        className={`inline-flex items-center space-x-0.5 px-1.5 py-0.5 rounded font-mono text-xs font-bold border leading-none shrink-0 ${
                           isLight
                             ? 'bg-emerald-50 text-emerald-800 border-emerald-300 shadow-2xs'
                             : 'bg-emerald-950/70 text-emerald-300 border-emerald-500/40'
@@ -225,7 +225,7 @@ export const DraggableMetricWidget: React.FC<DraggableMetricWidgetProps> = ({
                       </span>
                     </div>
                   )}
-                  <span className={`px-2 py-0.5 rounded text-[11px] font-bold border shrink-0 whitespace-nowrap ${
+                  <span className={`px-2 py-0.5 rounded text-xs font-bold border shrink-0 whitespace-nowrap ${
                     isLight
                       ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
                       : 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
@@ -261,7 +261,7 @@ export const DraggableMetricWidget: React.FC<DraggableMetricWidgetProps> = ({
                   <span className={`font-semibold ${isLight ? 'text-slate-700' : 'text-slate-300'}`}>
                     Risk Appetite Threshold
                   </span>
-                  <span className="font-mono text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+                  <span className="font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400">
                     80% of Tolerance Ceiling
                   </span>
                 </div>
@@ -272,7 +272,7 @@ export const DraggableMetricWidget: React.FC<DraggableMetricWidgetProps> = ({
                   <div className="h-full bg-slate-300 dark:bg-slate-700 w-[20%]" title="Remaining buffer" />
                 </div>
 
-                <div className="flex items-center justify-between text-[11px] pt-1">
+                <div className="flex items-center justify-between text-xs pt-1">
                   <div className="flex items-center space-x-2 font-mono">
                     <span className="text-rose-600 dark:text-rose-400 font-bold">{criticalRisksCount} Critical</span>
                     <span className="text-slate-300 dark:text-slate-700">•</span>
@@ -280,7 +280,7 @@ export const DraggableMetricWidget: React.FC<DraggableMetricWidgetProps> = ({
                     <span className="text-slate-300 dark:text-slate-700">•</span>
                     <span className="text-slate-500 dark:text-slate-400">10 Medium/Low</span>
                   </div>
-                  <span className="text-[10px] uppercase tracking-wider font-semibold text-emerald-600 dark:text-emerald-400">
+                  <span className="text-xs uppercase tracking-wider font-semibold text-emerald-600 dark:text-emerald-400">
                     3 Mitigations Active
                   </span>
                 </div>
@@ -293,16 +293,16 @@ export const DraggableMetricWidget: React.FC<DraggableMetricWidgetProps> = ({
                 isLight ? 'border-slate-200 text-slate-600' : 'border-slate-800 text-slate-400'
               }`}>
                 <div className="space-y-1">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400">Primary Monitored Threat</span>
+                  <span className="text-xs uppercase font-bold tracking-wider text-slate-400">Primary Monitored Threat</span>
                   <p className="font-semibold text-slate-800 dark:text-slate-200 truncate">
                     Privileged Access Over-Retention (A.5.15)
                   </p>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-xs text-slate-500">
                     PAM rotation policy active; residual rating decreased from 7.5 to 3.2.
                   </p>
                 </div>
                 <div className="flex flex-col justify-between">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400">Board Governance Review</span>
+                  <span className="text-xs uppercase font-bold tracking-wider text-slate-400">Board Governance Review</span>
                   <div className="flex items-center justify-between mt-1">
                     <span className="font-semibold text-slate-700 dark:text-slate-300">Next Quarterly Sign-off:</span>
                     <span className="font-mono font-bold text-indigo-600 dark:text-indigo-400">28 Sep 2026</span>
@@ -310,7 +310,7 @@ export const DraggableMetricWidget: React.FC<DraggableMetricWidgetProps> = ({
                   <button
                     type="button"
                     onClick={() => onNavigateModule('risk_map')}
-                    className="mt-1 text-left text-[11px] text-indigo-600 dark:text-indigo-400 hover:underline font-semibold flex items-center space-x-1"
+                    className="mt-1 text-left text-xs text-indigo-600 dark:text-indigo-400 hover:underline font-semibold flex items-center space-x-1"
                   >
                     <span>View 12 Threats in Residual Heatmap</span>
                     <ArrowUpRight className="w-3 h-3" />
@@ -343,7 +343,7 @@ export const DraggableMetricWidget: React.FC<DraggableMetricWidgetProps> = ({
                         title="30-Day Open Action Items Burndown"
                       />
                       <span
-                        className={`inline-flex items-center space-x-0.5 px-1.5 py-0.5 rounded font-mono text-[10.5px] font-bold border leading-none shrink-0 ${
+                        className={`inline-flex items-center space-x-0.5 px-1.5 py-0.5 rounded font-mono text-xs font-bold border leading-none shrink-0 ${
                           isLight
                             ? 'bg-emerald-50 text-emerald-800 border-emerald-300 shadow-2xs'
                             : 'bg-emerald-950/70 text-emerald-300 border-emerald-500/40'
@@ -355,7 +355,7 @@ export const DraggableMetricWidget: React.FC<DraggableMetricWidgetProps> = ({
                       </span>
                     </div>
                   )}
-                  <span className={`px-2 py-0.5 rounded text-[11px] font-bold border shrink-0 whitespace-nowrap ${
+                  <span className={`px-2 py-0.5 rounded text-xs font-bold border shrink-0 whitespace-nowrap ${
                     isLight
                       ? 'bg-amber-50 text-amber-800 border-amber-300'
                       : 'bg-amber-500/15 text-amber-400 border-amber-500/30'
@@ -391,7 +391,7 @@ export const DraggableMetricWidget: React.FC<DraggableMetricWidgetProps> = ({
                   <span className={`font-semibold ${isLight ? 'text-slate-700' : 'text-slate-300'}`}>
                     Remediation Velocity (CAPA Closure)
                   </span>
-                  <span className="font-mono text-[11px] font-bold text-indigo-600 dark:text-indigo-400">
+                  <span className="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400">
                     84% Closure Rate
                   </span>
                 </div>
@@ -399,13 +399,13 @@ export const DraggableMetricWidget: React.FC<DraggableMetricWidgetProps> = ({
                   <div className="h-full bg-indigo-500 rounded-full" style={{ width: '84%' }} />
                 </div>
 
-                <div className="flex items-center justify-between text-[11px] pt-1">
+                <div className="flex items-center justify-between text-xs pt-1">
                   <div className="flex items-center space-x-2 font-mono">
                     <span className="text-amber-600 dark:text-amber-400 font-bold">1 Access Review (3d)</span>
                     <span className="text-slate-300 dark:text-slate-700">•</span>
                     <span className="text-slate-500 dark:text-slate-400">1 Vendor Audit (5d)</span>
                   </div>
-                  <span className="text-[10px] uppercase tracking-wider font-semibold text-emerald-600 dark:text-emerald-400">
+                  <span className="text-xs uppercase tracking-wider font-semibold text-emerald-600 dark:text-emerald-400">
                     No SLA Breaches
                   </span>
                 </div>
@@ -418,16 +418,16 @@ export const DraggableMetricWidget: React.FC<DraggableMetricWidgetProps> = ({
                 isLight ? 'border-slate-200 text-slate-600' : 'border-slate-800 text-slate-400'
               }`}>
                 <div className="space-y-1">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400">Top Priority Action</span>
+                  <span className="text-xs uppercase font-bold tracking-wider text-slate-400">Top Priority Action</span>
                   <p className="font-semibold text-slate-800 dark:text-slate-200 truncate">
                     Privileged IAM Review • A.5.15
                   </p>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-xs text-slate-500">
                     SecOps Team assigned; 72 hours remaining on corrective plan.
                   </p>
                 </div>
                 <div className="flex flex-col justify-between">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400">Policy Renewal Task</span>
+                  <span className="text-xs uppercase font-bold tracking-wider text-slate-400">Policy Renewal Task</span>
                   <div className="flex items-center justify-between mt-1">
                     <span className="font-semibold text-slate-700 dark:text-slate-300">ISMS Master Policy:</span>
                     <span className="font-mono font-bold text-amber-600 dark:text-amber-400">Due in 8 days</span>
@@ -435,7 +435,7 @@ export const DraggableMetricWidget: React.FC<DraggableMetricWidgetProps> = ({
                   <button
                     type="button"
                     onClick={() => onNavigateModule('priority_actions')}
-                    className="mt-1 text-left text-[11px] text-indigo-600 dark:text-indigo-400 hover:underline font-semibold flex items-center space-x-1"
+                    className="mt-1 text-left text-xs text-indigo-600 dark:text-indigo-400 hover:underline font-semibold flex items-center space-x-1"
                   >
                     <span>Open Critical Priority Actions Feed</span>
                     <ArrowUpRight className="w-3 h-3" />
@@ -468,7 +468,7 @@ export const DraggableMetricWidget: React.FC<DraggableMetricWidgetProps> = ({
                         title="30-Day Compliance Health (91.0% → 96.4%, +5.4% gain)"
                       />
                       <span
-                        className={`inline-flex items-center space-x-0.5 px-1.5 py-0.5 rounded font-mono text-[10.5px] font-bold border leading-none shrink-0 ${
+                        className={`inline-flex items-center space-x-0.5 px-1.5 py-0.5 rounded font-mono text-xs font-bold border leading-none shrink-0 ${
                           isLight
                             ? 'bg-emerald-50 text-emerald-800 border-emerald-300 shadow-2xs'
                             : 'bg-emerald-950/70 text-emerald-300 border-emerald-500/40'
@@ -480,7 +480,7 @@ export const DraggableMetricWidget: React.FC<DraggableMetricWidgetProps> = ({
                       </span>
                     </div>
                   )}
-                  <span className={`px-2 py-0.5 rounded text-[11px] font-bold border shrink-0 whitespace-nowrap ${
+                  <span className={`px-2 py-0.5 rounded text-xs font-bold border shrink-0 whitespace-nowrap ${
                     isLight
                       ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
                       : 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
@@ -518,11 +518,11 @@ export const DraggableMetricWidget: React.FC<DraggableMetricWidgetProps> = ({
                   <span className={`font-semibold ${isLight ? 'text-slate-700' : 'text-slate-300'}`}>
                     Continuous Health Index
                   </span>
-                  <span className="font-mono text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+                  <span className="font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400">
                     Deterministic 5-Pillar Weight
                   </span>
                 </div>
-                <div className="grid grid-cols-4 gap-1 text-[10px] text-center font-mono">
+                <div className="grid grid-cols-4 gap-1 text-xs text-center font-mono">
                   <div className="p-1 rounded bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/50">
                     <span className="block font-bold text-indigo-700 dark:text-indigo-300">ISO 27001</span>
                     <span className="text-slate-500">74%</span>
@@ -582,7 +582,7 @@ export const DraggableMetricWidget: React.FC<DraggableMetricWidgetProps> = ({
                         title="30-Day Control Effectiveness (88% → 95%, +7% gain)"
                       />
                       <span
-                        className={`inline-flex items-center space-x-0.5 px-1.5 py-0.5 rounded font-mono text-[10px] font-bold border leading-none shrink-0 ${
+                        className={`inline-flex items-center space-x-0.5 px-1.5 py-0.5 rounded font-mono text-xs font-bold border leading-none shrink-0 ${
                           isLight
                             ? 'bg-emerald-50 text-emerald-800 border-emerald-300 shadow-2xs'
                             : 'bg-emerald-950/70 text-emerald-300 border-emerald-500/40'
@@ -596,14 +596,14 @@ export const DraggableMetricWidget: React.FC<DraggableMetricWidgetProps> = ({
                   )}
                 </div>
                 <div className="flex items-center space-x-1.5 flex-wrap">
-                  <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold border shrink-0 ${
+                  <span className={`px-1.5 py-0.5 rounded text-xs font-bold border shrink-0 ${
                     isLight
                       ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
                       : 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
                   }`}>
                     88 / 93 Verified
                   </span>
-                  <p className="text-[11px] text-[var(--skanda-text-muted)] truncate">
+                  <p className="text-xs text-[var(--skanda-text-muted)] truncate">
                     5 remediating • Target: ≥ 90%
                   </p>
                 </div>
@@ -626,7 +626,7 @@ export const DraggableMetricWidget: React.FC<DraggableMetricWidgetProps> = ({
               <div className={`p-2 rounded-lg border text-xs space-y-1 ${
                 isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/40 border-slate-800'
               }`}>
-                <div className="flex justify-between text-[11px] font-mono">
+                <div className="flex justify-between text-xs font-mono">
                   <span>Operational: 88</span>
                   <span className="text-amber-600">Remediating: 5</span>
                   <span className="text-emerald-600">Failed: 0</span>
@@ -662,7 +662,7 @@ export const DraggableMetricWidget: React.FC<DraggableMetricWidgetProps> = ({
                         title="30-Day Audit Readiness (86% → 98%, +12% sprint gain)"
                       />
                       <span
-                        className={`inline-flex items-center space-x-0.5 px-1.5 py-0.5 rounded font-mono text-[10px] font-bold border leading-none shrink-0 ${
+                        className={`inline-flex items-center space-x-0.5 px-1.5 py-0.5 rounded font-mono text-xs font-bold border leading-none shrink-0 ${
                           isLight
                             ? 'bg-purple-50 text-purple-800 border-purple-300 shadow-2xs'
                             : 'bg-purple-950/70 text-purple-300 border-purple-500/40'
@@ -676,14 +676,14 @@ export const DraggableMetricWidget: React.FC<DraggableMetricWidgetProps> = ({
                   )}
                 </div>
                 <div className="flex items-center space-x-1.5 flex-wrap">
-                  <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold border shrink-0 ${
+                  <span className={`px-1.5 py-0.5 rounded text-xs font-bold border shrink-0 ${
                     isLight
                       ? 'bg-purple-50 text-purple-800 border-purple-300'
                       : 'bg-purple-500/15 text-purple-400 border-purple-500/30'
                   }`}>
                     Stage 2 Qualified
                   </span>
-                  <p className="text-[11px] text-[var(--skanda-text-muted)] truncate">
+                  <p className="text-xs text-[var(--skanda-text-muted)] truncate">
                     Surveillance: 42d remaining
                   </p>
                 </div>
@@ -706,11 +706,11 @@ export const DraggableMetricWidget: React.FC<DraggableMetricWidgetProps> = ({
               <div className={`p-2 rounded-lg border text-xs space-y-1 ${
                 isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/40 border-slate-800'
               }`}>
-                <div className="flex justify-between text-[11px]">
+                <div className="flex justify-between text-xs">
                   <span>Stage 1 Doc Review:</span>
                   <span className="font-bold text-emerald-600">100% Locked</span>
                 </div>
-                <div className="flex justify-between text-[11px]">
+                <div className="flex justify-between text-xs">
                   <span>Stage 2 Controls Sample:</span>
                   <span className="font-bold text-indigo-600">97% Verified</span>
                 </div>
@@ -741,7 +741,7 @@ export const DraggableMetricWidget: React.FC<DraggableMetricWidgetProps> = ({
                         title="30-Day Evidence Integrity (89% → 94%, +5% collector sync)"
                       />
                       <span
-                        className={`inline-flex items-center space-x-0.5 px-1.5 py-0.5 rounded font-mono text-[10px] font-bold border leading-none shrink-0 ${
+                        className={`inline-flex items-center space-x-0.5 px-1.5 py-0.5 rounded font-mono text-xs font-bold border leading-none shrink-0 ${
                           isLight
                             ? 'bg-emerald-50 text-emerald-800 border-emerald-300 shadow-2xs'
                             : 'bg-emerald-950/70 text-emerald-300 border-emerald-500/40'
@@ -755,14 +755,14 @@ export const DraggableMetricWidget: React.FC<DraggableMetricWidgetProps> = ({
                   )}
                 </div>
                 <div className="flex items-center space-x-1.5 flex-wrap">
-                  <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold border shrink-0 ${
+                  <span className={`px-1.5 py-0.5 rounded text-xs font-bold border shrink-0 ${
                     isLight
                       ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
                       : 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
                   }`}>
                     {(validEvidenceCount > 0 ? validEvidenceCount : 21).toLocaleString()} Hashes
                   </span>
-                  <p className="text-[11px] text-[var(--skanda-text-muted)] truncate">
+                  <p className="text-xs text-[var(--skanda-text-muted)] truncate">
                     100% SHA-256 seal • 90d fresh
                   </p>
                 </div>
@@ -785,11 +785,11 @@ export const DraggableMetricWidget: React.FC<DraggableMetricWidgetProps> = ({
               <div className={`p-2 rounded-lg border text-xs space-y-1 ${
                 isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/40 border-slate-800'
               }`}>
-                <div className="flex justify-between text-[11px]">
+                <div className="flex justify-between text-xs">
                   <span>Fresh (&lt;90 days):</span>
                   <span className="font-mono font-bold text-emerald-600">96%</span>
                 </div>
-                <div className="flex justify-between text-[11px]">
+                <div className="flex justify-between text-xs">
                   <span>Cloud Sync Integrity:</span>
                   <span className="font-mono font-bold text-sky-600">Tamper-Evident</span>
                 </div>
@@ -820,7 +820,7 @@ export const DraggableMetricWidget: React.FC<DraggableMetricWidgetProps> = ({
                         title="30-Day Cross-Framework Mapping (90.5% → 96.4%, +5.9% crosswalk reuse)"
                       />
                       <span
-                        className={`inline-flex items-center space-x-0.5 px-1.5 py-0.5 rounded font-mono text-[10px] font-bold border leading-none shrink-0 ${
+                        className={`inline-flex items-center space-x-0.5 px-1.5 py-0.5 rounded font-mono text-xs font-bold border leading-none shrink-0 ${
                           isLight
                             ? 'bg-sky-50 text-sky-800 border-sky-300 shadow-2xs'
                             : 'bg-sky-950/70 text-sky-300 border-sky-500/40'
@@ -834,14 +834,14 @@ export const DraggableMetricWidget: React.FC<DraggableMetricWidgetProps> = ({
                   )}
                 </div>
                 <div className="flex items-center space-x-1.5 flex-wrap">
-                  <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold border shrink-0 ${
+                  <span className={`px-1.5 py-0.5 rounded text-xs font-bold border shrink-0 ${
                     isLight
                       ? 'bg-sky-50 text-sky-800 border-sky-300'
                       : 'bg-sky-500/15 text-sky-400 border-sky-500/30'
                   }`}>
                     82% Reuse
                   </span>
-                  <p className="text-[11px] text-[var(--skanda-text-muted)] truncate">
+                  <p className="text-xs text-[var(--skanda-text-muted)] truncate">
                     240+ hrs saved via crosswalk
                   </p>
                 </div>
@@ -864,11 +864,11 @@ export const DraggableMetricWidget: React.FC<DraggableMetricWidgetProps> = ({
               <div className={`p-2 rounded-lg border text-xs space-y-1 ${
                 isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/40 border-slate-800'
               }`}>
-                <div className="flex justify-between text-[11px]">
+                <div className="flex justify-between text-xs">
                   <span>ISO 27001 ↔ MAS TRM:</span>
                   <span className="font-bold text-sky-600">78% Overlap</span>
                 </div>
-                <div className="flex justify-between text-[11px]">
+                <div className="flex justify-between text-xs">
                   <span>ISO 27001 ↔ SOC 2:</span>
                   <span className="font-bold text-indigo-600">85% Overlap</span>
                 </div>
@@ -899,7 +899,7 @@ export const DraggableMetricWidget: React.FC<DraggableMetricWidgetProps> = ({
                         title="30-Day Regulatory Breaches: 0 breaches across all jurisdictions"
                       />
                       <span
-                        className={`inline-flex items-center space-x-0.5 px-1.5 py-0.5 rounded font-mono text-[10px] font-bold border leading-none shrink-0 ${
+                        className={`inline-flex items-center space-x-0.5 px-1.5 py-0.5 rounded font-mono text-xs font-bold border leading-none shrink-0 ${
                           isLight
                             ? 'bg-emerald-50 text-emerald-800 border-emerald-300 shadow-2xs'
                             : 'bg-emerald-950/70 text-emerald-300 border-emerald-500/40'
@@ -913,14 +913,14 @@ export const DraggableMetricWidget: React.FC<DraggableMetricWidgetProps> = ({
                   )}
                 </div>
                 <div className="flex items-center space-x-1.5 flex-wrap">
-                  <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold border shrink-0 ${
+                  <span className={`px-1.5 py-0.5 rounded text-xs font-bold border shrink-0 ${
                     isLight
                       ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
                       : 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
                   }`}>
                     Active
                   </span>
-                  <p className="text-[11px] text-[var(--skanda-text-muted)] truncate">
+                  <p className="text-xs text-[var(--skanda-text-muted)] truncate">
                     MAS TRM • EU AI Act • DPDP
                   </p>
                 </div>
@@ -943,11 +943,11 @@ export const DraggableMetricWidget: React.FC<DraggableMetricWidgetProps> = ({
               <div className={`p-2 rounded-lg border text-xs space-y-1 ${
                 isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/40 border-slate-800'
               }`}>
-                <div className="flex justify-between text-[11px]">
+                <div className="flex justify-between text-xs">
                   <span>Mandatory Circulars:</span>
                   <span className="font-bold text-amber-600">MAS Cloud Resilience</span>
                 </div>
-                <div className="flex justify-between text-[11px]">
+                <div className="flex justify-between text-xs">
                   <span>Conformity Status:</span>
                   <span className="font-bold text-emerald-600">Compliant</span>
                 </div>
@@ -1044,21 +1044,21 @@ export const DraggableMetricWidget: React.FC<DraggableMetricWidgetProps> = ({
 
             {/* Ranking Badge */}
             <span
-              className={`inline-flex items-center space-x-1 px-1.5 py-0.5 rounded text-[10px] border shrink-0 ${priorityBadge.bg}`}
+              className={`inline-flex items-center space-x-1 px-1.5 py-0.5 rounded text-xs border shrink-0 ${priorityBadge.bg}`}
             >
               {PriorityIcon && <PriorityIcon className={`w-2.5 h-2.5 ${priorityBadge.iconColor}`} />}
               <span>{priorityBadge.label}</span>
             </span>
 
             {/* Widget Short Label */}
-            <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-tight text-[var(--skanda-text-secondary)] truncate" title={widget.title}>
+            <span className="text-xs sm:text-xs font-bold uppercase tracking-tight text-[var(--skanda-text-secondary)] truncate" title={widget.title}>
               {widget.shortLabel}
             </span>
 
             {/* Critical Alert Beacon Badge */}
             {shouldPulseAlert && (
               <span
-                className={`inline-flex items-center space-x-1 px-1.5 py-0.5 rounded text-[9.5px] font-mono font-bold border shrink-0 transition-colors ml-auto ${
+                className={`inline-flex items-center space-x-1 px-1.5 py-0.5 rounded text-xs font-mono font-bold border shrink-0 transition-colors ml-auto ${
                   isLight
                     ? 'bg-rose-100 text-rose-900 border-rose-300 shadow-2xs'
                     : 'bg-rose-950/90 text-rose-300 border-rose-500/60 shadow-xs'
@@ -1119,7 +1119,7 @@ export const DraggableMetricWidget: React.FC<DraggableMetricWidgetProps> = ({
                 e.stopPropagation();
                 cycleSize();
               }}
-              className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold transition flex items-center space-x-1 border cursor-pointer ${
+              className={`px-1.5 py-0.5 rounded text-xs font-mono font-semibold transition flex items-center space-x-1 border cursor-pointer ${
                 widget.size === 'expanded'
                   ? isLight
                     ? 'bg-indigo-50 text-indigo-800 border-indigo-200'

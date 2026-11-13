@@ -130,7 +130,7 @@ export const DocumentAcknowledgmentModal: React.FC<DocumentAcknowledgmentModalPr
               </div>
               <div className="py-1">
                 <span className="text-slate-500 font-medium block mb-1">Cryptographic Integrity Hash (SHA-256)</span>
-                <div className="p-2 rounded bg-white border border-slate-200 font-mono text-[11px] text-slate-800 break-all select-all">
+                <div className="p-2 rounded bg-white border border-slate-200 font-mono text-xs text-slate-800 break-all select-all">
                   {submittedAck.verificationHash}
                 </div>
               </div>
@@ -161,12 +161,12 @@ export const DocumentAcknowledgmentModal: React.FC<DocumentAcknowledgmentModalPr
                 <span className="font-mono text-xs font-bold text-blue-600 px-2 py-0.5 rounded bg-blue-50 border border-blue-200">
                   {document.docCode}
                 </span>
-                <span className="text-[11px] font-semibold text-slate-600 px-2 py-0.5 rounded bg-white border border-slate-200">
+                <span className="text-xs font-semibold text-slate-600 px-2 py-0.5 rounded bg-white border border-slate-200">
                   Version: v{document.version}
                 </span>
               </div>
               <h3 className="text-xs font-bold text-slate-900">{document.title}</h3>
-              <p className="text-[11px] text-slate-500 mt-1">
+              <p className="text-xs text-slate-500 mt-1">
                 Classification: <span className="font-medium text-slate-700">{document.classification}</span> • Category: <span className="font-medium text-slate-700">{document.category}</span>
               </p>
             </div>
@@ -174,14 +174,14 @@ export const DocumentAcknowledgmentModal: React.FC<DocumentAcknowledgmentModalPr
             {/* Signatory Identity Information */}
             <div className="grid grid-cols-2 gap-3 text-xs">
               <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
-                <span className="text-[11px] text-slate-500 block mb-0.5">Acknowledging User</span>
+                <span className="text-xs text-slate-500 block mb-0.5">Acknowledging User</span>
                 <div className="font-semibold text-slate-900">{currentUser.name}</div>
-                <div className="text-[11px] text-slate-500">{currentUser.email}</div>
+                <div className="text-xs text-slate-500">{currentUser.email}</div>
               </div>
               <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
-                <span className="text-[11px] text-slate-500 block mb-0.5">Role & Organization</span>
+                <span className="text-xs text-slate-500 block mb-0.5">Role & Organization</span>
                 <div className="font-semibold text-slate-900">{currentRole.replace('_', ' ')}</div>
-                <div className="text-[11px] text-slate-500">{currentTenant?.name}</div>
+                <div className="text-xs text-slate-500">{currentTenant?.name}</div>
               </div>
             </div>
 
@@ -189,7 +189,7 @@ export const DocumentAcknowledgmentModal: React.FC<DocumentAcknowledgmentModalPr
             <div className="p-3.5 rounded-lg bg-blue-50/70 border border-blue-200 text-xs space-y-2">
               <div className="flex items-start space-x-2.5">
                 <Shield className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
-                <p className="text-slate-700 leading-relaxed text-[11px]">
+                <p className="text-slate-700 leading-relaxed text-xs">
                   By digitally signing below, I certify that I have thoroughly read, understood, and agreed to abide by all the policies, standards, and security controls defined in <strong>{document.title} (v{document.version})</strong>. I understand that adherence is an active condition of employment and ISO 27001 regulatory compliance.
                 </p>
               </div>
@@ -238,7 +238,7 @@ export const DocumentAcknowledgmentModal: React.FC<DocumentAcknowledgmentModalPr
 
             {/* Footer Buttons */}
             <div className="flex items-center justify-between pt-3 border-t border-slate-100">
-              <div className="flex items-center text-[11px] text-slate-500 space-x-1.5">
+              <div className="flex items-center text-xs text-slate-500 space-x-1.5">
                 <Lock className="w-3.5 h-3.5 text-slate-400" />
                 <span>SHA-256 Cryptographic Audit Proof</span>
               </div>

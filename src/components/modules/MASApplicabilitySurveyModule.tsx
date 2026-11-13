@@ -300,7 +300,7 @@ export const MASApplicabilitySurveyModule: React.FC = () => {
                     <div className="flex items-start justify-between gap-3">
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
-                          <span className="px-2 py-0.5 rounded bg-rose-950 text-rose-300 font-mono text-[10px] font-bold border border-rose-800/60">
+                          <span className="px-2 py-0.5 rounded bg-rose-950 text-rose-300 font-mono text-xs font-bold border border-rose-800/60">
                             {sys.id}
                           </span>
                           <h3 className="text-sm font-bold text-white">
@@ -324,45 +324,45 @@ export const MASApplicabilitySurveyModule: React.FC = () => {
                     {/* SLA Status Metrics */}
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-900 text-xs">
                       <div className="bg-slate-900 p-2 rounded border border-slate-800/80">
-                        <span className="text-[10px] text-slate-400 block">RTO Target</span>
+                        <span className="text-xs text-slate-400 block">RTO Target</span>
                         <div className="flex items-center gap-1 mt-0.5">
                           <span className={`font-mono font-bold ${isRtoCompliant ? 'text-emerald-400' : 'text-rose-400'}`}>
                             {sys.rtoTargetHours} Hours
                           </span>
                           {isRtoCompliant && <CheckCircle2 className="w-3 h-3 text-emerald-400" />}
                         </div>
-                        <span className="text-[9px] text-slate-500">MAS Limit: &le; 4.0h</span>
+                        <span className="text-xs text-slate-500">MAS Limit: &le; 4.0h</span>
                       </div>
 
                       <div className="bg-slate-900 p-2 rounded border border-slate-800/80">
-                        <span className="text-[10px] text-slate-400 block">RPO Target</span>
+                        <span className="text-xs text-slate-400 block">RPO Target</span>
                         <div className="flex items-center gap-1 mt-0.5">
                           <span className={`font-mono font-bold ${isRpoCompliant ? 'text-emerald-400' : 'text-rose-400'}`}>
                             {sys.rpoTargetHours} Hours
                           </span>
                           {isRpoCompliant && <CheckCircle2 className="w-3 h-3 text-emerald-400" />}
                         </div>
-                        <span className="text-[9px] text-slate-500">MAS Limit: &le; 1.0h</span>
+                        <span className="text-xs text-slate-500">MAS Limit: &le; 1.0h</span>
                       </div>
 
                       <div className="bg-slate-900 p-2 rounded border border-slate-800/80">
-                        <span className="text-[10px] text-slate-400 block">Max Annual Downtime</span>
+                        <span className="text-xs text-slate-400 block">Max Annual Downtime</span>
                         <div className="flex items-center gap-1 mt-0.5">
                           <span className={`font-mono font-bold ${isDowntimeCompliant ? 'text-emerald-400' : 'text-rose-400'}`}>
                             {sys.maxAnnualDowntimeHours} Hours/Yr
                           </span>
                           {isDowntimeCompliant && <CheckCircle2 className="w-3 h-3 text-emerald-400" />}
                         </div>
-                        <span className="text-[9px] text-slate-500">MAS Limit: &le; 4.0h/yr</span>
+                        <span className="text-xs text-slate-500">MAS Limit: &le; 4.0h/yr</span>
                       </div>
 
                       <div className="bg-slate-900 p-2 rounded border border-slate-800/80">
-                        <span className="text-[10px] text-slate-400 block">Incident SLA</span>
+                        <span className="text-xs text-slate-400 block">Incident SLA</span>
                         <div className="flex items-center gap-1 mt-0.5 text-amber-400 font-mono font-bold">
                           <Clock className="w-3 h-3 text-amber-400" />
                           <span>60 Mins</span>
                         </div>
-                        <span className="text-[9px] text-slate-500">MAS 1-Hour SLA</span>
+                        <span className="text-xs text-slate-500">MAS 1-Hour SLA</span>
                       </div>
                     </div>
                   </div>
