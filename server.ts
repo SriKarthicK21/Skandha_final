@@ -65,6 +65,12 @@ import { productionReadinessService } from './server/services/ProductionReadines
 import { postgresConnectionManager } from './server/services/PostgresConnectionManager';
 import { sqliteConnectionManager } from './server/services/SqliteConnectionManager.js';
 import { authenticateTenant } from './server/middleware/authMiddleware.js';
+import { authenticateAiTenant } from './server/middleware/aiAccess.js';
+import {
+  buildTenantScopedAiCacheKey,
+  getCachedAiResponse,
+  setCachedAiResponse
+} from './server/lib/aiResponseCache.js';
 import { authRouter } from './server/authRoutes.js';
 import { trustCenterRouter } from './server/trustCenterRoutes.js';
 import { crossFrameworkRouter } from './server/crossFrameworkComplianceRoutes.js';
@@ -484,40 +490,9 @@ function getGeminiClient(): GoogleGenAI | null {
 // --------------------------------------------------------------------------
 // Resilient Gemini AI Execution Engine with Smart Caching & Quota Defense
 // --------------------------------------------------------------------------
-interface GeminiCacheItem {
-  data: {
-    text: string;
-    candidates?: any[];
-    modelUsed: string;
-  };
-  expiresAt: number;
-}
-const geminiResponseCache = new Map<string, GeminiCacheItem>();
-
-function getCachedGemini(cacheKey: string): { text: string; candidates?: any[]; modelUsed: string } | null {
-  const item = geminiResponseCache.get(cacheKey);
-  if (!item) return null;
-  if (Date.now() > item.expiresAt) {
-    geminiResponseCache.delete(cacheKey);
-    return null;
-  }
-  return item.data;
-}
-
-function setCachedGemini(
-  cacheKey: string,
-  data: { text: string; candidates?: any[]; modelUsed: string },
-  ttlMs: number = 30 * 60 * 1000
-): void {
-  if (geminiResponseCache.size > 300) {
-    const now = Date.now();
-    for (const [k, v] of geminiResponseCache.entries()) {
-      if (now > v.expiresAt) geminiResponseCache.delete(k);
-    }
-  }
-  geminiResponseCache.set(cacheKey, { data, expiresAt: Date.now() + ttlMs });
-}
-
+// Gate 3b-1: the response cache moved to server/lib/aiResponseCache.ts and is now
+// keyed by SHA-256 of (tenantId, model, feature, normalised request). A key with no
+// tenant scope is never written and is always a miss.
 interface GeminiCallConfig {
   featureName: string;
   model?: string;
@@ -525,6 +500,8 @@ interface GeminiCallConfig {
   config?: any;
   cacheKey?: string;
   cacheTtlMs?: number;
+  /** Gate 3b-1: verified token tenant. No tenant => the cache is bypassed entirely. */
+  tenantId?: string;
 }
 
 interface GeminiCallResult {
@@ -541,12 +518,23 @@ async function executeGeminiWithFallback(params: GeminiCallConfig): Promise<Gemi
     contents,
     config,
     cacheKey,
-    cacheTtlMs = 30 * 60 * 1000
+    cacheTtlMs = 30 * 60 * 1000,
+    tenantId
   } = params;
 
+  // Gate 3b-1: the cache key is tenant-scoped. Without a verified tenant there is
+  // no cache read and no cache write at all.
+  const scopedCacheKey = buildTenantScopedAiCacheKey(tenantId, {
+    model,
+    featureName,
+    legacyKey: cacheKey ?? null,
+    contents,
+    config: config ?? null
+  });
+
   // 1. Check in-memory cache to conserve quota and prevent 429 errors
-  if (cacheKey) {
-    const cached = getCachedGemini(cacheKey);
+  if (scopedCacheKey) {
+    const cached = getCachedAiResponse(scopedCacheKey);
     if (cached) {
       return { ...cached, isCached: true };
     }
@@ -605,8 +593,8 @@ async function executeGeminiWithFallback(params: GeminiCallConfig): Promise<Gemi
           modelUsed: attempt.modelName
         };
 
-        if (cacheKey) {
-          setCachedGemini(cacheKey, result, cacheTtlMs);
+        if (scopedCacheKey) {
+          setCachedAiResponse(scopedCacheKey, result, cacheTtlMs);
         }
 
         return result;
@@ -652,7 +640,7 @@ async function ensureDataDir() {
       await fsPromises.mkdir(DATA_DIR, { recursive: true });
     }
   } catch (err) {
-    console.warn('Failed to ensure data dir:', err);
+    console.warn('Failed to ensure data dir:', { errorType: err?.name, status: err?.status ?? err?.code });
   }
 }
 
@@ -704,7 +692,7 @@ app.post('/api/persistence/save', async (req, res) => {
       storageEngine: 'Encrypted-at-Rest Local Disk & Memory Cache'
     });
   } catch (err: any) {
-    console.error('Persistence save error:', err);
+    console.error('Persistence save error:', { errorType: err?.name, status: err?.status ?? err?.code });
     return res.status(500).json({ error: err.message || 'Failed to persist GRC snapshot' });
   }
 });
@@ -723,7 +711,7 @@ app.get('/api/persistence/load', async (req, res) => {
       state: parsed.state
     });
   } catch (err: any) {
-    console.error('Persistence load error:', err);
+    console.error('Persistence load error:', { errorType: err?.name, status: err?.status ?? err?.code });
     return res.status(500).json({ error: err.message || 'Failed to read GRC database' });
   }
 });
@@ -992,7 +980,7 @@ const REGISTERED_AI_SYSTEMS = [
   }
 ];
 
-app.get('/api/ai/iso42001-telemetry', (req, res) => {
+app.get('/api/ai/iso42001-telemetry', ...authenticateAiTenant, (req, res) => {
   return res.json({
     timestamp: new Date().toISOString(),
     registeredSystems: REGISTERED_AI_SYSTEMS,
@@ -1016,7 +1004,7 @@ app.get('/api/ai/iso42001-telemetry', (req, res) => {
   });
 });
 
-app.post('/api/ai/iso42001-redteam', (req, res) => {
+app.post('/api/ai/iso42001-redteam', ...authenticateAiTenant, (req, res) => {
   const { attackVector = 'PROMPT_INJECTION', systemId = 'ai-sys-1' } = req.body;
   const now = new Date().toISOString();
 
@@ -1395,7 +1383,7 @@ app.post('/api/scan/domain', async (req, res) => {
 
     return res.json(scanResults);
   } catch (err: any) {
-    console.error('Scan error:', err);
+    console.error('Scan error:', { errorType: err?.name, status: err?.status ?? err?.code });
     return res.status(500).json({ error: err.message || 'Internal Scanner Error' });
   }
 });
@@ -1487,7 +1475,7 @@ app.post('/api/integrations/github', async (req, res) => {
 
     return res.json(githubAudit);
   } catch (err: any) {
-    console.error('GitHub integration error:', err);
+    console.error('GitHub integration error:', { errorType: err?.name, status: err?.status ?? err?.code });
     return res.status(500).json({ error: err.message || 'Failed to connect to GitHub' });
   }
 });
@@ -2202,6 +2190,7 @@ Return strictly JSON matching this structure:
     const cacheKey = `heartbeat-rca-${controlCode}-${providerName}`;
     const geminiResult = await executeGeminiWithFallback({
       featureName: 'Continuous Compliance Heartbeat RCA',
+      tenantId: req.tenantContext?.tenantId,
       model: 'gemini-3.8-flash',
       contents: prompt,
       config: {
@@ -2232,7 +2221,7 @@ Return strictly JSON matching this structure:
       rca: parsed
     });
   } catch (err: any) {
-    console.warn('Heartbeat RCA fallback engaged:', err?.message || err);
+    console.warn('Heartbeat RCA fallback engaged:', { errorType: err?.name, status: err?.status ?? err?.code });
     return res.status(500).json({ error: err.message });
   }
 });
@@ -2352,6 +2341,7 @@ Return strictly JSON matching this structure:
     const cacheKey = `ai-correlation-${events.length}-${events[0]?.id || 'empty'}`;
     const geminiResult = await executeGeminiWithFallback({
       featureName: 'Telemetry AI Correlation',
+      tenantId: req.tenantContext?.tenantId,
       model: 'gemini-3.8-flash',
       contents: prompt,
       config: {
@@ -2384,7 +2374,7 @@ Return strictly JSON matching this structure:
       correlation: parsed
     });
   } catch (err: any) {
-    console.warn('AI correlation fallback engaged:', err?.message || err);
+    console.warn('AI correlation fallback engaged:', { errorType: err?.name, status: err?.status ?? err?.code });
     return res.json({
       success: true,
       isAI: false,
@@ -2419,7 +2409,7 @@ app.get('/api/telemetry/live', (req, res) => {
 // --------------------------------------------------------------------------
 // 5. Server-Side Gemini AI GRC Audit Analysis
 // --------------------------------------------------------------------------
-app.post('/api/ai/audit-evidence', async (req, res) => {
+app.post('/api/ai/audit-evidence', ...authenticateAiTenant, async (req, res) => {
   const { documentText, standard = 'ISO 27001:2022', department, controlRef } = req.body || {};
   if (!documentText) {
     return res.status(400).json({ error: 'documentText is required for AI audit analysis' });
@@ -2470,6 +2460,7 @@ Provide a structured, professional auditor evaluation in JSON format with these 
     const cacheKey = `audit-rec-${standard}-${controlRef || 'general'}-${crypto.createHash('md5').update((documentText || '').slice(0, 300)).digest('hex')}`;
     const geminiResult = await executeGeminiWithFallback({
       featureName: 'Audit AI Recommendations',
+      tenantId: req.tenantContext?.tenantId,
       model: 'gemini-3.8-flash',
       contents: prompt,
       config: {
@@ -2508,7 +2499,7 @@ Provide a structured, professional auditor evaluation in JSON format with these 
       return res.json(fallbackAudit);
     }
   } catch (err: any) {
-    console.warn('Gemini Audit API fallback engaged:', err?.message || err);
+    console.warn('Gemini Audit API fallback engaged:', { errorType: err?.name, status: err?.status ?? err?.code });
     return res.json({
       model: 'Local Heuristic Compliance Engine (Fallback)',
       complianceRating: 'Adequate with Recommendations',
@@ -2706,7 +2697,7 @@ function generateHeuristicExecutiveSummary(params: {
   };
 }
 
-app.post('/api/ai/reports-analytics-summary', async (req, res) => {
+app.post('/api/ai/reports-analytics-summary', ...authenticateAiTenant, async (req, res) => {
   const {
     tenant,
     metrics,
@@ -2793,6 +2784,7 @@ Produce 3-5 high-impact Key Risk Areas, 4-5 Strategic Recommendations, and a dee
     if (ai) {
       const geminiResult = await executeGeminiWithFallback({
         featureName: 'Reports & Analytics Executive Summary',
+        tenantId: req.tenantContext?.tenantId,
         model: 'gemini-3.8-flash',
         contents: prompt,
         config: {
@@ -2808,7 +2800,7 @@ Produce 3-5 high-impact Key Risk Areas, 4-5 Strategic Recommendations, and a dee
           result.modelUsed = geminiResult.modelUsed;
           result.isCached = geminiResult.isCached;
         } catch (parseErr) {
-          console.warn('Failed to parse Gemini response as JSON, using heuristic engine:', parseErr);
+          console.warn('Failed to parse Gemini response as JSON, using heuristic engine:', { errorType: parseErr?.name, status: parseErr?.status ?? parseErr?.code });
         }
       }
     }
@@ -2831,7 +2823,7 @@ Produce 3-5 high-impact Key Risk Areas, 4-5 Strategic Recommendations, and a dee
     result.generatedAt = new Date().toISOString();
     return res.json(result);
   } catch (error: any) {
-    console.warn('Executive summary generation fallback triggered:', error?.message || error);
+    console.warn('Executive summary generation fallback triggered:', { errorType: error?.name, status: error?.status ?? error?.code });
     const fallback = generateHeuristicExecutiveSummary({
       tenantName: req.body?.tenant?.name || 'Enterprise Tenant',
       industry: req.body?.tenant?.industry || 'FinTech / SaaS',
@@ -3100,7 +3092,7 @@ function generateHeuristicPredictiveMaturity(
   };
 }
 
-app.post('/api/ai/predictive-maturity', async (req, res) => {
+app.post('/api/ai/predictive-maturity', ...authenticateAiTenant, async (req, res) => {
   try {
     const {
       historicalSnapshots = [],
@@ -3204,6 +3196,7 @@ Return strict JSON with this exact structure:
     if (ai) {
       const geminiResult = await executeGeminiWithFallback({
         featureName: 'Compliance Predictive Maturity 3M Projection',
+        tenantId: req.tenantContext?.tenantId,
         model: 'gemini-3.8-flash',
         contents: prompt,
         config: {
@@ -3221,7 +3214,7 @@ Return strict JSON with this exact structure:
             result.aiAnalysis.isCached = geminiResult.isCached;
           }
         } catch (parseErr) {
-          console.warn('Failed to parse Gemini predictive maturity response as JSON, using heuristic engine:', parseErr);
+          console.warn('Failed to parse Gemini predictive maturity response as JSON, using heuristic engine:', { errorType: parseErr?.name, status: parseErr?.status ?? parseErr?.code });
         }
       }
     }
@@ -3233,7 +3226,7 @@ Return strict JSON with this exact structure:
     (result as any).generatedAt = new Date().toISOString();
     return res.json(result);
   } catch (error: any) {
-    console.warn('Predictive maturity projection fallback triggered:', error?.message || error);
+    console.warn('Predictive maturity projection fallback triggered:', { errorType: error?.name, status: error?.status ?? error?.code });
     const fallback: any = generateHeuristicPredictiveMaturity(
       req.body?.historicalSnapshots || [],
       req.body?.tenantName || 'Enterprise Tenant',
@@ -3527,7 +3520,7 @@ function performHeuristicDpdpAutoTag(evidence: {
   };
 }
 
-app.post('/api/ai/dpdp-auto-tag', async (req, res) => {
+app.post('/api/ai/dpdp-auto-tag', ...authenticateAiTenant, async (req, res) => {
   try {
     const {
       title,
@@ -3635,6 +3628,7 @@ Return strictly JSON matching this structure:
     const cacheKey = `dpdp-tag-${crypto.createHash('md5').update(`${title}-${fileName}-${controlCode}`).digest('hex')}`;
     const geminiResult = await executeGeminiWithFallback({
       featureName: 'DPDP Auto-Tagging',
+      tenantId: req.tenantContext?.tenantId,
       model: 'gemini-3.8-flash',
       contents: prompt,
       config: {
@@ -3670,7 +3664,7 @@ Return strictly JSON matching this structure:
       ...fallback
     });
   } catch (err: any) {
-    console.warn('Gemini DPDP Auto-Tagging notice:', err?.message || err);
+    console.warn('Gemini DPDP Auto-Tagging notice:', { errorType: err?.name, status: err?.status ?? err?.code });
     // Graceful fallback to heuristic engine if Gemini call fails
     const fallback = performHeuristicDpdpAutoTag({
       title: req.body?.title || '',
@@ -3688,7 +3682,7 @@ Return strictly JSON matching this structure:
 });
 
 // Batch DPDP Auto-Tagging Endpoint
-app.post('/api/ai/dpdp-auto-tag-batch', async (req, res) => {
+app.post('/api/ai/dpdp-auto-tag-batch', ...authenticateAiTenant, async (req, res) => {
   try {
     const { items = [] } = req.body;
     if (!Array.isArray(items) || items.length === 0) {
@@ -3718,7 +3712,7 @@ app.post('/api/ai/dpdp-auto-tag-batch', async (req, res) => {
       results
     });
   } catch (err: any) {
-    console.error('Batch DPDP scan error:', err);
+    console.error('Batch DPDP scan error:', { errorType: err?.name, status: err?.status ?? err?.code });
     return res.status(500).json({ error: err.message || 'Batch DPDP scan failed' });
   }
 });
@@ -4436,7 +4430,7 @@ function performHeuristicIsoAutoTag(evidence: {
 }
 
 // Single Evidence ISO Auto-Tagging Endpoint
-app.post('/api/ai/iso-auto-tag', async (req, res) => {
+app.post('/api/ai/iso-auto-tag', ...authenticateAiTenant, async (req, res) => {
   try {
     const {
       title,
@@ -4538,6 +4532,7 @@ Return strictly JSON matching this structure:
     const cacheKey = `iso-tag-${crypto.createHash('md5').update(`${title}-${fileName}-${controlCode}`).digest('hex')}`;
     const geminiResult = await executeGeminiWithFallback({
       featureName: 'ISO Auto-Tagging',
+      tenantId: req.tenantContext?.tenantId,
       model: 'gemini-3.8-flash',
       contents: prompt,
       config: {
@@ -4575,7 +4570,7 @@ Return strictly JSON matching this structure:
       ...fallback
     });
   } catch (err: any) {
-    console.warn('Gemini ISO Auto-Tagging notice:', err?.message || err);
+    console.warn('Gemini ISO Auto-Tagging notice:', { errorType: err?.name, status: err?.status ?? err?.code });
     const fallback = performHeuristicIsoAutoTag({
       title: req.body?.title || '',
       fileName: req.body?.fileName || '',
@@ -4592,7 +4587,7 @@ Return strictly JSON matching this structure:
 });
 
 // Batch ISO Auto-Tagging Endpoint
-app.post('/api/ai/iso-auto-tag-batch', async (req, res) => {
+app.post('/api/ai/iso-auto-tag-batch', ...authenticateAiTenant, async (req, res) => {
   try {
     const { items = [] } = req.body;
     if (!Array.isArray(items) || items.length === 0) {
@@ -4622,7 +4617,7 @@ app.post('/api/ai/iso-auto-tag-batch', async (req, res) => {
       results
     });
   } catch (err: any) {
-    console.error('Batch ISO scan error:', err);
+    console.error('Batch ISO scan error:', { errorType: err?.name, status: err?.status ?? err?.code });
     return res.status(500).json({ error: err.message || 'Batch ISO scan failed' });
   }
 });
@@ -4630,7 +4625,7 @@ app.post('/api/ai/iso-auto-tag-batch', async (req, res) => {
 // --------------------------------------------------------------------------
 // 5b. Server-Side Gemini AI GRC Copilot Conversational Engine
 // --------------------------------------------------------------------------
-app.post('/api/ai/copilot-chat', async (req, res) => {
+app.post('/api/ai/copilot-chat', ...authenticateAiTenant, async (req, res) => {
   try {
     const {
       query,
@@ -4678,6 +4673,7 @@ Output JSON format:
     const cacheKey = `copilot-chat-${crypto.createHash('md5').update(`${query}-${currentFramework}-${activeModule}`).digest('hex')}`;
     const geminiResult = await executeGeminiWithFallback({
       featureName: 'GRC Copilot Chat',
+      tenantId: req.tenantContext?.tenantId,
       model: 'gemini-3.8-flash',
       contents: prompt,
       config: {
@@ -4708,7 +4704,7 @@ Output JSON format:
 
     return res.json({ useFallback: true });
   } catch (err: any) {
-    console.warn('Gemini Copilot chat notice:', err?.message || err);
+    console.warn('Gemini Copilot chat notice:', { errorType: err?.name, status: err?.status ?? err?.code });
     return res.json({ useFallback: true, error: err?.message || 'Quota rate limit or demand spike handled' });
   }
 });
@@ -4716,7 +4712,7 @@ Output JSON format:
 // --------------------------------------------------------------------------
 // 5c. Server-Side Gemini AI Regulatory Intelligence (Google Search Grounded)
 // --------------------------------------------------------------------------
-app.post('/api/ai/regulatory-intelligence', async (req, res) => {
+app.post('/api/ai/regulatory-intelligence', ...authenticateAiTenant, async (req, res) => {
   const {
     topic = 'all',
     customQuery = '',
@@ -4915,6 +4911,7 @@ IMPORTANT: Return ONLY the JSON object. Do not include markdown code block backt
     const cacheKey = `reg-intel-${topic}-${(customQuery || '').trim().toLowerCase()}-${institutionType}`;
     const geminiResult = await executeGeminiWithFallback({
       featureName: 'MAS Regulatory Intelligence',
+      tenantId: req.tenantContext?.tenantId,
       model: 'gemini-3.8-flash',
       contents: prompt,
       config: {
@@ -4963,7 +4960,7 @@ IMPORTANT: Return ONLY the JSON object. Do not include markdown code block backt
     try {
       parsedData = JSON.parse(responseText);
     } catch (parseErr) {
-      console.warn('Could not parse Gemini JSON response directly, falling back to structured representation:', parseErr);
+      console.warn('Could not parse Gemini JSON response directly, falling back to structured representation:', { errorType: parseErr?.name, status: parseErr?.status ?? parseErr?.code });
       parsedData = {
         executiveSummary: responseText.slice(0, 350) + '...',
         searchQueryUsed: queryTopic,
@@ -4992,7 +4989,7 @@ IMPORTANT: Return ONLY the JSON object. Do not include markdown code block backt
       data: parsedData
     });
   } catch (err: any) {
-    console.warn('Gemini search grounding regulatory intelligence fallback notice:', err?.message || err);
+    console.warn('Gemini search grounding regulatory intelligence fallback notice:', { errorType: err?.name, status: err?.status ?? err?.code });
     return res.json({
       success: true,
       isLiveGrounded: false,
@@ -5017,7 +5014,7 @@ IMPORTANT: Return ONLY the JSON object. Do not include markdown code block backt
 // --------------------------------------------------------------------------
 // 5c-2. Global Regulatory News & Intelligence (Google Search Grounded)
 // --------------------------------------------------------------------------
-app.post('/api/ai/global-regulatory-news', async (req, res) => {
+app.post('/api/ai/global-regulatory-news', ...authenticateAiTenant, async (req, res) => {
   const {
     region = 'ALL',
     category = 'ALL',
@@ -5301,6 +5298,7 @@ IMPORTANT: Return ONLY the raw JSON object. Do not include markdown backticks or
     const cacheKey = `global-reg-news-${region}-${category}-${framework}-${(customQuery || '').trim().toLowerCase()}`;
     const geminiResult = await executeGeminiWithFallback({
       featureName: 'Global Regulatory News',
+      tenantId: req.tenantContext?.tenantId,
       model: 'gemini-3.8-flash',
       contents: prompt,
       config: {
@@ -5351,7 +5349,7 @@ IMPORTANT: Return ONLY the raw JSON object. Do not include markdown backticks or
     try {
       parsedData = JSON.parse(responseText);
     } catch (parseErr) {
-      console.warn('Could not parse Gemini JSON response for global regulatory news, using structured fallback wrapper:', parseErr);
+      console.warn('Could not parse Gemini JSON response for global regulatory news, using structured fallback wrapper:', { errorType: parseErr?.name, status: parseErr?.status ?? parseErr?.code });
       parsedData = {
         executiveBriefing: responseText.slice(0, 350) + '...',
         macroClimate: fallbackMacroClimate,
@@ -5380,7 +5378,7 @@ IMPORTANT: Return ONLY the raw JSON object. Do not include markdown backticks or
       data: parsedData
     });
   } catch (err: any) {
-    console.warn('Gemini search grounding global regulatory news fallback notice:', err?.message || err);
+    console.warn('Gemini search grounding global regulatory news fallback notice:', { errorType: err?.name, status: err?.status ?? err?.code });
     return res.json({
       success: true,
       isLiveGrounded: false,
@@ -5407,7 +5405,7 @@ IMPORTANT: Return ONLY the raw JSON object. Do not include markdown backticks or
 // --------------------------------------------------------------------------
 // 5d. AI-Recommended Policy Templates for MAS TRM Domains (Quick Fix Remediation)
 // --------------------------------------------------------------------------
-app.post('/api/ai/mas-policy-template', async (req, res) => {
+app.post('/api/ai/mas-policy-template', ...authenticateAiTenant, async (req, res) => {
   const {
     domainNumber = '10.0',
     domainName = 'Access Control & Identity Governance',
@@ -5943,6 +5941,7 @@ IMPORTANT: Return ONLY the JSON object. Do not include markdown code block backt
     const cacheKey = `mas-template-${domainNumber}-${requirementCode}-${institutionType}`;
     const geminiResult = await executeGeminiWithFallback({
       featureName: 'MAS Policy Template Generator',
+      tenantId: req.tenantContext?.tenantId,
       model: 'gemini-3.8-flash',
       contents: prompt,
       cacheKey,
@@ -5967,7 +5966,7 @@ IMPORTANT: Return ONLY the JSON object. Do not include markdown code block backt
     try {
       parsedTemplate = JSON.parse(responseText);
     } catch (parseErr) {
-      console.warn('Could not parse Gemini JSON response, falling back to matched template:', parseErr);
+      console.warn('Could not parse Gemini JSON response, falling back to matched template:', { errorType: parseErr?.name, status: parseErr?.status ?? parseErr?.code });
       parsedTemplate = matchedTemplate;
     }
 
@@ -5989,7 +5988,7 @@ IMPORTANT: Return ONLY the JSON object. Do not include markdown code block backt
       template: parsedTemplate
     });
   } catch (err: any) {
-    console.warn('Gemini MAS policy template generation fallback engaged:', err?.message || err);
+    console.warn('Gemini MAS policy template generation fallback engaged:', { errorType: err?.name, status: err?.status ?? err?.code });
     return res.json({
       success: true,
       isAI: false,
@@ -6004,7 +6003,7 @@ IMPORTANT: Return ONLY the JSON object. Do not include markdown code block backt
 // --------------------------------------------------------------------------
 // 5e. AI Multi-Lingual ISO & MAS Policy Clause Translation Service
 // --------------------------------------------------------------------------
-app.post('/api/ai/translate-policy', async (req, res) => {
+app.post('/api/ai/translate-policy', ...authenticateAiTenant, async (req, res) => {
   const { text = '', clauses = [], targetLang = 'es', sourceLang = 'en' } = req.body;
 
   if (!text && (!clauses || clauses.length === 0)) {
@@ -6051,6 +6050,7 @@ IMPORTANT: Return ONLY the translated text without extra conversational filler.`
     const cacheKey = `trans-${targetLang}-${crypto.createHash('md5').update(text || '').digest('hex')}`;
     const geminiResult = await executeGeminiWithFallback({
       featureName: 'Policy Translation',
+      tenantId: req.tenantContext?.tenantId,
       model: 'gemini-3.8-flash',
       contents: prompt,
       cacheKey,
@@ -6075,7 +6075,7 @@ IMPORTANT: Return ONLY the translated text without extra conversational filler.`
       translatedText: text
     });
   } catch (err: any) {
-    console.warn('Gemini policy translation fallback notice:', err?.message || err);
+    console.warn('Gemini policy translation fallback notice:', { errorType: err?.name, status: err?.status ?? err?.code });
     return res.json({
       success: false,
       isAI: false,
@@ -6088,7 +6088,7 @@ IMPORTANT: Return ONLY the translated text without extra conversational filler.`
 // --------------------------------------------------------------------------
 // 5f. AI ISO 27001:2022 Senior Lead Auditor Full-Text Document Synthesis
 // --------------------------------------------------------------------------
-app.post('/api/ai/iso-auditor-generate', async (req, res) => {
+app.post('/api/ai/iso-auditor-generate', ...authenticateAiTenant, async (req, res) => {
   const {
     code = 'POL-ACC-04',
     title = 'Access Control & User Access Management Policy',
@@ -6195,6 +6195,7 @@ IMPORTANT: Return ONLY the raw JSON object. Do not include markdown backticks or
     const cacheKey = `iso-auditor-doc-${code}-${companyName.replace(/[^a-zA-Z0-9]/g, '')}`;
     const geminiResult = await executeGeminiWithFallback({
       featureName: 'ISO Lead Auditor Document Synthesis',
+      tenantId: req.tenantContext?.tenantId,
       model: 'gemini-3.8-flash',
       contents: prompt,
       cacheKey,
@@ -6219,7 +6220,7 @@ IMPORTANT: Return ONLY the raw JSON object. Do not include markdown backticks or
     try {
       parsed = JSON.parse(rawText);
     } catch (parseErr) {
-      console.warn('Failed to parse AI Auditor JSON, returning raw markdown wrap:', parseErr);
+      console.warn('Failed to parse AI Auditor JSON, returning raw markdown wrap:', { errorType: parseErr?.name, status: parseErr?.status ?? parseErr?.code });
       parsed = {
         docCode: code,
         title,
@@ -6237,7 +6238,7 @@ IMPORTANT: Return ONLY the raw JSON object. Do not include markdown backticks or
       synthesizedData: parsed
     });
   } catch (err: any) {
-    console.warn('AI Auditor Document Generation fallback engaged:', err?.message || err);
+    console.warn('AI Auditor Document Generation fallback engaged:', { errorType: err?.name, status: err?.status ?? err?.code });
     return res.json({
       success: true,
       isAI: false,
@@ -6616,6 +6617,7 @@ CRITICAL: Return ONLY valid JSON. No markdown code blocks, backticks, or preambl
     const cacheKey = `mas-cross-ref-${domainNumber}-${crypto.createHash('md5').update((draftText || '').slice(0, 500)).digest('hex')}`;
     const geminiResult = await executeGeminiWithFallback({
       featureName: 'MAS Policy Cross-Reference',
+      tenantId: req.tenantContext?.tenantId,
       model: 'gemini-3.8-flash',
       contents: prompt,
       cacheKey,
@@ -6638,7 +6640,7 @@ CRITICAL: Return ONLY valid JSON. No markdown code blocks, backticks, or preambl
     try {
       parsedAnalysis = JSON.parse(responseText);
     } catch (parseErr) {
-      console.warn('Could not parse Gemini JSON response for cross-reference, using deterministic fallback:', parseErr);
+      console.warn('Could not parse Gemini JSON response for cross-reference, using deterministic fallback:', { errorType: parseErr?.name, status: parseErr?.status ?? parseErr?.code });
       parsedAnalysis = deterministicResult;
     }
 
@@ -6665,7 +6667,7 @@ CRITICAL: Return ONLY valid JSON. No markdown code blocks, backticks, or preambl
       analysis: parsedAnalysis
     });
   } catch (err: any) {
-    console.warn('Gemini MAS cross-reference analysis fallback engaged:', err?.message || err);
+    console.warn('Gemini MAS cross-reference analysis fallback engaged:', { errorType: err?.name, status: err?.status ?? err?.code });
     return res.json({
       success: true,
       isAI: false,
@@ -6990,6 +6992,7 @@ CRITICAL: Return ONLY valid JSON. No markdown code blocks, backticks, or preambl
     const cacheKey = `mas-rag-${requirementCode}-${domainNumber}-${mode}-${crypto.createHash('md5').update(query || '').digest('hex').slice(0, 8)}`;
     const geminiResult = await executeGeminiWithFallback({
       featureName: 'MAS TRM RAG Advisor',
+      tenantId: req.tenantContext?.tenantId,
       model: 'gemini-3.8-flash',
       contents: prompt,
       cacheKey,
@@ -7012,7 +7015,7 @@ CRITICAL: Return ONLY valid JSON. No markdown code blocks, backticks, or preambl
     try {
       parsedAdvisory = JSON.parse(responseText);
     } catch (parseErr) {
-      console.warn('Could not parse Gemini JSON response for RAG advisor, using deterministic fallback:', parseErr);
+      console.warn('Could not parse Gemini JSON response for RAG advisor, using deterministic fallback:', { errorType: parseErr?.name, status: parseErr?.status ?? parseErr?.code });
       parsedAdvisory = fallbackAdvisory;
     }
 
@@ -7041,7 +7044,7 @@ CRITICAL: Return ONLY valid JSON. No markdown code blocks, backticks, or preambl
       advisory: parsedAdvisory
     });
   } catch (err: any) {
-    console.warn('Gemini MAS RAG advisor fallback notice:', err?.message || err);
+    console.warn('Gemini MAS RAG advisor fallback notice:', { errorType: err?.name, status: err?.status ?? err?.code });
     return res.json({
       success: true,
       isAI: false,
@@ -7273,7 +7276,7 @@ async function startServer() {
       telemetryIngestionPipeline.startPipeline(30000);
       console.log('[TelemetryIngestionPipeline] Telemetry Ingestion Pipeline successfully started (30s polling cycle).');
     } catch (err) {
-      console.error('[ContinuousComplianceEngine] Failed to initialize background scheduler:', err);
+      console.error('[ContinuousComplianceEngine] Failed to initialize background scheduler:', { errorType: err?.name, status: err?.status ?? err?.code });
     }
   });
 }

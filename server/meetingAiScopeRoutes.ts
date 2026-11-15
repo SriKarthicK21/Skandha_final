@@ -1,7 +1,11 @@
 import { Router, Request, Response } from 'express';
+import { authenticateAiTenant } from './middleware/aiAccess.js';
 import { GoogleGenAI, Type } from '@google/genai';
 
 export const meetingAiScopeRouter = Router();
+
+// Gate 3b-1 (G-10): router-level authentication; tenant from the verified token only.
+meetingAiScopeRouter.use(...authenticateAiTenant);
 
 // Lazy initialization of Google GenAI client
 let aiClient: GoogleGenAI | null = null;
@@ -114,7 +118,7 @@ Return ONLY a JSON array containing exactly 3 objects with keys: id, topic, mapp
           }
         }
       } catch (geminiErr: any) {
-        console.warn('[Meeting AI Scope] Gemini API execution failed or fell back:', geminiErr?.message || geminiErr);
+        console.warn('[Meeting AI Scope] Gemini API execution failed or fell back:', { errorType: geminiErr?.name, status: geminiErr?.status ?? geminiErr?.code });
         // Fall back to rule-based catalog below
       }
     }
@@ -126,7 +130,7 @@ Return ONLY a JSON array containing exactly 3 objects with keys: id, topic, mapp
       scopeAreas: null // Signal client to use client-side generator
     });
   } catch (error: any) {
-    console.error('[Meeting AI Scope] Route error:', error);
+    console.error('[Meeting AI Scope] Route error:', { errorType: error?.name, status: error?.status ?? error?.code });
     return res.status(500).json({ success: false, error: error?.message || 'Failed to generate scope' });
   }
 });
@@ -281,7 +285,7 @@ Return ONLY a valid JSON object matching the requested schema.`;
           }
         }
       } catch (geminiErr: any) {
-        console.warn('[Meeting AI Agenda] Gemini API execution failed or fell back:', geminiErr?.message || geminiErr);
+        console.warn('[Meeting AI Agenda] Gemini API execution failed or fell back:', { errorType: geminiErr?.name, status: geminiErr?.status ?? geminiErr?.code });
       }
     }
 
@@ -292,7 +296,7 @@ Return ONLY a valid JSON object matching the requested schema.`;
       agenda: null // Client generates via dynamicAgendaData
     });
   } catch (error: any) {
-    console.error('[Meeting AI Agenda] Route error:', error);
+    console.error('[Meeting AI Agenda] Route error:', { errorType: error?.name, status: error?.status ?? error?.code });
     return res.status(500).json({ success: false, error: error?.message || 'Failed to generate agenda' });
   }
 });
@@ -391,7 +395,7 @@ Return ONLY a JSON array of objects.`;
           }
         }
       } catch (geminiErr: any) {
-        console.warn('[Meeting AI Entity Extraction] Gemini API execution fell back:', geminiErr?.message || geminiErr);
+        console.warn('[Meeting AI Entity Extraction] Gemini API execution fell back:', { errorType: geminiErr?.name, status: geminiErr?.status ?? geminiErr?.code });
       }
     }
 
@@ -401,7 +405,7 @@ Return ONLY a JSON array of objects.`;
       entities: null // Client falls back to client-side heuristics
     });
   } catch (error: any) {
-    console.error('[Meeting AI Entity Extraction] Route error:', error);
+    console.error('[Meeting AI Entity Extraction] Route error:', { errorType: error?.name, status: error?.status ?? error?.code });
     return res.status(500).json({ success: false, error: error?.message || 'Failed to extract entities' });
   }
 });
@@ -544,7 +548,7 @@ Return ONLY a valid JSON object matching the requested schema.`;
           });
         }
       } catch (geminiError: any) {
-        console.warn('[Meeting AI Summary] Gemini execution fallback:', geminiError?.message || geminiError);
+        console.warn('[Meeting AI Summary] Gemini execution fallback:', { errorType: geminiError?.name, status: geminiError?.status ?? geminiError?.code });
       }
     }
 
@@ -624,7 +628,7 @@ Return ONLY a valid JSON object matching the requested schema.`;
       }
     });
   } catch (error: any) {
-    console.error('[Meeting AI Summary] Route error:', error);
+    console.error('[Meeting AI Summary] Route error:', { errorType: error?.name, status: error?.status ?? error?.code });
     return res.status(500).json({
       success: false,
       error: error?.message || 'Failed to generate meeting summary'
@@ -725,7 +729,7 @@ For each segment, provide:
           }
         }
       } catch (geminiError: any) {
-        console.warn('[Meeting AI Sentiment] Gemini analysis fallback:', geminiError?.message);
+        console.warn('[Meeting AI Sentiment] Gemini analysis fallback:', { errorType: geminiError?.name, status: geminiError?.status ?? geminiError?.code });
       }
     }
 
@@ -801,7 +805,7 @@ For each segment, provide:
       segmentSentiments: resultsMap
     });
   } catch (error: any) {
-    console.error('[Meeting AI Sentiment] Route error:', error);
+    console.error('[Meeting AI Sentiment] Route error:', { errorType: error?.name, status: error?.status ?? error?.code });
     return res.status(500).json({
       success: false,
       error: error?.message || 'Failed to analyze transcript sentiment'
@@ -893,7 +897,7 @@ Return a JSON array containing an object for each segment with keys: segmentId, 
           });
         }
       } catch (aiErr) {
-        console.warn('[Meeting AI Diarization] Gemini API encountered an issue, falling back to autonomous diarization engine:', aiErr);
+        console.warn('[Meeting AI Diarization] Gemini API encountered an issue, falling back to autonomous diarization engine:', { errorType: aiErr?.name, status: aiErr?.status ?? aiErr?.code });
       }
     }
 
@@ -937,7 +941,7 @@ Return a JSON array containing an object for each segment with keys: segmentId, 
       diarizedMap: fallbackMap
     });
   } catch (error: any) {
-    console.error('[Meeting AI Diarization] Route error:', error);
+    console.error('[Meeting AI Diarization] Route error:', { errorType: error?.name, status: error?.status ?? error?.code });
     return res.status(500).json({
       success: false,
       error: error?.message || 'Failed to detect speakers in transcript'

@@ -1,4 +1,5 @@
 import { Router, Request, Response } from 'express';
+import { authenticateAiTenant } from './middleware/aiAccess.js';
 import { GoogleGenAI } from '@google/genai';
 
 export const complianceNewsTickerRouter = Router();
@@ -273,7 +274,10 @@ function buildDeterministicFeedResponse(topic: string, reasonNotice?: string) {
  * REST Endpoint: Fetch Search-Grounded Compliance News Ticker Bulletins
  * GET or POST /api/v1/compliance-news-ticker, /headlines, /items
  */
-complianceNewsTickerRouter.all(['/', '/headlines', '/items'], async (req: Request, res: Response) => {
+// Gate 3b-1 (G-10): the JSON AI feed requires a verified token.
+// NOTE: '/stream' (SSE via EventSource) cannot send an Authorization header; it is
+// recorded as an accepted gap (O-18) instead of being broken here.
+complianceNewsTickerRouter.all(['/', '/headlines', '/items'], ...authenticateAiTenant, async (req: Request, res: Response) => {
   const topic = (req.query.topic || req.body?.topic || 'ALL') as string;
   const forceRefresh = req.query.forceRefresh === 'true' || req.body?.forceRefresh === true;
   const cacheKey = `ticker-${topic.toUpperCase()}`;
@@ -497,7 +501,7 @@ IMPORTANT: Output ONLY the raw JSON array. Do not include markdown fences, pream
         parsedItems = getFilteredFallbackItems(topic);
       }
     } catch (parseErr) {
-      console.warn('Could not parse JSON from Gemini ticker response, serving curated feed:', parseErr);
+      console.warn('Could not parse JSON from Gemini ticker response, serving curated feed:', { errorType: parseErr?.name, status: parseErr?.status ?? parseErr?.code });
       parsedItems = getFilteredFallbackItems(topic);
     }
 
@@ -528,7 +532,7 @@ IMPORTANT: Output ONLY the raw JSON array. Do not include markdown fences, pream
         '[ComplianceNewsTicker] Upstream rate limit reached (429). Activating circuit breaker.'
       );
     } else {
-      console.warn('[ComplianceNewsTicker] Bulletin generation fallback triggered:', error?.message || error);
+      console.warn('[ComplianceNewsTicker] Bulletin generation fallback triggered:', { errorType: error?.name, status: error?.status ?? error?.code });
     }
 
     const fallbackPayload = buildDeterministicFeedResponse(
@@ -665,7 +669,7 @@ Write in high-tempo, concise, wire-service news bulletin style.`;
       quotaCircuitBreakerUntil = Date.now() + QUOTA_COOLDOWN_MS;
       console.warn('[ComplianceNewsTicker SSE] Upstream 429 quota reached; engaging circuit breaker.');
     } else {
-      console.warn('[ComplianceNewsTicker SSE] Stream warning:', error?.message || error);
+      console.warn('[ComplianceNewsTicker SSE] Stream warning:', { errorType: error?.name, status: error?.status ?? error?.code });
     }
 
     const fallbackItemsToSend = getFilteredFallbackItems(topic).slice(0, 4);

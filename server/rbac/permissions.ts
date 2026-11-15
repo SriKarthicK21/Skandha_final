@@ -142,6 +142,10 @@ export const PERMISSIONS = {
   AI_SYSTEM_MANAGE:                'ai_system.manage',
   AI_SIA_APPROVE:                  'ai_sia.approve',
   AI_SOA_MANAGE:                   'ai_soa.manage',
+  // Gate 3b-1: single permission for "use the AI assistant" (chat, transcription,
+  // policy generation, auto-tagging, copilot). Granted to every canonical role
+  // below so no role loses access it has today.
+  AI_ASSISTANT_USE:                'ai_assistant.use',
 } as const;
 
 export type Permission = typeof PERMISSIONS[keyof typeof PERMISSIONS];
@@ -553,6 +557,13 @@ export const MODULE_PERMISSION_MAP: ModulePermissionRequirement[] = [
 /**
  * Returns true if the user's permission list satisfies the module requirement.
  */
+// Gate 3b-1: every canonical role keeps the AI assistant permission it already
+// had implicitly (the AI routes were unauthenticated before this gate).
+for (const role of Object.keys(ROLE_PERMISSIONS) as RbacRole[]) {
+  const list = ROLE_PERMISSIONS[role];
+  if (!list.includes(PERMISSIONS.AI_ASSISTANT_USE)) list.push(PERMISSIONS.AI_ASSISTANT_USE);
+}
+
 export function canAccessModule(
   userPermissions: string[],
   userRole: string,

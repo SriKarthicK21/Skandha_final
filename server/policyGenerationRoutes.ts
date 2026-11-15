@@ -9,9 +9,13 @@
 // ============================================================================
 
 import { Router, Request, Response } from 'express';
+import { authenticateAiTenant } from './middleware/aiAccess.js';
 import { GoogleGenAI } from '@google/genai';
 
 export const policyGenerationRouter = Router();
+
+// Gate 3b-1 (G-10): router-level authentication; tenant from the verified token only.
+policyGenerationRouter.use(...authenticateAiTenant);
 
 // ── Lazy Gemini client ────────────────────────────────────────────────────────
 let ai: GoogleGenAI | null = null;
@@ -100,7 +104,8 @@ policyGenerationRouter.post('/generate-policy', async (req: Request, res: Respon
       },
     });
   } catch (err: any) {
-    console.error('[policy-gen] Error:', err);
+    // Gate 3b-1 (G-18): no policy text in logs.
+    console.error('[policy-gen] Error', { errorType: err?.name, status: err?.status ?? err?.code });
     const status = err?.status || err?.code || 500;
     const isQuota = String(err?.message || '').includes('429') || String(err?.message || '').includes('quota');
     res.status(isQuota ? 429 : 500).json({

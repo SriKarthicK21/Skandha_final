@@ -310,3 +310,41 @@ Those flags are recorded as open items in §4 and repeated in `05-data-model.md`
 | Real repo untouched | `data/` listed before and after the attempt: `diff` reported **no differences** (same files, same mtimes, same sizes) — see the Gate 3a close-out report §6. |
 | Teardown | Server on :3100 stopped (listener PID), junction removed with `rmdir` (not a recursive delete), `git worktree remove --force` + `git worktree prune` completed. `node_modules/better-sqlite3/build/Release/better_sqlite3.node` SHA-256 still `c6770a96c516d2b3e78308ecfcc146c38c0eb0875e180c8028d77f1e93914c6d` (D11 intact). |
 | Status | **OPEN — screenshots deferred to Gate 5.** Note also that the O-11 change has **no UI consumer**: no file under `src/` calls `GET /iso42001/overview`, so no screenshot could have demonstrated O-11 in any case; it is proven by tests 80–85 instead. |
+
+## Gate 3a approval record (2026-11-15)
+
+| Item | Value |
+|---|---|
+| Gate 3a outcome | **APPROVED** |
+| Approved by | KarthicK |
+| Approval date | 2026-11-15 |
+| Commits approved | `40eedbe` (O-11 clause computation + `Claude outputs/` ignore), `8bb0f46` (O-15 record) |
+| Conformance | `tsc` 146 errors (baseline unchanged); `test:ui` 23/23; `test:ai-guardian` PASS; ISO 42001 suite 85/85; full `npm test` exit 0; `better_sqlite3.node` SHA-256 `c6770a96…` intact; `:3000` HTTP 200 |
+| Open items carried | O-12, O-15, O-16, O-17 |
+
+## O-15, O-16 and O-17 deferred to Gate 5 (recorded 2026-11-15)
+
+| Item | Value |
+|---|---|
+| Decision | **O-15** (screenshots deferred), **O-16** ("Evaluation Sandbox" login personas return 401) and **O-17** (demonstration seed records carry no sample/simulated marker) are **deferred to Gate 5**, to be handled together with **O-12** (the "Not measured" telemetry label). |
+| Owner | KarthicK (deferral instructed in writing at Gate 3a approval) |
+| Status | O-12, O-15, O-16, O-17 — **OPEN, deferred to Gate 5**. No code, UI, seed data or schema change was made for them in Gate 3a or Gate 3b-1. |
+| Consequence | Until Gate 5, the demonstration tenant's readiness value is still computed from unlabelled seed records (O-17), the login page still offers personas the server rejects (O-16), and no Gate 3a screenshot exists (O-15). |
+
+## D14 — Gate 3b-1 scope: AI-path tenant isolation (recorded 2026-11-15)
+
+| Item | Value |
+|---|---|
+| Decision | Gate **3b-1** covers only the AI paths (Gemini chat routers, `/api/ai/*`, AI caches, AI-path logging). The 13 legacy routers, the persistence blob and RLS are **Gate 3b-2** and are not touched here. No schema or migration change. |
+| Owner | KarthicK (task brief) |
+| Implemented at | Gate 3b-1, branch `ai-guardian/gate-3b` |
+| Rationale | Rule 4 (tenant isolation) and Rule 5 (privacy) rank above the rest; the AI paths are where prompt content crosses the tenant boundary through a shared response cache and where routes were reachable without a token. |
+
+## O-18 — SSE compliance-news stream cannot carry a Bearer token (recorded 2026-11-15)
+
+| Item | Value |
+|---|---|
+| Item | After Gate 3b-1 authenticated the AI routes, `/api/v1/compliance-news-ticker/stream` (`server/complianceNewsTickerRoutes.ts:562`) remains unauthenticated. Its only caller is `new EventSource(...)` (`src/components/dashboard/ComplianceNewsTicker.tsx:192`), and the EventSource API cannot send an Authorization header. The JSON feed on the same router (`:280`) now requires a verified token. |
+| Why not fixed here | The two available shortcuts are both unacceptable: a token in the query string puts a credential into URLs, proxy logs and browser history (Rule 5), and a new client streaming helper is a new mechanism that needs its own decision. Breaking the ticker would remove working functionality (Rule 13). |
+| Status | **OPEN — needs a decision.** Options: (a) authenticated fetch-based SSE helper (new client mechanism); (b) keep the stream public but serve it only pre-computed public headlines with no tenant data; (c) retire the SSE stream in favour of the authenticated JSON feed. |
+| Not blocking | Gate 3b-1: the stream carries curated public regulatory headlines only — no tenant data, no prompt content, no tenant-specific values. |

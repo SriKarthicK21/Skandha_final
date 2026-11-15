@@ -1,7 +1,12 @@
 import { Router, Request, Response } from 'express';
 import { GoogleGenAI } from '@google/genai';
+import { authenticateAiTenant } from './middleware/aiAccess.js';
 
 export const geminiAiChatRouter = Router();
+
+// Gate 3b-1 (G-10): authenticate at ROUTER level, independent of the global API
+// gate (which is OFF outside production). Tenant comes from the verified token.
+geminiAiChatRouter.use(...authenticateAiTenant);
 
 // Lazy initialization of Google GenAI client with official User-Agent header
 let aiClient: GoogleGenAI | null = null;
@@ -150,7 +155,8 @@ geminiAiChatRouter.post('/transcribe', async (req: Request, res: Response) => {
       });
     }
 
-    console.warn('Audio transcription warning:', error?.message || error);
+    // Gate 3b-1 (G-18): no transcript, prompt or completion content in logs.
+    console.warn('[Audio Transcription] Failed', { errorType: error?.name, status: error?.status ?? error?.code });
     return res.status(500).json({
       success: false,
       error: error?.message || 'Failed to transcribe audio'
@@ -262,7 +268,8 @@ geminiAiChatRouter.post('/multi-turn-chat', async (req: Request, res: Response) 
           console.warn('[Multi-turn chat] Quota exhausted across all model tiers.');
           break;
         }
-        console.warn(`[Multi-turn chat] Model ${currentModel} returned notice, trying next fallback:`, chatErr?.message);
+        // Gate 3b-1 (G-18): model name and status only, never message content.
+        console.warn('[Multi-turn chat] Model returned notice, trying next fallback', { model: currentModel, status: chatErr?.status ?? chatErr?.code });
       }
     }
 
@@ -310,7 +317,8 @@ geminiAiChatRouter.post('/multi-turn-chat', async (req: Request, res: Response) 
       });
     }
 
-    console.warn('Multi-turn chat warning:', error?.message || error);
+    // Gate 3b-1 (G-18): no conversation content in logs.
+    console.warn('[Multi-turn chat] Failed', { errorType: error?.name, status: error?.status ?? error?.code });
     return res.status(500).json({
       success: false,
       error: error?.message || 'Failed to process chat message'
