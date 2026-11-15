@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { subscribeAuthenticatedEventStream, type AuthenticatedStreamHandle } from '../../lib/authenticatedEventStream';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Globe,
@@ -94,7 +95,7 @@ export const ComplianceNewsTicker: React.FC<ComplianceNewsTickerProps> = ({
   const [completedSteps, setCompletedSteps] = useState<Record<string, boolean>>({});
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
 
-  const eventSourceRef = useRef<EventSource | null>(null);
+  const eventSourceRef = useRef<AuthenticatedStreamHandle | null>(null);
   const cycleTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   // Fetch bulletins with Search Grounding
@@ -189,33 +190,41 @@ export const ComplianceNewsTicker: React.FC<ComplianceNewsTickerProps> = ({
       eventSourceRef.current.close();
     }
 
-    const sse = new EventSource(`/api/v1/compliance-news-ticker/stream?topic=${encodeURIComponent(activeTopic)}`);
-    eventSourceRef.current = sse;
-
-    sse.onmessage = (event) => {
-      try {
-        const payload = JSON.parse(event.data);
-        if (payload.type === 'CHUNK' && payload.text) {
-          setStreamedText(prev => prev + payload.text);
-        } else if (payload.type === 'ITEM' && payload.item) {
-          setStreamedText(prev => prev + `\n\n[BREAKING ${payload.item.authority}] ${payload.item.headline}\n${payload.item.bulletin}\nImpact: ${payload.item.auditImpact}`);
-        } else if (payload.type === 'DONE') {
+    // Gate 3b-3 (closes O-18): fetch-based stream so the bearer token travels in the
+    // Authorization header. EventSource cannot send one, and a token in the URL is
+    // never acceptable. This route now requires a verified token.
+    const sse = subscribeAuthenticatedEventStream(
+      `/api/v1/compliance-news-ticker/stream?topic=${encodeURIComponent(activeTopic)}`,
+      {
+        onEvent: (_eventName, payload: any) => {
+          try {
+            if (payload?.type === 'CHUNK' && payload.text) {
+              setStreamedText(prev => prev + payload.text);
+            } else if (payload?.type === 'ITEM' && payload.item) {
+              setStreamedText(prev => prev + `\n\n[BREAKING ${payload.item.authority}] ${payload.item.headline}\n${payload.item.bulletin}\nImpact: ${payload.item.auditImpact}`);
+            } else if (payload?.type === 'DONE') {
+              setIsStreaming(false);
+              sse.close();
+            } else if (payload?.type === 'ERROR') {
+              setStreamedText(prev => prev + `\n\n[Search Grounding Notice: ${payload.message}]`);
+              setIsStreaming(false);
+              sse.close();
+            }
+          } catch (err) {
+            console.warn('SSE Parse error:', err);
+          }
+        },
+        onError: () => {
           setIsStreaming(false);
           sse.close();
-        } else if (payload.type === 'ERROR') {
-          setStreamedText(prev => prev + `\n\n[Search Grounding Notice: ${payload.message}]`);
+        },
+        onDenied: () => {
           setIsStreaming(false);
-          sse.close();
-        }
-      } catch (err) {
-        console.warn('SSE Parse error:', err);
+          setStreamedText(prev => prev + '\n\n[Sign-in required: the live regulatory stream is available to signed-in users only.]');
+        },
       }
-    };
-
-    sse.onerror = () => {
-      setIsStreaming(false);
-      sse.close();
-    };
+    );
+    eventSourceRef.current = sse;
   };
 
   const stopLiveStream = () => {

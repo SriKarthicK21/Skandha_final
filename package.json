@@ -19,7 +19,7 @@
     "lint": "node --max-old-space-size=4096 ./node_modules/typescript/bin/tsc --noEmit",
     "test": "tsx tests/brandguard-regression.test.ts && tsx tests/map-visualization.test.ts && tsx tests/cross-framework-compliance-engine.test.ts && tsx tests/rbac-authorization.test.ts && tsx tests/multilingual-localization-engine.test.ts && tsx tests/implementation-orchestration-engine.test.ts && tsx tests/risk-intelligence-reconciliation.test.ts && tsx tests/iso42001-compliance-revalidation.test.ts && tsx tests/governance-foundation.test.ts && npm run test:ztna && npm run test:ui && npm run test:ai-guardian",
     "test:ztna": "tsx tests/ztna-policy-engine.test.ts && tsx tests/ztna-cae-pipeline.test.ts && tsx tests/ztna-security-verification.test.ts && tsx tests/ztna-storage-policy.test.ts && tsx tests/platform-audit-ledger.test.ts",
-    "test:ai-guardian": "tsx tests/ai-guardian/iso42001-title-consistency.test.ts && tsx tests/ai-guardian/no-fabricated-enforcement.test.ts && tsx tests/ai-guardian/no-ai-content-in-logs.test.ts && tsx tests/ai-guardian/isolation-ai-paths.test.ts",
+    "test:ai-guardian": "tsx tests/ai-guardian/iso42001-title-consistency.test.ts && tsx tests/ai-guardian/no-fabricated-enforcement.test.ts && tsx tests/ai-guardian/no-ai-content-in-logs.test.ts && tsx tests/ai-guardian/isolation-ai-paths.test.ts && tsx tests/ai-guardian/tenant-db-guard.test.ts && tsx tests/ai-guardian/tenant-stream-isolation.test.ts",
     "electron:icons": "node electron/make-icons.cjs",
     "electron:build-main": "node electron/build-electron.mjs",
     "electron:build": "npm run build && npm run electron:build-main",

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { subscribeAuthenticatedEventStream, type AuthenticatedStreamHandle } from '../../lib/authenticatedEventStream';
 import { useGRC } from '../../context/GRCContext';
 import { PageContainer } from '../layout/PageContainer';
 import {
@@ -153,7 +154,7 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
     isAI?: boolean;
   } | null>(null);
 
-  const eventSourceRef = useRef<EventSource | null>(null);
+  const eventSourceRef = useRef<AuthenticatedStreamHandle | null>(null);
 
   const webhookEndpoint = typeof window !== 'undefined'
     ? `${window.location.origin}/api/webhooks/incoming?tenantId=${currentTenant?.id || 'tenant-acme'}`
@@ -189,48 +190,45 @@ export const LiveTelemetryStreamModule: React.FC<LiveTelemetryStreamModuleProps>
   useEffect(() => {
     fetchLiveEvents();
 
-    let sse: EventSource | null = null;
+    let sse: AuthenticatedStreamHandle | null = null;
     try {
-      sse = new EventSource('/api/telemetry/stream');
+      // Gate 3b-3: fetch-based stream so the bearer token travels in the header
+      // (EventSource cannot send one). The server only sends this tenant's events.
+      sse = subscribeAuthenticatedEventStream('/api/telemetry/stream', {
+        onOpen: () => setSseConnected(true),
+        onDenied: () => setSseConnected(false),
+        onError: () => setSseConnected(false),
+        onEvent: (eventName, payload: any) => {
+          if (eventName === 'connected' || eventName === 'heartbeat') {
+            setSseConnected(true);
+            return;
+          }
+          if (eventName !== 'telemetry_event') return;
+          try {
+            if (payload?.event) {
+              setEvents(prev => {
+                const next = [payload.event, ...prev.filter(e => e.id !== payload.event.id)];
+                return next.slice(0, 200);
+              });
+
+              // Evaluate incoming event against control drift baseline
+              setMonitoredControls(prevControls => {
+                const { updatedControls, newDriftEntries } = evaluateEventForDrift(payload.event, prevControls);
+                if (newDriftEntries.length > 0) {
+                  setDriftTimeline(prevDt => [...newDriftEntries, ...prevDt]);
+                }
+                return updatedControls;
+              });
+            }
+            if (payload.ledgerBlock) {
+              setCryptoBlocks(prev => [payload.ledgerBlock, ...prev.slice(0, 49)]);
+            }
+          } catch {
+            // ignore
+          }
+        },
+      });
       eventSourceRef.current = sse;
-
-      sse.addEventListener('connected', () => {
-        setSseConnected(true);
-      });
-
-      sse.addEventListener('telemetry_event', (msg: MessageEvent) => {
-        try {
-          const payload = JSON.parse(msg.data);
-          if (payload.event) {
-            setEvents(prev => {
-              const next = [payload.event, ...prev.filter(e => e.id !== payload.event.id)];
-              return next.slice(0, 200);
-            });
-
-            // Evaluate incoming event against control drift baseline
-            setMonitoredControls(prevControls => {
-              const { updatedControls, newDriftEntries } = evaluateEventForDrift(payload.event, prevControls);
-              if (newDriftEntries.length > 0) {
-                setDriftTimeline(prevDt => [...newDriftEntries, ...prevDt]);
-              }
-              return updatedControls;
-            });
-          }
-          if (payload.ledgerBlock) {
-            setCryptoBlocks(prev => [payload.ledgerBlock, ...prev.slice(0, 49)]);
-          }
-        } catch {
-          // ignore
-        }
-      });
-
-      sse.addEventListener('heartbeat', () => {
-        setSseConnected(true);
-      });
-
-      sse.onerror = () => {
-        setSseConnected(false);
-      };
     } catch {
       setSseConnected(false);
     }

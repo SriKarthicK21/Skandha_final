@@ -58,12 +58,14 @@ export interface LedgerVerificationResult {
   errors?: string[];
 }
 
+import { subscribeAuthenticatedEventStream, type AuthenticatedStreamHandle } from '../../lib/authenticatedEventStream';
+
 type RealTimeListener = () => void;
 
 class EnterpriseRealTimeManager {
   private static instance: EnterpriseRealTimeManager;
 
-  private eventSource: EventSource | null = null;
+  private eventSource: AuthenticatedStreamHandle | null = null;
   private listeners: Set<RealTimeListener> = new Set();
   private reconnectTimer: any = null;
   private heartbeatTimer: any = null;
@@ -195,69 +197,62 @@ class EnterpriseRealTimeManager {
 
     try {
       this.pingStartTime = performance.now();
-      const sse = new EventSource('/api/telemetry/stream');
-      this.eventSource = sse;
-
-      sse.onopen = () => {
-        const latency = Math.max(8, Math.round(performance.now() - this.pingStartTime));
-        this.reconnectAttempts = 0;
-        this.stats.status = 'CONNECTED';
-        this.stats.latencyMs = latency;
-        this.stats.lastHeartbeat = new Date().toISOString();
-        this.notify();
-      };
-
-      sse.addEventListener('connected', (e: MessageEvent) => {
-        try {
-          const data = JSON.parse(e.data);
+      // Gate 3b-3: fetch-based stream with the bearer token in the header; the
+      // server only pushes events belonging to this connection's tenant.
+      const stream = subscribeAuthenticatedEventStream('/api/telemetry/stream', {
+        reconnect: false,
+        onOpen: () => {
+          const latency = Math.max(8, Math.round(performance.now() - this.pingStartTime));
+          this.reconnectAttempts = 0;
           this.stats.status = 'CONNECTED';
-          this.stats.lastHeartbeat = data.timestamp || new Date().toISOString();
+          this.stats.latencyMs = latency;
+          this.stats.lastHeartbeat = new Date().toISOString();
           this.notify();
-        } catch {}
-      });
-
-      sse.addEventListener('heartbeat', (e: MessageEvent) => {
-        try {
-          const data = JSON.parse(e.data);
-          this.stats.lastHeartbeat = data.timestamp;
-          this.stats.activeSubscribers = data.activeClients || 1;
-          this.stats.uptimeSeconds = data.uptimeSeconds || this.stats.uptimeSeconds + 15;
-          // compute jittered latency
-          this.stats.latencyMs = Math.max(9, Math.min(28, Math.round(12 + (Math.random() * 6 - 3))));
+        },
+        onEvent: (eventName, data: any) => {
+          try {
+            if (eventName === 'connected') {
+              this.stats.status = 'CONNECTED';
+              this.stats.lastHeartbeat = data?.timestamp || new Date().toISOString();
+              this.notify();
+              return;
+            }
+            if (eventName === 'heartbeat') {
+              this.stats.lastHeartbeat = data?.timestamp;
+              if (typeof data?.activeClients === 'number') this.stats.activeSubscribers = data.activeClients;
+              this.stats.uptimeSeconds = data?.uptimeSeconds || this.stats.uptimeSeconds + 15;
+              this.stats.latencyMs = Math.max(9, Math.min(28, Math.round(12 + (Math.random() * 6 - 3))));
+              this.notify();
+              return;
+            }
+            if (eventName === 'telemetry') {
+              if (data && data.event) this.handleIncomingEvent(data.event, data.ledgerBlock);
+              return;
+            }
+            if (eventName === 'self_healed' && data?.proofHash) {
+              this.stats.latestAuditSeal = `HEAL-${String(data.proofHash).slice(0, 8).toUpperCase()}`;
+              this.notify();
+            }
+          } catch (err) {
+            console.warn('Failed to parse SSE telemetry message:', err);
+          }
+        },
+        onError: () => {
+          this.stats.status = 'RECONNECTING';
           this.notify();
-        } catch {}
+          this.eventSource = null;
+          this.scheduleReconnect();
+        },
+        onDenied: () => {
+          // Refused, not transient: keep the status honest and retry slowly in case
+          // the operator signs in again. No token is ever placed in the URL.
+          this.stats.status = 'RECONNECTING';
+          this.notify();
+          this.eventSource = null;
+          this.scheduleReconnect();
+        },
       });
-
-      sse.addEventListener('telemetry', (e: MessageEvent) => {
-        try {
-          const data = JSON.parse(e.data);
-          if (data && data.event) {
-            this.handleIncomingEvent(data.event, data.ledgerBlock);
-          }
-        } catch (err) {
-          console.warn('Failed to parse SSE telemetry message:', err);
-        }
-      });
-
-      sse.addEventListener('self_healed', (e: MessageEvent) => {
-        try {
-          const data = JSON.parse(e.data);
-          if (data.proofHash) {
-            this.stats.latestAuditSeal = `HEAL-${data.proofHash.slice(0, 8).toUpperCase()}`;
-            this.notify();
-          }
-        } catch {}
-      });
-
-      sse.onerror = () => {
-        this.stats.status = 'RECONNECTING';
-        this.notify();
-        try {
-          sse.close();
-        } catch {}
-        this.eventSource = null;
-        this.scheduleReconnect();
-      };
+      this.eventSource = stream;
     } catch (err) {
       console.warn('SSE initialization failed, fallback to polling:', err);
       this.scheduleReconnect();

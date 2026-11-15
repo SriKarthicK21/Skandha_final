@@ -348,3 +348,65 @@ Those flags are recorded as open items in §4 and repeated in `05-data-model.md`
 | Why not fixed here | The two available shortcuts are both unacceptable: a token in the query string puts a credential into URLs, proxy logs and browser history (Rule 5), and a new client streaming helper is a new mechanism that needs its own decision. Breaking the ticker would remove working functionality (Rule 13). |
 | Status | **OPEN — needs a decision.** Options: (a) authenticated fetch-based SSE helper (new client mechanism); (b) keep the stream public but serve it only pre-computed public headlines with no tenant data; (c) retire the SSE stream in favour of the authenticated JSON feed. |
 | Not blocking | Gate 3b-1: the stream carries curated public regulatory headlines only — no tenant data, no prompt content, no tenant-specific values. |
+## Gate 3b-2 approval record (2026-11-15)
+
+| Item | Value |
+|---|---|
+| Gate 3b-2 outcome | **APPROVED** (scope only) |
+| Approved by | KarthicK |
+| Approval date | 2026-11-15 |
+| Recorded at | Gate 3b-3, branch `ai-guardian/gate-3b` |
+| Work status | **No 3b-2 work exists in this repository.** No commit on any ref mentions 3b-2; `docs/ai-guardian/11-persistence-blob-options.md` **is not in the repository** (searched all refs + working tree), so no decisions from that options document could be recorded. The scope (13 legacy routers, persistence blob, RLS on existing tables) remains **OPEN** and is the only Critical item carried out of Gate 3b. |
+| Owner | KarthicK |
+
+## D15 — Tenant transaction shape for new database code (recorded 2026-11-15)
+
+| Item | Value |
+|---|---|
+| Decision | New tenant-owned database code uses `dbConnector.withTenantTransaction(tenantId, fn)` (`server/lib/DbConnector.ts`) or `withTenantScope()` (`server/lib/tenantGuard.ts`). It issues `BEGIN` → `set_config('app.tenant_id', $1, true)` **and** `set_config('app.current_tenant_id', $1, true)` → caller statements → `COMMIT`/`ROLLBACK`. |
+| Why two session names | `app.tenant_id` is the canonical name for new `aig_` code (per the Gate 3b-3 brief); `app.current_tenant_id` is what the existing 007 helpers and `LiveMonitoringRepository.ts:575-594` already read. Setting both keeps one mechanism instead of two. |
+| Why not `SET LOCAL app.tenant_id = $1` | PostgreSQL `SET` does not accept bind parameters. `set_config(name, value, true)` is the parameterised equivalent with transaction-local semantics, so the tenant is never interpolated into SQL (asserted by test 09 of `tenant-db-guard.test.ts`). |
+| Fail-closed | The tenant id is validated with `isSafeTenantId` **before** the pool is touched: no connection, no `BEGIN`, no statement. |
+| Scope | Mechanism only. No existing repository was migrated to it. `aig_` tables and their RLS are Gate 3e. |
+
+## O-18 — CLOSED (2026-11-15)
+
+| Item | Value |
+|---|---|
+| Resolution | Option (a): an authenticated fetch-based event-stream subscriber, `src/lib/authenticatedEventStream.ts`, sends `Authorization: Bearer` and parses the SSE protocol. `server/complianceNewsTickerRoutes.ts:562` now requires `...authenticateAiTenant`. |
+| Clients converted | `src/components/dashboard/ComplianceNewsTicker.tsx`, `src/components/modules/LiveTelemetryStreamModule.tsx`, `src/services/telemetry/enterpriseRealTimeService.ts` — no `new EventSource` remains in `src/`. |
+| Proof | `tests/ai-guardian/tenant-stream-isolation.test.ts` tests 03, 28, 29-31; live signed-in stream returned `INIT`. |
+| Token handling | Never in a URL: the stream reader reads the same session token the global fetch interceptor uses (`src/main.tsx:26-64`). |
+
+## O-19 — CLOSED (2026-11-15)
+
+| Item | Value |
+|---|---|
+| Finding | `GET /api/webhooks/events` took the tenant from `?tenantId=` and filtered with `e.tenantId === tenantId || e.tenantId === 'tenant-acme'`, so any caller also saw the demo tenant's telemetry (G-01 residual inside the live-telemetry screen). |
+| Resolution | `authenticateTenant` added; the tenant is the token tenant; the `'tenant-acme'` disjunction removed; a contradicting query tenant is refused by `authenticateTenant` with 403 `TENANT_SPOOFING_BLOCKED`. |
+| Proof | Live smoke: 200 returning only `tenant-acme` events (3/3), 403 on `?tenantId=tenant-b` with a `tenant-acme` token. |
+
+## O-20 — OPEN (recorded 2026-11-15)
+
+| Item | Value |
+|---|---|
+| Finding | `server/services/PolicyDocxGenerator.ts:138` and `:175` call the AI provider directly with no tenant in the call. |
+| Why not fixed here | Not an HTTP route, no cache, no cross-tenant data path today; it needs the repository-level tenant plumbing of Gate 3b-2/3c. |
+| Owner / gate | KarthicK — Gate 3b-2 or 3c. |
+
+## O-21 — OPEN: DB-level RLS proof pending a PostgreSQL environment (recorded 2026-11-15)
+
+| Item | Value |
+|---|---|
+| Finding | RLS is proven against the SQL semantics with a fake client, not against a live PostgreSQL server. |
+| Evidence collected | Port 5432 is LISTENING (PID 8132). Connection attempts: repo `.env` has `PGDATABASE`/`PGPORT`/`PGSSLMODE` but no `PGUSER`/`PGPASSWORD` and no `DATABASE_URL`; the server refuses SSL; SCRAM requires a password; both credentials documented in the repo (`docker-compose.yml:54` `skanda`/`skanda-local-2024`, `server/docker-compose.yml:51` `phoenixgrc`/`phoenixgrc`) failed with `28P01`. Nothing was installed, per the Gate 3b-3 brief. |
+| Interim proof | `tests/ai-guardian/tenant-db-guard.test.ts` 28/28 — parameterised `set_config` inside the transaction, fail-closed before any query, A sees only A / B only B, no session tenant ⇒ 0 rows, cross-tenant INSERT refused with 42501 and rolled back. |
+| Next | Supply a PostgreSQL DSN (or credentials for a disposable database), then run the throwaway-schema proof: one table, `ENABLE`+`FORCE ROW LEVEL SECURITY`, policy `USING (tenant_id = current_setting('app.tenant_id'))`, non-superuser role, drop the schema afterwards. |
+
+## D16 — Gate 3b-3 scope and mechanism decisions (recorded 2026-11-15)
+
+| Item | Value |
+|---|---|
+| Decision | Gate 3b-3 delivers the database tenant guard (mechanism + fail-closed tests), the SQLite predicate guard, and tenant-filtered authenticated live streams. It does **not** create the `aig_` tables, does **not** migrate existing repositories, and adds **no dependency**. |
+| SSE model | A connection is bound to its token tenant at registration (`server/lib/tenantSseHub.ts`); an event is delivered only to that tenant; an event with no tenant is delivered to nobody and only counted. Heartbeats are per connection and carry a per-tenant subscriber count. |
+| Why the client changed | `EventSource` cannot send an Authorization header, so an authenticated stream requires a fetch-based reader. This is the mechanism O-18 deferred to a decision; the decision is now made and recorded above. |

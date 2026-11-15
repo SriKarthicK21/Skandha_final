@@ -275,8 +275,10 @@ function buildDeterministicFeedResponse(topic: string, reasonNotice?: string) {
  * GET or POST /api/v1/compliance-news-ticker, /headlines, /items
  */
 // Gate 3b-1 (G-10): the JSON AI feed requires a verified token.
-// NOTE: '/stream' (SSE via EventSource) cannot send an Authorization header; it is
-// recorded as an accepted gap (O-18) instead of being broken here.
+// Gate 3b-3 (O-18 closed): '/stream' is authenticated too. The browser EventSource
+// API cannot set an Authorization header, so all three clients stream this route with
+// `subscribeAuthenticatedEventStream()` (fetch + bearer header) instead. A token is
+// never placed in the query string.
 complianceNewsTickerRouter.all(['/', '/headlines', '/items'], ...authenticateAiTenant, async (req: Request, res: Response) => {
   const topic = (req.query.topic || req.body?.topic || 'ALL') as string;
   const forceRefresh = req.query.forceRefresh === 'true' || req.body?.forceRefresh === true;
@@ -559,7 +561,7 @@ IMPORTANT: Output ONLY the raw JSON array. Do not include markdown fences, pream
  * GET /api/v1/compliance-news-ticker/stream
  * Streams real-time tokens using generateContentStream with Search Grounding
  */
-complianceNewsTickerRouter.get('/stream', async (req: Request, res: Response) => {
+complianceNewsTickerRouter.get('/stream', ...authenticateAiTenant, async (req: Request, res: Response) => {
   // Set SSE Headers
   res.writeHead(200, {
     'Content-Type': 'text/event-stream',

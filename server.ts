@@ -71,6 +71,14 @@ import {
   getCachedAiResponse,
   setCachedAiResponse
 } from './server/lib/aiResponseCache.js';
+import {
+  publishTenantEvent,
+  registerTenantStreamClient,
+  unregisterTenantStreamClient,
+  heartbeatTenantStreams,
+  getTenantStreamStats,
+} from './server/lib/tenantSseHub.js';
+import { isSafeTenantId } from './server/lib/requestIdentity.js';
 import { authRouter } from './server/authRoutes.js';
 import { trustCenterRouter } from './server/trustCenterRoutes.js';
 import { crossFrameworkRouter } from './server/crossFrameworkComplianceRoutes.js';
@@ -445,29 +453,18 @@ for (const evt of [...liveEvents].reverse()) {
   appendToCryptoLedger(evt);
 }
 
-// SSE Subscriber Pool
-const sseClients = new Set<express.Response>();
-
-function broadcastSseEvent(eventType: string, data: any) {
-  const payload = `event: ${eventType}\ndata: ${JSON.stringify(data)}\n\n`;
-  for (const client of sseClients) {
-    try {
-      client.write(payload);
-    } catch {
-      sseClients.delete(client);
-    }
-  }
+// Gate 3b-3 (platform F-11): the global SSE subscriber pool is gone. A connection
+// is bound to the tenant in its verified token by server/lib/tenantSseHub.ts and an
+// event is delivered only to connections of that tenant. An event without a tenant
+// is counted and dropped — never broadcast to everyone as a fallback.
+function publishTelemetryEvent(payload: { event?: { tenantId?: string }; ledgerBlock?: any; hmacStatus?: string }) {
+  return publishTenantEvent(payload?.event?.tenantId, 'telemetry_event', payload);
 }
 
-// Periodic Keep-Alive Heartbeat for SSE Clients (every 15s)
+// Periodic Keep-Alive Heartbeat (every 15s) — one frame per connection, no tenant data.
 setInterval(() => {
-  if (sseClients.size > 0) {
-    broadcastSseEvent('heartbeat', {
-      timestamp: new Date().toISOString(),
-      activeClients: sseClients.size,
-      uptimeSeconds: Math.round(process.uptime()),
-      status: 'HEALTHY'
-    });
+  if (getTenantStreamStats().clients > 0) {
+    heartbeatTenantStreams();
   }
 }, 15000);
 
@@ -1487,21 +1484,29 @@ app.post('/api/integrations/github', async (req, res) => {
 const processedNonces = new Set<string>();
 
 // Real-Time Server-Sent Events (SSE) Push Stream
-app.get('/api/telemetry/stream', (req, res) => {
+app.get('/api/telemetry/stream', authenticateTenant, (req, res) => {
+  const tenantId = req.tenantContext?.tenantId;
+  if (!isSafeTenantId(tenantId)) {
+    return res.status(401).json({
+      success: false,
+      error: 'A verified tenant is required to open the telemetry stream.',
+      code: 'AUTH_TOKEN_MISSING'
+    });
+  }
+
   res.writeHead(200, {
     'Content-Type': 'text/event-stream',
     'Cache-Control': 'no-cache',
     'Connection': 'keep-alive',
-    'Access-Control-Allow-Origin': '*'
+    'X-Accel-Buffering': 'no'
   });
 
-  const clientId = `sse-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-  res.write(`event: connected\ndata: ${JSON.stringify({ clientId, status: 'CONNECTED', timestamp: new Date().toISOString(), bufferSize: liveEvents.length })}\n\n`);
-
-  sseClients.add(res);
+  const clientId = registerTenantStreamClient(res, tenantId, 'telemetry');
+  const tenantBufferSize = liveEvents.filter((e) => e.tenantId === tenantId).length;
+  res.write(`event: connected\ndata: ${JSON.stringify({ clientId, tenantId, status: 'CONNECTED', timestamp: new Date().toISOString(), bufferSize: tenantBufferSize })}\n\n`);
 
   req.on('close', () => {
-    sseClients.delete(res);
+    unregisterTenantStreamClient(clientId);
   });
 });
 
@@ -1581,7 +1586,7 @@ app.post('/api/webhooks/incoming', (req, res) => {
     const block = appendToCryptoLedger(newEvent);
 
     // Push instantly to all connected SSE clients
-    broadcastSseEvent('telemetry_event', {
+    publishTelemetryEvent({
       event: newEvent,
       ledgerBlock: block,
       hmacStatus
@@ -1601,9 +1606,14 @@ app.post('/api/webhooks/incoming', (req, res) => {
   }
 });
 
-app.get('/api/webhooks/events', (req, res) => {
-  const tenantId = req.query.tenantId as string;
-  const filtered = tenantId ? liveEvents.filter(e => e.tenantId === tenantId || e.tenantId === 'tenant-acme') : liveEvents;
+app.get('/api/webhooks/events', authenticateTenant, (req, res) => {
+  // Gate 3b-3: the tenant comes from the verified token (it used to come from the
+  // query string AND silently included 'tenant-acme' rows for every caller).
+  const tenantId = req.tenantContext?.tenantId;
+  if (!isSafeTenantId(tenantId)) {
+    return res.status(401).json({ success: false, error: 'A verified tenant is required.', code: 'AUTH_TOKEN_MISSING' });
+  }
+  const filtered = liveEvents.filter(e => e.tenantId === tenantId);
   res.json({
     totalEvents: filtered.length,
     events: filtered
@@ -1701,7 +1711,7 @@ app.post('/api/webhooks/simulate', (req, res) => {
   liveEvents.unshift(newEvent);
   const block = appendToCryptoLedger(newEvent);
 
-  broadcastSseEvent('telemetry_event', {
+  publishTelemetryEvent({
     event: newEvent,
     ledgerBlock: block,
     hmacStatus: 'VERIFIED'
@@ -1828,7 +1838,7 @@ app.post('/api/telemetry/remediate', (req, res) => {
     liveEvents.unshift(remEvent);
     const block = appendToCryptoLedger(remEvent);
 
-    broadcastSseEvent('telemetry_event', {
+    publishTelemetryEvent({
       event: remEvent,
       ledgerBlock: block,
       remediationSuccess: true,
@@ -1876,7 +1886,7 @@ app.post('/api/telemetry/heartbeat/ping', (req, res) => {
     liveEvents.unshift(pingEvent);
     const block = appendToCryptoLedger(pingEvent);
 
-    broadcastSseEvent('telemetry_event', {
+    publishTelemetryEvent({
       event: pingEvent,
       ledgerBlock: block,
       hmacStatus: 'VERIFIED'
@@ -1919,7 +1929,7 @@ app.post('/api/telemetry/evidence-decay/harvest', (req, res) => {
     liveEvents.unshift(harvestEvent);
     const block = appendToCryptoLedger(harvestEvent);
 
-    broadcastSseEvent('telemetry_event', {
+    publishTelemetryEvent({
       event: harvestEvent,
       ledgerBlock: block,
       hmacStatus: 'VERIFIED'
@@ -2007,7 +2017,7 @@ app.post('/api/telemetry/heartbeat/triage', (req, res) => {
     liveEvents.unshift(triageEvent);
     const block = appendToCryptoLedger(triageEvent);
 
-    broadcastSseEvent('telemetry_event', {
+    publishTelemetryEvent({
       event: triageEvent,
       ledgerBlock: block,
       hmacStatus: 'VERIFIED'
@@ -2400,7 +2410,7 @@ app.get('/api/telemetry/live', (req, res) => {
     },
     liveEventCount: liveEvents.length,
     cryptoLedgerBlocks: cryptoLedger.length,
-    sseActiveSubscribers: sseClients.size,
+    sseActiveSubscribers: getTenantStreamStats().clients,
     activeIntegrations: ['GitHub API', 'AWS CloudWatch & Config', 'Okta SCIM & Identity', 'CrowdStrike Falcon', 'Cloudflare Edge', 'DNS/TLS Live Probes'],
     continuousAuditStatus: 'ACTIVE_MONITORING'
   });

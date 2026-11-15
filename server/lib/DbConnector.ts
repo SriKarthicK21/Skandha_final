@@ -13,6 +13,8 @@
 
 import pg, { Pool, PoolClient, QueryResult, PoolConfig } from 'pg';
 
+import { withTenantScope } from './tenantGuard.js';
+
 // ----------------------------------------------------------------------------
 // Types & Interfaces
 // ----------------------------------------------------------------------------
@@ -547,6 +549,30 @@ export class DbConnector {
     }
   }
 
+  /**
+   * Gate 3b-3 (G-02 / ADR-001): executes a callback inside a transaction that is
+   * scoped to exactly one tenant, so the PostgreSQL row-level-security policies
+   * written in server/db/migrations/002_rls_policies.sql and 007 can be evaluated.
+   *
+   * `SET LOCAL app.tenant_id = $1` is not valid PostgreSQL — SET does not accept
+   * bind parameters. `set_config(name, value, is_local => true)` is the
+   * parameterised equivalent with identical transaction-local semantics, so the
+   * tenant is still passed as a bind parameter and never interpolated into SQL.
+   *
+   * Both session names are set: `app.tenant_id` (canonical for new aig_ code)
+   * and `app.current_tenant_id` (read by the existing 007 helpers and by
+   * LiveMonitoringRepository.withTenant, which this deliberately mirrors).
+   *
+   * A call without a valid tenant id throws BEFORE the pool is touched: no
+   * connection is acquired, no BEGIN is issued, no statement runs.
+   */
+  public async withTenantTransaction<T>(
+    tenantId: string,
+    callback: (client: PoolClient) => Promise<T>
+  ): Promise<T> {
+    return withTenantScope(tenantId, callback, (scoped) => this.withTransaction<T>(scoped));
+  }
+
   // --------------------------------------------------------------------------
   // Telemetry & Health Checks
   // --------------------------------------------------------------------------
@@ -725,6 +751,11 @@ export const query = <T = any>(
 
 export const withTransaction = <T>(callback: (client: PoolClient) => Promise<T>): Promise<T> =>
   dbConnector.withTransaction<T>(callback);
+
+export const withTenantTransaction = <T>(
+  tenantId: string,
+  callback: (client: PoolClient) => Promise<T>
+): Promise<T> => dbConnector.withTenantTransaction<T>(tenantId, callback);
 
 export const checkDbHealth = (): Promise<DbHealthReport> => dbConnector.healthCheck();
 
