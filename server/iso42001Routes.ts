@@ -8,6 +8,7 @@
 import { Router, Request, Response, NextFunction } from 'express';
 import crypto from 'crypto';
 import { authenticateTenant } from './middleware/authMiddleware.js';
+import { ISO42001_CLAUSES_4_10 } from '../src/data/iso42001MasterData.js';
 
 export const iso42001Router = Router();
 export const iso42001AiRouter = Router();
@@ -155,6 +156,18 @@ export interface SoAControlRecord {
   updatedBy?: string;
 }
 
+/**
+ * Gate 3a (O-11): stored clause conformity record.
+ * Clause compliance is evidence-backed data, never derived from a tenant identifier.
+ * `clausesSummary.compliantCount` in GET /overview is a count of these rows.
+ */
+export interface ClauseConformityRecord {
+  clauseNumber: string;
+  status: 'CONFORMANT' | 'MINOR_NC' | 'MAJOR_NC' | 'NOT_ASSESSED';
+  evidenceRef?: string;
+  updatedAt: string;
+}
+
 // ----------------------------------------------------------------------------
 // AUTHENTIC ISO/IEC 42001:2023 ANNEX A CONTROLS (38 CONTROLS, 9 DOMAINS)
 // ----------------------------------------------------------------------------
@@ -225,6 +238,7 @@ const tenantRedTeamRuns = new Map<string, RedTeamAttackVector[]>();
 const tenantAuditRecords = new Map<string, AuditRecord[]>();
 const tenantAISIARecords = new Map<string, AISIARecord[]>();
 const tenantSoARecords = new Map<string, Map<string, SoAControlRecord>>();
+const tenantClauseRecords = new Map<string, ClauseConformityRecord[]>();
 
 /**
  * Initializes tenant storage with Zero Fake Data Protocol enforcement:
@@ -479,6 +493,13 @@ function initializeTenantData(tenantId: string) {
     }
     tenantSoARecords.set(tenantId, soaMap);
   }
+
+  if (!tenantClauseRecords.has(tenantId)) {
+    // Gate 3a (O-11): no clause conformity evidence is seeded for any tenant,
+    // including the demonstration tenant. An empty collection is the truthful
+    // baseline and is identical for every tenant.
+    tenantClauseRecords.set(tenantId, []);
+  }
 }
 
 // ----------------------------------------------------------------------------
@@ -511,6 +532,17 @@ iso42001Router.get('/overview', requirePermission('ai_governance.read'), (req: R
     const progressPercent = applicableCount > 0 ? Number(((implementedCount / applicableCount) * 100).toFixed(1)) : 0;
     const readinessScore = progressPercent;
 
+    // Gate 3a (O-11): clause conformity is computed from the tenant's stored clause
+    // records for EVERY tenant. No clause conformity record is seeded for any tenant
+    // (see initializeTenantData), so every tenant reports 0 compliant clauses of 7.
+    // There is no stored certification-stage source in this repository, so the stage
+    // is reported as NOT_ASSESSED rather than inferred.
+    const clauseRecords = tenantClauseRecords.get(tenantId) || [];
+    const totalClauses = ISO42001_CLAUSES_4_10.length;
+    const assessedClauses = clauseRecords.filter(c => c.status !== 'NOT_ASSESSED').length;
+    const compliantClauses = clauseRecords.filter(c => c.status === 'CONFORMANT').length;
+    const clausesProgressPercent = totalClauses > 0 ? Number(((compliantClauses / totalClauses) * 100).toFixed(1)) : 0;
+
     res.json({
       success: true,
       data: {
@@ -518,11 +550,12 @@ iso42001Router.get('/overview', requirePermission('ai_governance.read'), (req: R
         title: 'Artificial Intelligence Management System (AIMS)',
         scope: 'Enterprise AI Development, Deployment, Procurement & Governance',
         readinessScore,
-        certificationStage: tenantId === 'tenant_skanda' ? 'Stage 2 Accredited Certification Preparation' : 'Initial AIMS Scoping & Baseline',
+        certificationStage: 'NOT_ASSESSED',
         clausesSummary: {
-          totalClauses: 7, // Clauses 4 to 10
-          compliantCount: tenantId === 'tenant_skanda' ? 7 : 0,
-          progressPercent: tenantId === 'tenant_skanda' ? 100 : 0
+          totalClauses,
+          assessedClauses,
+          compliantCount: compliantClauses,
+          progressPercent: clausesProgressPercent
         },
         annexAControls: {
           totalControls: totalAnnexA,
@@ -775,9 +808,11 @@ iso42001Router.get('/soa', requirePermission('ai_governance.read'), (req: Reques
       implementedControls,
       inProgressControls,
       excludedControls,
-      soaVersion: tenantId === 'tenant_skanda' ? '2026.4-Enterprise' : '1.0.0-Baseline',
-      ratifiedDate: tenantId === 'tenant_skanda' ? '2026-09-01' : null,
-      ratifiedBy: tenantId === 'tenant_skanda' ? 'Board AI Risk Committee / CISO' : null,
+      // Gate 3a (O-11): no SoA version or ratification record is stored in the tenant
+      // store, so these are null for every tenant rather than a tenant-specific claim.
+      soaVersion: null,
+      ratifiedDate: null,
+      ratifiedBy: null,
       controls: controlsList
     });
   } catch (err: any) {

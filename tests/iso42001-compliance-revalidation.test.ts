@@ -471,6 +471,64 @@ async function runTestSuite() {
       `result: ${redTeamPostData.data.result}`
     );
 
+    // ---------------------------------------------------------------------
+    // Gate 3a (O-11): clause conformity is computed from stored clause records
+    // for every tenant — never asserted per tenant.
+    // ---------------------------------------------------------------------
+    const clausesRes = await fetch(`${baseUrl}/overview`, {
+      headers: { Authorization: `Bearer ${cisoToken}` }
+    });
+    const clausesOverview = await clausesRes.json();
+    const clauseSummary = clausesOverview.data.clausesSummary;
+
+    // Test 43 (Gate 3a / O-11): the clause total comes from the normative set, not a literal.
+    assert(
+      clauseSummary.totalClauses === ISO42001_CLAUSES_4_10.length,
+      'clausesSummary.totalClauses equals the normative clause set from iso42001MasterData',
+      `totalClauses: ${clauseSummary.totalClauses}, ISO42001_CLAUSES_4_10.length: ${ISO42001_CLAUSES_4_10.length}`
+    );
+
+    // Test 44 (Gate 3a / O-11): the demonstration tenant no longer reports 7 of 7.
+    assert(
+      !(clauseSummary.compliantCount === 7 && clauseSummary.progressPercent === 100),
+      'GET /overview for tenant_skanda no longer reports a hard-coded 7 of 7 compliant clauses',
+      `compliantCount: ${clauseSummary.compliantCount}, progressPercent: ${clauseSummary.progressPercent}`
+    );
+
+    // Test 45 (Gate 3a / O-11): the summary is the count of stored clause records.
+    assert(
+      clauseSummary.assessedClauses === 0 && clauseSummary.compliantCount === 0 && clauseSummary.progressPercent === 0,
+      'clausesSummary equals the count computed from stored clause records (none stored → 0 assessed, 0 compliant)',
+      `assessedClauses: ${clauseSummary.assessedClauses}, compliantCount: ${clauseSummary.compliantCount}, progressPercent: ${clauseSummary.progressPercent}`
+    );
+
+    // Test 46 (Gate 3a / O-11): the stage is derived or NOT_ASSESSED, never invented.
+    assert(
+      clausesOverview.data.certificationStage === 'NOT_ASSESSED',
+      'certificationStage is NOT_ASSESSED because no stored certification-stage source exists',
+      `certificationStage: ${clausesOverview.data.certificationStage}`
+    );
+
+    // Test 47 (Gate 3a / O-11): the same computation for a tenant with no demo records.
+    assert(
+      freshOverview.data.clausesSummary.assessedClauses === clauseSummary.assessedClauses &&
+        freshOverview.data.clausesSummary.compliantCount === clauseSummary.compliantCount &&
+        freshOverview.data.clausesSummary.progressPercent === clauseSummary.progressPercent,
+      'Clause summary is computed identically for every tenant (no tenant-specific branch)',
+      `fresh: ${JSON.stringify(freshOverview.data.clausesSummary)}, demo: ${JSON.stringify(clauseSummary)}`
+    );
+
+    // Test 48 (Gate 3a / O-11): SoA version/ratification are not asserted per tenant.
+    const soaMetaRes = await fetch(`${baseUrl}/soa`, {
+      headers: { Authorization: `Bearer ${cisoToken}` }
+    });
+    const soaMeta = await soaMetaRes.json();
+    assert(
+      soaMeta.soaVersion === null && soaMeta.ratifiedDate === null && soaMeta.ratifiedBy === null,
+      'SoA version/ratification are null for every tenant (no ratification record is stored)',
+      `soaVersion: ${soaMeta.soaVersion}, ratifiedDate: ${soaMeta.ratifiedDate}, ratifiedBy: ${soaMeta.ratifiedBy}`
+    );
+
   } finally {
     await new Promise<void>((resolve) => server.close(() => resolve()));
   }

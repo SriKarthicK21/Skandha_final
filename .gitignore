@@ -28,6 +28,9 @@ scratch/
 reports/.chrome-profile*
 release/
 
+# --- Out-of-band artefacts (D11 prebuild, model outputs) ---------------------
+Claude outputs/
+
 # --- Tool / editor workspace state -------------------------------------------
 .freebuff/
 *.tsbuildinfo

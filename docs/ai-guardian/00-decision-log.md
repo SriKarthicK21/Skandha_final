@@ -257,3 +257,43 @@ Those flags are recorded as open items in §4 and repeated in `05-data-model.md`
 | Recorded | 2026-11-13 |
 | Item | `better-sqlite3@11.10.0` publishes no prebuild for Node 24 (ABI 137 asset → 404), which is why `.nvmrc`/`engines` pin `>=22 <24`. A `better-sqlite3@12.x` upgrade would restore Node 24 LTS support. |
 | Status | **OPEN — future ADR.** Option (c) of the restore pass was rejected for now. Requires a dependency change, so it needs its own ADR and approval; not part of Gate 3a. |
+
+## D12 — Fix O-11 in Gate 3a (approved by KarthicK, 2026-11-15)
+
+| Item | Value |
+|---|---|
+| Decision | Fix **O-11** in Gate 3a: remove the `tenant_skanda` branch that returned `clausesSummary.compliantCount: 7`, `progressPercent: 100` and the asserted `certificationStage`, and compute clause conformity from stored clause records for **every** tenant. |
+| Owner | KarthicK (approved in writing, Gate 3a close-out) |
+| Implemented at | Gate 3a — `server/iso42001Routes.ts` (overview + SoA metadata), `tests/iso42001-compliance-revalidation.test.ts` (tests 80–85) |
+| Rationale | Standing Rule 8 and Rule 12: a clause count and a certification stage are facts about evidence. The repository stores **no** clause conformity record and **no** certification-stage source, so the only truthful values are a computed `0` of 7 and `NOT_ASSESSED`. |
+| What changed | Added a tenant-scoped clause record store (`tenantClauseRecords`, in-memory, initialised empty for every tenant with no seeded rows) and `ClauseConformityRecord`; `clausesSummary` now counts those rows; `totalClauses` is sourced from `ISO42001_CLAUSES_4_10.length` instead of the literal 7; `certificationStage` is `NOT_ASSESSED`; `/soa` `soaVersion`/`ratifiedDate`/`ratifiedBy` are `null` for every tenant because no ratification record is stored. |
+| Not changed | The six remaining `tenantId === 'tenant_skanda'` branches in `server/iso42001Routes.ts` are **seed-data** branches only (see O-17). No table, column, migration, API or business logic was deleted. |
+
+## D13 — Gate 3a screenshots via a throwaway worktree and bootstrap administrator (approved by KarthicK, 2026-11-15)
+
+| Item | Value |
+|---|---|
+| Decision | Option **(a)**: capture the Gate 3a screenshots against a **throwaway environment** — a separate `git worktree` outside the repository, with its own `data/` folder and a bootstrap administrator created from environment variables — so the real repository's `data/` is never written to. Timeboxed. |
+| Owner | KarthicK (approved in writing, Gate 3a close-out) |
+| Bootstrap mechanism | `server/services/AuthSessionService.ts:166-190` — `SKANDA_ADMIN_EMAIL`, `SKANDA_ADMIN_PASSWORD` (no default password is shipped, `AuthSessionService.ts:13-15`), `SKANDA_ADMIN_TENANT`, `SKANDA_ADMIN_ORG`, `SKANDA_ADMIN_ROLE`; store location `SKANDA_AUTH_STORE` (`AuthSessionService.ts:128`). |
+| Fallback | If the screenshots cannot be produced without changing application code, or if the bootstrap would write into the real repository's `data/`, the attempt is abandoned, everything created for it is removed, and **O-15** ("screenshots deferred to Gate 5") is recorded instead. |
+
+## O-16 — "Evaluation Sandbox" personas on the login page are misleading
+
+| Item | Value |
+|---|---|
+| Recorded | 2026-11-15, Gate 3a close-out (raised by KarthicK) |
+| Item | The six "Evaluation Sandbox" persona cards on the login page (`src/components/auth/LoginPage.tsx`, around line 1837) are rendered as usable sign-in options, but the server has no credential for them, so submitting one returns **HTTP 401**. A screen that offers a sign-in path the server refuses is a misleading UX. |
+| Status | **OPEN — decision needed in a later gate.** Not changed in Gate 3a (no UI or auth change authorised). |
+| Options for the decision | (a) hide the persona cards unless a demo/evaluation environment provisions them; (b) keep them but label them "not available on this deployment"; (c) keep them and provision real evaluation accounts server-side. Each option touches auth UX or provisioning, so it needs its own decision. |
+| Linked | D2 (demo-flag precedent), O-17 (unlabelled sample data) |
+
+## O-17 — Demonstration seed records carry no sample/simulated marker
+
+| Item | Value |
+|---|---|
+| Recorded | 2026-11-15, Gate 3a close-out (found while classifying the remaining `tenant_skanda` branches for O-11) |
+| Item | Of the six remaining `tenantId === 'tenant_skanda'` branches in `server/iso42001Routes.ts`, two seed rows that are marked `simulated: true` (telemetry :324, red team :363) and four seed rows that are **not** marked: AI systems (:250), audit records (:386), AI-SIAs (:419) and the SoA control statuses (:470, all 38 seeded as `Implemented`). Because the SoA seeds are `Implemented`, `GET /overview` computes `readinessScore: 100` for the demonstration tenant (observed in test 78 of `tests/iso42001-compliance-revalidation.test.ts`: `readinessScore: 100, progress: 100`). |
+| Status | **OPEN — requires a decision before Gate 5.** Left unchanged in Gate 3a: removing or re-status-ing the seed would change the demonstration dataset, and adding a `sample` flag is a data-model change (Standing Rule 11). |
+| Consequence | The numbers are *computed from stored records* (Rule 8 is satisfied mechanically), but the records themselves are demonstration data and are indistinguishable from tenant-entered data in the API payload. Any screen that shows this readiness as measured would overstate it. |
+| Not blocking | Gate 3a close-out: no tenant-specific branch produces a value any more, and the O-11 clause summary is 0 of 7 for every tenant. |
