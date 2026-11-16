@@ -11,6 +11,9 @@
 import { Document, Packer, Paragraph, Table, TableRow, TableCell, TextRun, HeadingLevel, AlignmentType, Section, Footer, PageBreak, Character, DocumentOptions } from 'docx';
 import crypto from 'crypto';
 
+import { buildTenantScopedAiCacheKey, getCachedAiResponse, setCachedAiResponse } from '../lib/aiResponseCache.js';
+import { requireTenantId } from '../lib/tenantGuard.js';
+
 // AI Provider configuration
 export type AiProvider = 'OPENAI' | 'ANTHROPIC' | 'GOOGLE';
 
@@ -68,6 +71,8 @@ export interface GeneratePolicyDocxRequest {
 // Policy DOCX generation response
 export interface GeneratedPolicyDocxResponse {
   success: boolean;
+  /** Gate 3b-2 (O-20): the tenant that produced this document. */
+  tenantId?: string;
   draftId: string;
   generatedAt: string;
   documentTitle: string;
@@ -121,6 +126,17 @@ function getProviderConfig(
   };
 }
 
+// Gate 3b-2 (O-20): the tenant-scoped path for every provider call in this service.
+//
+// Before this, PolicyDocxGenerator called the model with no tenant in the call at
+// all: no cache scope, no record of whose tenant produced the document. Every call
+// now goes through generateAiContentForTenant(), which
+//   - refuses to run without a tenant (fail closed, Rule 4),
+//   - keys the shared tenant-scoped cache by SHA-256(tenant, feature, provider, model,
+//     prompt) via server/lib/aiResponseCache.ts — the single AI cache implementation,
+//   - never caches without a tenant (buildTenantScopedAiCacheKey returns null).
+// The provider itself is unchanged and injectable so the mapping can be tested
+// without a network call.
 // Helper: generate AI content using the selected provider
 async function generateAiContent(
   config: AiProviderConfig,
@@ -187,6 +203,32 @@ async function generateAiContent(
   }
 }
 
+/**
+ * Tenant-scoped provider call. `provider` is injectable for tests; production uses
+ * the real generateAiContent above.
+ */
+export async function generateAiContentForTenant(
+  config: AiProviderConfig,
+  prompt: string,
+  tenantId: string,
+  provider: (c: AiProviderConfig, p: string) => Promise<string> = generateAiContent
+): Promise<string> {
+  const tenant = requireTenantId(tenantId);
+  const cacheKey = buildTenantScopedAiCacheKey(tenant, {
+    feature: 'policy_docx',
+    provider: config.provider,
+    model: config.model,
+    prompt,
+  });
+
+  const cached = getCachedAiResponse(cacheKey);
+  if (cached) return cached.text;
+
+  const text = await provider(config, prompt);
+  setCachedAiResponse(cacheKey, { text, modelUsed: config.model });
+  return text;
+}
+
 // Map document type to display name
 function getDocumentTypeTitle(type: string): string {
   const mapping: Record<string, string> = {
@@ -203,6 +245,8 @@ function getDocumentTypeTitle(type: string): string {
 // Generate the DOCX document content
 async function generateDocxContent(request: GeneratePolicyDocxRequest): Promise<Document> {
   const config = getProviderConfig(request.aiProvider, request.aiApiKey);
+  // Gate 3b-2 (O-20): no tenant, no generation, no cache entry.
+  const tenantId = requireTenantId(request.tenantId);
 
   // Build AI prompt for policy generation
   const orgCtx = request.organizationContext || {};
@@ -234,7 +278,7 @@ async function generateDocxContent(request: GeneratePolicyDocxRequest): Promise<
   try {
     // Generate purpose if not already provided
     if (!purposeText) {
-      purposeText = await generateAiContent(config, purposePrompt);
+      purposeText = await generateAiContentForTenant(config, purposePrompt, tenantId);
     }
   } catch (err) {
     console.warn('AI purpose generation failed, using default', err);
@@ -244,7 +288,7 @@ async function generateDocxContent(request: GeneratePolicyDocxRequest): Promise<
   try {
     // Generate scope if not already provided
     if (!scopeText) {
-      scopeText = await generateAiContent(config, scopePrompt);
+      scopeText = await generateAiContentForTenant(config, scopePrompt, tenantId);
     }
   } catch (err) {
     console.warn('AI scope generation failed, using default', err);
@@ -254,7 +298,7 @@ async function generateDocxContent(request: GeneratePolicyDocxRequest): Promise<
   // Generate objectives
   try {
     const objectivesPrompt = `Generate 4-6 specific, measurable objectives for a ${request.documentType.toLowerCase()} regarding ${request.domainOrTopic.toLowerCase()} in an enterprise setting using ${cloudProviders} infrastructure with ${idp} identity provider. Objectives should cover access control, authentication, audit trails, and regulatory compliance (${request.targetFrameworkCodes.join(', ')}). Return as a JSON array of strings.`;
-    const objectivesRaw = await generateAiContent(config, objectivesPrompt);
+    const objectivesRaw = await generateAiContentForTenant(config, objectivesPrompt, tenantId);
     objectivesText = JSON.parse(objectivesRaw).map((o: string) => o.trim()).filter(o => o.length > 0);
   } catch (err) {
     console.warn('AI objectives generation failed, using defaults', err);
@@ -269,7 +313,7 @@ async function generateDocxContent(request: GeneratePolicyDocxRequest): Promise<
   // Generate control mappings
   try {
     const mappingsPrompt = `Generate 3-5 control mappings for a ${request.documentType.toLowerCase()} regarding ${request.domainOrTopic.toLowerCase()}. Map to relevant framework controls (ISO 27001, SOC 2, ${request.targetFrameworkCodes.join(', ')}). Return as JSON array of objects with "controlCode" and "requirement" properties.`;
-    const mappingsRaw = await generateAiContent(config, mappingsPrompt);
+    const mappingsRaw = await generateAiContentForTenant(config, mappingsPrompt, tenantId);
     controlMappingsText = JSON.parse(mappingsRaw).map((c: any) => ({
       controlCode: c.controlCode || '',
       requirement: c.requirement || '',
@@ -286,7 +330,7 @@ async function generateDocxContent(request: GeneratePolicyDocxRequest): Promise<
   // Generate governance and review
   try {
     const governancePrompt = `Generate governance and review cycle information for a ${request.documentType.toLowerCase()} regarding ${request.domainOrTopic.toLowerCase()}. Return as JSON with "cycle", "owner", and "approver" properties. The cycle should be ANNUAL or BIENNIAL. The owner should be the policy owner role (${request.ownerRole}). The approver should be a high-level governance body.`;
-    const governanceRaw = await generateAiContent(config, governancePrompt);
+    const governanceRaw = await generateAiContentForTenant(config, governancePrompt, tenantId);
     const parsed = JSON.parse(governanceRaw);
     governanceText = {
       cycle: parsed.cycle || 'ANNUAL',
@@ -626,6 +670,7 @@ export class PolicyDocxGenerator {
 
       return {
         success: true,
+        tenantId: request.tenantId,
         draftId,
         generatedAt,
         documentTitle: title,

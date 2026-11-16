@@ -171,6 +171,33 @@ geminiAiChatRouter.post('/transcribe', async (req: Request, res: Response) => {
  * - gemini-3.8-flash for general tasks
  * - gemini-3.1-flash-lite for fast tasks
  */
+// Gate 3b-2 (D18): the only tenantContext fields that may reach the model.
+// Everything else a client sends in that object — tenant id/name, organisation id,
+// org name, role, user id, email, permissions — is dropped before the prompt is
+// built. Identity comes from the verified token (server/lib/requestIdentity.ts:13).
+const TENANT_CONTEXT_DESCRIPTIVE_FIELDS = ['organizationName', 'industry', 'frameworks', 'readinessScore'] as const;
+const TENANT_CONTEXT_NOTICE =
+  'User-supplied context (descriptive only; the acting identity and tenant come from the verified session, never from this text).';
+
+export function buildMultiTurnSystemInstruction(roleSystemInstruction: string, tenantContext: unknown): string {
+  const ctx = (tenantContext && typeof tenantContext === 'object' ? tenantContext : {}) as Record<string, any>;
+
+  const descriptive: Record<string, any> = {};
+  for (const field of TENANT_CONTEXT_DESCRIPTIVE_FIELDS) {
+    const value = ctx[field];
+    if (value !== undefined && value !== null && value !== '') descriptive[field] = value;
+  }
+
+  // Preserve the previous grounding behaviour: no organisation name, no grounding block.
+  if (!descriptive.organizationName) return roleSystemInstruction;
+
+  return `${roleSystemInstruction}\n\n${TENANT_CONTEXT_NOTICE}
+- Organization: ${descriptive.organizationName}
+- Industry: ${descriptive.industry || 'Financial Services / Technology'}
+- Target Frameworks: ${descriptive.frameworks || 'ISO/IEC 27001:2022, MAS TRM, ISO 42001'}
+- Current Readiness: ${descriptive.readinessScore || 96}%`;
+}
+
 geminiAiChatRouter.post('/multi-turn-chat', async (req: Request, res: Response) => {
   try {
     const {
@@ -209,16 +236,12 @@ geminiAiChatRouter.post('/multi-turn-chat', async (req: Request, res: Response) 
     // Fetch role persona configuration
     const selectedRoleConfig = CHATBOT_ROLES[role as keyof typeof CHATBOT_ROLES] || CHATBOT_ROLES.CHIEF_GRC;
 
-    // Grounding with tenant context if available
-    const tenantContextText = tenantContext?.organizationName
-      ? `\n\nActive Tenant Context:
-- Organization: ${tenantContext.organizationName}
-- Industry: ${tenantContext.industry || 'Financial Services / Technology'}
-- Target Frameworks: ${tenantContext.frameworks || 'ISO/IEC 27001:2022, MAS TRM, ISO 42001'}
-- Current Readiness: ${tenantContext.readinessScore || 96}%`
-      : '';
-
-    const systemInstruction = `${selectedRoleConfig.systemInstruction}${tenantContextText}`;
+    // Grounding with the descriptive subset of the client context (D18). Identity
+    // fields are stripped here, before the prompt exists.
+    const systemInstruction = buildMultiTurnSystemInstruction(
+      selectedRoleConfig.systemInstruction,
+      tenantContext
+    );
 
     // Format multi-turn history into the standard GoogleGenAI contents structure
     const contents = messages.map((m: { role: string; text: string }) => ({

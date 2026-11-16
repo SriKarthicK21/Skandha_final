@@ -442,3 +442,14 @@ Those flags are recorded as open items in §4 and repeated in `05-data-model.md`
 | Decision now | **No change.** Access is preserved; the question is recorded for the Gate 5 RBAC review. |
 | Owner | KarthicK — Gate 5 |
 | Note | This is a role/entitlement question, not an isolation defect: the tenant boundary itself is enforced by the token in all cases. |
+
+## O-23 — AI routes cannot be HTTP-tested by spawning the server: data paths are not all environment-configurable (recorded 2026-11-15)
+
+| Item | Value |
+|---|---|
+| Finding | Gate 3b-1 left the 15 `/api/ai/*` routes in `server.ts` without HTTP coverage because importing `server.ts` starts the process. The intended fix — spawn it on a free port with every writable path redirected to a temp dir — is **not safe to do today**: only some paths are environment-configurable. |
+| Env-configurable | `SQLITE_DB_PATH` / `DATABASE_URL` → `server/db/sqliteManager.ts:119`; `SKANDA_AUTH_STORE` → `server/services/AuthSessionService.ts:128`. |
+| NOT env-configurable (cwd-relative, created on startup) | `server.ts:631` `DATA_DIR`; `server/continuousComplianceDb.ts:21`; `server/db/sqliteManager.ts:125,769`; `server/apiV1Routes.ts:14,140`; `server/dashboardRoutes.ts:20`; `server/logoMonitoringRoutes.ts:11,63`; `server/middleware/authMiddleware.ts:84-86` (dev JWT secret file); `server/rbac/authorizationService.ts:57`; `server/repositories/{JsonGrcRepository:54,LiveMonitoringRepository:174,PolicyRepository:69,QuestionnaireRepository:249}` (each accepts a `customPath` but the running server does not pass one). |
+| Why not spawn anyway | Relocating `process.cwd()` would also relocate dotenv loading (losing `JWT_SECRET`, so token signing in the test would not match the child) and the auth-store seed, so the run would not represent the shipped server. Changing a dozen modules to accept path env vars is a storage-layout change and needs its own approval (Rule 11). |
+| Status | **OPEN.** Routes are covered by sharing the exact middleware stack (`tests/ai-guardian/isolation-ai-paths.test.ts`, 20/20) and by live smoke on `:3000`, but not by an in-process spawn. |
+| Next | Gate 3d (CI): introduce a single `SKANDA_DATA_DIR` (default `./data`) used by every store, then add the spawn-based suite. Owner KarthicK. |
