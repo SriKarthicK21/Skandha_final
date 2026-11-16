@@ -410,3 +410,35 @@ Those flags are recorded as open items in §4 and repeated in `05-data-model.md`
 | Decision | Gate 3b-3 delivers the database tenant guard (mechanism + fail-closed tests), the SQLite predicate guard, and tenant-filtered authenticated live streams. It does **not** create the `aig_` tables, does **not** migrate existing repositories, and adds **no dependency**. |
 | SSE model | A connection is bound to its token tenant at registration (`server/lib/tenantSseHub.ts`); an event is delivered only to that tenant; an event with no tenant is delivered to nobody and only counted. Heartbeats are per connection and carry a per-tenant subscriber count. |
 | Why the client changed | `EventSource` cannot send an Authorization header, so an authenticated stream requires a fetch-based reader. This is the mechanism O-18 deferred to a decision; the decision is now made and recorded above. |
+## D19 — Sequence correction: 3b-2 is executed after 3b-3 (recorded 2026-11-15)
+
+| Item | Value |
+|---|---|
+| Decision | The earlier entry "Gate 3b-2 approval record (2026-11-15)" was written **before any 3b-2 work existed**, and it says so explicitly (no commit on any ref, options document absent). Gate 3b-2 is therefore executed **now, after 3b-3**, as a separate gate. The earlier entry is **not edited**; this entry corrects the reading order only. |
+| Consequence | G-01 (client-supplied tenant on legacy routers + the global persistence blob) **remained open** throughout 3b-1 and 3b-3 and is closed — or explicitly carried — only by this gate's evidence. The premature close-out document `12-gate-3b-closeout.md` is rewritten at the end of this gate. |
+| Owner | KarthicK |
+
+## D17 — `ai_assistant.use` confirmed for all 7 canonical roles (recorded 2026-11-15)
+
+| Item | Value |
+|---|---|
+| Decision | The permission `ai_assistant.use` added in Gate 3b-1 (`server/rbac/permissions.ts:148`, granted to all seven canonical roles at `:562-565`) is **confirmed**. No role loses AI access; the fail-closed path is the unauthenticated one (401), not a role-based 403. |
+| Approved by | KarthicK |
+| Note | The concrete 403-on-missing-permission branch stays unreachable by design; the tests assert the 401 fail-closed branch (`tests/ai-guardian/isolation-ai-paths.test.ts` test 20). |
+
+## D18 — `/multi-turn-chat` strips identity fields from client `tenantContext` (recorded 2026-11-15)
+
+| Item | Value |
+|---|---|
+| Decision | `POST /api/v1/ai/multi-turn-chat` accepts a client `tenantContext` object purely as prompt background. Before the prompt is built, every **identity** field is removed (tenant id, tenant name, organisation id/name, role, user id, email and equivalents) and only the remainder is sent, labelled "User-supplied context". Identity always comes from the verified token (`server/lib/requestIdentity.ts:13`). |
+| Why | The field is free-text from the browser; forwarding a client-chosen tenant or role name to a third-party model would let a caller put words in the model's mouth about *who* the user is (prompt-level authority confusion), even though it never influences our own authorisation. |
+| Scope | Prompt construction only — no route path, response shape or permission change. |
+
+## O-22 — Gate 5 RBAC review: which roles may send tenant data to an external model (recorded 2026-11-15)
+
+| Item | Value |
+|---|---|
+| Item | Whether `EXTERNAL_AUDITOR` and `EXECUTIVE_VIEWER` should be able to send tenant business data to an external AI model at all. Today every canonical role holds `ai_assistant.use` (D17), so both can. |
+| Decision now | **No change.** Access is preserved; the question is recorded for the Gate 5 RBAC review. |
+| Owner | KarthicK — Gate 5 |
+| Note | This is a role/entitlement question, not an isolation defect: the tenant boundary itself is enforced by the token in all cases. |
