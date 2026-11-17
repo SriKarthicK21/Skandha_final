@@ -1,0 +1,21 @@
+ID,Severity,Finding,Evidence,Disposition,Phase
+LIRA-CS-01,Critical,No database-enforced tenant isolation in any running environment; runtime role owns all tables,Email A-6 B1-B10; server/lib/tenantGuard.ts; migrations 002/009/013,Do not hold real legal data; PG-1,LIRA-2
+LIRA-CS-02,Critical,Global JSON persistence blob holds all tenants and remains a write path,server.ts /api/persistence/*; data/grc_database.json 7.2 MB,LIRA must never write it; deny test,LIRA-1
+LIRA-CS-03,High,No legal role / matter model / privilege classification / break-glass,grep over server and src,Legal security foundation,LIRA-1
+LIRA-CS-04,High,No legal review or approval entity; approvals are per-module fields; no credentials; no author-reviewer separation,governanceFoundationRoutes.ts (SoA only),Review core,LIRA-1
+LIRA-CS-05,High,Mapping write path ungoverned; caller can post VERIFIED; no effective-mapping view,A-6 W-01; CM-P0-03,Read-only or flag-off until PG-6,LIRA-1/LIRA-6
+LIRA-CS-06,High,DPDP dataset asserts single effective date and IN_FORCE for all dated provisions; no notification refs,src/data/dpdpCanonicalMasterData.ts (9 x effectiveDate 2025-11-13),Needs verification; commencement model,LIRA-1
+LIRA-CS-07,High,Document extraction returns hardcoded parsed values and confidence,server/services/DocumentExtractionService.ts:260-300,Quarantine; do not reuse result path,LIRA-4
+LIRA-CS-08,High,MAS change store seeded with fabricated events and digests,RegulatoryChangeDetectionService.seedDefaultChangeEvents,Reuse algorithm only; never data,LIRA-1/LIRA-5
+LIRA-CS-09,High,AI Regulatory Copilot is keyword matching with hardcoded answers and dates,server/services/regulatory/AIRegulatoryCopilotService.ts,Not the Legal Copilot; gate or retire,LIRA-3
+LIRA-CS-10,High,No source registry / terms register / verification layer / content fingerprint model,No such entity,Create in LIRA-1,LIRA-1
+LIRA-CS-11,High,No KMS; literal-derived master key; no per-document keys,EnterpriseSecretsManager.ts:58;105;143;204; platform D9,PG-4; blocks privileged custody,LIRA-4
+LIRA-CS-12,Medium,MFA and SSO simulated client-side; no step-up authentication,platform F-04; AuthSessionService.ts,No step-up claim on approvals,LIRA-1/LIRA-7
+LIRA-CS-13,Medium,No AI interaction record or prompt/model/source version store,No ai_interactions entity,Create platform entity,LIRA-3
+LIRA-CS-14,Medium,No retrieval layer; grounding impossible on current AI path,No embeddings or vector store,Retrieval service,LIRA-3
+LIRA-CS-15,Medium,No notification infrastructure beyond client toasts and in-memory outbox,OutboxBrokerService.ts,Intent records only; provider blocked,LIRA-5
+LIRA-CS-16,Medium,Entitlements never enforced; Stripe webhook unsigned,BillingEntitlementsService.ts; billingRoutes.ts,Server-side enforcement is new work,LIRA-1/LIRA-7
+LIRA-CS-17,Medium,Dashboard returns hardcoded 96.4 percent posture,server/services/dashboard/ComplianceHealthService.ts:52-55,Do not reuse for LIRA dashboards,LIRA-6
+LIRA-CS-18,Medium,cm_applicability_decisions is 3-state; LIRA needs conditional and requires-review plus versioning,013 sql lines 391-410; controlMapping/types.ts,Additive extension,LIRA-2
+LIRA-CS-19,Low,No migration runner for full 001-014 chain; setup applies 001-005,scripts/setupStagingDb.ts:57-90,Platform prerequisite,LIRA-1
+LIRA-CS-20,Low,146 pre-existing TypeScript errors; no CI,tsc --noEmit this session,Per-file snapshot; no new errors,LIRA-1

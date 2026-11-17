@@ -1,0 +1,16 @@
+ID,Decision,Recommendation,Status,Owner,Blocks
+LIRA-D1,Who performs platform-level legal validation and the liability/terms position,Engage named qualified counsel with written scope; no legally-reviewed label until named,Open,KarthicK,LIRA-1 Layer 3 and all review claims
+LIRA-D2,Jurisdiction and instrument priority,Confirm Wave 1 = India DPDP Act + Rules only,Open,KarthicK,LIRA-1 import scope and LIRA-6
+LIRA-D3,Unified obligation model vs separate legal tables,Unify: regulation as framework; obligation as requirement; LIRA extension tables,Open,KarthicK,LIRA-1 schema
+LIRA-D4,Data residency and region for storage and AI processing,Decide primary region and whether an EU or India region is required; do not default,Open,KarthicK,Any real tenant legal data; PG-4; vendor choice
+LIRA-D5,Privileged and legal-confidential documents and AI processing,Default block; tenant opt-in plus legal sign-off for designated privileged material,Open,KarthicK,LIRA-3 tenant use and LIRA-4
+LIRA-D6,How professional credentials are verified,Tenant-configured verification with recorded method/verifier/expiry,Open,KarthicK,LIRA-1 reviewer credential model
+LIRA-D7,Whether legally meaningful electronic signatures are in scope,Out of scope; approvals are attributable approval records,Open,KarthicK,Any signature claim
+LIRA-D8,Source-terms position,Official sources only for Wave 1; licensed providers deferred,Open,KarthicK,Import and monitoring
+LIRA-D9,Disclaimer and terms wording,Approve draft pending counsel review,Open,KarthicK + counsel,Copilot release
+LIRA-D10,Vector search and RAG infrastructure,PostgreSQL pgvector gated by database decision and PG-1,Open,KarthicK,LIRA-3
+C-1,Prerequisite sequencing,Confirm sequencing in PREREQUISITE_GATE_STATUS section 4,Awaiting confirmation,KarthicK,LIRA-1 start
+C-2,Migration 013 rollout and full-chain migration runner,Approve rollout approach and name environment,Awaiting confirmation,KarthicK,LIRA-1
+C-3,Official-domain allowlist governance,Content administrator plus audit; counsel for non-obvious domains,Awaiting confirmation,KarthicK,Source registration
+C-4,Report packaging to native xlsx and docx,Approve a report-packaging step using existing docx and jszip dependencies,Awaiting confirmation,KarthicK,Client-facing report format
+C-5,LIRA-1 environment,Approve synthetic-only tenant data plus disposable PostgreSQL and no writes to real data,Awaiting confirmation,KarthicK,LIRA-1 execution

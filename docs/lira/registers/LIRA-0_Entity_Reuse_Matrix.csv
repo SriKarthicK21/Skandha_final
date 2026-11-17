@@ -1,0 +1,33 @@
+ID,Entity,Decision,Target,TenantScope,ExistingAsset,Prerequisite,Phase
+E-01,RegulatoryAuthorities,Create,lira_regulatory_authorities,Global,None; MAS-only union in src/types/masRegulatoryIntelligenceTypes.ts,-,LIRA-1
+E-02,RegulatorySources,Create,lira_regulatory_sources,Global,None; RegulatorySourceAdapter interface defines retrieval shape only,Source-terms policy (D-8),LIRA-1
+E-03,SourceTermsRegister,Create,lira_source_terms,Global,Not found, D-8,LIRA-1
+E-04,Regulations,Reuse+Extend,cm_frameworks + lira_regulation_profile,Global,cm_framework_versions with ACTIVE freeze trigger,Migration 013 applied,LIRA-1
+E-05,RegulationVersions,Reuse,cm_framework_versions,Global,Existing version + lineage model,Migration 013 applied,LIRA-1
+E-06,ProvisionCommencement,Create,lira_provision_commencement,Global,None; DpdpRequirement has one effectiveDate field,-,LIRA-1
+E-07,RegulatoryChanges,Create,lira_regulatory_changes,Global,Diff algorithm reusable; seeded data not reusable,-,LIRA-5
+E-08,LegalObligations,Reuse+Extend,cm_requirements kind LEGAL_OBLIGATION + lira_obligation_profile,Global,RequirementKind already includes LEGAL_OBLIGATION,Migration 013 applied,LIRA-1
+E-09,ObligationApplicability,Extend,cm_applicability_decisions + rationale child,Tenant,Existing justification/approver/review-date columns,PG-1 + PG-3,LIRA-2
+E-10,ApplicabilityRuleSets,Create,lira_applicability_rule_sets + rules,Global rules / tenant results,None; MAS engine imperative and MAS-only,Legal review of rules (D-1),LIRA-2
+E-11,ObligationControlMappings,Reuse,cm_requirement_mappings + cm_mapping_reviews,Tenant,Exactly the governed engine entity,PG-6 / A-6,LIRA-6
+E-12,LegalAssessments,Create,lira_legal_assessments,Tenant,None,PG-1,LIRA-2
+E-13,LegalRisks,Extend,risks + lira_legal_risk_profile,Tenant,Canonical risks table; ERM matrix concept,Risks persistence + PG-1,LIRA-2
+E-14,LegalMatters,Create,lira_legal_matters + lira_matter_members,Tenant,None,PG-1 + PG-2,LIRA-1
+E-15,LegalReviews,Create,lira_legal_reviews,Tenant,None; workflow patterns only,PG-2,LIRA-1
+E-16,LegalReviewAssignments,Reuse,Derived from review + membership,Tenant,Separate table would duplicate state,-,LIRA-1
+E-17,ReviewerCredentials,Create,lira_reviewer_credentials,Tenant,None; roles are authorisation only,D-6,LIRA-1
+E-18,LegalOpinions,Create,lira_legal_opinions,Tenant matter-scoped,None,PG-4,LIRA-4
+E-19,LegalDocuments,Create,lira_legal_documents,Tenant matter-scoped,Reuse custody primitives only,PG-4,LIRA-4
+E-20,LegalDocumentVersions,Create,lira_legal_document_versions,Tenant,None,PG-4,LIRA-4
+E-21,LegalDocumentFindings,Create,lira_legal_document_findings,Tenant,None,LIRA-4,LIRA-4
+E-22,LegalApprovals,Merge,lira_legal_reviews decision columns + platform approvals,Tenant,Separate table would fork approval model,Platform decision,LIRA-1
+E-23,RegulatoryImpactAssessments,Create,lira_regulatory_impact_assessments,Tenant,9-stage traversal concept reusable; in-memory today,LIRA-5,LIRA-5
+E-24,LegalEvidenceMappings,Reuse,evidence_links + obligation reference,Tenant,Existing evidence linkage,PG-1,LIRA-6
+E-25,RegulatoryNotifications,Create intent only,lira_notification_intents + platform outbox,Tenant,No notification service exists,Provider O-6,LIRA-5
+E-26,CopilotConversations,Create,lira_copilot_conversations + messages,Tenant private,None,PG-4 + PG-1,LIRA-3
+E-27,CopilotRetrievalLogs,Create,lira_copilot_retrieval_logs,Tenant,None,LIRA-3,LIRA-3
+E-28,AIInteractions,Create,ai_interactions,Tenant,None; platform entity recommended,Platform workstream,LIRA-3
+E-29,EntitlementUsage,Extend,entitlements + usage_events,Tenant,BillingEntitlementsService concept,Platform decision,LIRA-1 quotas
+E-30,Digital signature,Defer,-,-,No qualified signing service,D-7,-
+E-31,External legal-content provider,Defer,-,-,No provider engaged,D-8,-
+E-32,External counsel identity,Defer,-,-,Clean-room service is auditor-specific,D-1 + PG-2,-
