@@ -47,8 +47,8 @@ export const CountryFlag: React.FC<CountryFlagProps> = ({
           viewBox="0 0 36 24"
           className={baseStyle}
           aria-label={title || 'Flag of India'}
-          title={title || 'India'}
         >
+          <title>{title || 'India'}</title>
           {/* Top band: Saffron */}
           <rect width="36" height="8" fill="#FF9933" />
           {/* Middle band: White */}
@@ -83,8 +83,8 @@ export const CountryFlag: React.FC<CountryFlagProps> = ({
           viewBox="0 0 36 24"
           className={baseStyle}
           aria-label={title || 'Flag of the United Kingdom'}
-          title={title || 'United Kingdom'}
         >
+          <title>{title || 'United Kingdom'}</title>
           {/* Field: Navy Blue */}
           <rect width="36" height="24" fill="#012169" />
           {/* White Saltire Diagonals */}
@@ -108,8 +108,8 @@ export const CountryFlag: React.FC<CountryFlagProps> = ({
           viewBox="0 0 36 24"
           className={baseStyle}
           aria-label={title || 'Flag of Singapore'}
-          title={title || 'Singapore'}
         >
+          <title>{title || 'Singapore'}</title>
           <rect width="36" height="12" fill="#ED2939" />
           <rect y="12" width="36" height="12" fill="#FFFFFF" />
           {/* Crescent Moon */}
@@ -129,8 +129,8 @@ export const CountryFlag: React.FC<CountryFlagProps> = ({
           viewBox="0 0 36 24"
           className={baseStyle}
           aria-label={title || 'Flag of the Philippines'}
-          title={title || 'Philippines'}
         >
+          <title>{title || 'Philippines'}</title>
           {/* Top: Royal Blue */}
           <rect width="36" height="12" fill="#0038A8" />
           {/* Bottom: Scarlet Red */}
@@ -166,8 +166,8 @@ export const CountryFlag: React.FC<CountryFlagProps> = ({
           viewBox="0 0 36 24"
           className={baseStyle}
           aria-label={title || 'Flag of the European Union'}
-          title={title || 'European Union'}
         >
+          <title>{title || 'European Union'}</title>
           <rect width="36" height="24" fill="#003399" />
           {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map(deg => {
             const rad = (deg * Math.PI) / 180;
@@ -184,8 +184,8 @@ export const CountryFlag: React.FC<CountryFlagProps> = ({
           viewBox="0 0 36 24"
           className={baseStyle}
           aria-label={title || 'Flag of the United States'}
-          title={title || 'United States'}
         >
+          <title>{title || 'United States'}</title>
           <rect width="36" height="24" fill="#B22234" />
           <rect y="2.5" width="36" height="2.2" fill="#FFFFFF" />
           <rect y="7.2" width="36" height="2.2" fill="#FFFFFF" />
@@ -205,9 +205,42 @@ export const CountryFlag: React.FC<CountryFlagProps> = ({
         </svg>
       );
 
+    case 'DE': // Germany: Black/Red/Gold horizontal tricolor
+    case 'GERMANY':
+      return (
+        <svg viewBox="0 0 36 24" className={baseStyle} aria-label={title || 'Flag of Germany'}>
+          <title>{title || 'Germany'}</title>
+          <rect width="36" height="8" fill="#000000" />
+          <rect y="8" width="36" height="8" fill="#DD0000" />
+          <rect y="16" width="36" height="8" fill="#FFCE00" />
+        </svg>
+      );
+
+    case 'JP': // Japan: White field with Red Crimson Sun disc
+    case 'JAPAN':
+      return (
+        <svg viewBox="0 0 36 24" className={baseStyle} aria-label={title || 'Flag of Japan'}>
+          <title>{title || 'Japan'}</title>
+          <rect width="36" height="24" fill="#FFFFFF" />
+          <circle cx="18" cy="12" r="7.2" fill="#BC002D" />
+        </svg>
+      );
+
+    case 'NG': // Nigeria: Green/White/Green vertical triband
+    case 'NIGERIA':
+      return (
+        <svg viewBox="0 0 36 24" className={baseStyle} aria-label={title || 'Flag of Nigeria'}>
+          <title>{title || 'Nigeria'}</title>
+          <rect width="12" height="24" fill="#008751" />
+          <rect x="12" width="12" height="24" fill="#FFFFFF" />
+          <rect x="24" width="12" height="24" fill="#008751" />
+        </svg>
+      );
+
     case 'AU': // Australia
       return (
-        <svg viewBox="0 0 36 24" className={baseStyle} aria-label={title || 'Flag of Australia'} title={title || 'Australia'}>
+        <svg viewBox="0 0 36 24" className={baseStyle} aria-label={title || 'Flag of Australia'}>
+          <title>{title || 'Australia'}</title>
           <rect width="36" height="24" fill="#00008B" />
           <g transform="scale(0.5)">
             <rect width="36" height="24" fill="#012169" />
@@ -235,7 +268,8 @@ export const CountryFlag: React.FC<CountryFlagProps> = ({
     case 'WORLD':
     case 'ALL':
       return (
-        <svg viewBox="0 0 24 24" className={baseStyle} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-label={title || 'Global'} title={title || 'Global'}>
+        <svg viewBox="0 0 24 24" className={baseStyle} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-label={title || 'Global'}>
+          <title>{title || 'Global'}</title>
           <circle cx="12" cy="12" r="10" stroke="#6366F1" fill="#1E1B4B" />
           <line x1="2" y1="12" x2="22" y2="12" stroke="#818CF8" />
           <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" stroke="#818CF8" />
@@ -245,7 +279,9 @@ export const CountryFlag: React.FC<CountryFlagProps> = ({
     default: // Fallback: Clean country code badge or globe SVG
       if (!code || code === 'GLOBAL' || code === 'DEFAULT') {
         return (
-          <svg viewBox="0 0 24 24" className={baseStyle} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-label={title || 'Global'} title={title || 'Global'}>
+          <svg viewBox="0 0 24 24" className={baseStyle} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-label={title || 'Global'}>
+            <title>{title || 'Global'}</title>
+            <circle cx="12" cy="12" r="10" stroke="#6366F1" fill="#1E1B4B" />
             <circle cx="12" cy="12" r="10" stroke="#6366F1" fill="#1E1B4B" />
             <line x1="2" y1="12" x2="22" y2="12" stroke="#818CF8" />
             <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" stroke="#818CF8" />

@@ -1,0 +1,9 @@
+diff --git a/tests/ztna/schemaGuardChild.ts b/tests/ztna/schemaGuardChild.ts
+index ee792ad..c325f4b 100644
+--- a/tests/ztna/schemaGuardChild.ts
++++ b/tests/ztna/schemaGuardChild.ts
+@@ -1,3 +1,4 @@
++export {}; // L9C: make this file an ES module (top-level await; no global name collisions under tsc)
+ // Child process for tests/ztna-schema-guard.test.ts. Deliberately does NOT import tests/ztna/env.ts:
+ // each scenario controls its own environment before any database module is loaded.
+ const action = process.env.GUARD_ACTION || '';

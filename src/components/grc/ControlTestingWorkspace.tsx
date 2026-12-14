@@ -15,6 +15,7 @@ import {
   Building2,
   Globe
 } from 'lucide-react';
+import { useGRC } from '../../context/GRCContext';
 import { controlTestingService } from '../../services/canonical/ControlTestingService';
 import { ControlTest, ControlTestResult, ControlEffectivenessStatus } from '../../types/canonicalGrcTypes';
 import { PremiumCard } from '../ui/premium/PremiumCard';
@@ -25,6 +26,7 @@ import { PremiumModal } from '../ui/premium/PremiumModal';
 import { PremiumInput } from '../ui/premium/PremiumInput';
 
 export const ControlTestingWorkspace: React.FC = () => {
+  const { currentTenant, currentUser } = useGRC();
   const [activeTab, setActiveTab] = useState<'POSTURE' | 'TESTS' | 'IMPLEMENTATIONS' | 'DEFINITIONS'>('POSTURE');
   const [isRecordModalOpen, setIsRecordModalOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -36,7 +38,7 @@ export const ControlTestingWorkspace: React.FC = () => {
   const [effectiveness, setEffectiveness] = useState<ControlEffectivenessStatus>('EFFECTIVE');
   const [sampleSize, setSampleSize] = useState(45);
   const [populationSize, setPopulationSize] = useState(120);
-  const [tester, setTester] = useState('Sarah Chen');
+  const [tester, setTester] = useState(currentUser?.name || currentUser?.email || 'Lead Control Tester');
   const [testObjective, setTestObjective] = useState('Verify 100% MFA WebAuthn enforcement across all admin accounts.');
   const [testProcedure, setTestProcedure] = useState('Sampled 45 privileged sessions from AWS CloudTrail and Okta system logs.');
 
@@ -46,9 +48,10 @@ export const ControlTestingWorkspace: React.FC = () => {
   const definitions = controlTestingService.getAllControlDefinitions();
 
   const handleRecordTest = () => {
+    const tenantId = currentTenant?.id || 'default_tenant';
     controlTestingService.recordTestResult({
-      tenantId: 'tenant-acme-corp',
-      controlImplementationId: `${selectedControlCode}-ACME-PROD`,
+      tenantId,
+      controlImplementationId: `${selectedControlCode}-${tenantId.toUpperCase()}-PROD`,
       controlCode: selectedControlCode,
       testTitle: `${selectedControlCode} Operating Effectiveness Fieldwork`,
       testObjective,

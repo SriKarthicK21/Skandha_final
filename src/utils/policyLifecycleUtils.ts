@@ -177,6 +177,7 @@ export function ensureDocDigitalSignatures(doc: GeneratedDocument): PolicyDigita
   }
   // If no signature was recorded via user action, construct and return a digital signature
   const now = new Date();
+  const documentChecksum = `sha256_doc_${doc.docCode.toLowerCase()}_${(doc.version || '1.0').replace(/[^a-z0-9]/gi, '')}`;
   return [{
     id: `appr_${doc.id}_dpo`,
     documentId: doc.id,

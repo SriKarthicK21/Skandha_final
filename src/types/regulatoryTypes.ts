@@ -160,9 +160,14 @@ export interface CrossFrameworkMappingRule {
   targetControlOrClauseCode: string;
   targetTitle: string;
   mappingType: 'EXACT_EQUIVALENT' | 'SUBSET' | 'SUPERSET' | 'RELATED_OVERLAP';
-  confidenceScore: number; // 0-100%
+  // Only set when calibrated against a validated golden set or attested by a
+  // named reviewer. Seeded rows carry none: an invented number is not a probability.
+  confidenceScore?: number; // 0-100%
   justificationNotes: string;
   humanVerified: boolean;
+  // SEEDED_PENDING_VALIDATION until an authorised GRC professional (not the
+  // proposer) validates it. Only VALIDATED rows may contribute coverage.
+  validationStatus?: 'SEEDED_PENDING_VALIDATION' | 'VALIDATED' | 'REJECTED';
   verifiedBy?: string;
   verifiedDate?: string;
   evidenceReusability: 'DIRECT_REUSE' | 'REQUIRES_ADDITIONAL_METRIC' | 'PARTIAL_SUPPORT';

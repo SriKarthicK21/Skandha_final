@@ -1,0 +1,10 @@
+tests/ai-guardian/ws1-webhook-security.test.ts rc=0 secs=2
+tests/ztna-security-verification.test.ts rc=0 secs=3
+tests/ztna-decision-schema.test.ts rc=0 secs=1
+tests/ztna-decision-intelligence.test.ts rc=0 secs=3
+tests/ztna-decision-equivalence.test.ts rc=0 secs=1
+tests/ztna-policy-engine.test.ts rc=0 secs=1
+tests/ztna-policy-lifecycle.test.ts rc=0 secs=1
+tests/ztna-cae-pipeline.test.ts rc=0 secs=2
+tests/ztna-storage-policy.test.ts rc=0 secs=1
+tests/platform-audit-ledger.test.ts rc=0 secs=2

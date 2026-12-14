@@ -1,0 +1,15 @@
+{
+  "title": "Privacy & Data Protection Management",
+  "dpdp": "Digital Personal Data Protection Act (DPDP Act 2023)",
+  "ropa": "Record of Processing Activities (ROPA)",
+  "consent": "Data Principal Consent Management",
+  "table": {
+    "activityId": "Processing Activity ID",
+    "purpose": "Purpose of Processing",
+    "categories": "Categories of Personal Data",
+    "dataPrincipals": "Data Principals (Employees / Consumers)",
+    "retention": "Retention Schedule",
+    "crossBorderTransfer": "Cross-Border Transfer Safeguards",
+    "grievanceOfficer": "Data Protection Officer (DPO)"
+  }
+}

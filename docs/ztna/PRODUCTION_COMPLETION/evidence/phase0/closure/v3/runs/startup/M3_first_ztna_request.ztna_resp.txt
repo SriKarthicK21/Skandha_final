@@ -1,0 +1,1 @@
+{"success":false,"error":"Unauthorized: Valid cryptographic Bearer token required. Client-supplied tenant headers are disallowed.","code":"AUTH_TOKEN_MISSING"}

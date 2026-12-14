@@ -1,0 +1,164 @@
+﻿[
+    {
+        "file":  "docs/assurance/ai-guardian-iso42001/exec-003/AUTHORISATION_LOG.md",
+        "bytes":  4031,
+        "mtimeUtc":  "2026-12-02T13:32:47.963Z",
+        "sha256":  "1788ab45adb556c0af52bfbf9d7a90ec8bddb11a521a78e7d89db2b12b612151"
+    },
+    {
+        "file":  "docs/assurance/ai-guardian-iso42001/exec-003/DECISIONS.md",
+        "bytes":  4632,
+        "mtimeUtc":  "2026-12-02T13:26:05.691Z",
+        "sha256":  "f8df586fbfda443806b3a97dbf49dbe5ec9aad0a5a16c0d3e4dea34f89b62232"
+    },
+    {
+        "file":  "docs/assurance/ai-guardian-iso42001/exec-003/EXEC_003_DLP_EVALUATION_PLAN.md",
+        "bytes":  5524,
+        "mtimeUtc":  "2026-12-02T13:26:19.205Z",
+        "sha256":  "8439af7e32fb28195b3b500e2c323e4d9b4f679dbb9cd194cfb18ba2c6a68416"
+    },
+    {
+        "file":  "docs/assurance/ai-guardian-iso42001/exec-003/EXEC_003_ENVIRONMENT_PREREQUISITES.md",
+        "bytes":  3443,
+        "mtimeUtc":  "2026-12-02T13:26:14.706Z",
+        "sha256":  "19024ad4817eaa7523bcadb3fa0db676dbdfecb78285f5a054660f1772d4d861"
+    },
+    {
+        "file":  "docs/assurance/ai-guardian-iso42001/exec-003/EXEC_003_FINDING_REVALIDATION_REGISTER.csv",
+        "bytes":  26356,
+        "mtimeUtc":  "2026-12-02T13:36:05.019Z",
+        "sha256":  "913bdb69e553e0c56a6629e55572da6a2fa8ed850e13aeaa6c57bb8be1c54d98"
+    },
+    {
+        "file":  "docs/assurance/ai-guardian-iso42001/exec-003/EXEC_003_FINDING_REVALIDATION_REGISTER.md",
+        "bytes":  17448,
+        "mtimeUtc":  "2026-12-02T13:35:23.108Z",
+        "sha256":  "748c2487951dfe3f772e7342412832eb2c362b6b50bba562c1b4e0aa24d64392"
+    },
+    {
+        "file":  "docs/assurance/ai-guardian-iso42001/exec-003/EXEC_003_PHASE_00_FINAL_REPORT.md",
+        "bytes":  8465,
+        "mtimeUtc":  "2026-12-02T13:33:29.920Z",
+        "sha256":  "0d74f0b3b92266305188cee98c9a22a169629a0459ebcbba7558048fb24af79a"
+    },
+    {
+        "file":  "docs/assurance/ai-guardian-iso42001/exec-003/EXEC_003_PROGRAMME_CROSSWALK.md",
+        "bytes":  9328,
+        "mtimeUtc":  "2026-12-02T13:26:10.738Z",
+        "sha256":  "2faa5054ab52d707ee7934b8c16e4b90147fe16751f61ff9b1abdf19b6c6fe48"
+    },
+    {
+        "file":  "docs/assurance/ai-guardian-iso42001/exec-003/EXEC_003_REMEDIATION_DEPENDENCY_PLAN.md",
+        "bytes":  7517,
+        "mtimeUtc":  "2026-12-02T13:33:35.373Z",
+        "sha256":  "32f3e737f0a994bfe8c5b603b9a6af654d36b7563362d27e6afe11379fb4553b"
+    },
+    {
+        "file":  "docs/assurance/ai-guardian-iso42001/exec-003/EXEC_003_ROOT_CAUSE_ANALYSIS.md",
+        "bytes":  20919,
+        "mtimeUtc":  "2026-12-02T13:34:15.230Z",
+        "sha256":  "e753978c38e4a749872c748e643d8d081b1e2e4516fda4e29463777c4f4996fc"
+    },
+    {
+        "file":  "docs/assurance/ai-guardian-iso42001/exec-003/PHASE_00_REMEDIATION_BASELINE.md",
+        "bytes":  9321,
+        "mtimeUtc":  "2026-12-02T13:26:01.170Z",
+        "sha256":  "aad386390241d27a607042b495449937039af21085c218cf080d6b36224586d2"
+    },
+    {
+        "file":  "docs/assurance/ai-guardian-iso42001/exec-003/manifests/baseline.sha256",
+        "bytes":  1390493,
+        "mtimeUtc":  "2026-12-02T13:16:46.533Z",
+        "sha256":  "029b24eff15f6b7ed3240b2d1fa93239d752e252e50a1b2885c8e115146c965b"
+    },
+    {
+        "file":  "docs/assurance/ai-guardian-iso42001/exec-003/manifests/exit.sha256",
+        "bytes":  1390493,
+        "mtimeUtc":  "2026-12-02T13:32:17.575Z",
+        "sha256":  "029b24eff15f6b7ed3240b2d1fa93239d752e252e50a1b2885c8e115146c965b"
+    },
+    {
+        "file":  "docs/assurance/ai-guardian-iso42001/exec-003/manifests/prior_programmes_sha256.json",
+        "bytes":  95127,
+        "mtimeUtc":  "2026-12-02T13:16:47.213Z",
+        "sha256":  "2899ddb5bf64896b06a255c62b13a2c0d9163c251bb41a9d10b288bb0a16c1cc"
+    },
+    {
+        "file":  "docs/assurance/ai-guardian-iso42001/exec-003/repro/capture_baseline.mjs",
+        "bytes":  8731,
+        "mtimeUtc":  "2026-12-02T13:16:02.068Z",
+        "sha256":  "7c38aefd6d3753ee16211779eb1a190799c26d27385df41f535bc0fdc37f0534"
+    },
+    {
+        "file":  "docs/assurance/ai-guardian-iso42001/exec-003/repro/repro_phase0_verify.ts",
+        "bytes":  18400,
+        "mtimeUtc":  "2026-12-02T13:23:23.334Z",
+        "sha256":  "1ef4b366dd59defd6a98c50fa8beabde393898c995da80a089bd43eca15b8d68"
+    },
+    {
+        "file":  "docs/assurance/ai-guardian-iso42001/exec-003/repro/verify_exit_manifest.mjs",
+        "bytes":  3849,
+        "mtimeUtc":  "2026-12-02T13:30:26.567Z",
+        "sha256":  "6cef046de5a9c058cdd0f1247b27cfef3a7e69996249212a662eba44feaabf0f"
+    },
+    {
+        "file":  "docs/assurance/ai-guardian-iso42001/exec-003/runs/exit-check/manifest_diff.json",
+        "bytes":  533,
+        "mtimeUtc":  "2026-12-02T13:32:18.138Z",
+        "sha256":  "4162b9885e0a10252b1aa5f2845b24322c8cbb2e4e98346a25a2a14e4927454b"
+    },
+    {
+        "file":  "docs/assurance/ai-guardian-iso42001/exec-003/runs/p0-baseline/ai_egress_lines.json",
+        "bytes":  8061,
+        "mtimeUtc":  "2026-12-02T13:19:55.327Z",
+        "sha256":  "eceb159d40101f34f6c30ce2c0979a429d57eb9c1ee1cee249d80a53cfadbed5"
+    },
+    {
+        "file":  "docs/assurance/ai-guardian-iso42001/exec-003/runs/p0-baseline/baseline_capture.json",
+        "bytes":  21270,
+        "mtimeUtc":  "2026-12-02T13:16:48.963Z",
+        "sha256":  "f8fda19e95facd023d450dec04479d3f85ad8f3a3a55dc9a9c05888e72257c0b"
+    },
+    {
+        "file":  "docs/assurance/ai-guardian-iso42001/exec-003/runs/p0-baseline/git_status_porcelain_v2.txt",
+        "bytes":  34868,
+        "mtimeUtc":  "2026-12-02T13:16:16.743Z",
+        "sha256":  "45bf361db4e2575091cf09c70471f1ee81046b9801069fb288d6e2388405df54"
+    },
+    {
+        "file":  "docs/assurance/ai-guardian-iso42001/exec-003/runs/p0-baseline/rbac_test.log",
+        "bytes":  14440,
+        "mtimeUtc":  "2026-12-02T13:21:16.723Z",
+        "sha256":  "557269919b4c134209a0667e7a8174f61a87df117bdf3d61d348fb1e42d27980"
+    },
+    {
+        "file":  "docs/assurance/ai-guardian-iso42001/exec-003/runs/p0-baseline/tsc_ext.log",
+        "bytes":  880,
+        "mtimeUtc":  "2026-12-02T13:19:36.969Z",
+        "sha256":  "10fef480e18d4f4be544867387faf10def4ed499bf0ffd7df2d5b39f953b08a6"
+    },
+    {
+        "file":  "docs/assurance/ai-guardian-iso42001/exec-003/runs/p0-baseline/tsc_root.log",
+        "bytes":  826,
+        "mtimeUtc":  "2026-12-02T13:17:54.154Z",
+        "sha256":  "8fddd44c70d25a2afe74f1fd9c353b4b5bf7fd01cae235139fab4a2683566242"
+    },
+    {
+        "file":  "docs/assurance/ai-guardian-iso42001/exec-003/runs/p0-baseline/vitest-results.json",
+        "bytes":  10473,
+        "mtimeUtc":  "2026-12-02T13:21:11.754Z",
+        "sha256":  "43fc07a04ef804f05ccbc7d0fc54de7530021a715652e4709a3dafc5b81ca203"
+    },
+    {
+        "file":  "docs/assurance/ai-guardian-iso42001/exec-003/runs/p0-baseline/vitest.log",
+        "bytes":  3548,
+        "mtimeUtc":  "2026-12-02T13:21:11.755Z",
+        "sha256":  "544beff98d3f4311fe0b937929afb543c59baf69af1e52f5448fc68eca463cad"
+    },
+    {
+        "file":  "docs/assurance/ai-guardian-iso42001/exec-003/runs/revalidation/revalidation_results.json",
+        "bytes":  1525,
+        "mtimeUtc":  "2026-12-02T13:23:49.661Z",
+        "sha256":  "3990f13c63ba65679a9dd6846a2acc81bb9ed13d14e3097c126a85cca106467d"
+    }
+]

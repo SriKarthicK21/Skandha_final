@@ -64,7 +64,7 @@ export const PlatformSettingsWorkspace: React.FC<PlatformSettingsWorkspaceProps>
   }
 
   const stats: WorkspaceStat[] = [
-    { label: 'SaaS Plan Tier', value: 'Apex Global' },
+    { label: 'SaaS Plan Tier', value: 'Enterprise Sovereign' },
     { label: 'Active Users', value: users?.length || 8 },
     { label: 'Security Role', value: currentRole || 'CISO' },
     { label: 'Cloud Residency', value: 'Singapore (AWS)' }

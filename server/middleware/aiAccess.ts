@@ -11,7 +11,8 @@
 import type { Request, Response, NextFunction } from 'express';
 import { authenticateTenant } from './authMiddleware.js';
 import { getPermissionsForRole, PERMISSIONS } from '../rbac/permissions.js';
-import { enterpriseAuditService } from '../services/EnterpriseAuditService.js';
+// Gate 3b-2 (WS-4): the mismatch guard has ONE implementation, in tenantGuard.
+import { rejectTenantMismatch } from '../lib/tenantGuard.js';
 
 export const AI_ASSISTANT_PERMISSION = PERMISSIONS.AI_ASSISTANT_USE;
 
@@ -52,44 +53,15 @@ export function requireAiAssistantPermission(req: Request, res: Response, next: 
 }
 
 /**
- * Refuses a body/header tenant that contradicts the token tenant. The token
- * tenant always wins; a contradiction is an audited 403 rather than a silent
- * downgrade. Headers are already rejected by authenticateTenant.
+ * Refuses a body tenant that contradicts the token tenant (AI routes). Behaviour is
+ * unchanged from Gate 3b-1; the implementation now lives in server/lib/tenantGuard.ts
+ * so the legacy routers and the AI routes share one guard instead of two copies.
+ * Headers are already rejected by authenticateTenant.
  */
-export function rejectBodyTenantMismatch(req: Request, res: Response, next: NextFunction): void {
-  const ctx = req.tenantContext;
-  const bodyTenant = req.body && typeof req.body === 'object' ? (req.body as any).tenantId : undefined;
-
-  if (!ctx || !ctx.tenantId) {
-    res.status(401).json({ success: false, error: 'Unauthorized: verified token required', code: 'AUTH_TOKEN_MISSING' });
-    return;
-  }
-
-  if (typeof bodyTenant === 'string' && bodyTenant.length > 0 && bodyTenant !== ctx.tenantId) {
-    try {
-      enterpriseAuditService.recordAuditLog({
-        tenantId: ctx.tenantId,
-        actor: ctx.email || ctx.userId || 'unknown',
-        actorRole: ctx.role || 'UNKNOWN',
-        action: 'AI_ROUTE_TENANT_MISMATCH_BLOCKED',
-        entity: 'AiRoute',
-        entityId: req.originalUrl || req.path,
-        reason: 'Request body carried a tenant that differs from the authenticated token tenant; request refused.',
-        actorIp: (req.ip as string) || 'unknown'
-      } as any);
-    } catch {
-      // Audit failures must never widen access: the 403 below still applies.
-    }
-    res.status(403).json({
-      success: false,
-      error: 'Forbidden: body tenant does not match the authenticated tenant',
-      code: 'TENANT_MISMATCH_BLOCKED'
-    });
-    return;
-  }
-
-  next();
-}
+export const rejectBodyTenantMismatch = rejectTenantMismatch({
+  action: 'AI_ROUTE_TENANT_MISMATCH_BLOCKED',
+  sources: ['body']
+});
 
 /** Router-level stack used by every AI router and AI route. */
 export const authenticateAiTenant = [authenticateTenant, requireAiAssistantPermission, rejectBodyTenantMismatch];

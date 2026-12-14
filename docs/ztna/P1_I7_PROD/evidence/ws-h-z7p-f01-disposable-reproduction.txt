@@ -1,0 +1,8 @@
+jobs_off (e2e_item7_r2):
+[SqliteManager] Connecting to SQLite database at: C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f6f36b70257a32ec\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\dbs\e2e_item7_r2.sqlite
+security_events_for_tenant=2
+item7_schema_objects_in_disposable_db=[]
+jobs_on 2s interval, 10s (f01_jobs_on):
+[SqliteManager] Connecting to SQLite database at: C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f6f36b70257a32ec\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\dbs\f01_jobs_on.sqlite
+security_events_for_tenant=0
+item7_schema_objects_in_disposable_db=["trg_ztna_decisions_no_update","ztna_decision_explanations","ztna_decision_reasons","ztna_decision_replays"]

@@ -1,10 +1,11 @@
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useGRC } from '../../context/GRCContext';
 import { SidebarNavTooltip, SidebarNavTooltipData } from './SidebarNavTooltip';
 import { SidebarSkeletonLoader } from './SidebarSkeletonLoader';
 import { isModuleAllowed } from '../../utils/frameworkVisibility';
 import { isDemoModeEnabled } from '../../utils/demoMode';
-import { NAV_DESTINATIONS, NavDestination, NavIconName, findDestinationId } from '../../navigation/navConfig';
+import { NAV_DESTINATIONS, NavDestination, NavIconName, NavLink, findDestinationId } from '../../navigation/navConfig';
 import {
   House,
   ShieldCheck,
@@ -56,6 +57,72 @@ const ICONS: Record<NavIconName, IconCmp> = {
   admin: Settings,
 };
 
+const DESTINATION_KEY_MAP: Record<string, string> = {
+  home: 'sections.dashboard',
+  compliance: 'sections.compliance',
+  organisation: 'sections.governance',
+  risks_controls: 'sections.risk',
+  evidence: 'sections.controlsEvidence',
+  audits: 'sections.auditAssurance',
+  ai_governance: 'sections.skandaIntelligence',
+  monitoring: 'sections.monitoring',
+  reports: 'sections.reportsIntelligence',
+  admin: 'sections.settings',
+};
+
+const MODULE_KEY_MAP: Record<string, string> = {
+  command_center: 'commandCenter',
+  my_work: 'myWork',
+  next_best_action: 'nextBestAction',
+  executive_view: 'executiveOverview',
+  frameworks: 'frameworks',
+  implementation_journey: 'guidedJourney',
+  iso27001: 'iso27001',
+  gap_assessment: 'gapAssessment',
+  statement_of_applicability: 'soa',
+  crosswalk: 'crosswalk',
+  iso27701_pims: 'iso27701',
+  dpdp: 'dpdp',
+  mas_trm: 'masTrm',
+  hipaa: 'hipaa',
+  pci_dss: 'pciDss',
+  org_scope: 'orgScope',
+  departments: 'departments',
+  organizational_discovery: 'organizationalDiscovery',
+  stakeholder_obligations: 'stakeholderObligations',
+  assets: 'assets',
+  data_information: 'dataAssets',
+  vendors: 'vendors',
+  risk_register: 'riskRegister',
+  risk_map: 'riskHeatmap',
+  risk_treatment: 'riskTreatmentSimulator',
+  control_library: 'controlLibrary',
+  control_testing: 'controlTesting',
+  policies: 'policies',
+  policy_governance: 'policyGovernance',
+  evidence_centre: 'evidenceCentre',
+  evidence_upload: 'evidenceUpload',
+  internal_audit: 'internalAudit',
+  findings_capa: 'findingsCapa',
+  remediation_desk: 'remediationDesk',
+  management_review: 'managementReview',
+  auditor_portal: 'auditorPortal',
+  auditor_clean_room: 'auditorCleanRoom',
+  audit_sampling_calculator: 'auditSampling',
+  iso42001: 'iso42001',
+  live_monitoring: 'continuousEvidence',
+  integrations: 'integrations',
+  reports_analytics: 'reports',
+  ciso_executive_summary: 'cisoOnePager',
+  compliance_maturity_scorecard: 'maturityScorecard',
+  settings: 'settings',
+  user_access_management: 'usersRbac',
+  workflows: 'workflows',
+  audit_trail: 'auditTrail',
+  saas_hub: 'saasHub',
+  super_admin_portfolio: 'superAdmin',
+};
+
 export const Sidebar: React.FC<SidebarProps> = ({
   isCollapsed = false,
   onToggleCollapse,
@@ -77,6 +144,31 @@ export const Sidebar: React.FC<SidebarProps> = ({
     canUserAccessModule,
     disableRolePreview,
   } = useGRC();
+  const { t } = useTranslation(['navigation', 'common']);
+
+  const getTranslatedDestinationLabel = useCallback(
+    (d: NavDestination): string => {
+      const key = DESTINATION_KEY_MAP[d.id];
+      if (key) {
+        const translated = t(`navigation:${key}`, { defaultValue: '' });
+        if (translated) return translated;
+      }
+      return d.label;
+    },
+    [t],
+  );
+
+  const getTranslatedModuleLabel = useCallback(
+    (l: NavLink): string => {
+      const key = MODULE_KEY_MAP[l.moduleId];
+      if (key) {
+        const translated = t(`navigation:modules.${key}`, { defaultValue: '' });
+        if (translated) return translated;
+      }
+      return l.label;
+    },
+    [t],
+  );
 
   const [searchQuery, setSearchQuery] = useState('');
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
@@ -125,15 +217,22 @@ export const Sidebar: React.FC<SidebarProps> = ({
         result.push({ ...d, links });
         continue;
       }
-      const destMatch = d.label.toLowerCase().includes(q);
-      const matching = links.filter(
-        (l) => l.label.toLowerCase().includes(q) || (l.technical || '').toLowerCase().includes(q) || l.moduleId.includes(q),
-      );
+      const dLabel = getTranslatedDestinationLabel(d);
+      const destMatch = dLabel.toLowerCase().includes(q) || d.label.toLowerCase().includes(q);
+      const matching = links.filter((l) => {
+        const lLabel = getTranslatedModuleLabel(l);
+        return (
+          lLabel.toLowerCase().includes(q) ||
+          l.label.toLowerCase().includes(q) ||
+          (l.technical || '').toLowerCase().includes(q) ||
+          l.moduleId.includes(q)
+        );
+      });
       if (destMatch || matching.length > 0) result.push({ ...d, links: matching.length > 0 ? matching : links });
     }
     return result;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchQuery, currentRole, previewRole, isPreviewRoleActive, currentTenant?.selectedFrameworks]);
+  }, [searchQuery, currentRole, previewRole, isPreviewRoleActive, currentTenant?.selectedFrameworks, getTranslatedDestinationLabel, getTranslatedModuleLabel]);
 
   const isExpanded = useCallback(
     (id: string) => {
@@ -163,6 +262,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     const badge = badgeFor(d.id);
     const listId = `nav-links-${d.id}${isMobileView ? '-m' : ''}`;
     const rail = !showLabel;
+    const dLabel = getTranslatedDestinationLabel(d);
 
     return (
       <li key={d.id}>
@@ -178,22 +278,22 @@ export const Sidebar: React.FC<SidebarProps> = ({
             type="button"
             data-tour={isMobileView ? undefined : `nav-${d.id}`}
             aria-current={activeModule === d.moduleId ? 'page' : undefined}
-            aria-label={rail ? d.label : undefined}
+            aria-label={rail ? dLabel : undefined}
             title={rail ? undefined : d.description}
             onClick={() => {
               setExpanded((p) => ({ ...p, [d.id]: true }));
               go(d.moduleId, isMobileView ? closeMobile : undefined);
             }}
-            onMouseEnter={(e) => rail && showTip(e.currentTarget, d.label, badge)}
+            onMouseEnter={(e) => rail && showTip(e.currentTarget, dLabel, badge)}
             onMouseLeave={() => rail && setHoveredTooltip(null)}
-            onFocus={(e) => rail && showTip(e.currentTarget, d.label, badge)}
+            onFocus={(e) => rail && showTip(e.currentTarget, dLabel, badge)}
             onBlur={() => rail && setHoveredTooltip(null)}
             className={`flex-1 min-w-0 flex items-center gap-2.5 h-9 rounded-lg text-sm cursor-pointer ${rail ? 'justify-center px-0' : 'px-2.5'} ${
               isActive ? 'font-semibold text-slate-900 dark:text-white' : 'font-medium text-slate-700 dark:text-slate-300'
             }`}
           >
             <Icon aria-hidden className={`w-4 h-4 shrink-0 ${isActive ? 'text-primary-600 dark:text-primary-400' : 'text-slate-500 dark:text-slate-400'}`} />
-            {!rail && <span className="truncate text-left">{d.label}</span>}
+            {!rail && <span className="truncate text-left">{dLabel}</span>}
             {!rail && badge !== undefined && (
               <span className="ml-auto text-xs font-semibold px-1.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-100">
                 {badge}
@@ -207,7 +307,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               onClick={() => setExpanded((p) => ({ ...p, [d.id]: !open }))}
               aria-expanded={open}
               aria-controls={listId}
-              aria-label={`${open ? 'Hide' : 'Show'} ${d.label} pages`}
+              aria-label={`${open ? 'Hide' : 'Show'} ${dLabel} pages`}
               className="shrink-0 w-8 h-8 mr-0.5 flex items-center justify-center rounded-md text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-700/60 cursor-pointer"
             >
               <ChevronDown aria-hidden className={`w-4 h-4 transition-transform duration-150 ${open ? '' : '-rotate-90'}`} />
@@ -219,6 +319,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <ul id={listId} className="ml-4 pl-3 my-1 border-l border-slate-200 dark:border-slate-800 space-y-0.5">
             {d.links.map((l) => {
               const isSub = activeModule === l.moduleId;
+              const lLabel = getTranslatedModuleLabel(l);
               return (
                 <li key={l.moduleId}>
                   <button
@@ -232,7 +333,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         : 'text-slate-700 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-slate-800/50'
                     }`}
                   >
-                    <span className="truncate">{l.label}</span>
+                    <span className="truncate">{lLabel}</span>
                   </button>
                 </li>
               );
@@ -247,9 +348,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
     if (visibleDestinations.length === 0) {
       return (
         <div className="py-8 px-3 text-center">
-          <p className="text-xs text-slate-700 dark:text-slate-400">No pages match &ldquo;{searchQuery}&rdquo;.</p>
+          <p className="text-xs text-slate-700 dark:text-slate-400">{t('common:feedback.emptyState', `No pages match "${searchQuery}".`)}</p>
           <button type="button" onClick={() => setSearchQuery('')} className="mt-2 text-xs font-semibold text-primary-700 dark:text-primary-300 underline">
-            Clear filter
+            {t('common:actions.clearFilter', 'Clear filter')}
           </button>
         </div>
       );
@@ -272,7 +373,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     <div className="relative flex items-center">
       <Search aria-hidden className="w-3.5 h-3.5 absolute left-2.5 text-slate-500 pointer-events-none" />
       <label htmlFor={id} className="sr-only">
-        Find a page
+        {t('common:actions.search', 'Find a page')}
       </label>
       <input
         id={id}
@@ -280,11 +381,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
         value={searchQuery}
         onChange={(e) => setSearchQuery(e.target.value)}
         onKeyDown={(e) => e.key === 'Escape' && setSearchQuery('')}
-        placeholder="Find a page…"
+        placeholder={t('common:actions.search', 'Find a page…')}
         className="w-full h-8 pl-8 pr-7 text-xs rounded-lg border bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 placeholder-slate-500 border-slate-300 dark:border-slate-700"
       />
       {searchQuery && (
-        <button type="button" onClick={() => setSearchQuery('')} className="absolute right-1 w-6 h-6 flex items-center justify-center rounded text-slate-500" aria-label="Clear filter">
+        <button type="button" onClick={() => setSearchQuery('')} className="absolute right-1 w-6 h-6 flex items-center justify-center rounded text-slate-500" aria-label={t('common:actions.clearFilter', 'Clear filter')}>
           <X aria-hidden className="w-3 h-3" />
         </button>
       )}
@@ -296,11 +397,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
       type="button"
       data-tour={compact ? undefined : 'tour-button'}
       onClick={() => window.dispatchEvent(new CustomEvent('skanda:start-tour'))}
-      aria-label={compact ? 'How to use SKANDA (guided tour)' : undefined}
+      aria-label={compact ? t('navigation:modules.guidedJourney', 'How to use SKANDA (guided tour)') : undefined}
       className={`w-full flex items-center gap-2 h-9 rounded-lg text-xs font-semibold text-primary-700 dark:text-primary-300 hover:bg-primary-50 dark:hover:bg-primary-950/40 cursor-pointer ${compact ? 'justify-center' : 'px-2.5'}`}
     >
       <GraduationCap aria-hidden className="w-4 h-4 shrink-0" />
-      {!compact && <span>How to use SKANDA</span>}
+      {!compact && <span>{t('navigation:modules.guidedJourney', 'How to use SKANDA')}</span>}
     </button>
   );
 
@@ -320,8 +421,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
           type="button"
           onClick={logout}
           className="w-8 h-8 flex items-center justify-center rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 cursor-pointer"
-          aria-label="Sign out"
-          title="Sign out"
+          aria-label={t('common:actions.close', 'Sign out')}
+          title={t('common:actions.close', 'Sign out')}
         >
           <LogOut aria-hidden className="w-4 h-4" />
         </button>
@@ -342,7 +443,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       >
         <nav aria-label="Main" className="flex-1 min-h-0 flex flex-col">
           <div className={`h-11 px-3 border-b shrink-0 flex items-center border-stroke ${isCollapsed ? 'justify-center' : 'justify-between'}`}>
-            {!isCollapsed && <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">Menu</span>}
+            {!isCollapsed && <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">{t('common:labels.overview', 'Menu')}</span>}
             {onToggleCollapse && (
               <button
                 type="button"

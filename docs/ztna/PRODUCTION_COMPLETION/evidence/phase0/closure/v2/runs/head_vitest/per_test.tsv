@@ -1,0 +1,23 @@
+VITEST	tests/unit/securityQuickFixes.test.ts > request identity (findings F-03, F-05, F-07) > uses the verified token tenant and ignores client-supplied values	PASS
+VITEST	tests/unit/securityQuickFixes.test.ts > request identity (findings F-03, F-05, F-07) > without sign-in, only accepts safe identifiers (no path traversal)	PASS
+VITEST	tests/unit/securityQuickFixes.test.ts > evidence vault path guard (finding F-03) > refuses a tenant id that would write outside the vault	PASS
+VITEST	tests/ui/navConfig.test.ts > single navigation config > has exactly ten destinations with Administration placed at the bottom	PASS
+VITEST	tests/ui/navConfig.test.ts > single navigation config > every sidebar link opens a screen that exists in App.tsx	PASS
+VITEST	tests/ui/navConfig.test.ts > single navigation config > every legacy route key in App.tsx resolves to a new location (nothing orphaned)	PASS
+VITEST	tests/ui/navConfig.test.ts > single navigation config > builds real URLs and still reads old ?module= links	PASS
+VITEST	tests/ui/navConfig.test.ts > single navigation config > gives plain-language breadcrumbs	PASS
+VITEST	tests/ui/ProductTour.test.tsx > ProductTour > shows step 1 of N as an accessible dialog and moves forward and back	PASS
+VITEST	tests/ui/ProductTour.test.tsx > ProductTour > closes on Escape without marking it finished, and Finish on the last step reports completion	PASS
+VITEST	tests/ui/ProductTour.test.tsx > ProductTour > falls back to a centred card when the target is not on screen	PASS
+VITEST	tests/ui/ProductTour.test.tsx > ProductTour > remembers completion	PASS
+VITEST	tests/ui/LandingAndLayout.test.tsx > LandingPage > has one H1 and the two entry actions	PASS
+VITEST	tests/ui/LandingAndLayout.test.tsx > LandingPage > shows no invented statistics	PASS
+VITEST	tests/ui/LandingAndLayout.test.tsx > PageLayout > renders title, breadcrumbs and content when ready	PASS
+VITEST	tests/ui/LandingAndLayout.test.tsx > PageLayout > renders the { kind: 'loading' } state instead of content	PASS
+VITEST	tests/ui/LandingAndLayout.test.tsx > PageLayout > renders the { kind: 'empty', title: 'No risks yet' } state instead of content	PASS
+VITEST	tests/ui/LandingAndLayout.test.tsx > PageLayout > renders the { kind: 'error' } state instead of content	PASS
+VITEST	tests/ui/LandingAndLayout.test.tsx > PageLayout > renders the { kind: 'no-permission' } state instead of content	PASS
+VITEST	tests/ui/LandingAndLayout.test.tsx > PageLayout > error state offers a retry	PASS
+VITEST	tests/ui/tokens.test.ts > one token source > CSS brand scale matches designTokens.ts	PASS
+VITEST	tests/ui/tokens.test.ts > one token source > CSS type scale matches designTokens.ts and never goes below 12px	PASS
+VITEST	tests/ui/tokens.test.ts > one token source > no component uses an arbitrary font size below 12px	FAIL

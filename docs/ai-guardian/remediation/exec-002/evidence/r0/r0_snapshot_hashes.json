@@ -1,0 +1,37 @@
+{
+  "workingTreePatch": {
+    "path": "docs/ai-guardian/remediation/exec-002/evidence/r0/working-tree.patch",
+    "bytes": 1243108,
+    "sha256": "d100a4954ba8b3f6ee83d4ac14ada50b168e1121f5a96f63ca1ea0b3cb5941a9"
+  },
+  "stagedPatch": {
+    "path": "docs/ai-guardian/remediation/exec-002/evidence/r0/staged.patch",
+    "bytes": 33650,
+    "sha256": "6daf263e169e2e33e26d782eee9fe525d7c87c0e7150bb0abbba75adb39432db"
+  },
+  "untrackedZip": {
+    "path": "docs/ai-guardian/remediation/exec-002/evidence/r0/untracked_aig_snapshot.zip",
+    "bytes": 281394,
+    "sha256": "c4d139e5229f25bb48f7e238f346b21921bc824a21fc28eff24eab3c1898edd0"
+  },
+  "untrackedManifest": {
+    "path": "docs/ai-guardian/remediation/exec-002/evidence/r0/untracked_aig_manifest.json",
+    "bytes": 20332,
+    "sha256": "1c7598d0a073aea0bc1c72d3bd84e3737784fb13dcfab6fdfad97dcac89d6d39"
+  },
+  "statusV2": {
+    "path": "docs/ai-guardian/remediation/exec-002/evidence/r0/git_status_porcelain_v2.txt",
+    "bytes": 34818,
+    "sha256": "c32fbb0b149c103cd6fe01adecf5a557955e88110b58027dc8996c55e7a075d6"
+  },
+  "criticalHashes": {
+    "path": "docs/ai-guardian/remediation/exec-002/evidence/r0/critical_files_sha256.json",
+    "bytes": 8059,
+    "sha256": "dbb3b4261736fd188e53cf0a8e17b5fe98dfe0cb2d59b3d73c20b386983e0467"
+  },
+  "migrationSequence": {
+    "path": "docs/ai-guardian/remediation/exec-002/evidence/r0/migration_sequence.json",
+    "bytes": 1497,
+    "sha256": "4c4d5ef04fbdf9fb11faa69246d806cbfc37669d648089b5cf2e13c4669cea65"
+  }
+}

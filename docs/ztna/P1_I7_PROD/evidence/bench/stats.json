@@ -1,0 +1,108 @@
+{
+ "n": {
+  "A": 10,
+  "B": 10
+ },
+ "metrics": {
+  "p50": {
+   "A": {
+    "median": 3.473,
+    "sd": 0.269,
+    "min": 2.788,
+    "max": 3.705
+   },
+   "B": {
+    "median": 4.521,
+    "sd": 0.427,
+    "min": 3.888,
+    "max": 5.22
+   },
+   "overheadPct": 30.2,
+   "ci95Pct": [
+    23.4,
+    48.3
+   ],
+   "significant": true
+  },
+  "p95": {
+   "A": {
+    "median": 36.776,
+    "sd": 3.197,
+    "min": 33.848,
+    "max": 43.826
+   },
+   "B": {
+    "median": 42.152,
+    "sd": 3.34,
+    "min": 39.881,
+    "max": 48.111
+   },
+   "overheadPct": 14.6,
+   "ci95Pct": [
+    4.5,
+    28.1
+   ],
+   "significant": true
+  },
+  "p99": {
+   "A": {
+    "median": 53.072,
+    "sd": 4.3,
+    "min": 42.517,
+    "max": 57.159
+   },
+   "B": {
+    "median": 55.48,
+    "sd": 17.121,
+    "min": 45.402,
+    "max": 106.074
+   },
+   "overheadPct": 4.5,
+   "ci95Pct": [
+    -5.3,
+    14.8
+   ],
+   "significant": false
+  },
+  "cpuMsPerEval": {
+   "A": {
+    "median": 5.25,
+    "sd": 0.402,
+    "min": 4.383,
+    "max": 5.734
+   },
+   "B": {
+    "median": 7.461,
+    "sd": 0.596,
+    "min": 6.625,
+    "max": 8.3125
+   },
+   "overheadPct": 42.1,
+   "ci95Pct": [
+    33.5,
+    59.3
+   ],
+   "significant": true
+  },
+  "wallMs": {
+   "A": {
+    "median": 12233,
+    "sd": 1002.241,
+    "min": 10168,
+    "max": 13777
+   },
+   "B": {
+    "median": 17129,
+    "sd": 2942.723,
+    "min": 14831,
+    "max": 24281
+   },
+   "overheadPct": 40,
+   "ci95Pct": [
+    25.6,
+    59.7
+   ],
+   "significant": true
+  }
+ }
+}

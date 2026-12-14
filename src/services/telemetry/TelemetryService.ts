@@ -12,14 +12,22 @@ import {
 } from '../../types/telemetryTypes';
 
 export class TelemetryService {
+  private static getAuthHeaders(): Record<string, string> {
+    if (typeof window === 'undefined') return {};
+    const token =
+      localStorage.getItem('grc_portal_state_v1_session_token') ||
+      localStorage.getItem('skanda_auth_token');
+    return token ? { Authorization: `Bearer ${token}` } : {};
+  }
+
   private static async request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
-    const headers = {
+    const headers: Record<string, string> = {
       'Content-Type': 'application/json',
-      'x-tenant-id': 'tenant-acme',
-      ...options.headers
+      ...this.getAuthHeaders(),
+      ...(options.headers as Record<string, string> | undefined),
     };
 
-    const res = await fetch(endpoint, { credentials: 'omit', ...options, headers });
+    const res = await fetch(endpoint, { credentials: 'include', ...options, headers });
     if (!res.ok) {
       throw new Error(`API error ${res.status}: ${res.statusText}`);
     }
@@ -27,12 +35,13 @@ export class TelemetryService {
     return json.data !== undefined ? json.data : json;
   }
 
-  public static async getIntegrations(tenantId: string = 'tenant-acme'): Promise<GrcConnector[]> {
+  public static async getIntegrations(tenantId: string = ''): Promise<GrcConnector[]> {
     try {
-      return await this.request<GrcConnector[]>(`/api/v1/integrations?tenantId=${tenantId}`);
+      const qs = tenantId ? `?tenantId=${encodeURIComponent(tenantId)}` : '';
+      return await this.request<GrcConnector[]>(`/api/v1/integrations${qs}`);
     } catch {
       // Fallback in-memory catalog if dev server offline
-      return this.getMockConnectors(tenantId);
+      return this.getMockConnectors(tenantId || 'tenant_default');
     }
   }
 

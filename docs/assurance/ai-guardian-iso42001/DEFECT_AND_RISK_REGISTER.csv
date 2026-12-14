@@ -1,0 +1,39 @@
+ID,Origin,Module,Severity,Status_in_S2,Title,Evidence_Ref
+AIG-FND-001,EXEC-001,AI Guardian,P0 Critical,STILL_OPEN,"AI Guardian runtime completely absent from committed baseline HEAD",EVD-001
+AIG-FND-002,EXEC-001,AI Guardian,P0 Critical,STILL_OPEN,"Unapplied SQLite-only schemas (018-021), sqlite_master guards & unassigned global.activeDatabase",p5_database_results.json
+AIG-FND-003,EXEC-001,AI Guardian,P0 Critical,STILL_OPEN,"AzureKeyVaultCandidateProvider stores plaintext DEKs as unencrypted hex (akv-wrap:hex)",KeyProvider.ts:216
+AIG-FND-004,EXEC-001,AI Guardian,P0 Critical,STILL_OPEN,"DeviceTokenService LocalKeyProvider uses single-process RAM keys and blocks production",tokenService.ts:32-64
+AIG-FND-005,EXEC-001,AI Guardian,P0 Critical,STILL_OPEN,"authenticateDevice() fails open on revocation check when DB absent & falls back to RAM replay cache",p2_security_results.json:SEC-AUTH-09
+AIG-FND-006,EXEC-001,AI Guardian,P1 High,STILL_OPEN,"DPoP ath access-token hash check is optional & telemetry omits raw-body HMAC",p2_security_results.json:SEC-AUTH-07/14
+AIG-FND-007,EXEC-001,AI Guardian,P0 Critical,STILL_OPEN_AMPLIFIED,"Broken Extension-Server Auth/Transport & Human JWT Gate Collision",p4_integration_results.json:INT-05
+AIG-FND-008,EXEC-001,AI Guardian,P0 Critical,STILL_OPEN,"Admin Device Routes Expose Employee user_id Attribution & Fleet Revocation Without RBAC",deviceRoutes.ts:251-370
+AIG-FND-009,EXEC-001,Platform RBAC,P0 Critical,STILL_OPEN,"Platform RBAC Test Regression: getEffectivePermissions fails 46/47 on src/utils/rbacFrontend.ts:426",p0_baseline_results.json
+AIG-FND-010,EXEC-001,AI Guardian,P0 Critical,STILL_OPEN,"Extension Background Disables Egress & Content Script Ignores Synced JWS Policies",p4_integration_results.json:INT-02/05
+AIG-FND-011,EXEC-001,AI Guardian,P0 Critical,STILL_OPEN,"Extension DLP Lacks Verhoeff/Checksum & Redactor Misses Cards/SSN/IBAN/Keys (59.26% recall, 50% FPR)",p1_functional_results.json
+AIG-FND-012,EXEC-001,AI Guardian,P1 High,STILL_OPEN,"Zero MV3 Network Interception & Unmitigated Out-of-Browser Bypass Paths (6/6 confirmed)",p1_functional_results.json
+AIG-FND-013,EXEC-001,AI Guardian,P1 High,STILL_OPEN,"Extension Uses Two Disconnected Outboxes (IndexedDB vs volatile SW RAM array)",background.ts:135
+AIG-FND-014,EXEC-001,AI Guardian,P1 High,STILL_OPEN,"Zero Source Code, US SSN, Healthcare PHI, Multilingual DLP & Uninspected Binary Documents",p1_functional_results.json
+AIG-FND-015,EXEC-001,AI Guardian UI,P2 Medium,VERIFIED_DEMO_GATED_IN_SSR,"FEATGenAIRiskSentinel gates mock rows behind skanda_demo_tools=true in SSR default render",p7_ui_results.json
+AIG-FND-016,EXEC-001,AI Guardian,P1 High,STILL_OPEN,"Telemetry Ingestion Lacks Per-Device/Tenant Rate Limiting, DLQ & PostgreSQL Support",telemetryValidationMiddleware
+AIG-FND-017,EXEC-001,AI Guardian,P1 High,STILL_OPEN,"Missing Admin HTTP Routes for Policy Authoring, SoD Approval, Publishing & Revocation",policyRoutes.ts
+AIG-FND-018,EXEC-001,AI Guardian,P1 High,STILL_OPEN,"Blocked AI Egress Events Never Generate Incidents, CAPA Findings, or Notifications",p4_integration_results.json:INT-01
+AIG-FND-019,EXEC-001,AI Guardian,P1 High,STILL_OPEN,"AiGuardianPersistenceService Is an Unused In-Memory Map Stub",AiGuardianPersistenceService.ts
+AIG-FND-020,EXEC-001,AI Guardian,P1 High,STILL_OPEN,"HTTP Integration Tests Blocked/Failing on Loopback & Stale SQLite Hashes; Zero Browser E2E",p0_baseline_results.json
+AIG-FND-021,EXEC-001,AI Guardian,P2 Medium,STILL_OPEN,"Platform DOM Selectors Unverified Against Live Provider Updates & Streaming Responses",p1_functional_results.json
+AIG-FND-022,EXEC-001,AI Guardian,P2 Medium,STILL_OPEN,"Extension ClassBDecisionPayload & Action Enums Mismatch Backend Schema",p4_integration_results.json:INT-02
+AIG-FND-023,EXEC-001,AI Guardian,P2 Medium,STILL_OPEN,"Zero AIG AI-Assisted Intelligence Wired + Missing Prompt Injection Boundary",ProviderRouter / P0
+AIG-FND-024,EXEC-001,AI Guardian,P2 Medium,STILL_OPEN,"Zero Production SLOs, Retention Purge Jobs, Prometheus Metrics or SRE Runbooks",Baseline P0
+AIA-FND-001,NEW_ASSURANCE,ISO 42001,P0 Critical,OPEN,"Zero DB persistence (7 RAM Maps in iso42001Routes.ts), un-tenant-keyed localStorage leak, static global /suppliers",p3_iso42001_results.json
+AIA-FND-002,NEW_ASSURANCE,ISO 42001,P0 Critical,OPEN,"POST /api/v1/iso42001/ai-sia Segregation of Duties self-approval bypass when approvedBy omitted (HTTP 201)",p3_iso42001_results.json:ISO-API-04
+AIA-FND-003,NEW_ASSURANCE,Platform WORM,P0 Critical,OPEN,"CryptographicWormLedger stores blocks exclusively in RAM array (0 disk/DB writes; resets on restart)",p4_integration_results.json:INT-04
+AIA-FND-004,NEW_ASSURANCE,AI Guardian,P1 High,OPEN,"ChatGPT/Claude/Gemini contenteditable adapters throw on missing InputEvent inside writeBackText after mutating DOM",p1_functional_results.json
+AIA-FND-005,NEW_ASSURANCE,AI Guardian,P2 Medium,OPEN,"DeepSeek platform registered in platforms.ts but adapter missing from ADAPTER_MAP",p1_functional_results.json
+AIA-FND-006,NEW_ASSURANCE,AI Guardian,P2 Medium,OPEN,"PolicyCompiler.normalizeRules throws uncaught TypeError when draft rule omits .name",p1_functional_results.json
+AIA-FND-007,NEW_ASSURANCE,AI Guardian,P0 Critical,OPEN,"Uninvoked authenticateDevice factory hangs 5/5 policy & telemetry HTTP endpoints indefinitely (599 / DoS)",p2_security_results.json:SEC-AUTH-00
+AIA-FND-008,NEW_ASSURANCE,AI Guardian,P0 Critical,OPEN,"deviceRoutes.ts:51 passes string tenantId to ActivationLockGuard.assertUnlocked(scope), permanently locking 11/11 endpoints (423)",p2_security_results.json:SEC-AUTH-13
+AIA-FND-009,NEW_ASSURANCE,Skanda AI Gateway,P0 Critical,OPEN,"server/geminiAiChatRoutes.ts bypasses ProviderRouter and OutboundDataProtection directly to Google SDK",p2_security_results.json:SEC-AI-04
+AIA-FND-010,NEW_ASSURANCE,ISO 42001,P1 High,OPEN,"PUT /api/v1/iso42001/ai-systems/:id unvalidated spread overwrites immutable id (HIJACKED-SYSTEM-ID HTTP 200)",p3_iso42001_results.json:ISO-API-05
+AIA-FND-011,NEW_ASSURANCE,ISO 42001 UI,P1 High,OPEN,"Split-brain UI (38/38 Implemented & fake Grade A+ 92.4 vs backend Not Started), 4 orphaned modules, 8/9 missing ARIA, 5 clickable divs",p7_ui_results.json
+AIA-FND-012,NEW_ASSURANCE,Database,P1 High,OPEN,"Migration 018 sequence collision with onboarding + global PK(event_id) in 021 collides across tenants",p5_database_results.json
+AIA-FND-013,NEW_ASSURANCE,ISO 42001 / RAI,P1 High,OPEN,"Zero integration with CapaLifecycleEngine / ConfigurableRiskEngine / ContinuousComplianceEngine; 7/10 RAI artefacts static only",p9_rai_results.json
+AIA-FND-014,NEW_ASSURANCE,ISO 42001 Onboarding,P2 Medium,OPEN,"iso42001Pack.ts DRAFT/UNREVIEWED cites Control B.7.2 & B.9.3 marked CANDIDATE_MAPPING_UNVERIFIED",p3_iso42001_results.json

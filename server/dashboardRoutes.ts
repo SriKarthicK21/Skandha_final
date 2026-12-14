@@ -14,8 +14,13 @@ import { RiskIntelligenceService } from './services/dashboard/RiskIntelligenceSe
 import { ComplianceHealthService } from './services/dashboard/ComplianceHealthService.js';
 import { AIInsightsService } from './services/dashboard/AIInsightsService.js';
 import { ContinuousComplianceTimelineService } from './services/dashboard/ContinuousComplianceTimelineService.js';
+import { authenticateTenant } from './middleware/authMiddleware.js';
 
 export const dashboardRouter = Router();
+
+// Defence in depth: the global gate can be disabled for local work, so the
+// router refuses anonymous callers itself rather than relying on it.
+dashboardRouter.use(authenticateTenant);
 
 const DB_PATH = path.join(process.cwd(), 'data', 'grc_database.json');
 
@@ -29,16 +34,23 @@ function loadGrcDb(): any {
     console.error('[Dashboard API] Error reading GRC database:', err);
   }
   return {
-    tenantId: 'tenant_skanda',
+    tenantId: '',
     lastSyncedAt: new Date().toISOString(),
     state: { tenants: [], risks: [], evidence: [], findings: [], controls: [] }
   };
 }
 
+/**
+ * The tenant is the one in the verified token. A header, query parameter or
+ * default tenant is never consulted: those are client-supplied authority and
+ * previously let an unauthenticated caller read any tenant's dashboard.
+ */
 function resolveTenantId(req: Request): string {
-  const headerTenant = req.headers['x-tenant-id'] as string;
-  const queryTenant = req.query.tenantId as string;
-  return headerTenant || queryTenant || 'tenant_skanda';
+  const tenantId = req.tenantContext?.tenantId;
+  if (!tenantId) {
+    throw new Error('AUTH_TENANT_MISSING: dashboard routes require a verified tenant');
+  }
+  return tenantId;
 }
 
 /**

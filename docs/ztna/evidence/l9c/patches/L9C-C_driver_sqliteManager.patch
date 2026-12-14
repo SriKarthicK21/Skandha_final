@@ -1,0 +1,41 @@
+diff --git a/server/db/sqliteManager.ts b/server/db/sqliteManager.ts
+index 2c70979..6d5d84f 100644
+--- a/server/db/sqliteManager.ts
++++ b/server/db/sqliteManager.ts
+@@ -27,7 +27,7 @@ export type SqliteDriverName = 'better-sqlite3' | 'node:sqlite' | 'none';
+ let SQLITE_DRIVER: SqliteDriverName = 'none';
+ {
+   const req = typeof require !== 'undefined' ? require : createRequire(import.meta.url);
+-  const preference = (process.env.SKANDA_SQLITE_DRIVER || 'auto').toLowerCase();
++  const preference = (process.env.SKANDA_SQLITE_DRIVER || 'better-sqlite3').toLowerCase();
+   const tryBetter = () => {
+     try {
+       const Better = req('better-sqlite3');
+@@ -46,8 +46,25 @@ let SQLITE_DRIVER: SqliteDriverName = 'none';
+       if (sqlite?.DatabaseSync) { DatabaseSync = sqlite.DatabaseSync; SQLITE_DRIVER = 'node:sqlite'; }
+     } catch { /* Not available in older Node/Electron runtimes */ }
+   };
+-  if (preference === 'node-sqlite') { tryNode(); if (!DatabaseSync) tryBetter(); }
+-  else { tryBetter(); if (!DatabaseSync) tryNode(); }
++  // L9C Workstream C (PROPOSED for the shared-database-module owner): exactly one driver, named in configuration
++  // (SKANDA_SQLITE_DRIVER = better-sqlite3 (default) | node-sqlite). No 'auto', no silent fallback, and the
++  // experimental node:sqlite is never chosen automatically. An unavailable named driver is a start-up error.
++  if (preference === 'better-sqlite3' || preference === 'auto') {
++    if (preference === 'auto') {
++      throw new Error("SKANDA_SQLITE_DRIVER=auto is no longer supported: name the driver explicitly ('better-sqlite3' or 'node-sqlite').");
++    }
++    tryBetter();
++    if (!DatabaseSync) {
++      throw new Error(`SQLite driver 'better-sqlite3' is configured but cannot be loaded on Node ${process.version} (ABI ${process.versions.modules}). Install/rebuild it for this runtime, run a supported runtime, or set SKANDA_SQLITE_DRIVER=node-sqlite explicitly. No fallback is applied.`);
++    }
++  } else if (preference === 'node-sqlite') {
++    tryNode();
++    if (!DatabaseSync) {
++      throw new Error(`SQLite driver 'node-sqlite' is configured but node:sqlite is not available on Node ${process.version}. No fallback is applied.`);
++    }
++  } else {
++    throw new Error(`Unknown SKANDA_SQLITE_DRIVER '${preference}': use 'better-sqlite3' or 'node-sqlite'.`);
++  }
+ }
+ 
+ /** Active driver and its support classification (used by readiness checks). */

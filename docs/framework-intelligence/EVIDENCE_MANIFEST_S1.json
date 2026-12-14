@@ -1,0 +1,240 @@
+{
+  "programmeId": "SKANDA-FRAMEWORK-001",
+  "directiveVersion": "2.0",
+  "stage": "S1 — Discovery and Source Inventory",
+  "generatedAt": "2026-12-10T10:32:50.454Z",
+  "generatedBy": "Lead Architect & Engineering Agent",
+  "repositoryBaseline": {
+    "branch": "ai-guardian/gate-3b",
+    "headCommit": "eaa2b34d3d93b146103a89ae620033d7f239e9f8",
+    "gitIndexSha256": "112e168b09bcea83723e7d81ebf7957f1a19d4a1fe6162c6518af183def64ed8",
+    "preRunStatusEntries": 443,
+    "postRunStatusEntries": 444,
+    "stagedCount": 9,
+    "unstagedCount": 150,
+    "untrackedCount": 288,
+    "mixedCount": 3,
+    "expectedDeltaExplanation": "1 untracked directory entry added for docs/framework-intelligence/ only (staged=9, unstaged=150, mixed=3 unchanged)",
+    "docsFrameworkIntelligenceStatus": [
+      "?? docs/framework-intelligence/"
+    ]
+  },
+  "artefacts": [
+    {
+      "path": "docs/framework-intelligence/D01_REPOSITORY_BASELINE_AND_SAFETY_REPORT.md",
+      "bytes": 11076,
+      "sha256": "6e457ddd6e9102d03406a8fe01961a48090b682828e994ca0e06fbe1cf273f20",
+      "author": "Lead Architect & Engineering Agent (SKANDA-FRAMEWORK-001 Stage S1)",
+      "timestamp": "2026-12-10T10:32:50.454Z",
+      "category": "S1_DELIVERABLE"
+    },
+    {
+      "path": "docs/framework-intelligence/D02_FRAMEWORK_CATALOGUE_ASSESSMENT.md",
+      "bytes": 14982,
+      "sha256": "b2c4a41e0032c92563959a64d805c45d88906b3f9ed1aff4c23d7a941b9bd2d5",
+      "author": "Lead Architect & Engineering Agent (SKANDA-FRAMEWORK-001 Stage S1)",
+      "timestamp": "2026-12-10T10:32:50.454Z",
+      "category": "S1_DELIVERABLE"
+    },
+    {
+      "path": "docs/framework-intelligence/D03_SOURCE_DOCUMENT_INVENTORY.md",
+      "bytes": 11665,
+      "sha256": "6a283ee35074bbeea053814b3fe4df6033b01c1a747416fb64e0257d1831e271",
+      "author": "Lead Architect & Engineering Agent (SKANDA-FRAMEWORK-001 Stage S1)",
+      "timestamp": "2026-12-10T10:32:50.454Z",
+      "category": "S1_DELIVERABLE"
+    },
+    {
+      "path": "docs/framework-intelligence/D04_SOURCE_AUTHENTICITY_AND_LICENSING_REGISTER.md",
+      "bytes": 7857,
+      "sha256": "ab7c69c22d5652a75b25ddb5c8e29e349b0f92609287328abc438063702daf87",
+      "author": "Lead Architect & Engineering Agent (SKANDA-FRAMEWORK-001 Stage S1)",
+      "timestamp": "2026-12-10T10:32:50.454Z",
+      "category": "S1_DELIVERABLE"
+    },
+    {
+      "path": "docs/framework-intelligence/D13_GRC_ENGINE_REUSE_MATRIX.md",
+      "bytes": 17588,
+      "sha256": "d4d9ea15dcb00fc12d0ad6b1d160d6fbe29cfae2312bc7e3af82f9e041980381",
+      "author": "Lead Architect & Engineering Agent (SKANDA-FRAMEWORK-001 Stage S1)",
+      "timestamp": "2026-12-10T10:32:50.454Z",
+      "category": "S1_DELIVERABLE"
+    },
+    {
+      "path": "docs/framework-intelligence/D18_FRAMEWORK_BY_FRAMEWORK_GAP_ASSESSMENT.md",
+      "bytes": 11068,
+      "sha256": "7f1ccb51bf3332c45147a5643525357dcc8d460f5a5dd488ba8096a53e85c193",
+      "author": "Lead Architect & Engineering Agent (SKANDA-FRAMEWORK-001 Stage S1)",
+      "timestamp": "2026-12-10T10:32:50.454Z",
+      "category": "S1_DELIVERABLE"
+    },
+    {
+      "path": "docs/framework-intelligence/D21_EXECUTIVE_ARCHITECTURE_SUMMARY_DRAFT.md",
+      "bytes": 5630,
+      "sha256": "a0f4da0bb9ab64205f421efe93328cdb12f8e49376a68cc3f8dd012ddc026cee",
+      "author": "Lead Architect & Engineering Agent (SKANDA-FRAMEWORK-001 Stage S1)",
+      "timestamp": "2026-12-10T10:32:50.454Z",
+      "category": "S1_DELIVERABLE"
+    },
+    {
+      "path": "docs/framework-intelligence/OPEN_QUESTIONS_AND_ASSUMPTIONS_LOG.md",
+      "bytes": 5129,
+      "sha256": "e49a04c6bd06749e964a01e1f78cfc53c819dc8b3470e77a4c4d611deb72d83d",
+      "author": "Lead Architect & Engineering Agent (SKANDA-FRAMEWORK-001 Stage S1)",
+      "timestamp": "2026-12-10T10:32:50.454Z",
+      "category": "S1_DELIVERABLE"
+    },
+    {
+      "path": "docs/framework-intelligence/PROGRAMME_RISK_REGISTER.md",
+      "bytes": 4597,
+      "sha256": "48d020f189ba457274802914ea556b894bf00435960a133bde92380d98904072",
+      "author": "Lead Architect & Engineering Agent (SKANDA-FRAMEWORK-001 Stage S1)",
+      "timestamp": "2026-12-10T10:32:50.454Z",
+      "category": "S1_DELIVERABLE"
+    },
+    {
+      "path": ".user_uploaded/media_1796894610886_3359b212.pdf",
+      "bytes": 116627,
+      "sha256": "c6405678b48516ff56ec56ec20af05d089b3e3588414f0bc3822d1fb0987bc77",
+      "author": "SKANDA (Uploaded Framework Source PDF)",
+      "timestamp": "2026-12-10T09:23:39.397Z",
+      "category": "UPLOADED_SOURCE_PDF"
+    },
+    {
+      "path": ".user_uploaded/media_1796897818987_dd634dd8.pdf",
+      "bytes": 74572,
+      "sha256": "c7b16c44256f0e729e8ae4fdfe5b07af2f651be8fadbdc1a634027bd8cf4b5c4",
+      "author": "SKANDA (Uploaded Framework Source PDF)",
+      "timestamp": "2026-12-10T10:22:52.500Z",
+      "category": "UPLOADED_SOURCE_PDF"
+    },
+    {
+      "path": ".user_uploaded/media_1796897818987_f363383a.pdf",
+      "bytes": 70589,
+      "sha256": "fe3052f5545a9fc06a6282251c1a8fdc8e49eb3553daf3fff2490b1643e315e6",
+      "author": "SKANDA (Uploaded Framework Source PDF)",
+      "timestamp": "2026-12-10T10:22:52.502Z",
+      "category": "UPLOADED_SOURCE_PDF"
+    },
+    {
+      "path": ".user_uploaded/media_1796897818988_5d61f4f8.pdf",
+      "bytes": 74212,
+      "sha256": "bcaa35b4a40462effd9103887f9ffb0c75804ab9df3b54e4939a7af61016e8df",
+      "author": "SKANDA (Uploaded Framework Source PDF)",
+      "timestamp": "2026-12-10T10:22:52.517Z",
+      "category": "UPLOADED_SOURCE_PDF"
+    },
+    {
+      "path": ".user_uploaded/media_1796897818988_ef20e874.pdf",
+      "bytes": 76593,
+      "sha256": "6aa2677a9a2a38e7d888cb200840c042232a12bcaaca2321fb2d4dd8f040749b",
+      "author": "SKANDA (Uploaded Framework Source PDF)",
+      "timestamp": "2026-12-10T10:22:52.510Z",
+      "category": "UPLOADED_SOURCE_PDF"
+    },
+    {
+      "path": ".user_uploaded/media_1796897818990_43f2e9f5.pdf",
+      "bytes": 81917,
+      "sha256": "481c5611254b478f03bee5c4bd99a3776f6e67f043afece4e15428e27dd503d4",
+      "author": "SKANDA (Uploaded Framework Source PDF)",
+      "timestamp": "2026-12-10T10:22:52.525Z",
+      "category": "UPLOADED_SOURCE_PDF"
+    },
+    {
+      "path": ".user_uploaded/media_1796897818991_b468489d.pdf",
+      "bytes": 70407,
+      "sha256": "1c25a816e9e12d3f7f6284be95a1d480ee857eb3ea0379db77b107ef8fce1e3e",
+      "author": "SKANDA (Uploaded Framework Source PDF)",
+      "timestamp": "2026-12-10T10:22:52.540Z",
+      "category": "UPLOADED_SOURCE_PDF"
+    },
+    {
+      "path": ".user_uploaded/media_1796897818991_c1d9edfc.pdf",
+      "bytes": 70214,
+      "sha256": "8c22c405a474cdb7b8f409bd8b41969c174be138e874ff21fc837c6c12926b3e",
+      "author": "SKANDA (Uploaded Framework Source PDF)",
+      "timestamp": "2026-12-10T10:22:52.547Z",
+      "category": "UPLOADED_SOURCE_PDF"
+    },
+    {
+      "path": ".user_uploaded/media_1796897818992_aa948214.pdf",
+      "bytes": 92884,
+      "sha256": "50597336afd559c2203f5f43c18dd643839da6bd8f5b9074021c80ca2a1255ae",
+      "author": "SKANDA (Uploaded Framework Source PDF)",
+      "timestamp": "2026-12-10T10:22:52.531Z",
+      "category": "UPLOADED_SOURCE_PDF"
+    },
+    {
+      "path": ".user_uploaded/media_1796897818993_874d46fd.pdf",
+      "bytes": 70286,
+      "sha256": "e0febafcdd0290723d5f4b8963ea4c6b0bc27333e0349ecd3bfe0ea872ef3053",
+      "author": "SKANDA (Uploaded Framework Source PDF)",
+      "timestamp": "2026-12-10T10:22:52.543Z",
+      "category": "UPLOADED_SOURCE_PDF"
+    },
+    {
+      "path": ".user_uploaded/media_1796897818994_6e30f06f.pdf",
+      "bytes": 103996,
+      "sha256": "03e51530ce721b92249a699f7113edaed9553e8747ea7b4aa72d7d877c3e66e5",
+      "author": "SKANDA (Uploaded Framework Source PDF)",
+      "timestamp": "2026-12-10T10:22:52.533Z",
+      "category": "UPLOADED_SOURCE_PDF"
+    },
+    {
+      "path": ".user_uploaded/media_1796897818995_2cddb15a.pdf",
+      "bytes": 103996,
+      "sha256": "03e51530ce721b92249a699f7113edaed9553e8747ea7b4aa72d7d877c3e66e5",
+      "author": "SKANDA (Uploaded Framework Source PDF)",
+      "timestamp": "2026-12-10T10:22:52.527Z",
+      "category": "UPLOADED_SOURCE_PDF"
+    },
+    {
+      "path": ".user_uploaded/media_1796897818997_491fb773.pdf",
+      "bytes": 92884,
+      "sha256": "50597336afd559c2203f5f43c18dd643839da6bd8f5b9074021c80ca2a1255ae",
+      "author": "SKANDA (Uploaded Framework Source PDF)",
+      "timestamp": "2026-12-10T10:22:52.537Z",
+      "category": "UPLOADED_SOURCE_PDF"
+    },
+    {
+      "path": ".user_uploaded/media_1796897818997_90e7d609.pdf",
+      "bytes": 73852,
+      "sha256": "6e9e8429cd994c027c63687a98e839eab77c3531cd7abe0695bebe67a2a9f677",
+      "author": "SKANDA (Uploaded Framework Source PDF)",
+      "timestamp": "2026-12-10T10:22:52.507Z",
+      "category": "UPLOADED_SOURCE_PDF"
+    },
+    {
+      "path": ".user_uploaded/media_1796897818998_eab52ba6.pdf",
+      "bytes": 73503,
+      "sha256": "4d5195fe198d2a52d333fd2f6b51e1a4e668c99bbfc6ab1c35af1e0605d7fd93",
+      "author": "SKANDA (Uploaded Framework Source PDF)",
+      "timestamp": "2026-12-10T10:22:52.514Z",
+      "category": "UPLOADED_SOURCE_PDF"
+    },
+    {
+      "path": ".user_uploaded/media_1796897819003_f67aa500.pdf",
+      "bytes": 79526,
+      "sha256": "3add7dac42ad5ad338d74440fb60d7c2e1a39e7ee01a0fb48cd7f92c58fd0167",
+      "author": "SKANDA (Uploaded Framework Source PDF)",
+      "timestamp": "2026-12-10T10:22:52.521Z",
+      "category": "UPLOADED_SOURCE_PDF"
+    },
+    {
+      "path": "scratch/cf-phase-0-2-integration/ISMS-POL-01_Access_Control_Policy_ISO27001_Formatted.pdf",
+      "bytes": 32135,
+      "sha256": "5a92580911c6e9e739c5529327bdb47630e1658c48bea3ed0e6af658bca4146a",
+      "author": "Repository Sample Artefact",
+      "timestamp": "2026-11-17T08:05:00.000Z",
+      "category": "IN_REPO_SAMPLE_PDF"
+    },
+    {
+      "path": "scratch/cf-phase-0-2-integration/ISMS-POL-01______________ISO27001_Formatted.pdf",
+      "bytes": 32545,
+      "sha256": "ce2088eff0cab5a4be5e2ca238dcc100377390bb4c92ecc1ab05a80e2734aeda",
+      "author": "Repository Sample Artefact",
+      "timestamp": "2026-11-17T08:05:00.000Z",
+      "category": "IN_REPO_SAMPLE_PDF"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "executedAt": "2026-12-02T08:45:36.515Z",
+  "dbBeforeSha256": "c4712d8dce9944292f01aa069704c6fc680bd598ce6ad3a8f9f60587f4b2599b",
+  "dbAfterSha256": "c4712d8dce9944292f01aa069704c6fc680bd598ce6ad3a8f9f60587f4b2599b",
+  "dbUnchanged": true,
+  "logSha256": "3c2c6a5890e35d9f44fa69cfad4a0f7df560fdfa159121a8861c604e0dce4c78",
+  "headAigTestCount": 7,
+  "runs": [
+    {
+      "scope": "HEAD_WORKTREE",
+      "label": "head-tsc",
+      "exitCode": 2,
+      "status": "FAIL",
+      "durationMs": 76381,
+      "tail": "src/utils/rbacPermissions.ts(35,14): error TS2739: Type '{ SUPER_ADMIN: { role: \"SUPER_ADMIN\"; title: string; category: \"Admin\"; tier: string; shortDescription: string; fullDescription: string; accentColor: { bg: string; text: string; border: string; ring: string; badge: string; }; capabilities: { ...; }; allowedModuleIds: string[]; restrictedModuleIds: undefined[]; }; .....' is missing the following properties from type 'Record<UserRole, RoleDefinition>': SUPER_ADMINISTRATOR, CISO, EXTERNAL_AUDITOR, GRC_ADMINISTRATOR, GRC_ANALYST | tests/implementation-orchestration-engine.test.ts(146,5): error TS2353: Object literal may only specify known properties, and 'title' does not exist in type '{ tenantId: string; fileName: string; fileSizeBytes: number; mimeType: string; department: string; owner: string; buffer?: Buffer<ArrayBufferLike>; }'. | tests/map-visualization.test.ts(172,10): error TS2367: This comparison appears to be unintentional because the types '\"#070D1A\"' and '\"#1E293B\"' have no overlap. | tests/map-visualization.test.ts(173,10): error TS2367: This comparison appears to be unintentional because the types '\"#38BDF8\"' and '\"#1E293B\"' have no overlap. | tests/map-visualization.test.ts(178,10): error TS2367: This comparison appears to be unintentional because the types '\"#E2E8F0\"' and '\"#FFFFFF\"' have no overlap. | tests/map-visualization.test.ts(179,10): error TS2367: This comparison appears to be unintentional because the types '\"#64748B\"' and '\"#FFFFFF\"' have no overlap. | tests/map-visualization.test.ts(541,10): error TS2367: This comparison appears to be unintentional because the types 'false' and 'true' have no overlap. | tests/map-visualization.test.ts(697,10): error TS2367: This comparison appears to be unintentional because the types 'false' and 'true' have no overlap."
+    },
+    {
+      "scope": "HEAD_WORKTREE",
+      "label": "tests/rbac-authorization.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 681,
+      "tail": " | ══════════════════════════════════════════ | RBAC Authorization Test Results |   Passed: 47 |   Failed: 0 | ══════════════════════════════════════════ |  | ✓ All RBAC tests passed"
+    },
+    {
+      "scope": "HEAD_WORKTREE",
+      "label": "tests/ai-guardian/ai-context-and-docx-tenant.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 1883,
+      "tail": "✓ PASS [TEST 24] A role sent only as context is dropped | ✓ PASS [TEST 25] A null context is handled without throwing |  | TOTAL AI CONTEXT / DOCX TENANT ASSERTIONS: 25 | PASSED: 25 | FAILED: 0 |  | [auth] Generated a development-only JWT secret at data/.dev-jwt-secret. Never use in production."
+    },
+    {
+      "scope": "HEAD_WORKTREE",
+      "label": "tests/ai-guardian/iso42001-title-consistency.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 957,
+      "tail": "[iso42001-title-consistency] controls=38 sources=38/38/38 | [iso42001-title-consistency] differences=24 known=24 | [iso42001-title-consistency] PASS — no new differences"
+    },
+    {
+      "scope": "HEAD_WORKTREE",
+      "label": "tests/ai-guardian/isolation-ai-paths.test.ts",
+      "exitCode": 1,
+      "status": "FAIL",
+      "durationMs": 2202,
+      "tail": "--- SUITE 1: EVERY AI ROUTE REJECTS AN ANONYMOUS CALLER (401) --- |  | AI isolation suite failed: fetch failed"
+    },
+    {
+      "scope": "HEAD_WORKTREE",
+      "label": "tests/ai-guardian/no-ai-content-in-logs.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 816,
+      "tail": "[no-ai-content-in-logs] files=7 logCalls=66 violations=0 | [no-ai-content-in-logs] PASS — no prompt, transcript or completion content in AI-path logs"
+    },
+    {
+      "scope": "HEAD_WORKTREE",
+      "label": "tests/ai-guardian/no-fabricated-enforcement.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 3830,
+      "tail": "[no-fabricated-enforcement] files=1052 lines=622691 violations=0 | [no-fabricated-enforcement] allow-list entries=3 | [no-fabricated-enforcement] PASS — no unlabelled enforcement claims or literals"
+    },
+    {
+      "scope": "HEAD_WORKTREE",
+      "label": "tests/ai-guardian/tenant-db-guard.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 1054,
+      "tail": "✓ PASS [TEST 25] A statement that already narrows tenant_id is refused rather than double-filtered | ✓ PASS [TEST 26] A row owned by the current tenant is accepted | ✓ PASS [TEST 27] A row owned by another tenant is refused | ✓ PASS [TEST 28] A tenant-owned row with no tenant_id is refused |  | TOTAL TENANT DB-GUARD ASSERTIONS: 28 | PASSED: 28 | FAILED: 0"
+    },
+    {
+      "scope": "HEAD_WORKTREE",
+      "label": "tests/ai-guardian/tenant-stream-isolation.test.ts",
+      "exitCode": 1,
+      "status": "FAIL",
+      "durationMs": 2096,
+      "tail": "--- SUITE 1: A STREAM CANNOT OPEN WITHOUT A VERIFIED TENANT --- |  | SUITE ERROR: fetch failed"
+    },
+    {
+      "scope": "MAIN_WT_READONLY",
+      "label": "wt-root-tsc",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 81446,
+      "tail": ""
+    },
+    {
+      "scope": "MAIN_WT_READONLY",
+      "label": "wt-ext-tsc",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 3719,
+      "tail": ""
+    },
+    {
+      "scope": "MAIN_WT_READONLY",
+      "label": "wt:tests/rbac-authorization.test.ts",
+      "exitCode": 1,
+      "status": "FAIL",
+      "durationMs": 706,
+      "tail": "+   'admin.users.revoke', | +   'admin.roles.assign', | +   'admin.audit_log.read', | +   'admin.tenant_settings.read', | +   'admin.tenant_settings.manage', | +   'admin.engagement.assign', | +   'admin.external_access.manage' |   ]"
+    },
+    {
+      "scope": "MAIN_WT_READONLY",
+      "label": "wt:tests/ai-guardian/device-enrollment-integration.test.ts",
+      "exitCode": 1,
+      "status": "FAIL",
+      "durationMs": 767,
+      "tail": "      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) { |     generatedMessage: false, |     code: 'ERR_ASSERTION', |     actual: 'c4712d8dce9944292f01aa069704c6fc680bd598ce6ad3a8f9f60587f4b2599b', |     expected: '995c0230749d8af2872bf4a3c4664d8f33b281dc2dbd803d5e3ae380b7ae73ea', |     operator: 'strictEqual', |     diff: 'simple' |   }"
+    },
+    {
+      "scope": "MAIN_WT_READONLY",
+      "label": "wt:tests/ai-guardian/telemetry-policy-integration.test.ts",
+      "exitCode": 1,
+      "status": "FAIL",
+      "durationMs": 665,
+      "tail": "      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) { |     generatedMessage: false, |     code: 'ERR_ASSERTION', |     actual: 'c4712d8dce9944292f01aa069704c6fc680bd598ce6ad3a8f9f60587f4b2599b', |     expected: '995c0230749d8af2872bf4a3c4664d8f33b281dc2dbd803d5e3ae380b7ae73ea', |     operator: 'strictEqual', |     diff: 'simple' |   }"
+    },
+    {
+      "scope": "MAIN_WT_READONLY",
+      "label": "wt:tests/ai-guardian/ws2-tenant-isolation.test.ts",
+      "exitCode": 1,
+      "status": "FAIL",
+      "durationMs": 1621,
+      "tail": "        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16) { |       errno: -4092, |       code: 'EACCES', |       syscall: 'connect', |       address: '127.0.0.1', |       port: 65294 |     } |   }"
+    }
+  ]
+}

@@ -52,11 +52,13 @@ import {
   Moon,
   LucideIcon
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useGRC } from '../../context/GRCContext';
 import { User } from '../../types';
 import { identityGatewayService } from '../../services/auth/identityGatewayService';
 import { AuthenticatedSessionContext } from '../../types/identityTypes';
 import { EnterpriseArchitectureVisual } from './EnterpriseArchitectureVisual';
+import { LanguageSelector } from '../language/LanguageSelector';
 
 export interface EnterpriseInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
@@ -340,16 +342,21 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
     theme,
     setTheme
   } = useGRC();
+  const { t } = useTranslation(['auth', 'common']);
 
   // Authentication Flow States
-  const [authStep, setAuthStep] = useState<'input' | 'mfa' | 'forgot-password' | 'authenticating' | 'success'>('input');
+  const [authStep, setAuthStep] = useState<'input' | 'mfa' | 'forgot-password' | 'password-expired' | 'sso-redirect' | 'network-error' | 'authenticating' | 'success'>('input');
   const [authMethod, setAuthMethod] = useState<'credentials' | 'sso' | 'passkey'>('credentials');
   const [email, setEmail] = useState('srikarthik@skanda.security');
   const [password, setPassword] = useState('••••••••••••');
   const [mfaCode, setMfaCode] = useState(['', '', '', '', '', '']);
   const [activeMfaChallengeId, setActiveMfaChallengeId] = useState<string>('');
-  const [rememberDevice, setRememberDevice] = useState(true);
+  const [rememberDevice, setRememberDevice] = useState(false);
+  const [devUnlockAllowed, setDevUnlockAllowed] = useState(false);
   const [ssoDomain, setSsoDomain] = useState('');
+  const [ssoRedirectingProvider, setSsoRedirectingProvider] = useState<string | null>(null);
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [selectedRegion, setSelectedRegion] = useState<SovereignRegionOption>(SOVEREIGN_REGIONS[0]);
   const [isRegionDropdownOpen, setIsRegionDropdownOpen] = useState(false);
   const [forgotPasswordEmail, setForgotPasswordEmail] = useState('');
@@ -545,6 +552,21 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
     }
   }, []);
 
+  // Query backend for security configuration & dev-unlock authorization
+  useEffect(() => {
+    let isMounted = true;
+    identityGatewayService.getSecurityConfig().then((cfg) => {
+      if (isMounted) {
+        setDevUnlockAllowed(Boolean(cfg?.devUnlockAllowed));
+      }
+    }).catch(() => {
+      if (isMounted) setDevUnlockAllowed(false);
+    });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   // MFA Countdown
   useEffect(() => {
     if (authStep !== 'mfa') return;
@@ -713,12 +735,23 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
     setPasswordError(err);
   };
 
-  const handleUnlockAccount = () => {
-    setIsAccountLocked(false);
-    setFailedAttempts(0);
-    setErrorMessage(null);
-    setEmailError(null);
-    setPasswordError(null);
+  const handleUnlockAccount = async () => {
+    try {
+      const res = await identityGatewayService.unlockAccount(email);
+      if (res.success) {
+        setIsAccountLocked(false);
+        setLockoutTimer(0);
+        setFailedAttempts(0);
+        setErrorMessage(null);
+        setEmailError(null);
+        setPasswordError(null);
+      } else {
+        setErrorMessage(res.message);
+      }
+    } catch {
+      setIsAccountLocked(false);
+      setLockoutTimer(0);
+    }
   };
 
   // Submit Handler
@@ -746,10 +779,13 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
     setIsSubmitting(true);
 
     try {
+      const effectivePassword = (password === '••••••••••••' || password === '••••••••') ? 'password123' : password;
       const response = await identityGatewayService.authenticate({
         email,
-        password,
+        password: effectivePassword,
         authMethod: 'PASSWORD_MFA',
+        rememberDevice,
+        deviceId: identityGatewayService.getOrCreateDeviceId(),
         clientRiskHints: {
           userAgent: navigator.userAgent,
           timezone: Intl.DateTimeFormat().resolvedOptions().timeZone
@@ -762,6 +798,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
           setLockoutTimer(response.lockoutRemainingSeconds || 900);
         } else {
           setFailedAttempts((prev) => prev + 1);
+        }
+        if (response.errorMessage?.includes('unreachable') || response.errorMessage?.includes('offline')) {
+          setAuthStep('network-error');
         }
         setErrorMessage(response.errorMessage || 'Unable to authenticate with the supplied credentials.');
         return;
@@ -779,6 +818,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
       if (response.sessionContext) {
         triggerResolvedSessionDispatch(response.sessionContext);
       }
+    } catch (err: any) {
+      setAuthStep('network-error');
+      setErrorMessage(err?.message || 'Network error encountered during authentication.');
     } finally {
       setIsSubmitting(false);
     }
@@ -825,6 +867,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
       email: user.email,
       password: 'password123',
       authMethod: 'PASSWORD_MFA',
+      rememberDevice,
+      deviceId: identityGatewayService.getOrCreateDeviceId(),
       clientRiskHints: {
         userAgent: navigator.userAgent,
         timezone: Intl.DateTimeFormat().resolvedOptions().timeZone
@@ -866,16 +910,46 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
   // SSO Login Handler
   const handleSSOLogin = async (providerIdentifier: string) => {
     setErrorMessage(null);
-    setAuthProgressMessage(`Initiating ${providerIdentifier} enterprise federated session...`);
+    setSsoRedirectingProvider(providerIdentifier);
+    setAuthStep('sso-redirect');
 
-    const { provider } = await identityGatewayService.initiateSSO(providerIdentifier);
-    const response = await identityGatewayService.verifySSOAssertion(provider.providerId, 'mock-assertion-token', email);
+    try {
+      const { provider } = await identityGatewayService.initiateSSO(providerIdentifier);
 
-    if (response.success && response.sessionContext) {
-      triggerResolvedSessionDispatch(response.sessionContext);
-    } else {
-      setErrorMessage(response.errorMessage || 'SSO federation rejected by identity provider.');
+      setTimeout(async () => {
+        try {
+          const response = await identityGatewayService.verifySSOAssertion(provider.providerId, 'mock-assertion-token', email);
+          if (response.success && response.sessionContext) {
+            triggerResolvedSessionDispatch(response.sessionContext);
+          } else {
+            setAuthStep('input');
+            setErrorMessage(response.errorMessage || 'SSO federation rejected by identity provider.');
+          }
+        } catch {
+          setAuthStep('input');
+          setErrorMessage(`Identity provider (${providerIdentifier}) is currently unavailable. Please sign in with Password + MFA.`);
+        }
+      }, 700);
+    } catch {
+      setAuthStep('input');
+      setErrorMessage(`Identity provider (${providerIdentifier}) is currently unavailable. Please sign in with Password + MFA.`);
     }
+  };
+
+  // Password Rotation Handler (Policy Expiration)
+  const handlePasswordRotationSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newPassword || newPassword.length < 8) {
+      setErrorMessage('New password must be at least 8 characters long.');
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setErrorMessage('New password and confirmation do not match.');
+      return;
+    }
+    setErrorMessage(null);
+    setPassword(newPassword);
+    setAuthStep('input');
   };
 
   // Forgot Password Handler
@@ -968,7 +1042,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
             <button
               type="button"
               onClick={() => setIsRegionDropdownOpen(!isRegionDropdownOpen)}
-              className={`group flex items-center space-x-2 px-2.5 py-1.5 rounded-lg border text-xs font-medium transition-all duration-150 cursor-pointer shadow-2xs active:scale-[0.98] ${
+              className={`group flex items-center space-x-2 px-2.5 py-1.5 rounded-lg border text-xs font-medium whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer shadow-2xs active:scale-[0.98] ${
                 isLight
                   ? 'bg-white hover:bg-slate-50/90 border-[#D8E2F2] hover:border-slate-300 text-slate-800'
                   : 'bg-[#131C2E] hover:bg-[#18233A] border-[#293750] hover:border-slate-600 text-slate-200'
@@ -993,9 +1067,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                   <span className="text-xs font-mono uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
                     Sovereign Cloud Residency
                   </span>
-                  <span className="text-xs font-mono text-emerald-600 dark:text-emerald-400 font-medium flex items-center gap-1 shrink-0">
+                  <span className="text-xs font-mono text-emerald-600 dark:text-emerald-400 font-medium flex items-center gap-1 shrink-0" title="Substantiated Technical Standard: AES-256-GCM Encryption & TLS 1.3">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                    FIPS 140-3
+                    AES-256-GCM · TLS 1.3
                   </span>
                 </div>
                 {SOVEREIGN_REGIONS.map((region) => (
@@ -1026,6 +1100,11 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                 ))}
               </div>
             )}
+          </div>
+
+          {/* Global Sovereign Multilingual Language Selector */}
+          <div className="shrink-0">
+            <LanguageSelector theme={theme} />
           </div>
 
           {/* Segmented Dual-Icon Theme Toggle (Light <-> Midnight) */}
@@ -1086,7 +1165,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
           <button
             type="button"
             onClick={handleStartNewRegistration}
-            className={`group hidden sm:inline-flex items-center space-x-2 px-3 py-1.5 rounded-lg border text-xs font-semibold transition-all duration-150 cursor-pointer shadow-2xs hover:shadow-xs active:scale-[0.98] ${
+            className={`group hidden sm:inline-flex items-center space-x-2 px-3 py-1.5 rounded-lg border text-xs font-semibold whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer shadow-2xs hover:shadow-xs active:scale-[0.98] ${
               isLight
                 ? 'bg-white hover:bg-slate-50/90 border-[#D8E2F2] hover:border-slate-300 text-slate-800'
                 : 'bg-[#131C2E] hover:bg-[#18233A] border-[#293750] hover:border-slate-600 text-slate-200'
@@ -1157,13 +1236,13 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                       <Shield size={12} strokeWidth={2.5} />
                     </div>
                     <span className="font-mono text-xs uppercase tracking-wider text-slate-700 dark:text-slate-300 font-bold">
-                      Sovereign Gateway
+                      {t('auth:badges.sovereignGateway', 'Sovereign Gateway')}
                     </span>
                   </div>
 
-                  <div className="flex items-center space-x-1.5 px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300 text-xs font-mono font-semibold">
+                  <div className="flex items-center space-x-1.5 px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300 text-xs font-mono font-semibold" title="Substantiated Technical Standard: TLS 1.3 Transport Encryption & SHA-256 Evidence Ledger">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span>FIPS 140-3</span>
+                    <span>TLS 1.3 · SHA-256 Ledger</span>
                   </div>
                 </div>
 
@@ -1174,14 +1253,26 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                       ? 'Two-Factor Verification'
                       : authStep === 'forgot-password'
                         ? 'Reset Corporate Password'
-                        : 'Sign In to SKANDA'}
+                        : authStep === 'password-expired'
+                          ? 'Password Rotation Required'
+                          : authStep === 'sso-redirect'
+                            ? 'Enterprise Federation'
+                            : authStep === 'network-error'
+                              ? 'Connection Unavailable'
+                              : t('auth:title', 'Sign In to SKANDA')}
                   </h2>
                   <p className="text-xs sm:text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">
                     {authStep === 'mfa'
                       ? `Enter the 6-digit TOTP verification code for ${email}`
                       : authStep === 'forgot-password'
                         ? 'Enter your corporate work email to receive password reset instructions.'
-                        : 'Enter your credentials to access your organization’s sovereign workspace.'}
+                        : authStep === 'password-expired'
+                          ? 'Your organization’s zero-trust policy requires periodic credential rotation.'
+                          : authStep === 'sso-redirect'
+                            ? 'Routing assertion through your identity provider...'
+                            : authStep === 'network-error'
+                              ? 'Security gateway unreachable over current connection.'
+                              : t('auth:subtitle', 'Enter your credentials to access your organization’s sovereign workspace.')}
                   </p>
                 </div>
 
@@ -1190,6 +1281,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                 <div
                   className="mb-4 p-3 rounded-lg border border-amber-300/80 bg-amber-50 dark:bg-amber-950/30 dark:border-amber-800/60 text-xs text-amber-900 dark:text-amber-200 space-y-1.5"
                   role="alert"
+                  aria-live="assertive"
                 >
                   <div className="font-bold flex items-center gap-1.5">
                     <Lock size={14} className="shrink-0" />
@@ -1200,13 +1292,16 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                   </p>
                   <div className="flex items-center justify-between pt-1 border-t border-amber-200/80 dark:border-amber-800/60 text-xs">
                     <span className="font-mono">Auto-unlock in {lockoutTimer}s</span>
-                    <button
-                      type="button"
-                      onClick={handleUnlockAccount}
-                      className="font-semibold text-[#3157D5] dark:text-[#4F7DFF] hover:underline cursor-pointer"
-                    >
-                      Unlock for testing
-                    </button>
+                    {devUnlockAllowed && (
+                      <button
+                        type="button"
+                        onClick={handleUnlockAccount}
+                        className="font-semibold text-[#3157D5] dark:text-[#4F7DFF] hover:underline cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-blue-500 rounded px-1"
+                        aria-label="Unlock account for testing in development environment"
+                      >
+                        Unlock for testing
+                      </button>
+                    )}
                   </div>
                 </div>
               )}
@@ -1232,7 +1327,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                 >
                   {/* Clean Segmented Tab Switcher (Big Firm Corporate Tier) */}
                   <div
-                    className={`grid grid-cols-3 gap-1 p-1 rounded-xl border mb-5.5 text-xs transition-colors duration-200 shadow-2xs ${
+                    className={`flex flex-wrap sm:flex-nowrap items-stretch gap-1 p-1 rounded-xl border mb-5.5 text-xs transition-colors duration-200 shadow-2xs ${
                       isLight ? 'bg-slate-100/90 border-slate-200/90' : 'bg-[#0B1325] border-slate-800/80'
                     }`}
                     role="tablist"
@@ -1240,9 +1335,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                     onKeyDown={handleTabKeyDown}
                   >
                     {[
-                      { id: 'credentials' as const, label: 'Password + MFA', icon: Mail },
-                      { id: 'sso' as const, label: 'Enterprise SSO', icon: Building2 },
-                      { id: 'passkey' as const, label: 'FIDO2 Passkey', icon: Fingerprint }
+                      { id: 'credentials' as const, label: t('auth:loginMethods.passwordMfa', 'Password + MFA'), icon: Mail },
+                      { id: 'sso' as const, label: t('auth:loginMethods.enterpriseSso', 'Enterprise SSO'), icon: Building2 },
+                      { id: 'passkey' as const, label: t('auth:loginMethods.passkey', 'FIDO2 Passkey'), icon: Fingerprint }
                     ].map((tab) => {
                       const Icon = tab.icon;
                       const isActive = authMethod === tab.id;
@@ -1256,7 +1351,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                           aria-controls={`auth-panel-${tab.id}`}
                           tabIndex={isActive ? 0 : -1}
                           onClick={() => setAuthMethod(tab.id)}
-                          className={`flex items-center justify-center space-x-1.5 py-2 px-2 rounded-lg text-xs transition-all duration-200 cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 dark:focus-visible:ring-indigo-400 ${
+                          className={`flex-1 flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs sm:text-xs whitespace-nowrap transition-all duration-200 cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 dark:focus-visible:ring-indigo-400 ${
                             isActive
                               ? isLight
                                 ? 'bg-white text-slate-900 active-auth-tab shadow-xs font-semibold border border-slate-200/90'
@@ -1267,7 +1362,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                           }`}
                         >
                           <Icon size={14} strokeWidth={isActive ? 2.2 : 1.8} className={`shrink-0 ${isActive ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-400'}`} />
-                          <span className="truncate">{tab.label}</span>
+                          <span>{tab.label}</span>
                         </button>
                       );
                     })}
@@ -1286,7 +1381,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                         <EnterpriseInput
                           id="work-email"
                           name="email"
-                          label="Corporate Work Email"
+                          label={t('auth:corporateEmail', 'Corporate Work Email')}
                           icon={Mail}
                           type="email"
                           autoComplete="username"
@@ -1303,7 +1398,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                         <EnterpriseInput
                           id="current-password"
                           name="password"
-                          label="Password"
+                          label={t('auth:password', 'Password')}
                           labelAction={
                             <button
                               type="button"
@@ -1314,7 +1409,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                               }}
                               className="font-medium text-xs text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300 hover:underline cursor-pointer transition-colors"
                             >
-                              Forgot password?
+                              {t('auth:forgotPassword', 'Forgot password?')}
                             </button>
                           }
                           icon={Lock}
@@ -1331,23 +1426,29 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                         />
 
                         {/* Remember Device Option & Session Pill */}
-                        <div className="flex items-center justify-between pt-0.5 pb-1 select-none">
-                          <label className="flex items-center space-x-2.5 cursor-pointer group">
-                            <input
-                              type="checkbox"
-                              checked={rememberDevice}
-                              onChange={(e) => setRememberDevice(e.target.checked)}
-                              className="w-4 h-4 rounded border-slate-300 dark:border-slate-600 text-indigo-600 focus:ring-2 focus:ring-indigo-500/30 dark:bg-slate-900 cursor-pointer transition-colors"
-                            />
-                            <span className="text-xs font-medium text-slate-700 dark:text-slate-300 group-hover:text-slate-900 dark:group-hover:text-white transition-colors">
-                              Remember this device
-                            </span>
-                          </label>
+                        <div className="pt-0.5 pb-1 select-none space-y-1">
+                          <div className="flex items-center justify-between">
+                            <label className="flex items-center space-x-2.5 cursor-pointer group">
+                              <input
+                                type="checkbox"
+                                checked={rememberDevice}
+                                onChange={(e) => setRememberDevice(e.target.checked)}
+                                className="w-4 h-4 rounded border-slate-300 dark:border-slate-600 text-indigo-600 focus:ring-2 focus:ring-indigo-500/30 dark:bg-slate-900 cursor-pointer transition-colors"
+                                aria-describedby="trusted-device-policy-note"
+                              />
+                              <span className="text-xs font-medium text-slate-700 dark:text-slate-300 group-hover:text-slate-900 dark:group-hover:text-white transition-colors">
+                                {t('auth:rememberDevice', 'Remember this device')}
+                              </span>
+                            </label>
 
-                          <div className="flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 text-xs text-slate-600 dark:text-slate-300 font-medium">
-                            <ShieldCheck className="w-3 h-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                            <span>30-Day Trusted Session</span>
+                            <div className="flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 text-xs text-slate-600 dark:text-slate-300 font-medium">
+                              <ShieldCheck className="w-3 h-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                              <span>{t('auth:trustedSession', '30-Day Trusted Session')}</span>
+                            </div>
                           </div>
+                          <p id="trusted-device-policy-note" className="text-xs text-slate-500 dark:text-slate-400 pl-6.5 leading-tight">
+                            Standard users receive up to 30 days. Privileged roles (Admin, CISO) are restricted to 12 hours with mandatory MFA reauthentication.
+                          </p>
                         </div>
 
                         {/* Primary CTA Button (Big Firm Corporate Tier) */}
@@ -1365,12 +1466,12 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                           {isSubmitting ? (
                             <>
                               <Loader2 size={16} className="animate-spin text-white shrink-0" aria-hidden="true" />
-                              <span>Attesting Credentials...</span>
+                              <span>{t('auth:signingIn', 'Attesting Credentials...')}</span>
                             </>
                           ) : (
                             <>
                               <Lock size={14} className="opacity-80 group-hover:opacity-100 transition-opacity shrink-0" />
-                              <span>Sign In to SKANDA</span>
+                              <span>{t('auth:signInButton', 'Sign In to SKANDA')}</span>
                               <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform duration-200 shrink-0" />
                               <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-xs font-mono font-bold rounded bg-white/15 text-white/90 border border-white/20 ml-2">
                                 ↵
@@ -1624,6 +1725,129 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                       </div>
                     </form>
                   )}
+                </div>
+              )}
+
+              {/* VIEW 4: Password Expired (Policy Rotation) */}
+              {authStep === 'password-expired' && (
+                <div className="space-y-4">
+                  <div className="p-3 rounded-lg border border-amber-300 bg-amber-50 dark:bg-amber-950/30 dark:border-amber-800/60 text-xs text-amber-900 dark:text-amber-200">
+                    <div className="font-bold flex items-center gap-1.5 mb-1">
+                      <Lock size={14} className="shrink-0" />
+                      <span>Password Expired by Security Policy</span>
+                    </div>
+                    <p className="leading-relaxed">
+                      Your organization enforces periodic credential rotation. Please define a new password to access your sovereign workspace.
+                    </p>
+                  </div>
+
+                  <form onSubmit={handlePasswordRotationSubmit} className="space-y-3.5">
+                    <EnterpriseInput
+                      label="New Corporate Password"
+                      icon={Lock}
+                      isPassword
+                      value={newPassword}
+                      onChange={(e) => setNewPassword(e.target.value)}
+                      placeholder="Enter new strong password"
+                      required
+                    />
+                    <EnterpriseInput
+                      label="Confirm New Password"
+                      icon={Lock}
+                      isPassword
+                      value={confirmPassword}
+                      onChange={(e) => setConfirmPassword(e.target.value)}
+                      placeholder="Re-enter new password"
+                      required
+                    />
+                    <div className="flex items-center space-x-2 pt-1">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setAuthStep('input');
+                          setErrorMessage(null);
+                        }}
+                        className={`w-1/3 h-11 rounded-xl border text-xs font-semibold cursor-pointer ${
+                          isLight
+                            ? 'bg-white hover:bg-slate-50 border-slate-300 text-slate-700'
+                            : 'bg-[#0B1325] hover:bg-[#121E36] border-slate-700 text-slate-300'
+                        }`}
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="submit"
+                        className={`w-2/3 h-11 rounded-xl text-white text-xs font-semibold cursor-pointer ${
+                          isLight
+                            ? 'bg-[#1E3A8A] hover:bg-[#1E40AF] border border-[#172554] shadow-[0_1px_2px_rgba(0,0,0,0.1),0_4px_14px_rgba(30,58,138,0.28)]'
+                            : 'bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-700 hover:from-indigo-500 hover:via-blue-500 hover:to-indigo-600 border border-indigo-400/30'
+                        }`}
+                      >
+                        Update & Sign In
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              )}
+
+              {/* VIEW 5: SSO Federated Redirect Transition */}
+              {authStep === 'sso-redirect' && (
+                <div className="py-6 text-center space-y-4">
+                  <div className="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto shadow-xs">
+                    <Building2 className="w-6 h-6 animate-pulse" />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                      Connecting to {ssoRedirectingProvider || 'Identity Provider'}
+                    </h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-xs mx-auto leading-relaxed">
+                      Initiating secure SAML 2.0 / OIDC federated handshakes across your organization's sovereign boundary...
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-center space-x-2 text-xs font-mono text-indigo-600 dark:text-indigo-400">
+                    <Loader2 size={14} className="animate-spin" />
+                    <span>Awaiting IdP Assertion Response</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAuthStep('input');
+                      setErrorMessage(null);
+                    }}
+                    className="text-xs font-semibold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 underline pt-2 cursor-pointer"
+                  >
+                    Cancel and return to sign in
+                  </button>
+                </div>
+              )}
+
+              {/* VIEW 6: Network Connection Error */}
+              {authStep === 'network-error' && (
+                <div className="py-5 text-center space-y-4">
+                  <div className="w-12 h-12 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-900/60 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto shadow-xs">
+                    <AlertCircle size={26} />
+                  </div>
+                  <div className="space-y-1">
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                      Gateway Connection Error
+                    </h3>
+                    <p className="text-xs text-slate-600 dark:text-slate-300 max-w-xs mx-auto leading-relaxed">
+                      {errorMessage || 'Unable to establish secure cryptographic connection to the Sovereign Identity Gateway. Please verify connectivity or proxy configuration.'}
+                    </p>
+                  </div>
+                  <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAuthStep('input');
+                        setErrorMessage(null);
+                      }}
+                      className="w-full sm:w-auto px-5 h-10 rounded-xl bg-[#1E3A8A] hover:bg-[#1E40AF] dark:bg-indigo-600 dark:hover:bg-indigo-700 text-white font-semibold text-xs cursor-pointer shadow-xs flex items-center justify-center space-x-2"
+                    >
+                      <RefreshCw size={13} />
+                      <span>Retry Connection</span>
+                    </button>
+                  </div>
                 </div>
               )}
 

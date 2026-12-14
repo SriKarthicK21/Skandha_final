@@ -25,22 +25,28 @@ import { PremiumBadge } from '../ui/premium/PremiumBadge';
 import { PremiumButton } from '../ui/premium/PremiumButton';
 import { PremiumEmptyState } from '../ui/premium/PremiumEmptyState';
 
+import { useGRC } from '../../context/GRCContext';
+
 export const MyWorkWorkspace: React.FC = () => {
-  const [activeUser, setActiveUser] = useState('Sarah Chen');
+  const { currentUser, currentRole } = useGRC();
+  const operatorName = currentUser?.name || currentUser?.email || 'Operator';
+  const operatorTitle = currentUser?.title || currentRole?.replace(/_/g, ' ') || 'Compliance Operator';
+  const [activeUser] = useState(operatorName);
+  const effectiveOperator = operatorName || activeUser;
   const [activeTab, setActiveTab] = useState<
     'TASKS' | 'APPROVALS' | 'CONTROLS' | 'TESTS' | 'RISKS' | 'EVIDENCE' | 'CAPA' | 'EXCEPTIONS' | 'AUDITS'
   >('TASKS');
   const [refreshTrigger, setRefreshTrigger] = useState(0);
 
-  const myWork = myWorkService.getMyWorkQueue(activeUser);
+  const myWork = myWorkService.getMyWorkQueue(effectiveOperator);
 
   const handleApprove = (taskId: string) => {
-    universalWorkflowService.approveTask(taskId, activeUser, 'Approved via My Work Workspace');
+    universalWorkflowService.approveTask(taskId, effectiveOperator, 'Approved via My Work Workspace');
     setRefreshTrigger(prev => prev + 1);
   };
 
   const handleReject = (taskId: string) => {
-    universalWorkflowService.rejectTask(taskId, activeUser, 'Action required before sign-off.');
+    universalWorkflowService.rejectTask(taskId, effectiveOperator, 'Action required before sign-off.');
     setRefreshTrigger(prev => prev + 1);
   };
 
@@ -65,8 +71,8 @@ export const MyWorkWorkspace: React.FC = () => {
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs">
             <span className="text-slate-500">Active Operator:</span>
-            <span className="font-semibold text-blue-600 dark:text-cyan-400">{myWork.userName}</span>
-            <PremiumBadge variant="info">Director of IAM</PremiumBadge>
+            <span className="font-semibold text-blue-600 dark:text-cyan-400">{effectiveOperator}</span>
+            <PremiumBadge variant="info">{operatorTitle}</PremiumBadge>
           </div>
         </div>
       </div>

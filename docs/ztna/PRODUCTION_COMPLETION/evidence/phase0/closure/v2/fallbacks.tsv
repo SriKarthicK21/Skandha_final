@@ -1,0 +1,14 @@
+location	env_var	operator	literal_length	char_classes	introducing_commit	commit_date
+server/services/aiGuardian/crypto/KeyProvider.ts:188	AZURE_KEY_VAULT_URL	||	36	lower+symbol	UNTRACKED_FILE	
+tests/tenant-isolation/tenant-records.test.ts:47	JWT_SECRET	||	43	lower+digit+symbol	UNTRACKED_FILE	
+scripts/setupStagingDb.ts:9	PGPASSWORD	||	4	lower	4be8d308e643	2026-11-12
+server.ts:1663	SKANDA_WEBHOOK_SECRET	||	0		2de829533f20	2026-11-13
+server/repositories/PolicyRepository.ts:274	PGPASSWORD	||	20	lower+digit+symbol	4be8d308e643	2026-11-12
+server/services/AuditorCleanRoomService.ts:60	AUDITOR_CLEAN_ROOM_SECRET	||	37	lower+digit+symbol	4be8d308e643	2026-11-12
+server/services/EnterpriseSecretsManager.ts:117	KMS_KEY_ARN	||	68	lower+digit+symbol	4be8d308e643	2026-11-12
+server/services/EnterpriseSecretsManager.ts:152	KMS_KEY_ARN	||	68	lower+digit+symbol	4be8d308e643	2026-11-12
+server/services/PolicyDocxGenerator.ts:100	OPENAI_API_KEY	||	0		4be8d308e643	2026-11-12
+server/services/PolicyDocxGenerator.ts:105	ANTHROPIC_API_KEY	||	0		4be8d308e643	2026-11-12
+server/services/PolicyDocxGenerator.ts:110	GOOGLE_API_KEY	||	0		4be8d308e643	2026-11-12
+server/services/SecureEvidenceService.ts:44	EVIDENCE_SIGNING_SECRET	||	31	lower+digit+symbol	4be8d308e643	2026-11-12
+server/trustCenterRoutes.ts:26	JWT_SECRET	||	37	lower+digit+symbol	4be8d308e643	2026-11-12

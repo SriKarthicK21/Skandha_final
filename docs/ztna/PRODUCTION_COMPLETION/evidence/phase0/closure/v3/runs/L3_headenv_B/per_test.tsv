@@ -1,0 +1,10 @@
+tests/l9c-nda-integrity.test.ts	setup: run the three key configurations	PASS
+tests/l9c-nda-integrity.test.ts	B1 no committed fallback key in source	PASS
+tests/l9c-nda-integrity.test.ts	B2 without a configured NDA key, signing is refused (no committed-literal seal)	PASS
+tests/l9c-nda-integrity.test.ts	B3 the NDA key is separate from the JWT key (JWT key alone ⇒ refused, never reused)	PASS
+tests/l9c-nda-integrity.test.ts	B4 positive control: a configured NDA key signs, and only that key is used	PASS
+tests/l9c-nda-integrity.test.ts	B5 canonical encoding: two different records never produce the same seal	PASS
+tests/l9c-nda-integrity.test.ts	B6 the key identifier is carried with the token	PASS
+tests/l9c-nda-integrity.test.ts	B7 the seal is verified on use: a registered record with a non-matching seal is rejected	PASS
+tests/l9c-nda-integrity.test.ts	B8 (fact) a correctly sealed but unregistered token is not accepted	PASS
+tests/l9c-nda-integrity.test.ts	teardown	PASS

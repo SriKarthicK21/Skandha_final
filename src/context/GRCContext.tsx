@@ -860,24 +860,39 @@ export const GRCProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     try {
       localStorage.setItem(`${LOCAL_STORAGE_KEY}_is_authenticated`, 'true');
       localStorage.setItem(`${LOCAL_STORAGE_KEY}_session_token`, context.sessionToken);
+      if (context.tenant?.id) {
+        localStorage.setItem(`${LOCAL_STORAGE_KEY}_active_tenant`, context.tenant.id);
+      }
+      if (context.user?.primaryRole) {
+        localStorage.setItem(`${LOCAL_STORAGE_KEY}_real_admin_role`, context.user.primaryRole);
+      }
+      // Gate 3b-2 (WS-5): let the persistence hydration run now that a token exists.
+      try {
+        window.dispatchEvent(new CustomEvent('grc:session-token-changed'));
+      } catch {}
     } catch (e) {
       console.warn(e);
     }
   }, []);
 
   const login = (user?: User, tenantId?: string) => {
+    let resolvedTenantId = tenantId;
     if (user) {
       setCurrentUser(user);
       setCurrentRole(user.role);
       if (tenantId) {
         setCurrentTenantId(tenantId);
       } else if (user.tenantId && user.tenantId !== 'super') {
+        resolvedTenantId = user.tenantId;
         setCurrentTenantId(user.tenantId);
       }
     }
     setIsAuthenticated(true);
     try {
       localStorage.setItem(`${LOCAL_STORAGE_KEY}_is_authenticated`, 'true');
+      if (resolvedTenantId) {
+        localStorage.setItem(`${LOCAL_STORAGE_KEY}_active_tenant`, resolvedTenantId);
+      }
     } catch (e) {
       console.warn(e);
     }
@@ -1596,10 +1611,31 @@ export const GRCProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     storageType: 'DURABLE_DISK_STORE'
   });
 
+  const persistenceWriteBlockedRef = useRef<boolean>(false);
+
+  useEffect(() => {
+    try {
+      const blockedForTenant = sessionStorage.getItem('skanda_persistence_blocked_tenant');
+      persistenceWriteBlockedRef.current = Boolean(currentTenantId && blockedForTenant === currentTenantId);
+    } catch {
+      persistenceWriteBlockedRef.current = false;
+    }
+  }, [currentTenantId, currentUser?.email]);
+
   const syncStateToCloudDatabase = async (): Promise<boolean> => {
     try {
+      if (persistenceWriteBlockedRef.current) return false;
+      try {
+        if (currentTenantId && sessionStorage.getItem('skanda_persistence_blocked_tenant') === currentTenantId) {
+          persistenceWriteBlockedRef.current = true;
+          return false;
+        }
+      } catch { /* ignore storage restrictions */ }
+      const token = localStorage.getItem(`${LOCAL_STORAGE_KEY}_session_token`);
+      if (!token) return false;
+      // Gate 3b-2 (WS-3): the tenant is no longer sent. /api/persistence/save takes it
+      // from the verified token, so a stale currentTenantId cannot redirect a write.
       const payload = {
-        tenantId: currentTenantId,
         timestamp: new Date().toISOString(),
         state: {
           tenants,
@@ -1616,9 +1652,19 @@ export const GRCProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       };
       const res = await fetch('/api/persistence/save', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
         body: JSON.stringify(payload)
       });
+      if (res.status === 409 || res.status === 403) {
+        persistenceWriteBlockedRef.current = true;
+        try {
+          if (currentTenantId) sessionStorage.setItem('skanda_persistence_blocked_tenant', currentTenantId);
+        } catch { /* ignore */ }
+        return false;
+      }
       if (res.ok) {
         const data = await res.json();
         setPersistenceStatus({
@@ -1635,40 +1681,74 @@ export const GRCProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   };
 
   useEffect(() => {
-    fetch('/api/persistence/status')
-      .then(r => r.json())
-      .then(data => {
-        setPersistenceStatus({
-          online: data.status === 'ONLINE',
-          lastSynced: data.lastModified,
-          storageType: data.storageType || 'DURABLE_DISK_STORE'
-        });
-      })
-      .catch(() => {});
+    // Gate 3b-2 (WS-5): /api/persistence/* now requires the verified token, and this
+    // effect used to run at mount — before sign-in. Hydration therefore waits for a
+    // session token and re-runs when one appears, instead of loading nothing.
+    const tokenKey = `${LOCAL_STORAGE_KEY}_session_token`;
+    const readToken = (): string | null => {
+      try {
+        return localStorage.getItem(tokenKey);
+      } catch {
+        return null;
+      }
+    };
 
-    // Hydrate persistent state from server
-    fetch(`/api/persistence/load?tenantId=${currentTenantId}`)
-      .then(r => r.json())
-      .then(data => {
-        if (data && data.state) {
-          if (Array.isArray(data.state.tenants) && data.state.tenants.length > 0) setTenants(data.state.tenants);
-          if (Array.isArray(data.state.risks) && data.state.risks.length > 0) setRisks(data.state.risks);
-          if (Array.isArray(data.state.evidence) && data.state.evidence.length > 0) setEvidence(data.state.evidence);
-          if (Array.isArray(data.state.findings) && data.state.findings.length > 0) setFindings(data.state.findings);
-          if (Array.isArray(data.state.assets) && data.state.assets.length > 0) setAssets(data.state.assets);
-          if (Array.isArray(data.state.vendors) && data.state.vendors.length > 0) setVendors(data.state.vendors);
-          if (Array.isArray(data.state.auditTrail) && data.state.auditTrail.length > 0) setAuditTrail(data.state.auditTrail);
-        }
-      })
-      .catch(err => console.warn('Initial server state hydration skipped:', err));
+    const hydrateFromServer = () => {
+      fetch('/api/persistence/status')
+        .then(r => r.json())
+        .then(data => {
+          setPersistenceStatus({
+            online: data.status === 'ONLINE',
+            lastSynced: data.lastModified,
+            storageType: data.storageType || 'DURABLE_DISK_STORE'
+          });
+        })
+        .catch(() => {});
+
+      // Hydrate persistent state from server. No tenant in the URL: the server uses
+      // the token tenant (WS-3), and returns an empty state for any other tenant.
+      fetch('/api/persistence/load')
+        .then(r => r.json())
+        .then(data => {
+          if (data && data.state) {
+            if (Array.isArray(data.state.tenants) && data.state.tenants.length > 0) setTenants(data.state.tenants);
+            if (Array.isArray(data.state.risks) && data.state.risks.length > 0) setRisks(data.state.risks);
+            if (Array.isArray(data.state.evidence) && data.state.evidence.length > 0) setEvidence(data.state.evidence);
+            if (Array.isArray(data.state.findings) && data.state.findings.length > 0) setFindings(data.state.findings);
+            if (Array.isArray(data.state.assets) && data.state.assets.length > 0) setAssets(data.state.assets);
+            if (Array.isArray(data.state.vendors) && data.state.vendors.length > 0) setVendors(data.state.vendors);
+            if (Array.isArray(data.state.auditTrail) && data.state.auditTrail.length > 0) setAuditTrail(data.state.auditTrail);
+          }
+        })
+        .catch(err => console.warn('Initial server state hydration skipped:', err));
+    };
+
+    let hydrated = false;
+    const hydrateOnce = () => {
+      if (hydrated || !readToken()) return;
+      hydrated = true;
+      hydrateFromServer();
+    };
+
+    hydrateOnce();
+
+    const onTokenChanged = () => hydrateOnce();
+    window.addEventListener('grc:session-token-changed', onTokenChanged);
+    window.addEventListener('storage', onTokenChanged);
+
+    return () => {
+      window.removeEventListener('grc:session-token-changed', onTokenChanged);
+      window.removeEventListener('storage', onTokenChanged);
+    };
   }, []);
 
   useEffect(() => {
+    if (!isAuthenticated) return;
     const timer = setTimeout(() => {
       syncStateToCloudDatabase();
     }, 4000);
     return () => clearTimeout(timer);
-  }, [evidence.length, risks.length, findings.length]);
+  }, [isAuthenticated, evidence.length, risks.length, findings.length]);
 
   // Current active tenant
   const currentTenant = tenants.find(t => t.id === currentTenantId) || tenants[0] || null;
@@ -2563,8 +2643,7 @@ export const GRCProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       controls: MASTER_ISO27001_CONTROLS.map((c, idx) => ({
         ...c,
         id: `ctrl_${assignedTenantId}_${idx + 1}`,
-        implementationStatus: 'Not Implemented',
-        verificationStatus: 'Unverified'
+        implementationStatus: 'Not Started' as const,
       })),
       generatedDocs: [],
       mou: {

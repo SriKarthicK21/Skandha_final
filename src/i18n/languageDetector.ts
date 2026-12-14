@@ -58,7 +58,26 @@ export function resolveActiveLocale(
     }
   } catch {}
 
-  // 3. Lowest Priority: Platform Default Fallback
+  // 3. Middle-Low Priority: Browser Locale Detection (for first-time users in browser)
+  try {
+    if (typeof window !== 'undefined' && typeof navigator !== 'undefined') {
+      const browserLocales = navigator.languages || (navigator.language ? [navigator.language] : []);
+      for (const bLoc of browserLocales) {
+        if (!bLoc) continue;
+        if (isValidLocale(bLoc)) {
+          return bLoc;
+        }
+        const prefix = bLoc.split('-')[0].toLowerCase();
+        // Exact prefix match against supported locales
+        const matched = SUPPORTED_LOCALES_LIST.find(l => l.toLowerCase().startsWith(prefix));
+        if (matched) {
+          return matched;
+        }
+      }
+    }
+  } catch {}
+
+  // 4. Lowest Priority: Platform Default Fallback
   return DEFAULT_LOCALE;
 }
 

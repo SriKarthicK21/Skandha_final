@@ -1,0 +1,167 @@
+{
+  "executedAt": "2026-12-02T11:41:46.443Z",
+  "authoritativeSqlite": {
+    "path": "data/skanda.sqlite",
+    "sha256Before": "c4712d8dce9944292f01aa069704c6fc680bd598ce6ad3a8f9f60587f4b2599b",
+    "sha256After": "c4712d8dce9944292f01aa069704c6fc680bd598ce6ad3a8f9f60587f4b2599b",
+    "unchanged": true,
+    "journalMode": "wal",
+    "foreignKeysDefaultPragma": 1,
+    "totalTables": 58,
+    "aigTablesInProd": [],
+    "iso42001TablesInProd": []
+  },
+  "officialMigrations": {
+    "count": 17,
+    "results": [
+      {
+        "file": "001_canonical_schema.sql",
+        "sqliteExecStatus": "PG_SYNTAX_OR_ERROR",
+        "error": "near \"EXTENSION\": syntax error"
+      },
+      {
+        "file": "002_rls_policies.sql",
+        "sqliteExecStatus": "PG_SYNTAX_OR_ERROR",
+        "error": "near \"OR\": syntax error"
+      },
+      {
+        "file": "003_enterprise_risk_os.sql",
+        "sqliteExecStatus": "PG_SYNTAX_OR_ERROR",
+        "error": "unrecognized token: \":\""
+      },
+      {
+        "file": "004_enterprise_tprm_continuous_assurance.sql",
+        "sqliteExecStatus": "PG_SYNTAX_OR_ERROR",
+        "error": "near \"(\": syntax error"
+      },
+      {
+        "file": "005_enterprise_policy_governance.sql",
+        "sqliteExecStatus": "PG_SYNTAX_OR_ERROR",
+        "error": "unrecognized token: \":\""
+      },
+      {
+        "file": "006_security_questionnaire_intelligence.sql",
+        "sqliteExecStatus": "PG_SYNTAX_OR_ERROR",
+        "error": "near \"OR\": syntax error"
+      },
+      {
+        "file": "007_live_monitoring_pipeline.sql",
+        "sqliteExecStatus": "PG_SYNTAX_OR_ERROR",
+        "error": "near \"OR\": syntax error"
+      },
+      {
+        "file": "008_questionnaire_continuous_assurance.sql",
+        "sqliteExecStatus": "PG_SYNTAX_OR_ERROR",
+        "error": "near \"EXISTS\": syntax error"
+      },
+      {
+        "file": "009_cross_framework_compliance_engine.sql",
+        "sqliteExecStatus": "PG_SYNTAX_OR_ERROR",
+        "error": "unrecognized token: \":\""
+      },
+      {
+        "file": "010_rbac_user_access.sql",
+        "sqliteExecStatus": "PG_SYNTAX_OR_ERROR",
+        "error": "near \"EXISTS\": syntax error"
+      },
+      {
+        "file": "011_governance_foundation.sql",
+        "sqliteExecStatus": "PG_SYNTAX_OR_ERROR",
+        "error": "near \"EXTENSION\": syntax error"
+      },
+      {
+        "file": "012_ztna_foundation.sql",
+        "sqliteExecStatus": "PG_SYNTAX_OR_ERROR",
+        "error": "near \"EXTENSION\": syntax error"
+      },
+      {
+        "file": "013_control_mapping_engine.sql",
+        "sqliteExecStatus": "PG_SYNTAX_OR_ERROR",
+        "error": "near \"EXTENSION\": syntax error"
+      },
+      {
+        "file": "014_fix_cross_framework_rls.sql",
+        "sqliteExecStatus": "PG_SYNTAX_OR_ERROR",
+        "error": "near \"DO\": syntax error"
+      },
+      {
+        "file": "015_unified_control_mapping_foundation.sql",
+        "sqliteExecStatus": "PG_SYNTAX_OR_ERROR",
+        "error": "near \"EXTENSION\": syntax error"
+      },
+      {
+        "file": "016_ucme_library_and_import_governance.sql",
+        "sqliteExecStatus": "PG_SYNTAX_OR_ERROR",
+        "error": "near \"(\": syntax error"
+      },
+      {
+        "file": "017_pci_dss_and_hipaa_production.sql",
+        "sqliteExecStatus": "PG_SYNTAX_OR_ERROR",
+        "error": "near \"(\": syntax error"
+      }
+    ]
+  },
+  "proposedAiGuardianMigrations": {
+    "count": 4,
+    "sequenceCollisionWithOnboarding018": true,
+    "tablesCreatedCount": 16,
+    "tablesCreated": [
+      "aig_activation_gates",
+      "aig_device_dpop_replays",
+      "aig_device_registry",
+      "aig_device_signing_keys",
+      "aig_enrollment_challenges",
+      "aig_enrollment_requests",
+      "aig_policy_acknowledgments",
+      "aig_policy_packages",
+      "aig_policy_trust_manifest",
+      "aig_provenance_audit_ledger",
+      "aig_telemetry_deduplication",
+      "aig_telemetry_events",
+      "aig_tenant_persistence",
+      "aig_webhook_credentials",
+      "aig_webhook_nonces",
+      "sqlite_sequence"
+    ],
+    "fkEnforcedWhenPragmaOn": true,
+    "telemetryPkCollidesAcrossTenants": true,
+    "rollbackFilesCount": 4,
+    "rollbackFiles": [
+      "018_ai_guardian_security_foundation_rollback.sql",
+      "019_ztna_webhook_credentials_down.sql",
+      "020_ai_guardian_device_enrollment_registry_rollback.sql",
+      "021_ai_guardian_telemetry_policy_sync_rollback.sql"
+    ],
+    "results": [
+      {
+        "file": "018_ai_guardian_security_foundation.sql",
+        "firstRun": "OK",
+        "idempotentSecondRun": "OK",
+        "hasExecutableRls": false,
+        "hasCommentedRlsOnly": true
+      },
+      {
+        "file": "019_ztna_webhook_credentials.sql",
+        "firstRun": "OK",
+        "idempotentSecondRun": "OK",
+        "hasExecutableRls": false,
+        "hasCommentedRlsOnly": false
+      },
+      {
+        "file": "020_ai_guardian_device_enrollment_registry.sql",
+        "firstRun": "OK",
+        "idempotentSecondRun": "OK",
+        "hasExecutableRls": false,
+        "hasCommentedRlsOnly": false
+      },
+      {
+        "file": "021_ai_guardian_telemetry_policy_sync.sql",
+        "firstRun": "OK",
+        "idempotentSecondRun": "OK",
+        "hasExecutableRls": false,
+        "hasCommentedRlsOnly": false
+      }
+    ]
+  },
+  "postgresLiveRlsTest": "BLOCKED_BY_ENVIRONMENT (PRQ-01: psql/PostgreSQL server absent)"
+}

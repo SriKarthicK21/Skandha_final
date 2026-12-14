@@ -218,12 +218,12 @@ export const PoliciesModule: React.FC = () => {
   return (
     <PageContainer id="policies-module" className="font-sans">
       {/* Header Banner - Enterprise Corporate Architecture */}
-      <div className={`p-4 sm:p-5 rounded-2xl border transition-colors flex flex-col xl:flex-row xl:items-center justify-between gap-4 ${
+      <div className={`p-4 sm:p-5 rounded-2xl border transition-colors flex flex-col gap-4 ${
         theme === 'light'
           ? 'bg-white border-slate-200 shadow-xs'
           : 'bg-[#0D1527] border-[#1E293B] shadow-sm'
       }`}>
-        <div className="space-y-1">
+        <div className="space-y-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <span className={`text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border flex items-center space-x-1.5 ${
               theme === 'light'
@@ -246,7 +246,7 @@ export const PoliciesModule: React.FC = () => {
         </div>
 
         {/* Action Controls & Tab Switcher */}
-        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+        <div className="flex flex-wrap items-center gap-2.5 min-w-0">
           <div className={`flex items-center p-1 rounded-xl border max-w-full overflow-x-auto scrollbar-none ${
             theme === 'light'
               ? 'bg-slate-100 border-slate-200'

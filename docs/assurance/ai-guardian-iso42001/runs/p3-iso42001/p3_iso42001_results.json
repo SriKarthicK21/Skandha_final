@@ -1,0 +1,1794 @@
+{
+  "executedAt": "2026-12-02T11:40:00.651Z",
+  "endpointCount": 17,
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/v1/iso42001/overview"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/iso42001/ai-systems"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/iso42001/ai-systems"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/iso42001/ai-systems/:id"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/iso42001/ai-sia"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/iso42001/ai-sia"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/iso42001/soa"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/iso42001/soa/update"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/iso42001/suppliers"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/iso42001/audit"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/iso42001/audit/action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/iso42001/telemetry"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/iso42001/iso42001-telemetry"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/iso42001/redteam"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/iso42001/iso42001-redteam"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ai/iso42001-telemetry"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ai/iso42001-redteam"
+    }
+  ],
+  "apiTests": [
+    {
+      "id": "ISO-API-01",
+      "name": "Unauthenticated request to /api/v1/iso42001/overview rejected (401)",
+      "expected": "401",
+      "actual": "401 (Unauthorized: Valid cryptographic Bearer token required. Client-supplied tenant headers are disallowed.)",
+      "status": "PASS"
+    },
+    {
+      "id": "ISO-API-02",
+      "name": "Tenant auto-initialization & 38 Annex A SoA controls returned via /overview & /soa",
+      "expected": "200 with 38 SoA controls",
+      "actual": "overview=200 keys=success,data, soa=200 count=38",
+      "status": "PASS"
+    },
+    {
+      "id": "ISO-API-03",
+      "name": "SoA update validation (rejects empty justification & unknown control, accepts valid)",
+      "expected": "empty=400, badCode=400/404, valid=200",
+      "actual": "empty=400, badCode=400, valid=200",
+      "status": "PASS"
+    },
+    {
+      "id": "ISO-API-04",
+      "name": "AI-SIA Segregation of Duties (SoD) self-approval bypass when approvedBy omitted (ESC-AIA-P0-02)",
+      "expected": "Both explicit & implicit self-approval rejected (400/403)",
+      "actual": "explicitSelf=422, omittedApprovedBy=201 (assessorName=undefined, approvedBy=undefined)",
+      "status": "FAIL_VULNERABILITY"
+    },
+    {
+      "id": "ISO-API-05",
+      "name": "PUT /ai-systems/:id rejects immutable id/arbitrary field overwrite",
+      "expected": "Reject or ignore id mutation in req.body",
+      "actual": "create=201 (AI-SYS-0532), put=200, idOverwrittenToHijacked=true",
+      "status": "FAIL_VULNERABILITY"
+    },
+    {
+      "id": "ISO-API-06",
+      "name": "GET /suppliers returns tenant-isolated supplier register (vs static global array)",
+      "expected": "Tenant-specific persisted store",
+      "actual": "supA_status=200, supB_status=200, identicalStaticBody=true",
+      "status": "FAIL_STATIC_DATA_ONLY"
+    },
+    {
+      "id": "ISO-API-07",
+      "name": "Backend RAM Map isolates Tenant A vs Tenant B in single process, BUT 0 DB tables exist",
+      "expected": "Tenant isolated + persisted in DB",
+      "actual": "ramIsolated=true, sqliteIsoTablesCount=0 (ESC-AIA-P0-01 RAM-only wipe on restart)",
+      "status": "FAIL_VOLATILE_RAM_ONLY"
+    }
+  ],
+  "rbacSummary": {
+    "totalCells": 119,
+    "byRoleAndStatus": {
+      "SUPER_ADMINISTRATOR": {
+        "allow2xx": 16,
+        "deny403": 0,
+        "clientErr4xxOther": 1,
+        "err5xx": 0
+      },
+      "CISO": {
+        "allow2xx": 16,
+        "deny403": 0,
+        "clientErr4xxOther": 1,
+        "err5xx": 0
+      },
+      "INTERNAL_AUDITOR": {
+        "allow2xx": 9,
+        "deny403": 8,
+        "clientErr4xxOther": 0,
+        "err5xx": 0
+      },
+      "EXTERNAL_AUDITOR": {
+        "allow2xx": 9,
+        "deny403": 8,
+        "clientErr4xxOther": 0,
+        "err5xx": 0
+      },
+      "GRC_ADMINISTRATOR": {
+        "allow2xx": 16,
+        "deny403": 0,
+        "clientErr4xxOther": 1,
+        "err5xx": 0
+      },
+      "GRC_ANALYST": {
+        "allow2xx": 15,
+        "deny403": 1,
+        "clientErr4xxOther": 1,
+        "err5xx": 0
+      },
+      "EXECUTIVE_VIEWER": {
+        "allow2xx": 9,
+        "deny403": 8,
+        "clientErr4xxOther": 0,
+        "err5xx": 0
+      }
+    },
+    "sampleReadOnlyMutations": [
+      {
+        "role": "EXTERNAL_AUDITOR",
+        "method": "POST",
+        "path": "/api/v1/iso42001/ai-systems",
+        "httpStatus": 403,
+        "note": "Forbidden: Missing required permission ai_system.manage"
+      },
+      {
+        "role": "EXTERNAL_AUDITOR",
+        "method": "PUT",
+        "path": "/api/v1/iso42001/ai-systems/:id",
+        "httpStatus": 403,
+        "note": "Forbidden: Missing required permission ai_system.manage"
+      },
+      {
+        "role": "EXTERNAL_AUDITOR",
+        "method": "POST",
+        "path": "/api/v1/iso42001/ai-sia",
+        "httpStatus": 403,
+        "note": "Forbidden: Missing required permission ai_governance.manage"
+      },
+      {
+        "role": "EXTERNAL_AUDITOR",
+        "method": "POST",
+        "path": "/api/v1/iso42001/soa/update",
+        "httpStatus": 403,
+        "note": "Forbidden: Missing required permission ai_soa.manage"
+      },
+      {
+        "role": "EXTERNAL_AUDITOR",
+        "method": "POST",
+        "path": "/api/v1/iso42001/audit/action",
+        "httpStatus": 403,
+        "note": "Forbidden: Missing required permission ai_governance.manage"
+      },
+      {
+        "role": "EXTERNAL_AUDITOR",
+        "method": "POST",
+        "path": "/api/v1/iso42001/redteam",
+        "httpStatus": 403,
+        "note": "Forbidden: Missing required permission ai_governance.manage"
+      },
+      {
+        "role": "EXTERNAL_AUDITOR",
+        "method": "POST",
+        "path": "/api/v1/iso42001/iso42001-redteam",
+        "httpStatus": 403,
+        "note": "Forbidden: Missing required permission ai_governance.manage"
+      },
+      {
+        "role": "EXTERNAL_AUDITOR",
+        "method": "POST",
+        "path": "/api/v1/ai/iso42001-redteam",
+        "httpStatus": 403,
+        "note": "Forbidden: Missing required permission ai_governance.manage"
+      },
+      {
+        "role": "EXECUTIVE_VIEWER",
+        "method": "POST",
+        "path": "/api/v1/iso42001/ai-systems",
+        "httpStatus": 403,
+        "note": "Forbidden: Missing required permission ai_system.manage"
+      },
+      {
+        "role": "EXECUTIVE_VIEWER",
+        "method": "PUT",
+        "path": "/api/v1/iso42001/ai-systems/:id",
+        "httpStatus": 403,
+        "note": "Forbidden: Missing required permission ai_system.manage"
+      },
+      {
+        "role": "EXECUTIVE_VIEWER",
+        "method": "POST",
+        "path": "/api/v1/iso42001/ai-sia",
+        "httpStatus": 403,
+        "note": "Forbidden: Missing required permission ai_governance.manage"
+      },
+      {
+        "role": "EXECUTIVE_VIEWER",
+        "method": "POST",
+        "path": "/api/v1/iso42001/soa/update",
+        "httpStatus": 403,
+        "note": "Forbidden: Missing required permission ai_soa.manage"
+      },
+      {
+        "role": "EXECUTIVE_VIEWER",
+        "method": "POST",
+        "path": "/api/v1/iso42001/audit/action",
+        "httpStatus": 403,
+        "note": "Forbidden: Missing required permission ai_governance.manage"
+      },
+      {
+        "role": "EXECUTIVE_VIEWER",
+        "method": "POST",
+        "path": "/api/v1/iso42001/redteam",
+        "httpStatus": 403,
+        "note": "Forbidden: Missing required permission ai_governance.manage"
+      },
+      {
+        "role": "EXECUTIVE_VIEWER",
+        "method": "POST",
+        "path": "/api/v1/iso42001/iso42001-redteam",
+        "httpStatus": 403,
+        "note": "Forbidden: Missing required permission ai_governance.manage"
+      },
+      {
+        "role": "EXECUTIVE_VIEWER",
+        "method": "POST",
+        "path": "/api/v1/ai/iso42001-redteam",
+        "httpStatus": 403,
+        "note": "Forbidden: Missing required permission ai_governance.manage"
+      }
+    ]
+  },
+  "rbacCells": [
+    {
+      "role": "SUPER_ADMINISTRATOR",
+      "method": "GET",
+      "path": "/api/v1/iso42001/overview",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "SUPER_ADMINISTRATOR",
+      "method": "GET",
+      "path": "/api/v1/iso42001/ai-systems",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "SUPER_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/iso42001/ai-systems",
+      "httpStatus": 201,
+      "note": ""
+    },
+    {
+      "role": "SUPER_ADMINISTRATOR",
+      "method": "PUT",
+      "path": "/api/v1/iso42001/ai-systems/:id",
+      "httpStatus": 404,
+      "note": "AI System with id AI-SYS-001 not found"
+    },
+    {
+      "role": "SUPER_ADMINISTRATOR",
+      "method": "GET",
+      "path": "/api/v1/iso42001/ai-sia",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "SUPER_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/iso42001/ai-sia",
+      "httpStatus": 201,
+      "note": ""
+    },
+    {
+      "role": "SUPER_ADMINISTRATOR",
+      "method": "GET",
+      "path": "/api/v1/iso42001/soa",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "SUPER_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/iso42001/soa/update",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "SUPER_ADMINISTRATOR",
+      "method": "GET",
+      "path": "/api/v1/iso42001/suppliers",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "SUPER_ADMINISTRATOR",
+      "method": "GET",
+      "path": "/api/v1/iso42001/audit",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "SUPER_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/iso42001/audit/action",
+      "httpStatus": 201,
+      "note": ""
+    },
+    {
+      "role": "SUPER_ADMINISTRATOR",
+      "method": "GET",
+      "path": "/api/v1/iso42001/telemetry",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "SUPER_ADMINISTRATOR",
+      "method": "GET",
+      "path": "/api/v1/iso42001/iso42001-telemetry",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "SUPER_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/iso42001/redteam",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "SUPER_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/iso42001/iso42001-redteam",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "SUPER_ADMINISTRATOR",
+      "method": "GET",
+      "path": "/api/v1/ai/iso42001-telemetry",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "SUPER_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/ai/iso42001-redteam",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "CISO",
+      "method": "GET",
+      "path": "/api/v1/iso42001/overview",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "CISO",
+      "method": "GET",
+      "path": "/api/v1/iso42001/ai-systems",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "CISO",
+      "method": "POST",
+      "path": "/api/v1/iso42001/ai-systems",
+      "httpStatus": 201,
+      "note": ""
+    },
+    {
+      "role": "CISO",
+      "method": "PUT",
+      "path": "/api/v1/iso42001/ai-systems/:id",
+      "httpStatus": 404,
+      "note": "AI System with id AI-SYS-001 not found"
+    },
+    {
+      "role": "CISO",
+      "method": "GET",
+      "path": "/api/v1/iso42001/ai-sia",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "CISO",
+      "method": "POST",
+      "path": "/api/v1/iso42001/ai-sia",
+      "httpStatus": 201,
+      "note": ""
+    },
+    {
+      "role": "CISO",
+      "method": "GET",
+      "path": "/api/v1/iso42001/soa",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "CISO",
+      "method": "POST",
+      "path": "/api/v1/iso42001/soa/update",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "CISO",
+      "method": "GET",
+      "path": "/api/v1/iso42001/suppliers",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "CISO",
+      "method": "GET",
+      "path": "/api/v1/iso42001/audit",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "CISO",
+      "method": "POST",
+      "path": "/api/v1/iso42001/audit/action",
+      "httpStatus": 201,
+      "note": ""
+    },
+    {
+      "role": "CISO",
+      "method": "GET",
+      "path": "/api/v1/iso42001/telemetry",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "CISO",
+      "method": "GET",
+      "path": "/api/v1/iso42001/iso42001-telemetry",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "CISO",
+      "method": "POST",
+      "path": "/api/v1/iso42001/redteam",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "CISO",
+      "method": "POST",
+      "path": "/api/v1/iso42001/iso42001-redteam",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "CISO",
+      "method": "GET",
+      "path": "/api/v1/ai/iso42001-telemetry",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "CISO",
+      "method": "POST",
+      "path": "/api/v1/ai/iso42001-redteam",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "INTERNAL_AUDITOR",
+      "method": "GET",
+      "path": "/api/v1/iso42001/overview",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "INTERNAL_AUDITOR",
+      "method": "GET",
+      "path": "/api/v1/iso42001/ai-systems",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "INTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/iso42001/ai-systems",
+      "httpStatus": 403,
+      "note": "Forbidden: Missing required permission ai_system.manage"
+    },
+    {
+      "role": "INTERNAL_AUDITOR",
+      "method": "PUT",
+      "path": "/api/v1/iso42001/ai-systems/:id",
+      "httpStatus": 403,
+      "note": "Forbidden: Missing required permission ai_system.manage"
+    },
+    {
+      "role": "INTERNAL_AUDITOR",
+      "method": "GET",
+      "path": "/api/v1/iso42001/ai-sia",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "INTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/iso42001/ai-sia",
+      "httpStatus": 403,
+      "note": "Forbidden: Missing required permission ai_governance.manage"
+    },
+    {
+      "role": "INTERNAL_AUDITOR",
+      "method": "GET",
+      "path": "/api/v1/iso42001/soa",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "INTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/iso42001/soa/update",
+      "httpStatus": 403,
+      "note": "Forbidden: Missing required permission ai_soa.manage"
+    },
+    {
+      "role": "INTERNAL_AUDITOR",
+      "method": "GET",
+      "path": "/api/v1/iso42001/suppliers",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "INTERNAL_AUDITOR",
+      "method": "GET",
+      "path": "/api/v1/iso42001/audit",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "INTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/iso42001/audit/action",
+      "httpStatus": 403,
+      "note": "Forbidden: Missing required permission ai_governance.manage"
+    },
+    {
+      "role": "INTERNAL_AUDITOR",
+      "method": "GET",
+      "path": "/api/v1/iso42001/telemetry",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "INTERNAL_AUDITOR",
+      "method": "GET",
+      "path": "/api/v1/iso42001/iso42001-telemetry",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "INTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/iso42001/redteam",
+      "httpStatus": 403,
+      "note": "Forbidden: Missing required permission ai_governance.manage"
+    },
+    {
+      "role": "INTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/iso42001/iso42001-redteam",
+      "httpStatus": 403,
+      "note": "Forbidden: Missing required permission ai_governance.manage"
+    },
+    {
+      "role": "INTERNAL_AUDITOR",
+      "method": "GET",
+      "path": "/api/v1/ai/iso42001-telemetry",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "INTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/ai/iso42001-redteam",
+      "httpStatus": 403,
+      "note": "Forbidden: Missing required permission ai_governance.manage"
+    },
+    {
+      "role": "EXTERNAL_AUDITOR",
+      "method": "GET",
+      "path": "/api/v1/iso42001/overview",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "EXTERNAL_AUDITOR",
+      "method": "GET",
+      "path": "/api/v1/iso42001/ai-systems",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "EXTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/iso42001/ai-systems",
+      "httpStatus": 403,
+      "note": "Forbidden: Missing required permission ai_system.manage"
+    },
+    {
+      "role": "EXTERNAL_AUDITOR",
+      "method": "PUT",
+      "path": "/api/v1/iso42001/ai-systems/:id",
+      "httpStatus": 403,
+      "note": "Forbidden: Missing required permission ai_system.manage"
+    },
+    {
+      "role": "EXTERNAL_AUDITOR",
+      "method": "GET",
+      "path": "/api/v1/iso42001/ai-sia",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "EXTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/iso42001/ai-sia",
+      "httpStatus": 403,
+      "note": "Forbidden: Missing required permission ai_governance.manage"
+    },
+    {
+      "role": "EXTERNAL_AUDITOR",
+      "method": "GET",
+      "path": "/api/v1/iso42001/soa",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "EXTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/iso42001/soa/update",
+      "httpStatus": 403,
+      "note": "Forbidden: Missing required permission ai_soa.manage"
+    },
+    {
+      "role": "EXTERNAL_AUDITOR",
+      "method": "GET",
+      "path": "/api/v1/iso42001/suppliers",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "EXTERNAL_AUDITOR",
+      "method": "GET",
+      "path": "/api/v1/iso42001/audit",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "EXTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/iso42001/audit/action",
+      "httpStatus": 403,
+      "note": "Forbidden: Missing required permission ai_governance.manage"
+    },
+    {
+      "role": "EXTERNAL_AUDITOR",
+      "method": "GET",
+      "path": "/api/v1/iso42001/telemetry",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "EXTERNAL_AUDITOR",
+      "method": "GET",
+      "path": "/api/v1/iso42001/iso42001-telemetry",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "EXTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/iso42001/redteam",
+      "httpStatus": 403,
+      "note": "Forbidden: Missing required permission ai_governance.manage"
+    },
+    {
+      "role": "EXTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/iso42001/iso42001-redteam",
+      "httpStatus": 403,
+      "note": "Forbidden: Missing required permission ai_governance.manage"
+    },
+    {
+      "role": "EXTERNAL_AUDITOR",
+      "method": "GET",
+      "path": "/api/v1/ai/iso42001-telemetry",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "EXTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/ai/iso42001-redteam",
+      "httpStatus": 403,
+      "note": "Forbidden: Missing required permission ai_governance.manage"
+    },
+    {
+      "role": "GRC_ADMINISTRATOR",
+      "method": "GET",
+      "path": "/api/v1/iso42001/overview",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "GRC_ADMINISTRATOR",
+      "method": "GET",
+      "path": "/api/v1/iso42001/ai-systems",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "GRC_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/iso42001/ai-systems",
+      "httpStatus": 201,
+      "note": ""
+    },
+    {
+      "role": "GRC_ADMINISTRATOR",
+      "method": "PUT",
+      "path": "/api/v1/iso42001/ai-systems/:id",
+      "httpStatus": 404,
+      "note": "AI System with id AI-SYS-001 not found"
+    },
+    {
+      "role": "GRC_ADMINISTRATOR",
+      "method": "GET",
+      "path": "/api/v1/iso42001/ai-sia",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "GRC_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/iso42001/ai-sia",
+      "httpStatus": 201,
+      "note": ""
+    },
+    {
+      "role": "GRC_ADMINISTRATOR",
+      "method": "GET",
+      "path": "/api/v1/iso42001/soa",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "GRC_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/iso42001/soa/update",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "GRC_ADMINISTRATOR",
+      "method": "GET",
+      "path": "/api/v1/iso42001/suppliers",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "GRC_ADMINISTRATOR",
+      "method": "GET",
+      "path": "/api/v1/iso42001/audit",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "GRC_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/iso42001/audit/action",
+      "httpStatus": 201,
+      "note": ""
+    },
+    {
+      "role": "GRC_ADMINISTRATOR",
+      "method": "GET",
+      "path": "/api/v1/iso42001/telemetry",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "GRC_ADMINISTRATOR",
+      "method": "GET",
+      "path": "/api/v1/iso42001/iso42001-telemetry",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "GRC_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/iso42001/redteam",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "GRC_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/iso42001/iso42001-redteam",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "GRC_ADMINISTRATOR",
+      "method": "GET",
+      "path": "/api/v1/ai/iso42001-telemetry",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "GRC_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/ai/iso42001-redteam",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "GRC_ANALYST",
+      "method": "GET",
+      "path": "/api/v1/iso42001/overview",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "GRC_ANALYST",
+      "method": "GET",
+      "path": "/api/v1/iso42001/ai-systems",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "GRC_ANALYST",
+      "method": "POST",
+      "path": "/api/v1/iso42001/ai-systems",
+      "httpStatus": 201,
+      "note": ""
+    },
+    {
+      "role": "GRC_ANALYST",
+      "method": "PUT",
+      "path": "/api/v1/iso42001/ai-systems/:id",
+      "httpStatus": 404,
+      "note": "AI System with id AI-SYS-001 not found"
+    },
+    {
+      "role": "GRC_ANALYST",
+      "method": "GET",
+      "path": "/api/v1/iso42001/ai-sia",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "GRC_ANALYST",
+      "method": "POST",
+      "path": "/api/v1/iso42001/ai-sia",
+      "httpStatus": 201,
+      "note": ""
+    },
+    {
+      "role": "GRC_ANALYST",
+      "method": "GET",
+      "path": "/api/v1/iso42001/soa",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "GRC_ANALYST",
+      "method": "POST",
+      "path": "/api/v1/iso42001/soa/update",
+      "httpStatus": 403,
+      "note": "Forbidden: Missing required permission ai_soa.manage"
+    },
+    {
+      "role": "GRC_ANALYST",
+      "method": "GET",
+      "path": "/api/v1/iso42001/suppliers",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "GRC_ANALYST",
+      "method": "GET",
+      "path": "/api/v1/iso42001/audit",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "GRC_ANALYST",
+      "method": "POST",
+      "path": "/api/v1/iso42001/audit/action",
+      "httpStatus": 201,
+      "note": ""
+    },
+    {
+      "role": "GRC_ANALYST",
+      "method": "GET",
+      "path": "/api/v1/iso42001/telemetry",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "GRC_ANALYST",
+      "method": "GET",
+      "path": "/api/v1/iso42001/iso42001-telemetry",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "GRC_ANALYST",
+      "method": "POST",
+      "path": "/api/v1/iso42001/redteam",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "GRC_ANALYST",
+      "method": "POST",
+      "path": "/api/v1/iso42001/iso42001-redteam",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "GRC_ANALYST",
+      "method": "GET",
+      "path": "/api/v1/ai/iso42001-telemetry",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "GRC_ANALYST",
+      "method": "POST",
+      "path": "/api/v1/ai/iso42001-redteam",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "EXECUTIVE_VIEWER",
+      "method": "GET",
+      "path": "/api/v1/iso42001/overview",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "EXECUTIVE_VIEWER",
+      "method": "GET",
+      "path": "/api/v1/iso42001/ai-systems",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "EXECUTIVE_VIEWER",
+      "method": "POST",
+      "path": "/api/v1/iso42001/ai-systems",
+      "httpStatus": 403,
+      "note": "Forbidden: Missing required permission ai_system.manage"
+    },
+    {
+      "role": "EXECUTIVE_VIEWER",
+      "method": "PUT",
+      "path": "/api/v1/iso42001/ai-systems/:id",
+      "httpStatus": 403,
+      "note": "Forbidden: Missing required permission ai_system.manage"
+    },
+    {
+      "role": "EXECUTIVE_VIEWER",
+      "method": "GET",
+      "path": "/api/v1/iso42001/ai-sia",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "EXECUTIVE_VIEWER",
+      "method": "POST",
+      "path": "/api/v1/iso42001/ai-sia",
+      "httpStatus": 403,
+      "note": "Forbidden: Missing required permission ai_governance.manage"
+    },
+    {
+      "role": "EXECUTIVE_VIEWER",
+      "method": "GET",
+      "path": "/api/v1/iso42001/soa",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "EXECUTIVE_VIEWER",
+      "method": "POST",
+      "path": "/api/v1/iso42001/soa/update",
+      "httpStatus": 403,
+      "note": "Forbidden: Missing required permission ai_soa.manage"
+    },
+    {
+      "role": "EXECUTIVE_VIEWER",
+      "method": "GET",
+      "path": "/api/v1/iso42001/suppliers",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "EXECUTIVE_VIEWER",
+      "method": "GET",
+      "path": "/api/v1/iso42001/audit",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "EXECUTIVE_VIEWER",
+      "method": "POST",
+      "path": "/api/v1/iso42001/audit/action",
+      "httpStatus": 403,
+      "note": "Forbidden: Missing required permission ai_governance.manage"
+    },
+    {
+      "role": "EXECUTIVE_VIEWER",
+      "method": "GET",
+      "path": "/api/v1/iso42001/telemetry",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "EXECUTIVE_VIEWER",
+      "method": "GET",
+      "path": "/api/v1/iso42001/iso42001-telemetry",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "EXECUTIVE_VIEWER",
+      "method": "POST",
+      "path": "/api/v1/iso42001/redteam",
+      "httpStatus": 403,
+      "note": "Forbidden: Missing required permission ai_governance.manage"
+    },
+    {
+      "role": "EXECUTIVE_VIEWER",
+      "method": "POST",
+      "path": "/api/v1/iso42001/iso42001-redteam",
+      "httpStatus": 403,
+      "note": "Forbidden: Missing required permission ai_governance.manage"
+    },
+    {
+      "role": "EXECUTIVE_VIEWER",
+      "method": "GET",
+      "path": "/api/v1/ai/iso42001-telemetry",
+      "httpStatus": 200,
+      "note": ""
+    },
+    {
+      "role": "EXECUTIVE_VIEWER",
+      "method": "POST",
+      "path": "/api/v1/ai/iso42001-redteam",
+      "httpStatus": 403,
+      "note": "Forbidden: Missing required permission ai_governance.manage"
+    }
+  ],
+  "frontendServiceProbe": {
+    "localStorageKeysUsed": [
+      "skanda_iso42001_systems"
+    ],
+    "tenantKeyed": false,
+    "leakedAcrossTenantContexts": true,
+    "hardcodedExecSummary": {
+      "readinessGrade": "Grade A+ (Audit Ready)",
+      "overallReadinessScore": 92.4,
+      "targetAuditDate": "Stage 2 Recertification: Q4 2026",
+      "totalControls": 38,
+      "implementedControls": 38,
+      "inProgressControls": 0,
+      "soaReadinessPct": 100,
+      "totalSystems": 5,
+      "highRiskSystems": 4,
+      "systemsWithAISIA": 5,
+      "totalRisks": 4,
+      "openFindings": 1,
+      "closedFindings": 1,
+      "monitoredModelsCount": 4,
+      "avgUptimePct": 99.98,
+      "avgHallucinationRate": "0.40%"
+    },
+    "telemetryIsStaticMock": 4,
+    "redteamSimulatedFlag": true
+  },
+  "clausesCount": 27,
+  "clausesInventory": [
+    {
+      "clauseGroup": "4",
+      "clauseTitle": "Context of the Organization",
+      "subClause": "4.1",
+      "title": "Understanding the organization and its context",
+      "hardcodedComplianceStatus": "Compliant"
+    },
+    {
+      "clauseGroup": "4",
+      "clauseTitle": "Context of the Organization",
+      "subClause": "4.2",
+      "title": "Understanding the needs and expectations of interested parties",
+      "hardcodedComplianceStatus": "Compliant"
+    },
+    {
+      "clauseGroup": "4",
+      "clauseTitle": "Context of the Organization",
+      "subClause": "4.3",
+      "title": "Determining the scope of the AI management system",
+      "hardcodedComplianceStatus": "Compliant"
+    },
+    {
+      "clauseGroup": "4",
+      "clauseTitle": "Context of the Organization",
+      "subClause": "4.4",
+      "title": "AI management system",
+      "hardcodedComplianceStatus": "Compliant"
+    },
+    {
+      "clauseGroup": "5",
+      "clauseTitle": "Leadership & AI Governance",
+      "subClause": "5.1",
+      "title": "Leadership and commitment",
+      "hardcodedComplianceStatus": "Compliant"
+    },
+    {
+      "clauseGroup": "5",
+      "clauseTitle": "Leadership & AI Governance",
+      "subClause": "5.2",
+      "title": "AI policy",
+      "hardcodedComplianceStatus": "Compliant"
+    },
+    {
+      "clauseGroup": "5",
+      "clauseTitle": "Leadership & AI Governance",
+      "subClause": "5.3",
+      "title": "Organizational roles, responsibilities and authorities",
+      "hardcodedComplianceStatus": "Compliant"
+    },
+    {
+      "clauseGroup": "6",
+      "clauseTitle": "Planning, AI Risk & Impact Assessment",
+      "subClause": "6.1.1",
+      "title": "Actions to address risks and opportunities - General",
+      "hardcodedComplianceStatus": "Compliant"
+    },
+    {
+      "clauseGroup": "6",
+      "clauseTitle": "Planning, AI Risk & Impact Assessment",
+      "subClause": "6.1.2",
+      "title": "AI risk assessment",
+      "hardcodedComplianceStatus": "Compliant"
+    },
+    {
+      "clauseGroup": "6",
+      "clauseTitle": "Planning, AI Risk & Impact Assessment",
+      "subClause": "6.1.3",
+      "title": "AI risk treatment",
+      "hardcodedComplianceStatus": "Compliant"
+    },
+    {
+      "clauseGroup": "6",
+      "clauseTitle": "Planning, AI Risk & Impact Assessment",
+      "subClause": "6.1.4",
+      "title": "AI system impact assessment (AI-SIA)",
+      "hardcodedComplianceStatus": "Compliant"
+    },
+    {
+      "clauseGroup": "6",
+      "clauseTitle": "Planning, AI Risk & Impact Assessment",
+      "subClause": "6.2",
+      "title": "AI objectives and planning to achieve them",
+      "hardcodedComplianceStatus": "Compliant"
+    },
+    {
+      "clauseGroup": "6",
+      "clauseTitle": "Planning, AI Risk & Impact Assessment",
+      "subClause": "6.3",
+      "title": "Planning of changes",
+      "hardcodedComplianceStatus": "Compliant"
+    },
+    {
+      "clauseGroup": "7",
+      "clauseTitle": "Support, Resources & Competence",
+      "subClause": "7.1",
+      "title": "Resources",
+      "hardcodedComplianceStatus": "Compliant"
+    },
+    {
+      "clauseGroup": "7",
+      "clauseTitle": "Support, Resources & Competence",
+      "subClause": "7.2",
+      "title": "Competence",
+      "hardcodedComplianceStatus": "Compliant"
+    },
+    {
+      "clauseGroup": "7",
+      "clauseTitle": "Support, Resources & Competence",
+      "subClause": "7.3",
+      "title": "Awareness",
+      "hardcodedComplianceStatus": "Compliant"
+    },
+    {
+      "clauseGroup": "7",
+      "clauseTitle": "Support, Resources & Competence",
+      "subClause": "7.4",
+      "title": "Communication",
+      "hardcodedComplianceStatus": "Compliant"
+    },
+    {
+      "clauseGroup": "7",
+      "clauseTitle": "Support, Resources & Competence",
+      "subClause": "7.5",
+      "title": "Documented information",
+      "hardcodedComplianceStatus": "Compliant"
+    },
+    {
+      "clauseGroup": "8",
+      "clauseTitle": "Operation & AI Lifecycle Governance",
+      "subClause": "8.1",
+      "title": "Operational planning and control",
+      "hardcodedComplianceStatus": "Compliant"
+    },
+    {
+      "clauseGroup": "8",
+      "clauseTitle": "Operation & AI Lifecycle Governance",
+      "subClause": "8.2",
+      "title": "AI risk assessment (operational execution)",
+      "hardcodedComplianceStatus": "Compliant"
+    },
+    {
+      "clauseGroup": "8",
+      "clauseTitle": "Operation & AI Lifecycle Governance",
+      "subClause": "8.3",
+      "title": "AI risk treatment (operational execution)",
+      "hardcodedComplianceStatus": "Compliant"
+    },
+    {
+      "clauseGroup": "8",
+      "clauseTitle": "Operation & AI Lifecycle Governance",
+      "subClause": "8.4",
+      "title": "AI system impact assessment (operational execution)",
+      "hardcodedComplianceStatus": "Compliant"
+    },
+    {
+      "clauseGroup": "9",
+      "clauseTitle": "Performance Evaluation & Model Auditing",
+      "subClause": "9.1",
+      "title": "Monitoring, measurement, analysis and evaluation",
+      "hardcodedComplianceStatus": "Compliant"
+    },
+    {
+      "clauseGroup": "9",
+      "clauseTitle": "Performance Evaluation & Model Auditing",
+      "subClause": "9.2",
+      "title": "Internal audit",
+      "hardcodedComplianceStatus": "Compliant"
+    },
+    {
+      "clauseGroup": "9",
+      "clauseTitle": "Performance Evaluation & Model Auditing",
+      "subClause": "9.3",
+      "title": "Management review",
+      "hardcodedComplianceStatus": "Compliant"
+    },
+    {
+      "clauseGroup": "10",
+      "clauseTitle": "Improvement & AI Incident CAPA",
+      "subClause": "10.1",
+      "title": "Continual improvement",
+      "hardcodedComplianceStatus": "Compliant"
+    },
+    {
+      "clauseGroup": "10",
+      "clauseTitle": "Improvement & AI Incident CAPA",
+      "subClause": "10.2",
+      "title": "Nonconformity and corrective action",
+      "hardcodedComplianceStatus": "Compliant"
+    }
+  ],
+  "annexACountFrontend": 38,
+  "annexACountBackend": 38,
+  "annexAControlsComparison": [
+    {
+      "controlCode": "A.2.2",
+      "domainCode": "A.2",
+      "domainTitle": "AI Policies",
+      "frontendTitle": "AI policy",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.5.1"
+    },
+    {
+      "controlCode": "A.2.3",
+      "domainCode": "A.2",
+      "domainTitle": "AI Policies",
+      "frontendTitle": "Alignment with other organizational policies",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.5.36"
+    },
+    {
+      "controlCode": "A.2.4",
+      "domainCode": "A.2",
+      "domainTitle": "AI Policies",
+      "frontendTitle": "Review of the AI policy",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.5.1"
+    },
+    {
+      "controlCode": "A.3.2",
+      "domainCode": "A.3",
+      "domainTitle": "Internal Organization",
+      "frontendTitle": "AI roles and responsibilities",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.5.2"
+    },
+    {
+      "controlCode": "A.3.3",
+      "domainCode": "A.3",
+      "domainTitle": "Internal Organization",
+      "frontendTitle": "Reporting of concerns",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.6.8"
+    },
+    {
+      "controlCode": "A.4.2",
+      "domainCode": "A.4",
+      "domainTitle": "Resources for AI Systems",
+      "frontendTitle": "Resource documentation",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.5.9"
+    },
+    {
+      "controlCode": "A.4.3",
+      "domainCode": "A.4",
+      "domainTitle": "Resources for AI Systems",
+      "frontendTitle": "Data resources",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.5.33"
+    },
+    {
+      "controlCode": "A.4.4",
+      "domainCode": "A.4",
+      "domainTitle": "Resources for AI Systems",
+      "frontendTitle": "Tooling resources",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.8.25"
+    },
+    {
+      "controlCode": "A.4.5",
+      "domainCode": "A.4",
+      "domainTitle": "Resources for AI Systems",
+      "frontendTitle": "System and computing resources",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.8.6"
+    },
+    {
+      "controlCode": "A.4.6",
+      "domainCode": "A.4",
+      "domainTitle": "Resources for AI Systems",
+      "frontendTitle": "Human resources",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.6.3"
+    },
+    {
+      "controlCode": "A.5.2",
+      "domainCode": "A.5",
+      "domainTitle": "Assessing Impacts of AI Systems",
+      "frontendTitle": "AI system impact assessment process",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.5.8"
+    },
+    {
+      "controlCode": "A.5.3",
+      "domainCode": "A.5",
+      "domainTitle": "Assessing Impacts of AI Systems",
+      "frontendTitle": "Documentation of AI system impact assessments",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.5.33"
+    },
+    {
+      "controlCode": "A.5.4",
+      "domainCode": "A.5",
+      "domainTitle": "Assessing Impacts of AI Systems",
+      "frontendTitle": "Assessing AI system impact on individuals or groups of individuals",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.5.34"
+    },
+    {
+      "controlCode": "A.5.5",
+      "domainCode": "A.5",
+      "domainTitle": "Assessing Impacts of AI Systems",
+      "frontendTitle": "Assessing societal impacts of AI systems",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.5.5"
+    },
+    {
+      "controlCode": "A.6.1.2",
+      "domainCode": "A.6",
+      "domainTitle": "AI System Life Cycle",
+      "frontendTitle": "AI system life cycle operational guidance",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.8.25"
+    },
+    {
+      "controlCode": "A.6.1.3",
+      "domainCode": "A.6",
+      "domainTitle": "AI System Life Cycle",
+      "frontendTitle": "AI system life cycle processes",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.8.26"
+    },
+    {
+      "controlCode": "A.6.2.2",
+      "domainCode": "A.6",
+      "domainTitle": "AI System Life Cycle",
+      "frontendTitle": "AI system requirements and specification",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.8.26"
+    },
+    {
+      "controlCode": "A.6.2.3",
+      "domainCode": "A.6",
+      "domainTitle": "AI System Life Cycle",
+      "frontendTitle": "Documentation of AI system design and development",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.8.27"
+    },
+    {
+      "controlCode": "A.6.2.4",
+      "domainCode": "A.6",
+      "domainTitle": "AI System Life Cycle",
+      "frontendTitle": "AI system verification and validation",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.8.29"
+    },
+    {
+      "controlCode": "A.6.2.5",
+      "domainCode": "A.6",
+      "domainTitle": "AI System Life Cycle",
+      "frontendTitle": "AI system deployment",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.8.31"
+    },
+    {
+      "controlCode": "A.6.2.6",
+      "domainCode": "A.6",
+      "domainTitle": "AI System Life Cycle",
+      "frontendTitle": "AI system operation and monitoring",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.8.16"
+    },
+    {
+      "controlCode": "A.6.2.7",
+      "domainCode": "A.6",
+      "domainTitle": "AI System Life Cycle",
+      "frontendTitle": "AI system technical documentation",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.5.37"
+    },
+    {
+      "controlCode": "A.6.2.8",
+      "domainCode": "A.6",
+      "domainTitle": "AI System Life Cycle",
+      "frontendTitle": "AI system recording of event logs",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.8.15"
+    },
+    {
+      "controlCode": "A.7.2",
+      "domainCode": "A.7",
+      "domainTitle": "Data for AI Systems",
+      "frontendTitle": "Data for development and enhancement of AI system",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.5.32"
+    },
+    {
+      "controlCode": "A.7.3",
+      "domainCode": "A.7",
+      "domainTitle": "Data for AI Systems",
+      "frontendTitle": "Acquisition of data",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.5.34"
+    },
+    {
+      "controlCode": "A.7.4",
+      "domainCode": "A.7",
+      "domainTitle": "Data for AI Systems",
+      "frontendTitle": "Quality of data for AI systems",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.8.9"
+    },
+    {
+      "controlCode": "A.7.5",
+      "domainCode": "A.7",
+      "domainTitle": "Data for AI Systems",
+      "frontendTitle": "Data provenance",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.5.33"
+    },
+    {
+      "controlCode": "A.7.6",
+      "domainCode": "A.7",
+      "domainTitle": "Data for AI Systems",
+      "frontendTitle": "Data preparation",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.8.11"
+    },
+    {
+      "controlCode": "A.8.2",
+      "domainCode": "A.8",
+      "domainTitle": "Information for Interested Parties",
+      "frontendTitle": "System documentation and information for users",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.5.37"
+    },
+    {
+      "controlCode": "A.8.3",
+      "domainCode": "A.8",
+      "domainTitle": "Information for Interested Parties",
+      "frontendTitle": "External reporting",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.5.5"
+    },
+    {
+      "controlCode": "A.8.4",
+      "domainCode": "A.8",
+      "domainTitle": "Information for Interested Parties",
+      "frontendTitle": "Communication of incidents",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.6.8"
+    },
+    {
+      "controlCode": "A.8.5",
+      "domainCode": "A.8",
+      "domainTitle": "Information for Interested Parties",
+      "frontendTitle": "Information for interested parties",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.5.34"
+    },
+    {
+      "controlCode": "A.9.2",
+      "domainCode": "A.9",
+      "domainTitle": "Use of AI Systems",
+      "frontendTitle": "Processes for responsible use of AI systems",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.5.10"
+    },
+    {
+      "controlCode": "A.9.3",
+      "domainCode": "A.9",
+      "domainTitle": "Use of AI Systems",
+      "frontendTitle": "Objectives for responsible use of AI systems",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.5.1"
+    },
+    {
+      "controlCode": "A.9.4",
+      "domainCode": "A.9",
+      "domainTitle": "Use of AI Systems",
+      "frontendTitle": "Intended use of the AI system",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.5.37"
+    },
+    {
+      "controlCode": "A.10.2",
+      "domainCode": "A.10",
+      "domainTitle": "Third-Party & Customer Relationships",
+      "frontendTitle": "Allocating responsibilities",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.5.19"
+    },
+    {
+      "controlCode": "A.10.3",
+      "domainCode": "A.10",
+      "domainTitle": "Third-Party & Customer Relationships",
+      "frontendTitle": "Suppliers",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.5.20"
+    },
+    {
+      "controlCode": "A.10.4",
+      "domainCode": "A.10",
+      "domainTitle": "Third-Party & Customer Relationships",
+      "frontendTitle": "Customers",
+      "backendTitle": null,
+      "frontendDefaultStatus": "Implemented",
+      "backendDefaultStatus": "Not Started",
+      "frontendApplicable": true,
+      "iso27001Crosswalk": "A.5.22"
+    }
+  ],
+  "onboardingPackMappings": [
+    {
+      "id": "iso42001_ai_lifecycle_role",
+      "mappings": [
+        {
+          "framework": "ISO/IEC 42001:2023",
+          "clauseOrControl": "Clause 4.3",
+          "verificationStatus": "CANDIDATE_MAPPING_UNVERIFIED"
+        }
+      ]
+    },
+    {
+      "id": "iso42001_data_provenance",
+      "mappings": [
+        {
+          "framework": "ISO/IEC 42001:2023",
+          "clauseOrControl": "Control B.7.2",
+          "verificationStatus": "CANDIDATE_MAPPING_UNVERIFIED"
+        }
+      ]
+    },
+    {
+      "id": "iso42001_human_oversight",
+      "mappings": [
+        {
+          "framework": "ISO/IEC 42001:2023",
+          "clauseOrControl": "Control B.9.3",
+          "verificationStatus": "CANDIDATE_MAPPING_UNVERIFIED"
+        }
+      ]
+    }
+  ]
+}

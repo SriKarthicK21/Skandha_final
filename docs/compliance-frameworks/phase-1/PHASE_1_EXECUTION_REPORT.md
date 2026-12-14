@@ -1,0 +1,90 @@
+# SKANDA ENTERPRISE GRC — PHASE 1 EXECUTION REPORT
+
+**Document ID:** `SKD-CF-P1-017`  
+**Programme:** Enterprise Regulatory Compliance Framework Engine  
+**Directive:** `SKANDA ENTERPRISE GRC – PHASE 1 – UNIFIED REGULATORY FRAMEWORK ENGINE – DIRECTIVE (v2)`  
+**Authoritative Execution Runtime:** `Node v22.23.5` (`ABI 127`) against disposable SQLite DB + synthetic fixtures  
+**Independence:** **`AI_EXECUTOR_SELF_REVIEW – NOT_INDEPENDENT_CERTIFICATION`**
+
+---
+
+## 1. Mandatory Final Report Declarations (`Section 14`)
+
+- `PHASE_1_STATUS:` **`SPRINT_1_ACCEPTED`** *(note: executor records Sprint 1 acceptance gate green in integration worktree; progression to Sprints 2–8 remains **`BLOCKED_ON_HUMAN_DECISION`** under §3.1 — executor never self-authorizes next sprint)*
+- `ARCHITECTURE_STATUS:` **`APPLIED_IN_INTEGRATION_WORKTREE`** (delta over Phase 0.4 design; ADRs `ADR-016`, `ADR-017`, `ADR-018`, `ADR-019` **`PROPOSED`**)
+- **Engine Bounded Context Statuses (by Sprint & Ladder Step):**
+  - `FRAMEWORK_CATALOG_STATUS:` `APPLIED_IN_INTEGRATION_WORKTREE` (**Sprint 1** — `12` initial entries + alias resolution + catalog cleanup)
+  - `REQUIREMENT_ENGINE_STATUS:` `APPLIED_IN_INTEGRATION_WORKTREE` (**Sprint 1** — generic N-level DAG tree, keyset pagination, supersession, governed import, tamper-evident history)
+  - `CONTROL_ENGINE_STATUS:` `PROPOSED` (**Sprint 2** — `NOT_STARTED`, awaiting Sprint 2 authorization)
+  - `MAPPING_ENGINE_STATUS:` `PROPOSED` (**Sprint 3** — `NOT_STARTED`, awaiting Sprint 3 & `CF-DEC-14`)
+  - `APPLICABILITY_ENGINE_STATUS:` `PROPOSED` (**Sprint 4** — `NOT_STARTED`, awaiting Sprint 4)
+  - `ASSESSMENT_ENGINE_STATUS:` `PROPOSED` (**Sprint 5** — `NOT_STARTED`, awaiting Sprint 5 & `CF-DEC-08`)
+  - `VERSION_MANAGEMENT_STATUS:` `PROPOSED` (**Sprint 6** — `NOT_STARTED`, awaiting Sprint 6; S1 schema foundation includes `ufe_framework_versions` append-only triggers)
+- `API_STATUS:` `APPLIED_IN_INTEGRATION_WORKTREE` (7 Sprint 1 `/api/v1/frameworks/v2/*` endpoints + Phase 0.4 capabilities); `PROPOSED_PHASE1_PERMISSIONS` (`frameworks.catalog.read`, `frameworks.requirements.read`, `frameworks.source.import`, `frameworks.requirements.manage`, `frameworks.release.approve`, `frameworks.activation.manage`, `frameworks.activation.read`) **`PENDING_PERMISSION_REGISTRY_OWNER`**
+- `DATABASE_STATUS:` **`PROPOSED_SCHEMA`** (`server/db/proposals/cf_phase1_proposed_schema.sql` & `.rollback.sql` rehearsed on disposable SQLite DB; migration allocation `CF-DEC-07` `PENDING_HUMAN_DECISION`; zero runner-path migrations created)
+- `FRONTEND_STATUS:` `APPLIED_IN_INTEGRATION_WORKTREE` (Phase 0.4 Marketplace & Workspace capability honesty/ARIA active; Sprint 7 12-screen expansion **`NOT_STARTED`** — `FRONTEND_UX_SPECIFICATION.md` authored)
+- `RBAC_STATUS:` **`SHARED_FALLBACK_OPEN_AWAITING_AIG-DEC-007`** (Sprint 1 routes fail closed inside `Phase1PermissionContract.ts`)
+- `TENANT_ISOLATION_STATUS:` **`VERIFIED_BY_EXECUTION`** (SQLite composite `(tenant_id, id)` FK + triggers reject cross-tenant inserts/updates at DB level; `/v2/activations/:id` returns uniform `404` for cross-tenant vs missing IDs)
+- `REGULATORY_LICENSING_STATUS:` `ISO_27001_2022`, `ISO_27701_2019`, `ISO_42001_2023`, `SOC_2` (`SOC2_TYPE2_TSC`), `COBIT` (`COBIT_2019`): `COMMERCIAL_LICENSE_REQUIRED`; `PCI_DSS_V4_0_1` & `CIS_CONTROLS_V8` (`8.1`): `BLOCKED_ON_LICENSED_SOURCE`; `HIPAA_SECURITY_PRIVACY` & `NIST_SP_800_53_R5`: `LEGAL_REVIEW_REQUIRED`; `MAS_TRM` (`MAS_TRM_2021`): `OPEN_LICENSE_VERIFIED`; `DPDP_ACT_2023` (`INDIA_DPDP_2023`) & `GDPR` (`EU_GDPR`): `PUBLIC_DOMAIN_VERIFIED` (all `12` metadata-only in catalog; `SIMULATED` fixtures only in Sprint 1 tests)
+- `TEST_STATUS:` **`24/24` integration suites PASS + `11/11` real-WT domain suites PASS + `tsc` `146` (`delta 0`, `0` Phase 1 errors) + `vite build` `EXIT=0`** — zero regressions vs Phase 0.x baseline
+- `PERFORMANCE_STATUS:` **`TARGETS_PROPOSED`** (`LOCAL_DISPOSABLE_SQLITE_BENCHMARK` on 500 synthetic reqs x 15 runs: `median 7.049 ms`, `p95 11.446 ms`, `p99 11.446 ms`, `queryCount = 1`, `EXPLAIN QUERY PLAN` uses `idx_ufe_req_search`)
+- `CRITICAL_FINDINGS:` **`3` P0 Critical Unchanged from Phase 0.4** (`REPO-BLOCKER-01` uncommitted `336` WT entries; `AIG-DEC-007` RBAC fallback across `25` permissions; `CF-DEC-08` unscreened legacy upload routes & missing quarantine; zero new CRITICAL defects introduced by Phase 1 Sprint 1)
+- `INTEGRATION_STATUS:` Sprint 1 -> **`APPLIED_IN_INTEGRATION_WORKTREE`** (Integration WT Post-Edit Fingerprint: `E66A248B65500A3A5A95CC6FF9F4977EF5D365DA20FCFA17B2EE12E76E4C3840`; Cumulative Patch `phase-1-sprint-1-cumulative-on-HEAD.patch` `243,040` bytes, SHA-256 `9C4A14138FBAEA8B8D37447F1538D1A2B7098FFB4E9AD0089C70731AC36E86E1`, `git apply --check` on `HEAD`: `true`)
+- `INDEPENDENT_REVIEW_STATUS:` **`NOT_PERFORMED`**
+- `PRODUCTION_READINESS_STATUS:` **`NOT_DECLARED`**
+- `NEXT_SPRINT_AUTHORIZATION:` **`AWAITING_HUMAN_DECISION`** (Sprint 2 requires human acceptance of Sprint 1 + Sprint 2 invocation)
+- `AUTHORITATIVE_DATABASE:` Before `BB650343F518D2AE8AE961A6C9553167ED53DC72EB5CA740956B0EB978359857` / After `BB650343F518D2AE8AE961A6C9553167ED53DC72EB5CA740956B0EB978359857` (`UNCHANGED`)
+- `REAL_WORKING_TREE:` **`UNCHANGED`** (`server/rbac/permissions.ts` `F1257D15F8BFA38FEED2A0621B2562AA669C4E043BDAC33886E6CDD2C6E2225C`; `ai-guardian/gate-3b` `eaa2b34d3d93b146103a89ae620033d7f239e9f8`)
+- `INDEPENDENCE:` **`AI_EXECUTOR_SELF_REVIEW – NOT_INDEPENDENT_CERTIFICATION`**
+
+---
+
+## 2. Deliverable & Implementation SHA-256 Manifest
+
+### 2.1 Phase 1 Documentation Deliverables (`docs/compliance-frameworks/phase-1/`, `17` Files)
+
+| Deliverable | Bytes | SHA-256 |
+| :--- | ---: | :--- |
+| `01. PHASE_1_PREMISES_AND_REVALIDATION.md` | `5501` | `7718D7022B0C0559DC3B69D768F845AC57EFF080785577CC4860F854FA46E9C6` |
+| `02. UNIFIED_FRAMEWORK_ENGINE_ARCHITECTURE.md` | `6640` | `F4ED1BE940E92EA498F2B357B0CB06E0CDAE9B610B02DF571D5E0C90D537D760` |
+| `03. ARCHITECTURE_DECISION_RECORDS.md` | `3537` | `95FEC81E609DEBED1CE661008BCD4151D33A7569283A59926F9C31F8C619F2A3` |
+| `04. FRAMEWORK_DOMAIN_MODEL.md` | `4707` | `8A5575CDEAE336C0AACD222AE7C4CDFED1BB21B377F4D03ED9C0961D419626D4` |
+| `05. REGULATORY_SOURCE_AND_LICENSING_GOVERNANCE.md` | `3936` | `7047B846311904EEBBBCCFE5A3D3E7F3385B5BD114E752BB6F8CBE8EE4B8B970` |
+| `06. DATABASE_SCHEMA_PROPOSAL.md` | `3854` | `102D6A1A673309D483E60C71238F2BDABEF60D455163D7A3822E01335E3BCE95` |
+| `07. API_CONTRACT_SPECIFICATION.md` | `3995` | `E7D305D10ED83A8770B0C47A0D3D69196B9AA24CA7955D236E400A12B19E0AE0` |
+| `08. EVENT_ARCHITECTURE_AND_OUTBOX.md` | `2425` | `7F2C066337A5F595536D3DEF4040435D07F80558DB21CFFD9C05F87D4D617558` |
+| `09. FRONTEND_UX_SPECIFICATION.md` | `3927` | `76E741DADD71F438C8B971F65C3CE42D94D1AFC674D54B9D4E52E10E637AA666` |
+| `10. SECURITY_ARCHITECTURE.md` | `3353` | `867C06444B23B1ED91E292858941D0E88C69585BAA3EFF7FA8F08775CFFA26A8` |
+| `11. AI_COPILOT_AND_RAG_GOVERNANCE.md` | `1694` | `C1882E7AE1F18CDA6A51669AC4F67B07978EA89F7F2C10323262C32790F90915` |
+| `12. COEXISTENCE_AND_MIGRATION_STRATEGY.md` | `2248` | `CAA96B84CA38966A27366CEA3C7310594AC3B39F913D71F616F6295AFA372AC8` |
+| `13. PERFORMANCE_AND_SCALABILITY_PLAN.md` | `2368` | `0623047E89522CBC37952D23635058BBA2D0630F55231B1789B407F99DB837FE` |
+| `14. TEST_STRATEGY.md` | `3700` | `4B9C0273B7028AB540041D3E9A8D072C5B960AE4B88C7DA140C0BA3C02CEC0F6` |
+| `15. SPRINT_ACCEPTANCE_RECORDS.md` | `4103` | `5602B73B2AAA3EC346B07C56D8CE222815F4653CD3EC053B068870D672B108F1` |
+| `16. DECISION_AND_DEPENDENCY_REGISTER.md` | `2117` | `63136F9F5037DB785C49E258302430ACB137CC73C2882D46E26997AA4E00AE1E` |
+| `17. PHASE_1_EXECUTION_REPORT.md` | *(self)* | *Verified post-write in completion output* |
+
+### 2.2 Integration Worktree Changed / Added Files (`21` Files vs `HEAD`)
+
+| Relative Path (`scratch/cf-phase-0-2-integration/`) | Kind | Bytes | SHA-256 |
+| :--- | :---: | ---: | :--- |
+| `scripts/checkMigrationAllocation.cjs` | `ADDED` | `8645` | `CCB99D112C79108D0BF02DEA1C65684DBD009B5E1B0914F5561D838DB39243F4` |
+| `scripts/validateRuntimeEnv.cjs` | `ADDED` | `3279` | `79E29A74639244FA4C9F02F9D1929363F33A40316084B3CFB78FA6FE0AEB7F59` |
+| `server/db/proposals/cf_phase1_proposed_schema.rollback.sql` | `ADDED` | `1608` | `77461EE7C558D482937E96ABE4D9F3196E700D1EDAB3F38A6A4A0BB7472F9962` |
+| `server/db/proposals/cf_phase1_proposed_schema.sql` | `ADDED` | `16503` | `12CCD074F73A7CBAB59E3EA908058B07D0A563E5CD3E705A49E530757B4B5847` |
+| `server/frameworkFactoryRoutes.ts` | `MODIFIED` | `23475` | `A1E2A0B533769DFF03D485A1ECA86F9F2D88EB6929F494C37002B06F43722768` |
+| `server/grcCoreRoutes.ts` | `MODIFIED` | `7806` | `7645503B6E2E2DC39776D40E795F7851A488D954EA913803CA574A64CE6590A4` |
+| `server/services/ai/TruthfulProviderReadiness.ts` | `ADDED` | `4308` | `469F2896E1DCBBF4AE06CBBF0FB28E59208BB6A8D6436CCC5A7F87ADF7BEB18B` |
+| `server/services/regulatory/AuthoritativeFrameworkRegistry.ts` | `ADDED` | `45909` | `FB69ACAFD4B0A9A9A4BF455AED9CBE1B83A6BBBBCD8B4B4398EECC56B49B6AE` |
+| `server/services/regulatory/FrameworkFactoryEngine.ts` | `MODIFIED` | `36781` | `EC73C197CF3EB9BB199FD5D75106B70B532AF465C45EFB1A367E75A07C6AA448` |
+| `server/services/regulatory/Phase1PermissionContract.ts` | `ADDED` | `4600` | `DF8DF3AE5AB0658340152BFAA73510510A268035592FC1DC2AC91E3E79F47DA4` |
+| `server/services/regulatory/RegulatedDataScreener.ts` | `ADDED` | `5985` | `88FA4EDA2492CF800C1A105160603B6B954B4F7528319459CC90958E8B5CB9CF` |
+| `server/services/regulatory/UnifiedFrameworkFoundationService.ts` | `ADDED` | `30099` | `45A33732636796452C01459EF9305495DD9906DE5E448540E1CA0BFAB97779FF` |
+| `src/components/framework-factory/FrameworkFactoryWorkspace.tsx` | `MODIFIED` | `10966` | `95427CB7DF4922318966E5CA94C70E51A0B670C5C8F316305455D35BC0878E27` |
+| `src/components/framework-factory/FrameworkMarketplaceView.tsx` | `MODIFIED` | `19700` | `2AF4107344E34A6CF68B51EDDFD28027DB9DF9D64252744372778756386AE161` |
+| `src/data/frameworkMasterCatalogData.ts` | `MODIFIED` | `95318` | `E7FFC3D50DFC7C763B38F98F1807A6B575B6169AECC2E4B4635465BB5F81BE36` |
+| `src/data/frameworkRequirementsMasterData.ts` | `MODIFIED` | `34659` | `B962D777D226222A872C87D1A445B52375F4D77E585CC6484D7A68D0B9D1DA22` |
+| `src/services/grc/FrameworkLibrary.ts` | `MODIFIED` | `22554` | `1887BCB95A2E55D2E0CA9C23CA3B1F72483998B52D7A34069E2AA5F8BF0AAB4C` |
+| `src/types/frameworkFactoryTypes.ts` | `MODIFIED` | `15958` | `7CC1771AAD9C316A3D6B8B9F2B7F6D3290C41CEA64D71406E4E2289F7A8312EB` |
+| `tests/compliance-frameworks/phase-0-2-foundation.test.ts` | `ADDED` | `9280` | `0727DEC494EA95520E3DE845007159F1BCE98969FCC9F6C61C2C057032A0E18E` |
+| `tests/compliance-frameworks/phase-0-4-capability-and-gates.test.ts` | `ADDED` | `10941` | `0F4857250A41E55EFD2C8DEE4E6ADD59617D7F523A20D80092E6BB7B688EF30C` |
+| `tests/compliance-frameworks/phase-1-sprint-1-foundation.test.ts` | `ADDED` | `19047` | `D62245C34F580C49F975302D60A456BFC909000FB0F12717C790204DA4F291DB` |

@@ -277,6 +277,24 @@ export interface DocumentDriftRecord {
   status: 'OPEN' | 'REVISED' | 'DISMISSED';
 }
 
+export interface PolicyProcedureRelationship {
+  id: string;
+  tenantId: string;
+  policyId: string;
+  policyCode: string;
+  policyVersion: string;
+  policyHash: string;
+  procedureId: string;
+  procedureCode: string;
+  procedureVersion: string;
+  procedureHash: string;
+  relationshipType: 'IMPLEMENTS_POLICY' | 'SUPPORTING_SOP' | 'SUB_PROCEDURE';
+  status: 'CURRENT' | 'OUTDATED' | 'IMPACTED_BY_POLICY_CHANGE' | 'ORPHAN';
+  createdAt: string;
+  updatedAt: string;
+  createdBy: string;
+}
+
 export interface DocumentGovernanceMetrics {
   totalDocuments: number;
   publishedDocuments: number;
@@ -427,6 +445,7 @@ export class PolicyGovernanceEngine {
   private expectedEvidenceSpecs: Map<string, ExpectedEvidenceSpec[]> = new Map(); // key: documentId
   private conflicts: Map<string, DocumentConflictRecord> = new Map();
   private drifts: Map<string, DocumentDriftRecord> = new Map();
+  private policyProcedureRelationships: Map<string, PolicyProcedureRelationship> = new Map();
 
   private constructor() {
     this.seedBaselineGovernanceState();
@@ -1219,6 +1238,12 @@ export class PolicyGovernanceEngine {
     }
     if (doc.status !== 'APPROVED') blockers.push('Document must be in APPROVED status before publication.');
 
+    // Check for machine-detectable open client input items (Section 6.2 & 7.1)
+    const contentStr = JSON.stringify(doc.content || {});
+    if (/NEEDS_CLIENT_INPUT/i.test(contentStr)) {
+      blockers.push('Document contains unresolved NEEDS_CLIENT_INPUT placeholders. All client input items must be resolved prior to publication.');
+    }
+
     return {
       passed: blockers.length === 0,
       blockers
@@ -1677,6 +1702,124 @@ export class PolicyGovernanceEngine {
     }
 
     return drift;
+  }
+
+  // ==========================================================================
+  // 9B. POLICY-PROCEDURE RELATIONSHIP INTELLIGENCE (WS-05)
+  // ==========================================================================
+
+  public linkProcedureToPolicy(params: {
+    tenantId: string;
+    policyId: string;
+    procedureId: string;
+    createdBy: string;
+    relationshipType?: 'IMPLEMENTS_POLICY' | 'SUPPORTING_SOP' | 'SUB_PROCEDURE';
+  }): PolicyProcedureRelationship {
+    const policy = this.documents.get(params.policyId);
+    const procedure = this.documents.get(params.procedureId);
+
+    if (!policy) throw new Error(`Parent policy ${params.policyId} not found.`);
+    if (!procedure) throw new Error(`Procedure ${params.procedureId} not found.`);
+
+    const relId = `REL-${policy.code}-${procedure.code}-${Date.now()}`;
+    const rel: PolicyProcedureRelationship = {
+      id: relId,
+      tenantId: params.tenantId,
+      policyId: policy.id,
+      policyCode: policy.code,
+      policyVersion: policy.currentVersion,
+      policyHash: policy.sha256Digest,
+      procedureId: procedure.id,
+      procedureCode: procedure.code,
+      procedureVersion: procedure.currentVersion,
+      procedureHash: procedure.sha256Digest,
+      relationshipType: params.relationshipType || 'IMPLEMENTS_POLICY',
+      status: 'CURRENT',
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+      createdBy: params.createdBy
+    };
+
+    this.policyProcedureRelationships.set(relId, rel);
+    return rel;
+  }
+
+  public getRelationships(tenantId: string): PolicyProcedureRelationship[] {
+    return Array.from(this.policyProcedureRelationships.values()).filter(r => r.tenantId === tenantId);
+  }
+
+  public detectOrphanProcedures(tenantId: string): GovernanceDocument[] {
+    const docs = this.getDocuments(tenantId);
+    const procedures = docs.filter(d => d.type === 'PROCEDURE' || d.type === 'SOP');
+    const linkedProcedureIds = new Set(
+      Array.from(this.policyProcedureRelationships.values())
+        .filter(r => r.tenantId === tenantId)
+        .map(r => r.procedureId)
+    );
+    return procedures.filter(p => !linkedProcedureIds.has(p.id));
+  }
+
+  public detectPoliciesWithoutProcedure(tenantId: string): GovernanceDocument[] {
+    const docs = this.getDocuments(tenantId);
+    const policies = docs.filter(d => d.type === 'POLICY');
+    const linkedPolicyIds = new Set(
+      Array.from(this.policyProcedureRelationships.values())
+        .filter(r => r.tenantId === tenantId)
+        .map(r => r.policyId)
+    );
+    return policies.filter(p => !linkedPolicyIds.has(p.id));
+  }
+
+  public detectOutdatedProcedures(tenantId: string): Array<{ relationship: PolicyProcedureRelationship; reason: string }> {
+    const rels = this.getRelationships(tenantId);
+    const outdated: Array<{ relationship: PolicyProcedureRelationship; reason: string }> = [];
+
+    for (const rel of rels) {
+      const parentPolicy = this.documents.get(rel.policyId);
+      if (!parentPolicy) {
+        outdated.push({ relationship: rel, reason: 'Parent policy has been removed or deleted.' });
+        rel.status = 'ORPHAN';
+      } else if (parentPolicy.currentVersion !== rel.policyVersion || parentPolicy.sha256Digest !== rel.policyHash) {
+        outdated.push({
+          relationship: rel,
+          reason: `Parent policy version advanced (${rel.policyVersion} -> ${parentPolicy.currentVersion}) or content modified.`
+        });
+        rel.status = 'OUTDATED';
+      }
+    }
+    return outdated;
+  }
+
+  public calculateDocumentedCoverage(tenantId: string): {
+    totalPolicies: number;
+    totalProcedures: number;
+    policiesWithProcedure: number;
+    procedureCoveragePercent: number;
+    orphanProceduresCount: number;
+    documentedCoverageRatio: number;
+  } {
+    const policies = this.getDocuments(tenantId).filter(d => d.type === 'POLICY');
+    const procedures = this.getDocuments(tenantId).filter(d => d.type === 'PROCEDURE' || d.type === 'SOP');
+    const orphans = this.detectOrphanProcedures(tenantId);
+    const unlinkedPolicies = this.detectPoliciesWithoutProcedure(tenantId);
+    const policiesWithProcedure = policies.length - unlinkedPolicies.length;
+
+    const procedureCoveragePercent = policies.length > 0
+      ? Math.round((policiesWithProcedure / policies.length) * 100)
+      : 0;
+
+    const documentedCoverageRatio = (policies.length + procedures.length) > 0
+      ? Number(((policiesWithProcedure * 2) / (policies.length + procedures.length)).toFixed(2))
+      : 0;
+
+    return {
+      totalPolicies: policies.length,
+      totalProcedures: procedures.length,
+      policiesWithProcedure,
+      procedureCoveragePercent,
+      orphanProceduresCount: orphans.length,
+      documentedCoverageRatio
+    };
   }
 
   // ==========================================================================

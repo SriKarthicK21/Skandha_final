@@ -32,7 +32,7 @@ interface AuditAssuranceWorkspaceProps {
 }
 
 export const AuditAssuranceWorkspace: React.FC<AuditAssuranceWorkspaceProps> = ({ initialTab }) => {
-  const { findings, unifiedRemediations } = useGRC();
+  const { findings, unifiedRemediations, currentTenant } = useGRC();
   const [activeTab, setActiveTab] = useState<string>(initialTab || 'internal_audit');
 
   useEffect(() => {
@@ -62,8 +62,9 @@ export const AuditAssuranceWorkspace: React.FC<AuditAssuranceWorkspaceProps> = (
     }
   }, [initialTab]);
 
-  const openFindings = (findings || []).filter(f => f.status !== 'Closed Verified');
-  const activeRemediations = (unifiedRemediations || []).filter(r => r.status !== 'Closed & Verified');
+  const tenantFindings = (findings || []).filter(f => !currentTenant?.id || f.tenantId === currentTenant.id);
+  const openFindings = tenantFindings.filter(f => f.status !== 'Closed Verified');
+  const activeRemediations = (unifiedRemediations || []).filter(r => (!currentTenant?.id || !r.tenantId || r.tenantId === currentTenant.id) && r.status !== 'Closed & Verified');
 
   const tabs: WorkspaceTab[] = [
     { id: 'internal_audit', label: 'Internal Audit Program', icon: ClipboardList },

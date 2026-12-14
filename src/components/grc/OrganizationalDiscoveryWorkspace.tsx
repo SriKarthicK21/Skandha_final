@@ -214,9 +214,9 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
       lifecycleStatus: 'AI_DRAFT',
       readinessScore: readinessScore,
       generatedAt: new Date().toISOString(),
-      generatedBy: currentUser?.email || 'ciso@acmefintech.io',
+      generatedBy: currentUser?.email || currentTenant?.contactEmail || 'ciso@enterprise.local',
       content: {
-        purpose: `Establishes mandatory organizational standards and workflows for ${blueprint.processName} across Acme Financial Technologies in accordance with ISO 27001:2022 and ISO 27701:2019.`,
+        purpose: `Establishes mandatory organizational standards and workflows for ${blueprint.processName} across ${currentTenant?.name || 'the organization'} in accordance with ISO 27001:2022 and ISO 27701:2019.`,
         scope: 'Applies to all permanent employees, contractors, third-party staff, and privileged administrators operating within enterprise cloud environments.',
         objectives: [
           'Enforce strict least-privilege role-based access for all new hires.',
@@ -396,7 +396,7 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
             <div className="flex items-center space-x-3">
               <div className="px-3 py-1.5 bg-slate-800/80 border border-slate-700/60 rounded-xl flex items-center space-x-2">
                 <Building2 className="w-4 h-4 text-indigo-400" />
-                <span className="text-xs font-semibold text-slate-300">Acme Financial Technologies</span>
+                <span className="text-xs font-semibold text-slate-300">{currentTenant?.name || 'Enterprise Organization'}</span>
               </div>
               <button
                 onClick={() => {
@@ -1819,13 +1819,13 @@ export const OrganizationalDiscoveryWorkspace: React.FC<OrganizationalDiscoveryW
 
             <div className="space-y-3 text-xs text-slate-300">
               <p>
-                You are approving <span className="text-white font-bold">{generatedDoc?.title}</span> ({generatedDoc?.code}) for formal enterprise publication across Acme Financial Technologies.
+                You are approving <span className="text-white font-bold">{generatedDoc?.title}</span> ({generatedDoc?.code}) for formal enterprise publication across {currentTenant?.name || 'the organization'}.
               </p>
 
               <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1">
                 <div className="text-slate-400 text-xs uppercase font-semibold">Approver Details</div>
                 <div>Role: <span className="text-white font-bold">{currentRole.toUpperCase()}</span></div>
-                <div>Email: <span className="text-indigo-400 font-mono">{currentUser?.email || 'ciso@acmefintech.io'}</span></div>
+                <div>Email: <span className="text-indigo-400 font-mono">{currentUser?.email || currentTenant?.contactEmail || 'ciso@enterprise.local'}</span></div>
               </div>
 
               <div className="space-y-1">

@@ -1,0 +1,22 @@
+ℹ pass 15
+ℹ fail 0
+RESULT_JSON {"suite":"Platform Durable Audit Ledger","total":5,"passed":5,"failed":0}
+RESULT_JSON {"suite":"ZTNA Event Pipeline, CAE, Verified Enforcement, JIT & SLO","total":30,"passed":30,"failed":0}
+OBSERVATIONS_JSON {"tokenWithoutExpStatus":200,"concurrentPolicyEdits":{"accepted":10,"optimisticConcurrencyControl":false,"note":"last writer wins; no If-Match / expected-version check"}}
+RESULT_JSON {"suite":"ztna-decision-adversarial","total":10,"passed":10,"failed":0}
+RESULT_JSON {"suite":"ztna-decision-api-hardening","total":7,"passed":7,"failed":0}
+RESULT_JSON {"suite":"ztna-decision-equivalence","total":24,"passed":24,"failed":0}
+RESULT_JSON {"suite":"ztna-decision-integrity-extended","total":10,"passed":10,"failed":0}
+RESULT_JSON {"suite":"ztna-decision-intelligence","total":25,"passed":25,"failed":0}
+DRIVER {"driver":"node:sqlite","supportLevel":"EXPERIMENTAL"}
+INVARIANTS {"built":400,"distinctDecisionsBuilt":400,"ledgerEntries":430,"duplicatedKeys":30,"orphanLedgerEntries":30,"rowsWithoutLedger":0}
+  FAIL  Explanations: 4 processes sweep 400 pending decisions concurrently (rep 1) ⇒ one row and one ledger entry per decision
+INVARIANTS {"built":400,"distinctDecisionsBuilt":400,"ledgerEntries":430,"duplicatedKeys":30,"orphanLedgerEntries":30,"rowsWithoutLedger":0}
+  FAIL  Explanations: 4 processes sweep 400 pending decisions concurrently (rep 2) ⇒ one row and one ledger entry per decision
+RESULT_JSON {"suite":"ztna-decision-ledger-concurrency","total":5,"passed":3,"failed":2}
+RESULT_JSON {"suite":"ztna-decision-schema","total":9,"passed":9,"failed":0}
+RESULT_JSON {"suite":"ztna-decision-viewer-privacy","total":8,"passed":8,"failed":0}
+RESULT_JSON {"suite":"ZTNA Policy Decision Point","total":18,"passed":18,"failed":0}
+RESULT_JSON {"suite":"ztna-policy-lifecycle","total":10,"passed":10,"failed":0}
+RESULT_JSON {"suite":"ZTNA HTTP Route Security","total":16,"passed":16,"failed":0}
+RESULT_JSON {"suite":"ZTNA Storage Policy","total":5,"passed":5,"failed":0}

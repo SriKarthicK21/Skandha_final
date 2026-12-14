@@ -103,7 +103,7 @@ const ToastContainer: React.FC<{ toasts: Toast[]; onRemove: (id: string) => void
   if (toasts.length === 0) return null;
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col space-y-2.5 max-w-sm w-full pointer-events-none">
+    <div className="fixed bottom-24 right-5 z-50 flex flex-col space-y-2.5 max-w-sm w-full pointer-events-none">
       {toasts.map(toast => {
         const icons = {
           success: <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />,

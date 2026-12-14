@@ -21,18 +21,14 @@ import { authenticateTenant } from './middleware/authMiddleware.js';
 export const governanceFoundationRouter = Router();
 governanceFoundationRouter.use(authenticateTenant);
 
-// Helper to resolve tenant ID securely
+// The tenant is the one in the verified token. The development fallback to a
+// header, query parameter or the 'tenant_skanda' literal is gone: authenticateTenant
+// is mounted on this router, so a request without a verified tenant reaches no
+// handler at all.
 const resolveTenantId = (req: Request): string => {
   const tenantId = (req as any).tenantContext?.tenantId;
   if (!tenantId) {
-    if (process.env.NODE_ENV === 'production' || process.env.SKANDA_ENFORCE_AUTH === '1') {
-      throw new Error('AUTH_TENANT_MISSING');
-    }
-    return (
-      (req.headers['x-tenant-id'] as string) ||
-      (req.query.tenantId as string) ||
-      'tenant_skanda'
-    );
+    throw new Error('AUTH_TENANT_MISSING');
   }
   return tenantId;
 };

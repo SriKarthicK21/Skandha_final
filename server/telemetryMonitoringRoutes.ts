@@ -12,11 +12,13 @@
 // 7. POST /api/v1/monitoring/verify-worm -> Real cryptographic hash chain verification
 // ============================================================================
 
-import { Router, Request, Response } from 'express';
+import { Router, Request, Response, NextFunction } from 'express';
 import crypto from 'crypto';
 import { continuousComplianceEngine } from './services/ContinuousComplianceEngine';
 import { cryptographicWormLedger } from './services/CryptographicWormLedger';
 import { telemetryIngestionPipeline } from './services/TelemetryIngestionPipeline';
+import { authenticateTenant } from './middleware/authMiddleware.js';
+import { createTenantScope, TenantMismatchError, TenantAuthenticationRequiredError } from './lib/tenantScope.js';
 
 export interface BackendSensorRecord {
   id: string;
@@ -403,6 +405,9 @@ let sensorsRegistry: BackendSensorRecord[] = [
 
 export const telemetryMonitoringRouter = Router();
 
+// WS-2 / FIND-002: Enforce verified cryptographic JWT tenant authentication across all telemetry routes
+telemetryMonitoringRouter.use(authenticateTenant);
+
 // ============================================================================
 // Helper: Refresh dynamic packet intake & latency from actual sensors
 // ============================================================================
@@ -459,7 +464,8 @@ function computeIntakeMetrics() {
 //    Real operational state, backend engine health, and data freshness timing
 // ============================================================================
 telemetryMonitoringRouter.get(['/health', '/status', '/'], (req: Request, res: Response) => {
-  const tenantId = (req.query.tenantId as string) || 'tenant-acme';
+  const scope = createTenantScope(req);
+  const tenantId = scope.tenantId;
   const engineStatus = continuousComplianceEngine.getStatus(tenantId);
   const metrics = computeIntakeMetrics();
 
@@ -750,4 +756,15 @@ telemetryMonitoringRouter.post('/refresh', async (req: Request, res: Response) =
       overallStatus: metrics.overallStatus
     }
   });
+});
+
+// WS-2 Error handling middleware for tenant scope & authentication errors
+telemetryMonitoringRouter.use((err: any, req: Request, res: Response, next: NextFunction) => {
+  if (err instanceof TenantMismatchError || err?.code === 'TENANT_MISMATCH_BLOCKED' || err?.statusCode === 403) {
+    return res.status(403).json({ success: false, error: err.message, code: 'TENANT_MISMATCH_BLOCKED' });
+  }
+  if (err instanceof TenantAuthenticationRequiredError || err?.code === 'AUTH_TOKEN_MISSING' || err?.statusCode === 401) {
+    return res.status(401).json({ success: false, error: err.message, code: 'AUTH_TOKEN_MISSING' });
+  }
+  next(err);
 });

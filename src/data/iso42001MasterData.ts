@@ -985,10 +985,9 @@ export const ISO42001_CROSS_MAPPINGS: CrossFrameworkMappingRule[] = [
     targetControlOrClauseCode: 'A.5.1',
     targetTitle: 'Policies for information security',
     mappingType: 'SUPERSET',
-    confidenceScore: 95,
     justificationNotes: 'ISO 42001 AI Policy builds directly upon ISO 27001 A.5.1 information security policy governance structure.',
-    humanVerified: true,
-    verifiedBy: 'Elena Rostova, Lead Auditor',
+    humanVerified: false,
+    validationStatus: 'SEEDED_PENDING_VALIDATION',
     evidenceReusability: 'DIRECT_REUSE'
   },
   {
@@ -1000,10 +999,9 @@ export const ISO42001_CROSS_MAPPINGS: CrossFrameworkMappingRule[] = [
     targetControlOrClauseCode: 'A.8.11',
     targetTitle: 'Data masking',
     mappingType: 'RELATED_OVERLAP',
-    confidenceScore: 88,
     justificationNotes: 'PII scrubbing in AI data preparation pipelines aligns with ISO 27001 A.8.11 masking controls, but enterprise data masking requires comprehensive ISMS evaluation.',
-    humanVerified: true,
-    verifiedBy: 'David Vance, Lead Auditor',
+    humanVerified: false,
+    validationStatus: 'SEEDED_PENDING_VALIDATION',
     evidenceReusability: 'DIRECT_REUSE'
   },
   {
@@ -1015,10 +1013,9 @@ export const ISO42001_CROSS_MAPPINGS: CrossFrameworkMappingRule[] = [
     targetControlOrClauseCode: 'A.8.25',
     targetTitle: 'Secure development life cycle',
     mappingType: 'RELATED_OVERLAP',
-    confidenceScore: 92,
     justificationNotes: 'MLOps pipelines and secure code gates align with ISO 27001 secure development lifecycle requirements.',
-    humanVerified: true,
-    verifiedBy: 'Elena Rostova, Lead Auditor',
+    humanVerified: false,
+    validationStatus: 'SEEDED_PENDING_VALIDATION',
     evidenceReusability: 'DIRECT_REUSE'
   },
   {
@@ -1030,25 +1027,23 @@ export const ISO42001_CROSS_MAPPINGS: CrossFrameworkMappingRule[] = [
     targetControlOrClauseCode: 'A.5.19',
     targetTitle: 'Information security in supplier relationships',
     mappingType: 'SUPERSET',
-    confidenceScore: 94,
     justificationNotes: 'AI vendor risk assessment extends standard ISO 27001 supplier security due diligence.',
-    humanVerified: true,
-    verifiedBy: 'David Vance, Lead Auditor',
+    humanVerified: false,
+    validationStatus: 'SEEDED_PENDING_VALIDATION',
     evidenceReusability: 'DIRECT_REUSE'
   },
   {
     id: 'MAP-AI-05',
     sourceFramework: 'ISO/IEC 42001:2023',
-    sourceRequirementCode: 'A.5.1',
+    sourceRequirementCode: 'A.5.2', // corrected from A.5.1 (not an Annex A ID) to match SKANDA's own 42001 control list; still pending validation
     sourceRequirementTitle: 'AI system impact assessment process',
     targetFramework: 'MAS TRM 2021',
     targetControlOrClauseCode: 'Sec 3.0',
     targetTitle: 'IT Risk Management Framework & MAS FEAT Principles',
     mappingType: 'RELATED_OVERLAP',
-    confidenceScore: 90,
     justificationNotes: 'MAS TRM technology risk assessments map directly to AI-SIA ethical and operational impact evaluations.',
-    humanVerified: true,
-    verifiedBy: 'Elena Rostova, Lead Auditor',
+    humanVerified: false,
+    validationStatus: 'SEEDED_PENDING_VALIDATION',
     evidenceReusability: 'REQUIRES_ADDITIONAL_METRIC'
   }
 ];

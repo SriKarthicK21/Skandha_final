@@ -437,7 +437,10 @@ export const PolicyImplementationRemediationHub: React.FC = () => {
   return (
     <div className="space-y-6 font-sans">
       {/* Top Banner: Chief ISO Implementer & Lead Auditor Mission */}
-      <div className="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-[#0C152B] via-[#0F1E3D] to-[#16274E] border border-indigo-500/30 shadow-md">
+      <div
+        data-theme-surface="dark"
+        className="dark-surface p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-[#0C152B] via-[#0F1E3D] to-[#16274E] border border-indigo-500/30 shadow-md"
+      >
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">

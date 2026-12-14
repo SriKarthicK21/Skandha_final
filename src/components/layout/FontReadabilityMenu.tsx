@@ -13,7 +13,7 @@ import {
   CheckCircle2
 } from 'lucide-react';
 
-export const FontReadabilityMenu: React.FC = () => {
+export const FontReadabilityMenu: React.FC<{ dropUp?: boolean }> = ({ dropUp = false }) => {
   const { readability, updateReadability, resetReadability, theme } = useGRC();
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -89,7 +89,7 @@ export const FontReadabilityMenu: React.FC = () => {
       {isOpen && (
         <div
           id="readability-dropdown-panel"
-          className={`absolute right-0 mt-2 w-84 sm:w-96 rounded-2xl border shadow-2xl p-4 z-50 animate-in fade-in-50 zoom-in-95 duration-150 ${
+          className={`absolute right-0 ${dropUp ? 'bottom-full mb-2 w-72 max-h-[70vh] overflow-y-auto' : 'mt-2 w-84 sm:w-96'} max-w-[calc(100vw-2rem)] rounded-2xl border shadow-2xl p-4 z-50 animate-in fade-in-50 zoom-in-95 duration-150 ${
             theme === 'light'
               ? 'bg-white border-slate-200 text-slate-900 shadow-indigo-500/10'
               : 'bg-[#0f172a] border-slate-700/80 text-white shadow-black/60'

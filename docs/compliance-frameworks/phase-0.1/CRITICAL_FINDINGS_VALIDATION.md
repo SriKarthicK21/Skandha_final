@@ -1,0 +1,16 @@
+# SKANDA — ENTERPRISE REGULATORY COMPLIANCE FRAMEWORK ENGINE (PHASE 0.1)
+## CRITICAL FINDINGS VALIDATION REGISTER
+
+**Document Identifier:** `SKD-CF-P01-DOC-002`  
+**Directive:** `SKANDA ENTERPRISE GRC – PHASE 0.1 (v2.1)` (§1.2, §3)
+
+| Finding | Title & Scope | Baseline Status | Target Phase 0.1 Remediation Strategy | Final Phase 0.1 Status |
+| :--- | :--- | :---: | :--- | :---: |
+| **`CF-F-01`** | Premature `ACTIVE` / `LEVEL_5` / `LEVEL_6` & Placeholder `sourceHash` Values | `STILL_PRESENT` | Implement `AuthoritativeFrameworkRegistry` 5-axis engine, purge fake hashes (`null` + pending), downgrade unearned states in catalog, enforce static declaration guard & startup validation. | Resolved in worktree (`FIXED_VERIFIED` on delta) |
+| **`CF-F-02`** | Unlicensed Commercial / Normative Standards Content Bundled | `STILL_PRESENT` | Replace bundled PCI DSS requirement statements in `FrameworkLibrary.ts` & `frameworkRequirementsMasterData.ts` with structural IDs + licence-blocked notice; enforce `LicencePolicyGuard`; flag existing `iso*` data & git history to Owner. | Resolved in worktree for PCI/CIS & registry; ISO/history logged as Owner decision |
+| **`CF-F-03`** | Shared RBAC Unknown-Role Escalation (`P03-F-001` in `server/rbac/permissions.ts:636-637`) | `STILL_PRESENT` | `AIG-DEC-007` absent in Invocation -> zero edit to `permissions.ts`; generate isolated scratch patch + RED/GREEN security test harness in `scratch/`. | **`PROPOSED_ONLY`** (blocked awaiting `AIG-DEC-007`) |
+| **`CF-F-04`** | Claims & Activation Conflict Across Catalog, Landing Stage 1.5, & APIs | `STILL_PRESENT` | Wire server-side registry enforcement on framework routes (`POST /assess`, `POST /import`), add public status snapshot exporter, issue change requests + reconciliation errata to Landing/Stage 1.5/Pricing/Onboarding/Copilot owners. | Backend enforcement & snapshot **`FIXED_VERIFIED`**; consumer wiring `CHANGE_REQUESTED` |
+| **`CF-F-05`** | Simulated `TelemetryConnectors.ts` Feeding Assurance Paths | `STILL_PRESENT` | Connector owner absent in Invocation -> issue formal Change Request to Live Monitoring / Connector owner + implement connector simulation-isolation guard in framework readiness checks. | **`CHANGE_REQUESTED`** |
+| **`CF-F-06`** | Migration Numbering Collisions (`017`/`018`) & Runtime `ensureSchema` | `STILL_PRESENT` | Deliver formal allocation registry proposal covering all claimants + CI duplicate-number check script + disposable rollback rehearsal. | **`ALLOCATION_PROPOSED`** |
+| **`CF-F-07`** | Regulated Data Upload Screening Absent (`NOT_ACCEPTED_WITH_SCREENING`) | `STILL_PRESENT` | Implement `RegulatedDataScreener` (PAN Luhn + PHI/SAD + uninspectable `QUARANTINE` + AI/RAG block) inside our programme write scope & wire into framework import/intake + issue Change Request to shared `SecureEvidencePipelineService.ts` owner. | **`STANCE_ENFORCED_WITH_SCREENING`** (in scope) + Change Request for shared evidence service |
+| **`CF-F-08`** | AI Provider Readiness Truthfulness & Baseline TS Errors | `STILL_PRESENT` | Implement `TruthfulProviderReadiness.ts` reusing `ProviderHealth.ts`/`ModelRegistry.ts`; verify zero TS errors in our write scope & preserve build. | AI truthfulness **`FIXED_VERIFIED`**; TS errors in other owners' files logged |

@@ -176,7 +176,7 @@ class ImplementationClientService {
   // Journey
   async getJourney(tenantId: string = 'tenant_skanda'): Promise<JourneySummary> {
     try {
-      const data = await this.request<{ journey: JourneySummary }>(`/implementations/${tenantId}/journey`);
+      const data = await this.request<{ journey: JourneySummary }>(`/implementations/active/journey?tenantId=${encodeURIComponent(tenantId)}`);
       return (data as any).journey || data;
     } catch {
       return this.getLocalFallbackJourney();

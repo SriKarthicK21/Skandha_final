@@ -1,0 +1,74 @@
+{
+  "label": "entry",
+  "utc": "2026-11-27T06:44:40.623Z",
+  "branch": "ai-guardian/gate-3b",
+  "head": "eaa2b34d3d93b146103a89ae620033d7f239e9f8",
+  "counts": {
+    "staged": 9,
+    "unstaged": 96,
+    "untracked": 1472
+  },
+  "stagedHash_text": "6daf263e169e2e33e26d782eee9fe525d7c87c0e7150bb0abbba75adb39432db",
+  "stagedHash_binary": "6daf263e169e2e33e26d782eee9fe525d7c87c0e7150bb0abbba75adb39432db",
+  "stagedNameStatus": [
+    "A\t.ws2-scan.mjs",
+    "A\t.ws2-scan2.mjs",
+    "M\tpackage.json",
+    "M\tserver.ts",
+    "A\tserver/lib/persistenceKeyGuard.ts",
+    "M\tserver/lib/tenantGuard.ts",
+    "M\tserver/middleware/aiAccess.ts",
+    "M\tsrc/context/GRCContext.tsx",
+    "A\ttests/ai-guardian/persistence-tenant-isolation.test.ts"
+  ],
+  "entriesTsvSha256": "3e3a06e1b10f302c5e5e3a928a2dde343e4ae0eba69e3d429301ab2ce64e3085",
+  "sensitivePathOnly": 13,
+  "database": {
+    "skanda.sqlite": {
+      "sha256": "c4712d8dce9944292f01aa069704c6fc680bd598ce6ad3a8f9f60587f4b2599b",
+      "size": 5804032,
+      "mtime": "2026-11-26T10:58:06.014Z"
+    },
+    "skanda.sqlite-wal": {
+      "sha256": "ac064d8f5cb50225eaae03e064c5d1ffc9f1569d3fe1ef7398263d67a420df0d",
+      "size": 395552,
+      "mtime": "2026-11-26T11:55:37.857Z"
+    },
+    "skanda.sqlite-shm": {
+      "sha256": "26e89452b7c72d58e3a84b4de1da6e407d9ef4276f177e5091e8353a9c714fc6",
+      "size": 32768,
+      "mtime": "2026-11-27T06:31:34.716Z"
+    }
+  },
+  "node_modules": {
+    "topLevelCount": 597,
+    "topLevelListingSha256": "dcc53e861a5405d04b1abeec62454523a303456f1c4da95336299a6f8f4ac7a7",
+    "dirMtime": "2026-11-25T10:47:39.736Z",
+    ".vite": "ABSENT",
+    ".vite-temp": {
+      "mtime": "2026-11-27T06:41:55.718Z",
+      "dir": true
+    },
+    "sample": {
+      "better-sqlite3/package.json": "58e81504576abccfacbfd08dc9432dc3a00d0fc0454685cb7a76aaf976cf25a9",
+      "better-sqlite3/build/Release/better_sqlite3.node": "c6770a96c516d2b3e78308ecfcc146c38c0eb0875e180c8028d77f1e93914c6d",
+      "vite/package.json": "0ac6ea0598168f203cad40e7b6e0f892987109262a296e29abf039f1b26099ee",
+      "tsx/package.json": "ab5f14c4251638844ade3905d3cfc52fc1c833644694d655a05f6d0ca746b83c",
+      "esbuild/package.json": "cb7d5b1fe478f8cbaae566a86031b6fdf5f7d444354f35d1cb3cba9adf6d2935",
+      "typescript/package.json": "ebb0ce176c85ac13ce82f5be7e6f15114732ba0f064ccc893fd9051426d35d3a",
+      "vitest/package.json": "3f3dc1ef7acc6ffac8d0a7f10c4460f98e36026837b57f774426d962d546d740",
+      "react/package.json": "9cc9c3de5441a2eea7f41f52f3f2a15a4fc51f90c0b72741f0d7638643a85e67",
+      "express/package.json": "0a1770344ae7215b2a8e4f31be9f08d726253d4ded2c8b820ec1db8c7c00d000",
+      "jsonwebtoken/package.json": "ABSENT",
+      ".package-lock.json": "8e8d9e0bf96960ca4370838cf1583b2577fb961030f7fa620b0e38235c86950b",
+      "zod/package.json": "ABSENT",
+      "@vitejs/plugin-react/package.json": "162dae2eb246170739d7899d2ce1715a3e17f775fcd75a674da6be6f681225d6",
+      "jsdom/package.json": "a6c20d5b30fe842827dcad2866ba234d5c98e9f901d84ea35939f14167e2ea27",
+      "pg/package.json": "b1e53333a3d0c2c47c49a5cb919d221135dc03145df740925b899bc2baacc435"
+    }
+  },
+  "dist": {
+    "files": 218,
+    "listingSha256": "a97b33efaaf8502db54b26e03989d530e3f658319e851a759c6d44a4a0ef9a0d"
+  }
+}

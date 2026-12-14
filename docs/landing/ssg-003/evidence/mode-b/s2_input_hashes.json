@@ -1,0 +1,77 @@
+[
+  {
+    "path": "docs/landing/ssg-003/ISO_26585_APPROVAL_REGISTER.md",
+    "bytes": 5858,
+    "sha256": "393044d35d622e0902bb88bc02b5edeed4f61b8d98251e3e47eb960f48a1707c"
+  },
+  {
+    "path": "docs/landing/ssg-003/ISO_26585_SOURCE_RECONCILIATION.md",
+    "bytes": 9690,
+    "sha256": "d4a769371cccc7b917e01f7b6a49446d782506f423b41ae9930dc5a94987e9e7"
+  },
+  {
+    "path": "docs/landing/ssg-003/SKANDA_LANDING_SSG_003_BUILD_VALIDATION.md",
+    "bytes": 3878,
+    "sha256": "fc2ddf59dddf3cf59e607515d201cab182f88b80f22721dd9ffb8ad45f033a68"
+  },
+  {
+    "path": "docs/landing/ssg-003/SKANDA_LANDING_SSG_003_IMPLEMENTATION_REPORT.md",
+    "bytes": 5750,
+    "sha256": "d0fd9a661c8a093467cf536e49792380da1238649a73ea9fc76fd7eaf6203c8c"
+  },
+  {
+    "path": "docs/landing/ssg-003/SKANDA_LANDING_SSG_003_PATCH_REVIEW.md",
+    "bytes": 15515,
+    "sha256": "0909e504326d7fd1dc4f5bcd31cf20d42bcadc77ee556e1aa6d36ef93f17e310"
+  },
+  {
+    "path": "docs/landing/ssg-003/SKANDA_LANDING_SSG_003_VISUAL_REGRESSION_REPORT.md",
+    "bytes": 3722,
+    "sha256": "6910efe4f1f729431826fed9de53ecfb614978b91b6b4b7ad04ba9666e108d24"
+  },
+  {
+    "path": "docs/landing/ssg-003/evidence/SKANDA_LANDING_SSG_003_CANDIDATE.patch",
+    "bytes": 952,
+    "sha256": "73e49468a511013ddeb63118b061e2ab50aa2f8a27866305ce8a09e5fadd509f"
+  },
+  {
+    "path": "docs/landing/ssg-003/evidence/s1_dist_manifest.json",
+    "bytes": 47275,
+    "sha256": "b091a1522193cabd4dc43ffc42f8a7f2c6f071938670e54623796cfc6a286785"
+  },
+  {
+    "path": "docs/landing/ssg-003/evidence/s1_git_diff_head.txt",
+    "bytes": 6119,
+    "sha256": "dff57117c102897b2c44f6f3d5a1f914e2fc2f953366a011ec6fa016ec5b57ab"
+  },
+  {
+    "path": "docs/landing/ssg-003/evidence/s1_git_status.txt",
+    "bytes": 17925,
+    "sha256": "44e33c56aeb5f39fef8409920dd33efcdff4483508af4d0a4ec2d0050cbe12c1"
+  },
+  {
+    "path": "docs/landing/ssg-003/evidence/s2_agent_fetch_attempt.txt",
+    "bytes": 1896,
+    "sha256": "6f9e938edf96ab2f5853229ea3b90d9e24c7575194383c84e78e7b5f28f3ae69"
+  },
+  {
+    "path": "docs/landing/ssg-003/evidence/s2_iso_93532_headers_ssg002.txt",
+    "bytes": 2157,
+    "sha256": "89ef2e23b9109c17137c6431e88984081e5b2bd005a131bc56549b49799dbe3a"
+  },
+  {
+    "path": "docs/landing/ssg-003/evidence/s2_iso_93532_page_ssg002.html",
+    "bytes": 5426,
+    "sha256": "108c6b560b0e23419f75f5a7e979274e82ac777ef7dae84640df1f9cb0f30f9f"
+  },
+  {
+    "path": "docs/landing/ssg-003/evidence/s4_dependent_locations.txt",
+    "bytes": 8183,
+    "sha256": "1a62c4a1bc903cdfaa66229c6584832173a814e1549a44ba520a9508956ad4e5"
+  },
+  {
+    "path": "docs/landing/ssg-003/evidence/s4_patch_apply_check.txt",
+    "bytes": 17789,
+    "sha256": "5e525a3cd7588d01a5ff66262a5a1ac81b4f7959153474596dc08f81bdc5960c"
+  }
+]

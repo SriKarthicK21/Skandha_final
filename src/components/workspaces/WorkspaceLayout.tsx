@@ -47,15 +47,15 @@ export const WorkspaceLayout: React.FC<WorkspaceLayoutProps> = ({
     <div className="flex flex-col w-full min-w-0 min-h-full space-y-6">
       {/* Workspace Header & Segmented Tab Navigation Banner */}
       <div className="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-4 sm:p-5 shadow-2xs">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
           {/* Title & Metadata */}
-          <div className="flex items-start gap-3.5 min-w-0">
+          <div className="flex items-start gap-3.5 min-w-0 flex-1">
             <div className={`p-2.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 ${iconColor} shrink-0 mt-0.5`}>
               <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
-            <div className="min-w-0">
+            <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <h1 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white truncate">
+                <h1 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">
                   {title}
                 </h1>
                 <span className="text-xs font-semibold px-2 py-0.5 rounded text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shrink-0">
@@ -84,7 +84,7 @@ export const WorkspaceLayout: React.FC<WorkspaceLayoutProps> = ({
 
           {/* Contextual Action Buttons */}
           {actions && (
-            <div className="flex items-center gap-2 self-start md:self-center shrink-0">
+            <div className="flex flex-wrap items-center gap-2 self-start xl:self-center xl:justify-end max-w-full">
               {actions}
             </div>
           )}

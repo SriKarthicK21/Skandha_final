@@ -1,24 +1,27 @@
 // ============================================================================
-// SKANDA ENTERPRISE ARCHITECTURE & ASSURANCE LIFECYCLE VISUAL
+// SKANDA ENTERPRISE ARCHITECTURE & ASSURANCE LIFECYCLE VISUAL (v2)
 // Path: src/components/auth/EnterpriseArchitectureVisual.tsx
 //
 // Distinctive Enterprise Visual Identity:
-// - Phase 3: Custom SVG Security Architecture Graphic with central SKANDA
-//   Control Plane connected to 5 capability nodes:
-//     1. Governance
-//     2. Risk Intelligence
-//     3. Compliance
-//     4. Privacy
-//     5. Continuous Assurance
-// - Phase 4: Sequential Assurance Lifecycle Visualization:
+// - Custom SVG Security Architecture Graphic with central SKANDA core
+//   mathematically connected to 5 capability nodes at equal 72° intervals:
+//     1. Governance (0° / Top)
+//     2. Risk Intelligence (72° / Top-Right)
+//     3. Privacy (144° / Bottom-Right)
+//     4. Continuous Assurance (216° / Bottom-Left)
+//     5. Compliance (288° / Top-Left)
+// - Edge-to-edge connecting spokes with zero overlap into center or node discs.
+// - Radial label placement with mathematical clearance and font-size >= 12px.
+// - Real status indicator (Active / Paused) backed by PremiumBadge.
+// - Sequential Assurance Lifecycle Visualization:
 //     Requirements → Controls → Evidence → Testing → Assurance
 // - 3 Compact Enterprise Capability Statements.
-// - Zero-Pill discipline, WCAG 2.2 AA compliant contrast, no fake statistics.
+// - WCAG 2.2 AA compliant contrast, no fake statistics.
 // - Full responsive support and prefers-reduced-motion compatibility.
 // ============================================================================
 
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion } from 'motion/react';
 import {
   Scale,
   ShieldAlert,
@@ -30,10 +33,21 @@ import {
   Database,
   Cpu,
   ShieldCheck,
-  ChevronRight,
   Shield,
   LucideIcon
 } from 'lucide-react';
+import { PremiumBadge } from '../ui/premium/PremiumBadge';
+
+export const DIAGRAM_CONFIG = {
+  viewBoxWidth: 600,
+  viewBoxHeight: 270,
+  centerX: 300,
+  centerY: 140,
+  orbitRadius: 92,
+  nodeRadius: 22,
+  centerRadius: 35, // 35 / 22 = 1.591 ratio (within the 1.4-1.7x specification)
+  labelRadialOffset: 12,
+} as const;
 
 export interface PillarDefinition {
   id: string;
@@ -45,10 +59,21 @@ export interface PillarDefinition {
   icon: LucideIcon;
   lightColor: string;
   darkColor: string;
+  angleDeg: number;
   nodeX: number;
   nodeY: number;
 }
 
+// Helper to compute node center coordinates from polar parameters
+function polarToCartesian(centerX: number, centerY: number, radius: number, angleDeg: number) {
+  const rad = (angleDeg * Math.PI) / 180;
+  return {
+    x: Number((centerX + radius * Math.sin(rad)).toFixed(2)),
+    y: Number((centerY - radius * Math.cos(rad)).toFixed(2))
+  };
+}
+
+// 5 Core Security Architecture Pillars arranged at exact 72° intervals starting at top (0°)
 export const ARCHITECTURE_PILLARS: PillarDefinition[] = [
   {
     id: 'governance',
@@ -60,8 +85,9 @@ export const ARCHITECTURE_PILLARS: PillarDefinition[] = [
     icon: Scale,
     lightColor: '#1E3A8A',
     darkColor: '#60A5FA',
-    nodeX: 115,
-    nodeY: 44
+    angleDeg: 0,
+    nodeX: polarToCartesian(DIAGRAM_CONFIG.centerX, DIAGRAM_CONFIG.centerY, DIAGRAM_CONFIG.orbitRadius, 0).x,
+    nodeY: polarToCartesian(DIAGRAM_CONFIG.centerX, DIAGRAM_CONFIG.centerY, DIAGRAM_CONFIG.orbitRadius, 0).y
   },
   {
     id: 'risk',
@@ -73,21 +99,9 @@ export const ARCHITECTURE_PILLARS: PillarDefinition[] = [
     icon: ShieldAlert,
     lightColor: '#6D28D9',
     darkColor: '#C084FC',
-    nodeX: 485,
-    nodeY: 44
-  },
-  {
-    id: 'compliance',
-    name: 'Compliance',
-    subtitle: 'Framework Harmonization',
-    executiveRole: 'Multi-Framework Sovereignty',
-    architectureMechanism: 'Unified mapping across ISO 27001:2022, SOC 2, MAS TRM 2026, and ISO 42001 into one master baseline.',
-    assuranceOutcome: 'Single control implementation satisfies multiple statutory and regulatory audits.',
-    icon: CheckCircle2,
-    lightColor: '#0284C7',
-    darkColor: '#38BDF8',
-    nodeX: 85,
-    nodeY: 148
+    angleDeg: 72,
+    nodeX: polarToCartesian(DIAGRAM_CONFIG.centerX, DIAGRAM_CONFIG.centerY, DIAGRAM_CONFIG.orbitRadius, 72).x,
+    nodeY: polarToCartesian(DIAGRAM_CONFIG.centerX, DIAGRAM_CONFIG.centerY, DIAGRAM_CONFIG.orbitRadius, 72).y
   },
   {
     id: 'privacy',
@@ -99,8 +113,9 @@ export const ARCHITECTURE_PILLARS: PillarDefinition[] = [
     icon: Lock,
     lightColor: '#0F766E',
     darkColor: '#2DD4BF',
-    nodeX: 515,
-    nodeY: 148
+    angleDeg: 144,
+    nodeX: polarToCartesian(DIAGRAM_CONFIG.centerX, DIAGRAM_CONFIG.centerY, DIAGRAM_CONFIG.orbitRadius, 144).x,
+    nodeY: polarToCartesian(DIAGRAM_CONFIG.centerX, DIAGRAM_CONFIG.centerY, DIAGRAM_CONFIG.orbitRadius, 144).y
   },
   {
     id: 'assurance',
@@ -112,8 +127,23 @@ export const ARCHITECTURE_PILLARS: PillarDefinition[] = [
     icon: Activity,
     lightColor: '#0D9488',
     darkColor: '#14B8A6',
-    nodeX: 300,
-    nodeY: 182
+    angleDeg: 216,
+    nodeX: polarToCartesian(DIAGRAM_CONFIG.centerX, DIAGRAM_CONFIG.centerY, DIAGRAM_CONFIG.orbitRadius, 216).x,
+    nodeY: polarToCartesian(DIAGRAM_CONFIG.centerX, DIAGRAM_CONFIG.centerY, DIAGRAM_CONFIG.orbitRadius, 216).y
+  },
+  {
+    id: 'compliance',
+    name: 'Compliance',
+    subtitle: 'Framework Harmonization',
+    executiveRole: 'Multi-Framework Sovereignty',
+    architectureMechanism: 'Unified mapping across ISO 27001:2022, SOC 2, MAS TRM 2026, and ISO 42001 into one master baseline.',
+    assuranceOutcome: 'Single control implementation satisfies multiple statutory and regulatory audits.',
+    icon: CheckCircle2,
+    lightColor: '#0284C7',
+    darkColor: '#38BDF8',
+    angleDeg: 288,
+    nodeX: polarToCartesian(DIAGRAM_CONFIG.centerX, DIAGRAM_CONFIG.centerY, DIAGRAM_CONFIG.orbitRadius, 288).x,
+    nodeY: polarToCartesian(DIAGRAM_CONFIG.centerX, DIAGRAM_CONFIG.centerY, DIAGRAM_CONFIG.orbitRadius, 288).y
   }
 ];
 
@@ -178,10 +208,36 @@ export const EnterpriseArchitectureVisual: React.FC<EnterpriseArchitectureVisual
   const [activeLifecycleId, setActiveLifecycleId] = useState<string>('evidence');
   const [isPillarHovered, setIsPillarHovered] = useState<boolean>(false);
   const [isLifecycleHovered, setIsLifecycleHovered] = useState<boolean>(false);
+  const [isTabHidden, setIsTabHidden] = useState<boolean>(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(false);
 
-  // Auto-cycle Security Architecture pillars every 4 seconds
+  // Detect accessibility preference for reduced motion
   useEffect(() => {
-    if (isPillarHovered) return;
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setPrefersReducedMotion(mq.matches);
+    const handler = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
+    mq.addEventListener('change', handler);
+    return () => mq.removeEventListener('change', handler);
+  }, []);
+
+  // Detect tab visibility change to pause auto-cycling
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const handleVisibility = () => {
+      setIsTabHidden(document.hidden);
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => document.removeEventListener('visibilitychange', handleVisibility);
+  }, []);
+
+  // Combined pause state
+  const isSecurityArchPaused = isPillarHovered || isTabHidden || prefersReducedMotion;
+  const isLifecyclePaused = isLifecycleHovered || isTabHidden || prefersReducedMotion;
+
+  // Auto-cycle Security Architecture pillars every 4 seconds (respects hover, tab visibility & reduced motion)
+  useEffect(() => {
+    if (isSecurityArchPaused) return;
 
     const interval = setInterval(() => {
       setActivePillarId((currentId) => {
@@ -192,11 +248,11 @@ export const EnterpriseArchitectureVisual: React.FC<EnterpriseArchitectureVisual
     }, 4000);
 
     return () => clearInterval(interval);
-  }, [isPillarHovered]);
+  }, [isSecurityArchPaused]);
 
-  // Auto-cycle Assurance Lifecycle stages every 4 seconds
+  // Auto-cycle Assurance Lifecycle stages every 4 seconds (respects hover, tab visibility & reduced motion)
   useEffect(() => {
-    if (isLifecycleHovered) return;
+    if (isLifecyclePaused) return;
 
     const interval = setInterval(() => {
       setActiveLifecycleId((currentId) => {
@@ -207,17 +263,29 @@ export const EnterpriseArchitectureVisual: React.FC<EnterpriseArchitectureVisual
     }, 4000);
 
     return () => clearInterval(interval);
-  }, [isLifecycleHovered]);
+  }, [isLifecyclePaused]);
 
   const activePillar =
-    ARCHITECTURE_PILLARS.find((p) => p.id === activePillarId) || ARCHITECTURE_PILLARS[4];
+    ARCHITECTURE_PILLARS.find((p) => p.id === activePillarId) || ARCHITECTURE_PILLARS[3];
 
   const activeLifecycleStage =
     ASSURANCE_LIFECYCLE.find((s) => s.id === activeLifecycleId) || ASSURANCE_LIFECYCLE[2];
 
-  // Center coordinate of SKANDA Sovereign Control Plane in SVG
-  const centerX = 300;
-  const centerY = 94;
+  // Keyboard navigation handler for capability nodes
+  const handleNodeKeyDown = (e: React.KeyboardEvent, pillarId: string, currentIndex: number) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      setActivePillarId(pillarId);
+    } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      const nextIndex = (currentIndex + 1) % ARCHITECTURE_PILLARS.length;
+      setActivePillarId(ARCHITECTURE_PILLARS[nextIndex].id);
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      const prevIndex = (currentIndex - 1 + ARCHITECTURE_PILLARS.length) % ARCHITECTURE_PILLARS.length;
+      setActivePillarId(ARCHITECTURE_PILLARS[prevIndex].id);
+    }
+  };
 
   return (
     <div className="w-full flex flex-col space-y-3 select-none">
@@ -234,41 +302,44 @@ export const EnterpriseArchitectureVisual: React.FC<EnterpriseArchitectureVisual
         {/* Top Accent Rim Light */}
         <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 opacity-80" />
 
-        {/* Visual Header with Auto-Transition Status */}
-        <div className="flex items-center justify-between pb-2.5 mb-2 border-b border-slate-100 dark:border-slate-800">
-          <div className="flex items-center space-x-2.5">
+        {/* Visual Header with Real Status Indicator */}
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-2 border-b border-slate-100 dark:border-slate-800">
+          <div className="flex items-center space-x-2.5 min-w-0">
             <span
-              className="w-2.5 h-2.5 rounded-full ring-2 ring-white dark:ring-slate-900 shadow-xs transition-colors"
+              className="w-2.5 h-2.5 rounded-full ring-2 ring-white dark:ring-slate-900 shadow-xs transition-colors shrink-0"
               style={{
                 backgroundColor: isLight ? activePillar.lightColor : activePillar.darkColor
               }}
               aria-hidden="true"
             />
-            <span className="text-xs font-mono uppercase tracking-wider font-bold text-slate-900 dark:text-white">
-              Security Architecture
-            </span>
-            <span className="text-slate-300 dark:text-slate-700 text-xs">·</span>
-            <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
-              Sovereign Control Plane
-            </span>
+            <h2 className="text-xs font-mono uppercase tracking-wider font-bold text-slate-900 dark:text-white truncate">
+              SKANDA SECURITY ARCHITECTURE
+            </h2>
           </div>
 
-          <div
-            className="flex items-center space-x-1.5 px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 text-xs font-mono text-slate-600 dark:text-slate-400 font-semibold"
-            title={isPillarHovered ? 'Hovering - Auto-cycle paused' : 'Live pulse - Auto-cycling every 4s'}
+          <PremiumBadge
+            variant={isSecurityArchPaused ? 'warning' : 'success'}
+            size="sm"
+            pulse={!isSecurityArchPaused}
+            className="font-mono text-xs font-semibold shrink-0"
+            title={
+              isSecurityArchPaused
+                ? 'Auto-cycle paused (user hover, background tab, or reduced motion)'
+                : 'Active live rotation (auto-cycling every 4s)'
+            }
           >
-            <span className={`w-1.5 h-1.5 rounded-full ${isPillarHovered ? 'bg-amber-500' : 'bg-emerald-500 animate-pulse'}`}></span>
-            <span>{isPillarHovered ? 'Paused' : '5 Connected Nodes'}</span>
-          </div>
+            {isSecurityArchPaused ? 'Paused' : 'Active'}
+          </PremiumBadge>
         </div>
 
         {/* Custom Responsive SVG Architecture Graphic */}
         <div className="w-full relative flex items-center justify-center my-0.5">
           <svg
-            viewBox="0 0 600 248"
-            className="w-full h-auto max-h-[195px] overflow-visible"
-            aria-label="SKANDA Control Plane connected to 5 Capability Nodes"
+            viewBox={`0 0 ${DIAGRAM_CONFIG.viewBoxWidth} ${DIAGRAM_CONFIG.viewBoxHeight}`}
+            className="w-full h-auto max-h-[220px] overflow-visible"
+            aria-label="SKANDA Security Architecture showing 5 core governance domains"
             role="img"
+            preserveAspectRatio="xMidYMid meet"
           >
             <defs>
               {/* Subtle background radial aura */}
@@ -293,44 +364,69 @@ export const EnterpriseArchitectureVisual: React.FC<EnterpriseArchitectureVisual
             </defs>
 
             {/* Central Ambient Aura with Pulsing Animation */}
-            <circle cx={centerX} cy={centerY} r="110" fill="url(#centerAura)" pointerEvents="none" />
-            <circle cx={centerX} cy={centerY} r="42" fill="url(#centerAura)" pointerEvents="none">
-              <animate attributeName="r" values="40;48;40" dur="3.6s" repeatCount="indefinite" />
-              <animate attributeName="opacity" values="0.45;0.85;0.45" dur="3.6s" repeatCount="indefinite" />
+            <circle
+              cx={DIAGRAM_CONFIG.centerX}
+              cy={DIAGRAM_CONFIG.centerY}
+              r="110"
+              fill="url(#centerAura)"
+              pointerEvents="none"
+            />
+            <circle
+              cx={DIAGRAM_CONFIG.centerX}
+              cy={DIAGRAM_CONFIG.centerY}
+              r="46"
+              fill="url(#centerAura)"
+              pointerEvents="none"
+            >
+              {!prefersReducedMotion && (
+                <>
+                  <animate attributeName="r" values="44;52;44" dur="3.6s" repeatCount="indefinite" />
+                  <animate attributeName="opacity" values="0.45;0.85;0.45" dur="3.6s" repeatCount="indefinite" />
+                </>
+              )}
             </circle>
 
-            {/* Concentric Decorative Rings Around SKANDA Node */}
+            {/* Concentric Decorative Rings Around SKANDA Core */}
             <circle
-              cx={centerX}
-              cy={centerY}
-              r={64}
+              cx={DIAGRAM_CONFIG.centerX}
+              cy={DIAGRAM_CONFIG.centerY}
+              r={DIAGRAM_CONFIG.centerRadius + 18}
               fill="none"
-              stroke={isLight ? 'rgba(30, 58, 138, 0.14)' : 'rgba(79, 125, 255, 0.18)'}
+              stroke={isLight ? 'rgba(30, 58, 138, 0.12)' : 'rgba(79, 125, 255, 0.16)'}
               strokeWidth="1"
               strokeDasharray="4 4"
             />
             <circle
-              cx={centerX}
-              cy={centerY}
-              r={90}
+              cx={DIAGRAM_CONFIG.centerX}
+              cy={DIAGRAM_CONFIG.centerY}
+              r={DIAGRAM_CONFIG.orbitRadius}
               fill="none"
               stroke={isLight ? 'rgba(30, 58, 138, 0.08)' : 'rgba(79, 125, 255, 0.10)'}
               strokeWidth="1"
             />
 
-            {/* Connecting Lines & Moving Particles from Central SKANDA Node to 5 Capability Nodes */}
+            {/* Connecting Edge-to-Edge Spokes & Moving Particles between Central Core and 5 Nodes */}
             {ARCHITECTURE_PILLARS.map((pillar) => {
               const isSelected = pillar.id === activePillarId;
               const accent = isLight ? pillar.lightColor : pillar.darkColor;
 
-              // Generate gentle quadratic bezier path
-              const midX = (centerX + pillar.nodeX) / 2;
-              const midY = (centerY + pillar.nodeY) / 2 - (pillar.nodeY > centerY ? -4 : 6);
-              const pathD = `M ${centerX} ${centerY} Q ${midX} ${midY} ${pillar.nodeX} ${pillar.nodeY}`;
+              // Calculate strict edge-to-edge line endpoints using trigonometry
+              const rad = (pillar.angleDeg * Math.PI) / 180;
+              const sin = Math.sin(rad);
+              const cos = Math.cos(rad);
+
+              const startX = Number((DIAGRAM_CONFIG.centerX + DIAGRAM_CONFIG.centerRadius * sin).toFixed(2));
+              const startY = Number((DIAGRAM_CONFIG.centerY - DIAGRAM_CONFIG.centerRadius * cos).toFixed(2));
+
+              const endDistance = DIAGRAM_CONFIG.orbitRadius - DIAGRAM_CONFIG.nodeRadius;
+              const endX = Number((DIAGRAM_CONFIG.centerX + endDistance * sin).toFixed(2));
+              const endY = Number((DIAGRAM_CONFIG.centerY - endDistance * cos).toFixed(2));
+
+              const pathD = `M ${startX} ${startY} L ${endX} ${endY}`;
 
               return (
                 <g key={`path-${pillar.id}`}>
-                  {/* Base Connecting Line */}
+                  {/* Base Connecting Line: Strict Edge-to-Edge */}
                   <path
                     d={pathD}
                     fill="none"
@@ -339,129 +435,150 @@ export const EnterpriseArchitectureVisual: React.FC<EnterpriseArchitectureVisual
                         ? accent
                         : isLight
                           ? 'rgba(203, 213, 225, 0.95)'
-                          : 'rgba(51, 65, 85, 0.9)'
+                          : 'rgba(51, 65, 85, 0.85)'
                     }
                     strokeWidth={isSelected ? '2.5' : '1.5'}
-                    strokeDasharray={isSelected ? 'none' : '4 4'}
+                    strokeDasharray={isSelected ? 'none' : '3 3'}
                     className="transition-all duration-300"
                   />
 
                   {/* Active Beam Indicator (Subtle Dash Animation) */}
-                  {isSelected && (
+                  {isSelected && !prefersReducedMotion && (
                     <path
                       d={pathD}
                       fill="none"
                       stroke={accent}
-                      strokeWidth="3"
-                      strokeDasharray="8 8"
+                      strokeWidth="2.5"
+                      strokeDasharray="6 6"
                       strokeLinecap="round"
                       opacity="0.9"
                     >
                       <animate
                         attributeName="stroke-dashoffset"
-                        values="0;-32"
-                        dur="2.5s"
+                        values="0;-24"
+                        dur="2s"
                         repeatCount="indefinite"
                       />
                     </path>
                   )}
 
                   {/* Slowly Moving Particle along the Spoke Connection */}
-                  <circle
-                    r={isSelected ? 3.5 : 2.2}
-                    fill={accent}
-                    opacity={isSelected ? 1 : 0.6}
-                  >
-                    <animateMotion
-                      dur={isSelected ? '2.5s' : '4s'}
-                      repeatCount="indefinite"
-                      path={pathD}
-                    />
-                  </circle>
+                  {!prefersReducedMotion && (
+                    <circle
+                      r={isSelected ? 3 : 2}
+                      fill={accent}
+                      opacity={isSelected ? 1 : 0.6}
+                    >
+                      <animateMotion
+                        dur={isSelected ? '2s' : '3.5s'}
+                        repeatCount="indefinite"
+                        path={pathD}
+                      />
+                    </circle>
+                  )}
                 </g>
               );
             })}
 
-            {/* Central SKANDA Control Plane Node (Tier-1 Corporate Institutional Anchor) */}
-            <g transform={`translate(${centerX}, ${centerY})`} className="cursor-default select-none">
-              {/* Outer Solid Disc */}
+            {/* Central SKANDA Institutional Core (Mathematical Anchor) */}
+            <g
+              transform={`translate(${DIAGRAM_CONFIG.centerX}, ${DIAGRAM_CONFIG.centerY})`}
+              className="cursor-default select-none"
+            >
+              {/* Outer Solid Disc: Radius 35 */}
               <circle
-                r="44"
+                r={DIAGRAM_CONFIG.centerRadius}
                 fill={isLight ? '#FFFFFF' : '#0D1527'}
                 stroke={isLight ? '#1E3A8A' : '#4F7DFF'}
-                strokeWidth="2.5"
-                filter={isLight ? 'drop-shadow(0 4px 16px rgba(30,58,138,0.18))' : 'drop-shadow(0 6px 20px rgba(0,0,0,0.7))'}
+                strokeWidth="2"
+                filter={
+                  isLight
+                    ? 'drop-shadow(0 4px 14px rgba(30,58,138,0.16))'
+                    : 'drop-shadow(0 6px 18px rgba(0,0,0,0.7))'
+                }
               />
 
-              {/* Inner Precision Bevel */}
+              {/* Inner Precision Bevel: Radius 29 */}
               <circle
-                r="38"
+                r={DIAGRAM_CONFIG.centerRadius - 6}
                 fill={isLight ? '#F8FAFC' : '#080E1A'}
                 stroke={isLight ? '#E2E8F0' : '#1E2D4A'}
                 strokeWidth="1"
               />
 
-              {/* Central Shield Crest - Mathematically Positioned */}
-              <g transform="translate(-8, -22)">
+              {/* Central Shield Crest */}
+              <g transform="translate(-8, -16)">
                 <Shield
                   size={16}
-                  color={isLight ? '#1E3A8A' : '#4F7DFF'}
+                  color={isLight ? '#1E3A8A' : '#60A5FA'}
                   strokeWidth={2.4}
                 />
               </g>
 
-              {/* Central Primary Brand Mark - Uncluttered, Zero Overlap */}
+              {/* Central Primary Brand Mark - Uncluttered, Legible, Zero Overlap */}
               <text
-                y="7"
+                x="0"
+                y="11"
                 textAnchor="middle"
-                className="font-extrabold tracking-wider text-xs"
+                className="font-extrabold tracking-wider"
                 style={{
                   fill: isLight ? '#0F172A' : '#FFFFFF',
+                  fontSize: '11px',
                   fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
                 }}
               >
                 SKANDA
               </text>
-
-              {/* Sub-label - Micro-Typography with Distinct Baseline */}
-              <text
-                y="19"
-                textAnchor="middle"
-                className="font-mono text-xs uppercase font-bold tracking-widest"
-                style={{
-                  fill: isLight ? '#475569' : '#94A3B8'
-                }}
-              >
-                CONTROL PLANE
-              </text>
             </g>
 
-            {/* 5 Outer Capability Nodes */}
-            {ARCHITECTURE_PILLARS.map((pillar) => {
+            {/* 5 Outer Capability Nodes at 72° Intervals */}
+            {ARCHITECTURE_PILLARS.map((pillar, idx) => {
               const isSelected = pillar.id === activePillarId;
               const accent = isLight ? pillar.lightColor : pillar.darkColor;
               const Icon = pillar.icon;
 
+              // Calculate radial label position outside node along the radial direction
+              let labelX = pillar.nodeX;
+              let labelY = pillar.nodeY;
+              let textAnchor: 'middle' | 'start' | 'end' = 'middle';
+              let dominantBaseline: 'auto' | 'central' = 'auto';
+
+              if (pillar.angleDeg === 0) {
+                // Top node (Governance)
+                labelX = pillar.nodeX;
+                labelY = pillar.nodeY - DIAGRAM_CONFIG.nodeRadius - 9;
+                textAnchor = 'middle';
+                dominantBaseline = 'auto';
+              } else if (pillar.angleDeg > 0 && pillar.angleDeg < 180) {
+                // Right side nodes (Risk Intelligence: 72°, Privacy: 144°)
+                labelX = pillar.nodeX + DIAGRAM_CONFIG.nodeRadius + 9;
+                labelY = pillar.nodeY + 2;
+                textAnchor = 'start';
+                dominantBaseline = 'central';
+              } else {
+                // Left side nodes (Continuous Assurance: 216°, Compliance: 288°)
+                labelX = pillar.nodeX - DIAGRAM_CONFIG.nodeRadius - 9;
+                labelY = pillar.nodeY + 2;
+                textAnchor = 'end';
+                dominantBaseline = 'central';
+              }
+
               return (
                 <g
                   key={`node-${pillar.id}`}
-                  transform={`translate(${pillar.nodeX}, ${pillar.nodeY})`}
                   onClick={() => setActivePillarId(pillar.id)}
                   className="cursor-pointer group focus:outline-none"
                   role="button"
                   tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      setActivePillarId(pillar.id);
-                    }
-                  }}
-                  aria-label={`${pillar.name} capability node`}
+                  onKeyDown={(e) => handleNodeKeyDown(e, pillar.id, idx)}
+                  aria-label={`${pillar.name} capability: ${pillar.subtitle}`}
                   aria-pressed={isSelected}
                 >
-                  {/* Outer selection ring */}
+                  {/* Outer Node Disc */}
                   <circle
-                    r={isSelected ? '26' : '21'}
+                    cx={pillar.nodeX}
+                    cy={pillar.nodeY}
+                    r={isSelected ? DIAGRAM_CONFIG.nodeRadius + 2 : DIAGRAM_CONFIG.nodeRadius}
                     fill={
                       isSelected
                         ? isLight
@@ -486,7 +603,9 @@ export const EnterpriseArchitectureVisual: React.FC<EnterpriseArchitectureVisual
                   {/* Active highlight halo */}
                   {isSelected && (
                     <circle
-                      r="32"
+                      cx={pillar.nodeX}
+                      cy={pillar.nodeY}
+                      r={DIAGRAM_CONFIG.nodeRadius + 7}
                       fill="none"
                       stroke={accent}
                       strokeWidth="1.2"
@@ -496,25 +615,27 @@ export const EnterpriseArchitectureVisual: React.FC<EnterpriseArchitectureVisual
                   )}
 
                   {/* Native SVG Lucide Icon */}
-                  <g transform={isSelected ? 'translate(-9, -9)' : 'translate(-8, -8)'}>
+                  <g
+                    transform={`translate(${
+                      isSelected ? pillar.nodeX - 9 : pillar.nodeX - 8
+                    }, ${
+                      isSelected ? pillar.nodeY - 9 : pillar.nodeY - 8
+                    })`}
+                  >
                     <Icon
                       size={isSelected ? 18 : 16}
                       strokeWidth={isSelected ? 2.5 : 2}
-                      color={isSelected ? accent : (isLight ? '#475569' : '#94A3B8')}
+                      color={isSelected ? accent : isLight ? '#475569' : '#94A3B8'}
                     />
                   </g>
 
-                  {/* Node Label with Dynamic Clearance for Halos */}
+                  {/* Node Label with Radial Clearance and Text Halo */}
                   <text
-                    y={
-                      pillar.nodeY < centerY
-                        ? -28
-                        : pillar.id === 'assurance'
-                          ? 48
-                          : 38
-                    }
-                    textAnchor="middle"
-                    className="text-xs font-bold tracking-tight transition-colors pointer-events-none"
+                    x={labelX}
+                    y={labelY}
+                    textAnchor={textAnchor}
+                    dominantBaseline={dominantBaseline}
+                    className="font-bold tracking-tight transition-colors pointer-events-none"
                     style={{
                       fill: isSelected
                         ? isLight
@@ -523,7 +644,12 @@ export const EnterpriseArchitectureVisual: React.FC<EnterpriseArchitectureVisual
                         : isLight
                           ? '#475569'
                           : '#94A3B8',
-                      fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, sans-serif'
+                      fontSize: '12px',
+                      fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+                      paintOrder: 'stroke fill',
+                      stroke: isLight ? '#FFFFFF' : '#0D1527',
+                      strokeWidth: '3px',
+                      strokeLinejoin: 'round'
                     }}
                   >
                     {pillar.name}
@@ -534,7 +660,7 @@ export const EnterpriseArchitectureVisual: React.FC<EnterpriseArchitectureVisual
           </svg>
         </div>
 
-        {/* Selected Capability Architectural Overview Panel (Big Firm Corporate Dossier) */}
+        {/* Selected Capability Architectural Overview Panel (Executive Institutional Dossier) */}
         <div
           className={`mt-2.5 p-3 rounded-xl border transition-all duration-200 ${
             isLight
@@ -545,25 +671,26 @@ export const EnterpriseArchitectureVisual: React.FC<EnterpriseArchitectureVisual
           aria-live="polite"
         >
           {/* Header Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 pb-2 border-b border-slate-200/80 dark:border-slate-800 mb-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200/80 dark:border-slate-800 mb-2">
             <motion.div
               key={activePillar.id}
               initial={{ opacity: 0, x: -6 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.3, ease: 'easeOut' }}
-              className="flex items-center space-x-2.5"
+              className="flex items-center space-x-2.5 min-w-0"
             >
               <span
-                className="w-2.5 h-2.5 rounded-full ring-2 ring-white dark:ring-slate-900 shadow-xs"
+                className="w-2.5 h-2.5 rounded-full ring-2 ring-white dark:ring-slate-900 shadow-xs shrink-0"
                 style={{
                   backgroundColor: isLight ? activePillar.lightColor : activePillar.darkColor
                 }}
+                aria-hidden="true"
               />
-              <h3 className="text-xs font-bold text-slate-900 dark:text-white tracking-tight">
+              <h3 className="text-xs font-bold text-slate-900 dark:text-white tracking-tight shrink-0">
                 {activePillar.name}
               </h3>
-              <span className="text-slate-400 text-xs">·</span>
-              <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
+              <span className="text-slate-400 text-xs shrink-0" aria-hidden="true">·</span>
+              <span className="text-xs font-medium text-slate-600 dark:text-slate-300 truncate">
                 {activePillar.subtitle}
               </span>
             </motion.div>
@@ -573,43 +700,61 @@ export const EnterpriseArchitectureVisual: React.FC<EnterpriseArchitectureVisual
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.25, ease: 'easeOut' }}
-              className="flex items-center space-x-1.5 px-2 py-0.5 rounded-full bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/70 text-xs font-mono font-semibold text-indigo-700 dark:text-indigo-300 shadow-2xs"
+              className="shrink-0"
             >
-              <ShieldCheck className="w-3 h-3 text-indigo-600 dark:text-indigo-400 shrink-0" />
-              <span>{activePillar.executiveRole}</span>
+              <PremiumBadge
+                variant="ai"
+                size="sm"
+                icon={ShieldCheck}
+                className="font-mono font-semibold"
+              >
+                {activePillar.executiveRole}
+              </PremiumBadge>
             </motion.div>
           </div>
 
-          {/* 2 Micro-Cards: Mechanism & Outcome with Smooth Motion Transition */}
+          {/* 2 Micro-Cards: Mechanism & Outcome with CSS Grid Equal Height Stretch */}
           <motion.div
             key={activePillar.id}
             initial={{ opacity: 0, y: 5 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-            className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs leading-relaxed"
+            className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-stretch text-xs leading-relaxed"
           >
-            <div className={`p-2.5 rounded-lg border transition-colors ${
-              isLight ? 'bg-white border-slate-200/80 text-slate-700 shadow-2xs' : 'bg-[#0E1728] border-slate-800 text-slate-300'
-            }`}>
-              <div className="flex items-center space-x-1.5 text-xs font-bold text-slate-900 dark:text-white mb-0.5">
-                <SlidersHorizontal className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
-                <span>Architecture Mechanism</span>
+            <div
+              className={`p-2.5 rounded-lg border flex flex-col justify-between transition-colors ${
+                isLight
+                  ? 'bg-white border-slate-200/80 text-slate-700 shadow-2xs'
+                  : 'bg-[#0E1728] border-slate-800 text-slate-300'
+              }`}
+            >
+              <div>
+                <div className="flex items-center space-x-1.5 text-xs font-bold text-slate-900 dark:text-white mb-1">
+                  <SlidersHorizontal className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                  <span>Architecture Mechanism</span>
+                </div>
+                <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                  {activePillar.architectureMechanism}
+                </p>
               </div>
-              <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                {activePillar.architectureMechanism}
-              </p>
             </div>
 
-            <div className={`p-2.5 rounded-lg border transition-colors ${
-              isLight ? 'bg-white border-slate-200/80 text-slate-700 shadow-2xs' : 'bg-[#0E1728] border-slate-800 text-slate-300'
-            }`}>
-              <div className="flex items-center space-x-1.5 text-xs font-bold text-slate-900 dark:text-white mb-0.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                <span>Executive Assurance Outcome</span>
+            <div
+              className={`p-2.5 rounded-lg border flex flex-col justify-between transition-colors ${
+                isLight
+                  ? 'bg-white border-slate-200/80 text-slate-700 shadow-2xs'
+                  : 'bg-[#0E1728] border-slate-800 text-slate-300'
+              }`}
+            >
+              <div>
+                <div className="flex items-center space-x-1.5 text-xs font-bold text-slate-900 dark:text-white mb-1">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                  <span>Executive Assurance Outcome</span>
+                </div>
+                <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                  {activePillar.assuranceOutcome}
+                </p>
               </div>
-              <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                {activePillar.assuranceOutcome}
-              </p>
             </div>
           </motion.div>
         </div>
@@ -628,31 +773,32 @@ export const EnterpriseArchitectureVisual: React.FC<EnterpriseArchitectureVisual
         {/* Top Accent Rim Light */}
         <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-blue-700 via-indigo-600 to-cyan-500 opacity-80" />
 
-        {/* Section Header with Auto-Transition Indicator */}
-        <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-slate-100 dark:border-slate-800">
-          <div className="flex items-center space-x-2.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#1E3A8A] dark:bg-blue-400 ring-2 ring-white dark:ring-slate-900 shadow-xs" />
-            <span className="text-xs font-mono uppercase tracking-wider font-bold text-slate-900 dark:text-white">
-              Assurance Lifecycle
-            </span>
-            <span className="text-slate-300 dark:text-slate-700 text-xs">·</span>
-            <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
+        {/* Section Header with Real Transition Indicator */}
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-slate-100 dark:border-slate-800">
+          <div className="flex items-center space-x-2.5 min-w-0">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#1E3A8A] dark:bg-blue-400 ring-2 ring-white dark:ring-slate-900 shadow-xs shrink-0" />
+            <h2 className="text-xs font-mono uppercase tracking-wider font-bold text-slate-900 dark:text-white truncate">
+              ASSURANCE LIFECYCLE
+            </h2>
+            <span className="text-slate-300 dark:text-slate-700 text-xs shrink-0" aria-hidden="true">·</span>
+            <span className="text-xs font-medium text-slate-600 dark:text-slate-300 truncate">
               Continuous Assurance Pipeline
             </span>
           </div>
 
-          <div
-            className="flex items-center space-x-1.5 px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 text-xs font-mono text-slate-600 dark:text-slate-400 font-semibold"
-            title={isLifecycleHovered ? 'Hovering - Auto-cycle paused' : 'Sequential Pipeline - Auto-cycling every 4s'}
+          <PremiumBadge
+            variant={isLifecyclePaused ? 'warning' : 'neutral'}
+            size="sm"
+            icon={Activity}
+            className="font-mono text-xs font-semibold shrink-0"
           >
-            <Activity className="w-3 h-3 text-[#1E3A8A] dark:text-blue-400" />
-            <span>{isLifecycleHovered ? 'Paused' : '5 Sequential Stages'}</span>
-          </div>
+            {isLifecyclePaused ? 'Paused' : '5 Sequential Stages'}
+          </PremiumBadge>
         </div>
 
         {/* 5 Sequential Stages with Pipeline Card Architecture */}
         <div className="grid grid-cols-5 gap-2 sm:gap-2.5 relative">
-          {ASSURANCE_LIFECYCLE.map((stage, idx) => {
+          {ASSURANCE_LIFECYCLE.map((stage) => {
             const Icon = stage.icon;
             const isSelected = stage.id === activeLifecycleId;
 
@@ -672,7 +818,7 @@ export const EnterpriseArchitectureVisual: React.FC<EnterpriseArchitectureVisual
                 }`}
                 aria-label={`Assurance stage ${stage.step}: ${stage.name}`}
               >
-                {/* Active Top Accent Indicator Bar with Framer Motion layoutId */}
+                {/* Active Top Accent Indicator Bar */}
                 {isSelected && (
                   <motion.div
                     layoutId="activeLifecycleTopBar"
@@ -728,13 +874,15 @@ export const EnterpriseArchitectureVisual: React.FC<EnterpriseArchitectureVisual
                   >
                     {stage.name}
                   </span>
-                  <span className={`text-xs hidden sm:block truncate mt-0.5 ${
-                    isSelected
-                      ? isLight
-                        ? 'text-slate-600 font-medium'
-                        : 'text-slate-300 font-medium'
-                      : 'text-slate-400 dark:text-slate-500'
-                  }`}>
+                  <span
+                    className={`text-xs hidden sm:block truncate mt-0.5 ${
+                      isSelected
+                        ? isLight
+                          ? 'text-slate-600 font-medium'
+                          : 'text-slate-300 font-medium'
+                        : 'text-slate-400 dark:text-slate-500'
+                    }`}
+                  >
                     {stage.deliverable}
                   </span>
                 </div>
@@ -743,7 +891,7 @@ export const EnterpriseArchitectureVisual: React.FC<EnterpriseArchitectureVisual
           })}
         </div>
 
-        {/* Selected Stage Detail Strip (Executive Ledger Readout with Smooth Motion Transition) */}
+        {/* Selected Stage Detail Strip (Executive Ledger Readout) */}
         <div
           className={`mt-2.5 p-2.5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs transition-colors ${
             isLight
@@ -758,10 +906,14 @@ export const EnterpriseArchitectureVisual: React.FC<EnterpriseArchitectureVisual
             transition={{ duration: 0.3, ease: 'easeOut' }}
             className="flex items-center space-x-2"
           >
-            <span className="flex items-center space-x-1.5 px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800/60 text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Stage {activeLifecycleStage.step}</span>
-            </span>
+            <PremiumBadge
+              variant="success"
+              size="sm"
+              pulse={true}
+              className="font-mono font-bold"
+            >
+              Stage {activeLifecycleStage.step}
+            </PremiumBadge>
             <span className="font-bold text-slate-900 dark:text-white text-xs">
               {activeLifecycleStage.name}:
             </span>
@@ -772,7 +924,7 @@ export const EnterpriseArchitectureVisual: React.FC<EnterpriseArchitectureVisual
 
           <div className="flex items-center space-x-1.5 text-xs font-mono font-semibold text-slate-500 dark:text-slate-400 shrink-0">
             <ShieldCheck className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
-            <span>Workflow Assurance · FIPS 140-3</span>
+            <span>Workflow Assurance · SHA-256 Ledger</span>
           </div>
         </div>
       </div>

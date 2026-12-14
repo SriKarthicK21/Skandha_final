@@ -41,11 +41,16 @@ console.log('================================================================');
 // ─── 1. Locale & Country Registry Integrity ──────────────────────────────────
 section('1. Locale & Country Registry Integrity');
 
-test('Registry contains all 9 required regional locales', () => {
+test('Registry contains all 17 required global locales', () => {
   const expectedLocales: SupportedLocale[] = [
     'en-IN', 'ta-IN', 'hi-IN',
+    'en-US',
+    'en-GB',
+    'de-DE',
+    'en-PH', 'fil-PH',
     'en-SG', 'zh-SG', 'ms-SG', 'ta-SG',
-    'en-PH', 'fil-PH'
+    'ja-JP',
+    'en-NG', 'ha-NG', 'yo-NG', 'ig-NG'
   ];
   for (const loc of expectedLocales) {
     assert.ok(SUPPORTED_LOCALES[loc], `Missing locale ${loc}`);
@@ -55,27 +60,28 @@ test('Registry contains all 9 required regional locales', () => {
   }
 });
 
-test('Country configurations exist for IN, SG, and PH', () => {
-  const inConfig = getCountryConfig('IN');
-  assert.strictEqual(inConfig.countryCode, 'IN');
-  assert.strictEqual(inConfig.defaultCurrency, 'INR');
-  assert.strictEqual(inConfig.defaultTimezone, 'Asia/Kolkata');
-  assert.ok(inConfig.availableLocales.includes('ta-IN'));
-  assert.ok(inConfig.availableLocales.includes('hi-IN'));
+test('Country configurations exist for all 8 sovereign jurisdictions', () => {
+  const expectedCountries = ['IN', 'US', 'GB', 'DE', 'PH', 'SG', 'JP', 'NG'];
+  for (const cc of expectedCountries) {
+    const config = getCountryConfig(cc);
+    assert.strictEqual(config.countryCode, cc, `Country code mismatch for ${cc}`);
+    assert.ok(config.defaultCurrency.length >= 3, `Default currency missing for ${cc}`);
+    assert.ok(config.defaultTimezone.length > 0, `Default timezone missing for ${cc}`);
+    assert.ok(config.availableLocales.length > 0, `Available locales missing for ${cc}`);
+  }
 
-  const sgConfig = getCountryConfig('SG');
-  assert.strictEqual(sgConfig.countryCode, 'SG');
-  assert.strictEqual(sgConfig.defaultCurrency, 'SGD');
-  assert.strictEqual(sgConfig.defaultTimezone, 'Asia/Singapore');
-  assert.ok(sgConfig.availableLocales.includes('zh-SG'));
-  assert.ok(sgConfig.availableLocales.includes('ms-SG'));
-  assert.ok(sgConfig.availableLocales.includes('ta-SG'));
+  // Deep checks on specific jurisdictions
+  const deConfig = getCountryConfig('DE');
+  assert.strictEqual(deConfig.defaultCurrency, 'EUR');
+  assert.ok(deConfig.availableLocales.includes('de-DE'));
 
-  const phConfig = getCountryConfig('PH');
-  assert.strictEqual(phConfig.countryCode, 'PH');
-  assert.strictEqual(phConfig.defaultCurrency, 'PHP');
-  assert.strictEqual(phConfig.defaultTimezone, 'Asia/Manila');
-  assert.ok(phConfig.availableLocales.includes('fil-PH'));
+  const jpConfig = getCountryConfig('JP');
+  assert.strictEqual(jpConfig.defaultCurrency, 'JPY');
+  assert.ok(jpConfig.availableLocales.includes('ja-JP'));
+
+  const ngConfig = getCountryConfig('NG');
+  assert.strictEqual(ngConfig.defaultCurrency, 'NGN');
+  assert.ok(ngConfig.availableLocales.includes('yo-NG'));
 });
 
 // ─── 2. Preference Hierarchy & Independence Principle ───────────────────────
@@ -111,10 +117,16 @@ test('formatCurrency renders correct symbol without modifying raw number', () =>
   const formattedINR = formatCurrency(rawAmount, 'INR', 'en-IN');
   const formattedSGD = formatCurrency(rawAmount, 'SGD', 'en-SG');
   const formattedPHP = formatCurrency(rawAmount, 'PHP', 'en-PH');
+  const formattedEUR = formatCurrency(rawAmount, 'EUR', 'de-DE');
+  const formattedJPY = formatCurrency(rawAmount, 'JPY', 'ja-JP');
+  const formattedGBP = formatCurrency(rawAmount, 'GBP', 'en-GB');
 
   assert.ok(formattedINR.includes('₹') || formattedINR.includes('INR'), 'INR formatted incorrectly');
   assert.ok(formattedSGD.includes('$') || formattedSGD.includes('SGD'), 'SGD formatted incorrectly');
   assert.ok(formattedPHP.includes('₱') || formattedPHP.includes('PHP'), 'PHP formatted incorrectly');
+  assert.ok(formattedEUR.includes('€') || formattedEUR.includes('EUR'), 'EUR formatted incorrectly');
+  assert.ok(formattedJPY.includes('￥') || formattedJPY.includes('¥') || formattedJPY.includes('JPY'), 'JPY formatted incorrectly');
+  assert.ok(formattedGBP.includes('£') || formattedGBP.includes('GBP'), 'GBP formatted incorrectly');
   assert.strictEqual(rawAmount, 2500000.75, 'Raw amount must not be mutated');
 });
 

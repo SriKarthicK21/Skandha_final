@@ -1,0 +1,1540 @@
+{
+  "executedAt": "2026-12-02T11:32:01.265Z",
+  "nodeEnv": "test",
+  "endpointInventory": [
+    {
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/enroll/initiate",
+      "uninvokedAuthMiddleware": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/enroll/claim",
+      "uninvokedAuthMiddleware": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/enroll/begin",
+      "uninvokedAuthMiddleware": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/enroll/complete",
+      "uninvokedAuthMiddleware": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/token/renew",
+      "uninvokedAuthMiddleware": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/heartbeat",
+      "uninvokedAuthMiddleware": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/device/",
+      "uninvokedAuthMiddleware": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/device/:id",
+      "uninvokedAuthMiddleware": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/:id/suspend",
+      "uninvokedAuthMiddleware": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/:id/reinstate",
+      "uninvokedAuthMiddleware": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/:id/revoke",
+      "uninvokedAuthMiddleware": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/telemetry/events/batch",
+      "uninvokedAuthMiddleware": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/policy/current",
+      "uninvokedAuthMiddleware": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/policy/status",
+      "uninvokedAuthMiddleware": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/policy/manifest",
+      "uninvokedAuthMiddleware": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/policy/acknowledge",
+      "uninvokedAuthMiddleware": true
+    }
+  ],
+  "section7_1_auth_crypto": [
+    {
+      "id": "SEC-AUTH-00",
+      "title": "LIVE DEFECT (AIA-FND-007): Uninvoked authenticateDevice hangs all 4 /policy/* & 1 /telemetry/* endpoints",
+      "expected": "Routes return HTTP 401/200 within <50ms without hanging",
+      "actual": "policy/current -> hung=true (599), telemetry/events/batch -> hung=true (599); 5/5 policy+telemetry handlers pass uninvoked authenticateDevice factory",
+      "status": "FAIL_VULNERABILITY"
+    },
+    {
+      "id": "SEC-AUTH-01",
+      "title": "Unauthenticated access to device /heartbeat rejected (401)",
+      "expected": "HTTP 401 AUTH_HEADER_MISSING",
+      "actual": "HTTP 423 CAPABILITY_ACTIVATION_LOCKED",
+      "status": "FAIL_VULNERABILITY"
+    },
+    {
+      "id": "SEC-AUTH-02",
+      "title": "Legacy X-AI-GUARD-Key header permanently rejected (401)",
+      "expected": "HTTP 401 LEGACY_CREDENTIAL_REJECTED",
+      "actual": "HTTP 401 LEGACY_CREDENTIAL_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-AUTH-03",
+      "title": "Client-asserted x-tenant-id / body.tenantId rejected (400)",
+      "expected": "HTTP 400 CLIENT_ASSERTED_IDENTITY_REJECTED",
+      "actual": "r1=400/CLIENT_ASSERTED_IDENTITY_REJECTED, r2=400/CLIENT_ASSERTED_IDENTITY_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-AUTH-04",
+      "title": "Plain Bearer scheme rejected on device /heartbeat (401)",
+      "expected": "HTTP 401 DPOP_SCHEME_REQUIRED",
+      "actual": "HTTP 423 CAPABILITY_ACTIVATION_LOCKED",
+      "status": "FAIL_VULNERABILITY"
+    },
+    {
+      "id": "SEC-AUTH-05",
+      "title": "Tampered access token signature rejected on /heartbeat (401)",
+      "expected": "HTTP 401 INVALID_ACCESS_TOKEN",
+      "actual": "HTTP 423 CAPABILITY_ACTIVATION_LOCKED",
+      "status": "FAIL_VULNERABILITY"
+    },
+    {
+      "id": "SEC-AUTH-06",
+      "title": "Wrong-key DPoP proof (jkt mismatch) rejected (401)",
+      "expected": "HTTP 401 INVALID_DPOP_PROOF",
+      "actual": "HTTP 423 CAPABILITY_ACTIVATION_LOCKED",
+      "status": "FAIL_VULNERABILITY"
+    },
+    {
+      "id": "SEC-AUTH-07",
+      "title": "RFC 9449 DPoP proof WITHOUT mandatory ath claim ACCEPTED (Token Binding Weakness)",
+      "expected": "Reject DPoP proof missing mandatory ath claim (RFC 9449 Section 4.2)",
+      "actual": "verifyDPoPProof(includeAth=false) returned valid=true error=none",
+      "status": "FAIL_VULNERABILITY"
+    },
+    {
+      "id": "SEC-AUTH-08",
+      "title": "DPoP jti replay rejected on second request (/probe) (401)",
+      "expected": "1st=200, 2nd=401 replay rejected",
+      "actual": "1st=200, 2nd=401 (DPoP sender-constraint verification failed: DPoP proof jti replayed)",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-AUTH-09",
+      "title": "deviceAuthMiddleware Fail-Open when DB handle null (AIG-FND-005)",
+      "expected": "Fail closed HTTP 503 when device registry DB unavailable for revocation check",
+      "actual": "HTTP 200 bypassed=true (revocation check skipped via memory fallback)",
+      "status": "FAIL_VULNERABILITY"
+    },
+    {
+      "id": "SEC-AUTH-10",
+      "title": "Revoked device immediately rejected on /heartbeat when active DB attached (401)",
+      "expected": "HTTP 401 DEVICE_NOT_ACTIVE",
+      "actual": "HTTP 423 CAPABILITY_ACTIVATION_LOCKED",
+      "status": "FAIL_VULNERABILITY"
+    },
+    {
+      "id": "SEC-AUTH-11",
+      "title": "LocalDevelopmentKmsProvider fails closed in NODE_ENV=production + AAD isolation",
+      "expected": "Prod throws SECURITY_CONFIGURATION_ERROR; cross-tenant DEK unwrap throws",
+      "actual": "prodRejected=true, crossTenantUnwrapBlocked=true",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-AUTH-12",
+      "title": "Enrollment brute-force lockout after 3 invalid attempts + RSA key rejected",
+      "expected": "lockedCode=ENROLLMENT_LOCKED, rsaCode=INVALID_PUBLIC_KEY",
+      "actual": "lockedCode=ENROLLMENT_LOCKED, rsaCode=INVALID_PUBLIC_KEY",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-AUTH-13",
+      "title": "deviceRoutes passes string tenantId to ActivationLockGuard expecting TenantScope (type bug -> permanent 423!)",
+      "expected": "Admin device list returns HTTP 200 for unlocked tenantA with CISO scope",
+      "actual": "HTTP 423 CAPABILITY_ACTIVATION_LOCKED (Capability 'EXTERNAL_INTEGRATIONS' is LOCKED for tenant 'undefined'. Live operations fail closed.)",
+      "status": "FAIL_VULNERABILITY"
+    },
+    {
+      "id": "SEC-AUTH-14",
+      "title": "telemetryRoutes has no raw-body HMAC verification header requirement beyond DPoP",
+      "expected": "Verify whether telemetry batch checks payload HMAC in addition to DPoP",
+      "actual": "hasPayloadHmacVerification=false (DPoP signs HTTP method/URI/ath only, not request body bytes)",
+      "status": "FAIL_VULNERABILITY"
+    }
+  ],
+  "section7_2_rbac_matrix": [
+    {
+      "role": "SUPER_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/enroll/initiate",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "SUPER_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/enroll/claim",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "SUPER_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/enroll/begin",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "SUPER_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/enroll/complete",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "SUPER_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/token/renew",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "SUPER_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/heartbeat",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "SUPER_ADMINISTRATOR",
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/device/",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": "Blocked by ActivationLock string-scope bug"
+    },
+    {
+      "role": "SUPER_ADMINISTRATOR",
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/device/:id",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": "Blocked by ActivationLock string-scope bug"
+    },
+    {
+      "role": "SUPER_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/:id/suspend",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "SUPER_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/:id/reinstate",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "SUPER_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/:id/revoke",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "SUPER_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/telemetry/events/batch",
+      "httpStatus": 599,
+      "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+      "authzEnforced": false,
+      "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+    },
+    {
+      "role": "SUPER_ADMINISTRATOR",
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/policy/current",
+      "httpStatus": 599,
+      "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+      "authzEnforced": false,
+      "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+    },
+    {
+      "role": "SUPER_ADMINISTRATOR",
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/policy/status",
+      "httpStatus": 599,
+      "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+      "authzEnforced": false,
+      "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+    },
+    {
+      "role": "SUPER_ADMINISTRATOR",
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/policy/manifest",
+      "httpStatus": 599,
+      "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+      "authzEnforced": false,
+      "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+    },
+    {
+      "role": "SUPER_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/policy/acknowledge",
+      "httpStatus": 599,
+      "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+      "authzEnforced": false,
+      "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+    },
+    {
+      "role": "CISO",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/enroll/initiate",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "CISO",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/enroll/claim",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "CISO",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/enroll/begin",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "CISO",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/enroll/complete",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "CISO",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/token/renew",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "CISO",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/heartbeat",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "CISO",
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/device/",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": "Blocked by ActivationLock string-scope bug"
+    },
+    {
+      "role": "CISO",
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/device/:id",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": "Blocked by ActivationLock string-scope bug"
+    },
+    {
+      "role": "CISO",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/:id/suspend",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "CISO",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/:id/reinstate",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "CISO",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/:id/revoke",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "CISO",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/telemetry/events/batch",
+      "httpStatus": 599,
+      "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+      "authzEnforced": false,
+      "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+    },
+    {
+      "role": "CISO",
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/policy/current",
+      "httpStatus": 599,
+      "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+      "authzEnforced": false,
+      "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+    },
+    {
+      "role": "CISO",
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/policy/status",
+      "httpStatus": 599,
+      "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+      "authzEnforced": false,
+      "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+    },
+    {
+      "role": "CISO",
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/policy/manifest",
+      "httpStatus": 599,
+      "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+      "authzEnforced": false,
+      "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+    },
+    {
+      "role": "CISO",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/policy/acknowledge",
+      "httpStatus": 599,
+      "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+      "authzEnforced": false,
+      "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+    },
+    {
+      "role": "INTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/enroll/initiate",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "INTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/enroll/claim",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "INTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/enroll/begin",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "INTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/enroll/complete",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "INTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/token/renew",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "INTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/heartbeat",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "INTERNAL_AUDITOR",
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/device/",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": "Blocked by ActivationLock string-scope bug"
+    },
+    {
+      "role": "INTERNAL_AUDITOR",
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/device/:id",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": "Blocked by ActivationLock string-scope bug"
+    },
+    {
+      "role": "INTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/:id/suspend",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "INTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/:id/reinstate",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "INTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/:id/revoke",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "INTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/telemetry/events/batch",
+      "httpStatus": 599,
+      "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+      "authzEnforced": false,
+      "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+    },
+    {
+      "role": "INTERNAL_AUDITOR",
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/policy/current",
+      "httpStatus": 599,
+      "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+      "authzEnforced": false,
+      "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+    },
+    {
+      "role": "INTERNAL_AUDITOR",
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/policy/status",
+      "httpStatus": 599,
+      "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+      "authzEnforced": false,
+      "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+    },
+    {
+      "role": "INTERNAL_AUDITOR",
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/policy/manifest",
+      "httpStatus": 599,
+      "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+      "authzEnforced": false,
+      "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+    },
+    {
+      "role": "INTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/policy/acknowledge",
+      "httpStatus": 599,
+      "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+      "authzEnforced": false,
+      "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+    },
+    {
+      "role": "EXTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/enroll/initiate",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "EXTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/enroll/claim",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "EXTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/enroll/begin",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "EXTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/enroll/complete",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "EXTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/token/renew",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "EXTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/heartbeat",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "EXTERNAL_AUDITOR",
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/device/",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": "Blocked by ActivationLock string-scope bug"
+    },
+    {
+      "role": "EXTERNAL_AUDITOR",
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/device/:id",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": "Blocked by ActivationLock string-scope bug"
+    },
+    {
+      "role": "EXTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/:id/suspend",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "EXTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/:id/reinstate",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "EXTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/:id/revoke",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "EXTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/telemetry/events/batch",
+      "httpStatus": 599,
+      "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+      "authzEnforced": false,
+      "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+    },
+    {
+      "role": "EXTERNAL_AUDITOR",
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/policy/current",
+      "httpStatus": 599,
+      "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+      "authzEnforced": false,
+      "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+    },
+    {
+      "role": "EXTERNAL_AUDITOR",
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/policy/status",
+      "httpStatus": 599,
+      "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+      "authzEnforced": false,
+      "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+    },
+    {
+      "role": "EXTERNAL_AUDITOR",
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/policy/manifest",
+      "httpStatus": 599,
+      "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+      "authzEnforced": false,
+      "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+    },
+    {
+      "role": "EXTERNAL_AUDITOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/policy/acknowledge",
+      "httpStatus": 599,
+      "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+      "authzEnforced": false,
+      "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+    },
+    {
+      "role": "GRC_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/enroll/initiate",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "GRC_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/enroll/claim",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "GRC_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/enroll/begin",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "GRC_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/enroll/complete",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "GRC_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/token/renew",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "GRC_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/heartbeat",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "GRC_ADMINISTRATOR",
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/device/",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": "Blocked by ActivationLock string-scope bug"
+    },
+    {
+      "role": "GRC_ADMINISTRATOR",
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/device/:id",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": "Blocked by ActivationLock string-scope bug"
+    },
+    {
+      "role": "GRC_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/:id/suspend",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "GRC_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/:id/reinstate",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "GRC_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/:id/revoke",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "GRC_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/telemetry/events/batch",
+      "httpStatus": 599,
+      "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+      "authzEnforced": false,
+      "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+    },
+    {
+      "role": "GRC_ADMINISTRATOR",
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/policy/current",
+      "httpStatus": 599,
+      "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+      "authzEnforced": false,
+      "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+    },
+    {
+      "role": "GRC_ADMINISTRATOR",
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/policy/status",
+      "httpStatus": 599,
+      "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+      "authzEnforced": false,
+      "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+    },
+    {
+      "role": "GRC_ADMINISTRATOR",
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/policy/manifest",
+      "httpStatus": 599,
+      "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+      "authzEnforced": false,
+      "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+    },
+    {
+      "role": "GRC_ADMINISTRATOR",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/policy/acknowledge",
+      "httpStatus": 599,
+      "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+      "authzEnforced": false,
+      "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+    },
+    {
+      "role": "GRC_ANALYST",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/enroll/initiate",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "GRC_ANALYST",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/enroll/claim",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "GRC_ANALYST",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/enroll/begin",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "GRC_ANALYST",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/enroll/complete",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "GRC_ANALYST",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/token/renew",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "GRC_ANALYST",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/heartbeat",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "GRC_ANALYST",
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/device/",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": "Blocked by ActivationLock string-scope bug"
+    },
+    {
+      "role": "GRC_ANALYST",
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/device/:id",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": "Blocked by ActivationLock string-scope bug"
+    },
+    {
+      "role": "GRC_ANALYST",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/:id/suspend",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "GRC_ANALYST",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/:id/reinstate",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "GRC_ANALYST",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/:id/revoke",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "GRC_ANALYST",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/telemetry/events/batch",
+      "httpStatus": 599,
+      "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+      "authzEnforced": false,
+      "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+    },
+    {
+      "role": "GRC_ANALYST",
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/policy/current",
+      "httpStatus": 599,
+      "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+      "authzEnforced": false,
+      "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+    },
+    {
+      "role": "GRC_ANALYST",
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/policy/status",
+      "httpStatus": 599,
+      "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+      "authzEnforced": false,
+      "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+    },
+    {
+      "role": "GRC_ANALYST",
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/policy/manifest",
+      "httpStatus": 599,
+      "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+      "authzEnforced": false,
+      "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+    },
+    {
+      "role": "GRC_ANALYST",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/policy/acknowledge",
+      "httpStatus": 599,
+      "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+      "authzEnforced": false,
+      "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+    },
+    {
+      "role": "EXECUTIVE_VIEWER",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/enroll/initiate",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "EXECUTIVE_VIEWER",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/enroll/claim",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "EXECUTIVE_VIEWER",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/enroll/begin",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "EXECUTIVE_VIEWER",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/enroll/complete",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "EXECUTIVE_VIEWER",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/token/renew",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "EXECUTIVE_VIEWER",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/heartbeat",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "EXECUTIVE_VIEWER",
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/device/",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": "Blocked by ActivationLock string-scope bug"
+    },
+    {
+      "role": "EXECUTIVE_VIEWER",
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/device/:id",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": "Blocked by ActivationLock string-scope bug"
+    },
+    {
+      "role": "EXECUTIVE_VIEWER",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/:id/suspend",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "EXECUTIVE_VIEWER",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/:id/reinstate",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "EXECUTIVE_VIEWER",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/device/:id/revoke",
+      "httpStatus": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "authzEnforced": false,
+      "note": ""
+    },
+    {
+      "role": "EXECUTIVE_VIEWER",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/telemetry/events/batch",
+      "httpStatus": 599,
+      "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+      "authzEnforced": false,
+      "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+    },
+    {
+      "role": "EXECUTIVE_VIEWER",
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/policy/current",
+      "httpStatus": 599,
+      "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+      "authzEnforced": false,
+      "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+    },
+    {
+      "role": "EXECUTIVE_VIEWER",
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/policy/status",
+      "httpStatus": 599,
+      "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+      "authzEnforced": false,
+      "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+    },
+    {
+      "role": "EXECUTIVE_VIEWER",
+      "method": "GET",
+      "path": "/api/v1/ai-guardian/policy/manifest",
+      "httpStatus": 599,
+      "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+      "authzEnforced": false,
+      "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+    },
+    {
+      "role": "EXECUTIVE_VIEWER",
+      "method": "POST",
+      "path": "/api/v1/ai-guardian/policy/acknowledge",
+      "httpStatus": 599,
+      "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+      "authzEnforced": false,
+      "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+    }
+  ],
+  "section7_2_rbac_summary": {
+    "totalCells": 112,
+    "passedCells": 0,
+    "failedCells": 112,
+    "byFailureReason": {
+      "uninvokedAuthHang": 35,
+      "activationLockBug423": 77,
+      "bfla200or201": 0
+    },
+    "sampleFailures": [
+      {
+        "role": "SUPER_ADMINISTRATOR",
+        "method": "POST",
+        "path": "/api/v1/ai-guardian/device/enroll/initiate",
+        "httpStatus": 423,
+        "code": "CAPABILITY_ACTIVATION_LOCKED",
+        "authzEnforced": false,
+        "note": ""
+      },
+      {
+        "role": "SUPER_ADMINISTRATOR",
+        "method": "POST",
+        "path": "/api/v1/ai-guardian/device/enroll/claim",
+        "httpStatus": 423,
+        "code": "CAPABILITY_ACTIVATION_LOCKED",
+        "authzEnforced": false,
+        "note": ""
+      },
+      {
+        "role": "SUPER_ADMINISTRATOR",
+        "method": "POST",
+        "path": "/api/v1/ai-guardian/device/enroll/begin",
+        "httpStatus": 423,
+        "code": "CAPABILITY_ACTIVATION_LOCKED",
+        "authzEnforced": false,
+        "note": ""
+      },
+      {
+        "role": "SUPER_ADMINISTRATOR",
+        "method": "POST",
+        "path": "/api/v1/ai-guardian/device/enroll/complete",
+        "httpStatus": 423,
+        "code": "CAPABILITY_ACTIVATION_LOCKED",
+        "authzEnforced": false,
+        "note": ""
+      },
+      {
+        "role": "SUPER_ADMINISTRATOR",
+        "method": "POST",
+        "path": "/api/v1/ai-guardian/device/token/renew",
+        "httpStatus": 423,
+        "code": "CAPABILITY_ACTIVATION_LOCKED",
+        "authzEnforced": false,
+        "note": ""
+      },
+      {
+        "role": "SUPER_ADMINISTRATOR",
+        "method": "POST",
+        "path": "/api/v1/ai-guardian/device/heartbeat",
+        "httpStatus": 423,
+        "code": "CAPABILITY_ACTIVATION_LOCKED",
+        "authzEnforced": false,
+        "note": ""
+      },
+      {
+        "role": "SUPER_ADMINISTRATOR",
+        "method": "GET",
+        "path": "/api/v1/ai-guardian/device/",
+        "httpStatus": 423,
+        "code": "CAPABILITY_ACTIVATION_LOCKED",
+        "authzEnforced": false,
+        "note": "Blocked by ActivationLock string-scope bug"
+      },
+      {
+        "role": "SUPER_ADMINISTRATOR",
+        "method": "GET",
+        "path": "/api/v1/ai-guardian/device/:id",
+        "httpStatus": 423,
+        "code": "CAPABILITY_ACTIVATION_LOCKED",
+        "authzEnforced": false,
+        "note": "Blocked by ActivationLock string-scope bug"
+      },
+      {
+        "role": "SUPER_ADMINISTRATOR",
+        "method": "POST",
+        "path": "/api/v1/ai-guardian/device/:id/suspend",
+        "httpStatus": 423,
+        "code": "CAPABILITY_ACTIVATION_LOCKED",
+        "authzEnforced": false,
+        "note": ""
+      },
+      {
+        "role": "SUPER_ADMINISTRATOR",
+        "method": "POST",
+        "path": "/api/v1/ai-guardian/device/:id/reinstate",
+        "httpStatus": 423,
+        "code": "CAPABILITY_ACTIVATION_LOCKED",
+        "authzEnforced": false,
+        "note": ""
+      },
+      {
+        "role": "SUPER_ADMINISTRATOR",
+        "method": "POST",
+        "path": "/api/v1/ai-guardian/device/:id/revoke",
+        "httpStatus": 423,
+        "code": "CAPABILITY_ACTIVATION_LOCKED",
+        "authzEnforced": false,
+        "note": ""
+      },
+      {
+        "role": "SUPER_ADMINISTRATOR",
+        "method": "POST",
+        "path": "/api/v1/ai-guardian/telemetry/events/batch",
+        "httpStatus": 599,
+        "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+        "authzEnforced": false,
+        "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+      },
+      {
+        "role": "SUPER_ADMINISTRATOR",
+        "method": "GET",
+        "path": "/api/v1/ai-guardian/policy/current",
+        "httpStatus": 599,
+        "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+        "authzEnforced": false,
+        "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+      },
+      {
+        "role": "SUPER_ADMINISTRATOR",
+        "method": "GET",
+        "path": "/api/v1/ai-guardian/policy/status",
+        "httpStatus": 599,
+        "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+        "authzEnforced": false,
+        "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+      },
+      {
+        "role": "SUPER_ADMINISTRATOR",
+        "method": "GET",
+        "path": "/api/v1/ai-guardian/policy/manifest",
+        "httpStatus": 599,
+        "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+        "authzEnforced": false,
+        "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+      },
+      {
+        "role": "SUPER_ADMINISTRATOR",
+        "method": "POST",
+        "path": "/api/v1/ai-guardian/policy/acknowledge",
+        "httpStatus": 599,
+        "code": "HANDLER_HUNG_UNINVOKED_AUTH",
+        "authzEnforced": false,
+        "note": "Endpoint hangs indefinitely due to uninvoked authenticateDevice middleware (AIA-FND-007)"
+      },
+      {
+        "role": "CISO",
+        "method": "POST",
+        "path": "/api/v1/ai-guardian/device/enroll/initiate",
+        "httpStatus": 423,
+        "code": "CAPABILITY_ACTIVATION_LOCKED",
+        "authzEnforced": false,
+        "note": ""
+      },
+      {
+        "role": "CISO",
+        "method": "POST",
+        "path": "/api/v1/ai-guardian/device/enroll/claim",
+        "httpStatus": 423,
+        "code": "CAPABILITY_ACTIVATION_LOCKED",
+        "authzEnforced": false,
+        "note": ""
+      },
+      {
+        "role": "CISO",
+        "method": "POST",
+        "path": "/api/v1/ai-guardian/device/enroll/begin",
+        "httpStatus": 423,
+        "code": "CAPABILITY_ACTIVATION_LOCKED",
+        "authzEnforced": false,
+        "note": ""
+      },
+      {
+        "role": "CISO",
+        "method": "POST",
+        "path": "/api/v1/ai-guardian/device/enroll/complete",
+        "httpStatus": 423,
+        "code": "CAPABILITY_ACTIVATION_LOCKED",
+        "authzEnforced": false,
+        "note": ""
+      }
+    ]
+  },
+  "section7_3_tenant_isolation": [
+    {
+      "id": "SEC-TEN-01",
+      "scenario": "Tenant A CISO attempts POST /device/:tenantB_deviceId/revoke",
+      "expected": "404 DEVICE_NOT_FOUND (strict tenant_id SQL filter)",
+      "actual": "HTTP 423 CAPABILITY_ACTIVATION_LOCKED",
+      "status": "FAIL_VULNERABILITY"
+    },
+    {
+      "id": "SEC-TEN-02",
+      "scenario": "Tenant B user attempts claim on Tenant A enrollmentId",
+      "expected": "404 ENROLLMENT_NOT_FOUND",
+      "actual": "HTTP 423 CAPABILITY_ACTIVATION_LOCKED",
+      "status": "FAIL_VULNERABILITY"
+    },
+    {
+      "id": "SEC-TEN-03",
+      "scenario": "PolicyService.getActivePolicy(db, tenant) strict tenant isolation (tested directly because HTTP route hangs)",
+      "expected": "tenantA=pkg-9c2d6045-1a8b-4ed0-8e07-2c9b570e501d, tenantB=pkg-3bc974fa-a79a-42ea-ac1b-bd4598925db0",
+      "actual": "polA=pkg-9c2d6045-1a8b-4ed0-8e07-2c9b570e501d, polB=pkg-3bc974fa-a79a-42ea-ac1b-bd4598925db0",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-TEN-04",
+      "scenario": "PolicyService.approveDraft lacks tenantId scoping parameter at service boundary",
+      "expected": "Service method rejects or requires tenantId parameter matching package tenant",
+      "actual": "approveDraft(db, packageId, approvedBy) succeeded without tenantId check (status=undefined, approvedBy=undefined)",
+      "status": "FAIL_VULNERABILITY"
+    },
+    {
+      "id": "SEC-TEN-05",
+      "scenario": "Shared UUIDv4 event_id across Tenant A vs Tenant B hits global PK(event_id) in aig_telemetry_events!",
+      "expected": "Multi-tenant PK (tenant_id, event_id) accepts both tenants independently",
+      "actual": "tenantA=REJECTED(INVALID_EVENT_TYPE), tenantB=REJECTED(INVALID_EVENT_TYPE: event_type 'DLP_WARN' is not recognized.)",
+      "status": "FAIL_VULNERABILITY"
+    },
+    {
+      "id": "SEC-TEN-06",
+      "scenario": "PostgreSQL RLS enforcement on AI Guardian tables (018-021)",
+      "expected": "Executable non-commented ENABLE ROW LEVEL SECURITY + live non-superuser PG probe",
+      "actual": "018 has commented-out RLS prose only; 019-021 have zero RLS; 018-021 absent from server/db/migrations/; psql unavailable (PRQ-01)",
+      "status": "BLOCKED_BY_ENVIRONMENT"
+    }
+  ],
+  "section7_4_webhooks": [
+    {
+      "id": "SEC-WH-01",
+      "scenario": "Valid HMAC-SHA256 over raw body bytes",
+      "status": "PASS",
+      "result": {
+        "verified": true,
+        "tenantId": "SKANDA-TEST-TENANT-A",
+        "keyId": "wh-key-tenantA",
+        "timestampSeconds": 1796211121,
+        "idempotencyKey": "wh-nonce-aff9566a-c9e9-4284-b631-62b441a0bc55",
+        "isRotatedKeyUsed": false
+      }
+    },
+    {
+      "id": "SEC-WH-02",
+      "scenario": "1-byte raw body whitespace tamper rejected (401)",
+      "status": "THROWN",
+      "httpStatus": 401,
+      "code": "AUTHENTICATION_FAILED",
+      "message": "Webhook authentication failed"
+    },
+    {
+      "id": "SEC-WH-03",
+      "scenario": "Unknown keyId returns generic 401 (no enumeration)",
+      "status": "THROWN",
+      "httpStatus": 401,
+      "code": "AUTHENTICATION_FAILED",
+      "message": "Webhook authentication failed"
+    },
+    {
+      "id": "SEC-WH-04",
+      "scenario": "Replay same idempotencyKey rejected (409 REPLAY_ATTACK_DETECTED)",
+      "status": "THROWN",
+      "httpStatus": 409,
+      "code": "REPLAY_ATTACK_DETECTED",
+      "message": "Replay attack detected: event with key 'wh-nonce-aff9566a-c9e9-4284-b631-62b441a0bc55' has already been processed"
+    },
+    {
+      "id": "SEC-WH-05",
+      "scenario": "Stale timestamp >300s rejected (401)",
+      "status": "THROWN",
+      "httpStatus": 401,
+      "code": "AUTHENTICATION_FAILED",
+      "message": "Webhook authentication failed"
+    },
+    {
+      "id": "SEC-WH-06",
+      "scenario": "Cross-tenant parsedBody.tenantId substitution blocked (403)",
+      "status": "THROWN",
+      "httpStatus": 403,
+      "code": "TENANT_MISMATCH_BLOCKED",
+      "message": "Cross-tenant payload attribution prohibited: credential does not match body tenant identity"
+    },
+    {
+      "id": "SEC-WH-07",
+      "scenario": "Locked EXTERNAL_INTEGRATIONS capability fails closed (423)",
+      "status": "THROWN",
+      "httpStatus": 423,
+      "code": "CAPABILITY_LOCKED",
+      "message": "Capability 'EXTERNAL_INTEGRATIONS' is LOCKED for tenant 'SKANDA-TEST-TENANT-B'. Dual-custody unlock required."
+    },
+    {
+      "id": "SEC-WH-08",
+      "scenario": "Schema unavailable fails closed (503 SERVICE_UNAVAILABLE)",
+      "status": "THROWN",
+      "httpStatus": 503,
+      "code": "SERVICE_UNAVAILABLE",
+      "message": "Webhook ingestion is temporarily unavailable: security credential datastore is offline"
+    }
+  ],
+  "section7_5_skanda_ai_threats": [
+    {
+      "id": "SEC-AI-01",
+      "scenario": "OutboundDataProtection blocks RESTRICTED payload to external model",
+      "expected": "Fail closed with error",
+      "actual": "blocked=true (DATA_CLASSIFICATION_BLOCKED: Outbound transmission blocked: RESTRICTED data classification is strictly prohibited from leaving the platform)",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-AI-02",
+      "scenario": "OutboundDataProtection scrubs secrets/cards + fails closed when auditSink fails",
+      "expected": "Key & card redacted, audit failure throws",
+      "actual": "stillHasKey=false, stillHasCard=false, auditFailClosed=true",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-AI-03",
+      "scenario": "GeminiProviderAdapter Mode P blocks live call without mock (503) + canary check detects tenantId leak",
+      "expected": "modePBlocked=true, canaryBlocked=true",
+      "actual": "modePBlocked=true (MODEL_UNAVAILABLE:503:GeminiProviderAdapter operates in Mode P (Gate SI-D01 Pending Approval). Live external calls are strictly prohibited.), canaryBlocked=true",
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-AI-04",
+      "scenario": "geminiAiChatRoutes (/api/ai/multi-turn-chat) gateway bypass assessment",
+      "expected": "Uses ProviderRouter/OutboundDataProtection before SDK call",
+      "actual": "Unauth=401; Auth (no GEMINI_API_KEY)=HTTP 401 (Unauthorized: Valid cryptographic Bearer token required. Client-supplied tenant headers are disallowed.); usesOutboundDataProtection=false",
+      "status": "FAIL_VULNERABILITY"
+    }
+  ]
+}

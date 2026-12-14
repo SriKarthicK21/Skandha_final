@@ -46,7 +46,7 @@ export const ISOImplementationJourneyModule: React.FC = () => {
     try {
       setIsExporting(true);
       await exportIsoImplementationProgressPDF({
-        tenantName: currentTenant?.name || 'Apex FinTech Solutions Ltd',
+        tenantName: currentTenant?.name || 'Enterprise Organization',
         stages: workflowStages,
         overallProgress: stats.overallProgress
       });

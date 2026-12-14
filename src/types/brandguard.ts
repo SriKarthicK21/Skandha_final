@@ -529,6 +529,8 @@ export type CloudProviderService =
   | 'ZENDESK'
   | 'HEROKU'
   | 'FASTLY'
+  | 'CLOUDFLARE'
+  | 'GCP'
   | 'README_IO'
   | 'SHOPIFY';
 

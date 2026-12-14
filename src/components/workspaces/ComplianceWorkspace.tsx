@@ -21,7 +21,9 @@ import {
   Building,
   ShieldAlert,
   Zap,
-  Network
+  Network,
+  HeartPulse,
+  CreditCard
 } from 'lucide-react';
 
 import { CoreComplianceAutomationWorkspace } from '../compliance/CoreComplianceAutomationWorkspace';
@@ -79,6 +81,10 @@ import { ISO42001SoAGenerator } from '../iso42001/ISO42001SoAGenerator';
 // DPDP & ISO 27701
 import { DPDPActComplianceModule } from '../dpdp/DPDPActComplianceModule';
 import { ISO27701SoAWorkbench } from '../iso27701/ISO27701SoAWorkbench';
+// HIPAA & PCI-DSS
+import { HIPAAComplianceModule } from '../hipaa/HIPAAComplianceModule';
+import { PCIDSSComplianceModule } from '../pci/PCIDSSComplianceModule';
+import { PCI_REQUIREMENTS } from '../../data/pciDssMasterData';
 
 interface ComplianceWorkspaceProps {
   initialTab?: string;
@@ -86,26 +92,76 @@ interface ComplianceWorkspaceProps {
   initialDepartment?: string;
 }
 
+const ISO_MODULE_TO_SUBVIEW: Record<string, string> = {
+  iso27001_dashboard: 'dashboard',
+  iso27001_workbench: 'workbench',
+  iso27001_clauses: 'clauses',
+  iso27001_controls: 'workbench',
+  statement_of_applicability: 'soa',
+  soa: 'soa',
+  soa_matrix: 'soa',
+  implementation_journey: 'journey',
+  discovery_questionnaire: 'survey',
+  department_surveys: 'dept_surveys',
+  compliance_profile: 'profile',
+  implementation_plan: 'project_plan',
+  iso_mas_improvements: 'improvements',
+};
+
+const MAS_MODULE_TO_SUBVIEW: Record<string, string> = {
+  mas_trm: 'flow',
+  mas_compliance_flow: 'flow',
+  mas_flow_dashboard: 'flow',
+  mas_overview: 'flow',
+  mas_dashboard: 'flow',
+  mas_classic_dashboard: 'flow',
+  mas_trm_journey: 'journey',
+  mas_implementation_journey: 'journey',
+  mas_discovery_scoping: 'journey',
+  mas_applicability: 'journey',
+  mas_assessment_workbench: 'workbench',
+  mas_checklist: 'checklist',
+  mas_compliance_checklist: 'checklist',
+  mas_notice644_simulator: 'notice644',
+  mas_notice655_hygiene: 'notice655',
+  mas_incident_notification: 'incident',
+  mas_compliance_workflow: 'workflow',
+  mas_reporting: 'flow',
+  mas_supervisory_dossier: 'flow',
+  feat_genai_sentinel: 'feat',
+  pqc_crypto_migration: 'pqc',
+  compliance_gap_visualization: 'gap_vault',
+};
+
 export const ComplianceWorkspace: React.FC<ComplianceWorkspaceProps> = ({
   initialTab,
   initialFramework,
   initialDepartment
 }) => {
   const { currentTenant, setActiveModule } = useGRC();
-  const [activeTab, setActiveTab] = useState<string>(() => {
-    if (initialTab && ['heatmap', 'compliance_heatmap', 'compliance'].includes(initialTab)) {
-      return 'heatmap';
-    }
-    return initialTab || 'heatmap';
-  });
+  const resolveInitialComplianceTab = (tab?: string): string => {
+    if (!tab || ['heatmap', 'compliance_heatmap', 'compliance'].includes(tab)) return 'heatmap';
+    if (['frameworks', 'iso27001', 'mas_trm', 'iso42001', 'dpdp', 'hipaa', 'pci_dss', 'gap_assessment', 'crosswalk', 'regulatory_news'].includes(tab)) return tab;
+    if (tab.startsWith('hipaa_')) return 'hipaa';
+    if (tab.startsWith('pci_dss') || tab === 'pci-dss') return 'pci_dss';
+    if (tab.startsWith('iso27001') || tab in ISO_MODULE_TO_SUBVIEW) return 'iso27001';
+    if (tab.startsWith('mas_') || tab in MAS_MODULE_TO_SUBVIEW) return 'mas_trm';
+    if (tab.startsWith('iso42001')) return 'iso42001';
+    if (tab.startsWith('dpdp') || tab.startsWith('iso27701')) return 'dpdp';
+    if (tab === 'regulatory_sources' || tab === 'global_regulatory_news') return 'regulatory_news';
+    if (tab === 'cross_framework_crosswalk' || tab === 'cross_regulatory_crosswalk') return 'crosswalk';
+    if (tab === 'framework_factory' || tab === 'framework_marketplace' || tab === 'framework_command_center') return 'frameworks';
+    return tab;
+  };
+  const [activeTab, setActiveTab] = useState<string>(() => resolveInitialComplianceTab(initialTab));
   const [activeFramework, setActiveFramework] = useState<string>(initialFramework || 'iso27001');
   const [selectedFramework, setSelectedFramework] = useState<string>(initialFramework || 'all');
   const [selectedDepartment, setSelectedDepartment] = useState<string>(initialDepartment || 'ALL');
 
   // Sub-tabs for ISO 27001
-  const [isoSubView, setIsoSubView] = useState<string>('workbench');
+  const [isoSubView, setIsoSubView] = useState<string>(() => (initialTab && ISO_MODULE_TO_SUBVIEW[initialTab]) || 'workbench');
   // Sub-tabs for MAS TRM
-  const [masSubView, setMasSubView] = useState<string>('flow');
+  const [masSubView, setMasSubView] = useState<string>(() => (initialTab && MAS_MODULE_TO_SUBVIEW[initialTab]) || 'flow');
   // Heatmap Engine Mode (D3 Interactive Matrix vs Multi-Framework Tri-Matrix)
   const [heatmapEngineMode, setHeatmapEngineMode] = useState<'d3' | 'multi_framework'>('d3');
   // Controls Filter Mode (All Controls vs High Risk vs Requires Urgent Remediation)
@@ -113,22 +169,11 @@ export const ComplianceWorkspace: React.FC<ComplianceWorkspaceProps> = ({
 
   useEffect(() => {
     if (initialTab) {
-      if (['heatmap', 'compliance_heatmap', 'compliance'].includes(initialTab)) {
-        setActiveTab('heatmap');
-      } else if (['frameworks', 'iso27001', 'mas_trm', 'iso42001', 'dpdp', 'gap_assessment', 'crosswalk', 'regulatory_news'].includes(initialTab)) {
-        setActiveTab(initialTab);
-      } else if (initialTab.startsWith('iso27001_') || ['statement_of_applicability', 'implementation_journey', 'discovery_questionnaire'].includes(initialTab)) {
-        setActiveTab('iso27001');
-        setIsoSubView(initialTab);
-      } else if (initialTab.startsWith('mas_') || ['feat_genai_sentinel', 'pqc_crypto_migration', 'compliance_gap_visualization'].includes(initialTab)) {
-        setActiveTab('mas_trm');
-        setMasSubView(initialTab);
-      } else if (initialTab.startsWith('iso42001_')) {
-        setActiveTab('iso42001');
-      } else if (initialTab.startsWith('dpdp_') || initialTab === 'iso27701_soa') {
-        setActiveTab('dpdp');
-      } else {
-        setActiveTab(initialTab);
+      setActiveTab(resolveInitialComplianceTab(initialTab));
+      if (initialTab.startsWith('iso27001') || initialTab in ISO_MODULE_TO_SUBVIEW) {
+        setIsoSubView(ISO_MODULE_TO_SUBVIEW[initialTab] || 'workbench');
+      } else if (initialTab.startsWith('mas_') || initialTab in MAS_MODULE_TO_SUBVIEW) {
+        setMasSubView(MAS_MODULE_TO_SUBVIEW[initialTab] || 'flow');
       }
     }
   }, [initialTab]);
@@ -155,6 +200,8 @@ export const ComplianceWorkspace: React.FC<ComplianceWorkspaceProps> = ({
     { id: 'mas_trm', label: 'MAS TRM 2021', icon: AlertOctagon, badge: '86 Reqs' },
     { id: 'iso42001', label: 'ISO 42001 AI', icon: Sparkles, badge: '38 Controls' },
     { id: 'dpdp', label: 'DPDP & ISO 27701', icon: Scale, badge: 'India / PIMS' },
+    { id: 'hipaa', label: 'HIPAA Rules', icon: HeartPulse, badge: '54 Specs' },
+    { id: 'pci_dss', label: 'PCI-DSS v4.0', icon: CreditCard, badge: `${PCI_REQUIREMENTS.length} Reqs` },
     { id: 'gap_assessment', label: 'Gap Assessment', icon: SlidersHorizontal },
     { id: 'crosswalk', label: 'Harmonization & Crosswalk', icon: ArrowRightLeft, badge: '82% Reuse' },
     { id: 'regulatory_news', label: 'Regulatory Sources', icon: Bell }
@@ -471,6 +518,20 @@ export const ComplianceWorkspace: React.FC<ComplianceWorkspaceProps> = ({
         return (
           <div className="space-y-4">
             <DPDPActComplianceModule />
+          </div>
+        );
+
+      case 'hipaa':
+        return (
+          <div className="space-y-4">
+            <HIPAAComplianceModule />
+          </div>
+        );
+
+      case 'pci_dss':
+        return (
+          <div className="space-y-4">
+            <PCIDSSComplianceModule />
           </div>
         );
 

@@ -140,9 +140,9 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
     title: 'ISO/IEC 27001:2022 Statement of Applicability v2.0'
   });
   const [ndaFormData, setNdaFormData] = useState({
-    fullName: currentUser?.name || 'Marcus Vance',
-    workEmail: currentUser?.email || 'security@apexfintech.com',
-    companyName: currentTenant?.name || 'Apex FinTech Solutions Ltd',
+    fullName: currentUser?.name || 'Authorized Representative',
+    workEmail: currentUser?.email || '',
+    companyName: currentTenant?.name || 'Enterprise Organization',
     electronicSignature: ''
   });
   const [isSubmittingNda, setIsSubmittingNda] = useState(false);
@@ -454,7 +454,7 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
             </div>
             <p className="text-sm text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed">
               Transparent, evidence-backed security posture, compliance attestations, cryptographic controls, and privacy governance for{' '}
-              <span className="font-semibold text-slate-800 dark:text-slate-200">{currentTenant?.name || 'Apex FinTech Solutions Ltd'}</span>.
+              <span className="font-semibold text-slate-800 dark:text-slate-200">{currentTenant?.name || 'Enterprise Organization'}</span>.
               Differentiating verified platform operational controls from individual customer ISMS implementations with cryptographic non-repudiation.
             </p>
           </div>
@@ -893,7 +893,7 @@ export const CustomerTrustCenterWorkspace: React.FC<CustomerTrustCenterWorkspace
                 Compliance Certifications & Attestation Register
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Official external audits, independent CPA attestations, and statutory certifications for Apex FinTech Solutions Ltd.
+                Official external audits, independent CPA attestations, and statutory certifications for {currentTenant?.name || 'the organization'}.
               </p>
             </div>
             <button

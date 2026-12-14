@@ -1,0 +1,79 @@
+diff --git a/server/trustCenterRoutes.ts b/server/trustCenterRoutes.ts
+index a9f3484..7532a73 100644
+--- a/server/trustCenterRoutes.ts
++++ b/server/trustCenterRoutes.ts
+@@ -22,8 +22,36 @@ import { getQuestionnaireIntelligenceService } from './services/QuestionnaireInt
+ 
+ export const trustCenterRouter = Router();
+ 
+-// HMAC secret for NDA tokens (validates token authenticity on server)
+-const NDA_HMAC_SECRET = process.env.TRUST_CENTER_NDA_SECRET || process.env.JWT_SECRET || 'skanda-trust-center-nda-auth-key-2026';
++// L9C Workstream B (PROPOSED for trust-center owner approval): NDA seal key.
++// - An explicitly configured TRUST_CENTER_NDA_SECRET (>= 32 chars) is required; it is never the JWT key and there is
++//   no committed fallback. Only an explicitly named test mode (SKANDA_ENV=test) may use an ephemeral per-process key.
++// - Resolved lazily at signing/verification time, so a missing key refuses NDA issuance without stopping the server.
++// - The key identifier (kid) travels in the token; the seal is verified on use in constant time.
++// NOTE: the seal is a server-held integrity seal over the authorization fields. It does not prove who signed the NDA.
++const NDA_MIN_KEY_LENGTH = 32;
++let ephemeralTestNdaKey: string | null = null;
++function ndaEnvIsTest(): boolean {
++  return String(process.env.SKANDA_ENV || '').trim().toLowerCase() === 'test' && process.env.NODE_ENV !== 'production';
++}
++function resolveNdaKey(): { key: string; kid: string } {
++  const configured = process.env.TRUST_CENTER_NDA_SECRET;
++  let key: string | null = null;
++  if (configured && configured.length >= NDA_MIN_KEY_LENGTH) key = configured;
++  else if (!configured && ndaEnvIsTest()) key = ephemeralTestNdaKey ||= crypto.randomBytes(48).toString('hex');
++  if (!key) {
++    throw new Error(`NDA signing key is not configured: set TRUST_CENTER_NDA_SECRET (at least ${NDA_MIN_KEY_LENGTH} characters, separate from JWT_SECRET).`);
++  }
++  if (process.env.JWT_SECRET && key === process.env.JWT_SECRET) {
++    throw new Error('NDA signing key must be separate from the JWT signing key.');
++  }
++  const kid = 'K' + crypto.createHash('sha256').update('skanda-nda-kid:' + key).digest('hex').substring(0, 8);
++  return { key, kid };
++}
++function ndaSeal(key: string, f: { tenantId: string; documentId: string; email: string; expiresAt: string }): string {
++  // Canonical, unambiguous encoding (JSON array): no delimiter collisions between fields.
++  const canonical = JSON.stringify(['skanda-nda-seal-v1', f.tenantId, f.documentId, f.email.toLowerCase(), f.expiresAt]);
++  return crypto.createHmac('sha256', key).update(canonical).digest('hex');
++}
+ 
+ // Document Register mapping canonical document IDs to physical filesystem paths
+ export interface TrustDocumentDescriptor {
+@@ -165,10 +193,21 @@ export function generateNdaToken(params: {
+   email: string;
+   expiresAt: string;
+ }): string {
+-  const payload = `${params.tenantId}:${params.documentId}:${params.email.toLowerCase()}:${params.expiresAt}`;
+-  const hmac = crypto.createHmac('sha256', NDA_HMAC_SECRET).update(payload).digest('hex').substring(0, 32);
++  const { key, kid } = resolveNdaKey(); // throws when no key is configured: issuance refused, never a fallback
+   const keyPart = crypto.randomBytes(6).toString('hex');
+-  return `SKANDA-NDA-${keyPart}-${hmac}`;
++  return `SKANDA-NDA-${kid}-${keyPart}-${ndaSeal(key, params)}`;
++}
++
++/** Recomputes and compares (constant time) the seal of a registered NDA token against its record fields. */
++function ndaSealMatches(token: string, record: { tenantId: string; documentId: string; requesterEmail: string; expiresAt: string }): boolean {
++  const m = /^SKANDA-NDA-(K[0-9a-f]{8})-[0-9a-f]{12}-([0-9a-f]{64})$/.exec(token);
++  if (!m) return false;
++  let current: { key: string; kid: string };
++  try { current = resolveNdaKey(); } catch { return false; }
++  if (m[1] !== current.kid) return false; // unknown / retired key identifier
++  const expected = Buffer.from(ndaSeal(current.key, { tenantId: record.tenantId, documentId: record.documentId, email: record.requesterEmail, expiresAt: record.expiresAt }), 'hex');
++  const given = Buffer.from(m[2], 'hex');
++  return given.length === expected.length && crypto.timingSafeEqual(given, expected);
+ }
+ 
+ // Helper to verify NDA Token
+@@ -186,6 +225,10 @@ export function verifyNdaToken(token: string, documentId: string, tenantId?: str
+   if (!record) {
+     return { valid: false, error: 'NDA token not recognized or expired from active registry' };
+   }
++  // L9C (PROPOSED): the seal is verified on every use, not only registry membership.
++  if (!ndaSealMatches(token, record)) {
++    return { valid: false, record, error: 'NDA token seal does not verify against its authorization record' };
++  }
+ 
+   if (record.status === 'REVOKED') {
+     return { valid: false, record, error: 'NDA token has been revoked by Compliance Officer' };

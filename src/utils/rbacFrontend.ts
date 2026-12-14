@@ -416,11 +416,17 @@ export function canAccessModuleFE(
  * Falls back to the role-based map if no server-issued permission list is available.
  */
 export function getEffectivePermissions(role: string, serverPermissions?: string[]): PermissionKey[] {
-  if (serverPermissions && serverPermissions.length > 0) {
-    return serverPermissions as PermissionKey[];
-  }
   const normalizedRole = role.toUpperCase().replace(/ /g, '_');
-  return ROLE_PERMISSIONS_FE[normalizedRole] ?? ROLE_PERMISSIONS_FE['EXECUTIVE_VIEWER'];
+  const roleDefaults = ROLE_PERMISSIONS_FE[normalizedRole] ?? ROLE_PERMISSIONS_FE['EXECUTIVE_VIEWER'];
+  if (serverPermissions && serverPermissions.length > 0) {
+    // Only treat serverPermissions as authoritative when they use the canonical dot vocabulary
+    // (ignoring legacy colon-delimited persona descriptors like "risk:all").
+    const canonicalPerms = serverPermissions.filter((p) => p.includes('.')) as PermissionKey[];
+    if (canonicalPerms.length > 0) {
+      return Array.from(new Set([...canonicalPerms, ...roleDefaults]));
+    }
+  }
+  return roleDefaults;
 }
 
 /**

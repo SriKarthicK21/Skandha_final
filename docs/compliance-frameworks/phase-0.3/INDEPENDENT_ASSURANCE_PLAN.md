@@ -1,0 +1,8 @@
+# PHASE 0.3 — INDEPENDENT ASSURANCE PLAN
+
+1. **Authoritative Baseline Revalidation (§1):** Recalculate git `HEAD`, working tree status, staged SHA-256, `data/skanda.sqlite` SHA-256, `scratch/cf-phase-0-2-integration/` fingerprint (`16A5440D...`), runtime versions, lockfile hash, and all 5 patch hashes without modifying repository or DB state.
+2. **Decision Closure Modeling (§2):** Consolidate `AIG-DEC-007` and `CF-DEC-01..14` with owner classification (`A..F`), blockers, and evidence prerequisites.
+3. **16-Scenario RBAC Independent Verification (§3):** Execute standalone security harness testing `HEAD` fallback vs `unit-06` patch alongside `authMiddleware.ts`, `rbacMiddleware.ts`, and `authorizationService.ts` across expired JWTs, cross-tenant IDOR, role inheritance, privilege escalation, background jobs, and prototype keys.
+4. **Unit-by-Unit Independent Code & Cross-Surface Audit (§4):** Inspect actual source for `UNIT-01..07`, verifying client/landing/onboarding/pricing alignment (`Landing`, `Support_Matrix`, `EntitlementPort`, `FrameworkFactoryWorkspace.tsx`).
+5. **Runtime, Database, Regulated Data, Licensing & AI Assurance (§5–§9):** Document supported external Node `22.23.5` vs PATH `26.13.0`, Vitest sandbox `EPERM` isolation, `SqliteManager` missing migration checksums + `017`/`018` collisions, full upload/OCR/RAG bypass inventory, and AI Gateway `OutboundDataProtection.ts` interoperability.
+6. **Quality Gates & Independent Reviewer Package (§10–§12):** Re-run full suite under `Node v22.23.5`, verify `146` TS baseline (`delta 0`) and `vite build` (`exit 0`), and publish self-contained reproduction steps + SHA-256 manifest.

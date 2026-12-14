@@ -1,0 +1,796 @@
+diff --git a/.ws2-scan.mjs b/.ws2-scan.mjs
+new file mode 100644
+index 0000000..ea89c73
+--- /dev/null
++++ b/.ws2-scan.mjs
+@@ -0,0 +1,76 @@
++// Gate 3b-2 WS-2 scanner: router -> auth? tenant source? literal fallback?
++import fs from 'node:fs';
++import path from 'node:path';
++
++const serverSrc = fs.readFileSync('server.ts', 'utf8');
++const serverLines = serverSrc.split(/\r?\n/);
++
++// 1. Collect router imports: import { xRouter } from './server/…'
++const imports = new Map();
++for (const line of serverLines) {
++  const m = /import\s*\{([^}]+)\}\s*from\s*'(\.\/server\/[^']+)'/.exec(line);
++  if (!m) continue;
++  for (const raw of m[1].split(',')) {
++    const name = raw.trim().split(/\s+as\s+/).pop().trim();
++    if (!name) continue;
++    imports.set(name, m[2].replace('./server/', 'server/'));
++  }
++}
++
++// 2. Collect mounts
++const mounts = [];
++serverLines.forEach((line, i) => {
++  const m = /^app\.use\('([^']+)',\s*([A-Za-z0-9_]+)\)/.exec(line.trim());
++  if (m) mounts.push({ mount: m[1], name: m[2], line: i + 1 });
++});
++
++function resolveFile(name) {
++  const rel = imports.get(name);
++  if (!rel) return null;
++  for (const cand of [rel + '.ts', rel + '/index.ts']) {
++    if (fs.existsSync(cand)) return cand;
++  }
++  return rel;
++}
++
++const rows = [];
++for (const m of mounts) {
++  const file = resolveFile(m.name);
++  if (!file || !fs.existsSync(file)) {
++    rows.push({ ...m, file: file || '(not found)', auth: 'n/a', body: 0, query: 0, header: 0, literal: 0, token: 0 });
++    continue;
++  }
++  const src = fs.readFileSync(file, 'utf8');
++  rows.push({
++    ...m,
++    file,
++    routerAuth: /Router\.use\(\s*authenticateTenant|Router\.use\(\s*\.\.\.authenticate/.test(src),
++    authUses: (src.match(/authenticateTenant|authenticateAiTenant/g) || []).length,
++    body: (src.match(/req\.body[?.]*\.tenantId|req\.body\[.tenantId.\]/g) || []).length,
++    query: (src.match(/req\.query[?.]*\.tenantId|req\.query\[.tenantId.\]/g) || []).length,
++    header: (src.match(/x-tenant-id/g) || []).length,
++    tokenCtx: (src.match(/tenantContext\?\.tenantId|tenantContext\.tenantId/g) || []).length,
++    literal: (src.match(/'tenant-acme'|'tenant_skanda'|'tenant_new_reg'|'tenant-default'|'SKANDA-DEMO-ENTERPRISE'|'default'/g) || []).length,
++  });
++}
++
++console.log('name | file | mount(line) | routerLevelAuth | authUses | tokenCtx | bodyTenant | queryTenant | headerTenant | literals');
++for (const r of rows) {
++  console.log(
++    [
++      r.name,
++      r.file,
++      `${r.mount}(${r.line})`,
++      r.routerAuth ? 'YES' : 'no',
++      r.authUses ?? 'n/a',
++      r.tokenCtx ?? 0,
++      r.body ?? 0,
++      r.query ?? 0,
++      r.header ?? 0,
++      r.literal ?? 0,
++    ].join(' | ')
++  );
++}
++console.log('\nTOTAL ROUTERS: ' + rows.length);
++console.log('ROUTERS WITH NO AUTH AT ALL: ' + rows.filter((r) => (r.authUses ?? 0) === 0).length);
++console.log('ROUTERS WITH A LITERAL FALLBACK: ' + rows.filter((r) => (r.literal ?? 0) > 0).length);
+diff --git a/.ws2-scan2.mjs b/.ws2-scan2.mjs
+new file mode 100644
+index 0000000..34b4549
+--- /dev/null
++++ b/.ws2-scan2.mjs
+@@ -0,0 +1,97 @@
++import fs from 'node:fs';
++import path from 'node:path';
++
++const serverLines = fs.readFileSync('server.ts', 'utf8').split(/\r?\n/);
++
++const imports = new Map();
++for (const line of serverLines) {
++  const m = /import\s*\{([^}]+)\}\s*from\s*'(\.\/server\/[^']+)'/.exec(line);
++  if (!m) continue;
++  for (const raw of m[1].split(',')) {
++    const name = raw.trim().split(/\s+as\s+/).pop().trim();
++    if (name) imports.set(name, m[2].replace('./server/', 'server/'));
++  }
++}
++
++const mounts = [];
++serverLines.forEach((line, i) => {
++  const m = /^app\.use\('([^']+)',\s*([A-Za-z0-9_]+)\)/.exec(line.trim());
++  if (m) mounts.push({ mount: m[1], name: m[2], line: i + 1 });
++});
++
++function resolveFile(name) {
++  const rel = imports.get(name);
++  if (!rel) return null;
++  const base = rel.replace(/\.js$/, '');
++  for (const cand of [rel, base + '.ts', base + '.js', rel + '.ts']) {
++    if (fs.existsSync(cand) && fs.statSync(cand).isFile()) return cand;
++  }
++  return null;
++}
++
++// client call sites: count fetch/EventSource URLs containing the mount path
++const srcFiles = [];
++(function walk(dir) {
++  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
++    const p = path.join(dir, e.name);
++    if (e.isDirectory()) walk(p);
++    else if (/\.(ts|tsx)$/.test(e.name)) srcFiles.push(p);
++  }
++})('src');
++
++const srcSources = srcFiles.map((f) => ({ file: f, src: fs.readFileSync(f, 'utf8') }));
++
++const seen = new Set();
++const rows = [];
++for (const m of mounts) {
++  const file = resolveFile(m.name);
++  const key = file || m.name;
++  if (file && seen.has(file)) continue;
++  if (file) seen.add(file);
++  if (!file) {
++    rows.push({ name: m.name, file: '(not found)', mounts: m.mount, line: m.line, size: 0, authRefs: 0, routerUse: false, body: 0, query: 0, header: 0, token: 0, literals: [], clients: 0, clientFiles: [] });
++    continue;
++  }
++  const src = fs.readFileSync(file, 'utf8');
++  const lines = src.split(/\r?\n/).length;
++  const literals = [...new Set((src.match(/'tenant-acme'|'tenant_skanda'|'tenant_new_reg'|'tenant-default'|'SKANDA-DEMO-ENTERPRISE'|"tenant-acme"|"tenant_skanda"|"tenant_new_reg"|"tenant-default"/g) || []))];
++  // client call sites: URLs beginning with the mount path
++  const mountBase = m.mount.replace(/\/$/, '');
++  let clients = 0;
++  const clientFiles = [];
++  for (const s of srcSources) {
++    const re = new RegExp('[`\'"]' + mountBase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[`\'"/]', 'g');
++    const hits = (s.src.match(re) || []).length;
++    if (hits > 0) {
++      clients += hits;
++      clientFiles.push(`${s.file}(${hits})`);
++    }
++  }
++  rows.push({
++    name: m.name,
++    file,
++    mounts: m.mount,
++    line: m.line,
++    size: lines,
++    authRefs: (src.match(/authenticateTenant|authenticateAiTenant|authenticateScimToken|requirePermission/g) || []).length,
++    routerUse: /\.use\(\s*(\.\.\.)?authenticate/.test(src),
++    body: (src.match(/req\.body[?.]*\.tenantId|req\.body\[['"]tenantId['"]\]/g) || []).length,
++    query: (src.match(/req\.query[?.]*\.tenantId|req\.query\[['"]tenantId['"]\]/g) || []).length,
++    header: (src.match(/x-tenant-id/gi) || []).length,
++    token: (src.match(/tenantContext[?.]*\.tenantId/g) || []).length,
++    literals,
++    clients,
++    clientFiles: clientFiles.slice(0, 3),
++  });
++}
++
++for (const r of rows) {
++  console.log(
++    `${r.name} :: ${r.file} :: ${r.mounts}@${r.line} :: lines=${r.size} :: authRefs=${r.authRefs}${r.routerUse ? ' (router.use)' : ''} :: token=${r.token} body=${r.body} query=${r.query} header=${r.header} :: literals=${r.literals.join(',') || '-'} :: clients=${r.clients} ${r.clientFiles.join(' ')}`
++  );
++}
++console.log('\nROUTER FILES: ' + rows.length);
++console.log('NO AUTH REFERENCE AT ALL: ' + rows.filter((r) => r.authRefs === 0).length);
++console.log('WITH BODY/QUERY/HEADER TENANT READ: ' + rows.filter((r) => r.body + r.query + r.header > 0).length);
++console.log('WITH LITERAL TENANT FALLBACK: ' + rows.filter((r) => r.literals.length > 0).length);
++console.log('JS FILES: ' + rows.filter((r) => r.file.endsWith('.js')).length);
+diff --git a/package.json b/package.json
+index fe34250..efbb5bf 100644
+--- a/package.json
++++ b/package.json
+@@ -19,7 +19,7 @@
+     "lint": "node --max-old-space-size=4096 ./node_modules/typescript/bin/tsc --noEmit",
+     "test": "tsx tests/brandguard-regression.test.ts && tsx tests/map-visualization.test.ts && tsx tests/cross-framework-compliance-engine.test.ts && tsx tests/rbac-authorization.test.ts && tsx tests/multilingual-localization-engine.test.ts && tsx tests/implementation-orchestration-engine.test.ts && tsx tests/risk-intelligence-reconciliation.test.ts && tsx tests/iso42001-compliance-revalidation.test.ts && tsx tests/governance-foundation.test.ts && npm run test:ztna && npm run test:ui && npm run test:ai-guardian",
+     "test:ztna": "tsx tests/ztna-policy-engine.test.ts && tsx tests/ztna-cae-pipeline.test.ts && tsx tests/ztna-security-verification.test.ts && tsx tests/ztna-storage-policy.test.ts && tsx tests/platform-audit-ledger.test.ts",
+-    "test:ai-guardian": "tsx tests/ai-guardian/iso42001-title-consistency.test.ts && tsx tests/ai-guardian/no-fabricated-enforcement.test.ts && tsx tests/ai-guardian/no-ai-content-in-logs.test.ts && tsx tests/ai-guardian/isolation-ai-paths.test.ts && tsx tests/ai-guardian/tenant-db-guard.test.ts && tsx tests/ai-guardian/tenant-stream-isolation.test.ts",
++    "test:ai-guardian": "tsx tests/ai-guardian/iso42001-title-consistency.test.ts && tsx tests/ai-guardian/no-fabricated-enforcement.test.ts && tsx tests/ai-guardian/no-ai-content-in-logs.test.ts && tsx tests/ai-guardian/isolation-ai-paths.test.ts && tsx tests/ai-guardian/tenant-db-guard.test.ts && tsx tests/ai-guardian/tenant-stream-isolation.test.ts && tsx tests/ai-guardian/ai-context-and-docx-tenant.test.ts && tsx tests/ai-guardian/persistence-tenant-isolation.test.ts",
+     "electron:icons": "node electron/make-icons.cjs",
+     "electron:build-main": "node electron/build-electron.mjs",
+     "electron:build": "npm run build && npm run electron:build-main",
+diff --git a/server.ts b/server.ts
+index 7ab8a0e..6d4b474 100644
+--- a/server.ts
++++ b/server.ts
+@@ -79,6 +79,8 @@ import {
+   getTenantStreamStats,
+ } from './server/lib/tenantSseHub.js';
+ import { isSafeTenantId } from './server/lib/requestIdentity.js';
++import { enterpriseAuditService } from './server/services/EnterpriseAuditService.js';
++import { findForbiddenPersistenceKey } from './server/lib/persistenceKeyGuard.js';
+ import { authRouter } from './server/authRoutes.js';
+ import { trustCenterRouter } from './server/trustCenterRoutes.js';
+ import { crossFrameworkRouter } from './server/crossFrameworkComplianceRoutes.js';
+@@ -641,7 +643,11 @@ async function ensureDataDir() {
+   }
+ }
+ 
+-app.get('/api/persistence/status', (req, res) => {
++// Gate 3b-2 (WS-5, F-01): every /api/persistence/* route requires a verified token.
++// The blob itself is one global file; its format is deliberately NOT changed here.
++// AI Guardian keys may never be written through this API.
++
++app.get('/api/persistence/status', authenticateTenant, (req, res) => {
+   const exists = fs.existsSync(GRC_DB_PATH);
+   let sizeBytes = 0;
+   let lastModified = null;
+@@ -662,14 +668,46 @@ app.get('/api/persistence/status', (req, res) => {
+   });
+ });
+ 
+-app.post('/api/persistence/save', async (req, res) => {
++app.post('/api/persistence/save', authenticateTenant, async (req, res) => {
+   try {
+     await ensureDataDir();
+-    const { state, tenantId = 'tenant-acme', timestamp = new Date().toISOString() } = req.body;
++
++    // Gate 3b-2 (WS-5): the tenant is the token tenant. A body tenantId is ignored
++    // (no longer defaults to 'tenant-acme'), and AI Guardian keys are refused here
++    // because they belong to the tenant-scoped stores, not this global blob.
++    const tenantId = req.tenantContext?.tenantId;
++    if (!isSafeTenantId(tenantId)) {
++      return res.status(401).json({ success: false, error: 'A verified tenant is required.', code: 'AUTH_TOKEN_MISSING' });
++    }
++
++    const { state, timestamp = new Date().toISOString() } = req.body;
+     if (!state) {
+       return res.status(400).json({ error: 'Payload state is required' });
+     }
+ 
++    const forbiddenKey = findForbiddenPersistenceKey(state);
++    if (forbiddenKey) {
++      try {
++        enterpriseAuditService.recordAuditLog({
++          tenantId,
++          actor: req.tenantContext?.email || req.tenantContext?.userId || 'unknown',
++          actorRole: req.tenantContext?.role || 'UNKNOWN',
++          action: 'PERSISTENCE_FORBIDDEN_KEY_WRITE_BLOCKED',
++          entity: 'PersistenceBlob',
++          entityId: '/api/persistence/save',
++          reason: `State carried a reserved AI Guardian key ('${forbiddenKey.slice(0, 24)}'); write refused.`,
++          actorIp: (req.ip as string) || 'unknown'
++        } as any);
++      } catch {
++        // Audit failure must not allow the write.
++      }
++      return res.status(403).json({
++        success: false,
++        error: 'Forbidden: AI Guardian keys cannot be stored in the persistence blob.',
++        code: 'PERSISTENCE_RESERVED_KEY_BLOCKED'
++      });
++    }
++
+     const payload = {
+       tenantId,
+       lastSyncedAt: timestamp,
+@@ -694,13 +732,25 @@ app.post('/api/persistence/save', async (req, res) => {
+   }
+ });
+ 
+-app.get('/api/persistence/load', async (req, res) => {
++app.get('/api/persistence/load', authenticateTenant, async (req, res) => {
+   try {
++    const tenantId = req.tenantContext?.tenantId;
++    if (!isSafeTenantId(tenantId)) {
++      return res.status(401).json({ success: false, error: 'A verified tenant is required.', code: 'AUTH_TOKEN_MISSING' });
++    }
++
+     if (!fs.existsSync(GRC_DB_PATH)) {
+       return res.json({ found: false, state: null });
+     }
+     const raw = await fsPromises.readFile(GRC_DB_PATH, 'utf-8');
+     const parsed = JSON.parse(raw);
++
++    // Gate 3b-2 (WS-5): the blob is one file for one tenant. A caller from another
++    // tenant gets an empty result — never someone else's business records.
++    if (parsed?.tenantId && parsed.tenantId !== tenantId) {
++      return res.json({ found: false, state: null, tenantScoped: true });
++    }
++
+     return res.json({
+       found: true,
+       lastSyncedAt: parsed.lastSyncedAt,
+diff --git a/server/lib/persistenceKeyGuard.ts b/server/lib/persistenceKeyGuard.ts
+new file mode 100644
+index 0000000..7ffcea2
+--- /dev/null
++++ b/server/lib/persistenceKeyGuard.ts
+@@ -0,0 +1,35 @@
++// ============================================================================
++// Gate 3b-2 (WS-5, F-01) — reserved-key guard for /api/persistence/*
++// ----------------------------------------------------------------------------
++// The persistence API is a single global JSON blob written for one tenant at a
++// time. AI Guardian data does not belong in it: it belongs in the tenant-scoped
++// stores (and, later, the aig_ tables with RLS). Any key beginning aig_,
++// ai_guardian or ai-guardian is refused, at any depth, before anything is written.
++//
++// Keys only — values are never inspected, logged or returned.
++// ============================================================================
++
++export const PERSISTENCE_FORBIDDEN_KEY_PREFIXES = ['aig_', 'ai_guardian', 'ai-guardian'] as const;
++
++/** Depth limit: a pathological payload cannot make this walk the whole heap. */
++const MAX_DEPTH = 6;
++
++/**
++ * Returns the first reserved key found in `value` (depth-first, object keys only),
++ * or null when the payload is acceptable. Arrays are traversed but never indexed as
++ * keys.
++ */
++export function findForbiddenPersistenceKey(value: unknown, depth = 0): string | null {
++  if (!value || typeof value !== 'object' || depth > MAX_DEPTH) return null;
++
++  for (const key of Object.keys(value as Record<string, unknown>)) {
++    const lower = key.toLowerCase();
++    if (PERSISTENCE_FORBIDDEN_KEY_PREFIXES.some((prefix) => lower.startsWith(prefix))) {
++      return key;
++    }
++    const nested = findForbiddenPersistenceKey((value as Record<string, unknown>)[key], depth + 1);
++    if (nested) return nested;
++  }
++
++  return null;
++}
+diff --git a/server/lib/tenantGuard.ts b/server/lib/tenantGuard.ts
+index e466fdb..3bda716 100644
+--- a/server/lib/tenantGuard.ts
++++ b/server/lib/tenantGuard.ts
+@@ -16,9 +16,11 @@
+ // Deliberately no dialect abstraction: repositories own their SQL; these helpers
+ // only make forgetting the tenant impossible.
+ // ============================================================================
++import type { Request, Response, NextFunction } from 'express';
+ import type { PoolClient } from 'pg';
+ 
+ import { isSafeTenantId } from './requestIdentity.js';
++import { enterpriseAuditService } from '../services/EnterpriseAuditService.js';
+ 
+ export type TenantGuardCode =
+   | 'TENANT_REQUIRED'
+@@ -95,6 +97,74 @@ export function tenantScopedQuery(
+   return { sql: `${sql}${clause}`, params: [tenant, ...params] };
+ }
+ 
++/**
++ * Gate 3b-2 (WS-4): the ONE tenant-mismatch guard. Refuses a request whose body,
++ * query or header carries a tenant that contradicts the verified token, and writes
++ * an audit event. The token tenant always wins; a contradiction is an explicit 403,
++ * never a silent downgrade.
++ *
++ * Configured as a factory so each surface keeps its own audit action name and the
++ * set of sources it can actually receive (the AI routes only accept a body field;
++ * headers and query strings are already refused by authenticateTenant).
++ */
++export function rejectTenantMismatch(options: {
++  action?: string;
++  sources?: Array<'body' | 'query' | 'header'>;
++} = {}) {
++  const { action = 'TENANT_MISMATCH_BLOCKED', sources = ['body', 'query', 'header'] } = options;
++
++  return function tenantMismatchGuard(req: Request, res: Response, next: NextFunction): void {
++    const ctx = req.tenantContext;
++    if (!ctx || !ctx.tenantId) {
++      res.status(401).json({ success: false, error: 'Unauthorized: verified token required', code: 'AUTH_TOKEN_MISSING' });
++      return;
++    }
++
++    const candidates: Array<{ source: string; value: unknown }> = [];
++    if (sources.includes('body')) {
++      candidates.push({
++        source: 'body',
++        value: req.body && typeof req.body === 'object' ? (req.body as any).tenantId : undefined,
++      });
++    }
++    if (sources.includes('query')) {
++      candidates.push({ source: 'query', value: (req.query as any)?.tenantId });
++    }
++    if (sources.includes('header')) {
++      candidates.push({ source: 'header', value: req.headers['x-tenant-id'] });
++    }
++
++    const offending = candidates.find(
++      (c) => typeof c.value === 'string' && (c.value as string).length > 0 && c.value !== ctx.tenantId
++    );
++
++    if (offending) {
++      try {
++        enterpriseAuditService.recordAuditLog({
++          tenantId: ctx.tenantId,
++          actor: ctx.email || ctx.userId || 'unknown',
++          actorRole: ctx.role || 'UNKNOWN',
++          action,
++          entity: 'TenantBoundary',
++          entityId: req.originalUrl || req.path,
++          reason: `Request ${offending.source} carried a tenant that differs from the authenticated token tenant; request refused.`,
++          actorIp: (req.ip as string) || 'unknown',
++        } as any);
++      } catch {
++        // Audit failures must never widen access: the 403 below still applies.
++      }
++      res.status(403).json({
++        success: false,
++        error: 'Forbidden: the tenant in the request does not match the authenticated tenant',
++        code: 'TENANT_MISMATCH_BLOCKED',
++      });
++      return;
++    }
++
++    next();
++  };
++}
++
+ /**
+  * Runs a callback inside a transaction whose session carries the tenant, using
+  * the supplied transaction runner (the facade's own withTransaction in
+diff --git a/server/middleware/aiAccess.ts b/server/middleware/aiAccess.ts
+index 59d6c89..b10fc62 100644
+--- a/server/middleware/aiAccess.ts
++++ b/server/middleware/aiAccess.ts
+@@ -11,7 +11,8 @@
+ import type { Request, Response, NextFunction } from 'express';
+ import { authenticateTenant } from './authMiddleware.js';
+ import { getPermissionsForRole, PERMISSIONS } from '../rbac/permissions.js';
+-import { enterpriseAuditService } from '../services/EnterpriseAuditService.js';
++// Gate 3b-2 (WS-4): the mismatch guard has ONE implementation, in tenantGuard.
++import { rejectTenantMismatch } from '../lib/tenantGuard.js';
+ 
+ export const AI_ASSISTANT_PERMISSION = PERMISSIONS.AI_ASSISTANT_USE;
+ 
+@@ -52,44 +53,15 @@ export function requireAiAssistantPermission(req: Request, res: Response, next:
+ }
+ 
+ /**
+- * Refuses a body/header tenant that contradicts the token tenant. The token
+- * tenant always wins; a contradiction is an audited 403 rather than a silent
+- * downgrade. Headers are already rejected by authenticateTenant.
++ * Refuses a body tenant that contradicts the token tenant (AI routes). Behaviour is
++ * unchanged from Gate 3b-1; the implementation now lives in server/lib/tenantGuard.ts
++ * so the legacy routers and the AI routes share one guard instead of two copies.
++ * Headers are already rejected by authenticateTenant.
+  */
+-export function rejectBodyTenantMismatch(req: Request, res: Response, next: NextFunction): void {
+-  const ctx = req.tenantContext;
+-  const bodyTenant = req.body && typeof req.body === 'object' ? (req.body as any).tenantId : undefined;
+-
+-  if (!ctx || !ctx.tenantId) {
+-    res.status(401).json({ success: false, error: 'Unauthorized: verified token required', code: 'AUTH_TOKEN_MISSING' });
+-    return;
+-  }
+-
+-  if (typeof bodyTenant === 'string' && bodyTenant.length > 0 && bodyTenant !== ctx.tenantId) {
+-    try {
+-      enterpriseAuditService.recordAuditLog({
+-        tenantId: ctx.tenantId,
+-        actor: ctx.email || ctx.userId || 'unknown',
+-        actorRole: ctx.role || 'UNKNOWN',
+-        action: 'AI_ROUTE_TENANT_MISMATCH_BLOCKED',
+-        entity: 'AiRoute',
+-        entityId: req.originalUrl || req.path,
+-        reason: 'Request body carried a tenant that differs from the authenticated token tenant; request refused.',
+-        actorIp: (req.ip as string) || 'unknown'
+-      } as any);
+-    } catch {
+-      // Audit failures must never widen access: the 403 below still applies.
+-    }
+-    res.status(403).json({
+-      success: false,
+-      error: 'Forbidden: body tenant does not match the authenticated tenant',
+-      code: 'TENANT_MISMATCH_BLOCKED'
+-    });
+-    return;
+-  }
+-
+-  next();
+-}
++export const rejectBodyTenantMismatch = rejectTenantMismatch({
++  action: 'AI_ROUTE_TENANT_MISMATCH_BLOCKED',
++  sources: ['body']
++});
+ 
+ /** Router-level stack used by every AI router and AI route. */
+ export const authenticateAiTenant = [authenticateTenant, requireAiAssistantPermission, rejectBodyTenantMismatch];
+diff --git a/src/context/GRCContext.tsx b/src/context/GRCContext.tsx
+index b474fcc..b1f70e3 100644
+--- a/src/context/GRCContext.tsx
++++ b/src/context/GRCContext.tsx
+@@ -860,6 +860,10 @@ export const GRCProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
+     try {
+       localStorage.setItem(`${LOCAL_STORAGE_KEY}_is_authenticated`, 'true');
+       localStorage.setItem(`${LOCAL_STORAGE_KEY}_session_token`, context.sessionToken);
++      // Gate 3b-2 (WS-5): let the persistence hydration run now that a token exists.
++      try {
++        window.dispatchEvent(new CustomEvent('grc:session-token-changed'));
++      } catch {}
+     } catch (e) {
+       console.warn(e);
+     }
+@@ -1598,8 +1602,9 @@ export const GRCProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
+ 
+   const syncStateToCloudDatabase = async (): Promise<boolean> => {
+     try {
++      // Gate 3b-2 (WS-3): the tenant is no longer sent. /api/persistence/save takes it
++      // from the verified token, so a stale currentTenantId cannot redirect a write.
+       const payload = {
+-        tenantId: currentTenantId,
+         timestamp: new Date().toISOString(),
+         state: {
+           tenants,
+@@ -1635,32 +1640,65 @@ export const GRCProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
+   };
+ 
+   useEffect(() => {
+-    fetch('/api/persistence/status')
+-      .then(r => r.json())
+-      .then(data => {
+-        setPersistenceStatus({
+-          online: data.status === 'ONLINE',
+-          lastSynced: data.lastModified,
+-          storageType: data.storageType || 'DURABLE_DISK_STORE'
+-        });
+-      })
+-      .catch(() => {});
+-
+-    // Hydrate persistent state from server
+-    fetch(`/api/persistence/load?tenantId=${currentTenantId}`)
+-      .then(r => r.json())
+-      .then(data => {
+-        if (data && data.state) {
+-          if (Array.isArray(data.state.tenants) && data.state.tenants.length > 0) setTenants(data.state.tenants);
+-          if (Array.isArray(data.state.risks) && data.state.risks.length > 0) setRisks(data.state.risks);
+-          if (Array.isArray(data.state.evidence) && data.state.evidence.length > 0) setEvidence(data.state.evidence);
+-          if (Array.isArray(data.state.findings) && data.state.findings.length > 0) setFindings(data.state.findings);
+-          if (Array.isArray(data.state.assets) && data.state.assets.length > 0) setAssets(data.state.assets);
+-          if (Array.isArray(data.state.vendors) && data.state.vendors.length > 0) setVendors(data.state.vendors);
+-          if (Array.isArray(data.state.auditTrail) && data.state.auditTrail.length > 0) setAuditTrail(data.state.auditTrail);
+-        }
+-      })
+-      .catch(err => console.warn('Initial server state hydration skipped:', err));
++    // Gate 3b-2 (WS-5): /api/persistence/* now requires the verified token, and this
++    // effect used to run at mount — before sign-in. Hydration therefore waits for a
++    // session token and re-runs when one appears, instead of loading nothing.
++    const tokenKey = `${LOCAL_STORAGE_KEY}_session_token`;
++    const readToken = (): string | null => {
++      try {
++        return localStorage.getItem(tokenKey);
++      } catch {
++        return null;
++      }
++    };
++
++    const hydrateFromServer = () => {
++      fetch('/api/persistence/status')
++        .then(r => r.json())
++        .then(data => {
++          setPersistenceStatus({
++            online: data.status === 'ONLINE',
++            lastSynced: data.lastModified,
++            storageType: data.storageType || 'DURABLE_DISK_STORE'
++          });
++        })
++        .catch(() => {});
++
++      // Hydrate persistent state from server. No tenant in the URL: the server uses
++      // the token tenant (WS-3), and returns an empty state for any other tenant.
++      fetch('/api/persistence/load')
++        .then(r => r.json())
++        .then(data => {
++          if (data && data.state) {
++            if (Array.isArray(data.state.tenants) && data.state.tenants.length > 0) setTenants(data.state.tenants);
++            if (Array.isArray(data.state.risks) && data.state.risks.length > 0) setRisks(data.state.risks);
++            if (Array.isArray(data.state.evidence) && data.state.evidence.length > 0) setEvidence(data.state.evidence);
++            if (Array.isArray(data.state.findings) && data.state.findings.length > 0) setFindings(data.state.findings);
++            if (Array.isArray(data.state.assets) && data.state.assets.length > 0) setAssets(data.state.assets);
++            if (Array.isArray(data.state.vendors) && data.state.vendors.length > 0) setVendors(data.state.vendors);
++            if (Array.isArray(data.state.auditTrail) && data.state.auditTrail.length > 0) setAuditTrail(data.state.auditTrail);
++          }
++        })
++        .catch(err => console.warn('Initial server state hydration skipped:', err));
++    };
++
++    let hydrated = false;
++    const hydrateOnce = () => {
++      if (hydrated || !readToken()) return;
++      hydrated = true;
++      hydrateFromServer();
++    };
++
++    hydrateOnce();
++
++    const onTokenChanged = () => hydrateOnce();
++    window.addEventListener('grc:session-token-changed', onTokenChanged);
++    window.addEventListener('storage', onTokenChanged);
++
++    return () => {
++      window.removeEventListener('grc:session-token-changed', onTokenChanged);
++      window.removeEventListener('storage', onTokenChanged);
++    };
+   }, []);
+ 
+   useEffect(() => {
+diff --git a/tests/ai-guardian/persistence-tenant-isolation.test.ts b/tests/ai-guardian/persistence-tenant-isolation.test.ts
+new file mode 100644
+index 0000000..645da4b
+--- /dev/null
++++ b/tests/ai-guardian/persistence-tenant-isolation.test.ts
+@@ -0,0 +1,173 @@
++/**
++ * Gate 3b-2 WS-4/WS-5 — tenant boundary on the shared guard and the persistence blob.
++ *
++ * The persistence routes live inline in server.ts, which cannot be imported without
++ * starting the process (O-23). What ships in them is therefore tested as its parts:
++ *   - the reserved-key guard (server/lib/persistenceKeyGuard.ts) that the save route calls;
++ *   - the ONE mismatch guard (server/lib/tenantGuard.ts) that the AI routes and the
++ *     legacy routers both mount, exercised over HTTP with real tokens.
++ * The routes' own authentication is verified live on :3000 in the gate smoke test.
++ */
++import express from 'express';
++import http from 'http';
++
++import { authenticateTenant, signJwtToken } from '../../server/middleware/authMiddleware';
++import { rejectTenantMismatch } from '../../server/lib/tenantGuard';
++import { findForbiddenPersistenceKey } from '../../server/lib/persistenceKeyGuard';
++
++let total = 0;
++let passed = 0;
++
++function assert(condition: boolean, name: string, details?: string) {
++  total++;
++  if (condition) {
++    passed++;
++    console.log(`\u2713 PASS [TEST ${String(total).padStart(2, '0')}] ${name}`);
++    if (details) console.log(`       Details: ${details}`);
++  } else {
++    console.error(`\u2717 FAIL [TEST ${String(total).padStart(2, '0')}] ${name}`);
++    if (details) console.error(`       Details: ${details}`);
++    throw new Error(`Assertion failed: ${name}`);
++  }
++}
++
++async function run() {
++  console.log('\n--- SUITE 1: RESERVED AI GUARDIAN KEYS CANNOT ENTER THE BLOB ---');
++
++  {
++    assert(
++      findForbiddenPersistenceKey({ tenants: [], risks: [] }) === null,
++      'An ordinary state payload is accepted'
++    );
++    assert(
++      findForbiddenPersistenceKey({ aig_events: [] }) === 'aig_events',
++      'A top-level aig_ key is detected'
++    );
++    assert(
++      findForbiddenPersistenceKey({ state: { nested: { 'ai_guardian_policies': [] } } }) === 'ai_guardian_policies',
++      'A nested ai_guardian_ key is detected'
++    );
++    assert(
++      findForbiddenPersistenceKey({ 'AI-Guardian-Reveal': 1 }) === 'AI-Guardian-Reveal',
++      'Detection is case-insensitive'
++    );
++    assert(
++      findForbiddenPersistenceKey({ list: [{ aig_policy_rules: [] }] }) === 'aig_policy_rules',
++      'Keys inside arrays are inspected'
++    );
++    assert(
++      findForbiddenPersistenceKey({ data: 'aig_events looks like a key but is a value' }) === null,
++      'Values are never mistaken for keys'
++    );
++    assert(
++      findForbiddenPersistenceKey({
++        a: { b: { c: { d: { e: { f: { g: { aig_deep: 1 } } } } } } },
++      }) === null,
++      'Above the depth limit the walk stops instead of scanning without bound'
++    );
++  }
++
++  console.log('\n--- SUITE 2: THE SHARED MISMATCH GUARD ---');
++
++  const app = express();
++  app.use(express.json({ limit: '1mb' }));
++  app.post(
++    '/api/legacy-example',
++    authenticateTenant,
++    rejectTenantMismatch({ action: 'TENANT_MISMATCH_BLOCKED' }),
++    (req, res) => {
++      res.json({ success: true, tenantId: req.tenantContext?.tenantId });
++    }
++  );
++
++  const server = http.createServer(app);
++  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', () => resolve()));
++  const port = (server.address() as any).port;
++  const base = `http://127.0.0.1:${port}`;
++
++  const tokenB = signJwtToken({ userId: 'user-b', email: 'b@tenant-b.test', tenantId: 'tenant_b', role: 'CISO' });
++  const auth = { Authorization: `Bearer ${tokenB}`, 'Content-Type': 'application/json' };
++
++  {
++    const res = await fetch(`${base}/api/legacy-example`, { method: 'POST', body: '{}' });
++    assert(res.status === 401, 'Anonymous call -> 401', `status=${res.status}`);
++  }
++
++  {
++    const res = await fetch(`${base}/api/legacy-example`, {
++      method: 'POST',
++      headers: auth,
++      body: JSON.stringify({ tenantId: 'tenant_b', payload: 1 }),
++    });
++    const body = await res.json();
++    assert(
++      res.status === 200 && body.tenantId === 'tenant_b',
++      'A body tenant that MATCHES the token is accepted',
++      `status=${res.status}`
++    );
++  }
++
++  {
++    const res = await fetch(`${base}/api/legacy-example`, {
++      method: 'POST',
++      headers: auth,
++      body: JSON.stringify({ tenantId: 'tenant_a', payload: 1 }),
++    });
++    const body = await res.json();
++    assert(
++      res.status === 403 && body.code === 'TENANT_MISMATCH_BLOCKED',
++      'Tenant B token + tenant A in the body -> 403 TENANT_MISMATCH_BLOCKED',
++      `status=${res.status} code=${body.code}`
++    );
++  }
++
++  {
++    const res = await fetch(`${base}/api/legacy-example?tenantId=tenant_a`, {
++      method: 'POST',
++      headers: auth,
++      body: '{}',
++    });
++    assert(res.status === 403, 'Tenant B token + tenant A in the query -> 403', `status=${res.status}`);
++  }
++
++  {
++    const res = await fetch(`${base}/api/legacy-example`, {
++      method: 'POST',
++      headers: { ...auth, 'x-tenant-id': 'tenant_a' },
++      body: '{}',
++    });
++    const body = await res.json().catch(() => ({}));
++    assert(
++      res.status === 403,
++      'Tenant B token + tenant A in the header -> 403',
++      `status=${res.status} code=${body.code}`
++    );
++  }
++
++  {
++    const res = await fetch(`${base}/api/legacy-example`, {
++      method: 'POST',
++      headers: auth,
++      body: '{}',
++    });
++    const body = await res.json();
++    assert(
++      res.status === 200 && body.tenantId === 'tenant_b',
++      'Tenant B never receives tenant A context: it is answered with its own tenant',
++      `tenantId=${body.tenantId}`
++    );
++  }
++
++  await new Promise<void>((resolve) => server.close(() => resolve()));
++
++  console.log(`\nTOTAL PERSISTENCE / GUARD ASSERTIONS: ${total}`);
++  console.log(`PASSED: ${passed}`);
++  console.log(`FAILED: ${total - passed}`);
++  if (passed !== total) process.exit(1);
++  process.exit(0);
++}
++
++run().catch((err) => {
++  console.error('SUITE ERROR:', err?.message || err);
++  process.exit(1);
++});

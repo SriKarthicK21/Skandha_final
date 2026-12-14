@@ -212,7 +212,7 @@ export const TRUST_CERTIFICATIONS: TrustCertification[] = [
     issuingBody: 'Accredited Certification Authority (UKAS / ANAB Registrar Track)',
     accreditationAuthority: 'International Accreditation Forum (IAF) Member',
     scopeSummary:
-      'Information Security Management System (ISMS) governing SKANDA Enterprise Cloud GRC Platform, software development lifecycle (SDLC), cryptographic evidence vault, customer data processing, and cloud hosting infrastructure for Apex FinTech Solutions Ltd.',
+      'Information Security Management System (ISMS) governing SKANDA Enterprise Cloud GRC Platform, software development lifecycle (SDLC), cryptographic evidence vault, customer data processing, and cloud hosting infrastructure.',
     validFrom: undefined, // Certificate not yet issued: Stage 2 scheduled
     validUntil: undefined,
     lastAssessmentDate: '2026-09-10',

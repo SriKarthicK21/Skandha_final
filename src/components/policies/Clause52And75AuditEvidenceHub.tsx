@@ -42,11 +42,11 @@ export const Clause52And75AuditEvidenceHub: React.FC = () => {
   const cisoSignature = realSignature
     ? {
         signer: `${realSignature.signerName}, ${realSignature.signerRole}`,
-        hash: realSignature.signatureHash,
+        hash: realSignature.verificationHash,
         timestamp: realSignature.timestamp
       }
     : {
-        signer: currentTenant?.complianceOfficerName || '[PENDING_EXECUTIVE_ATTESTATION]',
+        signer: currentTenant?.mou?.signatoryName || '[PENDING_EXECUTIVE_ATTESTATION]',
         hash: 'PENDING_OFFICIAL_SIGNATURE',
         timestamp: new Date().toISOString()
       };

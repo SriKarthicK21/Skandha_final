@@ -123,11 +123,11 @@ export function computeSignalIdempotencyKey(params: {
   providerEventType: string;
   resourceRef: string;
   sourceObservedAt: string;
-  payloadSha256: string;
+  payloadSha256?: string;
 }): string {
   return (
     `${params.tenantId}|${params.connectorId}|${params.providerEventId}|${params.providerEventType}|` +
-    `${params.resourceRef}|${params.sourceObservedAt}|${params.payloadSha256}`
+    `${params.resourceRef}|${params.sourceObservedAt}`
   );
 }
 
@@ -223,6 +223,20 @@ export function normalizeInboundSignal(input: RawSignalInput, binding: Integrati
     };
   }
   const payload = input.payload as Record<string, unknown>;
+
+  // 2b. Privacy & Class A data rejection (LMR-003 Section 5.4)
+  const CLASS_A_DATA_PATTERN = /(raw_prompt|prompt_text|document_content|doc_content|matched_value|matched_text|file_content|clipboard_content|excerpt|character_offset)/i;
+  const hasClassAKey =
+    Object.keys(payload).some(k => CLASS_A_DATA_PATTERN.test(k)) ||
+    Object.keys(input || {}).some(k => CLASS_A_DATA_PATTERN.test(k));
+
+  if (hasClassAKey) {
+    return {
+      accepted: false,
+      processingStatus: 'REJECTED_MALFORMED',
+      rejectionReason: 'Class A data (raw prompts, document contents, matched values, file contents, clipboard contents, excerpts, or character offsets) is strictly prohibited in monitoring telemetry.'
+    };
+  }
 
   const payloadBytes = Buffer.byteLength(JSON.stringify(payload), 'utf8');
   if (payloadBytes > MAX_RAW_PAYLOAD_BYTES) {

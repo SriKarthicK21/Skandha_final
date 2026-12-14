@@ -336,16 +336,24 @@ export const CrossFrameworkCrosswalkModule: React.FC = () => {
                         }`}>
                           {map.mappingType}
                         </span>
-                        <span className="px-2 py-0.5 bg-slate-950 text-emerald-400 font-mono text-xs font-semibold rounded border border-slate-800">
-                          {map.confidenceScore}% Confidence
-                        </span>
+                        {typeof map.confidenceScore === 'number' && (
+                          <span className="px-2 py-0.5 bg-slate-950 text-emerald-400 font-mono text-xs font-semibold rounded border border-slate-800">
+                            {map.confidenceScore}% Confidence
+                          </span>
+                        )}
                       </div>
 
                       <div className="flex items-center gap-2 text-xs text-slate-400">
-                        <span className="flex items-center gap-1">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                          Verified by: <strong className="text-slate-200">{map.verifiedBy}</strong>
-                        </span>
+                        {map.humanVerified && map.verifiedBy ? (
+                          <span className="flex items-center gap-1">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                            Validated by: <strong className="text-slate-200">{map.verifiedBy}</strong>
+                          </span>
+                        ) : (
+                          <span className="px-2 py-0.5 rounded border border-amber-800/60 bg-amber-950/60 text-amber-300 font-semibold">
+                            Seeded — pending validation
+                          </span>
+                        )}
                       </div>
                     </div>
 

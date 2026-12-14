@@ -1,0 +1,21 @@
+{
+  "title": "Policies & Standard Operating Procedures",
+  "generateWithAi": "Generate Policy with AI",
+  "lifecycle": "Policy Approval Lifecycle",
+  "signoff": "Employee Digital Signature & MoU",
+  "table": {
+    "policyName": "Policy Title & Code",
+    "version": "Version",
+    "owner": "Policy Owner",
+    "approvedDate": "Approved Date",
+    "reviewPeriod": "Review Period (Annual)",
+    "complianceFramework": "Framework Alignment"
+  },
+  "status": {
+    "draft": "Draft",
+    "inReview": "In Review",
+    "approved": "Approved",
+    "published": "Published & Enforced",
+    "deprecated": "Archived"
+  }
+}

@@ -1,0 +1,671 @@
+{
+  "executedAt": "2026-12-02T11:09:19.503Z",
+  "nodeVersion": "v26.13.0",
+  "executor": "AGENT_AUTOMATED",
+  "dataInvariantPreserved": false,
+  "dataChanged": [
+    "auth_store.json",
+    "skanda.sqlite-shm"
+  ],
+  "counts": {
+    "total": 42,
+    "pass": 32,
+    "fail": 7,
+    "blocked": 3
+  },
+  "results": [
+    {
+      "id": "tsc-root",
+      "testPath": "tsc-root",
+      "exitCode": 0,
+      "durationMs": 116160,
+      "status": "PASS",
+      "logFile": "runs/p0-baseline/logs/tsc-root.log",
+      "logSha256": "6812375327190a212bf4b1f0dc89fdf9359125023d1f0558a429a8ce0dfd0130",
+      "tail": [
+        ""
+      ]
+    },
+    {
+      "id": "tsc-extension",
+      "testPath": "tsc-extension",
+      "exitCode": 0,
+      "durationMs": 6561,
+      "status": "PASS",
+      "logFile": "runs/p0-baseline/logs/tsc-extension.log",
+      "logSha256": "fc2cee168de0b178c6542d75d27d414972a795fc1b0121029c1e6e10fa45931d",
+      "tail": [
+        ""
+      ]
+    },
+    {
+      "id": "vite-alt-build",
+      "testPath": "vite-alt-build",
+      "exitCode": 0,
+      "durationMs": 59572,
+      "status": "PASS",
+      "logFile": "runs/p0-baseline/logs/vite-alt-build.log",
+      "logSha256": "cddb68e6a3d2a92ceae4f4fa6cebd1898b09ee7863b5b8194e661e6ad575044d",
+      "tail": [
+        "\u001b[33m",
+        "(!) Some chunks are larger than 2000 kB after minification. Consider:",
+        "- Using dynamic import() to code-split the application",
+        "- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks",
+        "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[39m"
+      ]
+    },
+    {
+      "id": "vitest-ui",
+      "testPath": "vitest-ui",
+      "exitCode": 0,
+      "durationMs": 15746,
+      "status": "PASS",
+      "logFile": "runs/p0-baseline/logs/vitest-ui.log",
+      "logSha256": "3e76cbd026f593b3162f7e4c974f12940faddb6bf82c15fdb813e3b018666325",
+      "tail": [
+        "(Use `node --trace-warnings ...` to show where the warning was created)",
+        "(node:46104) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.",
+        "(Use `node --trace-warnings ...` to show where the warning was created)",
+        "(node:31672) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.",
+        "(Use `node --trace-warnings ...` to show where the warning was created)"
+      ]
+    },
+    {
+      "id": "val-onboarding",
+      "testPath": "val-onboarding",
+      "exitCode": 0,
+      "durationMs": 1663,
+      "status": "PASS",
+      "logFile": "runs/p0-baseline/logs/val-onboarding.log",
+      "logSha256": "859ca0ee12349084a8b5d90fa108678012ceb108a61734b6d79ff2510020b4f4",
+      "tail": [
+        "================================================================",
+        "TOTAL ONBOARDING VALIDATION TESTS: 87",
+        "PASSED: 87",
+        "FAILED: 0",
+        "================================================================"
+      ]
+    },
+    {
+      "id": "extension_tests_adapters_test_ts",
+      "testPath": "extension/tests/adapters.test.ts",
+      "exitCode": 0,
+      "durationMs": 703,
+      "status": "PASS",
+      "logFile": "runs/p0-baseline/logs/extension_tests_adapters_test_ts.log",
+      "logSha256": "ec7f38c6d57aed7b3b077b001d772bc877f11a6d38b949e2bc25e4ae1cf55815",
+      "tail": [
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 12.6591"
+      ]
+    },
+    {
+      "id": "extension_tests_characterization_test_ts",
+      "testPath": "extension/tests/characterization.test.ts",
+      "exitCode": 0,
+      "durationMs": 558,
+      "status": "PASS",
+      "logFile": "runs/p0-baseline/logs/extension_tests_characterization_test_ts.log",
+      "logSha256": "af712c6ace0d4e2f522ab15bdf119b4cb0d6a8945c714333bd9226f460b3b267",
+      "tail": [
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 15.6862"
+      ]
+    },
+    {
+      "id": "extension_tests_cryptoIdentity_test_ts",
+      "testPath": "extension/tests/cryptoIdentity.test.ts",
+      "exitCode": 0,
+      "durationMs": 592,
+      "status": "PASS",
+      "logFile": "runs/p0-baseline/logs/extension_tests_cryptoIdentity_test_ts.log",
+      "logSha256": "c79628bbf17c7f441e6670103bcc85417832b5b3b97d884b69762c3276257261",
+      "tail": [
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 40.9148"
+      ]
+    },
+    {
+      "id": "extension_tests_domSecurity_test_ts",
+      "testPath": "extension/tests/domSecurity.test.ts",
+      "exitCode": 0,
+      "durationMs": 574,
+      "status": "PASS",
+      "logFile": "runs/p0-baseline/logs/extension_tests_domSecurity_test_ts.log",
+      "logSha256": "f2187f0c12b4ee43ffd8b10679211517daccfd2a25c33eb1c5cea631151baeb5",
+      "tail": [
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 100.8181"
+      ]
+    },
+    {
+      "id": "extension_tests_enrollmentClient_test_ts",
+      "testPath": "extension/tests/enrollmentClient.test.ts",
+      "exitCode": 0,
+      "durationMs": 462,
+      "status": "PASS",
+      "logFile": "runs/p0-baseline/logs/extension_tests_enrollmentClient_test_ts.log",
+      "logSha256": "637b7a67742da73b82afb47082d1c7c0e59dead588520230924879960880b2c4",
+      "tail": [
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 47.9846"
+      ]
+    },
+    {
+      "id": "extension_tests_manifest_test_ts",
+      "testPath": "extension/tests/manifest.test.ts",
+      "exitCode": 0,
+      "durationMs": 470,
+      "status": "PASS",
+      "logFile": "runs/p0-baseline/logs/extension_tests_manifest_test_ts.log",
+      "logSha256": "d718a079538e2591750cbfffec6e408776bd762ec9018f090d30025002fb9bee",
+      "tail": [
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 28.8629"
+      ]
+    },
+    {
+      "id": "extension_tests_policyLifecycle_test_ts",
+      "testPath": "extension/tests/policyLifecycle.test.ts",
+      "exitCode": 0,
+      "durationMs": 586,
+      "status": "PASS",
+      "logFile": "runs/p0-baseline/logs/extension_tests_policyLifecycle_test_ts.log",
+      "logSha256": "cdb5dc073031a72a5d191cad217fe0f79349d0f17f6bacd2d17c54354ac33462",
+      "tail": [
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 34.9896"
+      ]
+    },
+    {
+      "id": "extension_tests_privacy_test_ts",
+      "testPath": "extension/tests/privacy.test.ts",
+      "exitCode": 0,
+      "durationMs": 491,
+      "status": "PASS",
+      "logFile": "runs/p0-baseline/logs/extension_tests_privacy_test_ts.log",
+      "logSha256": "e6613a629c25d043ebd944b324f29f423077f20b390f077c588bae4c95a9894c",
+      "tail": [
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 29.5187"
+      ]
+    },
+    {
+      "id": "extension_tests_telemetryOutbox_test_ts",
+      "testPath": "extension/tests/telemetryOutbox.test.ts",
+      "exitCode": 0,
+      "durationMs": 519,
+      "status": "PASS",
+      "logFile": "runs/p0-baseline/logs/extension_tests_telemetryOutbox_test_ts.log",
+      "logSha256": "d83461106cb4b5902f6bd134455534253a7a0cdf122c2be704da57cad1ee7565",
+      "tail": [
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 19.1809"
+      ]
+    },
+    {
+      "id": "tests_ai-guardian_iso42001-title-consistency_test_ts",
+      "testPath": "tests/ai-guardian/iso42001-title-consistency.test.ts",
+      "exitCode": 0,
+      "durationMs": 440,
+      "status": "PASS",
+      "logFile": "runs/p0-baseline/logs/tests_ai-guardian_iso42001-title-consistency_test_ts.log",
+      "logSha256": "5e793ee7950c3fbed8b151f58badfe4de3039348227174ccbbf1fe2f8612b3bd",
+      "tail": [
+        "[iso42001-title-consistency] controls=38 sources=38/38/38",
+        "[iso42001-title-consistency] differences=24 known=24",
+        "[iso42001-title-consistency] PASS — no new differences"
+      ]
+    },
+    {
+      "id": "tests_ai-guardian_no-fabricated-enforcement_test_ts",
+      "testPath": "tests/ai-guardian/no-fabricated-enforcement.test.ts",
+      "exitCode": 0,
+      "durationMs": 3321,
+      "status": "PASS",
+      "logFile": "runs/p0-baseline/logs/tests_ai-guardian_no-fabricated-enforcement_test_ts.log",
+      "logSha256": "ae8ab4ac08786fb1fea8d46a0827aa9ed421a8431fdd1e3f3fdc2f5585aa69d7",
+      "tail": [
+        "[no-fabricated-enforcement] files=1219 lines=668854 violations=0",
+        "[no-fabricated-enforcement] allow-list entries=3",
+        "[no-fabricated-enforcement] PASS — no unlabelled enforcement claims or literals"
+      ]
+    },
+    {
+      "id": "tests_ai-guardian_no-ai-content-in-logs_test_ts",
+      "testPath": "tests/ai-guardian/no-ai-content-in-logs.test.ts",
+      "exitCode": 0,
+      "durationMs": 479,
+      "status": "PASS",
+      "logFile": "runs/p0-baseline/logs/tests_ai-guardian_no-ai-content-in-logs_test_ts.log",
+      "logSha256": "c07ecd636aa21b4ed64179bc4737bc88464bbc92327b18e08733d77e959b6998",
+      "tail": [
+        "[no-ai-content-in-logs] files=7 logCalls=70 violations=0",
+        "[no-ai-content-in-logs] PASS — no prompt, transcript or completion content in AI-path logs"
+      ]
+    },
+    {
+      "id": "tests_ai-guardian_ws1-telemetry-containment_test_ts",
+      "testPath": "tests/ai-guardian/ws1-telemetry-containment.test.ts",
+      "exitCode": 0,
+      "durationMs": 469,
+      "status": "PASS",
+      "logFile": "runs/p0-baseline/logs/tests_ai-guardian_ws1-telemetry-containment_test_ts.log",
+      "logSha256": "51a4086ca802f253812f9c28bf7359e6f7e3562d82c9a5e1e8ab98ce33e2dcf1",
+      "tail": [
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 15.2785"
+      ]
+    },
+    {
+      "id": "tests_ai-guardian_ws1-webhook-security_test_ts",
+      "testPath": "tests/ai-guardian/ws1-webhook-security.test.ts",
+      "exitCode": 0,
+      "durationMs": 656,
+      "status": "PASS",
+      "logFile": "runs/p0-baseline/logs/tests_ai-guardian_ws1-webhook-security_test_ts.log",
+      "logSha256": "5ec154f5ff4751cb953e5128185af2cb6322db112473acbbdb6274dfd1b98cf7",
+      "tail": [
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 60.0114"
+      ]
+    },
+    {
+      "id": "tests_ai-guardian_ws3-cryptographic-architecture_test_ts",
+      "testPath": "tests/ai-guardian/ws3-cryptographic-architecture.test.ts",
+      "exitCode": 0,
+      "durationMs": 615,
+      "status": "PASS",
+      "logFile": "runs/p0-baseline/logs/tests_ai-guardian_ws3-cryptographic-architecture_test_ts.log",
+      "logSha256": "42d6d805ec7c12981e544ac6c174fc5c41cedb413ba2b1206044b62d13d44308",
+      "tail": [
+        "  \u001b[32m✓\u001b[0m [PASS] encrypts and decrypts secrets with v2 format using EnterpriseSecretsManager",
+        "  \u001b[32m✓\u001b[0m [PASS] fails legacy decrypt in EnterpriseSecretsManager with LEGACY_KEY_NOT_CONFIGURED if unset",
+        "  \u001b[32m✓\u001b[0m [PASS] succeeds legacy decrypt in EnterpriseSecretsManager when SKANDA_LEGACY_KMS_KEY is set",
+        "",
+        "\u001b[32m--- ALL 12/12 WS-3 TESTS PASSED ---\u001b[0m"
+      ]
+    },
+    {
+      "id": "tests_ai-guardian_ws3-activation-lock-multiprocess_test_ts",
+      "testPath": "tests/ai-guardian/ws3-activation-lock-multiprocess.test.ts",
+      "exitCode": 0,
+      "durationMs": 19132,
+      "status": "PASS",
+      "logFile": "runs/p0-baseline/logs/tests_ai-guardian_ws3-activation-lock-multiprocess_test_ts.log",
+      "logSha256": "dbbe2378f067bc20b93ddc3bd11e3f718bf102c3cf09d2fcfd2c3c9e78b0fafe",
+      "tail": [
+        "ℹ todo 0",
+        "ℹ duration_ms 18602.3202",
+        "",
+        "(node:29960) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.",
+        "(Use `node --trace-deprecation ...` to show where the warning was created)"
+      ]
+    },
+    {
+      "id": "tests_ai-guardian_ws4-payload-privacy_test_ts",
+      "testPath": "tests/ai-guardian/ws4-payload-privacy.test.ts",
+      "exitCode": 0,
+      "durationMs": 675,
+      "status": "PASS",
+      "logFile": "runs/p0-baseline/logs/tests_ai-guardian_ws4-payload-privacy_test_ts.log",
+      "logSha256": "a0bcdfeac9f91d86d88e7d067b213c98bdf2e4bad415f903665db49ac6c7b7a0",
+      "tail": [
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 87.1626"
+      ]
+    },
+    {
+      "id": "tests_ai-guardian_ws5-persistence-cache_test_ts",
+      "testPath": "tests/ai-guardian/ws5-persistence-cache.test.ts",
+      "exitCode": 0,
+      "durationMs": 640,
+      "status": "PASS",
+      "logFile": "runs/p0-baseline/logs/tests_ai-guardian_ws5-persistence-cache_test_ts.log",
+      "logSha256": "cc12795c14212aba28b100a3149f06ecb29ea59e38548e6da0674fee3fe41faf",
+      "tail": [
+        "  \u001b[32m✓\u001b[0m [PASS] rejects invalid namespaces and keys violating pattern",
+        "  \u001b[32m✓\u001b[0m [PASS] rejects null, undefined, or oversized payloads (> 64 KB)",
+        "  \u001b[32m✓\u001b[0m [PASS] enforces optimistic concurrency control with rowVersion",
+        "",
+        "\u001b[32m--- ALL 11/11 WS-5 TESTS PASSED ---\u001b[0m"
+      ]
+    },
+    {
+      "id": "tests_ai-guardian_ws6-database-rehearsal_test_ts",
+      "testPath": "tests/ai-guardian/ws6-database-rehearsal.test.ts",
+      "exitCode": 0,
+      "durationMs": 939,
+      "status": "PASS",
+      "logFile": "runs/p0-baseline/logs/tests_ai-guardian_ws6-database-rehearsal_test_ts.log",
+      "logSha256": "ea78a3cb42b44bc69222b7b279e423468150420011eacd592877349d6e7af957",
+      "tail": [
+        "  \u001b[32m✓\u001b[0m [PASS] Step 4b: Verifies composite primary keys and tenant isolation constraints",
+        "  \u001b[32m✓\u001b[0m [PASS] Step 5: Executes rollback script cleanly",
+        "  \u001b[32m✓\u001b[0m [PASS] Step 6: Verifies all tables dropped and disposable database cleans up",
+        "",
+        "\u001b[32m--- ALL 6/6 WS-6 TESTS PASSED ---\u001b[0m"
+      ]
+    },
+    {
+      "id": "tests_ai-guardian_ws7-activation-lock_test_ts",
+      "testPath": "tests/ai-guardian/ws7-activation-lock.test.ts",
+      "exitCode": 0,
+      "durationMs": 604,
+      "status": "PASS",
+      "logFile": "runs/p0-baseline/logs/tests_ai-guardian_ws7-activation-lock_test_ts.log",
+      "logSha256": "55b6fbc24a194dd638436945586cff52c0bc43d1ccc85982c4646e6f28bb3005",
+      "tail": [
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 24.0161"
+      ]
+    },
+    {
+      "id": "tests_ai-guardian_device-enrollment-integration_test_ts",
+      "testPath": "tests/ai-guardian/device-enrollment-integration.test.ts",
+      "exitCode": 1,
+      "durationMs": 618,
+      "status": "FAIL",
+      "logFile": "runs/p0-baseline/logs/tests_ai-guardian_device-enrollment-integration_test_ts.log",
+      "logSha256": "c91fa7640f40ad2d80ab2851fae0401659ac4febc1104df45ee9b847aae5cd2f",
+      "tail": [
+        "    actual: 'c4712d8dce9944292f01aa069704c6fc680bd598ce6ad3a8f9f60587f4b2599b',",
+        "    expected: '995c0230749d8af2872bf4a3c4664d8f33b281dc2dbd803d5e3ae380b7ae73ea',",
+        "    operator: 'strictEqual',",
+        "    diff: 'simple'",
+        "  }"
+      ]
+    },
+    {
+      "id": "tests_ai-guardian_telemetry-policy-integration_test_ts",
+      "testPath": "tests/ai-guardian/telemetry-policy-integration.test.ts",
+      "exitCode": 1,
+      "durationMs": 591,
+      "status": "FAIL",
+      "logFile": "runs/p0-baseline/logs/tests_ai-guardian_telemetry-policy-integration_test_ts.log",
+      "logSha256": "4bf381da09428fc9746696dc38dac484133ca2ccb2f8f90cd2977fefcde6d727",
+      "tail": [
+        "    actual: 'c4712d8dce9944292f01aa069704c6fc680bd598ce6ad3a8f9f60587f4b2599b',",
+        "    expected: '995c0230749d8af2872bf4a3c4664d8f33b281dc2dbd803d5e3ae380b7ae73ea',",
+        "    operator: 'strictEqual',",
+        "    diff: 'simple'",
+        "  }"
+      ]
+    },
+    {
+      "id": "tests_ai-guardian_telemetry-privacy-redteam_test_ts",
+      "testPath": "tests/ai-guardian/telemetry-privacy-redteam.test.ts",
+      "exitCode": 0,
+      "durationMs": 433,
+      "status": "PASS",
+      "logFile": "runs/p0-baseline/logs/tests_ai-guardian_telemetry-privacy-redteam_test_ts.log",
+      "logSha256": "2a5cc65c93f5320b63e8594924e0dce4b13809bbbe9a5284c2ff596ccacd84bf",
+      "tail": [
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 21.0288"
+      ]
+    },
+    {
+      "id": "tests_ai-guardian_tenant-db-guard_test_ts",
+      "testPath": "tests/ai-guardian/tenant-db-guard.test.ts",
+      "exitCode": 0,
+      "durationMs": 785,
+      "status": "PASS",
+      "logFile": "runs/p0-baseline/logs/tests_ai-guardian_tenant-db-guard_test_ts.log",
+      "logSha256": "e2902a96d7cbbdf3aaa90e34f34988386a1ad22533cc292199e6271888cec98a",
+      "tail": [
+        "✓ PASS [TEST 28] A tenant-owned row with no tenant_id is refused",
+        "",
+        "TOTAL TENANT DB-GUARD ASSERTIONS: 28",
+        "PASSED: 28",
+        "FAILED: 0"
+      ]
+    },
+    {
+      "id": "tests_ai-guardian_ai-context-and-docx-tenant_test_ts",
+      "testPath": "tests/ai-guardian/ai-context-and-docx-tenant.test.ts",
+      "exitCode": 0,
+      "durationMs": 2605,
+      "status": "PASS",
+      "logFile": "runs/p0-baseline/logs/tests_ai-guardian_ai-context-and-docx-tenant_test_ts.log",
+      "logSha256": "2c554e1189b46e5469ca02b68c9268d0a6111f35c146c6e3f14e56d4850a4ec5",
+      "tail": [
+        "✓ PASS [TEST 25] A null context is handled without throwing",
+        "",
+        "TOTAL AI CONTEXT / DOCX TENANT ASSERTIONS: 25",
+        "PASSED: 25",
+        "FAILED: 0"
+      ]
+    },
+    {
+      "id": "tests_ai-guardian_isolation-ai-paths_test_ts",
+      "testPath": "tests/ai-guardian/isolation-ai-paths.test.ts",
+      "exitCode": 1,
+      "durationMs": 2000,
+      "status": "FAIL",
+      "logFile": "runs/p0-baseline/logs/tests_ai-guardian_isolation-ai-paths_test_ts.log",
+      "logSha256": "8bf722dfb8c226892c05ba96d806c1ba7fbb7042c15e3ab9870165628ad2a7f4",
+      "tail": [
+        "--- SUITE 1: EVERY AI ROUTE REJECTS AN ANONYMOUS CALLER (401) ---",
+        "",
+        "AI isolation suite failed: fetch failed"
+      ]
+    },
+    {
+      "id": "tests_ai-guardian_tenant-stream-isolation_test_ts",
+      "testPath": "tests/ai-guardian/tenant-stream-isolation.test.ts",
+      "exitCode": 1,
+      "durationMs": 1472,
+      "status": "FAIL",
+      "logFile": "runs/p0-baseline/logs/tests_ai-guardian_tenant-stream-isolation_test_ts.log",
+      "logSha256": "abfe82bbf8656550a72310c2e3fb18e6910c1c092ed7b7cbd7468baed8962379",
+      "tail": [
+        "--- SUITE 1: A STREAM CANNOT OPEN WITHOUT A VERIFIED TENANT ---",
+        "",
+        "SUITE ERROR: fetch failed"
+      ]
+    },
+    {
+      "id": "tests_ai-guardian_persistence-tenant-isolation_test_ts",
+      "testPath": "tests/ai-guardian/persistence-tenant-isolation.test.ts",
+      "exitCode": 1,
+      "durationMs": 1075,
+      "status": "FAIL",
+      "logFile": "runs/p0-baseline/logs/tests_ai-guardian_persistence-tenant-isolation_test_ts.log",
+      "logSha256": "0c9baf008ff20506fabcf65ad02f46fd4e984ac0b11b6f5b69d86f91ed53ceaa",
+      "tail": [
+        "✓ PASS [TEST 07] Above the depth limit the walk stops instead of scanning without bound",
+        "",
+        "--- SUITE 2: THE SHARED MISMATCH GUARD ---",
+        "",
+        "SUITE ERROR: fetch failed"
+      ]
+    },
+    {
+      "id": "tests_ai-guardian_ws2-tenant-isolation_test_ts",
+      "testPath": "tests/ai-guardian/ws2-tenant-isolation.test.ts",
+      "exitCode": 1,
+      "durationMs": 1108,
+      "status": "BLOCKED_BY_ENVIRONMENT",
+      "logFile": "runs/p0-baseline/logs/tests_ai-guardian_ws2-tenant-isolation_test_ts.log",
+      "logSha256": "2043138b64536e21504d8997b3b95b7fe387d9eb9593480cb3997d06fc81c854",
+      "tail": [
+        "      syscall: 'connect',",
+        "      address: '127.0.0.1',",
+        "      port: 62314",
+        "    }",
+        "  }"
+      ]
+    },
+    {
+      "id": "tests_iso42001-compliance-revalidation_test_ts",
+      "testPath": "tests/iso42001-compliance-revalidation.test.ts",
+      "exitCode": 1,
+      "durationMs": 1085,
+      "status": "FAIL",
+      "logFile": "runs/p0-baseline/logs/tests_iso42001-compliance-revalidation_test_ts.log",
+      "logSha256": "1da8b707f91dbebc01b486c3b896798c26b2ad87a8f1848e6b19e3f83983c5d5",
+      "tail": [
+        "      at afterConnectMultiple (node:net:2161:7) {",
+        "    code: 'EACCES',",
+        "    [errors]: [ [Error], [Error] ]",
+        "  }",
+        "}"
+      ]
+    },
+    {
+      "id": "tests_rbac-authorization_test_ts",
+      "testPath": "tests/rbac-authorization.test.ts",
+      "exitCode": 1,
+      "durationMs": 425,
+      "status": "FAIL",
+      "logFile": "runs/p0-baseline/logs/tests_rbac-authorization_test_ts.log",
+      "logSha256": "0efbb6186a1c0b6ef403e8dbe32d84c21c7c5d41e1c0975f82d1a69c44a4613b",
+      "tail": [
+        "+   'admin.tenant_settings.read',",
+        "+   'admin.tenant_settings.manage',",
+        "+   'admin.engagement.assign',",
+        "+   'admin.external_access.manage'",
+        "  ]"
+      ]
+    },
+    {
+      "id": "tests_auth-security-hardening_test_ts",
+      "testPath": "tests/auth-security-hardening.test.ts",
+      "exitCode": 0,
+      "durationMs": 3229,
+      "status": "PASS",
+      "logFile": "runs/p0-baseline/logs/tests_auth-security-hardening_test_ts.log",
+      "logSha256": "3b376cf907691604577221d64cdf3e9ca92d6bf8651496c39f4ef0047f506de3",
+      "tail": [
+        "",
+        "================================================================",
+        "SECURITY HARDENING TEST SUMMARY: 14/14 PASSED",
+        "All Identity Gateway Security Hardening Controls Verified.",
+        "================================================================"
+      ]
+    },
+    {
+      "id": "tests_ai_gemini-adapter_test_ts",
+      "testPath": "tests/ai/gemini-adapter.test.ts",
+      "exitCode": 0,
+      "durationMs": 1027,
+      "status": "PASS",
+      "logFile": "runs/p0-baseline/logs/tests_ai_gemini-adapter_test_ts.log",
+      "logSha256": "894fcd8f02fefcb283a78fd7e9919a9783231801084463136715d75608611927",
+      "tail": [
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 30.1947"
+      ]
+    },
+    {
+      "id": "tests_ai_import-boundary_test_ts",
+      "testPath": "tests/ai/import-boundary.test.ts",
+      "exitCode": 0,
+      "durationMs": 2716,
+      "status": "PASS",
+      "logFile": "runs/p0-baseline/logs/tests_ai_import-boundary_test_ts.log",
+      "logSha256": "ae8e09f3fd5305558dd480159d286ae3f340b465f1e8ade778ac3f0be458ad37",
+      "tail": [
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 2238.6575"
+      ]
+    },
+    {
+      "id": "tests_tenant-isolation_api-auth-policy_test_ts",
+      "testPath": "tests/tenant-isolation/api-auth-policy.test.ts",
+      "exitCode": 1,
+      "durationMs": 2029,
+      "status": "BLOCKED_BY_ENVIRONMENT",
+      "logFile": "runs/p0-baseline/logs/tests_tenant-isolation_api-auth-policy_test_ts.log",
+      "logSha256": "35e52461355dc550e8c639f9989d310bd93f00305d182d44141b15a2bc6a5512",
+      "tail": [
+        "    syscall: 'connect',",
+        "    address: '127.0.0.1',",
+        "    port: 63913",
+        "  }",
+        "}"
+      ]
+    },
+    {
+      "id": "tests_tenant-isolation_tenant-records_test_ts",
+      "testPath": "tests/tenant-isolation/tenant-records.test.ts",
+      "exitCode": 1,
+      "durationMs": 1516,
+      "status": "BLOCKED_BY_ENVIRONMENT",
+      "logFile": "runs/p0-baseline/logs/tests_tenant-isolation_tenant-records_test_ts.log",
+      "logSha256": "ddc1261a53a12cc5439a6043dff5711d61901826a201d105f0c84273eb7cc299",
+      "tail": [
+        "    syscall: 'connect',",
+        "    address: '127.0.0.1',",
+        "    port: 63916",
+        "  }",
+        "}"
+      ]
+    },
+    {
+      "id": "tests_ci_claims-scanner_test_ts",
+      "testPath": "tests/ci/claims-scanner.test.ts",
+      "exitCode": 0,
+      "durationMs": 528,
+      "status": "PASS",
+      "logFile": "runs/p0-baseline/logs/tests_ci_claims-scanner_test_ts.log",
+      "logSha256": "f1238a48504dbbe675dc951704be41ee6457a23ed04b9a35c541a8264252e096",
+      "tail": [
+        "  ✓ Documented directory allowlist verified",
+        "",
+        "================================================================",
+        "Results: All Claims Scanner Verification Assertions Passed",
+        "================================================================"
+      ]
+    }
+  ]
+}

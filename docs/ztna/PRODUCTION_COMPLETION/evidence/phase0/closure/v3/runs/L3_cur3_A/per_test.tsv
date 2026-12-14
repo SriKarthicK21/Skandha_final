@@ -1,0 +1,21 @@
+tests/l9c-jwt-production.test.ts	J1 `npm start`-equivalent (no SKANDA_ENV, no NODE_ENV, no JWT_SECRET) refuses to start; no dev fallback	PASS
+tests/l9c-jwt-production.test.ts	J2 SKANDA_ENV=production without a key refuses to start	PASS
+tests/l9c-jwt-production.test.ts	J3 SKANDA_ENV=staging with a short key refuses to start	PASS
+tests/l9c-jwt-production.test.ts	J4 production key equal to the known development value (data/.dev-jwt-secret) is refused	PASS
+tests/l9c-jwt-production.test.ts	J5 NODE_ENV=production cannot be relaxed by SKANDA_ENV=development (no key ⇒ refused)	PASS
+tests/l9c-jwt-production.test.ts	J6 unknown SKANDA_ENV value is treated as production (no key ⇒ refused)	PASS
+tests/l9c-jwt-production.test.ts	J7 positive control: SKANDA_ENV=development without a key starts with the local development key	PASS
+tests/l9c-jwt-production.test.ts	J8 production with a valid fresh key starts; token checks run in that process	PASS
+tests/l9c-jwt-production.test.ts	J9 reject: alg_none	PASS
+tests/l9c-jwt-production.test.ts	J9 reject: rs256_header_hmac_signed	PASS
+tests/l9c-jwt-production.test.ts	J9 reject: nbf_future	PASS
+tests/l9c-jwt-production.test.ts	J9 reject: expired_beyond_skew	PASS
+tests/l9c-jwt-production.test.ts	J9 reject: wrong_issuer	PASS
+tests/l9c-jwt-production.test.ts	J9 reject: wrong_audience	PASS
+tests/l9c-jwt-production.test.ts	J9 reject: signed_with_dev_secret	PASS
+tests/l9c-jwt-production.test.ts	J10 reject header-supplied key material: header_jku	PASS
+tests/l9c-jwt-production.test.ts	J10 reject header-supplied key material: header_x5u	PASS
+tests/l9c-jwt-production.test.ts	J10 reject header-supplied key material: header_jwk	PASS
+tests/l9c-jwt-production.test.ts	J11 reject a token without exp	PASS
+tests/l9c-jwt-production.test.ts	J12 errors and logs contain neither the token nor the secret	PASS
+tests/l9c-jwt-production.test.ts	teardown	PASS

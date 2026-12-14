@@ -1,0 +1,1055 @@
+=== [HEAD+WT] tests/ai-guardian/iso42001-title-consistency.test.ts (exit=0, 541ms) ===
+[iso42001-title-consistency] controls=38 sources=38/38/38
+[iso42001-title-consistency] differences=24 known=24
+[iso42001-title-consistency] PASS — no new differences
+
+
+
+=== [HEAD+WT] tests/ai-guardian/no-fabricated-enforcement.test.ts (exit=0, 2882ms) ===
+[no-fabricated-enforcement] files=1219 lines=668854 violations=0
+[no-fabricated-enforcement] allow-list entries=3
+[no-fabricated-enforcement] PASS — no unlabelled enforcement claims or literals
+
+
+
+=== [HEAD+WT] tests/ai-guardian/no-ai-content-in-logs.test.ts (exit=0, 523ms) ===
+[no-ai-content-in-logs] files=7 logCalls=70 violations=0
+[no-ai-content-in-logs] PASS — no prompt, transcript or completion content in AI-path logs
+
+
+
+=== [HEAD+WT] tests/ai-guardian/isolation-ai-paths.test.ts (exit=1, 3522ms) ===
+
+--- SUITE 1: EVERY AI ROUTE REJECTS AN ANONYMOUS CALLER (401) ---
+
+AI isolation suite failed: fetch failed
+
+
+=== [HEAD+WT] tests/ai-guardian/tenant-db-guard.test.ts (exit=0, 886ms) ===
+
+--- SUITE 1: withTenantScope FAILS CLOSED BEFORE ANY QUERY ---
+✓ PASS [TEST 01] No tenant id => throws and the transaction runner is never invoked
+       Details: code=TENANT_REQUIRED, runnerCalls=0
+✓ PASS [TEST 02] An empty tenant id is rejected before any query
+✓ PASS [TEST 03] Unsafe tenant id rejected: "tenant a"
+✓ PASS [TEST 04] Unsafe tenant id rejected: "tenant_a; DROP TABLE guard_rows"
+✓ PASS [TEST 05] Unsafe tenant id rejected: "../../etc/passwd"
+✓ PASS [TEST 06] Unsafe tenant id rejected: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+
+--- SUITE 2: set_config IS PARAMETERISED AND TRANSACTION-SCOPED ---
+✓ PASS [TEST 07] SET LOCAL is issued inside the transaction
+       Details: statement=SELECT set_config('app.tenant_id', $1, true), set_config('app.current_tenant_id', $1, true)
+✓ PASS [TEST 08] The tenant is passed as a bind parameter, not interpolated into the SQL
+       Details: params=["tenant_a"]
+✓ PASS [TEST 09] The tenant id does not appear anywhere in the SQL text
+✓ PASS [TEST 10] BEGIN happens first, then set_config, then the caller statements
+       Details: order=BEGIN > SET_CONFIG > SELECT > COMMIT
+✓ PASS [TEST 11] COMMIT closes the scope
+✓ PASS [TEST 12] Tenant A reads exactly its own two rows
+       Details: rows=a-1,a-2
+✓ PASS [TEST 13] Tenant B reads only its own row; A is invisible
+       Details: rows=[{"id":"b-1","tenant_id":"tenant_b"}]
+✓ PASS [TEST 14] No session tenant => the policy yields zero rows (fail closed)
+✓ PASS [TEST 15] Writing a row for another tenant is refused by the policy (WITH CHECK)
+       Details: code=42501
+✓ PASS [TEST 16] The refused write rolls back
+✓ PASS [TEST 17] Nothing was persisted by the cross-tenant insert
+
+--- SUITE 3: THE FACADE METHOD ---
+✓ PASS [TEST 18] dbConnector.withTenantTransaction throws TenantGuardError without a tenant
+       Details: name=TenantGuardError code=TENANT_REQUIRED
+✓ PASS [TEST 19] It fails on the tenant check, not on database configuration (the pool is never reached)
+       Details: message=A tenant id is required for this query. Tenant identity comes from the verified token, never from a default.
+✓ PASS [TEST 20] The facade rejects an undefined tenant identically
+       Details: code=TENANT_REQUIRED
+
+--- SUITE 4: SQLITE PREDICATE GUARD ---
+✓ PASS [TEST 21] A SQLite read cannot be built without a tenant
+✓ PASS [TEST 22] The predicate is appended and parameterised
+       Details: sql=SELECT * FROM guard_rows WHERE tenant_id = ?
+✓ PASS [TEST 23] The tenant is the first bound parameter
+       Details: params=["tenant_a"]
+✓ PASS [TEST 24] An existing WHERE becomes AND tenant_id = ?, with the tenant still first
+       Details: sql=SELECT * FROM guard_rows WHERE id = ? AND tenant_id = ? params=["tenant_a","row-1"]
+✓ PASS [TEST 25] A statement that already narrows tenant_id is refused rather than double-filtered
+✓ PASS [TEST 26] A row owned by the current tenant is accepted
+✓ PASS [TEST 27] A row owned by another tenant is refused
+✓ PASS [TEST 28] A tenant-owned row with no tenant_id is refused
+
+TOTAL TENANT DB-GUARD ASSERTIONS: 28
+PASSED: 28
+FAILED: 0
+
+
+
+=== [HEAD+WT] tests/ai-guardian/tenant-stream-isolation.test.ts (exit=1, 2038ms) ===
+
+--- SUITE 1: A STREAM CANNOT OPEN WITHOUT A VERIFIED TENANT ---
+
+SUITE ERROR: fetch failed
+
+
+=== [HEAD+WT] tests/ai-guardian/ai-context-and-docx-tenant.test.ts (exit=0, 2092ms) ===
+
+--- SUITE 1: O-20 — TENANT-SCOPED PROVIDER PATH ---
+✓ PASS [TEST 01] Tenant A gets the provider text back
+       Details: length=25
+✓ PASS [TEST 02] The provider is called once for tenant A
+       Details: calls=1
+✓ PASS [TEST 03] A repeat call for tenant A is served from the tenant-scoped cache (no second provider call)
+       Details: calls=1
+✓ PASS [TEST 04] The identical prompt for tenant B misses the cache and calls the provider again
+       Details: calls=2
+✓ PASS [TEST 05] Tenant A never receives tenant B content for the same prompt
+✓ PASS [TEST 06] A and B produce different tenant-scoped cache keys
+✓ PASS [TEST 07] No tenant => no cache key at all (the cache cannot be used without a tenant)
+✓ PASS [TEST 08] A missing tenant throws before the provider is called
+       Details: code=TENANT_REQUIRED
+✓ PASS [TEST 09] An undefined tenant is refused identically
+
+--- SUITE 2: D18 — IDENTITY FIELDS NEVER REACH THE PROMPT ---
+✓ PASS [TEST 10] Identity value never reaches the prompt: tenantId
+✓ PASS [TEST 11] Identity value never reaches the prompt: Spoofed Tenant B
+✓ PASS [TEST 12] Identity value never reaches the prompt: ORG-B-999
+✓ PASS [TEST 13] Identity value never reaches the prompt: Spoofed Org Name
+✓ PASS [TEST 14] Identity value never reaches the prompt: SUPER_ADMINISTRATOR
+✓ PASS [TEST 15] Identity value never reaches the prompt: user-from-body
+✓ PASS [TEST 16] Identity value never reaches the prompt: attacker@tenant-b.test
+✓ PASS [TEST 17] Identity value never reaches the prompt: admin.all
+✓ PASS [TEST 18] The descriptive organization name is kept
+✓ PASS [TEST 19] The descriptive industry is kept
+✓ PASS [TEST 20] The descriptive readiness score is kept
+✓ PASS [TEST 21] The remaining text is labelled as user-supplied context
+       Details: notice present
+✓ PASS [TEST 22] The role system instruction is preserved unchanged
+✓ PASS [TEST 23] No client context => the system instruction is unchanged
+✓ PASS [TEST 24] A role sent only as context is dropped
+✓ PASS [TEST 25] A null context is handled without throwing
+
+TOTAL AI CONTEXT / DOCX TENANT ASSERTIONS: 25
+PASSED: 25
+FAILED: 0
+
+
+
+=== [HEAD+WT] tests/rbac-authorization.test.ts (exit=1, 1033ms) ===
+
+── 1. Permission set completeness & consistency ──
+  ✓ All 7 canonical roles have a permission mapping
+  ✓ SUPER_ADMINISTRATOR has platform management permissions
+  ✓ EXECUTIVE_VIEWER has NO admin or write permissions
+  ✓ EXTERNAL_AUDITOR has ONLY external_auditor.* and evidence.read/download permissions
+  ✓ GRC_ADMINISTRATOR has admin.users.read but NOT platform.admin.manage
+  ✓ INTERNAL_AUDITOR cannot upload or delete evidence
+
+── 2. Privilege escalation prevention ──
+  ✓ Super Admin can assign any role
+  ✓ CISO cannot assign SUPER_ADMINISTRATOR
+  ✓ GRC_ADMINISTRATOR cannot assign CISO or SUPER_ADMINISTRATOR
+  ✓ GRC_ANALYST cannot assign any role
+  ✓ EXTERNAL_AUDITOR cannot assign any role
+  ✓ validateRoleAssignment prevents cross-tenant assignment by non-platform-admin
+  ✓ validateRoleAssignment prevents GRC_ADMIN from creating platform admins
+
+── 3. Frontend module access (canAccessModuleFE) ──
+  ✓ SUPER_ADMINISTRATOR can access all modules
+  ✓ CISO can access risk, compliance, audit, and admin modules
+  ✓ CISO cannot access super_admin_portfolio
+  ✓ INTERNAL_AUDITOR can access audit and evidence modules
+  ✓ INTERNAL_AUDITOR cannot access user management, settings, or integrations
+  ✓ EXTERNAL_AUDITOR can ONLY access external audit and permitted evidence modules
+  ✓ EXTERNAL_AUDITOR cannot access admin, settings, risk management, or assets
+  ✓ GRC_ADMINISTRATOR can access user management but not platform admin
+  ✓ GRC_ANALYST can access assigned GRC work but not admin or restricted modules
+  ✓ EXECUTIVE_VIEWER can access dashboards and reports but not modify anything
+
+── 4. Server-side authorize() function ──
+  ✓ authorize() allows when user has required permission
+  ✓ authorize() denies when user lacks required permission
+  ✓ authorize() always allows for isPlatformAdmin
+  ✓ authorize() requireAll mode denies if any permission is missing
+
+── 5. Legacy role mapping ──
+  ✓ mapLegacyRoleToCanonical handles all legacy roles
+  ✓ mapLegacyRoleToCanonical defaults to GRC_ANALYST for unknown roles
+
+── 6. External auditor restrictions ──
+  ✓ isExternalAuditor() returns true for EXTERNAL_AUDITOR
+  ✓ isExternalAuditor() returns false for other roles
+  ✓ EXTERNAL_AUDITOR cannot access other tenants (permissions enforcement)
+
+── 7. Executive viewer read-only enforcement ──
+  ✓ isReadOnlyRole() returns true for EXECUTIVE_VIEWER
+  ✓ isReadOnlyRole() returns false for all other roles
+  ✓ EXECUTIVE_VIEWER cannot write: missing all write permissions
+
+── 8. GRC Admin cannot create platform admins ──
+  ✓ GRC_ADMINISTRATOR cannot assign SUPER_ADMINISTRATOR (validateRoleAssignment)
+  ✓ GRC_ADMINISTRATOR cannot assign CISO (validateRoleAssignment)
+
+── 9. Analysts cannot self-escalate ──
+  ✓ GRC_ANALYST cannot assign any role including their own level
+  ✓ GRC_ANALYST lacks admin permission set entirely
+
+── 10. Server-side canAccessModule ──
+  ✓ Super admin can access all mapped modules
+  ✓ External auditor blocked from admin and management modules
+  ✓ Executive viewer blocked from write modules
+
+── 11. Frontend permission resolution ──
+  ✗ getEffectivePermissions returns server permissions when provided: Should use server permissions verbatim
++ actual - expected
+
+  [
+    'ciso.dashboard.read',
+    'evidence.read',
++   'ciso.risk.read',
++   'ciso.risk.review',
++   'ciso.risk.accept',
++   'ciso.compliance.read',
++   'ciso.compliance.manage',
++   'ciso.finding.read',
++   'ciso.finding.approve',
++   'ciso.incident.read',
++   'ciso.incident.manage',
++   'ciso.remediation.read',
++   'ciso.remediation.approve',
++   'ciso.report.read',
++   'ciso.report.export',
++   'ciso.policy.approve',
++   'ciso.soa.approve',
++   'grc.risk.read',
++   'grc.risk.create',
++   'grc.risk.update',
++   'grc.control.read',
++   'grc.control.manage',
++   'grc.assessment.read',
++   'grc.assessment.execute',
++   'grc.finding.read',
++   'grc.finding.create',
++   'grc.remediation.read',
++   'grc.remediation.execute',
++   'grc.task.read',
++   'grc.evidence.read',
++   'evidence.upload',
++   'evidence.verify',
++   'evidence.delete',
++   'evidence.download',
++   'reports.read',
++   'reports.export',
++   'audit.engagement.read',
++   'audit.engagement.manage',
++   'audit.finding.read',
++   'audit.report.read',
++   'audit.report.export',
++   'audit.schedule.read',
++   'admin.users.read',
++   'admin.users.invite',
++   'admin.users.update',
++   'admin.users.suspend',
++   'admin.users.revoke',
++   'admin.roles.assign',
++   'admin.audit_log.read',
++   'admin.tenant_settings.read',
++   'admin.tenant_settings.manage',
++   'admin.engagement.assign',
++   'admin.external_access.manage'
+  ]
+
+  ✓ getEffectivePermissions falls back to role map when no server permissions
+
+── 12. Separation of duties ──
+  ✓ GRC_ANALYST can upload evidence but CANNOT verify it
+  ✓ INTERNAL_AUDITOR can verify evidence but CANNOT upload it
+  ✓ EXTERNAL_AUDITOR cannot upload, verify, or delete evidence
+
+══════════════════════════════════════════
+RBAC Authorization Test Results
+  Passed: 46
+  Failed: 1
+══════════════════════════════════════════
+
+Failures:
+
+  ✗ getEffectivePermissions returns server permissions when provided: Should use server permissions verbatim
++ actual - expected
+
+  [
+    'ciso.dashboard.read',
+    'evidence.read',
++   'ciso.risk.read',
++   'ciso.risk.review',
++   'ciso.risk.accept',
++   'ciso.compliance.read',
++   'ciso.compliance.manage',
++   'ciso.finding.read',
++   'ciso.finding.approve',
++   'ciso.incident.read',
++   'ciso.incident.manage',
++   'ciso.remediation.read',
++   'ciso.remediation.approve',
++   'ciso.report.read',
++   'ciso.report.export',
++   'ciso.policy.approve',
++   'ciso.soa.approve',
++   'grc.risk.read',
++   'grc.risk.create',
++   'grc.risk.update',
++   'grc.control.read',
++   'grc.control.manage',
++   'grc.assessment.read',
++   'grc.assessment.execute',
++   'grc.finding.read',
++   'grc.finding.create',
++   'grc.remediation.read',
++   'grc.remediation.execute',
++   'grc.task.read',
++   'grc.evidence.read',
++   'evidence.upload',
++   'evidence.verify',
++   'evidence.delete',
++   'evidence.download',
++   'reports.read',
++   'reports.export',
++   'audit.engagement.read',
++   'audit.engagement.manage',
++   'audit.finding.read',
++   'audit.report.read',
++   'audit.report.export',
++   'audit.schedule.read',
++   'admin.users.read',
++   'admin.users.invite',
++   'admin.users.update',
++   'admin.users.suspend',
++   'admin.users.revoke',
++   'admin.roles.assign',
++   'admin.audit_log.read',
++   'admin.tenant_settings.read',
++   'admin.tenant_settings.manage',
++   'admin.engagement.assign',
++   'admin.external_access.manage'
+  ]
+
+
+
+=== [WT_ONLY] tests/ai-guardian/persistence-tenant-isolation.test.ts (exit=1, 1113ms) ===
+
+--- SUITE 1: RESERVED AI GUARDIAN KEYS CANNOT ENTER THE BLOB ---
+✓ PASS [TEST 01] An ordinary state payload is accepted
+✓ PASS [TEST 02] A top-level aig_ key is detected
+✓ PASS [TEST 03] A nested ai_guardian_ key is detected
+✓ PASS [TEST 04] Detection is case-insensitive
+✓ PASS [TEST 05] Keys inside arrays are inspected
+✓ PASS [TEST 06] Values are never mistaken for keys
+✓ PASS [TEST 07] Above the depth limit the walk stops instead of scanning without bound
+
+--- SUITE 2: THE SHARED MISMATCH GUARD ---
+
+SUITE ERROR: fetch failed
+
+
+=== [WT_ONLY] tests/ai-guardian/ws1-telemetry-containment.test.ts (exit=0, 1160ms) ===
+▶ WS-1 Synthetic Telemetry Containment (FIND-001)
+  ▶ Environment Classification & Startup Decision
+    ✔ [TEST 01] fails closed to production on missing or undefined environment (0.8216ms)
+    ✔ [TEST 02] fails closed to production on ambiguous or unknown environment string (0.138ms)
+    ✔ [TEST 03] correctly classifies explicit development and test environments (0.1172ms)
+    ✔ [TEST 04] strictly refuses startup in production even if opt-in is requested (0.1792ms)
+    ✔ [TEST 05] strictly refuses startup in staging even if opt-in is requested (0.1002ms)
+    ✔ [TEST 06] strictly refuses startup in development when opt-in is false or missing (0.1116ms)
+    ✔ [TEST 07] allows startup only in development/test with explicit opt-in (0.1162ms)
+  ✔ Environment Classification & Startup Decision (3.3058ms)
+  ▶ Provenance Validation & Immutability
+    ✔ [TEST 08] rejects fixture provenance in production environment (0.3007ms)
+    ✔ [TEST 09] permits PRODUCTION_TELEMETRY in production environment (0.131ms)
+    ✔ [TEST 10] enforces provenance immutability on update (0.6005ms)
+  ✔ Provenance Validation & Immutability (1.262ms)
+  ▶ Read-Path Filtering & Legacy Row Treatment
+    ✔ [TEST 11] production read paths return only PRODUCTION_TELEMETRY (0.1572ms)
+    ✔ [TEST 12] development read paths allow developer fixtures and legacy records (0.106ms)
+  ✔ Read-Path Filtering & Legacy Row Treatment (0.3892ms)
+✔ WS-1 Synthetic Telemetry Containment (FIND-001) (5.4814ms)
+ℹ tests 12
+ℹ suites 4
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 498.0059
+
+
+
+=== [WT_ONLY] tests/ai-guardian/ws1-webhook-security.test.ts (exit=0, 901ms) ===
+▶ WS-1 ZTNA Webhook Security & Tenant Isolation Verification
+  ✔ [TEST 01] valid signature matching raw bytes, correct keyId, valid timestamp is accepted (16.8585ms)
+  ✔ [TEST 02] missing required headers fail with HTTP 401 (1.6696ms)
+  ✔ [TEST 03] timestamp skew tolerance rejects past and future timestamps beyond 300s (1.1886ms)
+  ✔ [TEST 04] exact 300s boundary tolerance is accepted, 301s is rejected (1.1386ms)
+  ✔ [TEST 05] replay attack with identical nonce / idempotency key is rejected (1.134ms)
+  ✔ [TEST 06] concurrent replay attempts allow exactly one success (2.0837ms)
+  ✔ [TEST 07] cross-tenant credential substitution is rejected (Tenant A secret presented with Tenant B keyId) (0.6892ms)
+  ✔ [TEST 08] cross-tenant payload forgery is blocked (Tenant A credential presenting payload claiming Tenant B) (0.6931ms)
+  ✔ [TEST 09] raw byte fidelity: whitespace or key reordering alters raw buffer and is rejected (0.5215ms)
+  ✔ [TEST 10] credential rotation overlap allows both primary and secondary keys (0.7506ms)
+  ✔ [TEST 11] revoked credential is unconditionally rejected with generic 401 (0.6345ms)
+  ✔ [TEST 12] activation lock refusal: locked EXTERNAL_INTEGRATIONS capability rejects webhook with HTTP 423 (0.5609ms)
+  ✔ [TEST 13] schema presence guard: unapplied schema fails closed with HTTP 503 (0.4793ms)
+  ✔ [TEST 14] log scrubbing: negative tests leak no secret material, raw signatures or unencrypted payloads (0.4035ms)
+  ✔ [TEST 15] generic indistinguishable 401 errors across unknown key, bad sig, revoked key (0.5803ms)
+✔ WS-1 ZTNA Webhook Security & Tenant Isolation Verification (31.5278ms)
+ℹ tests 15
+ℹ suites 1
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 104.5263
+
+
+
+=== [WT_ONLY] tests/ai-guardian/ws2-tenant-isolation.test.ts (exit=1, 1593ms) ===
+▶ WS-2 Tenant Identity & Isolation (FIND-002)
+  ✖ [TEST 01] rejects anonymous caller to /health with 401 Unauthorized (30.0007ms)
+  ✖ [TEST 02] rejects Tenant A attempting query spoofing ?tenantId=tenant_b with 403 Forbidden (7.0566ms)
+  ✖ [TEST 03] rejects Tenant A attempting header spoofing x-tenant-id with 403 Forbidden (2.6572ms)
+  ✖ [TEST 04] tolerates matching client-supplied tenantId for backward compatibility (2.5933ms)
+  ✖ [TEST 05] allows Tenant A to access its own monitoring health with valid token (2.1466ms)
+  ✖ [TEST 06] rejects forged token with tampered signature (2.0763ms)
+  ✔ [TEST 07] TenantScope factory throws TenantAuthenticationRequiredError when context is missing (0.5535ms)
+  ✔ [TEST 08] TenantScope factory throws TenantMismatchError when query contradicts token (6.978ms)
+  ✔ [TEST 09] TenantScope factory constructs branded scope when token is verified and query matches (0.2293ms)
+✖ WS-2 Tenant Identity & Isolation (FIND-002) (83.6782ms)
+ℹ tests 9
+ℹ suites 1
+ℹ pass 3
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 130.5922
+
+✖ failing tests:
+
+test at tests\ai-guardian\ws2-tenant-isolation.test.ts:1:1097
+✖ [TEST 01] rejects anonymous caller to /health with 401 Unauthorized (30.0007ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:63972
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 63972
+    }
+  }
+
+test at tests\ai-guardian\ws2-tenant-isolation.test.ts:1:1311
+✖ [TEST 02] rejects Tenant A attempting query spoofing ?tenantId=tenant_b with 403 Forbidden (7.0566ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:63972
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 63972
+    }
+  }
+
+test at tests\ai-guardian\ws2-tenant-isolation.test.ts:1:1749
+✖ [TEST 03] rejects Tenant A attempting header spoofing x-tenant-id with 403 Forbidden (2.6572ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:63972
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 63972
+    }
+  }
+
+test at tests\ai-guardian\ws2-tenant-isolation.test.ts:1:2112
+✖ [TEST 04] tolerates matching client-supplied tenantId for backward compatibility (2.5933ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:63972
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 63972
+    }
+  }
+
+test at tests\ai-guardian\ws2-tenant-isolation.test.ts:1:2419
+✖ [TEST 05] allows Tenant A to access its own monitoring health with valid token (2.1466ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:63972
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 63972
+    }
+  }
+
+test at tests\ai-guardian\ws2-tenant-isolation.test.ts:1:2704
+✖ [TEST 06] rejects forged token with tampered signature (2.0763ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:63972
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 63972
+    }
+  }
+
+
+
+=== [WT_ONLY] tests/ai-guardian/ws3-activation-lock-multiprocess.test.ts (exit=0, 18907ms) ===
+▶ WS-3 Activation Lock Hardening & Multi-Process Verification
+  ▶ Part 1: Segregation of Duties (SoD) Principal Hardening
+    ✔ [TEST 01] rejects self-approval when actorId matches (same principal) (33.4339ms)
+    ✔ [TEST 02] rejects self-approval when email alias changes but actorId is identical (21.3123ms)
+    ✔ [TEST 03] accepts approval when actorId and email are distinct principals (19.3907ms)
+  ✔ Part 1: Segregation of Duties (SoD) Principal Hardening (75.443ms)
+  ▶ Part 2: Emergency Global Kill-Switch
+    ✔ [TEST 04] global kill-switch unconditionally relocks all capabilities across all tenants (16.4959ms)
+  ✔ Part 2: Emergency Global Kill-Switch (16.675ms)
+  ▶ Part 3: Cross-Process Distributed Persistence & Revocation Delay
+    ✔ [TEST 05] cross-process unlock workflow and sub-millisecond revocation propagation (18062.0362ms)
+  ✔ Part 3: Cross-Process Distributed Persistence & Revocation Delay (18062.3537ms)
+✔ WS-3 Activation Lock Hardening & Multi-Process Verification (18155.2834ms)
+ℹ tests 5
+ℹ suites 4
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18218.2742
+
+(node:33488) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+
+=== [WT_ONLY] tests/ai-guardian/ws3-cryptographic-architecture.test.ts (exit=0, 753ms) ===
+
+--- WS-3 TEST SUITE: STATIC SECURITY AUDIT (FIND-004) ---
+  [32m✓[0m [PASS] verifies hardcoded literal is completely absent from EnterpriseSecretsManager.ts
+  [32m✓[0m [PASS] verifies hardcoded literal is completely absent from server/services/aiGuardian/
+
+--- WS-3 TEST SUITE: FAIL-CLOSED ENVIRONMENT GUARDS ---
+  [32m✓[0m [PASS] fails closed if LocalDevelopmentKmsProvider is instantiated in production
+
+--- WS-3 TEST SUITE: AUTHENTICATED ENVELOPE ENCRYPTION ---
+  [32m✓[0m [PASS] encrypts and decrypts payload using AES-256-GCM envelope
+  [32m✓[0m [PASS] fails decryption if ciphertext or authTag is tampered with
+  [32m✓[0m [PASS] strictly enforces AAD context binding (rejects cross-tenant decryption)
+  [32m✓[0m [PASS] strictly enforces AAD purpose binding (rejects purpose substitution)
+
+--- WS-3 TEST SUITE: DUAL-READ LEGACY COMPATIBILITY ---
+  [32m✓[0m [PASS] fails legacy decryption with LEGACY_KEY_NOT_CONFIGURED when environment key is absent
+  [32m✓[0m [PASS] successfully decrypts legacy ciphertext when SKANDA_LEGACY_KMS_KEY is configured
+
+--- WS-3 TEST SUITE: ENTERPRISE SECRETS MANAGER INTEGRATION ---
+  [32m✓[0m [PASS] encrypts and decrypts secrets with v2 format using EnterpriseSecretsManager
+  [32m✓[0m [PASS] fails legacy decrypt in EnterpriseSecretsManager with LEGACY_KEY_NOT_CONFIGURED if unset
+  [32m✓[0m [PASS] succeeds legacy decrypt in EnterpriseSecretsManager when SKANDA_LEGACY_KMS_KEY is set
+
+[32m--- ALL 12/12 WS-3 TESTS PASSED ---[0m
+
+
+
+
+=== [WT_ONLY] tests/ai-guardian/ws5-persistence-cache.test.ts (exit=0, 701ms) ===
+
+--- WS-5 TEST SUITE: CACHE ISOLATION & CANONICAL KEY DERIVATION (FIND-008) ---
+  [32m✓[0m [PASS] generates SHA-256 hex digest for valid tenant materials
+  [32m✓[0m [PASS] returns null for missing or invalid tenantId
+  [32m✓[0m [PASS] is completely immune to delimiter injection and collisions
+  [32m✓[0m [PASS] enforces per-tenant quotas without evicting other tenants
+  [32m✓[0m [PASS] invalidates cache strictly per tenant
+
+--- WS-5 TEST SUITE: AI GUARDIAN DOMAIN PERSISTENCE (FIND-007) ---
+  [32m✓[0m [PASS] persists and retrieves tenant-scoped domain records
+  [32m✓[0m [PASS] strictly isolates data between tenants (Tenant B cannot read Tenant A)
+  [32m✓[0m [PASS] strictly isolates mutations between tenants (Tenant B cannot update Tenant A)
+  [32m✓[0m [PASS] rejects invalid namespaces and keys violating pattern
+  [32m✓[0m [PASS] rejects null, undefined, or oversized payloads (> 64 KB)
+  [32m✓[0m [PASS] enforces optimistic concurrency control with rowVersion
+
+[32m--- ALL 11/11 WS-5 TESTS PASSED ---[0m
+
+
+
+
+=== [WT_ONLY] tests/ai-guardian/ws7-activation-lock.test.ts (exit=0, 856ms) ===
+▶ WS-7 Activation Lock & Choke Point Guard
+  ✔ [TEST 01] all 7 governed capabilities default strictly to LOCKED (1.5405ms)
+  ✔ [TEST 02] assertUnlocked throws ActivationLockError on locked capability (0.5543ms)
+  ✔ [TEST 03] unlocking one capability does not unlock any other capability (16.462ms)
+  ✔ [TEST 04] rejects same-actor unlock approval (Segregation of Duties enforcement) (0.413ms)
+  ✔ [TEST 05] emergency global kill-switch relocks all capabilities immediately (0.6764ms)
+  ✔ [TEST 06] live entry point registry associates entry points and validates guards (0.1935ms)
+✔ WS-7 Activation Lock & Choke Point Guard (21.5162ms)
+ℹ tests 6
+ℹ suites 1
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 87.4702
+
+
+
+=== [WT_ONLY] tests/ai-guardian/characterization-inc2-shared.test.ts (exit=0, 852ms) ===
+▶ Characterization - tenantGuard.ts
+  ✔ requireTenantId rejects null/undefined/empty tenant string (1.0161ms)
+  ✔ rejectTenantMismatch factory returns middleware that denies token/body mismatch (13.4342ms)
+  ✔ assertRowTenant confirms row belongs to expected tenant or throws (0.3875ms)
+✔ Characterization - tenantGuard.ts (16.0257ms)
+▶ Characterization - aiAccess.ts
+  ✔ AI_ASSISTANT_PERMISSION is defined (0.1897ms)
+  ✔ requireAiAssistantPermission enforces verified tenant identity and permissions (0.3907ms)
+✔ Characterization - aiAccess.ts (1.016ms)
+▶ Characterization - activationLock.ts
+  ✔ all governed capabilities default strictly to LOCKED (0.4102ms)
+  ✔ assertUnlocked throws ActivationLockError on locked capability (0.3883ms)
+  ✔ emergency global kill switch relocks everything immediately (0.5197ms)
+✔ Characterization - activationLock.ts (2.0907ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 76.2414
+
+
+
+=== [WT_ONLY] tests/ai-guardian/device-enrollment-integration.test.ts (exit=1, 1218ms) ===
+✔ E2E-01: Full 3-phase enrollment protocol completes with real ECDSA P-256 keys (23.7426ms)
+✔ E2E-02: User-claimed enrollment mode binds claiming user (4.6691ms)
+✔ SEC-ENR-01: Secret brute-force lockout after max attempts (3.4451ms)
+✔ SEC-ENR-02: Expired secret is marked EXPIRED and rejected (2.8937ms)
+✔ SEC-ENR-03: Reused completed enrollment secret is rejected (3.1159ms)
+✔ SEC-ENR-04: Non-P-256 public key (e.g. RSA or ed25519) rejected during begin (163.2879ms)
+✔ SEC-ENR-05: Corrupted / off-curve SPKI bytes rejected (4.0238ms)
+✔ SEC-ENR-07: Public key of previously REVOKED device rejected from re-registration (4.2291ms)
+✔ SEC-ENR-08: Signature with mismatched challenge nonce rejected (4.5217ms)
+✔ SEC-ENR-09: Replayed complete request rejected (single-use challenge consumed) (5.8074ms)
+✔ SEC-ENR-13: Cross-tenant enrollment claim returns 404 (no existence leak) (3.4533ms)
+✔ SEC-TOK-01 & 02: Rejection of alg none and symmetric alg HS256 (0.5351ms)
+✔ SEC-TOK-03: Rejection of embedded key header in access token (0.1779ms)
+✔ SEC-TOK-05: Expired token rejected by token verifier (1.4798ms)
+✔ SEC-TOK-10: Legacy prototype API key header strictly rejected (0.2269ms)
+✔ SEC-DPOP-01 & 02: DPoP sender constraint verification & mismatched key detection (5.2875ms)
+✔ SEC-REV-01 & 02: Revocation and Suspension state enforcement on Heartbeat (2.6353ms)
+✔ SEC-REV-04: Emergency key revocation (kid) invalidates access tokens (0.7853ms)
+✔ SEC-LOCK-01: ActivationLockGuard defaults EXTERNAL_INTEGRATIONS to LOCKED (0.4543ms)
+✔ SEC-LOCK-03: Schema presence guard fails closed when table is absent (0.2564ms)
+✔ SEC-CLNT-01: Rejection of client-asserted tenantId and userId (0.184ms)
+✔ HEARTBEAT-01: Write coalescing suppresses redundant database updates within 5 minutes (2.7578ms)
+✖ POST-TEST CHECK: Authoritative database data/skanda.sqlite remains bit-level identical (13.4889ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 22
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 309.6361
+
+✖ failing tests:
+
+test at tests\ai-guardian\device-enrollment-integration.test.ts:13:1091
+✖ POST-TEST CHECK: Authoritative database data/skanda.sqlite remains bit-level identical (13.4889ms)
+  AssertionError [ERR_ASSERTION]: CRITICAL SECURITY FAULT: Authoritative database data/skanda.sqlite was modified by test!
+  + actual - expected
+  
+  + 'c4712d8dce9944292f01aa069704c6fc680bd598ce6ad3a8f9f60587f4b2599b'
+  - '995c0230749d8af2872bf4a3c4664d8f33b281dc2dbd803d5e3ae380b7ae73ea'
+  
+      at verifyAuthoritativeDbUnmodified (C:\Users\karthikeyan.j\Downloads\Skandha\tests\ai-guardian\device-enrollment-integration.test.ts:58:10)
+      at TestContext.<anonymous> (C:\Users\karthikeyan.j\Downloads\Skandha\tests\ai-guardian\device-enrollment-integration.test.ts:709:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'c4712d8dce9944292f01aa069704c6fc680bd598ce6ad3a8f9f60587f4b2599b',
+    expected: '995c0230749d8af2872bf4a3c4664d8f33b281dc2dbd803d5e3ae380b7ae73ea',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+
+
+=== [WT_ONLY] tests/ai-guardian/telemetry-policy-integration.test.ts (exit=1, 843ms) ===
+✖ PRE-TEST: Authoritative database data/skanda.sqlite is unmodified (13.5874ms)
+✔ ACT-LOCK-01: Ingestion and Policy Distribution default strictly to LOCKED (0.6085ms)
+✔ SCHEMA-01: SchemaPresenceGuards fail closed with 503 on empty database (0.8215ms)
+✔ PRIV-01: Valid telemetry event passes privacy guard (13.2988ms)
+✔ PRIV-02: Class A fields (prompt_text, raw_text, payload) are unconditionally rejected (0.2163ms)
+✔ PRIV-03: Full URL in destination_domain is rejected with Class A privacy violation (0.1854ms)
+✔ PRIV-04: Negative sequence number or NaN entropy is rejected (0.2364ms)
+✔ DEDUP-01: Idempotent replay returns DUPLICATE, conflicting digest returns REJECTED (4.2665ms)
+✔ INGEST-01: Batch ingestion processes valid, duplicate, and invalid events with savepoint isolation (5.2508ms)
+✔ COMP-01: Compiler produces byte-identical JSON and identical SHA-256 regardless of property order (0.8174ms)
+✔ SOD-01: Author cannot approve their own policy draft; distinct approver succeeds (6.6199ms)
+✔ CRYPTO-01: Valid JWS ES256 signs and verifies; tampered payload or altered rule action fails (4.8136ms)
+✔ MANIFEST-01: Trust manifest enforces monotonic epochs and rejects downgrades (6.5252ms)
+✔ PUB-01: Publishing approved policy atomically supersedes previous active policy and signs with JWS (7.6485ms)
+✖ POST-TEST: Authoritative database data/skanda.sqlite remains bit-level identical (11.8831ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 13
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 135.1898
+
+✖ failing tests:
+
+test at tests\ai-guardian\telemetry-policy-integration.test.ts:1:2425
+✖ PRE-TEST: Authoritative database data/skanda.sqlite is unmodified (13.5874ms)
+  AssertionError [ERR_ASSERTION]: CRITICAL SECURITY FAULT: Authoritative database data/skanda.sqlite was modified by test!
+  + actual - expected
+  
+  + 'c4712d8dce9944292f01aa069704c6fc680bd598ce6ad3a8f9f60587f4b2599b'
+  - '995c0230749d8af2872bf4a3c4664d8f33b281dc2dbd803d5e3ae380b7ae73ea'
+  
+      at verifyAuthoritativeDbUnmodified (C:\Users\karthikeyan.j\Downloads\Skandha\tests\ai-guardian\telemetry-policy-integration.test.ts:65:10)
+      at TestContext.<anonymous> (C:\Users\karthikeyan.j\Downloads\Skandha\tests\ai-guardian\telemetry-policy-integration.test.ts:92:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'c4712d8dce9944292f01aa069704c6fc680bd598ce6ad3a8f9f60587f4b2599b',
+    expected: '995c0230749d8af2872bf4a3c4664d8f33b281dc2dbd803d5e3ae380b7ae73ea',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\ai-guardian\telemetry-policy-integration.test.ts:1:15813
+✖ POST-TEST: Authoritative database data/skanda.sqlite remains bit-level identical (11.8831ms)
+  AssertionError [ERR_ASSERTION]: CRITICAL SECURITY FAULT: Authoritative database data/skanda.sqlite was modified by test!
+  + actual - expected
+  
+  + 'c4712d8dce9944292f01aa069704c6fc680bd598ce6ad3a8f9f60587f4b2599b'
+  - '995c0230749d8af2872bf4a3c4664d8f33b281dc2dbd803d5e3ae380b7ae73ea'
+  
+      at verifyAuthoritativeDbUnmodified (C:\Users\karthikeyan.j\Downloads\Skandha\tests\ai-guardian\telemetry-policy-integration.test.ts:65:10)
+      at TestContext.<anonymous> (C:\Users\karthikeyan.j\Downloads\Skandha\tests\ai-guardian\telemetry-policy-integration.test.ts:600:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'c4712d8dce9944292f01aa069704c6fc680bd598ce6ad3a8f9f60587f4b2599b',
+    expected: '995c0230749d8af2872bf4a3c4664d8f33b281dc2dbd803d5e3ae380b7ae73ea',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+
+
+=== [WT_ONLY] tests/ai-guardian/telemetry-privacy-redteam.test.ts (exit=0, 636ms) ===
+✔ RED-PRIV-01: Direct Class A prompt injection in top-level fields is rejected (12.8973ms)
+✔ RED-PRIV-02: Content smuggling in metadata keys and values is rejected (0.593ms)
+✔ RED-PRIV-03: Prototype pollution keys (__proto__, constructor) are rejected (0.2334ms)
+✔ RED-PRIV-04: Non-bare FQDNs (URL schemes, paths, queries, ports) are rejected (0.3119ms)
+✔ RED-PRIV-05: Deeply nested metadata or non-flat objects are rejected (0.1822ms)
+✔ RED-PRIV-06: Catastrophic backtracking (ReDoS) resistance check (0.8957ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 68.6325
+
+
+
+=== [WT_ONLY] tests/ai-guardian/local-e2e-simulation.test.ts (exit=0, 730ms) ===
+✔ LOCAL_E2E: Full lifecycle policy authoring, distribution, extension verification, and telemetry ingestion (41.8125ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 93.1058
+
+
+
+=== [WT_ONLY] tests/ai-guardian/aig-dlp-1-regression-all.ts (exit=null, 45016ms) ===
+==============================================================================
+SKANDA ENTERPRISE AI GUARDIAN — MASTER REGRESSION & VERIFICATION HARNESS
+Starting execution of 17 test suites...
+==============================================================================
+
+[RUNNING] ai-context-and-docx-tenant.test.ts         ... [32mPASS[0m (5671ms)
+[RUNNING] iso42001-title-consistency.test.ts         ... [32mPASS[0m (4269ms)
+[RUNNING] isolation-ai-paths.test.ts                 ... [31mFAIL[0m (exit 1, 5423ms)
+[RUNNING] no-ai-content-in-logs.test.ts              ... [32mPASS[0m (4217ms)
+[RUNNING] no-fabricated-enforcement.test.ts          ... [32mPASS[0m (6972ms)
+[RUNNING] persistence-tenant-isolation.test.ts       ... [31mFAIL[0m (exit 1, 4981ms)
+[RUNNING] tenant-db-guard.test.ts                    ... [32mPASS[0m (4261ms)
+[RUNNING] tenant-stream-isolation.test.ts            ... [31mFAIL[0m (exit 1, 5803ms)
+[RUNNING] ws1-telemetry-containment.test.ts          ... 
+npm notice run skanda-grc@1.0.0 npx
+npm notice run ^"tsx^" tests/ai-guardian/isolation-ai-paths.test.ts
+AI isolation suite failed: fetch failed
+
+npm notice run skanda-grc@1.0.0 npx
+npm notice run ^"tsx^" tests/ai-guardian/persistence-tenant-isolation.test.ts
+SUITE ERROR: fetch failed
+
+npm notice run skanda-grc@1.0.0 npx
+npm notice run ^"tsx^" tests/ai-guardian/tenant-stream-isolation.test.ts
+SUITE ERROR: fetch failed
+
+
+
+=== [WT_ONLY] tests/ai/gemini-adapter.test.ts (exit=0, 1556ms) ===
+▶ SI-3B-2: Enterprise AI Gateway & Gemini Adapter Test Suite
+  ▶ Gate SI-D01 & Mode P Enforcement
+    ✔ enforces status PENDING_APPROVAL and transport spy records zero calls on health check (6.6252ms)
+    ✔ fails closed when generate() is called without mock transport under Mode P (0.8425ms)
+    ✔ verifies FakeProvider remains available for synthetic/test profile only (0.4201ms)
+  ✔ Gate SI-D01 & Mode P Enforcement (8.9007ms)
+  ▶ Secret Management Subsystem
+    ✔ auto-redacts SecretValue across toString, toJSON, and util.inspect (0.5724ms)
+    ✔ records secret access audit log without recording raw secret value (0.5023ms)
+    ✔ handles missing secret cleanly without crashing (0.2169ms)
+    ✔ passes contract verification for FakeAzureKeyVaultProvider (0.2524ms)
+    ✔ scrubs registered secrets, API key regex patterns, and sensitive headers (0.6271ms)
+  ✔ Secret Management Subsystem (2.5859ms)
+  ▶ Model Registry & Pricing Integration
+    ✔ validates official Gemini models and initializes them as PENDING_APPROVAL (0.2422ms)
+    ✔ calculates cost from token usage accurately and returns null if unavailable (0.2354ms)
+  ✔ Model Registry & Pricing Integration (0.5983ms)
+  ▶ Adapter Request & Response Normalization
+    ✔ normalizes successful completion with token usage and stop reason (0.9306ms)
+    ✔ maps safety block from candidate to BLOCKED_BY_PROVIDER and BLOCKED_BY_SAFETY (0.2516ms)
+    ✔ maps max output tokens to TRUNCATED (0.1979ms)
+    ✔ rejects unexpected provider functionCall parts as MALFORMED (0.1985ms)
+    ✔ validates structured output and strips markdown code fences cleanly (0.7873ms)
+  ✔ Adapter Request & Response Normalization (2.6133ms)
+  ▶ Error Taxonomy & Bounded Retries
+    ✔ maps 401 unauthenticated to INVALID_KEY (non-retryable) (0.3672ms)
+    ✔ maps 429 quota exhaustion to PROVIDER_QUOTA_EXHAUSTED (retryable) (0.2894ms)
+    ✔ maps network disconnects to NETWORK_FAILURE (retryable) (0.1682ms)
+    ✔ circuit breaker trips after consecutive failures and fast-fails (0.1562ms)
+    ✔ honors deadline arithmetic and aborts retry if delay exceeds remaining time (0.3179ms)
+  ✔ Error Taxonomy & Bounded Retries (1.5013ms)
+  ▶ Outbound Data Protection Pipeline
+    ✔ blocks RESTRICTED data from outbound transmission (Default Deny) (0.8406ms)
+    ✔ treats unlabeled data as RESTRICTED and blocks transmission (0.2766ms)
+    ✔ detects and masks Luhn credit cards, Verhoeff Aadhaar, PAN, and emails (1.0796ms)
+    ✔ fails closed and blocks call if pre-transmission audit ledger write fails (0.5979ms)
+    ✔ asserts canary tenant and user identifiers are never present in outbound payload (0.3023ms)
+  ✔ Outbound Data Protection Pipeline (3.36ms)
+  ▶ Usage, Quota and Cost Governance
+    ✔ enforces tenant daily request limits with HTTP 429 QUOTA_EXCEEDED (0.3831ms)
+    ✔ fails closed with 429 if quota store is unavailable (0.3311ms)
+    ✔ records usage accurately in ledger and reconciles reserved budget (0.3042ms)
+  ✔ Usage, Quota and Cost Governance (1.1562ms)
+  ▶ Provider Router & Health Observability
+    ✔ routes deterministically through ProviderRouter and reconciles quota (2.1763ms)
+    ✔ fails closed with 503 and zero cross-provider fallback if provider is unavailable (0.3111ms)
+    ✔ evaluates overall health without transmitting customer content (0.2653ms)
+  ✔ Provider Router & Health Observability (2.8988ms)
+✔ SI-3B-2: Enterprise AI Gateway & Gemini Adapter Test Suite (24.6471ms)
+ℹ tests 31
+ℹ suites 9
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 93.0512
+
+
+
+=== [WT_ONLY_EXT] extension/tests/adapters.test.ts (exit=0, 786ms) ===
+✔ Adapters 1: Adapter registry resolves all baseline platforms (1.125ms)
+✔ Adapters 2: Health check reports degraded with diagnostic code on empty DOM (0.4634ms)
+✔ Adapters 3: Health check reports healthy when selectors are resolved (0.3098ms)
+✔ Adapters 4: Text extraction and write-back on mock textarea (0.3379ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 63.9345
+
+
+
+=== [WT_ONLY_EXT] extension/tests/characterization.test.ts (exit=0, 745ms) ===
+✔ Characterization 1: Clean business prompt yields ALLOW with 0 score (2.2123ms)
+✔ Characterization 2: Email address yields WARN with low score (0.5308ms)
+✔ Characterization 3: AWS API key yields BLOCK with >= 90 score (0.2778ms)
+✔ Characterization 4: Private key material yields BLOCK with >= 90 score (0.2643ms)
+✔ Characterization 5: Password assignment yields BLOCK with >= 90 score (0.3643ms)
+✔ Characterization 6: PAN identifier yields APPROVAL with >= 65 score (0.241ms)
+✔ Characterization 7: Aadhaar identifier yields APPROVAL with >= 65 score (0.2639ms)
+✔ Characterization 8: Confidentiality marking yields APPROVAL with >= 65 score (0.282ms)
+✔ Characterization 9: Payment card with valid Luhn yields BLOCK (0.5521ms)
+✔ Characterization 10: Payment card with invalid Luhn is discarded (0.4182ms)
+✔ Characterization 11: Text redaction transforms sensitive patterns (0.3559ms)
+✔ Characterization 12: Destination identification maps known GenAI domains (0.3375ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 67.4127
+
+
+
+=== [WT_ONLY_EXT] extension/tests/cryptoIdentity.test.ts (exit=0, 769ms) ===
+✔ Crypto Identity 1: Private key is non-extractable (extractable: false) (20.8547ms)
+✔ Crypto Identity 2: Public key exports cleanly to SPKI and generates SHA-256 thumbprint (2.8334ms)
+✔ Crypto Identity 3: Domain-separated challenge signing and public key verification (4.4503ms)
+✔ Crypto Identity 4: Identity record carries zero tenant or human user identifiers (5.5097ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 81.2708
+
+
+
+=== [WT_ONLY_EXT] extension/tests/domSecurity.test.ts (exit=0, 711ms) ===
+✔ DOM Security 1: Static codebase audit confirms ZERO unsafe DOM sinks (63.989ms)
+✔ DOM Security 2: XSS payloads in parameters cannot produce executable HTML elements (0.201ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 119.8056
+
+
+
+=== [WT_ONLY_EXT] extension/tests/enrollmentClient.test.ts (exit=0, 721ms) ===
+✔ Enrollment Client 1: Canonical binary message builds valid byte layout (8.1199ms)
+✔ Enrollment Client 2: DPoP proof header and payload structure RFC 9449 compliant (22.0218ms)
+✔ Enrollment Client 3: Mock enrollment flow successfully transitions to ENROLLED (26.4696ms)
+✔ Enrollment Client 4: Enrollment failure rolls back state to UNENROLLED (1.2557ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 97.9744
+
+
+
+=== [WT_ONLY_EXT] extension/tests/manifest.test.ts (exit=0, 690ms) ===
+✔ Manifest Security 1: Absolute absence of universal all-sites pattern (3.8987ms)
+✔ Manifest Security 2: Absolute absence of localhost or development origins (1.889ms)
+✔ Manifest Security 3: Built manifest host permissions match PLATFORM_REGISTRY exactly (2.1107ms)
+✔ Manifest Security 4: Content script matches scoped strictly to baseline registry (1.6011ms)
+✔ Manifest Security 5: Least privilege permissions check (1.6211ms)
+✔ Manifest Security 6: Strict extension Content-Security-Policy (2.8522ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 73.857
+
+
+
+=== [WT_ONLY_EXT] extension/tests/policyLifecycle.test.ts (exit=0, 790ms) ===
+✔ POL-LIFE-01: Valid JWS Compact verifies successfully with WebCrypto (24.3857ms)
+✔ POL-LIFE-02: Tampered signature is rejected by WebCrypto verification (1.7664ms)
+✔ POL-LIFE-03: Anti-rollback sequence check rejects sequence <= active (1.8374ms)
+✔ POL-LIFE-04: Tenant mismatch is rejected (1.9661ms)
+✔ POL-LIFE-05: Time integrity monitor detects system clock rollback (1.1268ms)
+✔ POL-LIFE-06: Embedded baseline policy is valid and provides fail-safe rules (0.4092ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 87.8082
+
+
+
+=== [WT_ONLY_EXT] extension/tests/privacy.test.ts (exit=0, 708ms) ===
+✔ Privacy 1: Dynamic canary strings never appear in outbound Class B metadata (21.6606ms)
+✔ Privacy 2: Outbound gate strictly rejects payloads containing Class A raw content fields (0.7418ms)
+✔ Privacy 3: Outbound gate rejects unauthorized data classes (0.2426ms)
+✔ Privacy 4: Content fingerprint is deterministic SHA-256 without retaining raw text (1.9351ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 78.911
+
+
+
+=== [WT_ONLY_EXT] extension/tests/telemetryOutbox.test.ts (exit=0, 677ms) ===
+✔ OUTBOX-01: Priority ordering ranks security anomalies and blocks above audit logs (5.9184ms)
+✔ OUTBOX-02: Bounded capacity evicts lowest-priority items when full (2.6883ms)
+✔ OUTBOX-03: removeAcknowledged purges confirmed events from queue (0.274ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 66.1381
+
+
+
+=== [TYPECHECK] root-tsc (exit=null, 60203ms) ===
+
+
+
+=== [TYPECHECK] extension-tsc (exit=0, 5566ms) ===
+
+

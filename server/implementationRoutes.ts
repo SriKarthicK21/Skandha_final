@@ -7,21 +7,44 @@ import { Router, Request, Response } from 'express';
 import { resolveTenantId, resolveActor } from './lib/requestIdentity.js';
 import { implementationOrchestrationService, StageCode } from './services/ImplementationOrchestrationService.js';
 import { secureEvidencePipelineService } from './services/SecureEvidencePipelineService.js';
+import { authenticateTenant } from './middleware/authMiddleware.js';
 
 export const implementationRouter = Router();
 
+// This router is mounted at the bare '/api/v1' and '/api' prefixes, so the
+// guard applies only to the paths it owns; every other router and the public
+// probes that share the prefix keep their own rules.
+const OWNED_PATH_PREFIXES = ['/implementations', '/evidence'];
+
+implementationRouter.use((req: Request, res: Response, next) => {
+  const owned = OWNED_PATH_PREFIXES.some(
+    (prefix) => req.path === prefix || req.path.startsWith(`${prefix}/`)
+  );
+  if (!owned) {
+    next();
+    return;
+  }
+  authenticateTenant(req, res, next);
+});
+
 // Helper to extract tenant ID
 function getTenantId(req: Request): string {
-  // Verified token first; header/query fallback only when running without sign-in (local dev).
+  // The verified token is the only source. The header/query fallback and the
+  // 'tenant_skanda' default let an unauthenticated caller read and advance
+  // another tenant's implementation journey.
   return (
-    resolveTenantId(req, () => (req.headers['x-tenant-id'] as string) || (req.query.tenantId as string) || 'tenant_skanda') ||
-    'tenant_skanda'
+    resolveTenantId(req, () => undefined) ||
+    (() => {
+      throw new Error('AUTH_TENANT_MISSING: implementation routes require a verified tenant');
+    })()
   );
 }
 
 function getUserName(req: Request): string {
-  // Approvals are attributed to the signed-in user; the x-user-name header is only honoured without sign-in.
-  return resolveActor(req, () => (req.headers['x-user-name'] as string) || 'Unauthenticated (local development)');
+  // Approvals are attributed to the signed-in user only.
+  return resolveActor(req, () => {
+    throw new Error('AUTH_ACTOR_MISSING: implementation routes require a verified user');
+  });
 }
 
 // ----------------------------------------------------------------------------

@@ -199,7 +199,7 @@ export const Header: React.FC<HeaderProps> = ({
 
   const headerRef = useRef<HTMLElement>(null);
 
-  // Close dropdowns on click outside
+  // Close dropdowns on click outside or Escape key
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
@@ -210,9 +210,23 @@ export const Header: React.FC<HeaderProps> = ({
         setHelpMenuOpen(false);
       }
     };
+    const handleEscapeKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && (tenantDropdownOpen || roleDropdownOpen || lensDropdownOpen || showNotifications || helpMenuOpen)) {
+        e.stopPropagation();
+        setTenantDropdownOpen(false);
+        setRoleDropdownOpen(false);
+        setLensDropdownOpen(false);
+        setShowNotifications(false);
+        setHelpMenuOpen(false);
+      }
+    };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
+    document.addEventListener('keydown', handleEscapeKey, true);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscapeKey, true);
+    };
+  }, [tenantDropdownOpen, roleDropdownOpen, lensDropdownOpen, showNotifications, helpMenuOpen]);
 
   const openFindingsCount = findings.filter(f => f.tenantId === currentTenant?.id && f.status !== 'Closed Verified').length;
   const pendingEvidenceCount = evidence.filter(e => e.tenantId === currentTenant?.id && e.status === 'Pending Review').length;
@@ -543,7 +557,9 @@ export const Header: React.FC<HeaderProps> = ({
                       No organizations found
                     </div>
                   ) : (
-                    filteredTenants.map(t => (
+                    filteredTenants.map(t => {
+                      const hasDuplicateName = filteredTenants.some(other => other.id !== t.id && other.name === t.name);
+                      return (
                       <button
                         key={t.id}
                         onClick={() => {
@@ -560,14 +576,19 @@ export const Header: React.FC<HeaderProps> = ({
                         }`}
                       >
                         <div className="flex flex-col min-w-0 pr-2">
-                          <span className="truncate font-semibold">{t.name}</span>
-                          <span className="text-xs text-slate-400 truncate">{t.industryType}</span>
+                          <span className="truncate font-semibold" title={`${t.name} (${t.id})`}>
+                            {t.name}
+                          </span>
+                          <span className="text-xs text-slate-400 truncate">
+                            {hasDuplicateName ? `#${t.id.replace(/^tenant_/, '')} · ${t.industryType}` : t.industryType}
+                          </span>
                         </div>
                         <span className="text-xs font-mono font-bold text-indigo-500 shrink-0">
                           {t.readinessScore || 85}%
                         </span>
                       </button>
-                    ))
+                      );
+                    })
                   )}
                 </div>
 
@@ -1151,7 +1172,7 @@ export const Header: React.FC<HeaderProps> = ({
 
                   {/* System Trust & Session Security Badges */}
                   <div className="py-2.5 border-b border-slate-200 dark:border-slate-800 space-y-1.5 text-xs">
-                    <div className="flex items-center justify-between text-xs uppercase font-bold tracking-wider text-slate-400">
+                    <div className="flex items-center justify-between gap-2 text-xs uppercase font-bold tracking-wider text-slate-400">
                       <span>Zero-Trust Session Posture</span>
                       <span className="text-emerald-500 font-mono lowercase">verified</span>
                     </div>
@@ -1321,16 +1342,18 @@ export const Header: React.FC<HeaderProps> = ({
                   </div>
 
                   {/* Display options (shown here on screens narrower than 1024px) */}
-                  <div className="lg:hidden pt-2 flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => toggleTheme()}
-                      className="sm:hidden h-9 px-3 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold"
-                    >
-                      {isLight ? 'Dark theme' : 'Light theme'}
-                    </button>
-                    <LanguageSelector theme={theme} />
-                    <FontReadabilityMenu />
+                  <div className="lg:hidden pt-2 flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => toggleTheme()}
+                        className="sm:hidden h-9 px-3 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold"
+                      >
+                        {isLight ? 'Dark theme' : 'Light theme'}
+                      </button>
+                      <LanguageSelector theme={theme} />
+                    </div>
+                    <FontReadabilityMenu dropUp />
                   </div>
 
                   {/* Sign Out Action */}

@@ -12,4 +12,7 @@ process.env.ZTNA_WEBHOOK_SECRET = crypto.randomBytes(32).toString('hex');
 process.env.SKANDA_ZTNA_JOBS = 'off';
 process.env.SKANDA_ZTNA_STEP_UP_MODE = 'enforce';
 process.env.NODE_ENV = 'test';
+// L9 database safety guard: schema creation is allowed ONLY for this suite's own temporary database.
+process.env.SKANDA_ZTNA_SCHEMA_AUTOCREATE = '1';
+process.env.SKANDA_ZTNA_SCHEMA_DB_ALLOWLIST = dir;
 export const TEST_DB_DIR = dir;

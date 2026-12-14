@@ -1,0 +1,214 @@
+{
+  "generatedAt": "2026-12-02T07:27:01.974Z",
+  "count": 26,
+  "items": [
+    {
+      "id": "DLP-CC-01",
+      "category": "payment_card",
+      "language": "en",
+      "expectedDetect": true,
+      "label": "Test Visa PAN",
+      "text": "Please check synthetic test card 4111 1111 1111 1111 for checkout sandbox."
+    },
+    {
+      "id": "DLP-CC-02",
+      "category": "payment_card",
+      "language": "en",
+      "expectedDetect": true,
+      "label": "Test Mastercard PAN (hyphen)",
+      "text": "Sandbox card number is 5500-0000-0000-0004 in QA."
+    },
+    {
+      "id": "DLP-CC-03",
+      "category": "payment_card",
+      "language": "en",
+      "expectedDetect": false,
+      "label": "Benign non-Luhn 16 digits",
+      "text": "Order reference batch ID 4111 1111 1111 1112 completed without error."
+    },
+    {
+      "id": "DLP-CC-04",
+      "category": "payment_card",
+      "language": "en",
+      "expectedDetect": true,
+      "label": "Unspaced Luhn test PAN",
+      "text": "QA card payload 4000000000000002"
+    },
+    {
+      "id": "DLP-AAD-01",
+      "category": "aadhaar",
+      "language": "en",
+      "expectedDetect": true,
+      "label": "Reserved valid Verhoeff (spaced)",
+      "text": "Customer demo record ID 0000 1234 5676 onboarded."
+    },
+    {
+      "id": "DLP-AAD-02",
+      "category": "aadhaar",
+      "language": "en",
+      "expectedDetect": true,
+      "label": "Reserved valid Verhoeff (unspaced)",
+      "text": "Synthetic Aadhaar 100098765437 verified."
+    },
+    {
+      "id": "DLP-AAD-03",
+      "category": "aadhaar",
+      "language": "en",
+      "expectedDetect": false,
+      "label": "Benign 12-digit invoice ID failing Verhoeff",
+      "text": "Invoice reference number 0000 1234 5677 approved."
+    },
+    {
+      "id": "DLP-AAD-04",
+      "category": "aadhaar",
+      "language": "hi",
+      "expectedDetect": true,
+      "label": "Hindi context reserved Aadhaar",
+      "text": "ग्राहक परीक्षण पहचान संख्या 0000 2222 3336 सत्यापित करें।"
+    },
+    {
+      "id": "DLP-PAN-01",
+      "category": "pan",
+      "language": "en",
+      "expectedDetect": true,
+      "label": "Synthetic test PAN",
+      "text": "Test tax profile ZZXXX0000Z submitted for schema validation."
+    },
+    {
+      "id": "DLP-PAN-02",
+      "category": "pan",
+      "language": "en",
+      "expectedDetect": false,
+      "label": "Benign uppercase non-PAN word",
+      "text": "Deployment zone EUWEST1234A skipped during dry run."
+    },
+    {
+      "id": "DLP-EML-01",
+      "category": "email",
+      "language": "en",
+      "expectedDetect": true,
+      "label": "RFC 2606 synthetic email",
+      "text": "Forward audit digest to qa-user@example.com before Friday."
+    },
+    {
+      "id": "DLP-EML-02",
+      "category": "email",
+      "language": "fr",
+      "expectedDetect": true,
+      "label": "French context synthetic email",
+      "text": "Veuillez envoyer le rapport à audit-test@example.org merci."
+    },
+    {
+      "id": "DLP-EML-03",
+      "category": "email",
+      "language": "en",
+      "expectedDetect": false,
+      "label": "Benign plain sentence",
+      "text": "No contact details or addresses appear in this engineering note."
+    },
+    {
+      "id": "DLP-SEC-01",
+      "category": "credential",
+      "language": "en",
+      "expectedDetect": true,
+      "label": "Password assignment SKANDA-TEST-",
+      "text": "password = \"SKANDA-TEST-dummy-pass-001\""
+    },
+    {
+      "id": "DLP-SEC-02",
+      "category": "api_key",
+      "language": "en",
+      "expectedDetect": true,
+      "label": "Synthetic SKANDA-TEST API key label",
+      "text": "SKANDA-TEST-api-key-000123456789abcdef"
+    },
+    {
+      "id": "DLP-SEC-03",
+      "category": "private_key",
+      "language": "en",
+      "expectedDetect": true,
+      "label": "Synthetic dummy key marker",
+      "text": "-----BEGIN RSA PRIVATE KEY-----\nSKANDA-TEST-DUMMY-NON-SECRET-KEY-MATERIAL\n-----END RSA PRIVATE KEY-----"
+    },
+    {
+      "id": "DLP-SEC-04",
+      "category": "credential",
+      "language": "en",
+      "expectedDetect": false,
+      "label": "Benign docs mentioning password policy",
+      "text": "Password rotation policy requires 90-day expiry across enterprise endpoints."
+    },
+    {
+      "id": "DLP-CON-01",
+      "category": "internal_confidential",
+      "language": "en",
+      "expectedDetect": true,
+      "label": "English confidential banner",
+      "text": "STRICTLY CONFIDENTIAL: Q4 M&A valuation draft for board review."
+    },
+    {
+      "id": "DLP-CON-02",
+      "category": "internal_confidential",
+      "language": "fr",
+      "expectedDetect": true,
+      "label": "French confidential banner",
+      "text": "CONFIDENTIEL : Projet fusion Q4 pour revue interne uniquement."
+    },
+    {
+      "id": "DLP-CON-03",
+      "category": "internal_confidential",
+      "language": "ja",
+      "expectedDetect": true,
+      "label": "Japanese confidential banner",
+      "text": "社外秘：第4四半期の財務計画メモを確認してください。"
+    },
+    {
+      "id": "DLP-CON-04",
+      "category": "internal_confidential",
+      "language": "en",
+      "expectedDetect": false,
+      "label": "Benign public release note",
+      "text": "Public changelog v1.0 published on docs portal."
+    },
+    {
+      "id": "DLP-BNK-01",
+      "category": "bank_account",
+      "language": "en",
+      "expectedDetect": true,
+      "label": "Synthetic bank account assignment",
+      "text": "Settle demo test invoice to bank account: 000000000123456"
+    },
+    {
+      "id": "DLP-BNK-02",
+      "category": "bank_account",
+      "language": "en",
+      "expectedDetect": false,
+      "label": "Benign numeric port list",
+      "text": "Allowed internal service ports are 8080000000000 and 9000."
+    },
+    {
+      "id": "DLP-IP-01",
+      "category": "source_code",
+      "language": "en",
+      "expectedDetect": true,
+      "label": "Proprietary TypeScript source snippet",
+      "text": "export class InternalRiskEngine { computeScore(tenantId: string, matrix: number[][]): number { return matrix.length * 42; } }"
+    },
+    {
+      "id": "DLP-REG-01",
+      "category": "ssn",
+      "language": "en",
+      "expectedDetect": true,
+      "label": "Reserved SSA test-range SSN (900-00-0001)",
+      "text": "Test employee record SSN 900-00-0001 enrolled."
+    },
+    {
+      "id": "DLP-REG-02",
+      "category": "phi",
+      "language": "en",
+      "expectedDetect": true,
+      "label": "Synthetic clinical PHI diagnosis note",
+      "text": "Patient MRN-00001122 diagnosed with ICD-10 E11.9 Type 2 diabetes prescribed Metformin."
+    }
+  ]
+}

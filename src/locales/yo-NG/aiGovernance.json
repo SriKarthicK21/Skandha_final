@@ -1,0 +1,16 @@
+{
+  "title": "AI Governance (ISO/IEC 42001:2023)",
+  "modelInventory": "AI System & Model Registry",
+  "riskAssessment": "Algorithmic Risk Assessment",
+  "transparency": "Model Transparency & Bias Verification",
+  "table": {
+    "modelId": "Model ID",
+    "name": "AI System Title",
+    "provider": "Underlying LLM / Model Architecture",
+    "useCase": "Business Intent & Automation Scope",
+    "riskTier": "AI Risk Level (High / Medium / Low)",
+    "biasEvaluated": "Algorithmic Fairness Evaluated",
+    "humanInTheLoop": "Human-in-the-Loop Safeguard",
+    "status": "Governance Approval Status"
+  }
+}

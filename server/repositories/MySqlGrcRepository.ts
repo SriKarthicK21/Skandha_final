@@ -61,35 +61,35 @@ abstract class MySqlBaseRepository {
   }
 
   protected async execute<T = any>(sql: string, params: unknown[] = []): Promise<{ rows: T[]; rowCount: number }> {
-    const [rows, fieldData] = await this.pool.execute<T[]>(sql, params);
-    return { rows, rowCount: Array.isArray(rows) ? rows.length : 0 };
+    const [rows] = await this.pool.execute<mysql.RowDataPacket[]>(sql, params as any[]);
+    return { rows: rows as T[], rowCount: Array.isArray(rows) ? rows.length : 0 };
   }
 
-  protected async executeSingle(sql: string, params: unknown[] = []): Promise<[any, mysql.FieldPacket?]> {
-    const [rows] = await this.pool.execute(sql, params);
-    return [rows, undefined];
+  protected async executeSingle(sql: string, params: unknown[] = []): Promise<[any, mysql.FieldPacket[]?]> {
+    const [rows, fields] = await this.pool.execute(sql, params as any[]);
+    return [rows, fields];
   }
 
   protected async executeMany(sql: string, paramsList: unknown[][]): Promise<{ changes: number; affectedRows: number }[]> {
     const results: { changes: number; affectedRows: number }[] = [];
     for (const params of paramsList) {
-      const [[row]] = await this.pool.execute(sql, params);
+      const [result] = await this.pool.execute<mysql.ResultSetHeader>(sql, params as any[]);
       results.push({
-        changes: row?.changes || 0,
-        affectedRows: row?.affectedRows || 0,
+        changes: result?.affectedRows || 0,
+        affectedRows: result?.affectedRows || 0,
       });
     }
     return results;
   }
 
   protected async queryOne<T = any>(sql: string, params: unknown[] = []): Promise<T | null> {
-    const [{ }] = await this.pool.execute<T[]>(sql, params);
-    return {} as T || null;
+    const [rows] = await this.pool.execute<mysql.RowDataPacket[]>(sql, params as any[]);
+    return rows.length > 0 ? (rows[0] as T) : null;
   }
 
   protected async queryFirstRow<T = any>(sql: string, params: unknown[] = []): Promise<T | null> {
-    const [rows] = await this.pool.execute<T[]>(sql, params);
-    return rows.length > 0 ? rows[0] : null;
+    const [rows] = await this.pool.execute<mysql.RowDataPacket[]>(sql, params as any[]);
+    return rows.length > 0 ? (rows[0] as T) : null;
   }
 
   protected async close(): Promise<void> {
@@ -125,13 +125,10 @@ export class MySqlGrcRepository extends MySqlBaseRepository {
   }
 
   public async getTenantById(id: string): Promise<any | null> {
-    const [{ }] = await this.executeSingle(
+    const row = await this.queryFirstRow<any>(
       'SELECT * FROM tenants WHERE id = ? OR tenant_code = ? LIMIT 1',
       [id, id]
     );
-    if (!row) return null;
-    // Handle both row object and array formats
-    const row = typeof row === 'object' && !Array.isArray(row) ? row : [];
     if (!row) return null;
     return {
       id: row.id,
@@ -224,12 +221,10 @@ export class MySqlGrcRepository extends MySqlBaseRepository {
   }
 
   public async getOrganizationById(id: string): Promise<any | null> {
-    const [{ }] = await this.executeSingle(
+    const row = await this.queryFirstRow<any>(
       'SELECT * FROM organizations WHERE id = ? LIMIT 1',
       [id]
     );
-    if (!row) return null;
-    const row = typeof row === 'object' && !Array.isArray(row) ? row : [];
     if (!row) return null;
     return {
       id: row.id,
@@ -317,12 +312,10 @@ export class MySqlGrcRepository extends MySqlBaseRepository {
   }
 
   public async getAssetById(tenantId: string, id: string): Promise<any | null> {
-    const [{ }] = await this.executeSingle(
+    const row = await this.queryFirstRow<any>(
       'SELECT * FROM assets WHERE tenant_id = ? AND id = ? LIMIT 1',
       [tenantId, id]
     );
-    if (!row) return null;
-    const row = typeof row === 'object' && !Array.isArray(row) ? row : [];
     if (!row) return null;
     const parsed = row.data ? JSON.parse(row.data) : {};
     return {
@@ -423,12 +416,10 @@ export class MySqlGrcRepository extends MySqlBaseRepository {
   }
 
   public async getRiskById(tenantId: string, id: string): Promise<any | null> {
-    const [{ }] = await this.executeSingle(
+    const row = await this.queryFirstRow<any>(
       'SELECT * FROM risks WHERE tenant_id = ? AND (id = ? OR risk_code = ?) LIMIT 1',
       [tenantId, id, id]
     );
-    if (!row) return null;
-    const row = typeof row === 'object' && !Array.isArray(row) ? row : [];
     if (!row) return null;
     const parsed = row.data ? JSON.parse(row.data) : {};
     return {
@@ -465,7 +456,7 @@ export class MySqlGrcRepository extends MySqlBaseRepository {
         id, tenant_id, organization_id, risk_code, title, category, description,
         likelihood, impact, inherent_score, residual_score, status, treatment,
         treatment_plan, owner, data, created_at, updated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [id, tenantId, (risk as any).organizationId || null,
         (risk as any).riskCode || (risk as any).code || id,
         risk.title || 'Untitled Risk',
@@ -555,12 +546,10 @@ export class MySqlGrcRepository extends MySqlBaseRepository {
   }
 
   public async getControlByCode(tenantId: string, code: string): Promise<any | null> {
-    const [{ }] = await this.executeSingle(
+    const row = await this.queryFirstRow<any>(
       'SELECT * FROM controls WHERE tenant_id = ? AND control_code = ? LIMIT 1',
       [tenantId, code]
     );
-    if (!row) return null;
-    const row = typeof row === 'object' && !Array.isArray(row) ? row : [];
     if (!row) return null;
     return {
       id: row.id,
@@ -639,12 +628,10 @@ export class MySqlGrcRepository extends MySqlBaseRepository {
   }
 
   public async getEvidenceById(tenantId: string, id: string): Promise<any | null> {
-    const [{ }] = await this.executeSingle(
+    const row = await this.queryFirstRow<any>(
       'SELECT * FROM evidence WHERE tenant_id = ? AND id = ? LIMIT 1',
       [tenantId, id]
     );
-    if (!row) return null;
-    const row = typeof row === 'object' && !Array.isArray(row) ? row : [];
     if (!row) return null;
     const parsed = row.data ? JSON.parse(row.data) : {};
     return {
@@ -674,7 +661,7 @@ export class MySqlGrcRepository extends MySqlBaseRepository {
       `INSERT INTO evidence (
         id, tenant_id, control_id, control_code, title, file_name, file_path,
         sha256_hash, status, reviewed_by, reviewer_notes, data, created_at, updated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [id, tenantId, evidence.controlId || '', evidence.controlCode || '',
         evidence.title, evidence.fileName || '', evidence.filePath || '',
         evidence.sha256Hash || evidence.hash || 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
@@ -748,12 +735,10 @@ export class MySqlGrcRepository extends MySqlBaseRepository {
   }
 
   public async getFindingById(tenantId: string, id: string): Promise<any | null> {
-    const [{ }] = await this.executeSingle(
+    const row = await this.queryFirstRow<any>(
       'SELECT * FROM findings WHERE tenant_id = ? AND (id = ? OR finding_code = ?) LIMIT 1',
       [tenantId, id, id]
     );
-    if (!row) return null;
-    const row = typeof row === 'object' && !Array.isArray(row) ? row : [];
     if (!row) return null;
     const parsed = row.data ? JSON.parse(row.data) : {};
     return {
@@ -855,12 +840,10 @@ export class MySqlGrcRepository extends MySqlBaseRepository {
   }
 
   public async getExceptionById(tenantId: string, id: string): Promise<any | null> {
-    const [{ }] = await this.executeSingle(
+    const row = await this.queryFirstRow<any>(
       'SELECT * FROM security_exceptions WHERE tenant_id = ? AND (id = ? OR exception_code = ?) LIMIT 1',
       [tenantId, id, id]
     );
-    if (!row) return null;
-    const row = typeof row === 'object' && !Array.isArray(row) ? row : [];
     if (!row) return null;
     const parsed = row.data ? JSON.parse(row.data) : {};
     return {
@@ -888,7 +871,7 @@ export class MySqlGrcRepository extends MySqlBaseRepository {
       `INSERT INTO security_exceptions (
         id, tenant_id, exception_code, title, reason, compensating_controls,
         approved_by, expiry_date, status, data, created_at, updated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [id, tenantId, exception.exceptionCode || exception.code || '',
         exception.title || 'Unknown Exception',
         exception.reason || '',
@@ -956,12 +939,10 @@ export class MySqlGrcRepository extends MySqlBaseRepository {
   }
 
   public async getConnector(tenantId: string, provider: string): Promise<any | null> {
-    const [{ }] = await this.executeSingle(
+    const row = await this.queryFirstRow<any>(
       'SELECT * FROM connectors WHERE tenant_id = ? AND provider = ? LIMIT 1',
       [tenantId, provider]
     );
-    if (!row) return null;
-    const row = typeof row === 'object' && !Array.isArray(row) ? row : [];
     if (!row) return null;
     return {
       id: row.id,

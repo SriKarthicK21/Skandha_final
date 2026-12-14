@@ -1,0 +1,13 @@
+Event_Type,Subsystem,Severity,Payload_Hash_Bound,Canary_Surveillance,Description
+LIRA_SOURCE_REGISTERED,Sources,INFO,true,false,New legal source registered in quarantine
+LIRA_SOURCE_VERIFIED,Sources,NOTICE,true,false,Legal source trust level promoted by qualified legal reviewer
+LIRA_DOC_VERSION_COMMITTED,Documents,NOTICE,true,false,Bitemporal document version published to legal catalogue
+LIRA_MATTER_CREATED,Matters,INFO,true,true,New legal matter initiated with participant ACL
+LIRA_PRIVILEGE_CLAIMED,Matters,WARNING,true,true,Legal professional asserted attorney-client privilege over matter
+LIRA_PRIVILEGE_DENIAL,Matters,ALERT,true,false,Unauthorized user attempted to view or modify privileged legal matter
+LIRA_INTERPRETATION_SUBMITTED,Interpretations,INFO,true,true,Draft interpretation submitted for formal legal review
+LIRA_INTERPRETATION_APPROVED,Interpretations,NOTICE,true,true,Four-Eyes qualified approval granted to interpretation
+LIRA_APPLICABILITY_DECIDED,Applicability,NOTICE,true,false,Formal applicability determination recorded with rationale
+LIRA_CHANGE_EVENT_PROCESSED,Changes,NOTICE,true,false,Regulatory change event evaluated across tenant control graph
+LIRA_QUALIFICATION_GRANTED,Governance,WARNING,true,false,Professional legal credential verified and granted to user
+LIRA_LEGAL_HOLD_APPLIED,Matters,ALERT,true,true,Legal hold imposed freezing automated document deletion

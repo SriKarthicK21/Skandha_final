@@ -1,0 +1,21 @@
+Entity_ID,Entity_Name,Scope,Existing_Module_Or_Table,Architectural_Fit,Consumers_Affected,Migration_Risk,Reason_For_Net_New_Or_Fit
+E-01,LegalSource,Global,cm_import_sources (016_ucme.sql:12),Extend,UCME Import Engine,Low,Add authority class official URL last verified date and licence class
+E-02,LegalSourceVersion,Global,cm_import_batches (016_ucme.sql:54),Extend,UCME Import Engine,Low,Add source version identifier canonical content hash and raw file hash
+E-03,LegalDocument,Global,None,Net-New Table (lira_legal_documents),None,None,Dedicated entity for legal instruments (Acts Rules Circulars Decrees)
+E-04,LegalDocumentVersion,Global,None,Net-New Table (lira_legal_document_versions),None,None,Bitemporal version records (valid time transaction time language amendment)
+E-05,Jurisdiction,Global,src/data/frameworkMasterCatalogData.ts,Net-New Table (lira_jurisdictions),Framework Factory,Low,Hierarchical DAG structure with parent-child relationships and supranational membership
+E-06,RegulatoryAuthority,Global,Implicit string fields,Net-New Table (lira_regulatory_authorities),Frameworks,Low,Authoritative publisher records (MeitY MAS EDPB FTC PDPC)
+E-07,LegalProvision,Global,Partial in cm_requirements (013_control_mapping.sql:63),Net-New Table (lira_legal_provisions),UCME Requirements,Medium,Granular statutory articles sections clauses schedules with bitemporal valid time
+E-08,LegalRelationship,Global,None,Net-New Table (lira_legal_relationships),None,None,Typed graph edges connecting provisions (amends repeals supersedes transposes)
+E-09,LegalMatter,Tenant,None,Net-New Table (lira_legal_matters),None,None,Tenant legal inquiries and disputes with participant ACLs and existence-leak protection
+E-10,LegalInterpretation,Tenant,None,Net-New Table (lira_legal_interpretations),None,None,Formal counsel interpretation of provisions with versioned Four-Eyes approval
+E-11,RegulatoryObligation,Global,cm_requirements (013_control_mapping.sql:63),Reuse & Extend,UCME Mapping Engine,Low,Normalised obligations stored in cm_requirements with lira_obligation_extensions
+E-12,ApplicabilityQuestionnaire,Global,server/onboardingRoutes.ts,Reuse & Extend,Onboarding Engine,Low,Versioned questionnaires with structured criteria referencing statutory thresholds
+E-13,ApplicabilityAssessment,Tenant,cm_applicability_decisions (013_control_mapping.sql:391),Extend,UCME Readiness Engine,Medium,Add CONDITIONALLY_APPLICABLE and REQUIRES_LEGAL_REVIEW with trace of answers
+E-14,LegalReview,Tenant,cm_mapping_reviews (013_control_mapping.sql:362),Net-New Table (lira_legal_reviews),None,None,Formal review records capturing reviewer qualifications conflict declarations and findings
+E-15,LegalApproval,Tenant,Column fields across tables,Net-New Table (lira_legal_approvals),PolicyRegistry,Low,Immutable approval records cryptographically bound to policy versions and content hash
+E-16,ApprovalPolicy,Global/Tenant,server/services/controlMapping/policies/PolicyRegistry.ts,Extend,PolicyRegistry,Low,Declarative versioned multi-step approval policy engine with Four-Eyes author exclusion
+E-17,Qualification,Tenant,None (Roles in server/rbac/permissions.ts),Net-New Table (lira_user_qualifications),RBAC Middleware,Low,Verified professional attributes (bar admissions licenses privacy credentials)
+E-18,LegalChangeEvent,Global,In-memory RegulatoryChangeDetectionService.ts,Net-New Table (lira_legal_change_events),Change Detection,Low,Persisted verified regulatory amendments driving per-tenant impact analysis
+E-19,ObligationControlMapping,Tenant/Global,cm_requirement_mappings (controlMappingRepository.ts),100% Reuse,UCME Mapping Engine,Zero,100% reuse of UCME 6-relationship vocabulary and Four-Eyes workflow
+E-20,LegalEvidence,Tenant,SecureEvidenceService.ts and data/evidence_vault/,Reuse & Extend,Evidence Hub,Low,Reuses Evidence Hub vault and SHA-256 digests; adds matter ACL inheritance

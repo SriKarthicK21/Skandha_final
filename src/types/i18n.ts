@@ -7,16 +7,24 @@ export type SupportedLocale =
   | 'en-IN'
   | 'ta-IN'
   | 'hi-IN'
+  | 'en-US'
+  | 'en-GB'
+  | 'de-DE'
+  | 'en-PH'
+  | 'fil-PH'
   | 'en-SG'
   | 'zh-SG'
   | 'ms-SG'
   | 'ta-SG'
-  | 'en-PH'
-  | 'fil-PH';
+  | 'ja-JP'
+  | 'en-NG'
+  | 'ha-NG'
+  | 'yo-NG'
+  | 'ig-NG';
 
-export type SupportedCountryCode = 'IN' | 'SG' | 'PH';
+export type SupportedCountryCode = 'IN' | 'US' | 'GB' | 'DE' | 'PH' | 'SG' | 'JP' | 'NG';
 
-export type SupportedCurrencyCode = 'INR' | 'SGD' | 'PHP';
+export type SupportedCurrencyCode = 'INR' | 'USD' | 'GBP' | 'EUR' | 'PHP' | 'SGD' | 'JPY' | 'NGN';
 
 export type WritingDirection = 'ltr' | 'rtl';
 

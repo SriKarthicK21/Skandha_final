@@ -1,0 +1,102 @@
+diff --git a/server.ts b/server.ts
+index 7ab8a0e..6d4b474 100644
+--- a/server.ts
++++ b/server.ts
+@@ -79,6 +79,8 @@ import {
+   getTenantStreamStats,
+ } from './server/lib/tenantSseHub.js';
+ import { isSafeTenantId } from './server/lib/requestIdentity.js';
++import { enterpriseAuditService } from './server/services/EnterpriseAuditService.js';
++import { findForbiddenPersistenceKey } from './server/lib/persistenceKeyGuard.js';
+ import { authRouter } from './server/authRoutes.js';
+ import { trustCenterRouter } from './server/trustCenterRoutes.js';
+ import { crossFrameworkRouter } from './server/crossFrameworkComplianceRoutes.js';
+@@ -641,7 +643,11 @@ async function ensureDataDir() {
+   }
+ }
+ 
+-app.get('/api/persistence/status', (req, res) => {
++// Gate 3b-2 (WS-5, F-01): every /api/persistence/* route requires a verified token.
++// The blob itself is one global file; its format is deliberately NOT changed here.
++// AI Guardian keys may never be written through this API.
++
++app.get('/api/persistence/status', authenticateTenant, (req, res) => {
+   const exists = fs.existsSync(GRC_DB_PATH);
+   let sizeBytes = 0;
+   let lastModified = null;
+@@ -662,14 +668,46 @@ app.get('/api/persistence/status', (req, res) => {
+   });
+ });
+ 
+-app.post('/api/persistence/save', async (req, res) => {
++app.post('/api/persistence/save', authenticateTenant, async (req, res) => {
+   try {
+     await ensureDataDir();
+-    const { state, tenantId = 'tenant-acme', timestamp = new Date().toISOString() } = req.body;
++
++    // Gate 3b-2 (WS-5): the tenant is the token tenant. A body tenantId is ignored
++    // (no longer defaults to 'tenant-acme'), and AI Guardian keys are refused here
++    // because they belong to the tenant-scoped stores, not this global blob.
++    const tenantId = req.tenantContext?.tenantId;
++    if (!isSafeTenantId(tenantId)) {
++      return res.status(401).json({ success: false, error: 'A verified tenant is required.', code: 'AUTH_TOKEN_MISSING' });
++    }
++
++    const { state, timestamp = new Date().toISOString() } = req.body;
+     if (!state) {
+       return res.status(400).json({ error: 'Payload state is required' });
+     }
+ 
++    const forbiddenKey = findForbiddenPersistenceKey(state);
++    if (forbiddenKey) {
++      try {
++        enterpriseAuditService.recordAuditLog({
++          tenantId,
++          actor: req.tenantContext?.email || req.tenantContext?.userId || 'unknown',
++          actorRole: req.tenantContext?.role || 'UNKNOWN',
++          action: 'PERSISTENCE_FORBIDDEN_KEY_WRITE_BLOCKED',
++          entity: 'PersistenceBlob',
++          entityId: '/api/persistence/save',
++          reason: `State carried a reserved AI Guardian key ('${forbiddenKey.slice(0, 24)}'); write refused.`,
++          actorIp: (req.ip as string) || 'unknown'
++        } as any);
++      } catch {
++        // Audit failure must not allow the write.
++      }
++      return res.status(403).json({
++        success: false,
++        error: 'Forbidden: AI Guardian keys cannot be stored in the persistence blob.',
++        code: 'PERSISTENCE_RESERVED_KEY_BLOCKED'
++      });
++    }
++
+     const payload = {
+       tenantId,
+       lastSyncedAt: timestamp,
+@@ -694,13 +732,25 @@ app.post('/api/persistence/save', async (req, res) => {
+   }
+ });
+ 
+-app.get('/api/persistence/load', async (req, res) => {
++app.get('/api/persistence/load', authenticateTenant, async (req, res) => {
+   try {
++    const tenantId = req.tenantContext?.tenantId;
++    if (!isSafeTenantId(tenantId)) {
++      return res.status(401).json({ success: false, error: 'A verified tenant is required.', code: 'AUTH_TOKEN_MISSING' });
++    }
++
+     if (!fs.existsSync(GRC_DB_PATH)) {
+       return res.json({ found: false, state: null });
+     }
+     const raw = await fsPromises.readFile(GRC_DB_PATH, 'utf-8');
+     const parsed = JSON.parse(raw);
++
++    // Gate 3b-2 (WS-5): the blob is one file for one tenant. A caller from another
++    // tenant gets an empty result — never someone else's business records.
++    if (parsed?.tenantId && parsed.tenantId !== tenantId) {
++      return res.json({ found: false, state: null, tenantScoped: true });
++    }
++
+     return res.json({
+       found: true,
+       lastSyncedAt: parsed.lastSyncedAt,

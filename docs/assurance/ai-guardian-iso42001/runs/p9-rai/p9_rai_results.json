@@ -1,0 +1,66 @@
+{
+  "executedAt": "2026-12-02T11:45:38.768Z",
+  "sentinelHasMasFeatText": true,
+  "raiArtefacts": [
+    {
+      "id": "RAI-01",
+      "artefact": "NIST AI RMF Crosswalk",
+      "classification": "ABSENT",
+      "basis": "Text references only; no live NIST scoring workflow"
+    },
+    {
+      "id": "RAI-02",
+      "artefact": "EU AI Act Crosswalk",
+      "classification": "STATIC_DOCUMENT_ONLY",
+      "basis": "Static euAiActCrosswalk labels on Annex A table; no EU Annex III/Article 9 enforcement workflow"
+    },
+    {
+      "id": "RAI-03",
+      "artefact": "MAS FEAT Crosswalk",
+      "classification": "STATIC_DOCUMENT_ONLY",
+      "basis": "Static masFeatCrosswalk string tags + FEATGenAIRiskSentinel UI is demo-gated (`not available` by default)"
+    },
+    {
+      "id": "RAI-04",
+      "artefact": "Bias / Fairness Evaluation (Fairlearn/Demographic Parity)",
+      "classification": "STATIC_DOCUMENT_ONLY",
+      "basis": "Mentioned only inside hardcoded CAPA prose string `NC-42001-01`; zero runtime fairness calculation or dataset evaluation"
+    },
+    {
+      "id": "RAI-05",
+      "artefact": "Explainability & Model Cards",
+      "classification": "STATIC_DOCUMENT_ONLY",
+      "basis": "Hardcoded string references (`ACT-02`); no structured live Model Card generator persisted to DB"
+    },
+    {
+      "id": "RAI-06",
+      "artefact": "Drift & Hallucination Monitoring Telemetry",
+      "classification": "STATIC_DOCUMENT_ONLY",
+      "basis": "iso42001Service.getTelemetryData() & /api/v1/iso42001/telemetry return seeded mock metrics (hallucinationRatePercent 0.40%, driftIndexPsi 0.009)"
+    },
+    {
+      "id": "RAI-07",
+      "artefact": "Adversarial Red Teaming / Prompt Injection Defence",
+      "classification": "STATIC_DOCUMENT_ONLY",
+      "basis": "POST /redteam & /iso42001-redteam return simulated=true mock records without probing live AI models; however OutboundDataProtection does perform real secret/PII redaction on ProviderRouter path"
+    },
+    {
+      "id": "RAI-08",
+      "artefact": "Human Oversight (HITL / Activation Locks)",
+      "classification": "STRUCTURED_WORKFLOW",
+      "basis": "ActivationLockGuard & PolicyService enforce real cryptographic dual-custody / SoD checks in code; however ISO/IEC 42001 POST /ai-sia SoD has live omitted-approvedBy bypass & AI Guardian device lock passes bad string arg"
+    },
+    {
+      "id": "RAI-09",
+      "artefact": "AI System Impact Assessment (AI-SIA)",
+      "classification": "STRUCTURED_RECORD_ONLY",
+      "basis": "Structured scoring form & API endpoint (`POST /ai-sia`) exist, but RAM-only (`0` DB tables), localStorage leak on UI, and broken SoD bypass (`ESC-AIA-P0-02`)"
+    },
+    {
+      "id": "RAI-10",
+      "artefact": "Third-Party AI Vendor / ZDR Due Diligence",
+      "classification": "STATIC_DOCUMENT_ONLY",
+      "basis": "`GET /api/v1/iso42001/suppliers` returns static global array ignoring tenantId; UI component reads/writes un-tenant-keyed localStorage"
+    }
+  ]
+}

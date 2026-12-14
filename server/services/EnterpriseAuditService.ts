@@ -115,6 +115,15 @@ export class EnterpriseAuditService {
     requestId?: string;
     correlationId?: string;
     result?: 'SUCCESS' | 'FAILURE' | 'DENIED';
+  }, opts?: {
+    /**
+     * Runs inside the durable ledger's write transaction (same connection), after the record
+     * and its hash are computed and before the record is inserted. Throwing aborts the whole
+     * transaction (nothing is appended) and the error is re-thrown to the caller; there is no
+     * fallback to process memory in this mode. Lets a caller make its own write and the audit
+     * append one atomic unit (idempotency check + insert + append).
+     */
+    inTransaction?: (record: AuditRecord) => void;
   }): AuditRecord {
     const id = `AUDIT-${Date.now()}-${crypto.randomBytes(4).toString('hex')}`;
     const timestamp = new Date().toISOString();
@@ -147,7 +156,18 @@ export class EnterpriseAuditService {
     };
 
     let record: AuditRecord;
-    if (durableAuditLedger.isAvailable()) {
+    if (opts?.inTransaction) {
+      const hook = opts.inTransaction;
+      if (durableAuditLedger.isAvailable()) {
+        // Atomic mode: hook + append commit or roll back together; errors propagate.
+        record = { ...durableAuditLedger.append(prev => { const r = build(prev); hook(r); return r; }), persisted: true };
+      } else {
+        // No durable ledger (non-persistent fallback): single process, nothing to serialize against.
+        const r = build(this.latestIntegrityHash);
+        hook(r);
+        record = { ...r, persisted: false };
+      }
+    } else if (durableAuditLedger.isAvailable()) {
       try {
         record = { ...durableAuditLedger.append(build), persisted: true };
       } catch (err: any) {
@@ -164,6 +184,11 @@ export class EnterpriseAuditService {
     this.auditLogStore.push(record);
     if (this.auditLogStore.length > 10000) this.auditLogStore.splice(0, this.auditLogStore.length - 10000);
     return record;
+  }
+
+  /** Capability flag for callers that need the atomic `inTransaction` hook of recordAuditLog. */
+  public supportsInTransactionHook(): boolean {
+    return true;
   }
 
   /** Digest over the mutable payload fields, recomputed from the record on verification. */

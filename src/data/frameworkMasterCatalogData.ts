@@ -1117,10 +1117,9 @@ export const MASTER_CROSS_FRAMEWORK_MAPPINGS: CrossFrameworkMappingEdge[] = [
     targetFrameworkId: 'fw-soc2-tsc-2017',
     targetRequirementCode: 'CC6.1',
     confidence: 'EXACT',
-    provenance: 'OFFICIAL_MAPPING',
+    provenance: 'SKANDA_INTERPRETATION',
     mappingRationale: 'Both ISO 27001:2022 A.5.15 (Access control) and SOC 2 CC6.1 mandate logical access control restrictions and multi-factor authentication for sensitive infrastructure.',
-    verifiedBy: 'Lead ISO 27001 & SOC 2 Principal Architect',
-    verifiedAt: '2026-09-15T10:00:00Z'
+    validationStatus: 'SEEDED_PENDING_VALIDATION'
   },
   {
     mappingId: 'MAP-MFA-ISO-NIST',
@@ -1130,10 +1129,9 @@ export const MASTER_CROSS_FRAMEWORK_MAPPINGS: CrossFrameworkMappingEdge[] = [
     targetFrameworkId: 'fw-nist-csf-2-0',
     targetRequirementCode: 'PR.AA-01',
     confidence: 'EXACT',
-    provenance: 'OFFICIAL_MAPPING',
+    provenance: 'SKANDA_INTERPRETATION',
     mappingRationale: 'Direct crosswalk between ISO Access Control and NIST CSF 2.0 PR.AA-01 (Identities and credentials for authorized users, services, and hardware are managed).',
-    verifiedBy: 'Senior NIST Cybersecurity Architect',
-    verifiedAt: '2026-09-15T10:00:00Z'
+    validationStatus: 'SEEDED_PENDING_VALIDATION'
   },
   {
     mappingId: 'MAP-MFA-ISO-PCI',
@@ -1143,10 +1141,9 @@ export const MASTER_CROSS_FRAMEWORK_MAPPINGS: CrossFrameworkMappingEdge[] = [
     targetFrameworkId: 'fw-pci-dss-v4-0-1',
     targetRequirementCode: 'Req 8.4.2',
     confidence: 'STRONG',
-    provenance: 'OFFICIAL_MAPPING',
+    provenance: 'SKANDA_INTERPRETATION',
     mappingRationale: 'PCI DSS v4.0.1 Req 8.4.2 specifically mandates MFA for all access into the Cardholder Data Environment (CDE). Exact technical implementation satisfies ISO 27001 A.5.15.',
-    verifiedBy: 'Senior PCI QSA Lead Architect',
-    verifiedAt: '2026-09-17T11:00:00Z'
+    validationStatus: 'SEEDED_PENDING_VALIDATION'
   },
   {
     mappingId: 'MAP-MFA-ISO-MAS',
@@ -1156,10 +1153,9 @@ export const MASTER_CROSS_FRAMEWORK_MAPPINGS: CrossFrameworkMappingEdge[] = [
     targetFrameworkId: 'fw-mas-cyber-hygiene-655',
     targetRequirementCode: 'Para 4(a)',
     confidence: 'EXACT',
-    provenance: 'OFFICIAL_MAPPING',
+    provenance: 'SKANDA_INTERPRETATION',
     mappingRationale: 'MAS Notice 655 Paragraph 4(a) has statutory force requiring 2FA / MFA for all administrator logins to critical financial systems.',
-    verifiedBy: 'MAS TRM Regulatory Architect',
-    verifiedAt: '2026-09-15T12:00:00Z'
+    validationStatus: 'SEEDED_PENDING_VALIDATION'
   },
   {
     mappingId: 'MAP-MFA-ISO-DORA',
@@ -1171,8 +1167,7 @@ export const MASTER_CROSS_FRAMEWORK_MAPPINGS: CrossFrameworkMappingEdge[] = [
     confidence: 'STRONG',
     provenance: 'SKANDA_INTERPRETATION',
     mappingRationale: 'DORA Article 9(4)(c) mandates strong authentication mechanisms for accessing financial entities ICT systems and privileged accounts.',
-    verifiedBy: 'Senior DORA Financial Architect',
-    verifiedAt: '2026-09-19T09:00:00Z'
+    validationStatus: 'SEEDED_PENDING_VALIDATION'
   },
 
   // --- ENCRYPTION (SKANDA-CRYPTO-01) MAPPINGS ---
@@ -1184,10 +1179,9 @@ export const MASTER_CROSS_FRAMEWORK_MAPPINGS: CrossFrameworkMappingEdge[] = [
     targetFrameworkId: 'fw-soc2-tsc-2017',
     targetRequirementCode: 'CC6.6',
     confidence: 'EXACT',
-    provenance: 'OFFICIAL_MAPPING',
+    provenance: 'SKANDA_INTERPRETATION',
     mappingRationale: 'ISO 27001:2022 A.8.24 (Use of cryptography) directly aligns with SOC 2 CC6.6 (Logical boundary protection, encryption of sensitive data in transit and at rest).',
-    verifiedBy: 'Lead ISO & SOC 2 Architect',
-    verifiedAt: '2026-09-15T10:00:00Z'
+    validationStatus: 'SEEDED_PENDING_VALIDATION'
   },
   {
     mappingId: 'MAP-ENC-ISO-PCI',
@@ -1197,10 +1191,9 @@ export const MASTER_CROSS_FRAMEWORK_MAPPINGS: CrossFrameworkMappingEdge[] = [
     targetFrameworkId: 'fw-pci-dss-v4-0-1',
     targetRequirementCode: 'Req 3.4 & 4.2',
     confidence: 'EXACT',
-    provenance: 'OFFICIAL_MAPPING',
+    provenance: 'SKANDA_INTERPRETATION',
     mappingRationale: 'PCI DSS Requirement 3 mandates strong encryption of PAN at rest and Requirement 4 mandates strong cryptography across open, public networks.',
-    verifiedBy: 'Senior PCI QSA Architect',
-    verifiedAt: '2026-09-17T11:30:00Z'
+    validationStatus: 'SEEDED_PENDING_VALIDATION'
   },
   {
     mappingId: 'MAP-ENC-ISO-GDPR',
@@ -1210,10 +1203,9 @@ export const MASTER_CROSS_FRAMEWORK_MAPPINGS: CrossFrameworkMappingEdge[] = [
     targetFrameworkId: 'fw-gdpr-2016-679',
     targetRequirementCode: 'Art 32(1)(a)',
     confidence: 'STRONG',
-    provenance: 'OFFICIAL_MAPPING',
+    provenance: 'SKANDA_INTERPRETATION',
     mappingRationale: 'GDPR Article 32(1)(a) explicitly specifies the pseudonymisation and encryption of personal data as an appropriate technical and organisational measure.',
-    verifiedBy: 'Senior GDPR Privacy Architect',
-    verifiedAt: '2026-09-15T10:00:00Z'
+    validationStatus: 'SEEDED_PENDING_VALIDATION'
   },
   {
     mappingId: 'MAP-ENC-ISO-DPDP',
@@ -1225,8 +1217,7 @@ export const MASTER_CROSS_FRAMEWORK_MAPPINGS: CrossFrameworkMappingEdge[] = [
     confidence: 'STRONG',
     provenance: 'SKANDA_INTERPRETATION',
     mappingRationale: 'India DPDP Act Section 8(5) mandates reasonable security safeguards to prevent personal data breach. Cryptography in transit & at rest is core technical safeguard.',
-    verifiedBy: 'Senior DPDP Privacy Architect',
-    verifiedAt: '2026-09-16T10:30:00Z'
+    validationStatus: 'SEEDED_PENDING_VALIDATION'
   },
 
   // --- AI GOVERNANCE (SKANDA-AI-01) MAPPINGS ---
@@ -1238,10 +1229,9 @@ export const MASTER_CROSS_FRAMEWORK_MAPPINGS: CrossFrameworkMappingEdge[] = [
     targetFrameworkId: 'fw-eu-ai-act-2024-1689',
     targetRequirementCode: 'Art 11 & 14',
     confidence: 'EXACT',
-    provenance: 'OFFICIAL_MAPPING',
+    provenance: 'SKANDA_INTERPRETATION',
     mappingRationale: 'ISO 42001 Annex A.6.2 (AI system lifecycle and technical documentation) directly maps to EU AI Act Article 11 (Technical documentation for High Risk AI) and Article 14 (Human oversight).',
-    verifiedBy: 'Chief AI Governance Architect',
-    verifiedAt: '2026-09-20T11:00:00Z'
+    validationStatus: 'SEEDED_PENDING_VALIDATION'
   },
   {
     mappingId: 'MAP-AI-ISO42001-NISTAI',
@@ -1251,10 +1241,9 @@ export const MASTER_CROSS_FRAMEWORK_MAPPINGS: CrossFrameworkMappingEdge[] = [
     targetFrameworkId: 'fw-nist-ai-rmf-1-0',
     targetRequirementCode: 'MEASURE 2.2',
     confidence: 'STRONG',
-    provenance: 'OFFICIAL_MAPPING',
+    provenance: 'SKANDA_INTERPRETATION',
     mappingRationale: 'ISO 42001 Annex A.7.2 (Data for AI systems) aligns with NIST AI RMF MEASURE 2.2 (Data quality and integrity metrics for model training).',
-    verifiedBy: 'Chief AI Governance Architect',
-    verifiedAt: '2026-09-20T11:00:00Z'
+    validationStatus: 'SEEDED_PENDING_VALIDATION'
   }
 ];
 

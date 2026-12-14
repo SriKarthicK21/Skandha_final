@@ -28,6 +28,7 @@ import {
   MonitoringHealthView,
   MonitoringRuleView,
   SessionBootstrap,
+  clearMonitoringSession,
   liveMonitoringApi
 } from '../../services/liveMonitoring/liveMonitoringApiClient';
 import {
@@ -166,7 +167,10 @@ export const LiveMonitoringWorkspace: React.FC = () => {
   const [justificationDraft, setJustificationDraft] = useState<Record<string, string>>({});
 
   const refreshAll = useCallback(
-    async (options: { silent?: boolean } = {}) => {
+    async (options: { silent?: boolean; clearSession?: boolean } = {}) => {
+      if (options.clearSession) {
+        clearMonitoringSession();
+      }
       if (!options.silent) setBusy('Loading authoritative monitoring records…');
       try {
         const health = await liveMonitoringApi.health(bootstrap);
@@ -265,7 +269,7 @@ export const LiveMonitoringWorkspace: React.FC = () => {
         ]}
         actions={
           <div className="flex flex-wrap items-center gap-2 xl:max-w-2xl xl:justify-end">
-            <Button variant="secondary" icon={RefreshCw} onClick={() => void refreshAll()} disabled={Boolean(busy)}>
+            <Button variant="secondary" icon={RefreshCw} onClick={() => void refreshAll({ clearSession: true })} disabled={Boolean(busy)}>
               Refresh
             </Button>
             <Button

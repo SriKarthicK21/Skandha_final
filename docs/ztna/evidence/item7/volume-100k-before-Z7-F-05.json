@@ -1,0 +1,105 @@
+{
+ "label": "LAB — disposable SQLite, 100000 synthetic history rows (90% target tenant, 10% noise tenant) inserted directly",
+ "rows": 100000,
+ "insertMs": 9189,
+ "explanationGenerationMs": {
+  "n": 500,
+  "p50": 0.41,
+  "p95": 1.2,
+  "p99": 9.98
+ },
+ "latencyMs": {
+  "explorerFirstPage": {
+   "n": 30,
+   "p50": 2.86,
+   "p95": 11.37,
+   "p99": 28.34
+  },
+  "explorerFilterOutcome": {
+   "n": 30,
+   "p50": 1.63,
+   "p95": 2.13,
+   "p99": 4.08
+  },
+  "explorerFilterReason": {
+   "n": 30,
+   "p50": 1.74,
+   "p95": 2.18,
+   "p99": 3.9
+  },
+  "explorerFilterUser": {
+   "n": 30,
+   "p50": 4.3,
+   "p95": 7.79,
+   "p99": 16.18
+  },
+  "explorerKeysetWalk40x100": {
+   "n": 40,
+   "p50": 3.74,
+   "p95": 5,
+   "p99": 5.1
+  },
+  "detail": {
+   "n": 30,
+   "p50": 1.13,
+   "p95": 1.33,
+   "p99": 1.69
+  },
+  "explanation": {
+   "n": 30,
+   "p50": 1.15,
+   "p95": 1.37,
+   "p99": 2.1
+  },
+  "timeline": {
+   "n": 30,
+   "p50": 1.26,
+   "p95": 5.02,
+   "p99": 9.19
+  },
+  "policyTrace": {
+   "n": 30,
+   "p50": 1.12,
+   "p95": 1.37,
+   "p99": 1.39
+  },
+  "evidence": {
+   "n": 30,
+   "p50": 1.4,
+   "p95": 4.01,
+   "p99": 6.3
+  },
+  "analytics30d": {
+   "n": 10,
+   "p50": 2154.42,
+   "p95": 2334.25,
+   "p99": 2334.25
+  },
+  "concurrent25x8": {
+   "n": 200,
+   "p50": 28.48,
+   "p95": 44.02,
+   "p99": 54.35
+  },
+  "contention": {
+   "investigation": {
+    "n": 3793,
+    "p50": 1.69,
+    "p95": 3.96,
+    "p99": 7.01
+   },
+   "investigationErrors": 0,
+   "writer": {
+    "evaluations": 7106,
+    "p50": 0.53,
+    "p95": 1.72,
+    "p99": 12.63,
+    "errors": 0,
+    "busyErrors": 0
+   }
+  }
+ },
+ "explorerQueryPlan": [
+  "SEARCH d USING COVERING INDEX idx_ztna_decisions_keyset (tenant_id=? AND evaluated_at>? AND evaluated_at<?)"
+ ]
+}

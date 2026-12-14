@@ -243,7 +243,7 @@ export const CrossFrameworkGraphView: React.FC<CrossFrameworkGraphViewProps> = (
                         {edge.mappingRationale}
                       </p>
                       <div className="text-xs text-slate-400 font-mono">
-                        Provenance: {edge.provenance} • Verified by {edge.verifiedBy}
+                        Provenance: {edge.provenance} • {edge.verifiedBy ? `Validated by ${edge.verifiedBy}` : 'Seeded — pending validation'}
                       </div>
                     </div>
                   ))}

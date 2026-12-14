@@ -1,0 +1,51 @@
+tests/brandguard-regression.test.ts	[TEST-A] Image Compared with Itself	PASS
+tests/brandguard-regression.test.ts	[TEST-B] Exact Duplicate Image with Different Filename	PASS
+tests/brandguard-regression.test.ts	[TEST-C] Resized Version of Same Image	PASS
+tests/brandguard-regression.test.ts	[TEST-D] Compressed Version of Same Image (JPEG Q25)	PASS
+tests/brandguard-regression.test.ts	[TEST-E] Slightly Modified Version of Same Logo	PASS
+tests/brandguard-regression.test.ts	[TEST-F] Unrelated Photograph (Reported Bug Fixture)	PASS
+tests/brandguard-regression.test.ts	[TEST-G] Logo Embedded inside Webpage Screenshot (Cropped Region Match)	PASS
+tests/brandguard-regression.test.ts	[TEST-H] Corrupted or Unsupported Image Buffer	PASS
+tests/brandguard-regression.test.ts	[TEST-I] Missing Reference Image	PASS
+tests/brandguard-regression.test.ts	[TEST-J] Incorrect Asset-ID / Tenant Cross-Contamination Guard	PASS
+tests/brandguard-regression.test.ts	[TEST-K] Stale Cached Result Invalidation	PASS
+tests/brandguard-regression.test.ts	[TEST-L] Failed / Low Visual Match Gating (No Fabricated Confidence)	PASS
+tests/map-visualization.test.ts	[TEST 1] Natural Earth Basemap Sphere Renders Successfully	PASS
+tests/map-visualization.test.ts	[TEST 2] Country Boundaries Visible & Geometrically Sound (Japan area: 0.0100 sr, bounds: 23x40px)	PASS
+tests/map-visualization.test.ts	[TEST 3] Landmass Base Plate, Country Borders, and Coastlines Meshes Render Correctly	PASS
+tests/map-visualization.test.ts	[TEST 4] Plotted Threat Markers Use Validated Coordinates (6 findings checked)	PASS
+tests/map-visualization.test.ts	[TEST 5] Japan Filter Isolates Tokyo Mirror (tokyo-auth-enterpriseprotectedentity.jp, Risk Score: 82/100)	PASS
+tests/map-visualization.test.ts	[TEST 6] Clearing Filters Restores Expected Baseline (6 findings total)	PASS
+tests/map-visualization.test.ts	[TEST 7] Missing & Micro-State Coordinates Handled Safely with Honest Labels	PASS
+tests/map-visualization.test.ts	[TEST 8] Invalid Geographic Coordinates Strictly Rejected	PASS
+tests/map-visualization.test.ts	[TEST 9] Empty Map Data Gracefully Handled Without Runtime Exceptions	PASS
+tests/map-visualization.test.ts	[TEST 10] Resizing Across Viewports (640px to 1920px) Preserves Scale & Aspect Ratio	PASS
+tests/map-visualization.test.ts	[TEST 11] Contrast Verified Across Light and Dark Color Spaces (Ocean, Land, Coastlines, Borders)	PASS
+tests/map-visualization.test.ts	[TEST 12] Duplicate Map Instance & Memory Leak Protections Verified	PASS
+tests/map-visualization.test.ts	[TEST 13] Map & Top Origin Jurisdictions Synchronized (Ranked: US: 3, NL: 1, CN: 1, JP: 1)	PASS
+tests/map-visualization.test.ts	[TEST 14] Dynamic Tooltip Bounds Clamping Verified (950px, 420px in 1200x600px container)	PASS
+tests/map-visualization.test.ts	[TEST 15] Animated Dash-Flow Threat Vectors & Exfiltration Arcs Validated (Seamless 14px period, 4 origin vectors)	PASS
+tests/map-visualization.test.ts	[TEST 16] Threat Marker Tooltip Payload Integrity Validated (Threat Type, Confidence Score, and Timestamps across all 6 findings)	PASS
+tests/map-visualization.test.ts	[TEST 17] Threat Map Legend Component Taxonomy & Visual Semantics Validated (13 taxonomy entries, active exfiltration vs passive monitoring verified)	PASS
+tests/map-visualization.test.ts	[TEST 18] Standard Zoom-In/Out & Dense Cluster Precision Centering Verified (Extents [1x - 10x], Tokyo centered at [480, 240], US centered at [480, 240])	PASS
+tests/map-visualization.test.ts	[TEST 19] Range-Based Threat Density Filter & High/Low Intensity Toggles Verified (High: 1 hubs / 3 threats, Low: 3 vectors / 3 threats, Legend items: 2)	PASS
+tests/map-visualization.test.ts	[TEST 20] Threat Marker Clustering & Dynamic Unbundling Verified (Zoom 1.0x: 4 markers [3 US threats grouped into 1 cluster] vs Zoom 3.0x: 6 unbundled markers, Legend taxonomy verified)	PASS
+tests/map-visualization.test.ts	[TEST 21] Full-Screen Viewport Expansion & Security Briefing Calculations Verified (4 viewports from 1080p to 4K tested, aspect ratio & tooltip bounds clamped, Escape key exit handler verified)	PASS
+tests/map-visualization.test.ts	[TEST 22] Intuitive Plus/Minus Zoom Control Navigation & Sensitive Area Precision Bounds Verified (5 sensitive corridors tested, standard ±35% and fine-grained ±15% factors verified, [1.0x - 10.0x] extents clamped, keyboard shortcuts [+, -, 0] verified)	PASS
+tests/map-visualization.test.ts	[TEST 23] Dynamic Threat Intelligence Legend & Connector Telemetry Verified (5 active exfiltration streams, 1 passive monitoring vectors, live dash vs dotted styles resolved, non-blocking compact HUD toggle verified)	PASS
+tests/map-visualization.test.ts	[TEST 24] Subtle Breathing Animation for Active Exfiltration Markers Verified (5 active markers breathing with halo/core pulse, 1 passive markers static, 2.8s ease-in-out cycle, WCAG reduced-motion override verified)	PASS
+tests/map-visualization.test.ts	[TEST 25] Threat Timeline Side Panel & Historical Record of Detected Threats for Selected Geographical Region Verified (1 JP threats, 3 US threats, 1 NL threats, 6 global records, chronological sequence and button triggers verified)	PASS
+tests/map-visualization.test.ts	[TEST 26] Structured PDF Threat Report Generation for Selected Geographical Region Verified (JP PDF: 14953B / 1p, US PDF: 21173B / 1p, Global PDF: 31872B / 2p, 'Download Threat Report' button verified)	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 1] Baseline Tenant Mappings Seeding	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 2] Mapping Creation & Version Initialization	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 3] Mapping Versioning & Audit History Preservation	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 4] Single Governed Evidence Artifact Existence	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 5] Governed Multi-Framework Evidence Reuse	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 6] Strict Multi-Tenant Isolation Enforcement	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 7] Scope Mismatch Detection (Staging vs. Production)	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 8] Stale Evidence Expiration Detection	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 9] Contradictory & Revoked Evidence Detection	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 10] Independent Framework Criteria Preservation (ISO vs. MAS TRM)	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 11] Change Impact Dependency Traversal	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 12] Audit Trail Integrity & Cryptographic Sealing	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 13] Persisted Dashboard Summary Calculations	PASS

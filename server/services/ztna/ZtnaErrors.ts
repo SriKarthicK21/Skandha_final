@@ -42,11 +42,11 @@ const HTTP_STATUS: Record<ZtnaErrorCode, number> = {
 export class ZtnaError extends Error {
   public readonly code: ZtnaErrorCode;
   public readonly httpStatus: number;
-  constructor(code: ZtnaErrorCode, message: string) {
+  constructor(code: ZtnaErrorCode, message: string, httpStatus?: number) {
     super(message);
     this.name = 'ZtnaError';
     this.code = code;
-    this.httpStatus = HTTP_STATUS[code];
+    this.httpStatus = httpStatus ?? HTTP_STATUS[code];
   }
 }
 

@@ -19,6 +19,7 @@ import { ZtnaSecurityEvent, ZtnaEventType } from '../../../src/types/ztnaTypes.j
 import { outboxBrokerService } from '../OutboxBrokerService.js';
 import { ztnaContinuousAccessEvaluationService } from './ZtnaContinuousAccessEvaluationService.js';
 import { ZtnaError } from './ZtnaErrors.js';
+import { ztnaWebhookVerificationService } from './ZtnaWebhookVerificationService.js';
 
 export const WEBHOOK_MAX_SKEW_SECONDS = 300;
 const MIN_SECRET_LENGTH = 32;
@@ -32,14 +33,16 @@ export const ZTNA_EVENT_TYPES: ReadonlyArray<ZtnaEventType> = [
 const SEVERITIES = ['INFO', 'LOW', 'MEDIUM', 'HIGH', 'CRITICAL'] as const;
 
 export interface IngestEventInput {
-  tenantId: string;
+  tenantId?: string;
   /** Exact body string that was signed (for JSON bodies: JSON.stringify of the parsed body). */
   body: string;
+  rawBody?: Buffer | string;
   payload: Record<string, any>;
   signature?: string;
   timestamp?: string;
   idempotencyKey?: string;
   source?: string;
+  keyId?: string;
 }
 
 export function resolveWebhookSecret(): string {
@@ -120,9 +123,32 @@ export class ZtnaSecurityEventPipeline {
     caeTriggered: boolean;
     affectedSessionsCount: number;
     evaluationResult?: any;
+    tenantId: string;
   }> {
     const receivedAt = new Date().toISOString();
-    const { idempotencyKey } = this.verify(input);
+    let tenantId = input.tenantId || '';
+    let idempotencyKey = (input.idempotencyKey || '').trim();
+
+    if (input.keyId) {
+      // Per-tenant verified credential ingress (FIND-006 / WS-1 remediation)
+      const result = ztnaWebhookVerificationService.verifyWebhookRequest({
+        keyId: input.keyId,
+        signatureHeader: input.signature,
+        timestampHeader: input.timestamp,
+        idempotencyKey: input.idempotencyKey,
+        rawBody: input.rawBody || input.body,
+        parsedBody: input.payload,
+      });
+      tenantId = result.tenantId;
+      idempotencyKey = result.idempotencyKey;
+    } else {
+      // Legacy global verification (if keyId not provided)
+      const verified = this.verify(input as any);
+      idempotencyKey = verified.idempotencyKey;
+      if (!tenantId) {
+        throw new ZtnaError('VALIDATION_ERROR', 'tenantId is required when keyId is omitted');
+      }
+    }
 
     const p = input.payload || {};
     if (!ZTNA_EVENT_TYPES.includes(p.eventType)) {
@@ -132,13 +158,13 @@ export class ZtnaSecurityEventPipeline {
     if (!SEVERITIES.includes(severity)) throw new ZtnaError('VALIDATION_ERROR', `Unsupported severity '${String(p.severity)}'`);
     const str = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, 200) : undefined);
 
-    if (this.seenRecently(input.tenantId, idempotencyKey) || ztnaRepository.hasSecurityEvent(input.tenantId, idempotencyKey)) {
-      return { accepted: true, duplicate: true, eventId: null, caeTriggered: false, affectedSessionsCount: 0 };
+    if (this.seenRecently(tenantId, idempotencyKey) || ztnaRepository.hasSecurityEvent(tenantId, idempotencyKey)) {
+      return { accepted: true, duplicate: true, eventId: null, caeTriggered: false, affectedSessionsCount: 0, tenantId };
     }
 
     const eventRecord: ZtnaSecurityEvent = {
       eventId: `evt-${crypto.randomUUID()}`,
-      tenantId: input.tenantId,
+      tenantId,
       idempotencyKey,
       eventType: p.eventType,
       subjectUserId: str(p.userId ?? p.subjectUserId),
@@ -146,29 +172,29 @@ export class ZtnaSecurityEventPipeline {
       applicationId: str(p.applicationId),
       sessionId: str(p.sessionId),
       severity,
-      source: str(input.source) || 'SIGNED_WEBHOOK',
+      source: str(input.source) || (input.keyId ? 'TENANT_VERIFIED_WEBHOOK' : 'SIGNED_WEBHOOK'),
       timestamp: receivedAt,
       signatureVerified: true,
       payload: p,
       processed: false,
     };
 
-    const inserted = ztnaRepository.recordSecurityEvent(input.tenantId, eventRecord);
-    this.remember(input.tenantId, idempotencyKey);
+    const inserted = ztnaRepository.recordSecurityEvent(tenantId, eventRecord);
+    this.remember(tenantId, idempotencyKey);
     if (!inserted) {
-      return { accepted: true, duplicate: true, eventId: null, caeTriggered: false, affectedSessionsCount: 0 };
+      return { accepted: true, duplicate: true, eventId: null, caeTriggered: false, affectedSessionsCount: 0, tenantId };
     }
 
     outboxBrokerService.enqueueEvent({
-      tenantId: input.tenantId,
+      tenantId,
       eventType: `ZTNA_EVENT_${eventRecord.eventType}`,
       aggregateType: 'ZTNA_SECURITY_EVENT',
       aggregateId: eventRecord.eventId,
       payload: eventRecord,
     });
 
-    const caeResult = await ztnaContinuousAccessEvaluationService.evaluateSecurityEvent(input.tenantId, eventRecord, { eventReceivedAt: receivedAt });
-    ztnaRepository.markSecurityEventProcessed(input.tenantId, eventRecord.eventId, {
+    const caeResult = await ztnaContinuousAccessEvaluationService.evaluateSecurityEvent(tenantId, eventRecord, { eventReceivedAt: receivedAt });
+    ztnaRepository.markSecurityEventProcessed(tenantId, eventRecord.eventId, {
       actionRequired: caeResult.actionRequired,
       actionType: caeResult.actionType,
       enforcementStatus: caeResult.enforcementStatus,
@@ -183,6 +209,7 @@ export class ZtnaSecurityEventPipeline {
       caeTriggered: caeResult.actionRequired,
       affectedSessionsCount: caeResult.affectedSessionIds.length,
       evaluationResult: caeResult,
+      tenantId,
     };
   }
 

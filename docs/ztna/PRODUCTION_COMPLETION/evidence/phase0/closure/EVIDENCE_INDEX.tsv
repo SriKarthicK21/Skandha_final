@@ -1,0 +1,423 @@
+path	sha256	produced_by
+SECRET_CHECK_EXPORT.txt	33cc589ad93231166a08a02a96629e41e2ad925612746baca9f80057e0a695b4	export_v3.sh (grep -rqF per secret file; exit codes only)
+scripts/v2/e2e_run.sh	44a0f608b54ba1ecea37ca74e6539b20866a10a988dc3199efe1653b11491191	harness source (v2)
+scripts/v2/fallbacks.cjs	8b5b29713505b730e8994b86a34c1a0edfbb638ada3342d82dce727d1a9b2f56	harness source (v2)
+scripts/v2/fp.sh	add4395874c26fe95ce8d3e20cfd90189431662cdd40298c0148027378f8f9db	harness source (v2)
+scripts/v2/master.sh	7d83b710c6de9c57b2b669605eb5675357aa0091ffc92adb6d888df552b33efd	harness source (v2)
+scripts/v2/master2.sh	6429b49feaffcbd8fdb8b75ea56f130ff95e40425ba05231fb3920c4fb83ceda	harness source (v2)
+scripts/v2/mkcopy.sh	63bf79338edb7c8147ec8865466340d82045798675a4f55eee0f9671aa99123d	harness source (v2)
+scripts/v2/recon.cjs	53a99537fc7d26fb6fe30500c92cde2d108a9f7a4975c1b5b746ff68ee4296a5	harness source (v2)
+scripts/v2/run_suites.sh	58c14e66d85a1e0f0ec955eef8d1ce127e481cf841e7a51bff5bdaa9ee66461f	harness source (v2)
+scripts/v2/snapshot.cjs	93207aa5827b39607e4ef3abc43077549393ef4575218d1f0ddfeacc203e8ddc	harness source (v2)
+scripts/v2/startup_trace.sh	7072e05e111536fe404d967ea77c23e1ad002c9acc92f4cabf98f03979c2fb78	harness source (v2)
+scripts/v2/state.cjs	8eadfd366156d359e56b8a423320774e31334b2667686324956a7d48e6d68278	harness source (v2)
+scripts/v3/counts.cjs	6f4f4135fd996692ba6ca90ac4be5cc094d8c4fa74c5e474becd06602422b9bd	harness source (v3)
+scripts/v3/css/attrib.cjs	c82a17ae9279441a3f6841502899382a44000afc996df8e9e9d5bc510435e71e	harness source (v3)
+scripts/v3/css/origin.cjs	656eabb4d0b60feea77a8f018f794184adf0f365cf1662f2dd52ae6c518011a3	harness source (v3)
+scripts/v3/export_v3.sh	2303d33adb29bee3ad9aef9f7f0b7893b2fe7ddd946921691f450214ea704d7f	harness source (v3)
+scripts/v3/master3.sh	56666b3ab34ade79186768120ea8965368aa2d4a17cad5f4c11b6c716f8c1de3	harness source (v3)
+scripts/v3/prep_envs.sh	92592f8974b692c7467ef731124f45090416cfac7a83dfb3e79103fa059f277d	harness source (v3)
+scripts/v3/probe/dbprobe.mjs	cd742c3065aee9bb1cf2984e91b799188122e8aee8e0a4e230d3cacc26b7a456	harness source (v3)
+scripts/v3/probe/summarise.cjs	bea63e099bfbc1b7da2037bfe843d7e3cf526ad6dd1b08235ef18347a4c0ca69	harness source (v3)
+scripts/v3/run_v3.sh	e690771e48d5ecf820956f6fc186b23eac9c0132f8d4aa24f15b3682c2b261ea	harness source (v3)
+scripts/v3/secret_checks.sh	abeada694684be354f3eaaeddded8e49890661ac826405afd85b64883d0bc6ca	harness source (v3)
+scripts/v3/startup_trace_v3.sh	b75ebe86632c5dcd3446125eac425c33973c15f3d5b88cc131c7c40f69a198a6	harness source (v3)
+scripts/v3/state_v3.cjs	fc97e14518a8e2c54b8536df4f98329f53fd324d2e5aed397b521de180b487d2	harness source (v3)
+scripts/v3/tsdelta.cjs	3248c8d27e73871ee4486859377e11c5a01fb42a8fa3fde9e840ddee9a849a50	harness source (v3)
+v2/audit_importers.txt	28758579fd785ba380ca3c084204aa9afa79a0ce4a289602ff07345d815bb855	v2 harness (state.cjs / recon.cjs / fp.sh / master*.sh / fallbacks.cjs)
+v2/dist_entry.txt	877bf79d33b4a7ae1c43b0cb2c440303ba2ee49e7f736b2ddd33b4a4b64938bb	v2 harness (state.cjs / recon.cjs / fp.sh / master*.sh / fallbacks.cjs)
+v2/entries_entry.tsv	3e3a06e1b10f302c5e5e3a928a2dde343e4ae0eba69e3d429301ab2ce64e3085	v2 harness (state.cjs / recon.cjs / fp.sh / master*.sh / fallbacks.cjs)
+v2/fallbacks.tsv	6c02fa4556a4046f4e514e6a63db34e1a9be34d72ff2ab2741ffbf5231ab0059	v2 harness (state.cjs / recon.cjs / fp.sh / master*.sh / fallbacks.cjs)
+v2/fp_fcopy.txt	c5330347a7ee5f74bb191e979d5a0a2f9c55d517c58f52d827314288ceb37223	v2 harness (state.cjs / recon.cjs / fp.sh / master*.sh / fallbacks.cjs)
+v2/fp_real_copytime.txt	c5330347a7ee5f74bb191e979d5a0a2f9c55d517c58f52d827314288ceb37223	v2 harness (state.cjs / recon.cjs / fp.sh / master*.sh / fallbacks.cjs)
+v2/fp_real_entry.txt	c5330347a7ee5f74bb191e979d5a0a2f9c55d517c58f52d827314288ceb37223	v2 harness (state.cjs / recon.cjs / fp.sh / master*.sh / fallbacks.cjs)
+v2/master2.log	5e296ffc929390de881e0f7e301febe4ff39f5f324c8186b8ba5fc0ba44e0b5d	v2 harness (state.cjs / recon.cjs / fp.sh / master*.sh / fallbacks.cjs)
+v2/master_attempt1_stopped.log	70c93f745769bf3fb245242d1ad1a14e164b142cf21aef7507c52fdfab49357f	v2 harness (state.cjs / recon.cjs / fp.sh / master*.sh / fallbacks.cjs)
+v2/master_attempt2_base_tsc_build.log	8a05dc5beb4ce81ec73b30e00f1d2209ab43ebaf356d31eb4b4a94563867fd4e	v2 harness (state.cjs / recon.cjs / fp.sh / master*.sh / fallbacks.cjs)
+v2/recon_entry.tsv	7ccc9da64dda1c3431b0f9963638ae8002c3b3a822dd2c2eedee75919e9b006b	v2 harness (state.cjs / recon.cjs / fp.sh / master*.sh / fallbacks.cjs)
+v2/runs/L1_A.txt	772cb205cc4ea3ada41d08a7d6ab1684c224e33470e052a0babefaea856374bd	v2 master (tsc / build / L1 / L2)
+v2/runs/L1_B.txt	9e5dec32e4b7484e6e03024ad752f48c2a8b186ce1b12bb3df33f1fb052544f3	v2 master (tsc / build / L1 / L2)
+v2/runs/L2apply_A.txt	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	v2 master (tsc / build / L1 / L2)
+v2/runs/L2apply_B.txt	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	v2 master (tsc / build / L1 / L2)
+v2/runs/L3_A/per_test.tsv	2599e288a4d406e6b2550af75d3d3613aecd7c98deeb765278d191fb93db703f	v2 runner label=L3_A
+v2/runs/L3_A/probe.txt	30007699e3385b0c73f886cdad2482e59211779c2184cb7b4fbbcf5e0e936a05	v2 runner label=L3_A
+v2/runs/L3_A/results.tsv	babccf1a377c05aff344581cdce2dd299660e139ecc29978d15f698d25b849f6	v2 runner label=L3_A
+v2/runs/L3_B/per_test.tsv	e368967ffc6021c4e19354f7d66c76319bc87887fbeddfbb3e1787524fc7875f	v2 runner label=L3_B
+v2/runs/L3_B/probe.txt	eff6cdaaf97647e1c892379cb9f60119a02ef80d6d7baa62ef296a78d1967303	v2 runner label=L3_B
+v2/runs/L3_B/results.tsv	639ff53c69c712b464ef5d0cf80ef331802a3ce1a94ee2cae9a3ce2c5a23528c	v2 runner label=L3_B
+v2/runs/L3_BASE/L3-tests_l9c-driver-selection.test.ts.log	ea3e97ff29d35786acc988910b4c76c467b74f7739f391fe06f985de9c1cf45b	copied by export_v3.sh
+v2/runs/L3_BASE/L3-tests_l9c-guard-premise.test.ts.log	f12caf29b19b3c0de4bbb3a5c16d088b726cbd70211d7fbdbe67ea826f9aeb50	copied by export_v3.sh
+v2/runs/L3_BASE/L3-tests_l9c-jwt-production.test.ts.log	be5f8c7fb2ed37d11a96d924afd1802272556e9a166d827be13b90f26a49fc92	copied by export_v3.sh
+v2/runs/L3_BASE/L3-tests_l9c-nda-integrity.test.ts.log	48e26ebd9ec72c5fe441738e2b5c23eee1a80e4a6a2de8402fdda5959d7b230a	copied by export_v3.sh
+v2/runs/L3_BASE/per_test.tsv	c36a0b1f96bafdb69d72d07c4505513cfa7c288973368c52b1b75b2b47177749	v2 runner label=L3_BASE
+v2/runs/L3_BASE/probe.txt	10337d8bad5925092865746f47f655968f26b8ad9961ad2cc13e3dc4e982e022	v2 runner label=L3_BASE
+v2/runs/L3_BASE/results.tsv	d90b5772c32c1859272a39478d47eaf84658de868959b16057d31ff45d71542a	v2 runner label=L3_BASE
+v2/runs/L4_A/extra_hipaa-pci-tests_hipaa-compliance.test.ts.log	5ff13484c3915669f2e8fbdbe90a8b68dc2798c5dad9d1b5eae15e4697f04c16	copied by export_v3.sh
+v2/runs/L4_A/extra_hipaa-pci-tests_pci-dss-compliance.test.ts.log	9bdbdab8f7f5450907a839c54f9021a90cd555cadad39e7e28f1d32e9da42d3e	copied by export_v3.sh
+v2/runs/L4_A/per_test.tsv	38856cdadc2641812fc31810983a621f648797d601333532572ef92661405cbe	v2 runner label=L4_A
+v2/runs/L4_A/probe.txt	2b31da302a3e020b5ebf29e862ebf93d44949ea93482a8069436023283c7681e	v2 runner label=L4_A
+v2/runs/L4_A/results.tsv	eda79c56e70e1154dbc59da9f04f777c403d04bda310784af9b5ae4b9121b811	v2 runner label=L4_A
+v2/runs/L4_A/test-tests_iso42001-compliance-revalidation.test.ts.log	29722cdaf1073959738ea65cb7734a2c7f95d99422983b6d5b704174be17b641	copied by export_v3.sh
+v2/runs/L4_A/test_ai-guardian-tests_ai-guardian_ai-context-and-docx-tenant.test.ts.log	29722cdaf1073959738ea65cb7734a2c7f95d99422983b6d5b704174be17b641	copied by export_v3.sh
+v2/runs/L4_A/test_ai-guardian-tests_ai-guardian_isolation-ai-paths.test.ts.log	29722cdaf1073959738ea65cb7734a2c7f95d99422983b6d5b704174be17b641	copied by export_v3.sh
+v2/runs/L4_A/test_ai-guardian-tests_ai-guardian_persistence-tenant-isolation.test.ts.log	29722cdaf1073959738ea65cb7734a2c7f95d99422983b6d5b704174be17b641	copied by export_v3.sh
+v2/runs/L4_A/test_ai-guardian-tests_ai-guardian_tenant-stream-isolation.test.ts.log	29722cdaf1073959738ea65cb7734a2c7f95d99422983b6d5b704174be17b641	copied by export_v3.sh
+v2/runs/L4_A/test_tenant-tests_tenant-isolation_api-auth-policy.test.ts.log	29722cdaf1073959738ea65cb7734a2c7f95d99422983b6d5b704174be17b641	copied by export_v3.sh
+v2/runs/L4_A/test_ui-VITEST.log	32746d7260aa2827c0273064da3d7ee8528066c6223f78287d7d894f1a7cecd3	copied by export_v3.sh
+v2/runs/L4_B/per_test.tsv	45b311ca1137b9725083d4135a62f4faab468e09584d88e3d337e6ac3813a3c1	v2 runner label=L4_B
+v2/runs/L4_B/probe.txt	23e6b4fca543aabb46045761c2b17b4f5b5e62de79844b470e6e91c3f09c45d4	v2 runner label=L4_B
+v2/runs/L4_B/results.tsv	3f71bca7308931df75145987e9b7ecbe7412c8492454080bdf6ca0cb92ccb0ac	v2 runner label=L4_B
+v2/runs/base1/per_test.tsv	04d2cbbc40c55eed46481e6c3bee62308bb25084170bf3d443c595a519e907f1	v2 runner label=base1
+v2/runs/base1/probe.txt	f076470d2df9e0471edb7f9431bd9df45e98f561e4de1dda56507a2d3e4e8a2f	v2 runner label=base1
+v2/runs/base1/results.tsv	5a0fe9330d656047ecb5337dae148a2f731ced8a0730c11c887cde7577fe946d	v2 runner label=base1
+v2/runs/base1/test_ui-VITEST.log	31576de98f81158385a77ac1f26b8cfe77237026db1e04b46946b986f5929fd1	copied by export_v3.sh
+v2/runs/base2/per_test.tsv	04d2cbbc40c55eed46481e6c3bee62308bb25084170bf3d443c595a519e907f1	v2 runner label=base2
+v2/runs/base2/probe.txt	95db7c7eb8aaa5d6c16eb452ba2cc6dc79a5714467add73f2ee776e169e795dd	v2 runner label=base2
+v2/runs/base2/results.tsv	d9b82da55252734ae842b9e8805d0548af9241460cecf8bc0ba3879d0b03b333	v2 runner label=base2
+v2/runs/base2/test_ui-VITEST.log	eecf33bc66c822cd926fbd87cd53ab4fc7c85ca8e74a8a3664f594f429b92421	copied by export_v3.sh
+v2/runs/base3/per_test.tsv	04d2cbbc40c55eed46481e6c3bee62308bb25084170bf3d443c595a519e907f1	v2 runner label=base3
+v2/runs/base3/probe.txt	ee3743d0e470d8c903464f9f4039221b9f5f95cfcd1c097643a78dddb79eed12	v2 runner label=base3
+v2/runs/base3/results.tsv	d0cf8e2101753acb2c08aeeedb5e56b5ea93bb7a9745472a6d10ea397b63e60c	v2 runner label=base3
+v2/runs/base3/test_ui-VITEST.log	dff672b38452e31b18d2d7d3e088c71845c2bf1341b930e4bf21c1a3c9fb326a	copied by export_v3.sh
+v2/runs/esbuild.log	6717cb836f160ef1ab5ea5da8eaea2b5fac4b6da622cff419aa3bdd2c64ccc0e	v2 master (tsc / build / L1 / L2)
+v2/runs/head_vitest/per_test.tsv	cc816911684f130193810285448e39714bdecf0809c40f6bcf5548b5875b3e81	v2 runner label=head_vitest
+v2/runs/head_vitest/probe.txt	2bfae291d654e27970efeee6a89bbfaccc263b9ff36578f7d297a7a7ae9a913d	v2 runner label=head_vitest
+v2/runs/head_vitest/results.tsv	f18d4ae48f0174cf1ba7b3201ecb3a612b078719d5392873ad03ed7f622c4658	v2 runner label=head_vitest
+v2/runs/head_vitest/test_ui@HEAD-VITEST.log	c2dd0749298b11e79d9d1158e5033da2269cd8d0d89d806bb6e3fb1785083e29	copied by export_v3.sh
+v2/runs/l9csnap1/l9c-tests_l9c-driver-selection.test.ts.log	ea3e97ff29d35786acc988910b4c76c467b74f7739f391fe06f985de9c1cf45b	copied by export_v3.sh
+v2/runs/l9csnap1/l9c-tests_l9c-guard-premise.test.ts.log	0e55b0b23659c9929b43bb13fd57ca6866e02e6d4e7fe89dfa82ea5a9c4c9e5a	copied by export_v3.sh
+v2/runs/l9csnap1/l9c-tests_l9c-jwt-production.test.ts.log	be5f8c7fb2ed37d11a96d924afd1802272556e9a166d827be13b90f26a49fc92	copied by export_v3.sh
+v2/runs/l9csnap1/l9c-tests_l9c-nda-integrity.test.ts.log	48e26ebd9ec72c5fe441738e2b5c23eee1a80e4a6a2de8402fdda5959d7b230a	copied by export_v3.sh
+v2/runs/l9csnap1/per_test.tsv	9738c2711b9f9fb718fd2c1cb18d2c54ce8b7dfabeb32482f51262814eef6e8c	v2 runner label=l9csnap1
+v2/runs/l9csnap1/probe.txt	8df3e13a61965054c0473266579e2d67173c1737d68bc039e28c4acaefc78777	v2 runner label=l9csnap1
+v2/runs/l9csnap1/results.tsv	a17f429d9eed9de3fd839b083d8db6bdfb77d096b0d15397e9e00bae2bb59e80	v2 runner label=l9csnap1
+v2/runs/l9csnap2/l9c-tests_l9c-driver-selection.test.ts.log	ea3e97ff29d35786acc988910b4c76c467b74f7739f391fe06f985de9c1cf45b	copied by export_v3.sh
+v2/runs/l9csnap2/l9c-tests_l9c-guard-premise.test.ts.log	89a3ecabbbb847c42224e7745ac122103514f49d559a27af9222961b80797513	copied by export_v3.sh
+v2/runs/l9csnap2/l9c-tests_l9c-jwt-production.test.ts.log	be5f8c7fb2ed37d11a96d924afd1802272556e9a166d827be13b90f26a49fc92	copied by export_v3.sh
+v2/runs/l9csnap2/l9c-tests_l9c-nda-integrity.test.ts.log	48e26ebd9ec72c5fe441738e2b5c23eee1a80e4a6a2de8402fdda5959d7b230a	copied by export_v3.sh
+v2/runs/l9csnap2/per_test.tsv	9738c2711b9f9fb718fd2c1cb18d2c54ce8b7dfabeb32482f51262814eef6e8c	v2 runner label=l9csnap2
+v2/runs/l9csnap2/probe.txt	72f3e656991ea07221654cf1dd0ef9548804d26db410f8f0e96a382a8d6dc37e	v2 runner label=l9csnap2
+v2/runs/l9csnap2/results.tsv	d26434240a91c52467fb7d34bf7349521aa57bc6c6de6e4dd6a9190d2aab5b57	v2 runner label=l9csnap2
+v2/runs/l9csnap3/l9c-tests_l9c-driver-selection.test.ts.log	ea3e97ff29d35786acc988910b4c76c467b74f7739f391fe06f985de9c1cf45b	copied by export_v3.sh
+v2/runs/l9csnap3/l9c-tests_l9c-guard-premise.test.ts.log	db336f90fe45dadec7db83575814891a73aa20542a33d478e7dc1ca91f1bab89	copied by export_v3.sh
+v2/runs/l9csnap3/l9c-tests_l9c-jwt-production.test.ts.log	be5f8c7fb2ed37d11a96d924afd1802272556e9a166d827be13b90f26a49fc92	copied by export_v3.sh
+v2/runs/l9csnap3/l9c-tests_l9c-nda-integrity.test.ts.log	48e26ebd9ec72c5fe441738e2b5c23eee1a80e4a6a2de8402fdda5959d7b230a	copied by export_v3.sh
+v2/runs/l9csnap3/per_test.tsv	9738c2711b9f9fb718fd2c1cb18d2c54ce8b7dfabeb32482f51262814eef6e8c	v2 runner label=l9csnap3
+v2/runs/l9csnap3/probe.txt	bf71d160c824cad6e1e37bdeb3fd95f97330788a0f17c1d4073052d86aad25df	v2 runner label=l9csnap3
+v2/runs/l9csnap3/results.tsv	6889334cb2599ce5bade43ace2d2db4f3709c0b500b60fed120121a5006b1a2a	v2 runner label=l9csnap3
+v2/runs/tsc_base.txt	1dd1376645661ff7d624051c70f40267021d868f728146f1f252f993b04e58d8	v2 master (tsc / build / L1 / L2)
+v2/runs/tsc_pc_A.txt	1dd1376645661ff7d624051c70f40267021d868f728146f1f252f993b04e58d8	v2 master (tsc / build / L1 / L2)
+v2/runs/tsc_pc_B.txt	1dd1376645661ff7d624051c70f40267021d868f728146f1f252f993b04e58d8	v2 master (tsc / build / L1 / L2)
+v2/runs/tsc_pc_BASE.txt	1dd1376645661ff7d624051c70f40267021d868f728146f1f252f993b04e58d8	v2 master (tsc / build / L1 / L2)
+v2/runs/v3e2e_BASE/client.json	2658cb2348cfa619634b8d3dc81a018ff662a43e68b74422e32ddaf7157b79c0	v2 runner label=v3e2e_BASE
+v2/runs/v3e2e_BASE/seed.log	208bd4ab30a84164463f3113a0837aefca1b381de39f40a5aa3546c2b09b2549	v2 runner label=v3e2e_BASE
+v2/runs/v3e2e_V2/client.json	adb00a29c2c81ca4f4ae1d43ebe14ee191c0ee1c7bac78e507872e04c5d713b7	v2 runner label=v3e2e_V2
+v2/runs/v3e2e_V2/seed.log	d0147d939a1a4a8072723e593eb1fafdd76c3459b9d17e3799722dd95cfca71c	v2 runner label=v3e2e_V2
+v2/runs/vite_build.log	09e4abe7464d05b76c0ac9832a1ef4627ccbffea11cf2ccad6a00dd1f4796fb1	v2 master (tsc / build / L1 / L2)
+v2/state_entry.json	0152d38d8464660c1c0e3e004031a48cc7359d034a96929642d15c86073cd97d	v2 harness (state.cjs / recon.cjs / fp.sh / master*.sh / fallbacks.cjs)
+v2/suite_list.tsv	880f69c25c6f215c1eda19b0898d127b494fa8e4402af32ef4d9d722b96119ec	v2 harness (state.cjs / recon.cjs / fp.sh / master*.sh / fallbacks.cjs)
+v3/L3_all.tsv	60cff40631f890af053b1bb8b94b14d0d7f8e0ebe31384a97c6ca8aeafbd1bfa	v3 harness (state_v3.cjs / recon.cjs / master3.sh / prep_envs.sh / secret_checks.sh)
+v3/css/hunk_attribution.tsv	e82ad6dd7b20bcfe4b56e7ec26fb6b8a1124329106b10963f586ab908ad73127	css/attrib.cjs
+v3/css/index.css.diff_vs_HEAD.patch	65601ca61a07d16fb027be3ee3ac9978cbf15db8c51bb1304daa3fffa92db64a	git --no-optional-locks diff HEAD -- src/index.css
+v3/css/origin_summary.txt	e021b9607d065b949e6fec5223f7775bdbd21a1124f772663539be4515963b2c	css/origin.cjs
+v3/css/snapshot_hashes.txt	a99ec85363f16b1337f17d995d1ea01fe9520984bc537759bc784820ca68e15d	sha256sum of the five index.css snapshots
+v3/dist_exit.txt	1da873438d4c23ac9489177c01f3fa1454e848f1ce6ad6e3b7b4b62da911e058	v3 harness (state_v3.cjs / recon.cjs / master3.sh / prep_envs.sh / secret_checks.sh)
+v3/entries_exit.tsv	14dca69705140993fa4b2816117fe8f7a42d235e7bc6a95bed90e479c44cf888	v3 harness (state_v3.cjs / recon.cjs / master3.sh / prep_envs.sh / secret_checks.sh)
+v3/fp_cur3.txt	d4489cf60d6cb5c74fa88b1c5c607161ca72a5e62fd5849e4ad01dcfe1b6a3b1	v3 harness (state_v3.cjs / recon.cjs / master3.sh / prep_envs.sh / secret_checks.sh)
+v3/fp_real_cur3time.txt	d4489cf60d6cb5c74fa88b1c5c607161ca72a5e62fd5849e4ad01dcfe1b6a3b1	v3 harness (state_v3.cjs / recon.cjs / master3.sh / prep_envs.sh / secret_checks.sh)
+v3/headenv_npm_ci.log	b4519f6147d5e765a2eb8e21583c9fc73dd57cccc5d5f1874f3af163818b186a	v3 harness (state_v3.cjs / recon.cjs / master3.sh / prep_envs.sh / secret_checks.sh)
+v3/master3.log	c1a7c9d99b6f8cdd15de692a8947a69b1073e06cfb75fb20727ea9d43215f60d	v3 harness (state_v3.cjs / recon.cjs / master3.sh / prep_envs.sh / secret_checks.sh)
+v3/master3_attempt1_probe_defect.log	7a17d0cd9354010b7d8e00c2728f7249012f415703a3ed59249fd9990794ad7f	v3 harness (state_v3.cjs / recon.cjs / master3.sh / prep_envs.sh / secret_checks.sh)
+v3/prep.log	ac9127097447a6b3820c2973e2b3b61092f7eaeb6d12cb7d4d11de69c9395316	v3 harness (state_v3.cjs / recon.cjs / master3.sh / prep_envs.sh / secret_checks.sh)
+v3/recon_exit.tsv	5fd8e61f37dd7b8a0683f31813d5b9d0e53efb58608b6991ef68ae488b2d731e	v3 harness (state_v3.cjs / recon.cjs / master3.sh / prep_envs.sh / secret_checks.sh)
+v3/runs/L1_cur3_A.txt	772cb205cc4ea3ada41d08a7d6ab1684c224e33470e052a0babefaea856374bd	v3 master (tsc / tsdelta / L1)
+v3/runs/L1_cur3_B.txt	9e5dec32e4b7484e6e03024ad752f48c2a8b186ce1b12bb3df33f1fb052544f3	v3 master (tsc / tsdelta / L1)
+v3/runs/L1_cur3_C.txt	f51a3b606ebea38e45d5552ad6f160c6a902d131458c21c4f8c2cfd66592465a	v3 master (tsc / tsdelta / L1)
+v3/runs/L1_cur3_D.txt	ca63d8eb0fe0643ae282e1378c286e272cf1999fab5d18885cea8839a29aa3bf	v3 master (tsc / tsdelta / L1)
+v3/runs/L1_cur3_E.txt	0ee21cc8906593f5ed6467eb4081f9da52dddeed45b18d23df95c2f12c2a33e3	v3 master (tsc / tsdelta / L1)
+v3/runs/L1_cur3_V2.txt	24c6c5840f1a4c9305583b7824c6a9328c1163532d8ec9f4c3c15cb254424297	v3 master (tsc / tsdelta / L1)
+v3/runs/L1_headenv_A.txt	772cb205cc4ea3ada41d08a7d6ab1684c224e33470e052a0babefaea856374bd	v3 master (tsc / tsdelta / L1)
+v3/runs/L1_headenv_B.txt	9e5dec32e4b7484e6e03024ad752f48c2a8b186ce1b12bb3df33f1fb052544f3	v3 master (tsc / tsdelta / L1)
+v3/runs/L1_headenv_C.txt	1868b468ed9b692bc8e14162b646dac825f2cec9ab15002e0d70f0fc5836e87e	v3 master (tsc / tsdelta / L1)
+v3/runs/L1_headenv_D.txt	2f82bbcfc1ba7dc26bbc92029cec8599934413b908ba81baf055625d64a821d4	v3 master (tsc / tsdelta / L1)
+v3/runs/L1_headenv_E.txt	4110001a03ee7ab3b0390ea554d7da6d446400d01f0a4cc61bfb0732a1b55d5a	v3 master (tsc / tsdelta / L1)
+v3/runs/L1_headenv_V2.txt	76e09d18806ff25d6d14755e08a82eb216f3b1f247c3536dda3b936eed95599d	v3 master (tsc / tsdelta / L1)
+v3/runs/L3_cur3_A/driver.json	b4f6074509a2f8bd15d2140e1161144b1269b7ae0aa61e1178d06388bb835b4f	v3 runner label=L3_cur3_A
+v3/runs/L3_cur3_A/per_test.tsv	2599e288a4d406e6b2550af75d3d3613aecd7c98deeb765278d191fb93db703f	v3 runner label=L3_cur3_A
+v3/runs/L3_cur3_A/probe_summary.tsv	bc1239d6c2a50bf3237c93ed76cbd5e9f61847b9ebae108ee08a3be22162d2a4	probe JSONL summarised (dbprobe.mjs)
+v3/runs/L3_cur3_A/results.tsv	34950b2168ba26fc077ffe2525fd31657e2b683414e70062812c178c05fcbab3	v3 runner label=L3_cur3_A
+v3/runs/L3_cur3_B/driver.json	b4f6074509a2f8bd15d2140e1161144b1269b7ae0aa61e1178d06388bb835b4f	v3 runner label=L3_cur3_B
+v3/runs/L3_cur3_B/per_test.tsv	e368967ffc6021c4e19354f7d66c76319bc87887fbeddfbb3e1787524fc7875f	v3 runner label=L3_cur3_B
+v3/runs/L3_cur3_B/probe_summary.tsv	dd09c5c7e5092b04e50a2f0767dc89ca7d4190e007904899ecfc42d384e8b82d	probe JSONL summarised (dbprobe.mjs)
+v3/runs/L3_cur3_B/results.tsv	cc2885c074a45ac1a378b5000cd13c3144f605a0bdd415763c57a97c8987a4d0	v3 runner label=L3_cur3_B
+v3/runs/L3_cur3_BASE/L3-tests_l9c-driver-selection.test.ts.log	4ff2550d7e839462fdf3e99b567e87017e48c166d6c4eadbe83fe6d79f2ad47a	copied by export_v3.sh
+v3/runs/L3_cur3_BASE/L3-tests_l9c-guard-premise.test.ts.log	3ef6f189dfbf186f5a2a610a81ede6608de55c3d425f53449941daee36b3824a	copied by export_v3.sh
+v3/runs/L3_cur3_BASE/L3-tests_l9c-jwt-production.test.ts.log	0c9a94d977c1e3aaeb14d23fa0ba6eb7d150c471627103e6ddada8ca711d0bce	copied by export_v3.sh
+v3/runs/L3_cur3_BASE/L3-tests_l9c-nda-integrity.test.ts.log	34964d8037c64deb508dd2a8c29c96a2ef1ce638283583b20e8be2b9d2258b5a	copied by export_v3.sh
+v3/runs/L3_cur3_BASE/driver.json	b4f6074509a2f8bd15d2140e1161144b1269b7ae0aa61e1178d06388bb835b4f	v3 runner label=L3_cur3_BASE
+v3/runs/L3_cur3_BASE/per_test.tsv	87d0bb3cc1b6b1380495e929912ec44ade2d39ad52c65cd5f81e911207c862ee	v3 runner label=L3_cur3_BASE
+v3/runs/L3_cur3_BASE/probe_summary.tsv	7d0da9a971fb94a3c1929648e7678432bf77434c12ea3736101b139331edae4f	probe JSONL summarised (dbprobe.mjs)
+v3/runs/L3_cur3_BASE/results.tsv	e1c29d411fb4a55d049931da75133f019a9b9009a25452dd236080f59c4095c1	v3 runner label=L3_cur3_BASE
+v3/runs/L3_cur3_C/driver.json	b4f6074509a2f8bd15d2140e1161144b1269b7ae0aa61e1178d06388bb835b4f	v3 runner label=L3_cur3_C
+v3/runs/L3_cur3_C/per_test.tsv	b1fdf47bf51c1f2ccd7a0f2f4a5a3f7d5aea1c56e7ecb676fafbbdcf7fc389c3	v3 runner label=L3_cur3_C
+v3/runs/L3_cur3_C/probe_summary.tsv	8a4927a9317cef68c2805d3cf0b80887f49002edf51bd909e27ea093257fac74	probe JSONL summarised (dbprobe.mjs)
+v3/runs/L3_cur3_C/results.tsv	38517a0230b6a34bebec89c3f4ec2699f879ea346c071e369295fbaeb4ae6051	v3 runner label=L3_cur3_C
+v3/runs/L3_cur3_D/driver.json	b4f6074509a2f8bd15d2140e1161144b1269b7ae0aa61e1178d06388bb835b4f	v3 runner label=L3_cur3_D
+v3/runs/L3_cur3_D/per_test.tsv	cfbedb80c503455c8d50fa45544304556ab2a3e3afde3638ec65b4b5f5879409	v3 runner label=L3_cur3_D
+v3/runs/L3_cur3_D/probe_summary.tsv	76efc94cb685f376f7ae6953fccc41a825b061a1228a8a482c34e5bde3eab84d	probe JSONL summarised (dbprobe.mjs)
+v3/runs/L3_cur3_D/results.tsv	a469cfa8f2bbc588e1e82334158f1f31722a653c69f69d33c58356594036ab92	v3 runner label=L3_cur3_D
+v3/runs/L3_cur3_E/driver.json	b4f6074509a2f8bd15d2140e1161144b1269b7ae0aa61e1178d06388bb835b4f	v3 runner label=L3_cur3_E
+v3/runs/L3_cur3_E/per_test.tsv	17b01c029ee468521c9fefe87690392458708c906e7c87c801b5d8d98dab1b5a	v3 runner label=L3_cur3_E
+v3/runs/L3_cur3_E/probe_summary.tsv	68930aaa3f955522fc384264e87897a7188b33f3e4a345e82c083e8f2de2d98c	probe JSONL summarised (dbprobe.mjs)
+v3/runs/L3_cur3_E/results.tsv	5aa17f1b4d65f719b04e023698105638564d8d271b14ca3d4ef637c2c1c6ee6c	v3 runner label=L3_cur3_E
+v3/runs/L3_cur3_V2/driver.json	b4f6074509a2f8bd15d2140e1161144b1269b7ae0aa61e1178d06388bb835b4f	v3 runner label=L3_cur3_V2
+v3/runs/L3_cur3_V2/per_test.tsv	8cdd1eecfb0578901e839fb9ca8fbe3a29b90c9add686a18e003bc7d69c10021	v3 runner label=L3_cur3_V2
+v3/runs/L3_cur3_V2/probe_summary.tsv	85c0e858c792962d430332e05da1eb6c8ea45e5f116cac019b7806bc0c22d9d7	probe JSONL summarised (dbprobe.mjs)
+v3/runs/L3_cur3_V2/results.tsv	5c5ac27513d4285413af3536c07681684f5c24f3cc9fdde17c2aa2d2c6d395a8	v3 runner label=L3_cur3_V2
+v3/runs/L3_headenv_A/driver.json	b4f6074509a2f8bd15d2140e1161144b1269b7ae0aa61e1178d06388bb835b4f	v3 runner label=L3_headenv_A
+v3/runs/L3_headenv_A/per_test.tsv	2599e288a4d406e6b2550af75d3d3613aecd7c98deeb765278d191fb93db703f	v3 runner label=L3_headenv_A
+v3/runs/L3_headenv_A/probe_summary.tsv	bc1239d6c2a50bf3237c93ed76cbd5e9f61847b9ebae108ee08a3be22162d2a4	probe JSONL summarised (dbprobe.mjs)
+v3/runs/L3_headenv_A/results.tsv	32c28c627fb8655a71d5e478fe4c27ce5adc75a2f98f8d39019a8caad4d34968	v3 runner label=L3_headenv_A
+v3/runs/L3_headenv_B/driver.json	b4f6074509a2f8bd15d2140e1161144b1269b7ae0aa61e1178d06388bb835b4f	v3 runner label=L3_headenv_B
+v3/runs/L3_headenv_B/per_test.tsv	e368967ffc6021c4e19354f7d66c76319bc87887fbeddfbb3e1787524fc7875f	v3 runner label=L3_headenv_B
+v3/runs/L3_headenv_B/probe_summary.tsv	dd09c5c7e5092b04e50a2f0767dc89ca7d4190e007904899ecfc42d384e8b82d	probe JSONL summarised (dbprobe.mjs)
+v3/runs/L3_headenv_B/results.tsv	245fb2b454263a497daddefbe0d192e59902b4c8ee8bd4c57b34616370946e05	v3 runner label=L3_headenv_B
+v3/runs/L3_headenv_BASE/L3-tests_l9c-guard-premise.test.ts.log	4f014ac5a2184c4d74573cd3219ecfe976a469f4bb73571be4a41e91e40e5aa1	copied by export_v3.sh
+v3/runs/L3_headenv_BASE/L3-tests_l9c-jwt-production.test.ts.log	a71d112eb07b609d44d66d4e0ca90310e1a42d460528003dba4ff4cf3c4c38ef	copied by export_v3.sh
+v3/runs/L3_headenv_BASE/L3-tests_l9c-nda-integrity.test.ts.log	99dc19c304efedf1e467b5ff4dd799b95653d23f93d701b2f1cd1f0acc110eed	copied by export_v3.sh
+v3/runs/L3_headenv_BASE/driver.json	b4f6074509a2f8bd15d2140e1161144b1269b7ae0aa61e1178d06388bb835b4f	v3 runner label=L3_headenv_BASE
+v3/runs/L3_headenv_BASE/per_test.tsv	2b781e644f7a4509de8edfe2bb9c6e65b88dd6daa7be61c03b7f2049f669be64	v3 runner label=L3_headenv_BASE
+v3/runs/L3_headenv_BASE/probe_summary.tsv	46de7643640d857a960eef323bda93c1ac21ea64a4ac5609146cd82676899d7b	probe JSONL summarised (dbprobe.mjs)
+v3/runs/L3_headenv_BASE/results.tsv	5703334f9a7f9c3c7b6542a7820c8cbf28e208b9d64874f2efde2f0700c578c5	v3 runner label=L3_headenv_BASE
+v3/runs/L3_headenv_C/driver.json	b4f6074509a2f8bd15d2140e1161144b1269b7ae0aa61e1178d06388bb835b4f	v3 runner label=L3_headenv_C
+v3/runs/L3_headenv_C/per_test.tsv	b1fdf47bf51c1f2ccd7a0f2f4a5a3f7d5aea1c56e7ecb676fafbbdcf7fc389c3	v3 runner label=L3_headenv_C
+v3/runs/L3_headenv_C/probe_summary.tsv	69318317f12eaa7639e0c4b851713cb7a7bcd7f004a94f72d46cd8d66c297e65	probe JSONL summarised (dbprobe.mjs)
+v3/runs/L3_headenv_C/results.tsv	d7fb2e5b7987365588436650ed031ccca9c22508c26f923af93b456ea42bd44d	v3 runner label=L3_headenv_C
+v3/runs/L4_cur3_A/discovered_ai-guardian-tests_ai-guardian_characterization-inc2-shared.test.ts.log	528bd9f9e5a2f97d74a03e8f7b7978e57673a84c41cedfbb8b77f79f4888ec17	copied by export_v3.sh
+v3/runs/L4_cur3_A/discovered_ai-guardian-tests_ai-guardian_device-enrollment-integration.test.ts.log	b0c0bd0e7f463f7312422997cea570e9fa7dc389cdd3a496ad9b04e259c2145a	copied by export_v3.sh
+v3/runs/L4_cur3_A/discovered_ai-guardian-tests_ai-guardian_telemetry-policy-integration.test.ts.log	2418e4f55667d54c3ddbc0561b715e4f7d5ce8a470ea84a5fa32d6cd57105a21	copied by export_v3.sh
+v3/runs/L4_cur3_A/discovered_ai-guardian-tests_ai-guardian_ws2-tenant-isolation.test.ts.log	b0c9fe2584f71a82d115ab41285512aec4f4bc979dd27cdde6a7d9c5b6d37d98	copied by export_v3.sh
+v3/runs/L4_cur3_A/discovered_ai-guardian-tests_ai-guardian_ws4-payload-privacy.test.ts.log	394bb48a9cea5516174abade5d5402ef5c971855c47c88fb0141ec68fce3d866	copied by export_v3.sh
+v3/runs/L4_cur3_A/discovered_aig-p01-rbac-containment-tests_aig-p01-rbac-containment.test.ts.log	41d5f011a05dd6bd9a02f89cd61c40152b64079c0b93465a5c1e977c9ce7f9db	copied by export_v3.sh
+v3/runs/L4_cur3_A/discovered_control-mapping-tests_control-mapping_migration-016.test.ts.log	401350cc7f7a55dc23652c20c4246efb57ab490a9dc26e8d3e575584d7fbe76b	copied by export_v3.sh
+v3/runs/L4_cur3_A/discovered_hipaa-compliance-tests_hipaa-compliance.test.ts.log	d4c3052b4ac885fc79c59fd4d057832690e20a79519c2ce8a508c0abc1577402	copied by export_v3.sh
+v3/runs/L4_cur3_A/discovered_live-monitoring-data-integrity-tests_live-monitoring-data-integrity.test.ts.log	af849a37c5d86e31732e0dffc3b8f8414001b738acdbed4165ad3fba2d1e5d0b	copied by export_v3.sh
+v3/runs/L4_cur3_A/discovered_live-monitoring-rbac-tests_live-monitoring-rbac.test.ts.log	4f34782bdf7509b57d29161e1e5e369ea0b8bba5c717eb4ffc0e3a4b9876a2fe	copied by export_v3.sh
+v3/runs/L4_cur3_A/discovered_live-monitoring-security-tests_live-monitoring-security.test.ts.log	776b299fefe9f18bd49ae8240d35e0fb49c87dc4b3e498362c66128fa0948b36	copied by export_v3.sh
+v3/runs/L4_cur3_A/discovered_onboarding-tests_onboarding_api-v2-routes.test.ts.log	eaeb9fc02aa4ce87bbde627140effd2a98a4d6097ab4dc3928072f6641105a74	copied by export_v3.sh
+v3/runs/L4_cur3_A/discovered_onboarding-tests_onboarding_migration-018-rehearsal.test.ts.log	661ec14d824eaa66a3d6591cdc7a8b765c18f098c7ff7a79fc34dbcde05d4065	copied by export_v3.sh
+v3/runs/L4_cur3_A/discovered_onboarding-tests_onboarding_persona-walkthroughs.test.ts.log	e1db8dcd463304784149f83594578af654ae6f20a33b6ff259d48619f2249f75	copied by export_v3.sh
+v3/runs/L4_cur3_A/discovered_onboarding-tests_onboarding_security-and-regression.test.ts.log	4f55b5f5d526e62002b8b6318ac07649b5462fc441b9af239491d151a85d6bee	copied by export_v3.sh
+v3/runs/L4_cur3_A/discovered_pci-dss-compliance-tests_pci-dss-compliance.test.ts.log	464ad36efac047d0859cefb5e5c3ec2308d6d8d796758f2b0e642f80b54ca931	copied by export_v3.sh
+v3/runs/L4_cur3_A/discovered_policy-procedure-completion-tests_policy-procedure-completion.test.ts.log	d5bc6049a761f1b4743ffecb09fef80491642977c4117f9e56f0ef0541bae3df	copied by export_v3.sh
+v3/runs/L4_cur3_A/discovered_policy-procedure-generation-tests_policy-procedure-generation.test.ts.log	edb8579c8e9a2fed213346ec721cac700c45bd4b4bea910c5ac6417172bb55f1	copied by export_v3.sh
+v3/runs/L4_cur3_A/discovered_policy-procedure-reproduction-tests_policy-procedure-reproduction.test.ts.log	24b9dd1522b4cff1da29340b6d9a362828d76b35c5038f379bfb54f5763d1ff6	copied by export_v3.sh
+v3/runs/L4_cur3_A/driver.json	b4f6074509a2f8bd15d2140e1161144b1269b7ae0aa61e1178d06388bb835b4f	v3 runner label=L4_cur3_A
+v3/runs/L4_cur3_A/per_test.tsv	c7d5009d0e856e83b07721b6e9b255a2581baadd4f74c15805225bc9a7e4596c	v3 runner label=L4_cur3_A
+v3/runs/L4_cur3_A/probe_summary.tsv	6dd7109dc3721b0aff89147dd6996dbf55f9df362e2eed95cc0432eeb0529570	probe JSONL summarised (dbprobe.mjs)
+v3/runs/L4_cur3_A/results.tsv	1a77adf0dd0853a5c4e415288304d60adbb62df5527bcb60febe0520d52c05ee	v3 runner label=L4_cur3_A
+v3/runs/L4_cur3_A/test-tests_iso42001-compliance-revalidation.test.ts.log	d6b77c865b70e2af3046abdad64c73d8fa9bc03ed2a5711a2b2a4068071925c0	copied by export_v3.sh
+v3/runs/L4_cur3_A/test_ai-guardian-tests_ai-guardian_ai-context-and-docx-tenant.test.ts.log	61e960275ca5f86e488a3be00f1460cdebf548fc5225c2122cc8347c3bdce7bf	copied by export_v3.sh
+v3/runs/L4_cur3_A/test_ai-guardian-tests_ai-guardian_isolation-ai-paths.test.ts.log	fc9dc2ca4aade9d7091ff8b10b0af167569f9ac38322610bdc58f6484a078371	copied by export_v3.sh
+v3/runs/L4_cur3_A/test_ai-guardian-tests_ai-guardian_persistence-tenant-isolation.test.ts.log	23c6b9e72fe9603af2fa7f7a274ad928be63b94f7f3c2ee94c3e55cff3d4836d	copied by export_v3.sh
+v3/runs/L4_cur3_A/test_ai-guardian-tests_ai-guardian_tenant-stream-isolation.test.ts.log	5a272cff688b649036df760bca163f7d355b9c9d24f1c97adc45085da407ed26	copied by export_v3.sh
+v3/runs/L4_cur3_A/test_tenant-tests_tenant-isolation_api-auth-policy.test.ts.log	d6252ffb9e128927d9b24dbe1ac6e60f4bae374a9b8ce60e2613c9ca2995c35a	copied by export_v3.sh
+v3/runs/L4_cur3_A/test_ui-VITEST.log	493258aa0c4b9afeca22566cc8d99ca41e94d9579762eb8bbc84b8ba10afa7c1	copied by export_v3.sh
+v3/runs/L4_cur3_B/discovered_ai-guardian-tests_ai-guardian_device-enrollment-integration.test.ts.log	3aca72faa8f6c43dfeddb8e26a54383e27a0c4fd976f449a9ee7124aeda9198a	copied by export_v3.sh
+v3/runs/L4_cur3_B/discovered_ai-guardian-tests_ai-guardian_telemetry-policy-integration.test.ts.log	ce7a3679d4a60ca1773e423606119f62496caae0a65f8351c52201845405bc7c	copied by export_v3.sh
+v3/runs/L4_cur3_B/discovered_ai-guardian-tests_ai-guardian_ws4-payload-privacy.test.ts.log	39c8ec41b288783b6362996cd14d80e33ad327cbe1dc81ff14a500cc1aed0b1d	copied by export_v3.sh
+v3/runs/L4_cur3_B/discovered_aig-p01-rbac-containment-tests_aig-p01-rbac-containment.test.ts.log	e36e9618198b96e9c5708959616c428a6173d038a83a7c7339aa52019a24b4b5	copied by export_v3.sh
+v3/runs/L4_cur3_B/discovered_control-mapping-tests_control-mapping_migration-016.test.ts.log	f6b236b232a75c7db6b0af75b92d041ff02f52051d57ef75637cb279ad18365b	copied by export_v3.sh
+v3/runs/L4_cur3_B/discovered_onboarding-tests_onboarding_api-v2-routes.test.ts.log	f08ccf1025fab47e338af74805d1b290b6bde037f535b4d135c35715c4595e74	copied by export_v3.sh
+v3/runs/L4_cur3_B/discovered_onboarding-tests_onboarding_migration-018-rehearsal.test.ts.log	9ebcad60c78b63c388a73fb366ceb19c7a42fdcc464b3cecbd43d97caec8704d	copied by export_v3.sh
+v3/runs/L4_cur3_B/discovered_onboarding-tests_onboarding_persona-walkthroughs.test.ts.log	8a24621c803aac9b05f15ebfc916b7dec60f715b9b3c540e8835ed6d650e2ae7	copied by export_v3.sh
+v3/runs/L4_cur3_B/discovered_onboarding-tests_onboarding_security-and-regression.test.ts.log	848d6c5a1154209091451788b02cb5af0508641af305cf7c575179760971f0ad	copied by export_v3.sh
+v3/runs/L4_cur3_B/driver.json	b4f6074509a2f8bd15d2140e1161144b1269b7ae0aa61e1178d06388bb835b4f	v3 runner label=L4_cur3_B
+v3/runs/L4_cur3_B/per_test.tsv	1fb15c6d4ae96cffc9820db9b04ecf20ce923add87c6f1b96298d54857d97268	v3 runner label=L4_cur3_B
+v3/runs/L4_cur3_B/probe_summary.tsv	04149ed33c0f6422dd6bc953ecc3485fe457161152be4b76cb5e8b6f753bfcb9	probe JSONL summarised (dbprobe.mjs)
+v3/runs/L4_cur3_B/results.tsv	457906f17fa3a60045ad085403bff273b1b972cbd65e642c0f7ef567328ed34e	v3 runner label=L4_cur3_B
+v3/runs/L4_cur3_B/test_ui-VITEST.log	193d06c139307bc93804bcff9ea518efe2d80ca39a8b5adecff6230304052eda	copied by export_v3.sh
+v3/runs/L4_cur3_C/discovered_ai-guardian-tests_ai-guardian_device-enrollment-integration.test.ts.log	0a1232ceb87facb0178b891d0f0e2c52455c78b4b1040920f99ab8cf5d8c751e	copied by export_v3.sh
+v3/runs/L4_cur3_C/discovered_ai-guardian-tests_ai-guardian_telemetry-policy-integration.test.ts.log	cca536045047eeaf14952aec7696660c37501c1bce8331b8932a2996c12d859d	copied by export_v3.sh
+v3/runs/L4_cur3_C/discovered_ai-guardian-tests_ai-guardian_ws4-payload-privacy.test.ts.log	86680954d5f2f1b81f00bf441f9b6f22b10822d26ea35c0ae485d0cd6eb1a29a	copied by export_v3.sh
+v3/runs/L4_cur3_C/discovered_aig-p01-rbac-containment-tests_aig-p01-rbac-containment.test.ts.log	03940ec801632aefbf47aa221679fa999f921b987229d1be245767319e979e63	copied by export_v3.sh
+v3/runs/L4_cur3_C/discovered_control-mapping-tests_control-mapping_migration-016.test.ts.log	b3ecc8eb73d123693a80b13313428f79551f2ffe2f7d01f3c84638a17c7d9675	copied by export_v3.sh
+v3/runs/L4_cur3_C/discovered_onboarding-tests_onboarding_api-v2-routes.test.ts.log	d1c29c0c3dbbdf5765e2b7b9268a49923ce79554b6f654344686204792190733	copied by export_v3.sh
+v3/runs/L4_cur3_C/discovered_onboarding-tests_onboarding_migration-018-rehearsal.test.ts.log	409dd1e2c804cc039cb1c706e1e6a5a69f6ad4e13e32a0db69e7ce466a5ebf1c	copied by export_v3.sh
+v3/runs/L4_cur3_C/discovered_onboarding-tests_onboarding_persona-walkthroughs.test.ts.log	ced3a72f1ea75402aa1f6945d0b85c306838be65a120ade8378333b21e8decf9	copied by export_v3.sh
+v3/runs/L4_cur3_C/discovered_onboarding-tests_onboarding_security-and-regression.test.ts.log	ed4140314e3b47b83d4a37e8652358795cefe8655c80e328515e542cf4e22ca3	copied by export_v3.sh
+v3/runs/L4_cur3_C/driver.json	b4f6074509a2f8bd15d2140e1161144b1269b7ae0aa61e1178d06388bb835b4f	v3 runner label=L4_cur3_C
+v3/runs/L4_cur3_C/per_test.tsv	897abb367c2819456003e2cbcebb37121c0984989dac257ea662119e664dc2fe	v3 runner label=L4_cur3_C
+v3/runs/L4_cur3_C/probe_summary.tsv	2fa13f0673173e838d7847bc449ec2801df6df97de45ece8fb043d8322f33e36	probe JSONL summarised (dbprobe.mjs)
+v3/runs/L4_cur3_C/results.tsv	7a58592eb5d8f4cb1e58cd7ceb26a2fb0b8eaaf502e67e17dc22914a5d2d290c	v3 runner label=L4_cur3_C
+v3/runs/L4_cur3_C/test_ui-VITEST.log	217a316498f84ab65bc690c6696d13309f0ea4f549a2a5a4ae0bcc7c7730ddab	copied by export_v3.sh
+v3/runs/L4_cur3_D/discovered_ai-guardian-tests_ai-guardian_device-enrollment-integration.test.ts.log	17dce57d2d6c5619ae53bd25ae6af60c868c642dfc36d457bbcf1867894c1f5c	copied by export_v3.sh
+v3/runs/L4_cur3_D/discovered_ai-guardian-tests_ai-guardian_telemetry-policy-integration.test.ts.log	af63cee0f28318a3e3ed5c798a7711e660bc6dab910f8a44b3a6982206eaa52b	copied by export_v3.sh
+v3/runs/L4_cur3_D/discovered_ai-guardian-tests_ai-guardian_ws4-payload-privacy.test.ts.log	04040a99c8ee87e4e502ca0f0c1cd513715595009ee77387369dcd135b0a5998	copied by export_v3.sh
+v3/runs/L4_cur3_D/discovered_aig-p01-rbac-containment-tests_aig-p01-rbac-containment.test.ts.log	74da8923f8f2285b6afe928464a616ace15924acd322f6f5934dd6e6bf0a07a3	copied by export_v3.sh
+v3/runs/L4_cur3_D/discovered_control-mapping-tests_control-mapping_migration-016.test.ts.log	2408e94433ef9377e832e7bc049d74904a6f4c9b131fc4f3b71724edbf561fe4	copied by export_v3.sh
+v3/runs/L4_cur3_D/discovered_onboarding-tests_onboarding_api-v2-routes.test.ts.log	d4c63e80aab4a46c90a3e5404fd1db573621efd6f053644a857b61e502c0e861	copied by export_v3.sh
+v3/runs/L4_cur3_D/discovered_onboarding-tests_onboarding_migration-018-rehearsal.test.ts.log	13c06263012b969cfb4b6334d00f57ea0b0b76fdd2dfc068a4046973e3bd49dc	copied by export_v3.sh
+v3/runs/L4_cur3_D/discovered_onboarding-tests_onboarding_persona-walkthroughs.test.ts.log	14dbabc8c949052623fde703624b989d6e44864f4af1293070fad021ff490fe1	copied by export_v3.sh
+v3/runs/L4_cur3_D/discovered_onboarding-tests_onboarding_security-and-regression.test.ts.log	f897fe7a9d733a6f7cac58fdedd9aee7c244046eb928b76a54bd9d4616e9d59b	copied by export_v3.sh
+v3/runs/L4_cur3_D/driver.json	b4f6074509a2f8bd15d2140e1161144b1269b7ae0aa61e1178d06388bb835b4f	v3 runner label=L4_cur3_D
+v3/runs/L4_cur3_D/per_test.tsv	1fb15c6d4ae96cffc9820db9b04ecf20ce923add87c6f1b96298d54857d97268	v3 runner label=L4_cur3_D
+v3/runs/L4_cur3_D/probe_summary.tsv	f83d4fd16278b0ce97bfe8b4dee49e2e94acef01fc68b408d61d734daa082e2e	probe JSONL summarised (dbprobe.mjs)
+v3/runs/L4_cur3_D/results.tsv	19b81c27a063eebf6800e05f239b7be810885891fa06fc60735cf7e90e623472	v3 runner label=L4_cur3_D
+v3/runs/L4_cur3_D/test_ui-VITEST.log	fb6e5e17a600ab67af285fc79adcf7e944262cb1aaa57ee7c4226ab37e20a16b	copied by export_v3.sh
+v3/runs/L4_cur3_E/discovered_ai-guardian-tests_ai-guardian_device-enrollment-integration.test.ts.log	1a295c467fd57cdbfccf510b43ffc14007d3e11fd08e80f17a67cd59d7d4deeb	copied by export_v3.sh
+v3/runs/L4_cur3_E/discovered_ai-guardian-tests_ai-guardian_telemetry-policy-integration.test.ts.log	c79567f36e633392318cc8b4aabe0df5835b30172219fa86216fa216c3615043	copied by export_v3.sh
+v3/runs/L4_cur3_E/discovered_ai-guardian-tests_ai-guardian_ws4-payload-privacy.test.ts.log	7fb26672ce7b0cb8a0cfa50796f4c449dac69e35212cf5dd37e4b43ac307a92e	copied by export_v3.sh
+v3/runs/L4_cur3_E/discovered_aig-p01-rbac-containment-tests_aig-p01-rbac-containment.test.ts.log	c3ce155093ac113e2ca8361a4eda37dae240df7a3f7fc9488468533f519720ca	copied by export_v3.sh
+v3/runs/L4_cur3_E/discovered_control-mapping-tests_control-mapping_migration-016.test.ts.log	58feeb8cdfc40e10925204f5f8c4c112de4fef404aa599b1750d4da86b1432d3	copied by export_v3.sh
+v3/runs/L4_cur3_E/discovered_onboarding-tests_onboarding_api-v2-routes.test.ts.log	c294ef6ec4284b1ed020a784d8040587629dbac6095e347e57391041cf13dfd3	copied by export_v3.sh
+v3/runs/L4_cur3_E/discovered_onboarding-tests_onboarding_migration-018-rehearsal.test.ts.log	6114b354c9155a736fa1469f8efb0c988bd7ce2476af82434b5501dfb145cad2	copied by export_v3.sh
+v3/runs/L4_cur3_E/discovered_onboarding-tests_onboarding_persona-walkthroughs.test.ts.log	7b3a857bdd7604911505f76e1a93d1ef59725129275d10ef2a91f9a393e84932	copied by export_v3.sh
+v3/runs/L4_cur3_E/discovered_onboarding-tests_onboarding_security-and-regression.test.ts.log	ec3d989785afb16226703c3723cc97633c40e58382c6e656fa5f9ee6bbd45a7f	copied by export_v3.sh
+v3/runs/L4_cur3_E/driver.json	b4f6074509a2f8bd15d2140e1161144b1269b7ae0aa61e1178d06388bb835b4f	v3 runner label=L4_cur3_E
+v3/runs/L4_cur3_E/per_test.tsv	1fb15c6d4ae96cffc9820db9b04ecf20ce923add87c6f1b96298d54857d97268	v3 runner label=L4_cur3_E
+v3/runs/L4_cur3_E/probe_summary.tsv	647fd6b92cbe0f5e3fdf57dd75e5c398a2b89e736ee712c25fe6b1992b5583f0	probe JSONL summarised (dbprobe.mjs)
+v3/runs/L4_cur3_E/results.tsv	534f67997abfd5e3ba902166fc4a41ed904c62ba60a9606bd47bc3e8dcd11082	v3 runner label=L4_cur3_E
+v3/runs/L4_cur3_E/test_ui-VITEST.log	a71044cdcec72ba5938734967a2e0aa8b84d16d7433d5d305ed8d7e33e778268	copied by export_v3.sh
+v3/runs/L4_cur3_V2/discovered_ai-guardian-tests_ai-guardian_device-enrollment-integration.test.ts.log	94d1e05bfa9313d5e3347d7cc09bce74327a552ef469efea8294c974ee6cc40d	copied by export_v3.sh
+v3/runs/L4_cur3_V2/discovered_ai-guardian-tests_ai-guardian_telemetry-policy-integration.test.ts.log	a71bf118a6b7b491e5d46b85d463b2a60ff9b4148ac7cf6528b7ad6eef126809	copied by export_v3.sh
+v3/runs/L4_cur3_V2/discovered_ai-guardian-tests_ai-guardian_ws4-payload-privacy.test.ts.log	6e7e05c37fd58cb3c7c5db90761cf760c853391c6fd8a51e5005dc3493886e41	copied by export_v3.sh
+v3/runs/L4_cur3_V2/discovered_aig-p01-rbac-containment-tests_aig-p01-rbac-containment.test.ts.log	b51c21487bd4db721852b98614edaf5e87b3a8bad4c6898ef916c18859f7b9b7	copied by export_v3.sh
+v3/runs/L4_cur3_V2/discovered_control-mapping-tests_control-mapping_migration-016.test.ts.log	94ab6f735432a4282e7eb220128ae9512fe2385747191d52ef8a8ca1cc32db39	copied by export_v3.sh
+v3/runs/L4_cur3_V2/discovered_onboarding-tests_onboarding_api-v2-routes.test.ts.log	2b93812f58b47fa7788573a86f6f0fa306085ac7e9ce4121894056cc8616240c	copied by export_v3.sh
+v3/runs/L4_cur3_V2/discovered_onboarding-tests_onboarding_migration-018-rehearsal.test.ts.log	7eced18f2f3f82655f8be0c4e87d80e04f4cfc79c8308621926d37afa6e9e193	copied by export_v3.sh
+v3/runs/L4_cur3_V2/discovered_onboarding-tests_onboarding_persona-walkthroughs.test.ts.log	82a90f652b311326327a5d7d6f0943ccc8360d9cca71c02f446d46a92380ca40	copied by export_v3.sh
+v3/runs/L4_cur3_V2/discovered_onboarding-tests_onboarding_security-and-regression.test.ts.log	69447609037e4afeb90344a472241b094f12766421923619810ab51901a4dbec	copied by export_v3.sh
+v3/runs/L4_cur3_V2/driver.json	b4f6074509a2f8bd15d2140e1161144b1269b7ae0aa61e1178d06388bb835b4f	v3 runner label=L4_cur3_V2
+v3/runs/L4_cur3_V2/per_test.tsv	897abb367c2819456003e2cbcebb37121c0984989dac257ea662119e664dc2fe	v3 runner label=L4_cur3_V2
+v3/runs/L4_cur3_V2/probe_summary.tsv	8296305ce8e48efb97a8df8a927d89112540128dcf21309102345c37a70c7ce6	probe JSONL summarised (dbprobe.mjs)
+v3/runs/L4_cur3_V2/results.tsv	b77b32e38813f1c1c63d352e9d6aa587d363a6b52936914f9f520e16c136b01b	v3 runner label=L4_cur3_V2
+v3/runs/L4_cur3_V2/test_ui-VITEST.log	17b6954d1c0a05be99af291b2cc6d14c5aa62b63413f3b29e62df5585a21289b	copied by export_v3.sh
+v3/runs/L4_headenv_A/driver.json	b4f6074509a2f8bd15d2140e1161144b1269b7ae0aa61e1178d06388bb835b4f	v3 runner label=L4_headenv_A
+v3/runs/L4_headenv_A/per_test.tsv	031e7c526426b6ced4be6789bf70af8ac1718ab78fc09717a13c0087b1ea8c8a	v3 runner label=L4_headenv_A
+v3/runs/L4_headenv_A/probe_summary.tsv	edb2b6c6b2d97257a989e11c83c23cbf66103c5ed6c4c87bbaa2eb92822a642d	probe JSONL summarised (dbprobe.mjs)
+v3/runs/L4_headenv_A/results.tsv	bbdc61608663e02312ec87e5871aa50296168556840a9af776fa4c6475673a63	v3 runner label=L4_headenv_A
+v3/runs/L4_headenv_A/test-tests_iso42001-compliance-revalidation.test.ts.log	2562e5ccd6c5c7fe7810df39ceaa3c84cffd8a0a656290fe8ff75b51ba64e54c	copied by export_v3.sh
+v3/runs/L4_headenv_A/test_ai-guardian-tests_ai-guardian_ai-context-and-docx-tenant.test.ts.log	dbf7f6cde0e992824ff60f887c5d905a888fdadbd58f0e0b6109196c35c35f02	copied by export_v3.sh
+v3/runs/L4_headenv_A/test_ai-guardian-tests_ai-guardian_isolation-ai-paths.test.ts.log	238a311e18fd77334e22208a4fad7ba07bf396ea87b39904cc359c639857cf34	copied by export_v3.sh
+v3/runs/L4_headenv_A/test_ai-guardian-tests_ai-guardian_tenant-stream-isolation.test.ts.log	ee53519f807fea739ac2cf3f575b78f27e9a46d303be78a9af635e9bd1cb38f8	copied by export_v3.sh
+v3/runs/L4_headenv_B/driver.json	b4f6074509a2f8bd15d2140e1161144b1269b7ae0aa61e1178d06388bb835b4f	v3 runner label=L4_headenv_B
+v3/runs/L4_headenv_B/per_test.tsv	9311a8f9244a3d793f9f5ef1840a715ea0559b6897f5f4e65c7ddb8e5049c3a4	v3 runner label=L4_headenv_B
+v3/runs/L4_headenv_B/probe_summary.tsv	b91f4edb1e65046d14d413da29828267fa482b8e5d9a5e89950d270035f6ff1a	probe JSONL summarised (dbprobe.mjs)
+v3/runs/L4_headenv_B/results.tsv	033e0d37596092daab90967924d73ce16f467078320c28d0ed4b97a36caaf531	v3 runner label=L4_headenv_B
+v3/runs/L4_headenv_C/driver.json	b4f6074509a2f8bd15d2140e1161144b1269b7ae0aa61e1178d06388bb835b4f	v3 runner label=L4_headenv_C
+v3/runs/L4_headenv_C/per_test.tsv	c4489426eb7cef22b756063d62658651fc1123cab3eb46d1f2d7f56c11b5b180	v3 runner label=L4_headenv_C
+v3/runs/L4_headenv_C/probe_summary.tsv	752d1f97ae24857d482bd9137164d499203a555f0871454651e0b7ce3c8f7a62	probe JSONL summarised (dbprobe.mjs)
+v3/runs/L4_headenv_C/results.tsv	720c1b48ef49753e60c9f661910427c36211fda936616b447d87a22fbc2790d2	v3 runner label=L4_headenv_C
+v3/runs/cur1/discovered_ai-guardian-tests_ai-guardian_device-enrollment-integration.test.ts.log	47312b4cae453fe7e0088586f5db78bbdaff505a562e6d98299a661754a4d0e0	copied by export_v3.sh
+v3/runs/cur1/discovered_ai-guardian-tests_ai-guardian_telemetry-policy-integration.test.ts.log	8082e36726f78808c56077d1e59a9e431279e2b335d49e1ee38bd7eef2e2c361	copied by export_v3.sh
+v3/runs/cur1/discovered_ai-guardian-tests_ai-guardian_ws4-payload-privacy.test.ts.log	a28072f96e2b5692b23c97a2102ec79dfdafc8c53bc31f863a425adb5aa50353	copied by export_v3.sh
+v3/runs/cur1/discovered_aig-p01-rbac-containment-tests_aig-p01-rbac-containment.test.ts.log	e2174528c6619b235e126366e1a2bb370cd0a655dcbc5b849eaac3a0826fae42	copied by export_v3.sh
+v3/runs/cur1/discovered_control-mapping-tests_control-mapping_migration-016.test.ts.log	d506f928188f2b07f4c466b89159455557292af78ec95730fe75f3983695b025	copied by export_v3.sh
+v3/runs/cur1/discovered_live-monitoring-data-integrity-tests_live-monitoring-data-integrity.test.ts.log	865aadd71556c84d672c594a1da9ae40ff809530ff34eca15b9ef2373a44dbba	copied by export_v3.sh
+v3/runs/cur1/discovered_onboarding-tests_onboarding_api-v2-routes.test.ts.log	7815344048d05516ce8e8450e46e006c5364d76108f3a6454ce16b8ccff63cac	copied by export_v3.sh
+v3/runs/cur1/discovered_onboarding-tests_onboarding_migration-018-rehearsal.test.ts.log	0219796744af1a60c79dfe36b8e84fc55e3d650f3b37017f93e6b5f5469a06b2	copied by export_v3.sh
+v3/runs/cur1/discovered_onboarding-tests_onboarding_persona-walkthroughs.test.ts.log	6f4552b29407cd85e2932014a92d6268e19c96601e2ec7944bf501d4d35482e3	copied by export_v3.sh
+v3/runs/cur1/discovered_onboarding-tests_onboarding_security-and-regression.test.ts.log	d25a34f7993ab9c7b9bd774668aa05bd85b4e6846ff5e744f2afdc965a73a9a3	copied by export_v3.sh
+v3/runs/cur1/driver.json	b4f6074509a2f8bd15d2140e1161144b1269b7ae0aa61e1178d06388bb835b4f	v3 runner label=cur1
+v3/runs/cur1/per_test.tsv	1fb15c6d4ae96cffc9820db9b04ecf20ce923add87c6f1b96298d54857d97268	v3 runner label=cur1
+v3/runs/cur1/probe_summary.tsv	df80456b2d28405d79310f0f11598a158f319e0095f1937669469528d3aa64b5	probe JSONL summarised (dbprobe.mjs)
+v3/runs/cur1/results.tsv	a23b24e1eb52e8b6f3dc2c8ee36e383ac1ed331702a678b0a047136227673510	v3 runner label=cur1
+v3/runs/cur1/test_ui-VITEST.log	26f7bd61f838109333f64b63fa5c0094779986cc77a365186a176dd9b6a65890	copied by export_v3.sh
+v3/runs/cur2/discovered_ai-guardian-tests_ai-guardian_device-enrollment-integration.test.ts.log	e657a90b9c9a632d108381f1d248de9ac0257f8a8c95ab8c973367c67b78a04b	copied by export_v3.sh
+v3/runs/cur2/discovered_ai-guardian-tests_ai-guardian_telemetry-policy-integration.test.ts.log	dd7eaa094b268b776092e3c539e8eaf3e9b5746bd10a2eee26aa79aad89642c0	copied by export_v3.sh
+v3/runs/cur2/discovered_ai-guardian-tests_ai-guardian_ws4-payload-privacy.test.ts.log	a6c717df49ba97bc4f4220f9bfee44b7e97f5108fe2f357e2e9a89812dbde3c4	copied by export_v3.sh
+v3/runs/cur2/discovered_aig-p01-rbac-containment-tests_aig-p01-rbac-containment.test.ts.log	d9cc97d3f0c22d9f64ec0237dcfc0732a41eda009375ac7714ee4171e35b82c4	copied by export_v3.sh
+v3/runs/cur2/discovered_control-mapping-tests_control-mapping_migration-016.test.ts.log	4d7231d776d95030fc8074a39ea90889877f5a356fdc3a53b0194d483ef2f5f8	copied by export_v3.sh
+v3/runs/cur2/discovered_live-monitoring-data-integrity-tests_live-monitoring-data-integrity.test.ts.log	8a5566ddbb0e75231cca8321fdedbb983ad8aae2f1f749bfc866b33d34bf5e33	copied by export_v3.sh
+v3/runs/cur2/discovered_onboarding-tests_onboarding_api-v2-routes.test.ts.log	90789b7dbc6999b12ce344365bc809c1fdade79271e0274b844d5e46d566616b	copied by export_v3.sh
+v3/runs/cur2/discovered_onboarding-tests_onboarding_migration-018-rehearsal.test.ts.log	d8dfe64f70b391e1aba6bf45b448916b173566ade9f714d0a57f90fb28d223d1	copied by export_v3.sh
+v3/runs/cur2/discovered_onboarding-tests_onboarding_persona-walkthroughs.test.ts.log	6878624ddab2815636a373e9719ce23a312fee9247ce9fe2aae1b70525d462ba	copied by export_v3.sh
+v3/runs/cur2/discovered_onboarding-tests_onboarding_security-and-regression.test.ts.log	98d0e7401d75d1a202c7b095b533140cf439c274a6b86aa78f73dec8233a6409	copied by export_v3.sh
+v3/runs/cur2/driver.json	b4f6074509a2f8bd15d2140e1161144b1269b7ae0aa61e1178d06388bb835b4f	v3 runner label=cur2
+v3/runs/cur2/per_test.tsv	1fb15c6d4ae96cffc9820db9b04ecf20ce923add87c6f1b96298d54857d97268	v3 runner label=cur2
+v3/runs/cur2/probe_summary.tsv	886dc554eb88f3eafa33e23e1e9460b53b8902dbf2630f021b5e28ab7c3f4462	probe JSONL summarised (dbprobe.mjs)
+v3/runs/cur2/results.tsv	ff2edf24258f22c80393e6a06b5247810cb76908d0177d1b8efa3560c20b3c79	v3 runner label=cur2
+v3/runs/cur2/test_ui-VITEST.log	b5da012269d0e6fd2bc1f02e80de2536c35a36b093ca0879534eeed43c34d3af	copied by export_v3.sh
+v3/runs/cur3/discovered_ai-guardian-tests_ai-guardian_device-enrollment-integration.test.ts.log	301dbb0ddd377be04e96da81c4649471eb00fe9624d3a8ded4f2808f78278067	copied by export_v3.sh
+v3/runs/cur3/discovered_ai-guardian-tests_ai-guardian_telemetry-policy-integration.test.ts.log	12b5679a9a06128230a7bf5710a064099168a42f1af22607669113218b5819bf	copied by export_v3.sh
+v3/runs/cur3/discovered_ai-guardian-tests_ai-guardian_ws4-payload-privacy.test.ts.log	bbbc7edd3ad293e28950c45e9e473fa4dc26263a24605930d99e967466ae8fe9	copied by export_v3.sh
+v3/runs/cur3/discovered_aig-p01-rbac-containment-tests_aig-p01-rbac-containment.test.ts.log	8a7cd5182bd64b8cd22f0fb55857620cffe95f30482a4d01fa1f4844cb6bf609	copied by export_v3.sh
+v3/runs/cur3/discovered_control-mapping-tests_control-mapping_migration-016.test.ts.log	28c699ca9f8447c2e05b884d1b7d21e95c2bf27582f408846da8958e3a57f541	copied by export_v3.sh
+v3/runs/cur3/discovered_live-monitoring-data-integrity-tests_live-monitoring-data-integrity.test.ts.log	b2e0dd741bd3848315cd969a4572358424cf548bdbdafb40374186fdde78146f	copied by export_v3.sh
+v3/runs/cur3/discovered_onboarding-tests_onboarding_api-v2-routes.test.ts.log	be7f5d7d0e692c74ffa10575aebf8b91ae5fb83d836055786975954c507d2f73	copied by export_v3.sh
+v3/runs/cur3/discovered_onboarding-tests_onboarding_migration-018-rehearsal.test.ts.log	2db1bc0a6581a38fcf20d64837019b7508cf5e335ab030b88464ab1e42556810	copied by export_v3.sh
+v3/runs/cur3/discovered_onboarding-tests_onboarding_persona-walkthroughs.test.ts.log	5dcfe2c5867838cec7197db2ac4c97c8dff9625a64acc250a84cd9fb04e892d4	copied by export_v3.sh
+v3/runs/cur3/discovered_onboarding-tests_onboarding_security-and-regression.test.ts.log	f84e40ece7e76527f7817c0750fee8c29a6e16a6fa5e44431dce684d2625148b	copied by export_v3.sh
+v3/runs/cur3/driver.json	b4f6074509a2f8bd15d2140e1161144b1269b7ae0aa61e1178d06388bb835b4f	v3 runner label=cur3
+v3/runs/cur3/per_test.tsv	897abb367c2819456003e2cbcebb37121c0984989dac257ea662119e664dc2fe	v3 runner label=cur3
+v3/runs/cur3/probe_summary.tsv	ebc7abdedb236690ab8a6b68f38458b4c3ba7708bd47f4a9ce080db6506e78eb	probe JSONL summarised (dbprobe.mjs)
+v3/runs/cur3/results.tsv	c2ccf4f0f68f5e42be4332616214afe1e7092f21d5b12473d96a5010c3a62447	v3 runner label=cur3
+v3/runs/cur3/test_ui-VITEST.log	cedef15938042b4074626c6966c87c08877329fdd8b753f8c337c40d30a0c7a4	copied by export_v3.sh
+v3/runs/cur_noprobe/discovered_ai-guardian-tests_ai-guardian_device-enrollment-integration.test.ts.log	d858194f46d16ae0f37662af5025b84499081459d74cc6ba5595b0195588383b	copied by export_v3.sh
+v3/runs/cur_noprobe/discovered_ai-guardian-tests_ai-guardian_telemetry-policy-integration.test.ts.log	3e2023d97e552f3e6e7324b4a68acb56e9076c8dd123a5336f566db24c00f892	copied by export_v3.sh
+v3/runs/cur_noprobe/discovered_ai-guardian-tests_ai-guardian_ws4-payload-privacy.test.ts.log	d062ee5b762de51ba662184f5ccc827d90639b86347689754281fed1373d5522	copied by export_v3.sh
+v3/runs/cur_noprobe/discovered_aig-p01-rbac-containment-tests_aig-p01-rbac-containment.test.ts.log	8e65d61a85cb978c158c162c188ec6e208f88fdc65ebb209372e600dfd0a0bf3	copied by export_v3.sh
+v3/runs/cur_noprobe/discovered_control-mapping-tests_control-mapping_migration-016.test.ts.log	c46322f991794f4e9f7758e213a969814a1c97a3a7126af7ee910b3862c5d891	copied by export_v3.sh
+v3/runs/cur_noprobe/discovered_live-monitoring-data-integrity-tests_live-monitoring-data-integrity.test.ts.log	e496195679c1e37981867c8bded89e5d3677f7656544f09acfc562ef72ff9354	copied by export_v3.sh
+v3/runs/cur_noprobe/discovered_onboarding-tests_onboarding_api-v2-routes.test.ts.log	3e0752b03c4140db624df6bf7f4609d5e2e8cff6ac81d915e8fabb6991ccd4e3	copied by export_v3.sh
+v3/runs/cur_noprobe/discovered_onboarding-tests_onboarding_migration-018-rehearsal.test.ts.log	2016a21d8edebce5a0d869ebbdb51f3bf6bef0d97bed38f1a4312df29c855a3b	copied by export_v3.sh
+v3/runs/cur_noprobe/discovered_onboarding-tests_onboarding_persona-walkthroughs.test.ts.log	2f8ad4051086e6352d617b1ba0a44e33bd78aba3bd96c4b353606b2d8535a27d	copied by export_v3.sh
+v3/runs/cur_noprobe/discovered_onboarding-tests_onboarding_security-and-regression.test.ts.log	0e16d19c2a2d2e58f9fdd47303362a120f2b97f9bd5a15c93159fd2297bd2cf6	copied by export_v3.sh
+v3/runs/cur_noprobe/driver.json	b4f6074509a2f8bd15d2140e1161144b1269b7ae0aa61e1178d06388bb835b4f	v3 runner label=cur_noprobe
+v3/runs/cur_noprobe/per_test.tsv	1fb15c6d4ae96cffc9820db9b04ecf20ce923add87c6f1b96298d54857d97268	v3 runner label=cur_noprobe
+v3/runs/cur_noprobe/probe_summary.tsv	214165bcd5a4520d49e56c92adc58c195439a30e712c56708c572bb60f3b3b2d	probe JSONL summarised (dbprobe.mjs)
+v3/runs/cur_noprobe/results.tsv	39b31474b9f53a2267e8c0cd59d9499197cecf38ac4bcff1bc721c9fb85cd3d4	v3 runner label=cur_noprobe
+v3/runs/cur_noprobe/test_ui-VITEST.log	f6c0faffb10399ae6ab168fe86573056177da7a20a03c301aeed526b70febfe3	copied by export_v3.sh
+v3/runs/cur_vs_head.tsv	9df5610f69344345e32c76c4b7b49a3b3a6a0349a9017ec4448276b74926f3ab	v3 master (tsc / tsdelta / L1)
+v3/runs/head1/driver.json	b4f6074509a2f8bd15d2140e1161144b1269b7ae0aa61e1178d06388bb835b4f	v3 runner label=head1
+v3/runs/head1/per_test.tsv	5512d5513fa33ae977d41e282f743ec984873e796eafcdc8c1ac56bdbdab56ff	v3 runner label=head1
+v3/runs/head1/probe_summary.tsv	519e5f577628fac2d73353cee0307c18f95e4ac7ea5704366aceb4daa1458de8	probe JSONL summarised (dbprobe.mjs)
+v3/runs/head1/results.tsv	4442c7eaff5d09332c191e33cd870b911a7867a0a269850e37650a1f537444e6	v3 runner label=head1
+v3/runs/head1/test_ui-VITEST.log	2f262c260df6de0d772edbb692fafc7def7704eb103ab0f98dd38082993d54e7	copied by export_v3.sh
+v3/runs/head2/driver.json	b4f6074509a2f8bd15d2140e1161144b1269b7ae0aa61e1178d06388bb835b4f	v3 runner label=head2
+v3/runs/head2/per_test.tsv	c4489426eb7cef22b756063d62658651fc1123cab3eb46d1f2d7f56c11b5b180	v3 runner label=head2
+v3/runs/head2/probe_summary.tsv	266f03f11348f04b40636367e6966abf7a8d4bca667eecfcc856b8d71d228b16	probe JSONL summarised (dbprobe.mjs)
+v3/runs/head2/results.tsv	9b37dd635afb9633f103df0010724c8b2fb6d964b5c19e81ac817c0b57854cc9	v3 runner label=head2
+v3/runs/head3/driver.json	b4f6074509a2f8bd15d2140e1161144b1269b7ae0aa61e1178d06388bb835b4f	v3 runner label=head3
+v3/runs/head3/per_test.tsv	7419ae27016e1cae62f0b48b5bb104f05fa3ef86004e138f4c026c759a98ded9	v3 runner label=head3
+v3/runs/head3/probe_summary.tsv	97a2d6860a56286e2a4f90dd80f4915c32e170f0eb8db678f1b2e79904d8e5bd	probe JSONL summarised (dbprobe.mjs)
+v3/runs/head3/results.tsv	a02a5523b14b899a074afd56bc8dfca7999fd98b903d64aaad354bb31e67f0a1	v3 runner label=head3
+v3/runs/nodetest_secarch/driver.json	b4f6074509a2f8bd15d2140e1161144b1269b7ae0aa61e1178d06388bb835b4f	v3 runner label=nodetest_secarch
+v3/runs/nodetest_secarch/per_test.tsv	6cd0c01543ac1ed75aedecb54f85dcd835fc3ebbfec00570310ea4a70edd0f77	v3 runner label=nodetest_secarch
+v3/runs/nodetest_secarch/probe_summary.tsv	9e103cffdfcd4b5666110a4d1567c03e23d83ede06bd4f126d342940b955d2ff	probe JSONL summarised (dbprobe.mjs)
+v3/runs/nodetest_secarch/results.tsv	57748da1425df984d5bb43154c15db34059a5b8ae057af0be323d7a0a5a11a9f	v3 runner label=nodetest_secarch
+v3/runs/probefix_chk/driver.json	b4f6074509a2f8bd15d2140e1161144b1269b7ae0aa61e1178d06388bb835b4f	v3 runner label=probefix_chk
+v3/runs/probefix_chk/per_test.tsv	17b01c029ee468521c9fefe87690392458708c906e7c87c801b5d8d98dab1b5a	v3 runner label=probefix_chk
+v3/runs/probefix_chk/probe_summary.tsv	2c8761bb308334edbe5e556a8f1e088edefc172b58329d7359047198326ae6e2	probe JSONL summarised (dbprobe.mjs)
+v3/runs/probefix_chk/results.tsv	8f7c922a47bb46783f57b881a81d1700d9d7e03a434211c86fb48e26ac865f40	v3 runner label=probefix_chk
+v3/runs/startup/M1_dev_jobsoff.schema.json	15edf47ddcc0706744944c90b04a3e2f39fe37eac23db44bed15fa8a43f41a33	startup_trace_v3.sh
+v3/runs/startup/M2_dev_jobson.schema.json	3a79d8724908dff2b754d99295c9a226326eb7474828edfc17eeabb43f12007c	startup_trace_v3.sh
+v3/runs/startup/M3_first_ztna_request.schema.json	a83ea66051ce4c464ea9cb44b713e5f16067c1e93246ad4f1d6a44ca9655a855	startup_trace_v3.sh
+v3/runs/startup/M3_first_ztna_request.ztna_code.txt	dcaadad1cfce437735b81ab025f776e5857e48558c47f6960e6a5f2595664a85	startup_trace_v3.sh
+v3/runs/startup/M3_first_ztna_request.ztna_resp.txt	968f7907d5cad8a47913ccfe175d3e90d688d3e61218b11d9de0a04b19d921ce	startup_trace_v3.sh
+v3/runs/startup/M4_default.schema.json	e8a8774bb468d0cea44ade20730cc331aaf1372286fb2405a4fb33fe72b995e2	startup_trace_v3.sh
+v3/runs/startup/M4_optin.schema.json	c8cff31c097d0a21e1ad953ad84ef55372227cfffef66f21f481441b311cb0e7	startup_trace_v3.sh
+v3/runs/startup/M5_before.schema.json	6a950618d9321679db33a6a5434b6886f708cfaa9c26634884932b3a2934476a	startup_trace_v3.sh
+v3/runs/startup/M5_existing_schema_restart.schema.json	477a8ad00562ef6c4559231a9c498bd9c22bc407fa91d82aa665a3ab09374315	startup_trace_v3.sh
+v3/runs/tsc_cur3.txt	dba3db9b576d4f05266ace9df5da861f4521f8abd5977046b0936bdb8d72f70c	v3 master (tsc / tsdelta / L1)
+v3/runs/tsc_delta.tsv	2f56363a29e5d357fd1e05f387c6c174a1dbb23562dd31005b7503bb1deee263	v3 master (tsc / tsdelta / L1)
+v3/runs/tsc_headenv.txt	bdfecda332ff286352cc64c3118dc3a4227a86c7842b7afca68fc964054a71ab	v3 master (tsc / tsdelta / L1)
+v3/runs/tsc_pc3_cur3_A.txt	dba3db9b576d4f05266ace9df5da861f4521f8abd5977046b0936bdb8d72f70c	v3 master (tsc / tsdelta / L1)
+v3/runs/tsc_pc3_cur3_B.txt	dba3db9b576d4f05266ace9df5da861f4521f8abd5977046b0936bdb8d72f70c	v3 master (tsc / tsdelta / L1)
+v3/runs/tsc_pc3_cur3_BASE.txt	dba3db9b576d4f05266ace9df5da861f4521f8abd5977046b0936bdb8d72f70c	v3 master (tsc / tsdelta / L1)
+v3/runs/tsc_pc3_cur3_C.txt	dba3db9b576d4f05266ace9df5da861f4521f8abd5977046b0936bdb8d72f70c	v3 master (tsc / tsdelta / L1)
+v3/runs/tsc_pc3_cur3_D.txt	dba3db9b576d4f05266ace9df5da861f4521f8abd5977046b0936bdb8d72f70c	v3 master (tsc / tsdelta / L1)
+v3/runs/tsc_pc3_cur3_E.txt	cf7f31a0fee31b2c538bf3b022fa5c6abc70193f0715c8341dd34bb8bac3d929	v3 master (tsc / tsdelta / L1)
+v3/runs/tsc_pc3_cur3_V2.txt	dba3db9b576d4f05266ace9df5da861f4521f8abd5977046b0936bdb8d72f70c	v3 master (tsc / tsdelta / L1)
+v3/runs/tsc_pc3_headenv_A.txt	bdfecda332ff286352cc64c3118dc3a4227a86c7842b7afca68fc964054a71ab	v3 master (tsc / tsdelta / L1)
+v3/runs/tsc_pc3_headenv_B.txt	bdfecda332ff286352cc64c3118dc3a4227a86c7842b7afca68fc964054a71ab	v3 master (tsc / tsdelta / L1)
+v3/runs/tsc_pc3_headenv_BASE.txt	bdfecda332ff286352cc64c3118dc3a4227a86c7842b7afca68fc964054a71ab	v3 master (tsc / tsdelta / L1)
+v3/runs/tsc_pc3_headenv_C.txt	7496f17b4ea1fa10e5f3ab24a72050e38c0dc046506e468ca04341a270fcb411	v3 master (tsc / tsdelta / L1)
+v3/runs/v3e2e_BASE/client.json	2658cb2348cfa619634b8d3dc81a018ff662a43e68b74422e32ddaf7157b79c0	e2e_run.sh (probe on)
+v3/runs/v3e2e_BASE/seed.log	208bd4ab30a84164463f3113a0837aefca1b381de39f40a5aa3546c2b09b2549	e2e_run.sh (probe on)
+v3/runs/v3e2e_V2/client.json	adb00a29c2c81ca4f4ae1d43ebe14ee191c0ee1c7bac78e507872e04c5d713b7	e2e_run.sh (probe on)
+v3/runs/v3e2e_V2/seed.log	d0147d939a1a4a8072723e593eb1fafdd76c3459b9d17e3799722dd95cfca71c	e2e_run.sh (probe on)
+v3/secret_checks.out	781408766f497005f3519c3795dff704a9e06e85791f705448b3ac64f177a9d1	v3 harness (state_v3.cjs / recon.cjs / master3.sh / prep_envs.sh / secret_checks.sh)
+v3/state_exit.json	11b5bce80a0072defc16b8437dda8fba508252611711376fa75e8b7ee4c29552	v3 harness (state_v3.cjs / recon.cjs / master3.sh / prep_envs.sh / secret_checks.sh)
+v3/suite_list_v3.tsv	0a6d7e8797efd5453621c8734cd351253601c9b3a75493283671a35cdcee1a8a	v3 harness (state_v3.cjs / recon.cjs / master3.sh / prep_envs.sh / secret_checks.sh)

@@ -5,7 +5,7 @@
 import './ztna/env.js';
 import assert from 'node:assert/strict';
 import { test, run } from './ztna/harness.js';
-import { newTenant, enableZtna, addIdentity, addDevice, addApp, publishPolicy, ALLOW_MANAGED_RULE, ADMIN, ADMIN2 } from './ztna/helpers.js';
+import { newTenant, enableZtna, addIdentity, addDevice, addApp, publishPolicy, ALLOW_MANAGED_RULE, ADMIN, ADMIN2, denyUnknownCase } from './ztna/helpers.js';
 import { ztnaPolicyEngine, mostRestrictive, evaluateConditions, ipInCidr, validatePolicyRules } from '../server/services/ztna/ZtnaPolicyEngine.js';
 import { ztnaPolicyService } from '../server/services/ztna/ZtnaPolicyService.js';
 import { ztnaRepository } from '../server/repositories/ZtnaRepository.js';
@@ -129,15 +129,19 @@ test('Simulation uses the same path, is labelled, and is NOT written to the deci
   assert.throws(() => ztnaRepository.recordDecision(t, sim.decision), /Simulated decisions/);
 });
 
-test('ZTNA-008: authored rules are persisted exactly and hashed; publish creates an immutable version', async () => {
+test('ZTNA-008: authored rules are persisted exactly and hashed; leaving DRAFT freezes an immutable version', async () => {
   const { t, app } = setup({ publish: false });
-  const draft = ztnaPolicyService.createDraft(t, { name: 'Exact rules', applicationIds: [app.id], rules: [ALLOW_MANAGED_RULE] }, ADMIN);
+  const draft = ztnaPolicyService.createDraft(t, { name: 'Exact rules', applicationIds: [app.id], rules: [ALLOW_MANAGED_RULE], testCases: [denyUnknownCase(app.id)] }, ADMIN);
   const reloaded = ztnaRepository.getPolicyById(t, draft.id)!;
   assert.deepEqual(reloaded.rules[0].conditions, ALLOW_MANAGED_RULE.conditions);
   assert.equal(reloaded.status, 'DRAFT');
   assert.match(reloaded.hashSignature, /^[0-9a-f]{64}$/);
+  assert.equal(ztnaRepository.getPolicyVersions(t, draft.id).length, 0);
+  ztnaPolicyService.transition(t, draft.id, 'SIMULATE', ADMIN, 'Freeze for simulation');
+  ztnaPolicyService.transition(t, draft.id, 'MONITOR', ADMIN2, 'Shadow before enforce');
   const pub = ztnaPolicyService.publish(t, draft.id, ADMIN2);
-  assert.equal(pub.status, 'PUBLISHED');
+  assert.equal(pub.status, 'ENFORCE');
+  assert.equal(pub.enforcedVersion, 1);
   const versions = ztnaRepository.getPolicyVersions(t, draft.id);
   assert.equal(versions.length, 1);
   assert.equal(versions[0].hashSignature, reloaded.hashSignature);
@@ -157,12 +161,16 @@ test('ZTNA-008: legacy policy rows (no persisted rules) are surfaced but never e
   assert.throws(() => ztnaPolicyService.publish(t, legacy.id, ADMIN2), /Legacy policy/);
 });
 
-test('Separation of duties: policy author cannot publish own policy; empty or invalid rules rejected', () => {
+test('Separation of duties: policy author cannot promote own version; publish only from MONITOR; empty or invalid rules rejected', () => {
   const { t, app } = setup({ publish: false });
-  const draft = ztnaPolicyService.createDraft(t, { name: 'SoD', applicationIds: [app.id], rules: [ALLOW_MANAGED_RULE] }, ADMIN);
+  const draft = ztnaPolicyService.createDraft(t, { name: 'SoD', applicationIds: [app.id], rules: [ALLOW_MANAGED_RULE], testCases: [denyUnknownCase(app.id)] }, ADMIN);
+  assert.throws(() => ztnaPolicyService.publish(t, draft.id, ADMIN2), /Cannot move a DRAFT policy to ENFORCE/);
+  ztnaPolicyService.transition(t, draft.id, 'SIMULATE', ADMIN, 'Freeze for simulation');
+  assert.throws(() => ztnaPolicyService.transition(t, draft.id, 'MONITOR', ADMIN, 'self approval'), /Separation of duties/);
+  ztnaPolicyService.transition(t, draft.id, 'MONITOR', ADMIN2, 'independent approval');
   assert.throws(() => ztnaPolicyService.publish(t, draft.id, ADMIN), /Separation of duties/);
   const empty = ztnaPolicyService.createDraft(t, { name: 'Empty', applicationIds: [app.id], rules: [] }, ADMIN);
-  assert.throws(() => ztnaPolicyService.publish(t, empty.id, ADMIN2), /at least one rule/);
+  assert.throws(() => ztnaPolicyService.transition(t, empty.id, 'SIMULATE', ADMIN2, 'try empty'), /EMPTY_RULES/);
   assert.ok(validatePolicyRules([{ ruleId: 'x', name: 'x', priority: 1, effect: 'MAYBE', conditions: { bogus: 1 } }]).length >= 2);
   assert.throws(() => ztnaPolicyService.createDraft(t, { name: 'Bad app', applicationIds: ['app-other-tenant'], rules: [] }, ADMIN), /not registered/);
 });

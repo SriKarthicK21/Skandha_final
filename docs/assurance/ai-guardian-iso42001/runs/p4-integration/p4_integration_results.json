@@ -1,0 +1,90 @@
+{
+  "executedAt": "2026-12-02T11:41:46.298Z",
+  "integration": [
+    {
+      "id": "INT-01",
+      "scenario": "AI Guardian Telemetry -> ContinuousComplianceEngine / CapaLifecycleEngine / DomainEventBus",
+      "classification": "NOT_IMPLEMENTED",
+      "status": "FAIL_DISCONNECTED",
+      "evidence": {
+        "aigFileCount": 23,
+        "refsDomainEventBus": 0,
+        "refsContinuousCompliance": 0,
+        "refsCapa": 0,
+        "refsIso42001": 0,
+        "note": "Zero event bus, continuous compliance, or CAPA integration exists inside server/services/aiGuardian/**"
+      }
+    },
+    {
+      "id": "INT-03",
+      "scenario": "ISO/IEC 42001 AIMS Backend -> AI Guardian, ConfigurableRiskEngine, CAPA, & PostgreSQL/SQLite",
+      "classification": "NOT_IMPLEMENTED",
+      "status": "FAIL_DISCONNECTED",
+      "evidence": {
+        "isoRefsAig": false,
+        "isoRefsCapa": false,
+        "isoRefsRiskEngine": false,
+        "frontendEnterpriseHubCallsApi": false
+      }
+    },
+    {
+      "id": "INT-02",
+      "scenario": "Backend PolicyService ES256 JWS <-> ExtensionSignatureVerifier <-> content.ts enforcement",
+      "classification": "AUTOMATED",
+      "status": "FAIL_PARTIAL_SPLIT",
+      "evidence": {
+        "jwsVerified": true,
+        "backendActionEnum": "BLOCK_AND_NOTIFY",
+        "extensionContentUsesSignedPolicyStore": false,
+        "note": "Crypto verification & lifecycle state work at library level, but HTTP /policy/* routes hang (ESC-AIA-P0-03), action enums diverge (BLOCK_AND_NOTIFY vs block), and content.ts ignores signed policy store."
+      }
+    },
+    {
+      "id": "INT-04",
+      "scenario": "Audit Ledger Integrity (CryptographicWormLedger) & Persistent Storage check",
+      "classification": "AUTOMATED",
+      "status": "FAIL_VOLATILE_RAM_ONLY",
+      "evidence": {
+        "methods": [
+          "constructor",
+          "createGenesisBlock",
+          "appendEvidenceBatch",
+          "commitBatch",
+          "recordEvidenceBlock",
+          "computeMerkleRoot",
+          "getLatestBlock",
+          "getAllBlocks",
+          "verifyIntegrity",
+          "verifyLedgerIntegrity",
+          "getStats"
+        ],
+        "beforeLen": 1,
+        "appendedId": null,
+        "verifyResult": {
+          "chainValid": true,
+          "blocksAudited": 1,
+          "integrityFailures": 0,
+          "merkleRoot": "924c497112a4615ecd8f7a6d48794106fdca0027662ae3e5d16473f96a36a465",
+          "message": "Cryptographic WORM ledger verified: All hash pointers and Merkle roots unbroken."
+        },
+        "writesToDiskOrDb": false,
+        "note": "SHA-256 chain verifies in RAM, but zero disk/DB persistence exists (blocks lost on restart)."
+      }
+    },
+    {
+      "id": "INT-05",
+      "scenario": "Extension background/clients <-> Backend API contract alignment",
+      "classification": "AUTOMATED",
+      "status": "FAIL_CONTRACT_MISMATCH",
+      "evidence": {
+        "egressDisabledInIncrement1": true,
+        "hardcodedLocalhostUrls": [
+          "/api/v1/ai-guardian/policy",
+          "/api/v1/ai-guardian/telemetry"
+        ],
+        "policyPathMismatch": false,
+        "usesBearerInsteadOfDPoPInClient": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+test	processes	opens	drivers	alerts	distinct_files
+discovered_agx-tests_agx_localization-integrity.test.ts	2	0	none	0	
+discovered_agx-tests_agx_terminology.test.ts	2	0	none	0	
+discovered_ai-guardian-tests_ai-guardian_characterization-inc2-shared.test.ts	2	0	none	0	
+discovered_ai-guardian-tests_ai-guardian_device-enrollment-integration.test.ts	2	15	node:sqlite	0	:memory:
+discovered_ai-guardian-tests_ai-guardian_local-e2e-simulation.test.ts	2	1	node:sqlite	0	:memory:
+discovered_ai-guardian-tests_ai-guardian_telemetry-policy-integration.test.ts	2	6	node:sqlite	0	:memory:
+discovered_ai-guardian-tests_ai-guardian_telemetry-privacy-redteam.test.ts	2	0	none	0	
+discovered_ai-guardian-tests_ai-guardian_ws1-telemetry-containment.test.ts	2	0	none	0	
+discovered_ai-guardian-tests_ai-guardian_ws2-tenant-isolation.test.ts	2	0	none	0	
+discovered_ai-guardian-tests_ai-guardian_ws3-activation-lock-multiprocess.test.ts	14	8	node:sqlite	0	C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\tmp\skanda-aig-ws3-QoMuBS\gate-test.sqlite ; C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\tmp\skanda-aig-ws3-5D6sWQ\gate-test.sqlite ; C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\tmp\skanda-aig-ws3-Fdxe6z\gate-test.sqlite ; C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\tmp\skanda-aig-ws3-vp8HZl\gate-test.sqlite ; C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\tmp\skanda-aig-ws3-gLO5tS\gate-test.sqlite
+discovered_ai-guardian-tests_ai-guardian_ws3-cryptographic-architecture.test.ts	2	0	none	0	
+discovered_ai-guardian-tests_ai-guardian_ws4-payload-privacy.test.ts	2	0	none	0	
+discovered_ai-guardian-tests_ai-guardian_ws5-persistence-cache.test.ts	2	0	none	0	
+discovered_ai-guardian-tests_ai-guardian_ws6-database-rehearsal.test.ts	2	1	node:sqlite	0	C:\Users\karthikeyan.j\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\pc3_cur3_A\tests\disposable_aig1_rehearsal.sqlite
+discovered_ai-guardian-tests_ai-guardian_ws7-activation-lock.test.ts	2	0	none	0	
+discovered_ai-tests_ai_gemini-adapter.test.ts	2	0	none	0	
+discovered_ai-tests_ai_import-boundary.test.ts	2	0	none	0	
+discovered_aig-p01-rbac-containment-tests_aig-p01-rbac-containment.test.ts	2	0	none	0	
+discovered_auth-security-hardening-tests_auth-security-hardening.test.ts	2	0	none	0	
+discovered_ci-tests_ci_claims-scanner.test.ts	2	0	none	0	
+discovered_control-mapping-tests_control-mapping_api-and-services.test.ts	2	2	better-sqlite3	0	:memory: ; C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\dbs\L4_cur3_A_discovered_control-mapping-tests_control-mapping_api-and-services.test.ts.sqlite
+discovered_control-mapping-tests_control-mapping_import-engine.test.ts	2	2	better-sqlite3	0	:memory: ; C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\dbs\L4_cur3_A_discovered_control-mapping-tests_control-mapping_import-engine.test.ts.sqlite
+discovered_control-mapping-tests_control-mapping_migration-015.test.ts	2	2	better-sqlite3	0	:memory: ; C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\dbs\L4_cur3_A_discovered_control-mapping-tests_control-mapping_migration-015.test.ts.sqlite
+discovered_control-mapping-tests_control-mapping_migration-016.test.ts	2	0	none	0	
+discovered_control-mapping-tests_control-mapping_sqlite-isolation.test.ts	2	2	better-sqlite3	0	:memory: ; C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\dbs\L4_cur3_A_discovered_control-mapping-tests_control-mapping_sqlite-isolation.test.ts.sqlite
+discovered_executive-intelligence-tests_executive-intelligence.test.ts	2	0	none	0	
+discovered_hipaa-compliance-tests_hipaa-compliance.test.ts	2	0	none	0	
+discovered_live-monitoring-data-integrity-tests_live-monitoring-data-integrity.test.ts	2	0	none	0	
+discovered_live-monitoring-rbac-tests_live-monitoring-rbac.test.ts	2	0	none	0	
+discovered_live-monitoring-security-tests_live-monitoring-security.test.ts	2	0	none	0	
+discovered_onboarding-tests_onboarding_adaptive-selection.test.ts	2	0	none	0	
+discovered_onboarding-tests_onboarding_api-v2-routes.test.ts	2	0	none	0	
+discovered_onboarding-tests_onboarding_condition-evaluator-3vl.test.ts	2	0	none	0	
+discovered_onboarding-tests_onboarding_migration-018-rehearsal.test.ts	2	1	node:sqlite	0	C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\tmp\skanda-onb4-migration-rehearsal-WykvHd\disposable_rehearsal.sqlite
+discovered_onboarding-tests_onboarding_packs-integrity.test.ts	2	0	none	0	
+discovered_onboarding-tests_onboarding_persona-expectations.test.ts	2	0	none	0	
+discovered_onboarding-tests_onboarding_persona-walkthroughs.test.ts	2	0	none	0	
+discovered_onboarding-tests_onboarding_profile-and-summary.test.ts	2	0	none	0	
+discovered_onboarding-tests_onboarding_provisioning-saga.test.ts	2	0	none	0	
+discovered_onboarding-tests_onboarding_question-schema-validation.test.ts	2	0	none	0	
+discovered_onboarding-tests_onboarding_questionnaire-provider.test.ts	2	0	none	0	
+discovered_onboarding-tests_onboarding_questionnaire-state-machines.test.ts	2	0	none	0	
+discovered_onboarding-tests_onboarding_questionnaire-versioning.test.ts	2	0	none	0	
+discovered_onboarding-tests_onboarding_repository-persistence.test.ts	2	0	none	0	
+discovered_onboarding-tests_onboarding_scoring-engine.test.ts	2	0	none	0	
+discovered_onboarding-tests_onboarding_security-and-idor.test.ts	2	0	none	0	
+discovered_onboarding-tests_onboarding_security-and-regression.test.ts	2	0	none	0	
+discovered_onboarding-tests_onboarding_security-hardening-v4.test.ts	2	0	none	0	
+discovered_onboarding-tests_onboarding_state-machines.test.ts	2	0	none	0	
+discovered_pci-dss-compliance-tests_pci-dss-compliance.test.ts	2	0	none	0	
+discovered_policy-procedure-completion-tests_policy-procedure-completion.test.ts	2	0	none	0	
+discovered_policy-procedure-generation-tests_policy-procedure-generation.test.ts	2	0	none	0	
+discovered_policy-procedure-reproduction-tests_policy-procedure-reproduction.test.ts	2	0	none	0	
+discovered_security-tests_security_policy-acknowledgement-crypto.test.ts	2	0	none	0	
+item7-L9B-tests_ztna-schema-guard.test.ts	38	58	better-sqlite3+node:sqlite	0	:memory: ; C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\tmp\skanda-guard-g6-CkjQBi\db.sqlite ; C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\tmp\skanda-guard-g2-3MIriA\db.sqlite ; C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\tmp\skanda-guard-g1-tlrdgA\db.sqlite ; C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\tmp\skanda-guard-g3-hGswtY\db.sqlite ; C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\tmp\skanda-guard-g4-IPzNNO\db.sqlite ; C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\tmp\skanda
+item7-tests_ztna-decision-adversarial.test.ts	2	2	better-sqlite3	0	:memory: ; C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\tmp\skanda-ztna-test-WJyDw4\ztna-test.sqlite
+item7-tests_ztna-decision-api-hardening.test.ts	2	2	better-sqlite3	0	:memory: ; C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\tmp\skanda-ztna-test-01HRvH\ztna-test.sqlite
+item7-tests_ztna-decision-audit-double.test.ts	2	2	better-sqlite3	0	:memory: ; C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\tmp\skanda-ztna-test-i0z5RV\ztna-test.sqlite
+item7-tests_ztna-decision-equivalence.test.ts	2	2	better-sqlite3	0	:memory: ; C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\tmp\skanda-ztna-test-YYU3U6\ztna-test.sqlite
+item7-tests_ztna-decision-integrity-extended.test.ts	2	2	better-sqlite3	0	:memory: ; C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\tmp\skanda-ztna-test-ERW0Ob\ztna-test.sqlite
+item7-tests_ztna-decision-intelligence.test.ts	2	2	better-sqlite3	0	:memory: ; C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\tmp\skanda-ztna-test-ByYohn\ztna-test.sqlite
+item7-tests_ztna-decision-ledger-concurrency.test.ts	26	26	better-sqlite3	0	:memory: ; C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\tmp\skanda-ztna-test-65ETP4\ztna-test.sqlite
+item7-tests_ztna-decision-schema.test.ts	2	2	better-sqlite3	0	:memory: ; C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\tmp\skanda-ztna-test-7nITai\ztna-test.sqlite
+item7-tests_ztna-decision-viewer-privacy.test.ts	2	2	better-sqlite3	0	:memory: ; C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\tmp\skanda-ztna-test-TmvP3y\ztna-test.sqlite
+test-tests_brandguard-regression.test.ts	2	0	none	0	
+test-tests_cross-framework-compliance-engine.test.ts	2	0	none	0	
+test-tests_governance-foundation.test.ts	2	2	better-sqlite3	0	:memory: ; C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\dbs\L4_cur3_A_test-tests_governance-foundation.test.ts.sqlite
+test-tests_implementation-orchestration-engine.test.ts	2	0	none	0	
+test-tests_iso42001-compliance-revalidation.test.ts	2	0	none	0	
+test-tests_map-visualization.test.ts	2	0	none	0	
+test-tests_multilingual-localization-engine.test.ts	2	0	none	0	
+test-tests_rbac-authorization.test.ts	2	0	none	0	
+test-tests_risk-intelligence-reconciliation.test.ts	2	0	none	0	
+test_ai-guardian-tests_ai-guardian_ai-context-and-docx-tenant.test.ts	2	0	none	0	
+test_ai-guardian-tests_ai-guardian_iso42001-title-consistency.test.ts	2	0	none	0	
+test_ai-guardian-tests_ai-guardian_isolation-ai-paths.test.ts	2	0	none	0	
+test_ai-guardian-tests_ai-guardian_no-ai-content-in-logs.test.ts	2	0	none	0	
+test_ai-guardian-tests_ai-guardian_no-fabricated-enforcement.test.ts	2	0	none	0	
+test_ai-guardian-tests_ai-guardian_persistence-tenant-isolation.test.ts	2	0	none	0	
+test_ai-guardian-tests_ai-guardian_tenant-db-guard.test.ts	2	0	none	0	
+test_ai-guardian-tests_ai-guardian_tenant-stream-isolation.test.ts	2	0	none	0	
+test_control-mapping-tests_control-mapping_migration-013.pg.test.ts	2	0	none	0	
+test_control-mapping-tests_control-mapping_readiness-engine.test.ts	2	0	none	0	
+test_control-mapping-tests_control-mapping_seeded-attestations.test.ts	2	0	none	0	
+test_tenant-tests_tenant-isolation_api-auth-policy.test.ts	2	0	none	0	
+test_tenant-tests_tenant-isolation_tenant-records.test.ts	2	2	better-sqlite3	0	:memory: ; C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\dbs\L4_cur3_A_test_tenant-tests_tenant-isolation_tenant-records.test.ts.sqlite
+test_ui-VITEST	19	0	none	0	
+test_ztna-tests_platform-audit-ledger.test.ts	2	4	better-sqlite3	0	:memory: ; C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\tmp\skanda-ztna-test-rUSvjr\ztna-test.sqlite
+test_ztna-tests_ztna-cae-pipeline.test.ts	2	2	better-sqlite3	0	:memory: ; C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\tmp\skanda-ztna-test-kt0mG8\ztna-test.sqlite
+test_ztna-tests_ztna-policy-engine.test.ts	2	2	better-sqlite3	0	:memory: ; C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\tmp\skanda-ztna-test-abhzn6\ztna-test.sqlite
+test_ztna-tests_ztna-policy-lifecycle.test.ts	2	2	better-sqlite3	0	:memory: ; C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\tmp\skanda-ztna-test-fY5WEY\ztna-test.sqlite
+test_ztna-tests_ztna-security-verification.test.ts	2	2	better-sqlite3	0	:memory: ; C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\tmp\skanda-ztna-test-h6OKRP\ztna-test.sqlite
+test_ztna-tests_ztna-storage-policy.test.ts	2	2	better-sqlite3	0	:memory: ; C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\tmp\skanda-ztna-test-Hs2TNC\ztna-test.sqlite
+ws1-tests_ai-guardian_ws1-webhook-security.test.ts	2	0	none	0	

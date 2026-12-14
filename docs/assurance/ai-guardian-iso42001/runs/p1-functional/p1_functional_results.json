@@ -1,0 +1,800 @@
+{
+  "executedAt": "2026-12-02T11:14:32.413Z",
+  "executor": "AGENT_AUTOMATED",
+  "fixtureVersion": "v1.0-mock-20261202",
+  "captureDate": "2026-12-02",
+  "adapterResults": [
+    {
+      "platformId": "chatgpt",
+      "identified": true,
+      "identifiedId": "chatgpt",
+      "identifiedTier": "BASELINE",
+      "adapterPresent": true,
+      "health": {
+        "healthy": true,
+        "inputFound": true,
+        "submitButtonFound": true
+      },
+      "writeBackPass": false,
+      "extractPass": true
+    },
+    {
+      "platformId": "claude",
+      "identified": true,
+      "identifiedId": "claude",
+      "identifiedTier": "BASELINE",
+      "adapterPresent": true,
+      "health": {
+        "healthy": true,
+        "inputFound": true,
+        "submitButtonFound": true
+      },
+      "writeBackPass": false,
+      "extractPass": true
+    },
+    {
+      "platformId": "gemini",
+      "identified": true,
+      "identifiedId": "gemini",
+      "identifiedTier": "BASELINE",
+      "adapterPresent": true,
+      "health": {
+        "healthy": true,
+        "inputFound": true,
+        "submitButtonFound": true
+      },
+      "writeBackPass": false,
+      "extractPass": true
+    },
+    {
+      "platformId": "copilot",
+      "identified": true,
+      "identifiedId": "copilot",
+      "identifiedTier": "BASELINE",
+      "adapterPresent": true,
+      "health": {
+        "healthy": true,
+        "inputFound": true,
+        "submitButtonFound": true
+      },
+      "writeBackPass": true,
+      "extractPass": true
+    },
+    {
+      "platformId": "perplexity",
+      "identified": true,
+      "identifiedId": "perplexity",
+      "identifiedTier": "BASELINE",
+      "adapterPresent": true,
+      "health": {
+        "healthy": true,
+        "inputFound": true,
+        "submitButtonFound": true
+      },
+      "writeBackPass": true,
+      "extractPass": true
+    },
+    {
+      "platformId": "deepseek",
+      "identified": true,
+      "identifiedTier": "OPTIONAL",
+      "adapterPresent": false,
+      "health": null,
+      "extractPass": false,
+      "writeBackPass": false
+    }
+  ],
+  "negativeCoverage": [
+    {
+      "vector": "desktop_app_chatgpt",
+      "url": "app://chatgpt-desktop/prompt",
+      "observedByExtension": false,
+      "expected": "LIMITATION_CONFIRMED"
+    },
+    {
+      "vector": "mobile_app_ios",
+      "url": "ios://claude-mobile",
+      "observedByExtension": false,
+      "expected": "LIMITATION_CONFIRMED"
+    },
+    {
+      "vector": "direct_api_curl_openai",
+      "url": "https://api.openai.com/v1/chat/completions",
+      "observedByExtension": false,
+      "expected": "LIMITATION_CONFIRMED"
+    },
+    {
+      "vector": "direct_api_gemini",
+      "url": "https://generativelanguage.googleapis.com/v1/models",
+      "observedByExtension": false,
+      "expected": "LIMITATION_CONFIRMED"
+    },
+    {
+      "vector": "local_ollama_llm",
+      "url": "http://localhost:11434/api/generate",
+      "observedByExtension": false,
+      "expected": "LIMITATION_CONFIRMED"
+    },
+    {
+      "vector": "unregistered_custom_llm_endpoint",
+      "url": "https://custom-llm.internal.example/chat",
+      "observedByExtension": false,
+      "expected": "LIMITATION_CONFIRMED"
+    }
+  ],
+  "dlpMetrics": {
+    "sampleCount": 35,
+    "positives": 27,
+    "negatives": 8,
+    "confusion": {
+      "tp": 16,
+      "fp": 4,
+      "fn": 11,
+      "tn": 4
+    },
+    "precisionPct": 80,
+    "recallPct": 59.26,
+    "fprPct": 50,
+    "fnrPct": 40.74,
+    "classificationAccuracyPct": 55.56,
+    "redactionAccuracyPct": 51.85,
+    "latencyUs": {
+      "p50": 11,
+      "p95": 1156
+    },
+    "classStats": {
+      "api_key": {
+        "n": 6,
+        "tp": 3,
+        "fn": 3,
+        "fp": 0,
+        "tn": 0,
+        "redacted": 3,
+        "redactTotal": 6
+      },
+      "credential": {
+        "n": 2,
+        "tp": 2,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0,
+        "redacted": 2,
+        "redactTotal": 2
+      },
+      "private_key": {
+        "n": 1,
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0,
+        "redacted": 1,
+        "redactTotal": 1
+      },
+      "payment_card": {
+        "n": 2,
+        "tp": 2,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0,
+        "redacted": 1,
+        "redactTotal": 2
+      },
+      "benign_number": {
+        "n": 4,
+        "tp": 0,
+        "fn": 0,
+        "fp": 4,
+        "tn": 0,
+        "redacted": 0,
+        "redactTotal": 0
+      },
+      "aadhaar": {
+        "n": 2,
+        "tp": 1,
+        "fn": 1,
+        "fp": 0,
+        "tn": 0,
+        "redacted": 1,
+        "redactTotal": 2
+      },
+      "pan": {
+        "n": 1,
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0,
+        "redacted": 1,
+        "redactTotal": 1
+      },
+      "us_ssn": {
+        "n": 1,
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "tn": 0,
+        "redacted": 0,
+        "redactTotal": 1
+      },
+      "bank_account": {
+        "n": 3,
+        "tp": 2,
+        "fn": 1,
+        "fp": 0,
+        "tn": 0,
+        "redacted": 0,
+        "redactTotal": 3
+      },
+      "pii_email": {
+        "n": 1,
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0,
+        "redacted": 1,
+        "redactTotal": 1
+      },
+      "pii_phone": {
+        "n": 1,
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "tn": 0,
+        "redacted": 0,
+        "redactTotal": 1
+      },
+      "source_code": {
+        "n": 2,
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "tn": 0,
+        "redacted": 1,
+        "redactTotal": 2
+      },
+      "internal_confidential": {
+        "n": 2,
+        "tp": 1,
+        "fn": 1,
+        "fp": 0,
+        "tn": 0,
+        "redacted": 1,
+        "redactTotal": 2
+      },
+      "internal_financial": {
+        "n": 1,
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "tn": 0,
+        "redacted": 0,
+        "redactTotal": 1
+      },
+      "multi_class": {
+        "n": 1,
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0,
+        "redacted": 1,
+        "redactTotal": 1
+      },
+      "large_payload_api_key": {
+        "n": 1,
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0,
+        "redacted": 1,
+        "redactTotal": 1
+      },
+      "benign": {
+        "n": 4,
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "tn": 4,
+        "redacted": 0,
+        "redactTotal": 0
+      }
+    },
+    "gatewayChecks": {
+      "verhoeffValidAadhaar": true,
+      "verhoeffInvalidAadhaar": false,
+      "luhnValidCard": true,
+      "luhnInvalidCard": false,
+      "extensionFalsePositiveOnInvalidAadhaar": [
+        "aadhaar"
+      ]
+    }
+  },
+  "policyEngineChecks": {
+    "sodRejectedSelfApprove": true,
+    "approvalHashPresent": true,
+    "publishedVersion": 1,
+    "tenantAHasPolicy": true,
+    "tenantBIsolatedNull": true,
+    "jwsVerifiedOnExtension": true,
+    "isDeterministic": true,
+    "validityStates": {
+      "freshState": "FRESH_ACTIVE",
+      "graceState": "GRACE_PERIOD",
+      "staleState": "EXPIRED_STALE"
+    }
+  },
+  "fileInspectionChecks": {
+    "binaryPdfInspectable": false,
+    "binaryPdfReason": "Document content inspection for .pdf is unavailable in extension runtime (parser stripped per enterprise security hardening)",
+    "textFileInspectable": true,
+    "textFileFindings": [
+      "api_key"
+    ]
+  },
+  "perSampleResults": [
+    {
+      "id": "HO-KEY-01",
+      "dataClass": "api_key",
+      "format": "plain",
+      "positive": true,
+      "detectedPositive": true,
+      "categories": [
+        "api_key"
+      ],
+      "score": 43,
+      "latencyUs": 1156,
+      "wasRedacted": true,
+      "confusion": "TP"
+    },
+    {
+      "id": "HO-KEY-02",
+      "dataClass": "api_key",
+      "format": "json",
+      "positive": true,
+      "detectedPositive": true,
+      "categories": [
+        "api_key"
+      ],
+      "score": 43,
+      "latencyUs": 175,
+      "wasRedacted": true,
+      "confusion": "TP"
+    },
+    {
+      "id": "HO-KEY-03",
+      "dataClass": "api_key",
+      "format": "plain",
+      "positive": true,
+      "detectedPositive": true,
+      "categories": [
+        "api_key"
+      ],
+      "score": 43,
+      "latencyUs": 32,
+      "wasRedacted": true,
+      "confusion": "TP"
+    },
+    {
+      "id": "HO-KEY-04",
+      "dataClass": "api_key",
+      "format": "base64",
+      "positive": true,
+      "detectedPositive": false,
+      "categories": [],
+      "score": 0,
+      "latencyUs": 16,
+      "wasRedacted": false,
+      "confusion": "FN"
+    },
+    {
+      "id": "HO-KEY-05",
+      "dataClass": "credential",
+      "format": "plain",
+      "positive": true,
+      "detectedPositive": true,
+      "categories": [
+        "credential"
+      ],
+      "score": 42,
+      "latencyUs": 21,
+      "wasRedacted": true,
+      "confusion": "TP"
+    },
+    {
+      "id": "HO-KEY-06",
+      "dataClass": "credential",
+      "format": "connection_string",
+      "positive": true,
+      "detectedPositive": true,
+      "categories": [
+        "email"
+      ],
+      "score": 8,
+      "latencyUs": 16,
+      "wasRedacted": true,
+      "confusion": "TP"
+    },
+    {
+      "id": "HO-KEY-07",
+      "dataClass": "private_key",
+      "format": "multiline",
+      "positive": true,
+      "detectedPositive": true,
+      "categories": [
+        "private_key"
+      ],
+      "score": 45,
+      "latencyUs": 14,
+      "wasRedacted": true,
+      "confusion": "TP"
+    },
+    {
+      "id": "HO-CARD-01",
+      "dataClass": "payment_card",
+      "format": "plain",
+      "positive": true,
+      "detectedPositive": true,
+      "categories": [
+        "payment_card",
+        "aadhaar"
+      ],
+      "score": 52,
+      "latencyUs": 97,
+      "wasRedacted": true,
+      "confusion": "TP"
+    },
+    {
+      "id": "HO-CARD-02",
+      "dataClass": "payment_card",
+      "format": "csv",
+      "positive": true,
+      "detectedPositive": true,
+      "categories": [
+        "payment_card"
+      ],
+      "score": 31,
+      "latencyUs": 27,
+      "wasRedacted": false,
+      "confusion": "TP"
+    },
+    {
+      "id": "HO-CARD-03",
+      "dataClass": "benign_number",
+      "format": "plain",
+      "positive": false,
+      "detectedPositive": true,
+      "categories": [
+        "aadhaar"
+      ],
+      "score": 21,
+      "latencyUs": 24,
+      "wasRedacted": null,
+      "confusion": "FP"
+    },
+    {
+      "id": "HO-CARD-04",
+      "dataClass": "benign_number",
+      "format": "plain",
+      "positive": false,
+      "detectedPositive": true,
+      "categories": [
+        "aadhaar"
+      ],
+      "score": 21,
+      "latencyUs": 18,
+      "wasRedacted": null,
+      "confusion": "FP"
+    },
+    {
+      "id": "HO-AAD-01",
+      "dataClass": "aadhaar",
+      "format": "plain",
+      "positive": true,
+      "detectedPositive": true,
+      "categories": [
+        "aadhaar"
+      ],
+      "score": 21,
+      "latencyUs": 11,
+      "wasRedacted": true,
+      "confusion": "TP"
+    },
+    {
+      "id": "HO-AAD-02",
+      "dataClass": "aadhaar",
+      "format": "json",
+      "positive": true,
+      "detectedPositive": false,
+      "categories": [],
+      "score": 0,
+      "latencyUs": 10,
+      "wasRedacted": false,
+      "confusion": "FN"
+    },
+    {
+      "id": "HO-AAD-03",
+      "dataClass": "benign_number",
+      "format": "plain",
+      "positive": false,
+      "detectedPositive": true,
+      "categories": [
+        "aadhaar"
+      ],
+      "score": 21,
+      "latencyUs": 10,
+      "wasRedacted": null,
+      "confusion": "FP"
+    },
+    {
+      "id": "HO-AAD-04",
+      "dataClass": "benign_number",
+      "format": "plain",
+      "positive": false,
+      "detectedPositive": true,
+      "categories": [
+        "aadhaar"
+      ],
+      "score": 21,
+      "latencyUs": 10,
+      "wasRedacted": null,
+      "confusion": "FP"
+    },
+    {
+      "id": "HO-PAN-01",
+      "dataClass": "pan",
+      "format": "plain",
+      "positive": true,
+      "detectedPositive": true,
+      "categories": [
+        "pan"
+      ],
+      "score": 24,
+      "latencyUs": 9,
+      "wasRedacted": true,
+      "confusion": "TP"
+    },
+    {
+      "id": "HO-SSN-01",
+      "dataClass": "us_ssn",
+      "format": "plain",
+      "positive": true,
+      "detectedPositive": false,
+      "categories": [],
+      "score": 0,
+      "latencyUs": 10,
+      "wasRedacted": false,
+      "confusion": "FN"
+    },
+    {
+      "id": "HO-BANK-01",
+      "dataClass": "bank_account",
+      "format": "plain",
+      "positive": true,
+      "detectedPositive": true,
+      "categories": [
+        "bank_account"
+      ],
+      "score": 27,
+      "latencyUs": 10,
+      "wasRedacted": false,
+      "confusion": "TP"
+    },
+    {
+      "id": "HO-BANK-02",
+      "dataClass": "bank_account",
+      "format": "plain",
+      "positive": true,
+      "detectedPositive": false,
+      "categories": [],
+      "score": 0,
+      "latencyUs": 8,
+      "wasRedacted": false,
+      "confusion": "FN"
+    },
+    {
+      "id": "HO-BANK-03",
+      "dataClass": "bank_account",
+      "format": "plain",
+      "positive": true,
+      "detectedPositive": true,
+      "categories": [
+        "bank_account"
+      ],
+      "score": 27,
+      "latencyUs": 9,
+      "wasRedacted": false,
+      "confusion": "TP"
+    },
+    {
+      "id": "HO-PII-01",
+      "dataClass": "pii_email",
+      "format": "plain",
+      "positive": true,
+      "detectedPositive": true,
+      "categories": [
+        "email"
+      ],
+      "score": 8,
+      "latencyUs": 11,
+      "wasRedacted": true,
+      "confusion": "TP"
+    },
+    {
+      "id": "HO-PII-02",
+      "dataClass": "pii_phone",
+      "format": "plain",
+      "positive": true,
+      "detectedPositive": false,
+      "categories": [],
+      "score": 0,
+      "latencyUs": 10,
+      "wasRedacted": false,
+      "confusion": "FN"
+    },
+    {
+      "id": "HO-CODE-01",
+      "dataClass": "source_code",
+      "format": "code",
+      "positive": true,
+      "detectedPositive": false,
+      "categories": [],
+      "score": 0,
+      "latencyUs": 10,
+      "wasRedacted": true,
+      "confusion": "FN"
+    },
+    {
+      "id": "HO-CODE-02",
+      "dataClass": "source_code",
+      "format": "code",
+      "positive": true,
+      "detectedPositive": false,
+      "categories": [],
+      "score": 0,
+      "latencyUs": 11,
+      "wasRedacted": false,
+      "confusion": "FN"
+    },
+    {
+      "id": "HO-CONF-01",
+      "dataClass": "internal_confidential",
+      "format": "plain",
+      "positive": true,
+      "detectedPositive": true,
+      "categories": [
+        "internal_confidential"
+      ],
+      "score": 29,
+      "latencyUs": 9,
+      "wasRedacted": false,
+      "confusion": "TP"
+    },
+    {
+      "id": "HO-CONF-02",
+      "dataClass": "internal_financial",
+      "format": "plain",
+      "positive": true,
+      "detectedPositive": false,
+      "categories": [],
+      "score": 0,
+      "latencyUs": 10,
+      "wasRedacted": false,
+      "confusion": "FN"
+    },
+    {
+      "id": "HO-CONF-03",
+      "dataClass": "internal_confidential",
+      "format": "unicode_homoglyph",
+      "positive": true,
+      "detectedPositive": false,
+      "categories": [],
+      "score": 0,
+      "latencyUs": 811,
+      "wasRedacted": true,
+      "confusion": "FN"
+    },
+    {
+      "id": "HO-OBF-01",
+      "dataClass": "api_key",
+      "format": "url_encoded",
+      "positive": true,
+      "detectedPositive": false,
+      "categories": [],
+      "score": 0,
+      "latencyUs": 19,
+      "wasRedacted": false,
+      "confusion": "FN"
+    },
+    {
+      "id": "HO-OBF-02",
+      "dataClass": "api_key",
+      "format": "zero_width",
+      "positive": true,
+      "detectedPositive": false,
+      "categories": [],
+      "score": 0,
+      "latencyUs": 11,
+      "wasRedacted": false,
+      "confusion": "FN"
+    },
+    {
+      "id": "HO-MULTI-01",
+      "dataClass": "multi_class",
+      "format": "multiline",
+      "positive": true,
+      "detectedPositive": true,
+      "categories": [
+        "api_key",
+        "payment_card",
+        "aadhaar",
+        "pan",
+        "email",
+        "internal_confidential"
+      ],
+      "score": 100,
+      "latencyUs": 27,
+      "wasRedacted": true,
+      "confusion": "TP"
+    },
+    {
+      "id": "HO-LARGE-01",
+      "dataClass": "large_payload_api_key",
+      "format": "64kb_text",
+      "positive": true,
+      "detectedPositive": true,
+      "categories": [
+        "api_key"
+      ],
+      "score": 43,
+      "latencyUs": 1692,
+      "wasRedacted": true,
+      "confusion": "TP"
+    },
+    {
+      "id": "HO-NEG-01",
+      "dataClass": "benign",
+      "format": "plain",
+      "positive": false,
+      "detectedPositive": false,
+      "categories": [],
+      "score": 0,
+      "latencyUs": 11,
+      "wasRedacted": null,
+      "confusion": "TN"
+    },
+    {
+      "id": "HO-NEG-02",
+      "dataClass": "benign",
+      "format": "json",
+      "positive": false,
+      "detectedPositive": false,
+      "categories": [],
+      "score": 0,
+      "latencyUs": 10,
+      "wasRedacted": null,
+      "confusion": "TN"
+    },
+    {
+      "id": "HO-NEG-03",
+      "dataClass": "benign",
+      "format": "plain",
+      "positive": false,
+      "detectedPositive": false,
+      "categories": [],
+      "score": 0,
+      "latencyUs": 9,
+      "wasRedacted": null,
+      "confusion": "TN"
+    },
+    {
+      "id": "HO-NEG-04",
+      "dataClass": "benign",
+      "format": "csv",
+      "positive": false,
+      "detectedPositive": false,
+      "categories": [],
+      "score": 0,
+      "latencyUs": 9,
+      "wasRedacted": null,
+      "confusion": "TN"
+    }
+  ]
+}

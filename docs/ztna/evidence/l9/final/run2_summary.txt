@@ -1,0 +1,17 @@
+tests/ai-guardian/ws1-webhook-security.test.ts rc=0 secs=1
+tests/ztna-security-verification.test.ts rc=0 secs=3
+tests/ztna-decision-schema.test.ts rc=0 secs=2
+tests/ztna-decision-intelligence.test.ts rc=0 secs=6
+tests/ztna-decision-equivalence.test.ts rc=0 secs=2
+tests/ztna-policy-engine.test.ts rc=0 secs=2
+tests/ztna-policy-lifecycle.test.ts rc=0 secs=2
+tests/ztna-cae-pipeline.test.ts rc=0 secs=2
+tests/ztna-storage-policy.test.ts rc=0 secs=2
+tests/platform-audit-ledger.test.ts rc=0 secs=3
+tests/ztna-decision-viewer-privacy.test.ts rc=0 secs=4
+tests/ztna-decision-api-hardening.test.ts rc=0 secs=4
+tests/ztna-decision-integrity-extended.test.ts rc=0 secs=2
+tests/ztna-decision-ledger-concurrency.test.ts rc=0 secs=12
+tests/ztna-decision-adversarial.test.ts rc=0 secs=3
+tests/ztna-schema-guard.test.ts rc=0 secs=31
+tests/ztna-decision-audit-double.test.ts rc=0 secs=3

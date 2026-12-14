@@ -1,0 +1,459 @@
+{
+  "deliverableMetadata": [
+    {
+      "file": "AUTHORISATION_LOG.md",
+      "bytes": 4031,
+      "sha256": "1788ab45adb556c0af52bfbf9d7a90ec8bddb11a521a78e7d89db2b12b612151",
+      "hasTimestamp": true,
+      "hasBranchOrHead": true
+    },
+    {
+      "file": "DECISIONS.md",
+      "bytes": 4632,
+      "sha256": "f8df586fbfda443806b3a97dbf49dbe5ec9aad0a5a16c0d3e4dea34f89b62232",
+      "hasTimestamp": true,
+      "hasBranchOrHead": true
+    },
+    {
+      "file": "EXEC_003_DLP_EVALUATION_PLAN.md",
+      "bytes": 5524,
+      "sha256": "8439af7e32fb28195b3b500e2c323e4d9b4f679dbb9cd194cfb18ba2c6a68416",
+      "hasTimestamp": true,
+      "hasBranchOrHead": true
+    },
+    {
+      "file": "EXEC_003_ENVIRONMENT_PREREQUISITES.md",
+      "bytes": 3443,
+      "sha256": "19024ad4817eaa7523bcadb3fa0db676dbdfecb78285f5a054660f1772d4d861",
+      "hasTimestamp": true,
+      "hasBranchOrHead": true
+    },
+    {
+      "file": "EXEC_003_FINDING_REVALIDATION_REGISTER.csv",
+      "bytes": 26356,
+      "sha256": "913bdb69e553e0c56a6629e55572da6a2fa8ed850e13aeaa6c57bb8be1c54d98",
+      "hasTimestamp": true,
+      "hasBranchOrHead": true
+    },
+    {
+      "file": "EXEC_003_FINDING_REVALIDATION_REGISTER.md",
+      "bytes": 17448,
+      "sha256": "748c2487951dfe3f772e7342412832eb2c362b6b50bba562c1b4e0aa24d64392",
+      "hasTimestamp": false,
+      "hasBranchOrHead": true
+    },
+    {
+      "file": "EXEC_003_PHASE_00_FINAL_REPORT.md",
+      "bytes": 8465,
+      "sha256": "0d74f0b3b92266305188cee98c9a22a169629a0459ebcbba7558048fb24af79a",
+      "hasTimestamp": true,
+      "hasBranchOrHead": true
+    },
+    {
+      "file": "EXEC_003_PROGRAMME_CROSSWALK.md",
+      "bytes": 9328,
+      "sha256": "2faa5054ab52d707ee7934b8c16e4b90147fe16751f61ff9b1abdf19b6c6fe48",
+      "hasTimestamp": true,
+      "hasBranchOrHead": true
+    },
+    {
+      "file": "EXEC_003_REMEDIATION_DEPENDENCY_PLAN.md",
+      "bytes": 7517,
+      "sha256": "32f3e737f0a994bfe8c5b603b9a6af654d36b7563362d27e6afe11379fb4553b",
+      "hasTimestamp": true,
+      "hasBranchOrHead": false
+    },
+    {
+      "file": "EXEC_003_ROOT_CAUSE_ANALYSIS.md",
+      "bytes": 20919,
+      "sha256": "e753978c38e4a749872c748e643d8d081b1e2e4516fda4e29463777c4f4996fc",
+      "hasTimestamp": true,
+      "hasBranchOrHead": true
+    },
+    {
+      "file": "PHASE_00_REMEDIATION_BASELINE.md",
+      "bytes": 9321,
+      "sha256": "aad386390241d27a607042b495449937039af21085c218cf080d6b36224586d2",
+      "hasTimestamp": true,
+      "hasBranchOrHead": true
+    }
+  ],
+  "claimHitCount": 75,
+  "claimHits": [
+    {
+      "file": "AUTHORISATION_LOG.md",
+      "line": 9,
+      "text": "| **Human Authorisations** | **None granted** beyond read-only + SAFE isolated Phase 0 execution (`§2.1`, `§2.3`) |"
+    },
+    {
+      "file": "AUTHORISATION_LOG.md",
+      "line": 15,
+      "text": "- **`SAFE`**: Zero writes outside OS temp or `docs/assurance/ai-guardian-iso42001/exec-003/`; zero mutations to application code, tests, dependencies, migrations, git index/branches, or persistent databases (`data/skanda"
+    },
+    {
+      "file": "AUTHORISATION_LOG.md",
+      "line": 28,
+      "text": "| `CMD-004` | Existing isolated `vitest run` (`14/14` suites, `29/29`), `rbac-authorization.test.ts` (`46/47` fail), & AI egress / PG RLS static scans | **`SAFE`** | Read-only repo scan; writes strictly inside `exec-003/"
+    },
+    {
+      "file": "AUTHORISATION_LOG.md",
+      "line": 30,
+      "text": "| `CMD-006` | Phase 0 Revalidation & Root-Cause Reproduction (`exec-003/repro/repro_phase0_verify.ts`) using `:memory:` SQLite, JSDOM, isolated Express router & `app.handle` probes with `200ms` timeout | **`SAFE`** | Rea"
+    },
+    {
+      "file": "DECISIONS.md",
+      "line": 15,
+      "text": "- **Context (`[FACT]`):** `SKD-AIG-EXEC-002` stopped cleanly at Checkpoint `R0` (`PENDING_APPROVAL`) with `scratch/skanda-aig-exec002` checked out on `aig-exec-002-integration` at `HEAD eaa2b34d`, covering the `11` carri"
+    },
+    {
+      "file": "DECISIONS.md",
+      "line": 18,
+      "text": "- **Option (b) `RECOMMENDED` — Absorb `EXEC-002` Work Packages into `EXEC-003`:** Preserve `EXEC-002`'s verified `R0` worktree (`aig-exec-002-integration`), promotion register, and `ADR-AIG-001`..`005` foundations inside"
+    },
+    {
+      "file": "DECISIONS.md",
+      "line": 30,
+      "text": "| **`DEC-003`** | **`CryptographicWormLedger` Durable Backing & Signing Key Custody** | Replace RAM `blocks: WormBlock[]` with append-only PostgreSQL + hash-chained table (and optional WORM object store) backed by cloud "
+    },
+    {
+      "file": "DECISIONS.md",
+      "line": 33,
+      "text": "| **`DEC-006`** | **Canonical Non-Colliding Migration Sequencing Strategy** | Re-number uncommitted `docs/ai-guardian/proposed-migrations/018..021` (currently colliding on `018` with onboarding and trailing uncommitted `"
+    },
+    {
+      "file": "EXEC_003_DLP_EVALUATION_PLAN.md",
+      "line": 9,
+      "text": "| **Verification Status** | Design Plan Only (`0` new evaluation accuracy claims made in Phase 0) |"
+    },
+    {
+      "file": "EXEC_003_DLP_EVALUATION_PLAN.md",
+      "line": 17,
+      "text": "- **Directive §8 Statistical Rule (`[FACT]`):** **`N = 35`** (typically `1`–`5` samples per class) has excessive binomial confidence uncertainty (Wilson intervals `> ±30–40%` per class) and used single-author labellings."
+    },
+    {
+      "file": "EXEC_003_DLP_EVALUATION_PLAN.md",
+      "line": 39,
+      "text": "At `95%` confidence, margin of error $E = 0.05$, and expected sensitivity/precision $p = 0.90$:"
+    },
+    {
+      "file": "EXEC_003_DLP_EVALUATION_PLAN.md",
+      "line": 43,
+      "text": "- **Planned Held-Out Allocation:** **`139` positives × `8` classes = `1,112` positives**, paired with **`139` hard negatives × `8` domain strata = `1,112` negatives** (estimating per-stratum FPR within $\\pm 5\\%$ margin a"
+    },
+    {
+      "file": "EXEC_003_DLP_EVALUATION_PLAN.md",
+      "line": 45,
+      "text": "- **Metrics Reported Per Class & Overall:** Confusion matrix (`TP/FP/FN/TN`), Precision, Recall, $F_1$, FPR, FNR, **Wilson score 95% confidence intervals**, macro- & micro-averages, redaction completeness (`0` raw token "
+    },
+    {
+      "file": "EXEC_003_DLP_EVALUATION_PLAN.md",
+      "line": 51,
+      "text": "*(Explicitly labelled **`PROPOSED`** — awaiting `PRQ-07` human approval; not enforced as passing criteria until ratified.)*"
+    },
+    {
+      "file": "EXEC_003_DLP_EVALUATION_PLAN.md",
+      "line": 53,
+      "text": "| Risk Tier | Classes Included | Proposed Min Recall | Proposed Min Precision | Proposed Max FPR | Proposed Redaction Accuracy | Proposed E5 p95 Latency |"
+    },
+    {
+      "file": "EXEC_003_DLP_EVALUATION_PLAN.md",
+      "line": 55,
+      "text": "| **Critical Secrets (`T1`)** | API Keys, Auth Tokens, Private Keys | `>= 98.0%` | `>= 95.0%` | `<= 2.0%` | `100.0%` | `<= 50 ms` |"
+    },
+    {
+      "file": "EXEC_003_DLP_EVALUATION_PLAN.md",
+      "line": 56,
+      "text": "| **Regulated PII & PCI (`T2`)** | Payment Cards (Luhn), Aadhaar (Verhoeff), SSN, IBAN, PHI | `>= 95.0%` | `>= 92.0%` | `<= 3.0%` | `100.0%` *(first-6/last-4 or full)* | `<= 50 ms` |"
+    },
+    {
+      "file": "EXEC_003_DLP_EVALUATION_PLAN.md",
+      "line": 57,
+      "text": "| **Proprietary IP & Policy (`T3`)** | Source Code, Internal Confidential, Multilingual | `>= 88.0%` | `>= 85.0%` | `<= 5.0%` | `>= 98.0%` *(or block)* | `<= 75 ms` |"
+    },
+    {
+      "file": "EXEC_003_ENVIRONMENT_PREREQUISITES.md",
+      "line": 21,
+      "text": "| **`PRQ-05`** | Human sign-off on **`DEC-001`** (EXEC-002 supersession / absorption) and `PRQ-01` WT ownership adoption | Engineering Lead / Programme Owner | Lift `BLOCKED_BY_REPOSITORY_STATE` gate to permit isolated r"
+    },
+    {
+      "file": "EXEC_003_FINDING_REVALIDATION_REGISTER.csv",
+      "line": 9,
+      "text": "AIG-FND-008,P0 Critical,WS-01,STILL_OPEN,REPRODUCED,E0,deviceRoutes.ts:95-140,251-370,\"Admin device routes omit requirePermission(), fail to enforce EMPLOYEE_MONITORING lock, and return raw user_id PII\",\"server/routes/de"
+    },
+    {
+      "file": "EXEC_003_FINDING_REVALIDATION_REGISTER.csv",
+      "line": 10,
+      "text": "AIG-FND-009,P0 Critical,WS-01,STILL_OPEN,REPRODUCED,E2,rbac_test.log;src/utils/rbacFrontend.ts:425-427,\"getEffectivePermissions spreads [...canonicalPerms, ...roleDefaults], granting restricted permissions and failing 46"
+    },
+    {
+      "file": "EXEC_003_FINDING_REVALIDATION_REGISTER.csv",
+      "line": 11,
+      "text": "AIG-FND-010,P0 Critical,WS-06,STILL_OPEN,REPRODUCED,E0,extension/entrypoints/background.ts:164;content.ts:50-80,\"Background sets egressDisabledInIncrement1:true and content script uses hardcoded evaluateLocalPolicy() ign"
+    },
+    {
+      "file": "EXEC_003_FINDING_REVALIDATION_REGISTER.csv",
+      "line": 12,
+      "text": "AIG-FND-011,P0 Critical,WS-06,STILL_OPEN,BLOCKED_BY_ENVIRONMENT,E2,EXEC_003_DLP_EVALUATION_PLAN.md,\"Extension DLP lacks Verhoeff/Luhn validation and high-recall PII/secret detection; prior N=35 benchmark underpowered and"
+    },
+    {
+      "file": "EXEC_003_FINDING_REVALIDATION_REGISTER.csv",
+      "line": 14,
+      "text": "AIG-FND-013,P1 High,WS-06,STILL_OPEN,INCONCLUSIVE,E0,background.ts:130-199;DEFECT_AND_RISK_REGISTER.csv,\"Background uses disconnected LocalStateStore/RAM queue separate from IndexedDB outbox; SW termination drops volatil"
+    },
+    {
+      "file": "EXEC_003_FINDING_REVALIDATION_REGISTER.csv",
+      "line": 16,
+      "text": "AIG-FND-015,P2 Medium,WS-08,VERIFIED_DEMO_GATED_IN_SSR,INCONCLUSIVE,E0,DEFECT_AND_RISK_REGISTER.csv,\"Demo risk sentinel gating not re-verified dynamically in Phase 0; requires SSR + E5 Playwright confirmation alongside W"
+    },
+    {
+      "file": "EXEC_003_FINDING_REVALIDATION_REGISTER.csv",
+      "line": 17,
+      "text": "AIG-FND-016,P1 High,WS-03;WS-07,STILL_OPEN,REPRODUCED,E0,telemetryRoutes.ts:1-101;revalidation_results.json,\"Telemetry ingestion lacks per-device/tenant rate limiting, DLQ, PostgreSQL persistence, and uses colliding glob"
+    },
+    {
+      "file": "EXEC_003_FINDING_REVALIDATION_REGISTER.csv",
+      "line": 19,
+      "text": "AIG-FND-018,P1 High,WS-07,STILL_OPEN,INCONCLUSIVE,E0,DEFECT_AND_RISK_REGISTER.csv,\"Blocked AI egress events not re-tested for downstream CAPA/Incident/Notification fan-out because E3 server & DB persistence are absent\",\""
+    },
+    {
+      "file": "EXEC_003_FINDING_REVALIDATION_REGISTER.csv",
+      "line": 21,
+      "text": "AIG-FND-020,P1 High,WS-08,STILL_OPEN,REPRODUCED,E2,vitest.config.ts;vitest-results.json;server.ts:7439,\"Vitest excludes security/integration suites; server.ts unconditionally starts server preventing supertest E3 import;"
+    },
+    {
+      "file": "EXEC_003_FINDING_REVALIDATION_REGISTER.csv",
+      "line": 22,
+      "text": "AIG-FND-021,P2 Medium,WS-06,STILL_OPEN,BLOCKED_BY_ENVIRONMENT,E0,DEFECT_AND_RISK_REGISTER.csv;chatgpt.ts:60-64,\"DOM selectors & SSE/streaming parsers across ChatGPT/Claude/Gemini unverified against live provider DOMs due"
+    },
+    {
+      "file": "EXEC_003_FINDING_REVALIDATION_REGISTER.csv",
+      "line": 23,
+      "text": "AIG-FND-022,P2 Medium,WS-06;WS-03,STILL_OPEN,INCONCLUSIVE,E0,EXEC_003_PROGRAMME_CROSSWALK.md,\"Extension ClassBDecisionPayload/action enums not audited against canonical backend schema pending WS-03 DB contract finalisati"
+    },
+    {
+      "file": "EXEC_003_FINDING_REVALIDATION_REGISTER.csv",
+      "line": 28,
+      "text": "AIA-FND-003,P0 Critical,WS-03,OPEN,REPRODUCED,E2,revalidation_results.json;CryptographicWormLedger.ts:28,\"CryptographicWormLedger keeps blocks exclusively in RAM array blocks[] with zero SQLite/PG writes; resets on proce"
+    },
+    {
+      "file": "EXEC_003_FINDING_REVALIDATION_REGISTER.csv",
+      "line": 35,
+      "text": "AIA-FND-010,P1 High,WS-05,OPEN,REPRODUCED,E2,revalidation_results.json;iso42001Routes.ts:679,\"PUT /api/v1/iso42001/ai-systems/:id uses { ...current[index], ...req.body }, allowing overwrite of immutable id (HIJACKED-EX3-"
+    },
+    {
+      "file": "EXEC_003_FINDING_REVALIDATION_REGISTER.csv",
+      "line": 36,
+      "text": "AIA-FND-011,P1 High,WS-05;WS-08,OPEN,REPRODUCED,E0,revalidation_results.json,\"ISO 42001 UI displays hardcoded Grade A+ / 92.4 / 99.98 / 0.40% disconnected from backend; interactive ARIA/keyboard audit requires E5\",\"src/c"
+    },
+    {
+      "file": "EXEC_003_FINDING_REVALIDATION_REGISTER.md",
+      "line": 43,
+      "text": "| `AIG-FND-011` | P0 | `WS-06` | `STILL_OPEN` | **`BLOCKED_BY_ENVIRONMENT`** (`E2` max; `E5` absent) | `EXEC_003_DLP_EVALUATION_PLAN.md`: prior `N=35` benchmark (`59.26%`/`50%`) underpowered; no Playwright `E5` env. | Ad"
+    },
+    {
+      "file": "EXEC_003_FINDING_REVALIDATION_REGISTER.md",
+      "line": 45,
+      "text": "| `AIG-FND-013` | P1 | `WS-06` | `STILL_OPEN` | **`INCONCLUSIVE`** (`E0` partial) | `background.ts:130-199` uses `LocalStateStore`; `outbox.ts` / SW eviction requires `E5` harness. | Consolidate onto single durable Index"
+    },
+    {
+      "file": "EXEC_003_FINDING_REVALIDATION_REGISTER.md",
+      "line": 47,
+      "text": "| `AIG-FND-015` | P2 | `WS-08` | `VERIFIED_DEMO_GATED_IN_SSR` | **`INCONCLUSIVE`** | `FEATGenAIRiskSentinel.tsx` not dynamically re-executed in Phase 0 (`PRQ-03` absent). | Audit all UI demo gates; forbid mock rows in st"
+    },
+    {
+      "file": "EXEC_003_FINDING_REVALIDATION_REGISTER.md",
+      "line": 48,
+      "text": "| `AIG-FND-016` | P1 | `WS-03`/`WS-07` | `STILL_OPEN` | **`REPRODUCED`** (`E0`/`E2`; `E4` `BLOCKED`) | `telemetryRoutes.ts:1-101` lacks rate limiter/DLQ + `021` global PK (`revalidation_results.json`). | Per-device/tenan"
+    },
+    {
+      "file": "EXEC_003_FINDING_REVALIDATION_REGISTER.md",
+      "line": 49,
+      "text": "| `AIG-FND-017` | P1 | `WS-07` | `STILL_OPEN` | **`REPRODUCED`** (`E0`) | `policyRoutes.ts:1-125` read/ack only; no admin CRUD/SoD/JWS/revocation routes. | Add tenant-scoped RBAC policy CRUD, 2-person SoD, KMS JWS sign &"
+    },
+    {
+      "file": "EXEC_003_FINDING_REVALIDATION_REGISTER.md",
+      "line": 50,
+      "text": "| `AIG-FND-018` | P1 | `WS-07` | `STILL_OPEN` | **`INCONCLUSIVE`** | Downstream CAPA/Incident automation not probed (`server.ts:7439` `E3` & PG `E4` blocked). | Wire blocked telemetry ingestion into idempotent Incident/C"
+    },
+    {
+      "file": "EXEC_003_FINDING_REVALIDATION_REGISTER.md",
+      "line": 53,
+      "text": "| `AIG-FND-021` | P2 | `WS-06` | `STILL_OPEN` | **`BLOCKED_BY_ENVIRONMENT`** | Live provider DOM selectors & streaming parsers require Playwright Chromium & provider test harnesses (`PRQ-03`). | Selector test matrix + re"
+    },
+    {
+      "file": "EXEC_003_FINDING_REVALIDATION_REGISTER.md",
+      "line": 55,
+      "text": "| `AIG-FND-023` | P2 | `WS-07` | `STILL_OPEN` | **`INCONCLUSIVE`** | Gateway blocks verified (`revalidation_results.json`), but AIG LLM features & prompt-injection fence not built/probed. | Enforce structured prompt isol"
+    },
+    {
+      "file": "EXEC_003_FINDING_REVALIDATION_REGISTER.md",
+      "line": 59,
+      "text": "| `AIA-FND-003` | P0 | `WS-03` | `OPEN` | **`REPRODUCED`** (`E2`) | `revalidation_results.json`: `wormVerifyInRam: true`; `CryptographicWormLedger.ts:28` RAM array `blocks[]`. | Append-only PG WORM table (`DEC-003`) with"
+    },
+    {
+      "file": "EXEC_003_FINDING_REVALIDATION_REGISTER.md",
+      "line": 61,
+      "text": "| `AIA-FND-005` | P2 | `WS-06` | `OPEN` | **`REPRODUCED`** (`E1`) | `revalidation_results.json`: `deepseekAdapterMissing: true` (`platforms.ts` vs `ADAPTER_MAP`). | Register tested DeepSeek adapter or gate registry entry"
+    },
+    {
+      "file": "EXEC_003_FINDING_REVALIDATION_REGISTER.md",
+      "line": 67,
+      "text": "| `AIA-FND-011` | P1 | `WS-05`/`WS-08` | `OPEN` | **`REPRODUCED`** (`E0`; `E5` `BLOCKED`) | `revalidation_results.json`: hardcoded `['99.98', 'Grade A+', '92.4', '99.98', '0.40%']`; ARIA requires `E5`. | Replace hardcode"
+    },
+    {
+      "file": "EXEC_003_FINDING_REVALIDATION_REGISTER.md",
+      "line": 69,
+      "text": "| `AIA-FND-013` | P1 | `WS-07` | `OPEN` | **`INCONCLUSIVE`** | `iso42001Routes.ts` <-> CAPA/Risk/ContinuousCompliance hooks & RAI files not re-executed in safe P0. | Integrate AIMS risks/nonconformities with `CapaLifecyc"
+    },
+    {
+      "file": "EXEC_003_PHASE_00_FINAL_REPORT.md",
+      "line": 41,
+      "text": "3. **`WS-03` Schemas, Collisions & WORM (`4` findings):** `0` AIG/ISO tables in `data/skanda.sqlite`; migration sequence collisions at `001`, `017`, `018`; `021` `PRIMARY KEY (event_id)` collides across tenants; `Cryptog"
+    },
+    {
+      "file": "EXEC_003_PHASE_00_FINAL_REPORT.md",
+      "line": 43,
+      "text": "5. **`WS-05` ISO 42001 Governance & UI (`4` findings):** `POST /ai-sia` (`iso42001Routes.ts:722,741,767`) allows SoD self-approval when `approvedBy` omitted (`HTTP 201`); `PUT /ai-systems/:id` overwrites immutable `id` ("
+    },
+    {
+      "file": "EXEC_003_REMEDIATION_DEPENDENCY_PLAN.md",
+      "line": 18,
+      "text": "DEC003[\"DEC-003 WORM PG Durability & KMS/HSM Custody\"]"
+    },
+    {
+      "file": "EXEC_003_REMEDIATION_DEPENDENCY_PLAN.md",
+      "line": 30,
+      "text": "WS03[\"WS-03: Canonical PG Schemas, Migration Renumbering, Telemetry PK & Persistent WORM (AIG-001/002/019, AIA-003/012)\"]"
+    },
+    {
+      "file": "EXEC_003_REMEDIATION_DEPENDENCY_PLAN.md",
+      "line": 90,
+      "text": "1. **Critical Path:** `DEC-001` / `PRQ-05` *(Repo hygiene & `EXEC-002` reconciliation)* -> `DEC-005` + `WS-01` *(Unblock `599`/`423`/auth/RBAC + `createApp()` for `E3`)* & `DEC-006` + `DEC-003` + `WS-03` *(Canonical PG m"
+    },
+    {
+      "file": "EXEC_003_REMEDIATION_DEPENDENCY_PLAN.md",
+      "line": 106,
+      "text": "| **`WS-03`** | DB Schemas, Migration Collisions, `021` PK & Persistent WORM (`AIG-001/002/019`, `AIA-003/012`; `WP-R1-01/02`) | **`BLOCKED`** (`DEC-001`/`PRQ-05`) | **`READY_PARTIAL`** (`E0` renumbering/WORM DDL ready; "
+    },
+    {
+      "file": "EXEC_003_REMEDIATION_DEPENDENCY_PLAN.md",
+      "line": 109,
+      "text": "| **`WS-06`** | Extension Policy Sync, Stratified DLP, Adapters & Outbox (`AIG-010/011/012/013/014/021/022`, `AIA-004/005`; `WP-R1-10/11`) | **`BLOCKED`** (`DEC-001`, `PRQ-03`, `PRQ-07`) | **`READY_PARTIAL`** (`detectors"
+    },
+    {
+      "file": "EXEC_003_ROOT_CAUSE_ANALYSIS.md",
+      "line": 16,
+      "text": "- **`E1`**: Isolated single-function unit execution (`Local` / JSDOM / `:memory:`)."
+    },
+    {
+      "file": "EXEC_003_ROOT_CAUSE_ANALYSIS.md",
+      "line": 34,
+      "text": "- **Verified Runtime Output (`E2`, `repro_phase0_verify.ts`):** `policyStatus: 599`, `telemetryStatus: 599` (timed out at 200 ms) vs `controlProbeStatus: 200` (`3 ms`)."
+    },
+    {
+      "file": "EXEC_003_ROOT_CAUSE_ANALYSIS.md",
+      "line": 43,
+      "text": "- **Verified Runtime Output (`E2`):** Unlocked tenant request yielded `{ status: 423, code: 'CAPABILITY_ACTIVATION_LOCKED', error: \"Capability 'EXTERNAL_INTEGRATIONS' is LOCKED for tenant 'undefined'. Live operations fai"
+    },
+    {
+      "file": "EXEC_003_ROOT_CAUSE_ANALYSIS.md",
+      "line": 48,
+      "text": "- **Acceptance Criteria (`>= E3`/`E4`):** Null DB / DB error fails closed `503` (never `200 bypassed: true`); mandatory DPoP `ath` binding & distributed SQL/Redis replay table; telemetry raw-body SHA-256 HMAC verified; K"
+    },
+    {
+      "file": "EXEC_003_ROOT_CAUSE_ANALYSIS.md",
+      "line": 62,
+      "text": "1. **Defect 2A: Non-Tenant-Isolated ISO 42001 RAM Maps, Global `/suppliers` & `localStorage` Leak (`AIA-FND-001`)** `[FACT | Confidence: High]`"
+    },
+    {
+      "file": "EXEC_003_ROOT_CAUSE_ANALYSIS.md",
+      "line": 69,
+      "text": "- **Root Cause (`E0` verified across official `001`–`017` SQL migrations):**"
+    },
+    {
+      "file": "EXEC_003_ROOT_CAUSE_ANALYSIS.md",
+      "line": 79,
+      "text": "### 2.3 `WS-03` — Database Schemas, Migrations, Telemetry PK & Persistent WORM (`AIG-FND-002`, `AIA-FND-003`, `AIA-FND-012`)"
+    },
+    {
+      "file": "EXEC_003_ROOT_CAUSE_ANALYSIS.md",
+      "line": 85,
+      "text": "- **Verified File Collisions (`E0` `baseline_capture.json`):**"
+    },
+    {
+      "file": "EXEC_003_ROOT_CAUSE_ANALYSIS.md",
+      "line": 95,
+      "text": "- **Acceptance Criteria (`>= E4`):** Database-backed append-only table with trigger-enforced immutability (`UPDATE`/`DELETE` denied even for app role), tenant-scoped hash chaining (`tenant_id, sequence_no, prev_hash`), v"
+    },
+    {
+      "file": "EXEC_003_ROOT_CAUSE_ANALYSIS.md",
+      "line": 104,
+      "text": "| # | File Path | Verified Bypass Lines (`ai_egress_lines.json`) | Direct SDK / HTTP Target | Direct Env Keys Read | Uses Gateway? |"
+    },
+    {
+      "file": "EXEC_003_ROOT_CAUSE_ANALYSIS.md",
+      "line": 115,
+      "text": "- **Acceptance Criteria (`>= E3`):** Static CI lint/AST check forbids importing `@google/genai` or raw LLM vendor URLs outside `server/services/aiGateway/**`; all `6` paths route exclusively through `ProviderRouter` + `O"
+    },
+    {
+      "file": "EXEC_003_ROOT_CAUSE_ANALYSIS.md",
+      "line": 123,
+      "text": "- **Acceptance Criteria (`>= E3`):** Approval transition requires explicit, distinct `approverId !== creatorId` recorded server-side from verified user identity; creating an SIA with omitted `approvedBy` either stays `DR"
+    },
+    {
+      "file": "EXEC_003_ROOT_CAUSE_ANALYSIS.md",
+      "line": 125,
+      "text": "2. **Defect 5B: Unvalidated Spread Overwrites Immutable Primary ID on `PUT /ai-systems/:id` (`AIA-FND-010`)** `[FACT | Confidence: High]`"
+    },
+    {
+      "file": "EXEC_003_ROOT_CAUSE_ANALYSIS.md",
+      "line": 126,
+      "text": "- **Root Cause:** `server/iso42001Routes.ts:679` merges `{ ...current[index], ...req.body }`, allowing client payload `req.body.id` (e.g. `'HIJACKED-EX3-ID'`) and tenant/audit fields to overwrite immutable server identit"
+    },
+    {
+      "file": "EXEC_003_ROOT_CAUSE_ANALYSIS.md",
+      "line": 127,
+      "text": "- **Acceptance Criteria (`>= E3`):** Strict allowlisted DTO validation (`zod`); immutable fields (`id`, `tenantId`, `createdAt`, `createdBy`) stripped/rejected; unknown ID returns `404`."
+    },
+    {
+      "file": "EXEC_003_ROOT_CAUSE_ANALYSIS.md",
+      "line": 130,
+      "text": "- **Root Cause:** ISO 42001 UI modules render static hardcoded strings `['99.98', 'Grade A+', '92.4', '99.98', '0.40%']` (`revalidation_results.json`) independent of real backend persistence state (`0/9` backed by persis"
+    },
+    {
+      "file": "EXEC_003_ROOT_CAUSE_ANALYSIS.md",
+      "line": 131,
+      "text": "- **Acceptance Criteria (`>= E5`):** Zero hardcoded/synthetic AIMS scores in non-demo runtime; every dashboard KPI sourced from real DB API or explicitly labelled `NOT_CONFIGURED` / `NO_ASSESSMENT_RECORDED`; WCAG 2.1 AA "
+    },
+    {
+      "file": "EXEC_003_ROOT_CAUSE_ANALYSIS.md",
+      "line": 139,
+      "text": "| **Extension DLP (`AIG-FND-011/014`)** | `E0`/`Design` (`EXEC_003_DLP_EVALUATION_PLAN.md`) | Prior benchmark (`59.26%` recall / `50%` FPR) used only `N=35` cases with zero Verhoeff (Aadhaar) or Luhn checksums, no SSN/IB"
+    },
+    {
+      "file": "EXEC_003_ROOT_CAUSE_ANALYSIS.md",
+      "line": 154,
+      "text": "| `npx tsx tests/rbac-authorization.test.ts` | Platform RBAC verified in `HEAD` | Fails in dirty WT (`46` pass / `1` fail at `rbacFrontend.ts:426`, `EXIT 1`) | **`E1`/`E2`** | Requires `WP-R1-09` fix + `DEC-001` branch/W"
+    },
+    {
+      "file": "EXEC_003_ROOT_CAUSE_ANALYSIS.md",
+      "line": 155,
+      "text": "| Express `app.handle` HTTP probes (`p2`/`p3`/`p4` assurance scripts & `repro_phase0_verify.ts`) | Live HTTP API verification | Runs routers via manual `app.handle` or isolated Express router — skips real `server.ts` boo"
+    },
+    {
+      "file": "EXEC_003_ROOT_CAUSE_ANALYSIS.md",
+      "line": 160,
+      "text": "**[RECOMMENDATION | Confidence: High]:** Approving `DEC-005` (`export app` with `if (require.main === module)` guard on `startServer()` in `server.ts`) is mandatory at the start of remediation so all `WS-01`–`WS-05` API "
+    },
+    {
+      "file": "PHASE_00_REMEDIATION_BASELINE.md",
+      "line": 13,
+      "text": "> **Label Legend:** **`[FACT]`** Verified from executed command/file hash | **`[ASSUMPTION]`** Environment premise | **`[RECOMMENDATION]`** Proposed action. **Confidence:** `High`."
+    },
+    {
+      "file": "PHASE_00_REMEDIATION_BASELINE.md",
+      "line": 23,
+      "text": "2. `C:/Users/karthikeyan.j/Downloads/Skandha/scratch/skanda-aig-exec002` (`eaa2b34` `[aig-exec-002-integration]` — clean working tree verified via `git -C scratch/skanda-aig-exec002 status --short` = empty)"
+    }
+  ]
+}

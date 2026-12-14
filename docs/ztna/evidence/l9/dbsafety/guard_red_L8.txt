@@ -1,0 +1,14 @@
+  FAIL  G1 default configuration (no opt-in): ZTNA operations fail safely (503) and the schema is unchanged
+  FAIL  G2 jobs: not started at module load by default; a tick under the guard changes nothing; SKANDA_ZTNA_JOBS=on starts them
+  FAIL  G3 opt-in for a path OUTSIDE the allowlist (stand-in for an unexpected production path): refused, unchanged
+  FAIL  G4 production refuses start-up schema changes even when opted in and allowlisted
+  FAIL  G5 opt-in with an empty allowlist: refused, unchanged
+  PASS  G6 positive control: explicit opt-in for an allowlisted non-production database creates the ZTNA schema
+  PASS  G7 provisioned database + default configuration: verify-only passes, operations work, nothing changes
+  FAIL  G8 partial schema (one item-7 index missing): verify-only refuses and does not repair
+  FAIL  G9 missing path (SQLITE_DB_PATH unset; default path under the process cwd): ZTNA schema never created
+G10_OBSERVED {"sqliteAvailable":true,"ztnaBase":"OK","item7":"OK","fatal":null,"fileExists":true}
+  FAIL  G10 invalid path (directory does not exist): no ZTNA schema anywhere, no silent directory creation by ZTNA
+  PASS  G11 database write-locked by another connection: verify-only behaviour unchanged, nothing written
+  PASS  teardown
+RESULT_JSON {"suite":"ztna-schema-guard","total":12,"passed":4,"failed":8}

@@ -49,9 +49,13 @@ import { geminiAiChatRouter } from './server/geminiAiChatRoutes';
 import { complianceNewsTickerRouter } from './server/complianceNewsTickerRoutes';
 import { dashboardRouter } from './server/dashboardRoutes';
 import { telemetryMonitoringRouter } from './server/telemetryMonitoringRoutes';
+import { shouldStartSyntheticTelemetry } from './server/services/aiGuardian/telemetryContainment.js';
 import { grcCoreRouter } from './server/grcCoreRoutes';
 import { canonicalGrcRouter } from './server/canonicalGrcRoutes';
 import { onboardingRouter } from './server/onboardingRoutes';
+import { onboardingV2Router } from './server/routes/onboardingV2Routes';
+import { questionnaireAdminRouter } from './server/routes/questionnaireAdminRoutes';
+import { assessmentV2Router } from './server/routes/assessmentV2Routes';
 import { phase12Router } from './server/phase12ApiRoutes';
 import { discoveryRouter } from './server/discoveryRoutes';
 import { policyGovernanceRouter } from './server/policyGovernanceRoutes';
@@ -66,6 +70,7 @@ import { postgresConnectionManager } from './server/services/PostgresConnectionM
 import { sqliteConnectionManager } from './server/services/SqliteConnectionManager.js';
 import { authenticateTenant } from './server/middleware/authMiddleware.js';
 import { authenticateAiTenant } from './server/middleware/aiAccess.js';
+import { resolveApiAuthPolicy } from './server/lib/apiAuthPolicy.js';
 import {
   buildTenantScopedAiCacheKey,
   getCachedAiResponse,
@@ -79,16 +84,24 @@ import {
   getTenantStreamStats,
 } from './server/lib/tenantSseHub.js';
 import { isSafeTenantId } from './server/lib/requestIdentity.js';
+import { enterpriseAuditService } from './server/services/EnterpriseAuditService.js';
+import { findForbiddenPersistenceKey } from './server/lib/persistenceKeyGuard.js';
 import { authRouter } from './server/authRoutes.js';
 import { trustCenterRouter } from './server/trustCenterRoutes.js';
 import { crossFrameworkRouter } from './server/crossFrameworkComplianceRoutes.js';
+import { controlMappingRouter } from './server/controlMappingRoutes.js';
 import userManagementRouter from './server/userManagementRoutes.js';
 import { policyGenerationRouter } from './server/policyGenerationRoutes.js';
 import { governanceFoundationRouter } from './server/governanceFoundationRoutes.js';
 import { implementationRouter } from './server/implementationRoutes.js';
 import { iso42001Router, iso42001AiRouter } from './server/iso42001Routes.js';
+import { hipaaRouter } from './server/hipaaRoutes.js';
+import { pciDssRouter } from './server/pciDssRoutes.js';
 import './server/services/audit/registerDurableAudit.js'; // durable append-only audit ledger (ADR-008)
 import { ztnaRouter } from './server/ztnaRoutes.js';
+import { deviceRouter } from './server/routes/deviceRoutes.js';
+import { telemetryRouter } from './server/routes/telemetryRoutes.js';
+import { policyRouter } from './server/routes/policyRoutes.js';
 
 const app = express();
 // Port 8080 is reserved for the Nginx ingress reverse proxy in this container environment.
@@ -145,9 +158,14 @@ const PUBLIC_API_PATHS = [
   '/api/health',
   '/api/v1/auth/login',
   '/api/v1/auth/bootstrap-status',
+  '/api/v1/auth/security-config',
+  '/api/v1/auth/dev-unlock',
   '/api/webhooks/incoming', // inbound integration callbacks; verified by connector logic
   '/api/v1/trust',
-  '/api/trust'
+  '/api/trust',
+  ...(process.env.NODE_ENV !== 'production' && process.env.SKANDA_DEV_AUTH_BYPASS === '1'
+    ? ['/api/v1/live-monitoring/dev/session-token', '/api/live-monitoring/dev/session-token']
+    : [])
 ];
 
 function isPublicApiPath(requestPath: string): boolean {
@@ -158,23 +176,24 @@ function isPublicApiPath(requestPath: string): boolean {
   );
 }
 
-const enforceAuth =
-  process.env.SKANDA_ENFORCE_AUTH === '1' ||
-  (process.env.NODE_ENV === 'production' && process.env.SKANDA_ENFORCE_AUTH !== '0');
+const apiAuthPolicy = resolveApiAuthPolicy(process.env);
 
-if (enforceAuth) {
+if (apiAuthPolicy.warning) {
+  console.warn(`[auth] ${apiAuthPolicy.warning}`);
+}
+
+if (apiAuthPolicy.enforce) {
   app.use((req, res, next) => {
-    if (isPublicApiPath(req.path)) {
+    const isPub = isPublicApiPath(req.path) || isPublicApiPath(req.originalUrl);
+    if (isPub) {
       next();
       return;
     }
     authenticateTenant(req, res, next);
   });
-  console.log('[auth] Global API authentication gate: ENFORCED');
+  console.log(`[auth] Global API authentication gate: ENFORCED (${apiAuthPolicy.reason})`);
 } else {
-  console.warn(
-    '[auth] Global API authentication gate: OFF (development). Set SKANDA_ENFORCE_AUTH=1 to verify it.'
-  );
+  console.warn(`[auth] Global API authentication gate: OFF — ${apiAuthPolicy.reason}`);
 }
 
 // Token issuance endpoints (registered after the gate; allowlisted above).
@@ -207,16 +226,22 @@ app.get('/health', (_req, res) => {
   res.json({ status: 'UP', service: 'SKANDA Enterprise GRC Platform', timestamp: new Date().toISOString() });
 });
 
-app.get('/api/v1/production/readiness', (_req, res) => {
+// Platform inventory and incidents are tenant data: the caller must be
+// authenticated, and the tenant is the one in the verified token.
+app.get('/api/v1/production/readiness', authenticateTenant, (_req, res) => {
   res.json({ success: true, data: productionReadinessService.evaluate20Pillars() });
 });
 
-app.get('/api/v1/production/connectors', (_req, res) => {
+app.get('/api/v1/production/connectors', authenticateTenant, (_req, res) => {
   res.json({ success: true, count: productionReadinessService.getConnectors().length, data: productionReadinessService.getConnectors() });
 });
 
-app.get('/api/v1/production/incidents', (req, res) => {
-  const tenantId = req.query.tenantId as string;
+app.get('/api/v1/production/incidents', authenticateTenant, (req, res) => {
+  const tenantId = req.tenantContext?.tenantId;
+  if (!tenantId) {
+    res.status(401).json({ success: false, error: 'Unauthorized: verified token required', code: 'AUTH_TOKEN_MISSING' });
+    return;
+  }
   const incidents = productionReadinessService.getIncidents(tenantId);
   res.json({ success: true, count: incidents.length, data: incidents });
 });
@@ -236,6 +261,9 @@ app.use('/api/monitoring', telemetryMonitoringRouter);
 // Mount Enterprise Onboarding & Business Discovery REST API
 app.use('/api/v1/onboarding', onboardingRouter);
 app.use('/api/onboarding', onboardingRouter);
+app.use('/api/v2/onboarding', onboardingV2Router);
+app.use('/api/v2/questionnaires/admin', questionnaireAdminRouter);
+app.use('/api/v2/assessments', assessmentV2Router);
 
 // Mount Phase 12 Continuous Telemetry, Integrations & TPRM REST API
 app.use('/api/v1', phase12Router);
@@ -282,6 +310,12 @@ app.use('/api/trust', trustCenterRouter);
 // ----------------------------------------------------------------------------
 app.use('/api/v1/cross-framework', crossFrameworkRouter);
 app.use('/api/cross-framework', crossFrameworkRouter);
+
+// ----------------------------------------------------------------------------
+// SKANDA UCME UNIFIED CONTROL MAPPING ENGINE REST API (Phase 1)
+// ----------------------------------------------------------------------------
+app.use('/api/v1/control-mapping', controlMappingRouter);
+app.use('/api/control-mapping', controlMappingRouter);
 
 // Mount Enterprise Core REST API v1
 app.use('/api/v1/dashboard', dashboardRouter);
@@ -345,6 +379,23 @@ app.use('/api/v1/iso42001', iso42001Router);
 app.use('/api/iso42001', iso42001Router);
 app.use('/api/v1/ai', iso42001AiRouter);
 app.use('/api/ai', iso42001AiRouter);
+
+// HIPAA Security, Privacy & Breach Notification Rules (45 CFR Parts 160 & 164) API
+app.use('/api/v1/hipaa', hipaaRouter);
+app.use('/api/hipaa', hipaaRouter);
+
+// PCI DSS v4.0.1 Payment Card Industry Data Security Standard API
+app.use('/api/v1/pci-dss', pciDssRouter);
+app.use('/api/pci-dss', pciDssRouter);
+
+// AI Guardian Device Gateway (Increment 2 - Default LOCKED behind EXTERNAL_INTEGRATIONS)
+app.use('/api/v1/ai-guardian/device', deviceRouter);
+
+// AI Guardian Telemetry Ingestion (Increment 3 - Default LOCKED behind LIVE_TELEMETRY_INGESTION)
+app.use('/api/v1/ai-guardian/telemetry', telemetryRouter);
+
+// AI Guardian Policy Distribution (Increment 3 - Default LOCKED behind POLICY_DISTRIBUTION_AND_SYNC)
+app.use('/api/v1/ai-guardian/policy', policyRouter);
 
 // In-memory Webhook & Telemetry Event Log
 interface RealTimeEvent {
@@ -641,7 +692,11 @@ async function ensureDataDir() {
   }
 }
 
-app.get('/api/persistence/status', (req, res) => {
+// Gate 3b-2 (WS-5, F-01): every /api/persistence/* route requires a verified token.
+// The blob itself is one global file; its format is deliberately NOT changed here.
+// AI Guardian keys may never be written through this API.
+
+app.get('/api/persistence/status', authenticateTenant, (req, res) => {
   const exists = fs.existsSync(GRC_DB_PATH);
   let sizeBytes = 0;
   let lastModified = null;
@@ -662,12 +717,82 @@ app.get('/api/persistence/status', (req, res) => {
   });
 });
 
-app.post('/api/persistence/save', async (req, res) => {
+app.post('/api/persistence/save', authenticateTenant, async (req, res) => {
   try {
     await ensureDataDir();
-    const { state, tenantId = 'tenant-acme', timestamp = new Date().toISOString() } = req.body;
+
+    // Gate 3b-2 (WS-5): the tenant is the token tenant. A body tenantId is ignored
+    // (no longer defaults to 'tenant-acme'), and AI Guardian keys are refused here
+    // because they belong to the tenant-scoped stores, not this global blob.
+    const tenantId = req.tenantContext?.tenantId;
+    if (!isSafeTenantId(tenantId)) {
+      return res.status(401).json({ success: false, error: 'A verified tenant is required.', code: 'AUTH_TOKEN_MISSING' });
+    }
+
+    const { state, timestamp = new Date().toISOString() } = req.body;
     if (!state) {
       return res.status(400).json({ error: 'Payload state is required' });
+    }
+
+    const forbiddenKey = findForbiddenPersistenceKey(state);
+    if (forbiddenKey) {
+      try {
+        enterpriseAuditService.recordAuditLog({
+          tenantId,
+          actor: req.tenantContext?.email || req.tenantContext?.userId || 'unknown',
+          actorRole: req.tenantContext?.role || 'UNKNOWN',
+          action: 'PERSISTENCE_FORBIDDEN_KEY_WRITE_BLOCKED',
+          entity: 'PersistenceBlob',
+          entityId: '/api/persistence/save',
+          reason: `State carried a reserved AI Guardian key ('${forbiddenKey.slice(0, 24)}'); write refused.`,
+          actorIp: (req.ip as string) || 'unknown'
+        } as any);
+      } catch {
+        // Audit failure must not allow the write.
+      }
+      return res.status(403).json({
+        success: false,
+        error: 'Forbidden: AI Guardian keys cannot be stored in the persistence blob.',
+        code: 'PERSISTENCE_RESERVED_KEY_BLOCKED'
+      });
+    }
+
+    // The durable store is a single JSON blob per data directory. It used to be
+    // last-writer-wins across tenants: any authenticated tenant could save a
+    // snapshot whose tenantId was its own, replacing every other tenant's
+    // records with its payload (and making the previous owner's /load return
+    // "not found" from then on). Until the store is partitioned per tenant — an
+    // architectural decision recorded as P0-03 in the findings register — a
+    // tenant may not overwrite a blob that belongs to a different tenant.
+    if (fs.existsSync(GRC_DB_PATH)) {
+      try {
+        const existing = JSON.parse(await fsPromises.readFile(GRC_DB_PATH, 'utf-8'));
+        const ownerTenant = typeof existing?.tenantId === 'string' ? existing.tenantId : null;
+        if (ownerTenant && ownerTenant !== tenantId && !req.tenantContext?.isPlatformAdmin) {
+          try {
+            enterpriseAuditService.recordAuditLog({
+              tenantId,
+              actor: req.tenantContext?.email || req.tenantContext?.userId || 'unknown',
+              actorRole: req.tenantContext?.role || 'UNKNOWN',
+              action: 'PERSISTENCE_TENANT_CONFLICT_BLOCKED',
+              entity: 'PersistenceBlob',
+              entityId: '/api/persistence/save',
+              reason: 'Attempted to overwrite a durable snapshot owned by another tenant.',
+              actorIp: (req.ip as string) || 'unknown'
+            } as any);
+          } catch {
+            // Audit failure must not allow the write.
+          }
+          return res.status(409).json({
+            success: false,
+            error: 'Conflict: the durable store holds another tenant\u2019s snapshot. This deployment stores one tenant snapshot per data directory.',
+            code: 'PERSISTENCE_TENANT_CONFLICT'
+          });
+        }
+      } catch {
+        // An unreadable or absent blob is treated as empty; the write below
+        // replaces it atomically.
+      }
     }
 
     const payload = {
@@ -694,13 +819,25 @@ app.post('/api/persistence/save', async (req, res) => {
   }
 });
 
-app.get('/api/persistence/load', async (req, res) => {
+app.get('/api/persistence/load', authenticateTenant, async (req, res) => {
   try {
+    const tenantId = req.tenantContext?.tenantId;
+    if (!isSafeTenantId(tenantId)) {
+      return res.status(401).json({ success: false, error: 'A verified tenant is required.', code: 'AUTH_TOKEN_MISSING' });
+    }
+
     if (!fs.existsSync(GRC_DB_PATH)) {
       return res.json({ found: false, state: null });
     }
     const raw = await fsPromises.readFile(GRC_DB_PATH, 'utf-8');
     const parsed = JSON.parse(raw);
+
+    // Gate 3b-2 (WS-5): the blob is one file for one tenant. A caller from another
+    // tenant gets an empty result — never someone else's business records.
+    if (parsed?.tenantId && parsed.tenantId !== tenantId) {
+      return res.json({ found: false, state: null, tenantScoped: true });
+    }
+
     return res.json({
       found: true,
       lastSyncedAt: parsed.lastSyncedAt,
@@ -4642,7 +4779,8 @@ app.post('/api/ai/copilot-chat', ...authenticateAiTenant, async (req, res) => {
       tenantName = 'Enterprise Organization',
       currentFramework = 'ISO 27001:2022',
       activeModule = 'Command Center',
-      readinessScore = 96.4
+      readinessScore = 96.4,
+      locale = 'en-IN'
     } = req.body;
 
     if (!query) {
@@ -4659,10 +4797,13 @@ Tenant: ${tenantName}
 Current Standard: ${currentFramework}
 Active Module: ${activeModule}
 Current Readiness Score: ${readinessScore}%
+Target Locale: ${locale}
 
 User Query: "${query}"
 
 Provide a concise, authoritative enterprise GRC advisory response.
+Language Policy: If ${locale} is not English, provide conversational and analytical explanations in the language corresponding to ${locale}, but strictly preserve all canonical standard names (e.g., ISO/IEC 27001:2022, MAS TRM 2021, Notice 655, SOC 2 Type II), Annex A control numbers (e.g., A.5.15, A.8.8, A.8.24), and regulatory section numbers without alteration.
+
 Include:
 1. Executive summary with concrete status or analysis.
 2. Structured breakdown using markdown bullet points, tables, or numbered steps.
@@ -4680,7 +4821,7 @@ Output JSON format:
   ]
 }`;
 
-    const cacheKey = `copilot-chat-${crypto.createHash('md5').update(`${query}-${currentFramework}-${activeModule}`).digest('hex')}`;
+    const cacheKey = `copilot-chat-${crypto.createHash('md5').update(`${query}-${locale}-${currentFramework}-${activeModule}`).digest('hex')}`;
     const geminiResult = await executeGeminiWithFallback({
       featureName: 'GRC Copilot Chat',
       tenantId: req.tenantContext?.tenantId,
@@ -7281,12 +7422,16 @@ async function startServer() {
   server.listen(PORT, '0.0.0.0', () => {
     console.log(`Phoenix GRC Server running on port ${PORT} (0.0.0.0 dual-stack IPv4/IPv6)`);
     try {
-      continuousComplianceEngine.initialize(true, 'tenant-acme');
-      console.log('[ContinuousComplianceEngine] Background Job Scheduler successfully initialized.');
-      telemetryIngestionPipeline.startPipeline(30000);
-      console.log('[TelemetryIngestionPipeline] Telemetry Ingestion Pipeline successfully started (30s polling cycle).');
+      if (shouldStartSyntheticTelemetry()) {
+        continuousComplianceEngine.initialize(true, 'tenant-acme');
+        console.log('[ContinuousComplianceEngine] Background Job Scheduler initialized (dev fixture opt-in).');
+        telemetryIngestionPipeline.startPipeline(30000);
+        console.log('[TelemetryIngestionPipeline] Telemetry Ingestion Pipeline started (dev fixture opt-in).');
+      } else {
+        console.log('[ContinuousComplianceEngine] Automatic synthetic telemetry generator disabled by policy (fail-closed, requires explicit dev opt-in).');
+      }
     } catch (err) {
-      console.error('[ContinuousComplianceEngine] Failed to initialize background scheduler:', { errorType: err?.name, status: err?.status ?? err?.code });
+      console.error('[ContinuousComplianceEngine] Background scheduler check error:', { errorType: err?.name, status: err?.status ?? err?.code });
     }
   });
 }

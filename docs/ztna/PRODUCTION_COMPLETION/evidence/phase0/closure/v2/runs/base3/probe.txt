@@ -1,0 +1,1 @@
+probe: {"driver":"better-sqlite3","supportLevel":"STABLE","sqlite":"3.49.2","dbPath":"C:\\Users\\KARTHI~1.J\\AppData\\Local\\Temp\\claude\\f9911f7ed12b1b71\\952cde1d-0f0f-4a40-9092-300b99762d6a\\scratchpad\\fin\\dbs\\base3_probe.sqlite"} override_file=created

@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "defaultLocale": "en-IN",
+  "entries": [
+    {
+      "key": "isms_scope",
+      "professionalTerm": "ISMS Scope (Information Security Management System Scope)",
+      "beginnerLabel": "What our security plan covers",
+      "beginnerExplanation": "The clear boundaries of your organization, digital products, physical offices, and cloud infrastructure that are governed by security rules.",
+      "frameworkReference": {
+        "standard": "ISO_27001",
+        "clauseOrControl": "Clause 4.3"
+      },
+      "locale": "en-IN",
+      "version": "1.0.0",
+      "reviewStatus": "PENDING_REVIEW",
+      "approvalMetadata": {
+        "notes": "Loaded as PENDING_REVIEW per AGX-MASTER-EXEC-001 Section 5.1. Awaiting named expert review."
+      },
+      "searchTokens": ["scope", "boundaries", "coverage", "systems included", "applicability"]
+    },
+    {
+      "key": "asset_inventory",
+      "professionalTerm": "Information Asset Inventory",
+      "beginnerLabel": "List of company tools and devices to protect",
+      "beginnerExplanation": "A structured catalog of hardware, software, customer data stores, and third-party SaaS tools that process business information.",
+      "frameworkReference": {
+        "standard": "ISO_27001",
+        "clauseOrControl": "Control A.5.9"
+      },
+      "locale": "en-IN",
+      "version": "1.0.0",
+      "reviewStatus": "PENDING_REVIEW",
+      "approvalMetadata": {
+        "notes": "Loaded as PENDING_REVIEW per AGX-MASTER-EXEC-001 Section 5.1. Awaiting named expert review."
+      },
+      "searchTokens": ["inventory", "hardware", "software", "laptops", "databases", "cloud tools"]
+    },
+    {
+      "key": "risk_assessment",
+      "professionalTerm": "Information Security Risk Assessment",
+      "beginnerLabel": "Identifying what could go wrong and how serious it is",
+      "beginnerExplanation": "A formal evaluation of security threats and vulnerabilities, estimating their likelihood and impact against acceptable thresholds.",
+      "frameworkReference": {
+        "standard": "ISO_27001",
+        "clauseOrControl": "Clause 6.1.2"
+      },
+      "locale": "en-IN",
+      "version": "1.0.0",
+      "reviewStatus": "PENDING_REVIEW",
+      "approvalMetadata": {
+        "notes": "Loaded as PENDING_REVIEW per AGX-MASTER-EXEC-001 Section 5.1. Awaiting named expert review."
+      },
+      "searchTokens": ["risk", "threat", "vulnerability", "impact", "likelihood", "hazards"]
+    },
+    {
+      "key": "risk_treatment",
+      "professionalTerm": "Risk Treatment Plan",
+      "beginnerLabel": "Our action plan to fix, reduce, or accept those risks",
+      "beginnerExplanation": "The formal management decisions and controls deployed to modify risk levels (mitigate, transfer, avoid, or formally accept).",
+      "frameworkReference": {
+        "standard": "ISO_27001",
+        "clauseOrControl": "Clause 6.1.3"
+      },
+      "locale": "en-IN",
+      "version": "1.0.0",
+      "reviewStatus": "PENDING_REVIEW",
+      "approvalMetadata": {
+        "notes": "Loaded as PENDING_REVIEW per AGX-MASTER-EXEC-001 Section 5.1. Awaiting named expert review."
+      },
+      "searchTokens": ["treatment", "mitigation", "action plan", "fix risks", "risk reduction"]
+    },
+    {
+      "key": "statement_of_applicability",
+      "professionalTerm": "Statement of Applicability (SoA)",
+      "beginnerLabel": "Checklist of security rules that apply to us (and why)",
+      "beginnerExplanation": "A mandatory governance document listing all ISO Annex A controls, recording whether each control is included or excluded with justification.",
+      "frameworkReference": {
+        "standard": "ISO_27001",
+        "clauseOrControl": "Clause 6.1.3 d)"
+      },
+      "locale": "en-IN",
+      "version": "1.0.0",
+      "reviewStatus": "PENDING_REVIEW",
+      "approvalMetadata": {
+        "notes": "Loaded as PENDING_REVIEW per AGX-MASTER-EXEC-001 Section 5.1. Explicit attention required: SoA is a specific formal document, not merely an informal list."
+      },
+      "searchTokens": ["soa", "statement of applicability", "control checklist", "annex a", "exemptions"]
+    },
+    {
+      "key": "control_implementation",
+      "professionalTerm": "Security Control Implementation",
+      "beginnerLabel": "Putting security safeguards into daily practice",
+      "beginnerExplanation": "Deploying technical safeguards, administrative policies, and physical protections to meet compliance requirements and mitigate risks.",
+      "frameworkReference": {
+        "standard": "ISO_27001",
+        "clauseOrControl": "Clause 8.1"
+      },
+      "locale": "en-IN",
+      "version": "1.0.0",
+      "reviewStatus": "PENDING_REVIEW",
+      "approvalMetadata": {
+        "notes": "Loaded as PENDING_REVIEW per AGX-MASTER-EXEC-001 Section 5.1. Awaiting named expert review."
+      },
+      "searchTokens": ["controls", "safeguards", "implementation", "security rules", "enforcement"]
+    },
+    {
+      "key": "evidence_collection",
+      "professionalTerm": "Audit Evidence Collection and Artifact Verification",
+      "beginnerLabel": "Gathering proof that our security rules are followed",
+      "beginnerExplanation": "Compiling verifiable records, system logs, configuration screenshots, and sign-offs that substantiate the operating effectiveness of controls.",
+      "frameworkReference": {
+        "standard": "ISO_27001",
+        "clauseOrControl": "Clause 9.1"
+      },
+      "locale": "en-IN",
+      "version": "1.0.0",
+      "reviewStatus": "PENDING_REVIEW",
+      "approvalMetadata": {
+        "notes": "Loaded as PENDING_REVIEW per AGX-MASTER-EXEC-001 Section 5.1. Awaiting named expert review."
+      },
+      "searchTokens": ["evidence", "proof", "screenshots", "audit artifacts", "logs", "verification"]
+    },
+    {
+      "key": "internal_audit",
+      "professionalTerm": "Internal Information Security Audit",
+      "beginnerLabel": "An independent check of our own work before outside auditors arrive",
+      "beginnerExplanation": "A formal, systematic self-check conducted internally or by a third party to verify that the management system conforms to standard requirements.",
+      "frameworkReference": {
+        "standard": "ISO_27001",
+        "clauseOrControl": "Clause 9.2"
+      },
+      "locale": "en-IN",
+      "version": "1.0.0",
+      "reviewStatus": "PENDING_REVIEW",
+      "approvalMetadata": {
+        "notes": "Loaded as PENDING_REVIEW per AGX-MASTER-EXEC-001 Section 5.1. Awaiting named expert review."
+      },
+      "searchTokens": ["internal audit", "self-check", "first-party audit", "audit prep", "compliance review"]
+    },
+    {
+      "key": "nonconformity",
+      "professionalTerm": "Nonconformity and Corrective Action",
+      "beginnerLabel": "A gap in fulfilling a requirement, and our permanent fix",
+      "beginnerExplanation": "The formal recording of a non-fulfillment of a requirement (standard, legal, or policy), accompanied by root-cause analysis and corrective action.",
+      "frameworkReference": {
+        "standard": "ISO_27001",
+        "clauseOrControl": "Clause 10.1"
+      },
+      "locale": "en-IN",
+      "version": "1.0.0",
+      "reviewStatus": "PENDING_REVIEW",
+      "approvalMetadata": {
+        "notes": "Loaded as PENDING_REVIEW per AGX-MASTER-EXEC-001 Section 5.1. Explicit attention required: Nonconformity is non-fulfillment of a requirement, not merely 'something that needs fixing'."
+      },
+      "searchTokens": ["nonconformity", "gap", "corrective action", "audit finding", "capa", "deficiency"]
+    },
+    {
+      "key": "management_review",
+      "professionalTerm": "Executive Management Review",
+      "beginnerLabel": "Leadership meeting to evaluate our security programme",
+      "beginnerExplanation": "A recurring meeting where executive leadership formally reviews the continuing suitability, adequacy, effectiveness, and resources of the ISMS.",
+      "frameworkReference": {
+        "standard": "ISO_27001",
+        "clauseOrControl": "Clause 9.3"
+      },
+      "locale": "en-IN",
+      "version": "1.0.0",
+      "reviewStatus": "PENDING_REVIEW",
+      "approvalMetadata": {
+        "notes": "Loaded as PENDING_REVIEW per AGX-MASTER-EXEC-001 Section 5.1. Awaiting named expert review."
+      },
+      "searchTokens": ["management review", "leadership sign-off", "executive check", "board review", "annual review"]
+    }
+  ]
+}

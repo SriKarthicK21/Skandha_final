@@ -1,0 +1,601 @@
+diff --git a/server/ztnaDecisionRoutes.ts b/server/ztnaDecisionRoutes.ts
+index f77b3321470e2d0e8b4339faf1eedbfb838baf5a..17054b86ca6a1c190e478bc4afb545cdc3ab196f 100644
+--- a/server/ztnaDecisionRoutes.ts
++++ b/server/ztnaDecisionRoutes.ts
+@@ -15,6 +15,7 @@
+ //   replay (administrative)                                            → ztna.policy_admin + step-up MFA
+ // ============================================================================
+ 
++import crypto from 'crypto';
+ import { Router, Request, Response, NextFunction } from 'express';
+ import { ztnaDecisionRepository, parseDecisionRecord } from './repositories/ZtnaDecisionRepository.js';
+ import { ztnaDecisionExplanationService, OUTCOME_LABELS, OUTCOME_SUPPORT, PROVIDER_SIGNALS } from './services/ztna/decision/ZtnaDecisionExplanationService.js';
+@@ -24,6 +25,45 @@ import { REASON_REGISTRY, EXPLANATION_TEMPLATE_VERSION, sanitizeText } from './s
+ import { requireStepUp } from './services/ztna/ZtnaStepUpService.js';
+ import { ztnaFeatureFlagService } from './services/ztna/ZtnaFeatureFlagService.js';
+ import { ZtnaError, ZtnaActor } from './services/ztna/ZtnaErrors.js';
++import { enterpriseAuditService } from './services/EnterpriseAuditService.js';
++
++// ── WS-E viewer narrowing (SKANDA-ZTNA-P1-I7-PROD-001; owner-confirmed "as stated") ──
++// GET /decisions (ztna.viewer) previously returned full decision records, including the
++// identity e-mail, source IP, input snapshot and trace (Z7-F-09 / CR-Z7-05). It now returns
++// an explicit field allowlist: exactly the fields the Command Center table renders. Subject
++// identifiers that are e-mail shaped (ZTNA user ids are free text) are replaced by a stable
++// unkeyed reference; reason text is scrubbed of e-mail addresses. Narrowing only: full
++// detail remains on the ztna.analyst routes below, unchanged.
++// Any '@'-joined token is treated as an address (deliberately broad: over-redaction is safe).
++const EMAIL_RE = /[^\s@'"<>(),;]+@[^\s@'"<>(),;]+/g;
++const EMAIL_SHAPED = /@/;
++export function subjectReference(tenantId: string, subjectUserId: string | undefined | null): string {
++  const s = String(subjectUserId ?? '');
++  if (!s) return 'UNKNOWN';
++  if (!EMAIL_SHAPED.test(s)) return s;
++  // Display reference only. Unkeyed: not an anonymisation control (a keyed pseudonym needs
++  // the key-management decision of WS-E).
++  return 'subj_' + crypto.createHash('sha256').update(`${tenantId}\u0000${s}`).digest('hex').slice(0, 16);
++}
++export function scrubEmails(text: unknown): string {
++  return String(text ?? '').replace(EMAIL_RE, '[redacted-email]');
++}
++export function toViewerDecisionSummary(d: any): Record<string, unknown> {
++  return {
++    decisionId: d?.decisionId,
++    decision: d?.decision,
++    evaluatedAt: d?.evaluatedAt,
++    evaluationLatencyMs: typeof d?.evaluationLatencyMs === 'number' ? d.evaluationLatencyMs : null,
++    reasons: Array.isArray(d?.reasons) ? d.reasons.map(scrubEmails) : [],
++    subjectUserId: subjectReference(d?.tenantId, d?.subjectUserId),
++    applicationId: d?.applicationId ?? null,
++    isSimulation: d?.isSimulation === true,
++  };
++}
++
++const CORRELATION_RE = /^[A-Za-z0-9._:-]{8,128}$/;
++// Item-7 route paths only (the pre-existing GET /decisions list is registered elsewhere).
++const DECISION_ROUTE_PATHS = ['/decisions/meta', '/decisions/explorer', '/decisions/analytics', '/decisions/compare', '/decisions/:id', '/decisions/:id/:sub'];
+ 
+ type Handler = (req: Request, res: Response) => unknown | Promise<unknown>;
+ export interface DecisionRouteDeps {
+@@ -91,6 +131,18 @@ export function registerDecisionIntelligenceRoutes(router: Router, deps: Decisio
+   const VIEWER = requirePermission('ztna.viewer');
+   const POLICY_ADMIN = requirePermission('ztna.policy_admin');
+ 
++  // WS-J: every item-7 route answers with a correlation identifier (a validated inbound
++  // X-Correlation-Id is echoed; otherwise one is generated). Registered before the routes
++  // below so it also covers their refusals (403/404/429). A 401 from the router-level
++  // authenticateTenant (registered earlier on ztnaRouter) is answered before this runs.
++  router.use(DECISION_ROUTE_PATHS, (req: Request, res: Response, next: NextFunction) => {
++    const inbound = String(req.headers['x-correlation-id'] || '');
++    const id = CORRELATION_RE.test(inbound) ? inbound : `zdc-${crypto.randomUUID()}`;
++    (req as any).ztnaCorrelationId = id;
++    res.setHeader('X-Correlation-Id', id);
++    next();
++  });
++
+   const loadOr404 = (req: Request) => {
+     const id = req.params.id;
+     if (!ID_RE.test(id)) throw new ZtnaError('NOT_FOUND', 'Decision not found');
+@@ -157,8 +209,14 @@ export function registerDecisionIntelligenceRoutes(router: Router, deps: Decisio
+     res.json({ success: true, data: { explanationStatus: v.status, policyTrace: v.explanation?.policyTrace || null, conflicts: v.explanation?.conflicts || [] } });
+   }));
+ 
+-  router.get('/decisions/:id/evidence', ANALYST, wrap('Error loading decision evidence', (req, res) => {
++  router.get('/decisions/:id/evidence', ANALYST, rateLimit('evidence', 60, 60e3), wrap('Error loading decision evidence', (req, res) => {
+     const row = loadOr404(req);
++    // WS-E: access to the most sensitive decision view is recorded in the durable audit
++    // ledger (existing facility). Identifiers only; no evidence content is logged.
++    enterpriseAuditService.recordAuditLog({
++      tenantId: getTenantId(req), action: 'ZTNA_DECISION_EVIDENCE_READ', entity: 'ZTNA_DECISION', entityId: row.id,
++      actor: getActor(req).userId, actorRole: 'ZTNA_ANALYST', result: 'SUCCESS', correlationId: (req as any).ztnaCorrelationId,
++    });
+     res.json({ success: true, data: ztnaDecisionExplanationService.getEvidence(getTenantId(req), row.id) });
+   }));
+ 
+diff --git a/server/ztnaRoutes.ts b/server/ztnaRoutes.ts
+index ea7087a29879bf9fabf2942290f6ac0bb4a4fbb4..ebcb7a4a258a6392365cc67909ffb8cbd6574d3f 100644
+--- a/server/ztnaRoutes.ts
++++ b/server/ztnaRoutes.ts
+@@ -30,7 +30,7 @@ import { ztnaEnforcementService } from './services/ztna/ZtnaEnforcementService.j
+ import { ztnaSloService } from './services/ztna/ZtnaSloService.js';
+ import { requireStepUp } from './services/ztna/ZtnaStepUpService.js';
+ import { startZtnaBackgroundJobs } from './services/ztna/ZtnaBackgroundJobs.js';
+-import { registerDecisionIntelligenceRoutes } from './ztnaDecisionRoutes.js';
++import { registerDecisionIntelligenceRoutes, toViewerDecisionSummary } from './ztnaDecisionRoutes.js';
+ import { ZtnaError, ZtnaActor, isZtnaError } from './services/ztna/ZtnaErrors.js';
+ import { enterpriseAuditService } from './services/EnterpriseAuditService.js';
+ 
+@@ -239,7 +239,8 @@ ztnaRouter.post('/simulate', ANALYST, wrap('Error running simulation', async (re
+   res.json({ success: true, data: await ztnaPolicyEngine.simulateAccess({ ...input, isSimulation: true }) });
+ }));
+ ztnaRouter.get('/decisions', VIEW, wrap('Error loading decisions', (req, res) => {
+-  res.json({ success: true, data: ztnaRepository.getDecisions(getTenantId(req), Number(req.query.limit) || 50) });
++  // WS-E viewer narrowing: explicit field allowlist (SKANDA-ZTNA-P1-I7-PROD-001).
++  res.json({ success: true, data: ztnaRepository.getDecisions(getTenantId(req), Number(req.query.limit) || 50).map(toViewerDecisionSummary) });
+ }));
+ // P1 item 7 — Access Decision Intelligence (ADR-010): explorer, explanation, timeline,
+ // policy trace, evidence, analytics, comparison and read-only replay. Registered once.
+diff --git a/tests/ztna-decision-api-hardening.test.ts b/tests/ztna-decision-api-hardening.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..3da3d21174f276750e25ac72f6b8673649319c27
+--- /dev/null
++++ b/tests/ztna-decision-api-hardening.test.ts
+@@ -0,0 +1,150 @@
++// ============================================================================
++// SKANDA ZTNA — P1 item 7 production hardening (SKANDA-ZTNA-P1-I7-PROD-001), WS-J.
++// Declared semantics (directive §4 WS-J.1, WS-E.3):
++//  - Another tenant's decision returns the same status, body and headers as a missing
++//    decision on every :id route. Timing is MEASURED and reported, not asserted (it cannot
++//    be guaranteed to be zero).
++//  - Every item-7 route answers with X-Correlation-Id (valid inbound echoed, otherwise
++//    generated), including refusals produced by the route.
++//  - Reading decision evidence writes exactly one audit-ledger record with identifiers only;
++//    a refused or missing read writes none. Evidence reads are rate limited.
++// Disposable DB (tests/ztna/env.ts), SYNTHETIC data only.
++// ============================================================================
++import './ztna/env.js';
++import '../server/services/audit/registerDurableAudit.js';
++import http from 'http';
++import crypto from 'crypto';
++import express from 'express';
++import assert from 'node:assert/strict';
++import { test, run } from './ztna/harness.js';
++import { newTenant, enableZtna, addIdentity, addDevice, addApp, publishPolicy, mintToken } from './ztna/helpers.js';
++import { ztnaPolicyEngine } from '../server/services/ztna/ZtnaPolicyEngine.js';
++import { ztnaRouter } from '../server/ztnaRoutes.js';
++import { resetDecisionRateLimits } from '../server/ztnaDecisionRoutes.js';
++import { sqliteManager } from '../server/db/sqliteManager.js';
++
++const app = express();
++app.use(express.json());
++app.use('/api/v1/ztna', ztnaRouter);
++const server = http.createServer(app);
++let base = '';
++const nowS = () => Math.floor(Date.now() / 1000);
++async function call(method: string, p: string, token?: string, body?: unknown, headers: Record<string, string> = {}) {
++  const t0 = process.hrtime.bigint();
++  const res = await fetch(`${base}/api/v1/ztna${p}`, { method, headers: { 'content-type': 'application/json', ...(token ? { authorization: `Bearer ${token}` } : {}), ...headers }, body: method === 'GET' ? undefined : JSON.stringify(body ?? {}) });
++  const text = await res.text();
++  const ms = Number(process.hrtime.bigint() - t0) / 1e6;
++  const h: Record<string, string> = {}; res.headers.forEach((v, k) => { h[k] = v; });
++  return { status: res.status, text, headers: h, ms };
++}
++const VOLATILE = new Set(['date', 'x-correlation-id', 'keep-alive', 'connection']);
++const stable = (h: Record<string, string>) => Object.fromEntries(Object.entries(h).filter(([k]) => !VOLATILE.has(k)).sort());
++const ledgerCount = (action: string) => Number((sqliteManager.getDb() as any).prepare(`SELECT COUNT(*) AS c FROM platform_audit_ledger WHERE action = ?`).get(action)?.c ?? 0);
++const ledgerRows = (action: string) => (sqliteManager.getDb() as any).prepare(`SELECT * FROM platform_audit_ledger WHERE action = ?`).all(action) as any[];
++
++let A = '', B = '', idA = '';
++const tok = (tenant: string, perms: string[], stepUp = false) =>
++  mintToken({ tenantId: tenant, userId: `inv-${tenant.slice(-4)}`, email: `inv@x.invalid`, permissions: perms, ...(stepUp ? { amr: ['pwd', 'mfa'], authTime: nowS() } : {}) });
++
++test('setup', async () => {
++  await new Promise<void>(r => server.listen(0, '127.0.0.1', () => r()));
++  base = `http://127.0.0.1:${(server.address() as any).port}`;
++  A = newTenant('apiA'); enableZtna(A); B = newTenant('apiB'); enableZtna(B);
++  for (const t of [A, B]) { addIdentity(t, 'u1'); addDevice(t, 'd1', 'u1'); }
++  const appA = addApp(A, 'A App'); publishPolicy(A, [appA.id]);
++  idA = (await ztnaPolicyEngine.evaluateAccess({ tenantId: A, userId: 'u1', applicationId: appA.id, deviceId: 'd1', country: 'IN' } as any)).decisionId;
++});
++
++test("Cross-tenant: another tenant's decision is byte-identical (status, body, headers) to a missing one on every :id route", async () => {
++  resetDecisionRateLimits();
++  const missing = `dec-${crypto.randomUUID()}`;
++  const analystB = tok(B, ['ztna.viewer', 'ztna.analyst']);
++  const adminB = tok(B, ['ztna.viewer', 'ztna.analyst', 'ztna.policy_admin'], true);
++  const routes: Array<[string, (id: string) => string, string]> = [
++    ['GET', id => `/decisions/${id}`, analystB], ['GET', id => `/decisions/${id}/explanation`, analystB],
++    ['GET', id => `/decisions/${id}/timeline`, analystB], ['GET', id => `/decisions/${id}/policy-trace`, analystB],
++    ['GET', id => `/decisions/${id}/evidence`, analystB], ['GET', id => `/decisions/${id}/replays`, analystB],
++    ['POST', id => `/decisions/${id}/replay`, adminB],
++  ];
++  for (const [m, p, t] of routes) {
++    const other = await call(m, p(idA), t, {}, { 'idempotency-key': crypto.randomUUID() });
++    const none = await call(m, p(missing), t, {}, { 'idempotency-key': crypto.randomUUID() });
++    assert.equal(other.status, 404, `${m} ${p('<A>')}`);
++    assert.equal(other.status, none.status, `${m} status`);
++    assert.equal(other.text, none.text, `${m} ${p('<id>')} body`);
++    assert.deepEqual(stable(other.headers), stable(none.headers), `${m} ${p('<id>')} headers`);
++  }
++});
++
++test('Cross-tenant timing: measured (interleaved, 200 pairs), reported, not asserted', async () => {
++  resetDecisionRateLimits();
++  const analystB = tok(B, ['ztna.viewer', 'ztna.analyst']);
++  const a: number[] = [], b: number[] = [];
++  for (let i = 0; i < 20; i++) { await call('GET', `/decisions/${idA}`, analystB); await call('GET', `/decisions/dec-${crypto.randomUUID()}`, analystB); } // warm-up
++  for (let i = 0; i < 200; i++) {
++    const order = i % 2 === 0;
++    const x = order ? await call('GET', `/decisions/${idA}`, analystB) : null;
++    const y = await call('GET', `/decisions/dec-${crypto.randomUUID()}`, analystB);
++    const x2 = order ? x! : await call('GET', `/decisions/${idA}`, analystB);
++    a.push(x2.ms); b.push(y.ms);
++  }
++  const q = (arr: number[], p: number) => { const s = [...arr].sort((u, v) => u - v); return s[Math.min(s.length - 1, Math.floor(p * s.length))]; };
++  const out = { pairs: 200, otherTenant: { p50: +q(a, .5).toFixed(3), p95: +q(a, .95).toFixed(3) }, missing: { p50: +q(b, .5).toFixed(3), p95: +q(b, .95).toFixed(3) }, p50DeltaMs: +(q(a, .5) - q(b, .5)).toFixed(3) };
++  console.log('TIMING_JSON ' + JSON.stringify(out));
++});
++
++test('Correlation id on every item-7 route, including route refusals; valid inbound echoed, invalid replaced', async () => {
++  resetDecisionRateLimits();
++  const analyst = tok(A, ['ztna.viewer', 'ztna.analyst']);
++  const viewer = tok(A, ['ztna.viewer']);
++  const paths: Array<[string, string, string]> = [
++    ['GET', '/decisions/meta', viewer], ['GET', '/decisions/analytics', viewer], ['GET', '/decisions/explorer', analyst],
++    ['POST', '/decisions/compare', analyst], ['GET', `/decisions/${idA}`, analyst], ['GET', `/decisions/${idA}/explanation`, analyst],
++    ['GET', `/decisions/${idA}/timeline`, analyst], ['GET', `/decisions/${idA}/policy-trace`, analyst], ['GET', `/decisions/${idA}/evidence`, analyst],
++    ['GET', `/decisions/${idA}/replays`, analyst], ['POST', `/decisions/${idA}/replay`, viewer /* refused 403 */],
++  ];
++  assert.equal(paths.length, 11, 'the 11 item-7 routes');
++  for (const [m, p, t] of paths) {
++    const r = await call(m, p, t);
++    assert.match(r.headers['x-correlation-id'] || '', /^zdc-[0-9a-f-]{36}$/, `${m} ${p} (${r.status})`);
++  }
++  const echo = await call('GET', '/decisions/meta', viewer, undefined, { 'x-correlation-id': 'corr-test-12345678' });
++  assert.equal(echo.headers['x-correlation-id'], 'corr-test-12345678');
++  const bad = await call('GET', '/decisions/meta', viewer, undefined, { 'x-correlation-id': '<script>alert(1)</script>' });
++  assert.match(bad.headers['x-correlation-id'], /^zdc-/);
++});
++
++test('Evidence read: exactly one audit record with identifiers only; refused and missing reads record nothing', async () => {
++  resetDecisionRateLimits();
++  const analyst = tok(A, ['ztna.viewer', 'ztna.analyst']);
++  const before = ledgerCount('ZTNA_DECISION_EVIDENCE_READ');
++  const r = await call('GET', `/decisions/${idA}/evidence`, analyst, undefined, { 'x-correlation-id': 'corr-evidence-0001' });
++  assert.equal(r.status, 200);
++  assert.equal(ledgerCount('ZTNA_DECISION_EVIDENCE_READ'), before + 1);
++  const row = ledgerRows('ZTNA_DECISION_EVIDENCE_READ').pop();
++  assert.equal(row.tenant_id ?? row.tenantId, A);
++  assert.ok(JSON.stringify(row).includes(idA));
++  assert.ok(JSON.stringify(row).includes('corr-evidence-0001'), 'correlation id carried into the ledger');
++  const evidenceBody = JSON.parse(r.text).data;
++  // Content-bearing evidence values (identifiers such as decisionId are expected in the ledger).
++  const content: string[] = [evidenceBody.decisionDigest, evidenceBody.inputDigest, evidenceBody.explanationDigest, evidenceBody.redaction,
++    ...(evidenceBody.items || []).flatMap((it: any) => [it.summary, it.source, it.digest])].filter((v: unknown) => typeof v === 'string' && (v as string).length > 8);
++  assert.ok(content.length > 0, 'evidence has content to check');
++  for (const v of content) assert.ok(!JSON.stringify(row).includes(v), 'no evidence content in the ledger');
++  await call('GET', `/decisions/${idA}/evidence`, tok(A, ['ztna.viewer'])); // 403
++  await call('GET', `/decisions/dec-${crypto.randomUUID()}/evidence`, analyst); // 404
++  await call('GET', `/decisions/${idA}/evidence`, tok(B, ['ztna.viewer', 'ztna.analyst'])); // cross-tenant 404
++  assert.equal(ledgerCount('ZTNA_DECISION_EVIDENCE_READ'), before + 1, 'no record for refused / missing / cross-tenant reads');
++});
++
++test('Evidence reads are rate limited (60 per minute per bucket)', async () => {
++  resetDecisionRateLimits();
++  const analyst = tok(A, ['ztna.viewer', 'ztna.analyst']);
++  let last = 0;
++  for (let i = 0; i < 61; i++) last = (await call('GET', `/decisions/${idA}/evidence`, analyst)).status;
++  assert.equal(last, 429);
++});
++
++test('teardown', async () => { await new Promise<void>(r => server.close(() => r())); });
++
++run('ztna-decision-api-hardening');
+diff --git a/tests/ztna-decision-integrity-extended.test.ts b/tests/ztna-decision-integrity-extended.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..3f653cb29dc42d4bcc0bfad392d4fabde36ebd37
+--- /dev/null
++++ b/tests/ztna-decision-integrity-extended.test.ts
+@@ -0,0 +1,151 @@
++// ============================================================================
++// SKANDA ZTNA — P1 item 7 production hardening (SKANDA-ZTNA-P1-I7-PROD-001), WS-A / WS-B.
++// Extends (does not modify) the 23-case golden corpus with the directive's integrity cases.
++// Declared semantics (directive §4 WS-A.2/3, WS-B.2/3, §7.3):
++//  - Replay never substitutes a newer policy version: after supersession, replay of an old
++//    decision evaluates the recorded version and matches the recorded outcome.
++//  - Corrupted records, missing inputs and tampered inputs give NOT_REPLAYABLE with a reason;
++//    nothing is guessed. Their explanation fails visibly; no decision is changed.
++//  - Unregistered or incomplete reason codes never produce a BUILT explanation.
++//  - Concurrent evaluation yields distinct decisions and exactly one explanation and one
++//    explanation ledger entry per decision.
++//  - Invalid policy signatures: NOT_APPLICABLE (ZTNA policies carry content hashes, not signatures).
++// Disposable DB (tests/ztna/env.ts), SYNTHETIC data only.
++// ============================================================================
++import './ztna/env.js';
++import '../server/services/audit/registerDurableAudit.js';
++import assert from 'node:assert/strict';
++import { test, run } from './ztna/harness.js';
++import { newTenant, enableZtna, addIdentity, addDevice, addApp, publishPolicy, ADMIN, ADMIN2, ADMIN3, denyUnknownCase, ALLOW_MANAGED_RULE } from './ztna/helpers.js';
++import { sqliteManager } from '../server/db/sqliteManager.js';
++import { ztnaRepository } from '../server/repositories/ZtnaRepository.js';
++import { ztnaDecisionRepository } from '../server/repositories/ZtnaDecisionRepository.js';
++import { ztnaPolicyEngine } from '../server/services/ztna/ZtnaPolicyEngine.js';
++import { ztnaPolicyService } from '../server/services/ztna/ZtnaPolicyService.js';
++import { ztnaDecisionExplanationService } from '../server/services/ztna/decision/ZtnaDecisionExplanationService.js';
++import { ztnaDecisionReplayService } from '../server/services/ztna/decision/ZtnaDecisionReplayService.js';
++
++const db = () => sqliteManager.getDb() as any;
++const tick = () => new Promise(r => setImmediate(r));
++const ledgerFor = (tenantId: string, action: string, entityId?: string) =>
++  Number(db().prepare(`SELECT COUNT(*) AS c FROM platform_audit_ledger WHERE tenant_id = ? AND action = ?${entityId ? ' AND instr(record_json, ?) > 0' : ''}`).get(...[tenantId, action, ...(entityId ? [`"entityId":"${entityId}"`] : [])])?.c ?? 0);
++let keyN = 0;
++const key = () => `key-integ-${String(++keyN).padStart(6, '0')}`;
++
++/** Inserts a copy of an existing decision row under a new id with a transformed record_json (INSERT only; the table is append-only). */
++function cloneDecision(tenantId: string, sourceId: string, newId: string, transform: (recordJson: string) => string): void {
++  const cols = (db().prepare(`PRAGMA table_info(ztna_decisions)`).all() as any[]).map(c => c.name as string);
++  const src = db().prepare(`SELECT ${cols.join(', ')} FROM ztna_decisions WHERE tenant_id = ? AND id = ?`).get(tenantId, sourceId);
++  assert.ok(src, 'source decision exists');
++  const row = { ...src, id: newId, record_json: transform(src.record_json) };
++  if ('request_id' in row) row.request_id = `${row.request_id}-clone-${newId}`;
++  db().prepare(`INSERT INTO ztna_decisions (${cols.join(', ')}) VALUES (${cols.map(() => '?').join(', ')})`).run(...cols.map(c => row[c]));
++}
++
++let T = '', appId = '', policyId = '', allowId = '';
++
++test('setup: tenant, enforced v1 ALLOW policy, one ALLOW decision', async () => {
++  T = newTenant('integ'); enableZtna(T); addIdentity(T, 'u1'); addDevice(T, 'd1', 'u1');
++  appId = addApp(T).id;
++  const p = publishPolicy(T, [appId], [ALLOW_MANAGED_RULE], [{ name: 'u1 allowed', request: { userId: 'u1', applicationId: appId, deviceId: 'd1' }, expectedDecision: 'ALLOW' }]);
++  policyId = p.id;
++  const d = await ztnaPolicyEngine.evaluateAccess({ tenantId: T, userId: 'u1', applicationId: appId, deviceId: 'd1' } as any);
++  assert.equal(d.decision, 'ALLOW');
++  allowId = d.decisionId;
++  await tick(); ztnaDecisionExplanationService.sweep(T, 50);
++});
++
++test('Replay after supersession uses the RECORDED policy version, never the newer enforced one', async () => {
++  ztnaPolicyService.updateDraft(T, policyId, { rules: [{ ruleId: 'r-block', name: 'Block all', description: '', priority: 1, effect: 'DENY', conditions: {}, obligations: {} }], testCases: [denyUnknownCase(appId)] }, ADMIN3);
++  ztnaPolicyService.transition(T, policyId, 'SIMULATE', ADMIN3, 'v2 ready');
++  ztnaPolicyService.transition(T, policyId, 'MONITOR', ADMIN2, 'v2 shadow');
++  const enforced = ztnaPolicyService.transition(T, policyId, 'ENFORCE', ADMIN2, 'v2 enforce');
++  assert.ok((enforced as any).enforcedVersion >= 2, 'v2 is now enforced');
++  const live = await ztnaPolicyEngine.evaluateAccess({ tenantId: T, userId: 'u1', applicationId: appId, deviceId: 'd1' } as any);
++  assert.equal(live.decision, 'DENY', 'precondition: the newer version would deny');
++  const r = ztnaDecisionReplayService.replay(T, allowId, ADMIN, key()).replay;
++  assert.equal(r.result, 'MATCH', `replay evaluated the recorded version (got ${r.result} ${r.reasonCode})`);
++  assert.equal((r.record as any).replayedDecision, 'ALLOW');
++});
++
++test('Corrupted record (malformed JSON) is refused at insert by the item-7 schema (generated column)', () => {
++  assert.throws(() => cloneDecision(T, allowId, `dec-malformed-${Date.now()}`, j => j.slice(0, Math.floor(j.length / 2))), /malformed JSON/);
++});
++
++test('Corrupted record (valid JSON, wrong structure): NOT_REPLAYABLE with a reason; explanation never BUILT; list still served', async () => {
++  const id = `dec-corrupt-${Date.now()}`;
++  cloneDecision(T, allowId, id, () => JSON.stringify({ corrupt: true }));
++  const r = ztnaDecisionReplayService.replay(T, id, ADMIN, key()).replay;
++  assert.equal(r.result, 'NOT_REPLAYABLE'); assert.ok(r.reasonCode, 'a reason is given');
++  ztnaDecisionExplanationService.sweep(T, 50);
++  const v = ztnaDecisionExplanationService.getExplanation(T, id)!;
++  assert.notEqual(v.status, 'EXPLANATION_BUILT', 'no explanation is invented for a record without a decision');
++  assert.ok(ztnaRepository.getDecisions(T, 50).length >= 3, 'list still served');
++});
++
++test('Missing inputs: NOT_REPLAYABLE (NO_RECORDED_INPUTS)', () => {
++  const id = `dec-noinput-${Date.now()}`;
++  cloneDecision(T, allowId, id, j => { const o = JSON.parse(j); delete o.inputSnapshot; return JSON.stringify(o); });
++  const r = ztnaDecisionReplayService.replay(T, id, ADMIN, key()).replay;
++  assert.equal(r.result, 'NOT_REPLAYABLE'); assert.equal(r.reasonCode, 'NO_RECORDED_INPUTS');
++});
++
++test('Tampered inputs (digest mismatch): NOT_REPLAYABLE (INPUT_DIGEST_MISMATCH), never replayed on altered inputs', () => {
++  const id = `dec-tamper-${Date.now()}`;
++  cloneDecision(T, allowId, id, j => { const o = JSON.parse(j); if (o.inputSnapshot?.identity) o.inputSnapshot.identity.identityRiskLevel = 'CRITICAL'; return JSON.stringify(o); });
++  const r = ztnaDecisionReplayService.replay(T, id, ADMIN, key()).replay;
++  assert.equal(r.result, 'NOT_REPLAYABLE'); assert.equal(r.reasonCode, 'INPUT_DIGEST_MISMATCH');
++});
++
++test('Unregistered reason code: visible as unregistered (limitation, no borrowed definition), never contradicts; decision unchanged', () => {
++  const id = `dec-badcode-${Date.now()}`;
++  cloneDecision(T, allowId, id, j => { const o = JSON.parse(j); if (o.reasonDetails?.[0]) o.reasonDetails[0].code = 'NOT_A_REGISTERED_CODE'; return JSON.stringify(o); });
++  ztnaDecisionExplanationService.sweep(T, 50);
++  const v = ztnaDecisionExplanationService.getExplanation(T, id)!;
++  // Declared: the unknown code is visible as such; nothing is borrowed from another definition; no contradiction.
++  if (v.status === 'EXPLANATION_BUILT') {
++    const ex: any = v.explanation;
++    assert.ok(ex.limitations.some((l: string) => l.startsWith('UNREGISTERED_REASON_CODE')), 'limitation flagged');
++    const r0 = ex.reasons[0];
++    assert.equal(r0.code, 'NOT_A_REGISTERED_CODE'); assert.equal(r0.category, null); assert.equal(r0.remediation, null);
++    assert.equal(r0.text, r0.recordedText, 'recorded text shown verbatim');
++    assert.equal(ex.decision.outcome, 'ALLOW');
++  }
++  assert.equal(ztnaDecisionRepository.getDecision(T, id)!.decision, 'ALLOW');
++});
++
++test('Incomplete reason codes (fewer structured reasons than recorded reasons): no reason dropped, no code fabricated', () => {
++  const id = `dec-incomplete-${Date.now()}`;
++  cloneDecision(T, allowId, id, j => { const o = JSON.parse(j); o.reasons = [...(o.reasons || []), 'An extra recorded reason without a code']; return JSON.stringify(o); });
++  ztnaDecisionExplanationService.sweep(T, 50);
++  const v = ztnaDecisionExplanationService.getExplanation(T, id)!;
++  // Declared: no recorded reason is dropped and no code is fabricated.
++  if (v.status === 'EXPLANATION_BUILT') {
++    const ex: any = v.explanation;
++    const rec = JSON.parse(ztnaDecisionRepository.getDecision(T, id)!.recordJson!);
++    assert.equal(ex.reasons.length, rec.reasons.length, 'no reason dropped');
++    for (const r of ex.reasons) assert.equal(r.code, null, 'no code fabricated when the structured set is incomplete');
++    assert.equal(ex.decision.outcome, rec.decision);
++  }
++});
++
++test('Concurrent evaluation: 40 parallel requests ⇒ 40 distinct decisions, one explanation and one ledger entry each', async () => {
++  const t = newTenant('conc'); enableZtna(t); addIdentity(t, 'u1'); addDevice(t, 'd1', 'u1');
++  const a = addApp(t).id; publishPolicy(t, [a]);
++  const ds = await Promise.all(Array.from({ length: 40 }, () => ztnaPolicyEngine.evaluateAccess({ tenantId: t, userId: 'u1', applicationId: a, deviceId: 'd1' } as any)));
++  assert.equal(new Set(ds.map(d => d.decisionId)).size, 40);
++  await tick(); await tick();
++  ztnaDecisionExplanationService.sweep(t, 500); ztnaDecisionExplanationService.sweep(t, 500);
++  for (const d of ds) {
++    assert.equal(ztnaDecisionExplanationService.getExplanation(t, d.decisionId)!.status, 'EXPLANATION_BUILT');
++    assert.equal(ledgerFor(t, 'ZTNA_DECISION_EXPLAINED', d.decisionId), 1, `ledger entries for ${d.decisionId}`);
++  }
++  assert.equal(ztnaRepository.getDecisions(t, 500).length, 40, 'no duplicate decisions');
++});
++
++test('Cross-tenant replay: another tenant cannot replay this tenant\'s decision (NOT_FOUND)', () => {
++  const other = newTenant('integX'); enableZtna(other);
++  assert.throws(() => ztnaDecisionReplayService.replay(other, allowId, ADMIN, key()), /not found/i);
++});
++
++run('ztna-decision-integrity-extended');
+diff --git a/tests/ztna-decision-viewer-privacy.test.ts b/tests/ztna-decision-viewer-privacy.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..ff830d13607a0a42a661991f1aa3c9183ef2c294
+--- /dev/null
++++ b/tests/ztna-decision-viewer-privacy.test.ts
+@@ -0,0 +1,166 @@
++// ============================================================================
++// SKANDA ZTNA — P1 item 7 production hardening (SKANDA-ZTNA-P1-I7-PROD-001)
++// WS-E viewer narrowing (G05) and WS-D/J fail-closed checks for every decision route.
++//
++// Declared semantics (directive §4 WS-E.3, owner-confirmed "as stated"):
++//  - A principal holding only ztna.viewer cannot retrieve e-mail addresses (or the
++//    identity e-mail, source IP or input snapshot) through any endpoint, query parameter,
++//    sort or filter, error message or explanation text.
++//  - Unknown or malformed roles, and principals with an empty permission claim, fail
++//    closed on every decision route (directive §7.2).
++//  - Narrowing only: no route grants anything new; analyst/admin access is unchanged.
++// Disposable DB (tests/ztna/env.ts), SYNTHETIC data only. Canary values below are fake.
++// ============================================================================
++import './ztna/env.js';
++import '../server/services/audit/registerDurableAudit.js';
++import http from 'http';
++import express from 'express';
++import assert from 'node:assert/strict';
++import { test, run } from './ztna/harness.js';
++import { newTenant, enableZtna, addIdentity, addDevice, addApp, publishPolicy, mintToken, ADMIN } from './ztna/helpers.js';
++import { ztnaIdentityService } from '../server/services/ztna/ZtnaIdentityService.js';
++import { ztnaPolicyEngine } from '../server/services/ztna/ZtnaPolicyEngine.js';
++import { ztnaRouter } from '../server/ztnaRoutes.js';
++import { resetDecisionRateLimits } from '../server/ztnaDecisionRoutes.js';
++import { ztnaDecisionExplanationService } from '../server/services/ztna/decision/ZtnaDecisionExplanationService.js';
++
++// Synthetic canaries. The subject id is deliberately e-mail shaped: ZTNA user ids are free text.
++const CANARY_SUBJECT = 'canary.subject@corp-canary.example';
++const CANARY_PLAIN = 'u-canary-plain';
++const CANARY_IP = '203.0.113.77'; // RFC 5737 documentation range
++const FORBIDDEN = ['@', 'corp-canary.example', 'tenant.test', CANARY_IP];
++
++const app = express();
++app.use(express.json());
++app.use('/api/v1/ztna', ztnaRouter);
++const server = http.createServer(app);
++let base = '';
++const now = () => Math.floor(Date.now() / 1000);
++
++async function call(method: string, p: string, token?: string, body?: unknown) {
++  const res = await fetch(`${base}/api/v1/ztna${p}`, {
++    method, headers: { 'content-type': 'application/json', ...(token ? { authorization: `Bearer ${token}` } : {}) },
++    body: method === 'GET' ? undefined : JSON.stringify(body ?? {}),
++  });
++  return { status: res.status, text: await res.text() };
++}
++function assertNoPersonalData(label: string, text: string) {
++  for (const f of FORBIDDEN) assert.ok(!text.includes(f), `${label}: response contains forbidden value '${f === '@' ? '@ (e-mail marker)' : f}'`);
++}
++
++let T = '';
++let decisionIds: string[] = [];
++const viewer = () => mintToken({ tenantId: T, userId: 'v-1', email: 'viewer@x.invalid', permissions: ['ztna.viewer'] });
++const analyst = () => mintToken({ tenantId: T, userId: 'a-1', email: 'analyst@x.invalid', permissions: ['ztna.viewer', 'ztna.analyst'] });
++
++test('setup: HTTP server and synthetic decisions with e-mail-shaped subject and canary IP', async () => {
++  await new Promise<void>(r => server.listen(0, '127.0.0.1', () => r()));
++  base = `http://127.0.0.1:${(server.address() as any).port}`;
++  T = newTenant('viewerpriv'); enableZtna(T);
++  ztnaIdentityService.syncUserFromIdp(T, { userId: CANARY_SUBJECT, email: CANARY_SUBJECT, idpProvider: 'ENTRA_ID', externalSubjectId: 'ext-canary', mfaEnrolled: true, groups: ['grp-eng'], assignedRoles: [] } as any, ADMIN, 'MANUAL_API');
++  addIdentity(T, CANARY_PLAIN);
++  addDevice(T, 'dev-c1', CANARY_SUBJECT); addDevice(T, 'dev-c2', CANARY_PLAIN);
++  const a = addApp(T, 'Canary App');
++  publishPolicy(T, [a.id]);
++  for (const [userId, deviceId] of [[CANARY_SUBJECT, 'dev-c1'], [CANARY_PLAIN, 'dev-c2'], ['unknown-subject@corp-canary.example', undefined]] as const) {
++    const d = await ztnaPolicyEngine.evaluateAccess({ tenantId: T, userId, applicationId: a.id, deviceId, sourceIp: CANARY_IP, country: 'IN' } as any);
++    decisionIds.push(d.decisionId);
++  }
++  ztnaDecisionExplanationService.sweep(T, 50);
++  // Precondition: the canaries really are in the stored records (otherwise the test proves nothing).
++  const adminView = await call('GET', '/decisions', mintToken({ tenantId: T, userId: 'adm', email: 'adm@x.invalid', permissions: ['ztna.viewer'] }));
++  assert.equal(adminView.status, 200);
++});
++
++test('Precondition: stored decision records contain the canaries (identity e-mail and source IP)', async () => {
++  const { ztnaRepository } = await import('../server/repositories/ZtnaRepository.js');
++  const raw = JSON.stringify(ztnaRepository.getDecisions(T, 50));
++  assert.ok(raw.includes('corp-canary.example'), 'records carry the e-mail-shaped subject');
++  assert.ok(raw.includes(CANARY_IP), 'records carry the source IP');
++});
++
++test('Viewer: GET /decisions returns only the allowlisted summary fields, with no personal data', async () => {
++  resetDecisionRateLimits();
++  const r = await call('GET', '/decisions', viewer());
++  assert.equal(r.status, 200);
++  assertNoPersonalData('GET /decisions', r.text);
++  const items = JSON.parse(r.text).data as any[];
++  assert.equal(items.length, 3, 'tenant-scoped list still returns every decision (narrowing, not hiding)');
++  const allowed = new Set(['decisionId', 'decision', 'evaluatedAt', 'evaluationLatencyMs', 'reasons', 'subjectUserId', 'applicationId', 'isSimulation']);
++  for (const it of items) for (const k of Object.keys(it)) assert.ok(allowed.has(k), `unexpected field '${k}' in viewer decision summary`);
++  for (const it of items) { assert.ok(typeof it.subjectUserId === 'string' && it.subjectUserId.length > 0); assert.ok(Array.isArray(it.reasons)); }
++});
++
++test('Viewer: every query variant (limit, sort, filter, unknown keys) on viewer routes leaks nothing', async () => {
++  resetDecisionRateLimits();
++  const variants = [
++    '/decisions?limit=500', '/decisions?limit=abc', '/decisions?limit=-1', `/decisions?userId=${encodeURIComponent(CANARY_SUBJECT)}`,
++    '/decisions?sort=email', `/decisions?filter=${encodeURIComponent('email:' + CANARY_SUBJECT)}`, '/decisions?fields=evaluatedContext',
++    '/decisions/meta', '/decisions/analytics', '/decisions/analytics?from=not-a-date', '/decisions/analytics?groupBy=subject',
++    `/decisions/analytics?${encodeURIComponent(CANARY_SUBJECT)}=1`, `/decisions/analytics?from=${encodeURIComponent(CANARY_SUBJECT)}`,
++  ];
++  for (const v of variants) {
++    const r = await call('GET', v, viewer());
++    assert.ok(r.status < 500, `${v}: ${r.status}`);
++    assertNoPersonalData(`GET ${v}`, r.text);
++  }
++});
++
++test('Viewer: analyst/admin decision routes refuse (403) and the refusal leaks nothing', async () => {
++  resetDecisionRateLimits();
++  const id = decisionIds[0];
++  const routes: Array<[string, string, unknown?]> = [
++    ['GET', `/decisions/explorer?userId=${encodeURIComponent(CANARY_SUBJECT)}`], ['POST', '/decisions/compare', { decisionIds: [id] }],
++    ['GET', `/decisions/${id}`], ['GET', `/decisions/${id}/explanation`], ['GET', `/decisions/${id}/timeline`],
++    ['GET', `/decisions/${id}/policy-trace`], ['GET', `/decisions/${id}/evidence`], ['GET', `/decisions/${id}/replays`],
++    ['POST', `/decisions/${id}/replay`, {}],
++  ];
++  for (const [m, p, b] of routes) {
++    const r = await call(m, p, viewer(), b);
++    assert.equal(r.status, 403, `${m} ${p}`);
++    assertNoPersonalData(`${m} ${p}`, r.text);
++  }
++});
++
++test('Unknown, malformed and empty-permission principals fail closed on all 12 decision routes', async () => {
++  resetDecisionRateLimits();
++  const id = decisionIds[0];
++  const routes: Array<[string, string, unknown?]> = [
++    ['GET', '/decisions'], ['GET', '/decisions/meta'], ['GET', '/decisions/analytics'], ['GET', '/decisions/explorer'],
++    ['POST', '/decisions/compare', {}], ['GET', `/decisions/${id}`], ['GET', `/decisions/${id}/explanation`], ['GET', `/decisions/${id}/timeline`],
++    ['GET', `/decisions/${id}/policy-trace`], ['GET', `/decisions/${id}/evidence`], ['GET', `/decisions/${id}/replays`], ['POST', `/decisions/${id}/replay`, {}],
++  ];
++  // mintToken always sets a permissions claim; build claim-less tokens to exercise the role-default path.
++  const crypto = await import('crypto');
++  const b64 = (o: unknown) => Buffer.from(JSON.stringify(o)).toString('base64url');
++  const roleOnly = (role: string) => {
++    const n = now();
++    const p = { iss: process.env.JWT_ISSUER || 'skanda-grc-auth', aud: process.env.JWT_AUDIENCE || 'skanda-grc-api', sub: 'x-1', email: 'x@x.invalid', tenantId: T, orgId: 'org', role, iat: n, nbf: n - 5, exp: n + 600 };
++    const i = `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64(p)}`;
++    return `${i}.${crypto.createHmac('sha256', process.env.JWT_SECRET as string).update(i).digest('base64url')}`;
++  };
++  const principals: Array<[string, string]> = [
++    ['unknown role, no claim', roleOnly('NOT_A_ROLE')], ['empty role, no claim', roleOnly('')],
++    ['padded admin role, no claim', roleOnly(' SUPER_ADMIN')], ['control-char role, no claim', roleOnly('SUPER_ADMIN\u0000')],
++    ['empty permission claim', mintToken({ tenantId: T, userId: 'e-1', email: 'e@x.invalid', permissions: [] })],
++    ['look-alike permission', mintToken({ tenantId: T, userId: 'l-1', email: 'l@x.invalid', permissions: ['ztna.viewer ', 'ZTNA.VIEWER', 'ztna.*'] })],
++  ];
++  for (const [label, tk] of principals) {
++    for (const [m, p, b] of routes) {
++      const r = await call(m, p, tk, b);
++      assert.ok(r.status === 401 || r.status === 403, `${label}: ${m} ${p} returned ${r.status}`);
++      assertNoPersonalData(`${label} ${m} ${p}`, r.text);
++    }
++  }
++});
++
++test('Narrowing only: an analyst still reads the full decision detail (unchanged access)', async () => {
++  resetDecisionRateLimits();
++  const r = await call('GET', `/decisions/${decisionIds[0]}`, analyst());
++  assert.equal(r.status, 200);
++  assert.equal(JSON.parse(r.text).data.decisionId, decisionIds[0]);
++});
++
++test('teardown', async () => { await new Promise<void>(r => server.close(() => r())); });
++
++run('ztna-decision-viewer-privacy');

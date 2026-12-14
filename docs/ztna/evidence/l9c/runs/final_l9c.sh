@@ -1,0 +1,7 @@
+#!/bin/bash
+NS="$1"; N22="/c/Users/karthikeyan.j/AppData/Local/Programs/Skanda-Node22/node-v22.23.5-win-x64/node.exe"
+export L9C_ALT_NODE="$(cygpath -w "$(which node)")"
+S="tests/ai-guardian/ws1-webhook-security.test.ts tests/ztna-security-verification.test.ts tests/ztna-decision-schema.test.ts tests/ztna-decision-intelligence.test.ts tests/ztna-decision-equivalence.test.ts tests/ztna-policy-engine.test.ts tests/ztna-policy-lifecycle.test.ts tests/ztna-cae-pipeline.test.ts tests/ztna-storage-policy.test.ts tests/platform-audit-ledger.test.ts tests/ztna-decision-viewer-privacy.test.ts tests/ztna-decision-api-hardening.test.ts tests/ztna-decision-integrity-extended.test.ts tests/ztna-decision-ledger-concurrency.test.ts tests/ztna-decision-adversarial.test.ts tests/ztna-schema-guard.test.ts tests/ztna-decision-audit-double.test.ts tests/l9c-guard-premise.test.ts tests/l9c-jwt-production.test.ts tests/l9c-nda-integrity.test.ts tests/l9c-driver-selection.test.ts"
+echo "== base (unpatched) x1"; SKANDA_ENV=test bash "$NS/l9c_run.sh" "$NS" final_base "$N22" $S
+for i in 1 2 3; do echo "== integration (patches A-D) run $i"; SKANDA_ENV=test L9C_TREE=wt_l9c_int bash "$NS/l9c_run.sh" "$NS" final_int_$i "$N22" $S; done
+for i in 2 3; do diff <(sort "$NS/runs/final_int_1/per_test.tsv") <(sort "$NS/runs/final_int_$i/per_test.tsv") > /dev/null && echo "int run $i identical to run 1" || echo "int run $i DIFFERS from run 1"; done

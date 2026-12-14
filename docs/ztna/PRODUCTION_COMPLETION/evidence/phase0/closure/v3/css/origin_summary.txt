@@ -1,0 +1,6 @@
+{"added_nonblank":370,"removed":311,"Z_port":45,"U_pre_baseline":17,"U_edit_1211":235,"U_edit_1229":73}
+U_edit_1211 e.g. [".theme-light table:not(.unstyled):not(.dark-surface):not(.dark-surface *):not([data-theme-surface=\"dark\"]):not",".theme-light .skanda-table:not(.dark-surface):not(.dark-surface *):not([data-theme-surface=\"dark\"]):not([data-","[data-theme=\"light\"] table:not(.unstyled):not(.dark-surface):not(.dark-surface *):not([data-theme-surface=\"dar"]
+Z_port e.g. ["background-color: var(--card-bg, #0b0f19) !important;","}","color: var(--skanda-text-secondary) !important;"]
+U_edit_1229 e.g. ["/* background-image left untouched so Tailwind gradients inside dark-surface work cleanly */",".theme-light h1.text-white:not(.dark-surface):not(.dark-surface *):not([data-theme-surface=\"dark\"]):not([data-",".theme-light h2.text-white:not(.dark-surface):not(.dark-surface *):not([data-theme-surface=\"dark\"]):not([data-"]
+U_pre_baseline e.g. ["/* Headings on light theme are always deep navy / crisp slate, except inside explicit dark-surface scopes (e.g",".theme-light :is(h1, h2, h3, h4, h5, h6):not(.dark-surface):not(.dark-surface *):not([data-theme-surface=\"dark",":root:not(.theme-midnight) :is(h1, h2, h3, h4, h5, h6):not(.dark-surface):not(.dark-surface *):not([data-theme"]
+since baseline: +311 -307 hunks 96

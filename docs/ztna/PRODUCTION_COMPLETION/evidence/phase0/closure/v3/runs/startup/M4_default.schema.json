@@ -1,0 +1,1299 @@
+{
+ "db": "C:\\Users\\KARTHI~1.J\\AppData\\Local\\Temp\\claude\\f9911f7ed12b1b71\\952cde1d-0f0f-4a40-9092-300b99762d6a\\scratchpad\\v3\\sdb\\m4_default.sqlite",
+ "exists": true,
+ "summary": {
+  "index": 35,
+  "table": 51
+ },
+ "objects": [
+  {
+   "type": "index",
+   "name": "idx_assets_tenant",
+   "tbl": "assets"
+  },
+  {
+   "type": "index",
+   "name": "idx_audit_logs_tenant",
+   "tbl": "audit_logs"
+  },
+  {
+   "type": "index",
+   "name": "idx_cm_app_tenant",
+   "tbl": "cm_applicability_decisions"
+  },
+  {
+   "type": "index",
+   "name": "idx_cm_audit_tenant_seq",
+   "tbl": "cm_audit_log"
+  },
+  {
+   "type": "index",
+   "name": "idx_cm_ba_cat",
+   "tbl": "cm_business_activities"
+  },
+  {
+   "type": "index",
+   "name": "idx_cm_cco_act",
+   "tbl": "cm_common_control_objectives"
+  },
+  {
+   "type": "index",
+   "name": "idx_cm_map_tenant",
+   "tbl": "cm_requirement_mappings"
+  },
+  {
+   "type": "index",
+   "name": "idx_cm_reviews_map",
+   "tbl": "cm_mapping_reviews"
+  },
+  {
+   "type": "index",
+   "name": "idx_cm_tco_tenant",
+   "tbl": "cm_tenant_control_overrides"
+  },
+  {
+   "type": "index",
+   "name": "idx_controls_tenant",
+   "tbl": "controls"
+  },
+  {
+   "type": "index",
+   "name": "idx_evidence_tenant",
+   "tbl": "evidence"
+  },
+  {
+   "type": "index",
+   "name": "idx_findings_tenant",
+   "tbl": "findings"
+  },
+  {
+   "type": "index",
+   "name": "idx_hipaa_baa_tenant",
+   "tbl": "hipaa_baa_registers"
+  },
+  {
+   "type": "index",
+   "name": "idx_hipaa_breach_tenant",
+   "tbl": "hipaa_breach_incidents"
+  },
+  {
+   "type": "index",
+   "name": "idx_hipaa_risk_tenant",
+   "tbl": "hipaa_ephi_risk_analyses"
+  },
+  {
+   "type": "index",
+   "name": "idx_hipaa_sfg_tenant",
+   "tbl": "hipaa_safeguard_assessments"
+  },
+  {
+   "type": "index",
+   "name": "idx_organizations_tenant",
+   "tbl": "organizations"
+  },
+  {
+   "type": "index",
+   "name": "idx_pci_cde_tenant",
+   "tbl": "pci_cde_scope_assets"
+  },
+  {
+   "type": "index",
+   "name": "idx_pci_req_tenant",
+   "tbl": "pci_requirement_assessments"
+  },
+  {
+   "type": "index",
+   "name": "idx_pci_scan_tenant",
+   "tbl": "pci_asv_pentest_scans"
+  },
+  {
+   "type": "index",
+   "name": "idx_pci_script_tenant",
+   "tbl": "pci_payment_scripts"
+  },
+  {
+   "type": "index",
+   "name": "idx_pci_tpsp_tenant",
+   "tbl": "pci_tpsp_vendors"
+  },
+  {
+   "type": "index",
+   "name": "idx_pci_tra_tenant",
+   "tbl": "pci_targeted_risk_analyses"
+  },
+  {
+   "type": "index",
+   "name": "idx_risks_tenant",
+   "tbl": "risks"
+  },
+  {
+   "type": "index",
+   "name": "idx_ztna_apps_tenant",
+   "tbl": "ztna_applications"
+  },
+  {
+   "type": "index",
+   "name": "idx_ztna_connectors_tenant",
+   "tbl": "ztna_connectors"
+  },
+  {
+   "type": "index",
+   "name": "idx_ztna_decisions_tenant",
+   "tbl": "ztna_decisions"
+  },
+  {
+   "type": "index",
+   "name": "idx_ztna_device_tenant",
+   "tbl": "ztna_device_postures"
+  },
+  {
+   "type": "index",
+   "name": "idx_ztna_events_tenant",
+   "tbl": "ztna_security_events"
+  },
+  {
+   "type": "index",
+   "name": "idx_ztna_identity_tenant",
+   "tbl": "ztna_identity_links"
+  },
+  {
+   "type": "index",
+   "name": "idx_ztna_jit_tenant",
+   "tbl": "ztna_jit_grants"
+  },
+  {
+   "type": "index",
+   "name": "idx_ztna_policies_tenant",
+   "tbl": "ztna_policies"
+  },
+  {
+   "type": "index",
+   "name": "idx_ztna_providers_tenant",
+   "tbl": "ztna_provider_connections"
+  },
+  {
+   "type": "index",
+   "name": "idx_ztna_requests_tenant",
+   "tbl": "ztna_access_requests"
+  },
+  {
+   "type": "index",
+   "name": "idx_ztna_sessions_tenant",
+   "tbl": "ztna_sessions"
+  },
+  {
+   "type": "table",
+   "name": "assets",
+   "tbl": "assets"
+  },
+  {
+   "type": "table",
+   "name": "audit_logs",
+   "tbl": "audit_logs"
+  },
+  {
+   "type": "table",
+   "name": "capa_effectiveness_evaluations",
+   "tbl": "capa_effectiveness_evaluations"
+  },
+  {
+   "type": "table",
+   "name": "capa_rca_records",
+   "tbl": "capa_rca_records"
+  },
+  {
+   "type": "table",
+   "name": "cm_applicability_decisions",
+   "tbl": "cm_applicability_decisions"
+  },
+  {
+   "type": "table",
+   "name": "cm_audit_log",
+   "tbl": "cm_audit_log"
+  },
+  {
+   "type": "table",
+   "name": "cm_business_activities",
+   "tbl": "cm_business_activities"
+  },
+  {
+   "type": "table",
+   "name": "cm_common_control_objectives",
+   "tbl": "cm_common_control_objectives"
+  },
+  {
+   "type": "table",
+   "name": "cm_framework_versions",
+   "tbl": "cm_framework_versions"
+  },
+  {
+   "type": "table",
+   "name": "cm_mapping_reviews",
+   "tbl": "cm_mapping_reviews"
+  },
+  {
+   "type": "table",
+   "name": "cm_requirement_mappings",
+   "tbl": "cm_requirement_mappings"
+  },
+  {
+   "type": "table",
+   "name": "cm_requirements",
+   "tbl": "cm_requirements"
+  },
+  {
+   "type": "table",
+   "name": "cm_tenant_control_overrides",
+   "tbl": "cm_tenant_control_overrides"
+  },
+  {
+   "type": "table",
+   "name": "cm_tenant_control_version_history",
+   "tbl": "cm_tenant_control_version_history"
+  },
+  {
+   "type": "table",
+   "name": "connectors",
+   "tbl": "connectors"
+  },
+  {
+   "type": "table",
+   "name": "controls",
+   "tbl": "controls"
+  },
+  {
+   "type": "table",
+   "name": "evidence",
+   "tbl": "evidence"
+  },
+  {
+   "type": "table",
+   "name": "findings",
+   "tbl": "findings"
+  },
+  {
+   "type": "table",
+   "name": "hipaa_baa_registers",
+   "tbl": "hipaa_baa_registers"
+  },
+  {
+   "type": "table",
+   "name": "hipaa_breach_incidents",
+   "tbl": "hipaa_breach_incidents"
+  },
+  {
+   "type": "table",
+   "name": "hipaa_ephi_risk_analyses",
+   "tbl": "hipaa_ephi_risk_analyses"
+  },
+  {
+   "type": "table",
+   "name": "hipaa_safeguard_assessments",
+   "tbl": "hipaa_safeguard_assessments"
+  },
+  {
+   "type": "table",
+   "name": "management_review_actions",
+   "tbl": "management_review_actions"
+  },
+  {
+   "type": "table",
+   "name": "management_reviews",
+   "tbl": "management_reviews"
+  },
+  {
+   "type": "table",
+   "name": "organizations",
+   "tbl": "organizations"
+  },
+  {
+   "type": "table",
+   "name": "pci_asv_pentest_scans",
+   "tbl": "pci_asv_pentest_scans"
+  },
+  {
+   "type": "table",
+   "name": "pci_cde_scope_assets",
+   "tbl": "pci_cde_scope_assets"
+  },
+  {
+   "type": "table",
+   "name": "pci_payment_scripts",
+   "tbl": "pci_payment_scripts"
+  },
+  {
+   "type": "table",
+   "name": "pci_requirement_assessments",
+   "tbl": "pci_requirement_assessments"
+  },
+  {
+   "type": "table",
+   "name": "pci_saq_profiles",
+   "tbl": "pci_saq_profiles"
+  },
+  {
+   "type": "table",
+   "name": "pci_targeted_risk_analyses",
+   "tbl": "pci_targeted_risk_analyses"
+  },
+  {
+   "type": "table",
+   "name": "pci_tpsp_vendors",
+   "tbl": "pci_tpsp_vendors"
+  },
+  {
+   "type": "table",
+   "name": "policies",
+   "tbl": "policies"
+  },
+  {
+   "type": "table",
+   "name": "risks",
+   "tbl": "risks"
+  },
+  {
+   "type": "table",
+   "name": "schema_migrations",
+   "tbl": "schema_migrations"
+  },
+  {
+   "type": "table",
+   "name": "security_exceptions",
+   "tbl": "security_exceptions"
+  },
+  {
+   "type": "table",
+   "name": "soa_baseline_controls",
+   "tbl": "soa_baseline_controls"
+  },
+  {
+   "type": "table",
+   "name": "soa_baselines",
+   "tbl": "soa_baselines"
+  },
+  {
+   "type": "table",
+   "name": "soa_exclusion_approvals",
+   "tbl": "soa_exclusion_approvals"
+  },
+  {
+   "type": "table",
+   "name": "tenants",
+   "tbl": "tenants"
+  },
+  {
+   "type": "table",
+   "name": "ztna_access_requests",
+   "tbl": "ztna_access_requests"
+  },
+  {
+   "type": "table",
+   "name": "ztna_applications",
+   "tbl": "ztna_applications"
+  },
+  {
+   "type": "table",
+   "name": "ztna_connectors",
+   "tbl": "ztna_connectors"
+  },
+  {
+   "type": "table",
+   "name": "ztna_decisions",
+   "tbl": "ztna_decisions"
+  },
+  {
+   "type": "table",
+   "name": "ztna_device_postures",
+   "tbl": "ztna_device_postures"
+  },
+  {
+   "type": "table",
+   "name": "ztna_identity_links",
+   "tbl": "ztna_identity_links"
+  },
+  {
+   "type": "table",
+   "name": "ztna_jit_grants",
+   "tbl": "ztna_jit_grants"
+  },
+  {
+   "type": "table",
+   "name": "ztna_policies",
+   "tbl": "ztna_policies"
+  },
+  {
+   "type": "table",
+   "name": "ztna_provider_connections",
+   "tbl": "ztna_provider_connections"
+  },
+  {
+   "type": "table",
+   "name": "ztna_security_events",
+   "tbl": "ztna_security_events"
+  },
+  {
+   "type": "table",
+   "name": "ztna_sessions",
+   "tbl": "ztna_sessions"
+  }
+ ],
+ "columns": {
+  "assets": [
+   "id:TEXT:0:1:0",
+   "tenant_id:TEXT:1:0:0",
+   "organization_id:TEXT:0:0:0",
+   "asset_tag:TEXT:1:0:0",
+   "name:TEXT:1:0:0",
+   "category:TEXT:1:0:0",
+   "criticality:TEXT:1:0:0",
+   "owner:TEXT:1:0:0",
+   "classification:TEXT:1:0:0",
+   "status:TEXT:0:0:0",
+   "data:TEXT:0:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0"
+  ],
+  "audit_logs": [
+   "id:TEXT:0:1:0",
+   "tenant_id:TEXT:1:0:0",
+   "action:TEXT:1:0:0",
+   "entity_type:TEXT:1:0:0",
+   "entity_id:TEXT:1:0:0",
+   "actor:TEXT:1:0:0",
+   "details:TEXT:0:0:0",
+   "timestamp:TEXT:1:0:0",
+   "integrity_hash:TEXT:0:0:0"
+  ],
+  "capa_effectiveness_evaluations": [
+   "id:TEXT:0:1:0",
+   "tenant_id:TEXT:1:0:0",
+   "capa_id:TEXT:1:0:0",
+   "finding_id:TEXT:1:0:0",
+   "evaluated_by:TEXT:1:0:0",
+   "evaluation_date:TEXT:1:0:0",
+   "is_effective:INTEGER:1:0:0",
+   "recurrence_observed:INTEGER:1:0:0",
+   "evidence_id:TEXT:0:0:0",
+   "evaluation_notes:TEXT:1:0:0",
+   "followup_required:INTEGER:0:0:0",
+   "followup_due_date:TEXT:0:0:0",
+   "reopened_capa_id:TEXT:0:0:0",
+   "created_at:TEXT:1:0:0"
+  ],
+  "capa_rca_records": [
+   "id:TEXT:0:1:0",
+   "tenant_id:TEXT:1:0:0",
+   "finding_id:TEXT:1:0:0",
+   "method:TEXT:1:0:0",
+   "five_whys_steps:TEXT:0:0:0",
+   "ishikawa_categories:TEXT:0:0:0",
+   "root_cause_statement:TEXT:1:0:0",
+   "contributing_factors:TEXT:0:0:0",
+   "preventive_measures:TEXT:0:0:0",
+   "conducted_by:TEXT:1:0:0",
+   "approved_by:TEXT:0:0:0",
+   "conducted_at:TEXT:1:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0"
+  ],
+  "cm_applicability_decisions": [
+   "id:TEXT:0:1:0",
+   "tenant_id:TEXT:1:0:0",
+   "requirement_id:TEXT:1:0:0",
+   "status:TEXT:1:0:0",
+   "justification:TEXT:0:0:0",
+   "conditions:TEXT:0:0:0",
+   "proposed_by:TEXT:1:0:0",
+   "proposed_at:TEXT:1:0:0",
+   "approved_by:TEXT:0:0:0",
+   "approved_at:TEXT:0:0:0",
+   "review_due_on:TEXT:0:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0",
+   "row_version:INTEGER:1:0:0"
+  ],
+  "cm_audit_log": [
+   "id:INTEGER:0:1:0",
+   "tenant_id:TEXT:0:0:0",
+   "seq:INTEGER:1:0:0",
+   "actor_id:TEXT:1:0:0",
+   "actor_role:TEXT:1:0:0",
+   "action:TEXT:1:0:0",
+   "entity_type:TEXT:1:0:0",
+   "entity_id:TEXT:1:0:0",
+   "before_state:TEXT:0:0:0",
+   "after_state:TEXT:0:0:0",
+   "correlation_id:TEXT:0:0:0",
+   "at:TEXT:1:0:0",
+   "prev_hash:TEXT:1:0:0",
+   "hash:TEXT:1:0:0"
+  ],
+  "cm_business_activities": [
+   "id:TEXT:0:1:0",
+   "activity_code:TEXT:1:0:0",
+   "primary_category:TEXT:1:0:0",
+   "secondary_tags:TEXT:1:0:0",
+   "name:TEXT:1:0:0",
+   "business_description:TEXT:1:0:0",
+   "business_objective:TEXT:1:0:0",
+   "suggested_department:TEXT:0:0:0",
+   "suggested_owner_role:TEXT:0:0:0",
+   "related_risks:TEXT:0:0:0",
+   "suggested_implementation_actions:TEXT:0:0:0",
+   "suggested_evidence:TEXT:0:0:0",
+   "status:TEXT:1:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0",
+   "row_version:INTEGER:1:0:0"
+  ],
+  "cm_common_control_objectives": [
+   "id:TEXT:0:1:0",
+   "cco_code:TEXT:1:0:0",
+   "control_id:TEXT:0:0:0",
+   "activity_id:TEXT:0:0:0",
+   "title:TEXT:1:0:0",
+   "objective:TEXT:1:0:0",
+   "category:TEXT:1:0:0",
+   "domain:TEXT:0:0:0",
+   "frequency:TEXT:0:0:0",
+   "baseline_guidance:TEXT:0:0:0",
+   "suggested_evidence_type:TEXT:0:0:0",
+   "implementation_method:TEXT:0:0:0",
+   "status:TEXT:1:0:0",
+   "is_retired:INTEGER:1:0:0",
+   "superseded_by_control_id:TEXT:0:0:0",
+   "content_version:INTEGER:1:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0",
+   "row_version:INTEGER:1:0:0"
+  ],
+  "cm_framework_versions": [
+   "id:TEXT:0:1:0",
+   "framework_id:TEXT:1:0:0",
+   "version_label:TEXT:1:0:0",
+   "edition_date:TEXT:0:0:0",
+   "content_kind:TEXT:1:0:0",
+   "status:TEXT:1:0:0",
+   "expected_requirement_count:INTEGER:0:0:0",
+   "expected_count_source:TEXT:0:0:0",
+   "licence_class:TEXT:1:0:0",
+   "activated_by:TEXT:0:0:0",
+   "activated_at:TEXT:0:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0",
+   "row_version:INTEGER:1:0:0"
+  ],
+  "cm_mapping_reviews": [
+   "id:TEXT:0:1:0",
+   "tenant_id:TEXT:0:0:0",
+   "mapping_id:TEXT:1:0:0",
+   "action:TEXT:1:0:0",
+   "from_status:TEXT:0:0:0",
+   "to_status:TEXT:1:0:0",
+   "actor_id:TEXT:1:0:0",
+   "actor_role:TEXT:1:0:0",
+   "reason:TEXT:0:0:0",
+   "at:TEXT:1:0:0"
+  ],
+  "cm_requirement_mappings": [
+   "id:TEXT:0:1:0",
+   "tenant_id:TEXT:0:0:0",
+   "source_requirement_id:TEXT:1:0:0",
+   "target_kind:TEXT:1:0:0",
+   "target_cco_id:TEXT:0:0:0",
+   "target_requirement_id:TEXT:0:0:0",
+   "relationship:TEXT:1:0:0",
+   "rationale:TEXT:1:0:0",
+   "coverage_band:INTEGER:0:0:0",
+   "coverage_method:TEXT:1:0:0",
+   "residual_gap:TEXT:0:0:0",
+   "confidence:REAL:0:0:0",
+   "confidence_method:TEXT:0:0:0",
+   "validation_status:TEXT:1:0:0",
+   "source_kind:TEXT:1:0:0",
+   "source_reference:TEXT:0:0:0",
+   "ai_model_version:TEXT:0:0:0",
+   "ai_prompt_version:TEXT:0:0:0",
+   "proposed_by:TEXT:1:0:0",
+   "proposed_at:TEXT:1:0:0",
+   "validated_by:TEXT:0:0:0",
+   "validated_at:TEXT:0:0:0",
+   "rejection_reason:TEXT:0:0:0",
+   "mapping_version:INTEGER:1:0:0",
+   "superseded_by:TEXT:0:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0",
+   "row_version:INTEGER:1:0:0"
+  ],
+  "cm_requirements": [
+   "id:TEXT:0:1:0",
+   "framework_version_id:TEXT:1:0:0",
+   "requirement_code:TEXT:1:0:0",
+   "requirement_type:TEXT:1:0:0",
+   "parent_requirement_id:TEXT:0:0:0",
+   "hierarchy_path:TEXT:1:0:0",
+   "short_title:TEXT:0:0:0",
+   "official_text:TEXT:0:0:0",
+   "skanda_summary:TEXT:0:0:0",
+   "domain:TEXT:0:0:0",
+   "category:TEXT:0:0:0",
+   "licence_class:TEXT:1:0:0",
+   "citation_url:TEXT:0:0:0",
+   "counts_toward_integrity:INTEGER:1:0:0",
+   "sort_order:INTEGER:1:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0",
+   "row_version:INTEGER:1:0:0"
+  ],
+  "cm_tenant_control_overrides": [
+   "id:TEXT:0:1:0",
+   "tenant_id:TEXT:1:0:0",
+   "master_control_id:TEXT:1:0:0",
+   "pinned_version:INTEGER:1:0:0",
+   "divergence_flag:INTEGER:1:0:0",
+   "divergence_details:TEXT:1:0:0",
+   "local_title:TEXT:0:0:0",
+   "local_description:TEXT:0:0:0",
+   "local_frequency:TEXT:0:0:0",
+   "implementation_status:TEXT:1:0:0",
+   "control_owner_id:TEXT:0:0:0",
+   "department:TEXT:0:0:0",
+   "adoption_status:TEXT:1:0:0",
+   "last_reviewed_at:TEXT:0:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0",
+   "row_version:INTEGER:1:0:0"
+  ],
+  "cm_tenant_control_version_history": [
+   "id:TEXT:0:1:0",
+   "tenant_id:TEXT:1:0:0",
+   "override_id:TEXT:1:0:0",
+   "master_control_id:TEXT:1:0:0",
+   "previous_version:INTEGER:1:0:0",
+   "new_version:INTEGER:1:0:0",
+   "diff_summary:TEXT:1:0:0",
+   "decision:TEXT:1:0:0",
+   "decided_by:TEXT:1:0:0",
+   "decided_at:TEXT:1:0:0",
+   "notes:TEXT:0:0:0"
+  ],
+  "connectors": [
+   "id:TEXT:0:1:0",
+   "tenant_id:TEXT:1:0:0",
+   "provider:TEXT:1:0:0",
+   "status:TEXT:1:0:0",
+   "health_score:REAL:0:0:0",
+   "last_sync_at:TEXT:0:0:0",
+   "error_message:TEXT:0:0:0",
+   "config:TEXT:0:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0"
+  ],
+  "controls": [
+   "id:TEXT:0:1:0",
+   "tenant_id:TEXT:1:0:0",
+   "control_code:TEXT:1:0:0",
+   "standard:TEXT:1:0:0",
+   "title:TEXT:1:0:0",
+   "category:TEXT:1:0:0",
+   "description:TEXT:0:0:0",
+   "status:TEXT:1:0:0",
+   "effectiveness:TEXT:1:0:0",
+   "implementation_status:TEXT:1:0:0",
+   "owner:TEXT:0:0:0",
+   "data:TEXT:0:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0"
+  ],
+  "evidence": [
+   "id:TEXT:0:1:0",
+   "tenant_id:TEXT:1:0:0",
+   "control_id:TEXT:0:0:0",
+   "control_code:TEXT:0:0:0",
+   "title:TEXT:1:0:0",
+   "file_name:TEXT:0:0:0",
+   "file_path:TEXT:0:0:0",
+   "sha256_hash:TEXT:0:0:0",
+   "status:TEXT:1:0:0",
+   "reviewed_by:TEXT:0:0:0",
+   "reviewer_notes:TEXT:0:0:0",
+   "data:TEXT:0:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0"
+  ],
+  "findings": [
+   "id:TEXT:0:1:0",
+   "tenant_id:TEXT:1:0:0",
+   "finding_code:TEXT:1:0:0",
+   "title:TEXT:1:0:0",
+   "severity:TEXT:1:0:0",
+   "category:TEXT:0:0:0",
+   "status:TEXT:1:0:0",
+   "root_cause:TEXT:0:0:0",
+   "remediation_plan:TEXT:0:0:0",
+   "due_date:TEXT:0:0:0",
+   "data:TEXT:0:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0"
+  ],
+  "hipaa_baa_registers": [
+   "tenant_id:TEXT:1:1:0",
+   "id:TEXT:1:2:0",
+   "vendor_name:TEXT:1:0:0",
+   "service_scope:TEXT:1:0:0",
+   "subcontractor_ephi:INTEGER:1:0:0",
+   "agreement_status:TEXT:1:0:0",
+   "executed_date:TEXT:0:0:0",
+   "renewal_date:TEXT:0:0:0",
+   "security_addendum_verified:INTEGER:1:0:0",
+   "encryption_at_rest_verified:INTEGER:1:0:0",
+   "breach_sla_hours:INTEGER:1:0:0",
+   "notes:TEXT:1:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0"
+  ],
+  "hipaa_breach_incidents": [
+   "tenant_id:TEXT:1:1:0",
+   "id:TEXT:1:2:0",
+   "incident_title:TEXT:1:0:0",
+   "discovery_date:TEXT:1:0:0",
+   "affected_individuals_count:INTEGER:1:0:0",
+   "ephi_involved_categories:TEXT:1:0:0",
+   "factor1_nature_probability:TEXT:1:0:0",
+   "factor2_unauthorized_recipient:TEXT:1:0:0",
+   "factor3_actually_viewed:TEXT:1:0:0",
+   "factor4_mitigation_extent:TEXT:1:0:0",
+   "low_probability_determination:TEXT:1:0:0",
+   "notification_deadline_60d:TEXT:1:0:0",
+   "hhs_ocr_tier:TEXT:1:0:0",
+   "media_notice_required:INTEGER:1:0:0",
+   "status:TEXT:1:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0"
+  ],
+  "hipaa_ephi_risk_analyses": [
+   "tenant_id:TEXT:1:1:0",
+   "id:TEXT:1:2:0",
+   "asset_system:TEXT:1:0:0",
+   "ephi_repository:TEXT:1:0:0",
+   "threat_vulnerability:TEXT:1:0:0",
+   "existing_controls:TEXT:1:0:0",
+   "likelihood:INTEGER:1:0:0",
+   "impact:INTEGER:1:0:0",
+   "risk_score:INTEGER:1:0:0",
+   "risk_level:TEXT:1:0:0",
+   "mitigation_plan:TEXT:1:0:0",
+   "owner:TEXT:1:0:0",
+   "target_date:TEXT:1:0:0",
+   "status:TEXT:1:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0"
+  ],
+  "hipaa_safeguard_assessments": [
+   "tenant_id:TEXT:1:1:0",
+   "spec_id:TEXT:1:2:0",
+   "status:TEXT:1:0:0",
+   "addressable_rationale:TEXT:1:0:0",
+   "owner_name:TEXT:1:0:0",
+   "evidence_ref:TEXT:1:0:0",
+   "last_reviewed_by:TEXT:0:0:0",
+   "updated_at:TEXT:1:0:0"
+  ],
+  "management_review_actions": [
+   "id:TEXT:0:1:0",
+   "review_id:TEXT:1:0:0",
+   "tenant_id:TEXT:1:0:0",
+   "action_text:TEXT:1:0:0",
+   "owner:TEXT:1:0:0",
+   "due_date:TEXT:1:0:0",
+   "priority:TEXT:0:0:0",
+   "status:TEXT:0:0:0",
+   "linked_task_id:TEXT:0:0:0",
+   "completion_notes:TEXT:0:0:0",
+   "completed_at:TEXT:0:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0"
+  ],
+  "management_reviews": [
+   "id:TEXT:0:1:0",
+   "tenant_id:TEXT:1:0:0",
+   "meeting_title:TEXT:1:0:0",
+   "meeting_date:TEXT:1:0:0",
+   "chair_person:TEXT:1:0:0",
+   "status:TEXT:1:0:0",
+   "attendees:TEXT:0:0:0",
+   "agenda_items:TEXT:0:0:0",
+   "decisions_and_improvements:TEXT:0:0:0",
+   "resource_needs_allocated:TEXT:0:0:0",
+   "conclusions:TEXT:0:0:0",
+   "signoff_timestamp:TEXT:0:0:0",
+   "signoff_signatory:TEXT:0:0:0",
+   "signoff_hash:TEXT:0:0:0",
+   "quorum_met:INTEGER:0:0:0",
+   "live_metrics_snapshot:TEXT:0:0:0",
+   "version:INTEGER:0:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0"
+  ],
+  "organizations": [
+   "id:TEXT:0:1:0",
+   "tenant_id:TEXT:1:0:0",
+   "org_code:TEXT:1:0:0",
+   "legal_name:TEXT:1:0:0",
+   "display_name:TEXT:1:0:0",
+   "country:TEXT:1:0:0",
+   "industry:TEXT:1:0:0",
+   "scope_statement:TEXT:1:0:0",
+   "status:TEXT:0:0:0",
+   "version:INTEGER:0:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0",
+   "deleted_at:TEXT:0:0:0"
+  ],
+  "pci_asv_pentest_scans": [
+   "tenant_id:TEXT:1:1:0",
+   "id:TEXT:1:2:0",
+   "scan_type:TEXT:1:0:0",
+   "vendor_or_qsa:TEXT:1:0:0",
+   "scan_date:TEXT:1:0:0",
+   "next_due_date:TEXT:1:0:0",
+   "open_cvss4_plus_vulns:INTEGER:1:0:0",
+   "scan_result:TEXT:1:0:0",
+   "attestation_ref:TEXT:1:0:0",
+   "notes:TEXT:1:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0"
+  ],
+  "pci_cde_scope_assets": [
+   "tenant_id:TEXT:1:1:0",
+   "id:TEXT:1:2:0",
+   "asset_name:TEXT:1:0:0",
+   "environment_zone:TEXT:1:0:0",
+   "card_data_treatment:TEXT:1:0:0",
+   "network_segment_vlan:TEXT:1:0:0",
+   "mfa_enforced_req842:INTEGER:1:0:0",
+   "encryption_at_rest_verified:INTEGER:1:0:0",
+   "segmentation_verified:INTEGER:1:0:0",
+   "owner:TEXT:1:0:0",
+   "notes:TEXT:1:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0"
+  ],
+  "pci_payment_scripts": [
+   "tenant_id:TEXT:1:1:0",
+   "id:TEXT:1:2:0",
+   "page_path:TEXT:1:0:0",
+   "script_url:TEXT:1:0:0",
+   "provider_name:TEXT:1:0:0",
+   "business_justification:TEXT:1:0:0",
+   "integrity_method:TEXT:1:0:0",
+   "sri_digest_sha384:TEXT:1:0:0",
+   "tamper_alert_active:INTEGER:1:0:0",
+   "approval_status:TEXT:1:0:0",
+   "authorized_by:TEXT:1:0:0",
+   "last_verified_at:TEXT:0:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0"
+  ],
+  "pci_requirement_assessments": [
+   "tenant_id:TEXT:1:1:0",
+   "req_id:TEXT:1:2:0",
+   "status:TEXT:1:0:0",
+   "customized_rationale:TEXT:1:0:0",
+   "owner_name:TEXT:1:0:0",
+   "evidence_ref:TEXT:1:0:0",
+   "last_reviewed_by:TEXT:0:0:0",
+   "updated_at:TEXT:1:0:0"
+  ],
+  "pci_saq_profiles": [
+   "tenant_id:TEXT:0:1:0",
+   "entity_role:TEXT:1:0:0",
+   "merchant_level:TEXT:1:0:0",
+   "saq_type:TEXT:1:0:0",
+   "acquirer_name:TEXT:1:0:0",
+   "qsa_firm:TEXT:1:0:0",
+   "annual_scope_confirmed_date:TEXT:0:0:0",
+   "target_aoc_date:TEXT:0:0:0",
+   "updated_at:TEXT:1:0:0"
+  ],
+  "pci_targeted_risk_analyses": [
+   "tenant_id:TEXT:1:1:0",
+   "id:TEXT:1:2:0",
+   "requirement_ref:TEXT:1:0:0",
+   "control_activity:TEXT:1:0:0",
+   "defined_frequency:TEXT:1:0:0",
+   "likelihood:INTEGER:1:0:0",
+   "impact:INTEGER:1:0:0",
+   "risk_score:INTEGER:1:0:0",
+   "risk_level:TEXT:1:0:0",
+   "justification:TEXT:1:0:0",
+   "approved_by:TEXT:1:0:0",
+   "review_date:TEXT:1:0:0",
+   "status:TEXT:1:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0"
+  ],
+  "pci_tpsp_vendors": [
+   "tenant_id:TEXT:1:1:0",
+   "id:TEXT:1:2:0",
+   "vendor_name:TEXT:1:0:0",
+   "service_scope:TEXT:1:0:0",
+   "epayments_handled:INTEGER:1:0:0",
+   "aoc_status:TEXT:1:0:0",
+   "aoc_verified_date:TEXT:0:0:0",
+   "aoc_expiry_date:TEXT:0:0:0",
+   "req1285_matrix_signed:INTEGER:1:0:0",
+   "shared_responsibilities:TEXT:1:0:0",
+   "owner:TEXT:1:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0"
+  ],
+  "policies": [
+   "id:TEXT:0:1:0",
+   "tenant_id:TEXT:1:0:0",
+   "code:TEXT:1:0:0",
+   "title:TEXT:1:0:0",
+   "category:TEXT:1:0:0",
+   "version:TEXT:1:0:0",
+   "status:TEXT:1:0:0",
+   "content:TEXT:0:0:0",
+   "owner:TEXT:0:0:0",
+   "data:TEXT:0:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0"
+  ],
+  "risks": [
+   "id:TEXT:0:1:0",
+   "tenant_id:TEXT:1:0:0",
+   "organization_id:TEXT:0:0:0",
+   "risk_code:TEXT:1:0:0",
+   "title:TEXT:1:0:0",
+   "category:TEXT:1:0:0",
+   "description:TEXT:0:0:0",
+   "likelihood:INTEGER:1:0:0",
+   "impact:INTEGER:1:0:0",
+   "inherent_score:INTEGER:1:0:0",
+   "residual_score:INTEGER:0:0:0",
+   "status:TEXT:1:0:0",
+   "treatment:TEXT:0:0:0",
+   "treatment_plan:TEXT:0:0:0",
+   "owner:TEXT:0:0:0",
+   "data:TEXT:0:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0"
+  ],
+  "schema_migrations": [
+   "version:TEXT:0:1:0",
+   "applied_at:TEXT:1:0:0"
+  ],
+  "security_exceptions": [
+   "id:TEXT:0:1:0",
+   "tenant_id:TEXT:1:0:0",
+   "exception_code:TEXT:1:0:0",
+   "title:TEXT:1:0:0",
+   "reason:TEXT:1:0:0",
+   "compensating_controls:TEXT:0:0:0",
+   "approved_by:TEXT:0:0:0",
+   "expiry_date:TEXT:0:0:0",
+   "status:TEXT:1:0:0",
+   "data:TEXT:0:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0"
+  ],
+  "soa_baseline_controls": [
+   "id:TEXT:0:1:0",
+   "baseline_id:TEXT:1:0:0",
+   "tenant_id:TEXT:1:0:0",
+   "control_code:TEXT:1:0:0",
+   "title:TEXT:1:0:0",
+   "theme:TEXT:1:0:0",
+   "applicable:INTEGER:1:0:0",
+   "justification:TEXT:0:0:0",
+   "implementation_status:TEXT:1:0:0",
+   "linked_risk_ids:TEXT:0:0:0",
+   "linked_evidence_ids:TEXT:0:0:0",
+   "exclusion_rationale_type:TEXT:0:0:0",
+   "created_at:TEXT:1:0:0"
+  ],
+  "soa_baselines": [
+   "id:TEXT:0:1:0",
+   "tenant_id:TEXT:1:0:0",
+   "version_label:TEXT:1:0:0",
+   "title:TEXT:1:0:0",
+   "canonical_sha256:TEXT:1:0:0",
+   "published_by:TEXT:1:0:0",
+   "approver_ciso:TEXT:0:0:0",
+   "approver_legal:TEXT:0:0:0",
+   "approval_status:TEXT:1:0:0",
+   "total_controls:INTEGER:1:0:0",
+   "included_controls_count:INTEGER:1:0:0",
+   "excluded_controls_count:INTEGER:1:0:0",
+   "change_summary:TEXT:0:0:0",
+   "metadata:TEXT:0:0:0",
+   "frozen_at:TEXT:0:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0"
+  ],
+  "soa_exclusion_approvals": [
+   "id:TEXT:0:1:0",
+   "tenant_id:TEXT:1:0:0",
+   "control_code:TEXT:1:0:0",
+   "justification:TEXT:1:0:0",
+   "exclusion_rationale_type:TEXT:1:0:0",
+   "requested_by:TEXT:1:0:0",
+   "requested_at:TEXT:1:0:0",
+   "ciso_approver:TEXT:0:0:0",
+   "ciso_approved_at:TEXT:0:0:0",
+   "ciso_signature_hash:TEXT:0:0:0",
+   "legal_approver:TEXT:0:0:0",
+   "legal_approved_at:TEXT:0:0:0",
+   "legal_signature_hash:TEXT:0:0:0",
+   "status:TEXT:1:0:0",
+   "rejection_reason:TEXT:0:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0"
+  ],
+  "tenants": [
+   "id:TEXT:0:1:0",
+   "tenant_code:TEXT:1:0:0",
+   "name:TEXT:1:0:0",
+   "slug:TEXT:1:0:0",
+   "contact_email:TEXT:1:0:0",
+   "industry_type:TEXT:1:0:0",
+   "country:TEXT:1:0:0",
+   "subscription_tier:TEXT:0:0:0",
+   "is_active:INTEGER:0:0:0",
+   "settings:TEXT:0:0:0",
+   "selected_frameworks:TEXT:0:0:0",
+   "selected_framework_requirements:TEXT:0:0:0",
+   "version:INTEGER:0:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0",
+   "deleted_at:TEXT:0:0:0"
+  ],
+  "ztna_access_requests": [
+   "id:TEXT:0:1:0",
+   "tenant_id:TEXT:1:0:0",
+   "request_number:TEXT:1:0:0",
+   "applicant_user_id:TEXT:1:0:0",
+   "applicant_email:TEXT:1:0:0",
+   "applicant_type:TEXT:1:0:0",
+   "sponsor_user_id:TEXT:0:0:0",
+   "sponsor_email:TEXT:0:0:0",
+   "target_application_id:TEXT:1:0:0",
+   "justification:TEXT:1:0:0",
+   "validity_hours:INTEGER:1:0:0",
+   "requested_at:TEXT:1:0:0",
+   "approved_by:TEXT:0:0:0",
+   "approved_at:TEXT:0:0:0",
+   "status:TEXT:1:0:0",
+   "rejection_reason:TEXT:0:0:0",
+   "provider_sync_status:TEXT:0:0:0",
+   "jit_grant_id:TEXT:0:0:0",
+   "expires_at:TEXT:0:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0"
+  ],
+  "ztna_applications": [
+   "id:TEXT:0:1:0",
+   "tenant_id:TEXT:1:0:0",
+   "name:TEXT:1:0:0",
+   "description:TEXT:0:0:0",
+   "protocol:TEXT:1:0:0",
+   "host:TEXT:1:0:0",
+   "port:INTEGER:1:0:0",
+   "internal_url:TEXT:1:0:0",
+   "external_alias:TEXT:1:0:0",
+   "sensitivity:TEXT:1:0:0",
+   "required_posture_tier:TEXT:1:0:0",
+   "provider_connection_id:TEXT:0:0:0",
+   "cmdb_asset_id:TEXT:0:0:0",
+   "health_status:TEXT:1:0:0",
+   "mtls_enabled:INTEGER:1:0:0",
+   "allowed_groups:TEXT:0:0:0",
+   "data_classification:TEXT:0:0:0",
+   "is_active:INTEGER:1:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0"
+  ],
+  "ztna_connectors": [
+   "id:TEXT:0:1:0",
+   "tenant_id:TEXT:1:0:0",
+   "name:TEXT:1:0:0",
+   "type:TEXT:1:0:0",
+   "status:TEXT:1:0:0",
+   "health:TEXT:1:0:0",
+   "version:TEXT:1:0:0",
+   "public_ip:TEXT:0:0:0",
+   "egress_ips:TEXT:0:0:0",
+   "private_subnets:TEXT:0:0:0",
+   "active_sessions_count:INTEGER:1:0:0",
+   "p95_latency_ms:REAL:1:0:0",
+   "throughput_mbps:REAL:1:0:0",
+   "tls_fingerprint:TEXT:0:0:0",
+   "certificate_expires_at:TEXT:0:0:0",
+   "last_heartbeat_at:TEXT:0:0:0",
+   "metadata:TEXT:0:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0"
+  ],
+  "ztna_decisions": [
+   "id:TEXT:0:1:0",
+   "tenant_id:TEXT:1:0:0",
+   "request_id:TEXT:1:0:0",
+   "subject_user_id:TEXT:1:0:0",
+   "application_id:TEXT:1:0:0",
+   "evaluated_policy_ids:TEXT:0:0:0",
+   "matched_policy_id:TEXT:0:0:0",
+   "decision:TEXT:1:0:0",
+   "decision_reasons:TEXT:0:0:0",
+   "obligations_applied:TEXT:0:0:0",
+   "evaluation_duration_ms:REAL:1:0:0",
+   "risk_snapshot:TEXT:1:0:0",
+   "evaluated_at:TEXT:1:0:0"
+  ],
+  "ztna_device_postures": [
+   "id:TEXT:0:1:0",
+   "tenant_id:TEXT:1:0:0",
+   "device_id:TEXT:1:0:0",
+   "user_id:TEXT:0:0:0",
+   "device_name:TEXT:1:0:0",
+   "os_type:TEXT:1:0:0",
+   "os_version:TEXT:1:0:0",
+   "serial_number:TEXT:0:0:0",
+   "managed_by:TEXT:1:0:0",
+   "edr_agent:TEXT:0:0:0",
+   "edr_health:TEXT:0:0:0",
+   "firewall_enabled:INTEGER:1:0:0",
+   "disk_encryption:INTEGER:1:0:0",
+   "biometrics_enabled:INTEGER:1:0:0",
+   "secure_boot_enabled:INTEGER:1:0:0",
+   "posture_score:INTEGER:1:0:0",
+   "posture_status:TEXT:1:0:0",
+   "confidence_level:TEXT:1:0:0",
+   "telemetry_source:TEXT:1:0:0",
+   "last_telemetry_at:TEXT:0:0:0",
+   "evaluated_at:TEXT:0:0:0",
+   "ttl_seconds:INTEGER:1:0:0",
+   "is_stale:INTEGER:1:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0"
+  ],
+  "ztna_identity_links": [
+   "id:TEXT:0:1:0",
+   "tenant_id:TEXT:1:0:0",
+   "user_id:TEXT:1:0:0",
+   "email:TEXT:1:0:0",
+   "display_name:TEXT:0:0:0",
+   "department:TEXT:0:0:0",
+   "idp_provider:TEXT:1:0:0",
+   "external_user_id:TEXT:0:0:0",
+   "risk_level:TEXT:1:0:0",
+   "risk_factors:TEXT:0:0:0",
+   "auth_strength:TEXT:1:0:0",
+   "last_mfa_at:TEXT:0:0:0",
+   "session_timeout_minutes:INTEGER:1:0:0",
+   "roles:TEXT:0:0:0",
+   "groups:TEXT:0:0:0",
+   "is_suspended:INTEGER:1:0:0",
+   "metadata:TEXT:0:0:0",
+   "last_synced_at:TEXT:0:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0"
+  ],
+  "ztna_jit_grants": [
+   "id:TEXT:0:1:0",
+   "tenant_id:TEXT:1:0:0",
+   "access_request_id:TEXT:1:0:0",
+   "user_id:TEXT:1:0:0",
+   "application_id:TEXT:1:0:0",
+   "provider_connection_id:TEXT:0:0:0",
+   "starts_at:TEXT:1:0:0",
+   "expires_at:TEXT:1:0:0",
+   "is_expired:INTEGER:1:0:0",
+   "revocation_confirmed_at:TEXT:0:0:0",
+   "status:TEXT:1:0:0",
+   "created_at:TEXT:1:0:0"
+  ],
+  "ztna_policies": [
+   "id:TEXT:0:1:0",
+   "tenant_id:TEXT:1:0:0",
+   "name:TEXT:1:0:0",
+   "description:TEXT:0:0:0",
+   "priority:INTEGER:1:0:0",
+   "is_active:INTEGER:1:0:0",
+   "target_application_ids:TEXT:0:0:0",
+   "identity_conditions:TEXT:1:0:0",
+   "posture_requirements:TEXT:1:0:0",
+   "context_conditions:TEXT:1:0:0",
+   "decision:TEXT:1:0:0",
+   "obligations:TEXT:0:0:0",
+   "rule_logic:TEXT:1:0:0",
+   "version:INTEGER:1:0:0",
+   "created_by:TEXT:1:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0"
+  ],
+  "ztna_provider_connections": [
+   "id:TEXT:0:1:0",
+   "tenant_id:TEXT:1:0:0",
+   "provider_type:TEXT:1:0:0",
+   "name:TEXT:1:0:0",
+   "is_enabled:INTEGER:1:0:0",
+   "config:TEXT:0:0:0",
+   "last_sync_at:TEXT:0:0:0",
+   "status:TEXT:1:0:0",
+   "error_message:TEXT:0:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0"
+  ],
+  "ztna_security_events": [
+   "id:TEXT:0:1:0",
+   "event_id:TEXT:1:0:0",
+   "tenant_id:TEXT:1:0:0",
+   "idempotency_key:TEXT:1:0:0",
+   "event_type:TEXT:1:0:0",
+   "subject_user_id:TEXT:0:0:0",
+   "device_id:TEXT:0:0:0",
+   "application_id:TEXT:0:0:0",
+   "session_id:TEXT:0:0:0",
+   "severity:TEXT:1:0:0",
+   "source:TEXT:1:0:0",
+   "timestamp:TEXT:1:0:0",
+   "signature_verified:INTEGER:1:0:0",
+   "payload:TEXT:0:0:0",
+   "processed:INTEGER:1:0:0",
+   "cae_result:TEXT:0:0:0",
+   "created_at:TEXT:1:0:0"
+  ],
+  "ztna_sessions": [
+   "id:TEXT:0:1:0",
+   "tenant_id:TEXT:1:0:0",
+   "session_token:TEXT:1:0:0",
+   "user_id:TEXT:1:0:0",
+   "user_email:TEXT:1:0:0",
+   "user_display_name:TEXT:0:0:0",
+   "device_id:TEXT:1:0:0",
+   "application_id:TEXT:1:0:0",
+   "application_name:TEXT:1:0:0",
+   "provider_connection_id:TEXT:0:0:0",
+   "provider_session_id:TEXT:0:0:0",
+   "connector_id:TEXT:0:0:0",
+   "client_ip:TEXT:1:0:0",
+   "egress_ip:TEXT:0:0:0",
+   "geo_country:TEXT:0:0:0",
+   "geo_city:TEXT:0:0:0",
+   "authenticated_at:TEXT:1:0:0",
+   "expires_at:TEXT:1:0:0",
+   "last_active_at:TEXT:1:0:0",
+   "state:TEXT:1:0:0",
+   "current_risk_score:INTEGER:1:0:0",
+   "posture_status:TEXT:1:0:0",
+   "restriction_reason:TEXT:0:0:0",
+   "revocation_status:TEXT:0:0:0",
+   "confirmed_revocation_at:TEXT:0:0:0",
+   "created_at:TEXT:1:0:0",
+   "updated_at:TEXT:1:0:0"
+  ]
+ }
+}

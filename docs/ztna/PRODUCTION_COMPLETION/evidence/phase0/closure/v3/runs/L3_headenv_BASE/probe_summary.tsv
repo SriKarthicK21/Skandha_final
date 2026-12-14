@@ -1,0 +1,6 @@
+test	processes	opens	drivers	alerts	distinct_files
+L3-tests_l9c-driver-selection.test.ts	12	1	node:sqlite	0	C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\tmp\l9c-drv-YKqgDh\db.sqlite
+L3-tests_l9c-guard-premise.test.ts	8	0	none	0	
+L3-tests_l9c-jwt-production.test.ts	18	0	none	0	
+L3-tests_l9c-nda-integrity.test.ts	8	0	none	0	
+L3-tests_ztna-security-verification.test.ts	2	1	better-sqlite3	0	C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\tmp\skanda-ztna-test-ijKcuk\ztna-test.sqlite

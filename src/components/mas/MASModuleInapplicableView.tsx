@@ -187,7 +187,10 @@ export const MASModuleInapplicableView: React.FC<Props> = ({ moduleId, onGoBack 
                             : 'bg-slate-800 text-slate-500'
                         }`}
                       >
-                        {m}
+                        {m
+                          .replace(/^mas_/, 'MAS ')
+                          .replace(/_/g, ' ')
+                          .replace(/\b\w/g, (c) => c.toUpperCase())}
                       </span>
                     );
                   })}

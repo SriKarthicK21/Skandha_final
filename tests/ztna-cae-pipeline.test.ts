@@ -215,6 +215,8 @@ test('Item 4: accepted-never-confirmed stays REQUESTED, then reconciliation time
   assert.equal(r.enforcement.status, 'ENFORCEMENT_REQUESTED');
   assert.equal(ztnaRepository.getSessionById(t, s.id)!.state, 'ACTIVE');
   ztnaEnforcementService.setConfirmationWindowMs(0);
+  // Age must exceed the window strictly; on a fast machine requestedAt can equal "now" (ZTNA-029).
+  await new Promise(r => setTimeout(r, 5));
   const rec = await ztnaEnforcementService.reconcile(t);
   ztnaEnforcementService.setConfirmationWindowMs(5 * 60 * 1000);
   assert.equal(rec.failed, 1);

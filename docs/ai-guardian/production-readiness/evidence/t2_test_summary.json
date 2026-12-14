@@ -1,0 +1,286 @@
+{
+  "executedAt": "2026-12-02T07:24:41.645Z",
+  "finishedAt": "2026-12-02T07:27:24.403Z",
+  "dbBeforeSha256": "c4712d8dce9944292f01aa069704c6fc680bd598ce6ad3a8f9f60587f4b2599b",
+  "dbAfterSha256": "c4712d8dce9944292f01aa069704c6fc680bd598ce6ad3a8f9f60587f4b2599b",
+  "dbInvariant": true,
+  "logPath": "docs\\ai-guardian\\production-readiness\\evidence\\t2_test_results.txt",
+  "logSha256": "4be25cb937fc407e8df04ffa6e450de403d9279fd6bee6f826bb05b19e0edf41",
+  "total": 34,
+  "passed": 25,
+  "failed": 9,
+  "results": [
+    {
+      "group": "HEAD+WT",
+      "file": "tests/ai-guardian/iso42001-title-consistency.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 541,
+      "summaryTail": "[iso42001-title-consistency] controls=38 sources=38/38/38 | [iso42001-title-consistency] differences=24 known=24 | [iso42001-title-consistency] PASS — no new differences"
+    },
+    {
+      "group": "HEAD+WT",
+      "file": "tests/ai-guardian/no-fabricated-enforcement.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 2882,
+      "summaryTail": "[no-fabricated-enforcement] files=1219 lines=668854 violations=0 | [no-fabricated-enforcement] allow-list entries=3 | [no-fabricated-enforcement] PASS — no unlabelled enforcement claims or literals"
+    },
+    {
+      "group": "HEAD+WT",
+      "file": "tests/ai-guardian/no-ai-content-in-logs.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 523,
+      "summaryTail": "[no-ai-content-in-logs] files=7 logCalls=70 violations=0 | [no-ai-content-in-logs] PASS — no prompt, transcript or completion content in AI-path logs"
+    },
+    {
+      "group": "HEAD+WT",
+      "file": "tests/ai-guardian/isolation-ai-paths.test.ts",
+      "exitCode": 1,
+      "status": "FAIL",
+      "durationMs": 3522,
+      "summaryTail": "--- SUITE 1: EVERY AI ROUTE REJECTS AN ANONYMOUS CALLER (401) --- |  | AI isolation suite failed: fetch failed"
+    },
+    {
+      "group": "HEAD+WT",
+      "file": "tests/ai-guardian/tenant-db-guard.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 886,
+      "summaryTail": "✓ PASS [TEST 28] A tenant-owned row with no tenant_id is refused |  | TOTAL TENANT DB-GUARD ASSERTIONS: 28 | PASSED: 28 | FAILED: 0"
+    },
+    {
+      "group": "HEAD+WT",
+      "file": "tests/ai-guardian/tenant-stream-isolation.test.ts",
+      "exitCode": 1,
+      "status": "FAIL",
+      "durationMs": 2038,
+      "summaryTail": "--- SUITE 1: A STREAM CANNOT OPEN WITHOUT A VERIFIED TENANT --- |  | SUITE ERROR: fetch failed"
+    },
+    {
+      "group": "HEAD+WT",
+      "file": "tests/ai-guardian/ai-context-and-docx-tenant.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 2092,
+      "summaryTail": "✓ PASS [TEST 25] A null context is handled without throwing |  | TOTAL AI CONTEXT / DOCX TENANT ASSERTIONS: 25 | PASSED: 25 | FAILED: 0"
+    },
+    {
+      "group": "HEAD+WT",
+      "file": "tests/rbac-authorization.test.ts",
+      "exitCode": 1,
+      "status": "FAIL",
+      "durationMs": 1033,
+      "summaryTail": "+   'admin.tenant_settings.read', | +   'admin.tenant_settings.manage', | +   'admin.engagement.assign', | +   'admin.external_access.manage' |   ]"
+    },
+    {
+      "group": "WT_ONLY",
+      "file": "tests/ai-guardian/persistence-tenant-isolation.test.ts",
+      "exitCode": 1,
+      "status": "FAIL",
+      "durationMs": 1113,
+      "summaryTail": "✓ PASS [TEST 07] Above the depth limit the walk stops instead of scanning without bound |  | --- SUITE 2: THE SHARED MISMATCH GUARD --- |  | SUITE ERROR: fetch failed"
+    },
+    {
+      "group": "WT_ONLY",
+      "file": "tests/ai-guardian/ws1-telemetry-containment.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 1160,
+      "summaryTail": "ℹ fail 0 | ℹ cancelled 0 | ℹ skipped 0 | ℹ todo 0 | ℹ duration_ms 498.0059"
+    },
+    {
+      "group": "WT_ONLY",
+      "file": "tests/ai-guardian/ws1-webhook-security.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 901,
+      "summaryTail": "ℹ fail 0 | ℹ cancelled 0 | ℹ skipped 0 | ℹ todo 0 | ℹ duration_ms 104.5263"
+    },
+    {
+      "group": "WT_ONLY",
+      "file": "tests/ai-guardian/ws2-tenant-isolation.test.ts",
+      "exitCode": 1,
+      "status": "FAIL",
+      "durationMs": 1593,
+      "summaryTail": "      syscall: 'connect', |       address: '127.0.0.1', |       port: 63972 |     } |   }"
+    },
+    {
+      "group": "WT_ONLY",
+      "file": "tests/ai-guardian/ws3-activation-lock-multiprocess.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 18907,
+      "summaryTail": "ℹ todo 0 | ℹ duration_ms 18218.2742 |  | (node:33488) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated. | (Use `node --trace-deprecation ...` to show where the warning was created)"
+    },
+    {
+      "group": "WT_ONLY",
+      "file": "tests/ai-guardian/ws3-cryptographic-architecture.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 753,
+      "summaryTail": "  \u001b[32m✓\u001b[0m [PASS] encrypts and decrypts secrets with v2 format using EnterpriseSecretsManager |   \u001b[32m✓\u001b[0m [PASS] fails legacy decrypt in EnterpriseSecretsManager with LEGACY_KEY_NOT_CONFIGURED if unset |   \u001b[32m✓\u001b[0m [PASS] succeeds legacy decrypt in EnterpriseSecretsManager when SKANDA_LEGACY_KMS_KEY is set |  | \u001b[32m--- ALL 12/12 WS-3 TESTS PASSED ---\u001b[0m"
+    },
+    {
+      "group": "WT_ONLY",
+      "file": "tests/ai-guardian/ws5-persistence-cache.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 701,
+      "summaryTail": "  \u001b[32m✓\u001b[0m [PASS] rejects invalid namespaces and keys violating pattern |   \u001b[32m✓\u001b[0m [PASS] rejects null, undefined, or oversized payloads (> 64 KB) |   \u001b[32m✓\u001b[0m [PASS] enforces optimistic concurrency control with rowVersion |  | \u001b[32m--- ALL 11/11 WS-5 TESTS PASSED ---\u001b[0m"
+    },
+    {
+      "group": "WT_ONLY",
+      "file": "tests/ai-guardian/ws7-activation-lock.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 856,
+      "summaryTail": "ℹ fail 0 | ℹ cancelled 0 | ℹ skipped 0 | ℹ todo 0 | ℹ duration_ms 87.4702"
+    },
+    {
+      "group": "WT_ONLY",
+      "file": "tests/ai-guardian/characterization-inc2-shared.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 852,
+      "summaryTail": "ℹ fail 0 | ℹ cancelled 0 | ℹ skipped 0 | ℹ todo 0 | ℹ duration_ms 76.2414"
+    },
+    {
+      "group": "WT_ONLY",
+      "file": "tests/ai-guardian/device-enrollment-integration.test.ts",
+      "exitCode": 1,
+      "status": "FAIL",
+      "durationMs": 1218,
+      "summaryTail": "    actual: 'c4712d8dce9944292f01aa069704c6fc680bd598ce6ad3a8f9f60587f4b2599b', |     expected: '995c0230749d8af2872bf4a3c4664d8f33b281dc2dbd803d5e3ae380b7ae73ea', |     operator: 'strictEqual', |     diff: 'simple' |   }"
+    },
+    {
+      "group": "WT_ONLY",
+      "file": "tests/ai-guardian/telemetry-policy-integration.test.ts",
+      "exitCode": 1,
+      "status": "FAIL",
+      "durationMs": 843,
+      "summaryTail": "    actual: 'c4712d8dce9944292f01aa069704c6fc680bd598ce6ad3a8f9f60587f4b2599b', |     expected: '995c0230749d8af2872bf4a3c4664d8f33b281dc2dbd803d5e3ae380b7ae73ea', |     operator: 'strictEqual', |     diff: 'simple' |   }"
+    },
+    {
+      "group": "WT_ONLY",
+      "file": "tests/ai-guardian/telemetry-privacy-redteam.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 636,
+      "summaryTail": "ℹ fail 0 | ℹ cancelled 0 | ℹ skipped 0 | ℹ todo 0 | ℹ duration_ms 68.6325"
+    },
+    {
+      "group": "WT_ONLY",
+      "file": "tests/ai-guardian/local-e2e-simulation.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 730,
+      "summaryTail": "ℹ fail 0 | ℹ cancelled 0 | ℹ skipped 0 | ℹ todo 0 | ℹ duration_ms 93.1058"
+    },
+    {
+      "group": "WT_ONLY",
+      "file": "tests/ai-guardian/aig-dlp-1-regression-all.ts",
+      "exitCode": null,
+      "status": "FAIL",
+      "durationMs": 45016,
+      "summaryTail": "SUITE ERROR: fetch failed |  | npm notice run skanda-grc@1.0.0 npx | npm notice run ^\"tsx^\" tests/ai-guardian/tenant-stream-isolation.test.ts | SUITE ERROR: fetch failed"
+    },
+    {
+      "group": "WT_ONLY",
+      "file": "tests/ai/gemini-adapter.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 1556,
+      "summaryTail": "ℹ fail 0 | ℹ cancelled 0 | ℹ skipped 0 | ℹ todo 0 | ℹ duration_ms 93.0512"
+    },
+    {
+      "group": "WT_ONLY_EXT",
+      "file": "extension/tests/adapters.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 786,
+      "summaryTail": "ℹ fail 0 | ℹ cancelled 0 | ℹ skipped 0 | ℹ todo 0 | ℹ duration_ms 63.9345"
+    },
+    {
+      "group": "WT_ONLY_EXT",
+      "file": "extension/tests/characterization.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 745,
+      "summaryTail": "ℹ fail 0 | ℹ cancelled 0 | ℹ skipped 0 | ℹ todo 0 | ℹ duration_ms 67.4127"
+    },
+    {
+      "group": "WT_ONLY_EXT",
+      "file": "extension/tests/cryptoIdentity.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 769,
+      "summaryTail": "ℹ fail 0 | ℹ cancelled 0 | ℹ skipped 0 | ℹ todo 0 | ℹ duration_ms 81.2708"
+    },
+    {
+      "group": "WT_ONLY_EXT",
+      "file": "extension/tests/domSecurity.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 711,
+      "summaryTail": "ℹ fail 0 | ℹ cancelled 0 | ℹ skipped 0 | ℹ todo 0 | ℹ duration_ms 119.8056"
+    },
+    {
+      "group": "WT_ONLY_EXT",
+      "file": "extension/tests/enrollmentClient.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 721,
+      "summaryTail": "ℹ fail 0 | ℹ cancelled 0 | ℹ skipped 0 | ℹ todo 0 | ℹ duration_ms 97.9744"
+    },
+    {
+      "group": "WT_ONLY_EXT",
+      "file": "extension/tests/manifest.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 690,
+      "summaryTail": "ℹ fail 0 | ℹ cancelled 0 | ℹ skipped 0 | ℹ todo 0 | ℹ duration_ms 73.857"
+    },
+    {
+      "group": "WT_ONLY_EXT",
+      "file": "extension/tests/policyLifecycle.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 790,
+      "summaryTail": "ℹ fail 0 | ℹ cancelled 0 | ℹ skipped 0 | ℹ todo 0 | ℹ duration_ms 87.8082"
+    },
+    {
+      "group": "WT_ONLY_EXT",
+      "file": "extension/tests/privacy.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 708,
+      "summaryTail": "ℹ fail 0 | ℹ cancelled 0 | ℹ skipped 0 | ℹ todo 0 | ℹ duration_ms 78.911"
+    },
+    {
+      "group": "WT_ONLY_EXT",
+      "file": "extension/tests/telemetryOutbox.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 677,
+      "summaryTail": "ℹ fail 0 | ℹ cancelled 0 | ℹ skipped 0 | ℹ todo 0 | ℹ duration_ms 66.1381"
+    },
+    {
+      "group": "TYPECHECK",
+      "file": "root-tsc",
+      "exitCode": null,
+      "status": "FAIL",
+      "durationMs": 60203,
+      "summaryTail": ""
+    },
+    {
+      "group": "TYPECHECK",
+      "file": "extension-tsc",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 5566,
+      "summaryTail": ""
+    }
+  ]
+}

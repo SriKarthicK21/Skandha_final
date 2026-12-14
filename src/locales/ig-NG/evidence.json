@@ -1,0 +1,15 @@
+{
+  "title": "Evidence Centre & Vault",
+  "uploadEvidence": "Upload Verifiable Evidence",
+  "cryptoSeal": "SHA-256 Cryptographic Timestamp Seal",
+  "freshness": "Evidence Freshness Lifecycle",
+  "table": {
+    "evidenceId": "Evidence ID",
+    "title": "Artefact Description",
+    "controlMapping": "Mapped Controls",
+    "source": "Collection Method (Automated / Manual)",
+    "verifiedBy": "Verified By Lead Auditor",
+    "status": "Verification Status",
+    "sha256": "SHA-256 Digest"
+  }
+}

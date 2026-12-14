@@ -188,7 +188,7 @@ export const EnterpriseSaaSHub: React.FC<EnterpriseSaaSHubProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-slate-900 text-slate-100 p-6 space-y-6">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 p-6 space-y-6">
       {/* Top Banner & High-End Header */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800">
         <div className="space-y-1">
@@ -227,16 +227,16 @@ export const EnterpriseSaaSHub: React.FC<EnterpriseSaaSHubProps> = ({
           </div>
           <button
             onClick={() => setActiveTab('plans')}
-            className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white text-xs font-bold uppercase tracking-wider rounded-lg shadow-lg shadow-indigo-500/20 transition"
+            className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white text-xs font-bold uppercase tracking-wider rounded-lg shadow-lg shadow-indigo-500/20 transition cursor-pointer shrink-0 whitespace-nowrap"
           >
-            <Sparkles className="w-4 h-4" />
-            Change Plan / Add-Ons
+            <Sparkles className="w-4 h-4 shrink-0" />
+            <span>Change Plan / Add-Ons</span>
           </button>
         </div>
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-3 border-b border-slate-800 text-sm">
+      <div className="flex items-center gap-2 overflow-x-auto pb-3 border-b border-slate-200 dark:border-slate-800 text-sm">
         {[
           { id: 'overview', label: 'Usage & Quota Cockpit', icon: Layers },
           { id: 'plans', label: 'Subscription Plans & Matrix', icon: Sparkles },
@@ -252,21 +252,23 @@ export const EnterpriseSaaSHub: React.FC<EnterpriseSaaSHubProps> = ({
           return (
             <button
               key={tab.id}
+              type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium whitespace-nowrap transition-all ${
+              style={isActive ? { backgroundColor: '#4F46E5', color: '#FFFFFF' } : undefined}
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer shrink-0 ${
                 isActive
-                  ? 'bg-indigo-600/20 text-indigo-400 border border-indigo-500/30'
-                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+                  ? 'bg-indigo-600 text-white shadow-sm'
+                  : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800/60'
               }`}
             >
-              <Icon className="w-4 h-4" />
+              <Icon className="w-3.5 h-3.5 shrink-0" />
               <span>{tab.label}</span>
               {tab.badge && (
                 <span
-                  className={`px-1.5 py-0.5 text-xs rounded-full ${
+                  className={`px-1.5 py-0.5 text-xs rounded-full font-semibold ${
                     isActive
-                      ? 'bg-indigo-500/30 text-indigo-300'
-                      : 'bg-slate-800 text-slate-400'
+                      ? 'bg-white/20 text-white'
+                      : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
                   }`}
                 >
                   {tab.badge}
@@ -309,9 +311,9 @@ export const EnterpriseSaaSHub: React.FC<EnterpriseSaaSHubProps> = ({
               </button>
               <button
                 onClick={() => setActiveTab('plans')}
-                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded-lg shadow-md shadow-indigo-500/20 transition"
+                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded-lg shadow-md shadow-indigo-500/20 transition cursor-pointer"
               >
-                Manage Entitlements
+                <span>Manage Entitlements</span>
               </button>
             </div>
           </div>
@@ -339,8 +341,10 @@ export const EnterpriseSaaSHub: React.FC<EnterpriseSaaSHubProps> = ({
                 />
               </div>
               <div className="text-xs text-slate-400 flex items-center justify-between">
-                <span>{Math.round((profile.usageMeters.storageUsedGb / profile.entitlements.storageQuotaGb) * 100)}% Utilized</span>
-                <span className="text-emerald-400 font-medium">8.58 TB Free</span>
+                <span>{Math.round((profile.usageMeters.storageUsedGb / Math.max(1, profile.entitlements.storageQuotaGb)) * 100)}% Utilized</span>
+                <span className="text-emerald-400 font-medium">
+                  {Math.max(0, (profile.entitlements.storageQuotaGb - profile.usageMeters.storageUsedGb) / 1000).toFixed(2)} TB Free
+                </span>
               </div>
             </div>
 
@@ -392,7 +396,9 @@ export const EnterpriseSaaSHub: React.FC<EnterpriseSaaSHubProps> = ({
               </div>
               <div className="text-xs text-slate-400 flex items-center justify-between">
                 <span>SME Interviews + Drafting</span>
-                <span className="text-emerald-400 font-medium">81.55M Available</span>
+                <span className="text-emerald-400 font-medium">
+                  {Math.max(0, (profile.entitlements.aiStudioMonthlyTokens - profile.usageMeters.aiTokensUsedThisMonth) / 1_000_000).toFixed(2)}M Available
+                </span>
               </div>
             </div>
 
@@ -437,7 +443,7 @@ export const EnterpriseSaaSHub: React.FC<EnterpriseSaaSHubProps> = ({
                 <div className="bg-amber-500 h-full rounded-full w-full" />
               </div>
               <div className="text-xs text-slate-400 flex items-center justify-between">
-                <span>SCIM 2.0 Synced with Okta</span>
+                <span>{profile.ssoConfig.enabled ? 'SCIM 2.0 Synced with Okta' : 'SCIM 2.0 Ready (Configure SSO)'}</span>
                 <span className="text-slate-300">12 Auditor Cleanroom Seats</span>
               </div>
             </div>
@@ -712,44 +718,44 @@ export const EnterpriseSaaSHub: React.FC<EnterpriseSaaSHubProps> = ({
       {/* TAB 5: SSO & SCIM DIRECTORY SYNC */}
       {activeTab === 'sso_scim' && (
         <div className="space-y-6 max-w-4xl">
-          <div className="p-5 rounded-xl bg-slate-800/60 border border-slate-700/60 space-y-4">
+          <div className="p-5 rounded-xl bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-base font-semibold text-white">SAML 2.0 Single Sign-On (SSO)</h3>
-                <p className="text-xs text-slate-400 mt-1">
+                <h3 className="text-base font-semibold text-slate-900 dark:text-white">SAML 2.0 Single Sign-On (SSO)</h3>
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                   Connect your enterprise Identity Provider (Okta, Microsoft Entra ID / Azure AD, PingFederate, Google Workspace).
                 </p>
               </div>
-              <span className="px-2.5 py-0.5 text-xs font-bold rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              <span className="px-2.5 py-0.5 text-xs font-bold rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
                 IdP: {profile.ssoConfig.provider}
               </span>
             </div>
 
             <div className="space-y-3 text-xs">
               <div>
-                <label className="block text-slate-400 mb-1">Identity Provider Issuer URL</label>
+                <label className="block text-slate-600 dark:text-slate-400 mb-1">Identity Provider Issuer URL</label>
                 <input
                   type="text"
                   value={ssoIssuer}
                   onChange={e => setSsoIssuer(e.target.value)}
-                  className="w-full p-2.5 bg-slate-950 border border-slate-700 rounded-lg text-slate-200 font-mono"
+                  className="w-full p-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-200 font-mono"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-400 mb-1">Single Sign-On Login Redirect URL</label>
+                <label className="block text-slate-600 dark:text-slate-400 mb-1">Single Sign-On Login Redirect URL</label>
                 <input
                   type="text"
                   value={ssoLoginUrl}
                   onChange={e => setSsoLoginUrl(e.target.value)}
-                  className="w-full p-2.5 bg-slate-950 border border-slate-700 rounded-lg text-slate-200 font-mono"
+                  className="w-full p-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-200 font-mono"
                 />
               </div>
 
-              <div className="p-3 bg-slate-950 rounded-lg border border-slate-800 text-xs text-slate-400 space-y-1">
-                <div className="font-semibold text-slate-300">SKANDA Assertion Consumer Service (ACS) URL:</div>
-                <div className="font-mono text-indigo-400">https://api.skanda.enterprise.com/saml/v2/SKANDA-DEMO-ENTERPRISE/acs</div>
-                <div className="font-semibold text-slate-300 pt-1">Entity ID (Audience URI):</div>
+              <div className="p-3 bg-slate-50 dark:bg-slate-950 rounded-lg border border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400 space-y-1">
+                <div className="font-semibold text-slate-800 dark:text-slate-300">SKANDA Assertion Consumer Service (ACS) URL:</div>
+                <div className="font-mono text-indigo-600 dark:text-indigo-400">https://api.skanda.enterprise.com/saml/v2/SKANDA-DEMO-ENTERPRISE/acs</div>
+                <div className="font-semibold text-slate-800 dark:text-slate-300 pt-1">Entity ID (Audience URI):</div>
                 <div className="font-mono text-indigo-400">urn:skanda:sp:SKANDA-DEMO-ENTERPRISE</div>
               </div>
 
@@ -759,16 +765,17 @@ export const EnterpriseSaaSHub: React.FC<EnterpriseSaaSHubProps> = ({
                   id="enforceSso"
                   checked={ssoEnforced}
                   onChange={e => setSsoEnforced(e.target.checked)}
-                  className="rounded border-slate-700 bg-slate-950 text-indigo-600"
+                  className="rounded border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-indigo-600"
                 />
-                <label htmlFor="enforceSso" className="text-slate-300 font-medium">
-                  Enforce SSO for all users on corporate domains (@acmefintech.io)
+                <label htmlFor="enforceSso" className="text-slate-700 dark:text-slate-300 font-medium">
+                  Enforce SSO for all users on corporate domains (@{(currentTenant?.name || 'enterprise').toLowerCase().replace(/[^a-z0-9]/g, '') || 'enterprise'}.com)
                 </label>
               </div>
             </div>
 
-            <div className="pt-3 border-t border-slate-700 flex justify-end">
+            <div className="pt-3 border-t border-slate-200 dark:border-slate-700 flex justify-end">
               <button
+                type="button"
                 onClick={handleSaveSso}
                 className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded-lg shadow"
               >
@@ -778,25 +785,27 @@ export const EnterpriseSaaSHub: React.FC<EnterpriseSaaSHubProps> = ({
           </div>
 
           {/* SCIM 2.0 Directory Sync */}
-          <div className="p-5 rounded-xl bg-slate-800/60 border border-slate-700/60 space-y-4">
+          <div className="p-5 rounded-xl bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-base font-semibold text-white">SCIM 2.0 User Provisioning & Deprovisioning</h3>
-                <p className="text-xs text-slate-400 mt-1">
+                <h3 className="text-base font-semibold text-slate-900 dark:text-white">SCIM 2.0 User Provisioning & Deprovisioning</h3>
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                   Automate joiner account creation and instant 4-hour leaver deprovisioning from your HRIS / Okta.
                 </p>
               </div>
-              <span className="text-xs font-bold text-emerald-400">SCIM Active</span>
+              <span className={`text-xs font-bold ${profile.ssoConfig.enabled ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}`}>
+                {profile.ssoConfig.enabled ? 'SCIM Active' : 'Pending SSO Setup'}
+              </span>
             </div>
 
-            <div className="p-3 bg-slate-950 rounded-lg border border-slate-800 text-xs space-y-2">
+            <div className="p-3 bg-slate-50 dark:bg-slate-950 rounded-lg border border-slate-200 dark:border-slate-800 text-xs space-y-2">
               <div>
-                <span className="text-slate-400 block mb-1">SCIM Base Endpoint:</span>
-                <span className="font-mono text-indigo-400">{profile.ssoConfig.scimEndpointUrl}</span>
+                <span className="text-slate-600 dark:text-slate-400 block mb-1">SCIM Base Endpoint:</span>
+                <span className="font-mono text-indigo-600 dark:text-indigo-400">{profile.ssoConfig.scimEndpointUrl}</span>
               </div>
               <div>
-                <span className="text-slate-400 block mb-1">SCIM Bearer Token:</span>
-                <span className="font-mono text-slate-300">{profile.ssoConfig.scimBearerToken.slice(0, 16)}****************</span>
+                <span className="text-slate-600 dark:text-slate-400 block mb-1">SCIM Bearer Token:</span>
+                <span className="font-mono text-slate-800 dark:text-slate-300">{profile.ssoConfig.scimBearerToken.slice(0, 16)}****************</span>
               </div>
             </div>
           </div>

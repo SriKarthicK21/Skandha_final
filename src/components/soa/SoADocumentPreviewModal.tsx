@@ -48,15 +48,20 @@ export const SoADocumentPreviewModal: React.FC<SoADocumentPreviewModalProps> = (
   onExportCSV,
   isExportingPDF
 }) => {
-  if (!isOpen || !tenant) return null;
-
   const [activeTab, setActiveTab] = useState<'cover' | 'register' | 'auditor_6col' | 'exclusions' | 'crosswalk'>('cover');
   const [themeTab, setThemeTab] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [isAuditorDossierOpen, setIsAuditorDossierOpen] = useState(false);
   const { showToast } = useToast();
   const [isFreezing, setIsFreezing] = useState(false);
-  const [publishedHash, setPublishedHash] = useState<string | null>(tenant.soaBaselineHash || null);
+  const [publishedHash, setPublishedHash] = useState<string | null>(tenant?.soaBaselineHash || null);
+
+  if (!isOpen || !tenant) return null;
+
+  // Exactly the 93 ISO 27001:2022 controls
+  const isoControls = controls.filter(
+    c => (!c.framework || c.framework.includes('27001')) && !c.framework?.includes('42001')
+  );
 
   const handlePublishFreeze = async () => {
     setIsFreezing(true);
@@ -70,12 +75,12 @@ export const SoADocumentPreviewModal: React.FC<SoADocumentPreviewModalProps> = (
       });
       if (res.success && res.canonicalHash) {
         setPublishedHash(res.canonicalHash);
-        showToast('SoA baseline successfully published and frozen with server-side SHA-256 seal!', 'success');
+        showToast({ title: 'SoA baseline successfully published and frozen with server-side SHA-256 seal!', type: 'success' });
       } else {
-        showToast(res.error || 'Failed to freeze baseline', 'error');
+        showToast({ title: res.error || 'Failed to freeze baseline', type: 'error' });
       }
     } catch (err: any) {
-      showToast(err.message || 'Error publishing baseline', 'error');
+      showToast({ title: err.message || 'Error publishing baseline', type: 'error' });
     } finally {
       setIsFreezing(false);
     }
@@ -83,11 +88,6 @@ export const SoADocumentPreviewModal: React.FC<SoADocumentPreviewModalProps> = (
 
   // Generate the 6-column lead auditor matrix
   const leadAuditorRows = generateLeadAuditorSoAMatrix(controls, tenant);
-
-  // Exactly the 93 ISO 27001:2022 controls
-  const isoControls = controls.filter(
-    c => (!c.framework || c.framework.includes('27001')) && !c.framework?.includes('42001')
-  );
 
   const totalControls = isoControls.length;
   const applicableControls = isoControls.filter(c => c.applicable);

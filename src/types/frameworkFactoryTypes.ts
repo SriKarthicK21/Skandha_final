@@ -214,8 +214,10 @@ export interface CrossFrameworkMappingEdge {
   confidence: MappingConfidenceLevel;
   provenance: MappingProvenance;
   mappingRationale: string;
-  verifiedBy: string;
-  verifiedAt: string;
+  // Absent until a named, authorised reviewer validates the edge.
+  validationStatus?: 'SEEDED_PENDING_VALIDATION' | 'VALIDATED' | 'REJECTED';
+  verifiedBy?: string;
+  verifiedAt?: string;
 }
 
 // ============================================================================

@@ -1,0 +1,125 @@
+diff --git a/server/authRoutes.ts b/server/authRoutes.ts
+index 5cc94da..a31410d 100644
+--- a/server/authRoutes.ts
++++ b/server/authRoutes.ts
+@@ -22,7 +22,10 @@ import {
+   authenticateCredentials,
+   bootstrapAdminFromEnv,
+   hasAnyUser,
+-  revokeSession
++  revokeSession,
++  unlockAccount,
++  isDevUnlockAllowed,
++  revokeDeviceSessions
+ } from './services/AuthSessionService.js';
+ 
+ export const authRouter = Router();
+@@ -52,7 +55,15 @@ authRouter.post('/login', (req: Request, res: Response) => {
+   }
+ 
+   const clientKey = req.ip || req.socket.remoteAddress || 'unknown';
+-  const result = authenticateCredentials(email, password, clientKey);
++  const rememberDevice = Boolean(body.rememberDevice);
++  const deviceId = typeof body.deviceId === 'string' ? body.deviceId.trim() : undefined;
++  const userAgent = req.headers['user-agent'];
++
++  const result = authenticateCredentials(email, password, clientKey, {
++    rememberDevice,
++    deviceId,
++    userAgent
++  });
+ 
+   if (!result.ok || !result.user || !result.session) {
+     // Never discloses whether the address exists.
+@@ -65,6 +76,7 @@ authRouter.post('/login', (req: Request, res: Response) => {
+   }
+ 
+   const { user, session } = result;
++  const ttl = session.expiresAt - session.issuedAt;
+   const token = signJwtToken(
+     {
+       userId: user.id,
+@@ -73,19 +85,25 @@ authRouter.post('/login', (req: Request, res: Response) => {
+       orgId: user.orgId,
+       role: user.role
+     },
+-    SESSION_TTL_SECONDS,
++    ttl,
+     { sid: session.sid }
+   );
+ 
+   console.log(
+-    `[auth] LOGIN ok user=${user.email} tenant=${user.tenantId} role=${user.role} ip=${clientKey} sid=${session.sid.slice(0, 8)}…`
++    `[auth] LOGIN ok user=${user.email} tenant=${user.tenantId} role=${user.role} ip=${clientKey} sid=${session.sid.slice(0, 8)}… remembered=${Boolean(session.remembered)}`
+   );
+ 
+   res.status(200).json({
+     success: true,
+     token,
+     tokenType: 'Bearer',
+-    expiresIn: SESSION_TTL_SECONDS,
++    expiresIn: ttl,
++    session: {
++      sid: session.sid,
++      expiresAt: session.expiresAt,
++      remembered: session.remembered || false,
++      deviceId: session.deviceId || null
++    },
+     user: {
+       id: user.id,
+       email: user.email,
+@@ -136,4 +154,54 @@ authRouter.get('/bootstrap-status', (_req: Request, res: Response) => {
+   });
+ });
+ 
++authRouter.get('/security-config', (_req: Request, res: Response) => {
++  res.status(200).json({
++    success: true,
++    devUnlockAllowed: isDevUnlockAllowed(),
++    environment: process.env.NODE_ENV || 'development',
++    cryptographicStandards: {
++      transport: 'TLS 1.3',
++      symmetricCipher: 'AES-256-GCM',
++      passwordDerivation: 'scrypt (N=16384, r=8, p=1)',
++      integrityAudit: 'SHA-256 Hash Chained WORM Ledger'
++    },
++    trustedSessionPolicy: {
++      standardMaxDays: 30,
++      privilegedMaxHours: 12,
++      privilegedEnforceMfa: true
++    }
++  });
++});
++
++authRouter.post('/dev-unlock', (req: Request, res: Response) => {
++  const clientKey = req.ip || req.socket.remoteAddress || 'unknown';
++  const email = typeof req.body?.email === 'string' ? req.body.email.trim() : '';
++
++  if (!email) {
++    res.status(400).json({ success: false, error: 'Email parameter required.' });
++    return;
++  }
++
++  const result = unlockAccount(email, clientKey);
++  res.status(result.status).json({
++    success: result.ok,
++    message: result.message
++  });
++});
++
++authRouter.post('/revoke-device', (req: Request, res: Response) => {
++  const ctx = req.tenantContext;
++  if (!ctx) {
++    res.status(401).json({ success: false, code: 'UNAUTHENTICATED', error: 'Authentication required.' });
++    return;
++  }
++  const deviceId = typeof req.body?.deviceId === 'string' ? req.body.deviceId.trim() : '';
++  if (!deviceId) {
++    res.status(400).json({ success: false, error: 'deviceId required.' });
++    return;
++  }
++  const count = revokeDeviceSessions(ctx.userId, deviceId);
++  res.status(200).json({ success: true, revokedCount: count });
++});
++
+ export default authRouter;

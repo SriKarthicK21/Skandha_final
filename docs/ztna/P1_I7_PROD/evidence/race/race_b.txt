@@ -1,0 +1,2 @@
+[SqliteManager] Connecting to SQLite database at: C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f6f36b70257a32ec\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\dbs\race.sqlite
+{"attempted":400,"built":296,"failed":0}

@@ -1,0 +1,13 @@
+{
+  "title": "Compliance Alerts & Notification Center",
+  "allAlerts": "All Notifications",
+  "unread": "Unread Alerts",
+  "markAllRead": "Mark All as Read",
+  "categories": {
+    "evidenceOverdue": "Evidence Submission Overdue",
+    "auditDeadline": "Upcoming External Audit Milestone",
+    "riskEscalation": "Risk Score Exceeded Risk Appetite Threshold",
+    "policyReview": "Policy Annual Review Required",
+    "accessReview": "Quarterly User Entitlement Review Due"
+  }
+}

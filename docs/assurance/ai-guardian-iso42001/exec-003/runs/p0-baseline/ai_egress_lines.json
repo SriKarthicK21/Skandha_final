@@ -1,0 +1,318 @@
+[
+  {
+    "file": "server.ts",
+    "usesGateway": false,
+    "matched": [
+      {
+        "line": 38,
+        "text": "import { GoogleGenAI } from '@google/genai';"
+      },
+      {
+        "line": 523,
+        "text": "let geminiClient: GoogleGenAI | null = null;"
+      },
+      {
+        "line": 524,
+        "text": "function getGeminiClient(): GoogleGenAI | null {"
+      },
+      {
+        "line": 525,
+        "text": "if (!geminiClient && process.env.GEMINI_API_KEY) {"
+      },
+      {
+        "line": 526,
+        "text": "geminiClient = new GoogleGenAI({"
+      },
+      {
+        "line": 527,
+        "text": "apiKey: process.env.GEMINI_API_KEY,"
+      },
+      {
+        "line": 2569,
+        "text": "// Graceful local heuristic fallback if no GEMINI_API_KEY is configured"
+      }
+    ]
+  },
+  {
+    "file": "server\\complianceNewsTickerRoutes.ts",
+    "usesGateway": false,
+    "matched": [
+      {
+        "line": 3,
+        "text": "import { GoogleGenAI } from '@google/genai';"
+      },
+      {
+        "line": 8,
+        "text": "let aiClient: GoogleGenAI | null = null;"
+      },
+      {
+        "line": 9,
+        "text": "function getAiClient(): GoogleGenAI | null {"
+      },
+      {
+        "line": 10,
+        "text": "if (!aiClient && process.env.GEMINI_API_KEY) {"
+      },
+      {
+        "line": 11,
+        "text": "aiClient = new GoogleGenAI({"
+      },
+      {
+        "line": 12,
+        "text": "apiKey: process.env.GEMINI_API_KEY,"
+      },
+      {
+        "line": 321,
+        "text": "// If GEMINI_API_KEY is not configured, return deterministic fallback bulletins filtered by topic"
+      }
+    ]
+  },
+  {
+    "file": "server\\geminiAiChatRoutes.ts",
+    "usesGateway": false,
+    "matched": [
+      {
+        "line": 2,
+        "text": "import { GoogleGenAI } from '@google/genai';"
+      },
+      {
+        "line": 12,
+        "text": "let aiClient: GoogleGenAI | null = null;"
+      },
+      {
+        "line": 13,
+        "text": "function getAiClient(): GoogleGenAI | null {"
+      },
+      {
+        "line": 14,
+        "text": "if (!aiClient && process.env.GEMINI_API_KEY) {"
+      },
+      {
+        "line": 15,
+        "text": "aiClient = new GoogleGenAI({"
+      },
+      {
+        "line": 16,
+        "text": "apiKey: process.env.GEMINI_API_KEY,"
+      },
+      {
+        "line": 112,
+        "text": "error: 'GEMINI_API_KEY is not configured on the server.'"
+      },
+      {
+        "line": 221,
+        "text": "error: 'GEMINI_API_KEY is not configured on the server.'"
+      },
+      {
+        "line": 246,
+        "text": "// Format multi-turn history into the standard GoogleGenAI contents structure"
+      }
+    ]
+  },
+  {
+    "file": "server\\meetingAiScopeRoutes.ts",
+    "usesGateway": false,
+    "matched": [
+      {
+        "line": 3,
+        "text": "import { GoogleGenAI, Type } from '@google/genai';"
+      },
+      {
+        "line": 11,
+        "text": "let aiClient: GoogleGenAI | null = null;"
+      },
+      {
+        "line": 12,
+        "text": "function getAiClient(): GoogleGenAI | null {"
+      },
+      {
+        "line": 13,
+        "text": "if (!aiClient && process.env.GEMINI_API_KEY) {"
+      },
+      {
+        "line": 14,
+        "text": "aiClient = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });"
+      }
+    ]
+  },
+  {
+    "file": "server\\policyGenerationRoutes.ts",
+    "usesGateway": false,
+    "matched": [
+      {
+        "line": 16,
+        "text": "import { GoogleGenAI } from '@google/genai';"
+      },
+      {
+        "line": 27,
+        "text": "let ai: GoogleGenAI | null = null;"
+      },
+      {
+        "line": 29,
+        "text": "function getAI(): GoogleGenAI {"
+      },
+      {
+        "line": 31,
+        "text": "const key = process.env.GEMINI_API_KEY;"
+      },
+      {
+        "line": 32,
+        "text": "if (!key) throw new Error('GEMINI_API_KEY is not configured in the environment.');"
+      },
+      {
+        "line": 33,
+        "text": "ai = new GoogleGenAI({"
+      },
+      {
+        "line": 566,
+        "text": "const hasLiveKey = Boolean(process.env.GEMINI_API_KEY);"
+      },
+      {
+        "line": 572,
+        "text": "message: 'Live AI generation unavailable: GEMINI_API_KEY is not configured in environment.',"
+      }
+    ]
+  },
+  {
+    "file": "server\\services\\ai\\gateway\\OutboundDataProtection.ts",
+    "usesGateway": true,
+    "matched": [
+      {
+        "line": 60,
+        "text": "export class OutboundDataProtection {"
+      },
+      {
+        "line": 204,
+        "text": "if (cleanDigits.length >= 13 && cleanDigits.length <= 19 && OutboundDataProtection.validateLuhn(cleanDigits)) {"
+      },
+      {
+        "line": 215,
+        "text": "if (OutboundDataProtection.validateAadhaar(m)) {"
+      },
+      {
+        "line": 226,
+        "text": "if (OutboundDataProtection.validatePAN(m)) {"
+      }
+    ]
+  },
+  {
+    "file": "server\\services\\ai\\gateway\\ProviderRouter.ts",
+    "usesGateway": true,
+    "matched": [
+      {
+        "line": 13,
+        "text": "import { OutboundDataProtection } from './OutboundDataProtection.js';"
+      },
+      {
+        "line": 15,
+        "text": "export interface ProviderRouterConfig {"
+      },
+      {
+        "line": 20,
+        "text": "dataProtection?: OutboundDataProtection;"
+      },
+      {
+        "line": 23,
+        "text": "export class ProviderRouter {"
+      },
+      {
+        "line": 28,
+        "text": "private dataProtection: OutboundDataProtection;"
+      },
+      {
+        "line": 30,
+        "text": "constructor(config: ProviderRouterConfig) {"
+      },
+      {
+        "line": 35,
+        "text": "this.dataProtection = config.dataProtection || new OutboundDataProtection();"
+      }
+    ]
+  },
+  {
+    "file": "server\\services\\ai\\providers\\gemini\\GeminiProviderAdapter.ts",
+    "usesGateway": false,
+    "matched": [
+      {
+        "line": 101,
+        "text": "const secret = await this.secretProvider.getSecret('GEMINI_API_KEY', 'GeminiProviderAdapter');"
+      },
+      {
+        "line": 104,
+        "text": "'GEMINI_API_KEY secret is unavailable or not configured',"
+      },
+      {
+        "line": 150,
+        "text": "const hasKey = await this.secretProvider.hasSecret('GEMINI_API_KEY');"
+      },
+      {
+        "line": 161,
+        "text": "const hasKey = await this.secretProvider.hasSecret('GEMINI_API_KEY');"
+      },
+      {
+        "line": 168,
+        "text": "details: 'GEMINI_API_KEY is not configured or missing from secret store.',"
+      }
+    ]
+  },
+  {
+    "file": "server\\services\\ai\\providers\\gemini\\GeminiTransport.ts",
+    "usesGateway": false,
+    "matched": [
+      {
+        "line": 1,
+        "text": "import { GoogleGenAI, FinishReason, BlockedReason, ApiError } from '@google/genai';"
+      },
+      {
+        "line": 52,
+        "text": "* Production transport seam connecting directly to @google/genai SDK."
+      },
+      {
+        "line": 56,
+        "text": "private client: GoogleGenAI;"
+      },
+      {
+        "line": 63,
+        "text": "this.client = new GoogleGenAI({"
+      },
+      {
+        "line": 122,
+        "text": "* Does not instantiate GoogleGenAI and makes zero network calls."
+      }
+    ]
+  },
+  {
+    "file": "server\\services\\PolicyDocxGenerator.ts",
+    "usesGateway": false,
+    "matched": [
+      {
+        "line": 100,
+        "text": "apiKey: process.env.OPENAI_API_KEY || '',"
+      },
+      {
+        "line": 105,
+        "text": "apiKey: process.env.ANTHROPIC_API_KEY || '',"
+      },
+      {
+        "line": 154,
+        "text": "const { GoogleGenAI } = await import('@google/genai');"
+      },
+      {
+        "line": 155,
+        "text": "const client = new GoogleGenAI({ apiKey: apiKey });"
+      },
+      {
+        "line": 166,
+        "text": "const response = await fetch('https://api.anthropic.com/v1/messages', {"
+      },
+      {
+        "line": 191,
+        "text": "const { GoogleGenAI } = await import('@google/genai');"
+      },
+      {
+        "line": 192,
+        "text": "const client = new GoogleGenAI({ apiKey: apiKey });"
+      }
+    ]
+  }
+]

@@ -1,0 +1,112 @@
+{
+  "executedAt": "2026-12-02T11:45:38.439Z",
+  "uiStaticAudit": [
+    {
+      "file": "src/components/mas/realtime/FEATGenAIRiskSentinel.tsx",
+      "lines": 948,
+      "clickableDivCount": 0,
+      "clickableDivMissingKeyRole": 0,
+      "hasAriaAttributes": false,
+      "usesResponsiveBreakpoints": true,
+      "hasDemoOrMockReferences": true,
+      "callsLiveBackendApi": false
+    },
+    {
+      "file": "src/components/iso42001/ISO42001EnterpriseHub.tsx",
+      "lines": 994,
+      "clickableDivCount": 1,
+      "clickableDivMissingKeyRole": 1,
+      "hasAriaAttributes": true,
+      "usesResponsiveBreakpoints": true,
+      "hasDemoOrMockReferences": true,
+      "callsLiveBackendApi": false
+    },
+    {
+      "file": "src/components/iso42001/ISO42001SoAGenerator.tsx",
+      "lines": 1295,
+      "clickableDivCount": 0,
+      "clickableDivMissingKeyRole": 0,
+      "hasAriaAttributes": false,
+      "usesResponsiveBreakpoints": true,
+      "hasDemoOrMockReferences": false,
+      "callsLiveBackendApi": false
+    },
+    {
+      "file": "src/components/iso42001/AISIAAssessmentWizard.tsx",
+      "lines": 2010,
+      "clickableDivCount": 2,
+      "clickableDivMissingKeyRole": 2,
+      "hasAriaAttributes": false,
+      "usesResponsiveBreakpoints": true,
+      "hasDemoOrMockReferences": true,
+      "callsLiveBackendApi": false
+    },
+    {
+      "file": "src/components/iso42001/ThirdPartyAISupplierDueDiligence.tsx",
+      "lines": 733,
+      "clickableDivCount": 1,
+      "clickableDivMissingKeyRole": 1,
+      "hasAriaAttributes": false,
+      "usesResponsiveBreakpoints": true,
+      "hasDemoOrMockReferences": false,
+      "callsLiveBackendApi": false
+    },
+    {
+      "file": "src/components/modules/ISO42001DashboardModule.tsx",
+      "lines": 488,
+      "clickableDivCount": 1,
+      "clickableDivMissingKeyRole": 1,
+      "hasAriaAttributes": false,
+      "usesResponsiveBreakpoints": true,
+      "hasDemoOrMockReferences": true,
+      "callsLiveBackendApi": false
+    },
+    {
+      "file": "src/components/modules/ISO42001WorkbenchModule.tsx",
+      "lines": 772,
+      "clickableDivCount": 0,
+      "clickableDivMissingKeyRole": 0,
+      "hasAriaAttributes": false,
+      "usesResponsiveBreakpoints": true,
+      "hasDemoOrMockReferences": true,
+      "callsLiveBackendApi": false
+    },
+    {
+      "file": "src/components/modules/ISO42001ScopingModule.tsx",
+      "lines": 550,
+      "clickableDivCount": 0,
+      "clickableDivMissingKeyRole": 0,
+      "hasAriaAttributes": false,
+      "usesResponsiveBreakpoints": true,
+      "hasDemoOrMockReferences": false,
+      "callsLiveBackendApi": false
+    },
+    {
+      "file": "src/components/modules/ISO42001ReportingModule.tsx",
+      "lines": 217,
+      "clickableDivCount": 0,
+      "clickableDivMissingKeyRole": 0,
+      "hasAriaAttributes": false,
+      "usesResponsiveBreakpoints": true,
+      "hasDemoOrMockReferences": true,
+      "callsLiveBackendApi": false
+    }
+  ],
+  "ssrChecks": [
+    {
+      "component": "FEATGenAIRiskSentinel",
+      "defaultRenderedLen": 939,
+      "defaultShowsNotAvailableBanner": true,
+      "demoRenderedLen": 16841,
+      "demoIncreasesContent": true,
+      "status": "RENDERED_SSR_CLEAN"
+    },
+    {
+      "component": "ISO42001EnterpriseHub",
+      "renderedLen": 40507,
+      "containsFakeGradeAPlus": true,
+      "containsHardcodedScore": true,
+      "status": "RENDERED_SSR_CLEAN"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+tests/l9c-driver-selection.test.ts	C1 supported runtime, driver named better-sqlite3: better-sqlite3 selected	PASS
+tests/l9c-driver-selection.test.ts	C2 driver named node-sqlite explicitly: node:sqlite selected (explicit choice allowed)	PASS
+tests/l9c-driver-selection.test.ts	C3 driver named better-sqlite3 but unavailable (alternate runtime): start-up fails, no silent node:sqlite	PASS
+tests/l9c-driver-selection.test.ts	C4 no driver configured in production (SKANDA_ENV=production): never an automatic experimental choice	PASS
+tests/l9c-driver-selection.test.ts	C5 no driver configured, default environment on the alternate runtime: no silent fallback to node:sqlite	PASS
+tests/l9c-driver-selection.test.ts	teardown	PASS

@@ -166,15 +166,15 @@ async function runMapTests() {
   console.log('✓ PASS [TEST 10] Resizing Across Viewports (640px to 1920px) Preserves Scale & Aspect Ratio');
 
   // 11. High Contrast Verified Across Light and Dark Color Spaces
-  const darkOcean = '#070D1A';
-  const darkLand = '#1E293B';
-  const darkCoastlines = '#38BDF8';
+  const darkOcean: string = '#070D1A';
+  const darkLand: string = '#1E293B';
+  const darkCoastlines: string = '#38BDF8';
   assert(darkOcean !== darkLand, 'Dark ocean and land must contrast');
   assert(darkCoastlines !== darkLand, 'Dark coastlines must be distinctly visible against land');
 
-  const lightOcean = '#E2E8F0';
-  const lightLand = '#FFFFFF';
-  const lightCoastlines = '#64748B';
+  const lightOcean: string = '#E2E8F0';
+  const lightLand: string = '#FFFFFF';
+  const lightCoastlines: string = '#64748B';
   assert(lightOcean !== lightLand, 'Light ocean and land must contrast');
   assert(lightCoastlines !== lightLand, 'Light coastlines must be distinctly visible against land');
   console.log('✓ PASS [TEST 11] Contrast Verified Across Light and Dark Color Spaces (Ocean, Land, Coastlines, Borders)');
@@ -523,7 +523,7 @@ async function runMapTests() {
   });
 
   // Verify full-screen toggle state transitions
-  let simulatedIsFullScreen = false;
+  let simulatedIsFullScreen: boolean = Boolean(false);
   let simulatedBodyOverflow = '';
 
   const simulateToggleFullScreen = () => {
@@ -689,7 +689,7 @@ async function runMapTests() {
   assert(isolatedStyle.color === '#F43F5E', 'Selected vector must use intense crimson highlight color');
 
   // Verify non-blocking compact vs expanded state behavior
-  let legendIsCompact = false;
+  let legendIsCompact: boolean = Boolean(false);
   const toggleCompact = () => { legendIsCompact = !legendIsCompact; };
 
   assert(legendIsCompact === false, 'Legend starts in standard informative mode');

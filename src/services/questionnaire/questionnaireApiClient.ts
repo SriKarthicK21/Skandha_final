@@ -109,6 +109,14 @@ export interface SessionBootstrap {
  * 404 in production.
  */
 export async function ensureSession(bootstrap: SessionBootstrap): Promise<string | null> {
+  // Reuse the authenticated SKANDA portal session token first
+  try {
+    const portalToken = window.localStorage.getItem('grc_portal_state_v1_session_token');
+    if (portalToken) return portalToken;
+  } catch {
+    /* storage unavailable */
+  }
+
   const existing = readSession();
   if (existing && existing.tenantId === bootstrap.tenantId && existing.role === bootstrap.role) {
     return existing.token;

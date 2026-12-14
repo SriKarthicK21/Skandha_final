@@ -1,0 +1,480 @@
+tests/brandguard-regression.test.ts	[TEST-A] Image Compared with Itself	PASS
+tests/brandguard-regression.test.ts	[TEST-B] Exact Duplicate Image with Different Filename	PASS
+tests/brandguard-regression.test.ts	[TEST-C] Resized Version of Same Image	PASS
+tests/brandguard-regression.test.ts	[TEST-D] Compressed Version of Same Image (JPEG Q25)	PASS
+tests/brandguard-regression.test.ts	[TEST-E] Slightly Modified Version of Same Logo	PASS
+tests/brandguard-regression.test.ts	[TEST-F] Unrelated Photograph (Reported Bug Fixture)	PASS
+tests/brandguard-regression.test.ts	[TEST-G] Logo Embedded inside Webpage Screenshot (Cropped Region Match)	PASS
+tests/brandguard-regression.test.ts	[TEST-H] Corrupted or Unsupported Image Buffer	PASS
+tests/brandguard-regression.test.ts	[TEST-I] Missing Reference Image	PASS
+tests/brandguard-regression.test.ts	[TEST-J] Incorrect Asset-ID / Tenant Cross-Contamination Guard	PASS
+tests/brandguard-regression.test.ts	[TEST-K] Stale Cached Result Invalidation	PASS
+tests/brandguard-regression.test.ts	[TEST-L] Failed / Low Visual Match Gating (No Fabricated Confidence)	PASS
+tests/map-visualization.test.ts	[TEST 1] Natural Earth Basemap Sphere Renders Successfully	PASS
+tests/map-visualization.test.ts	[TEST 2] Country Boundaries Visible & Geometrically Sound (Japan area: 0.0100 sr, bounds: 23x40px)	PASS
+tests/map-visualization.test.ts	[TEST 3] Landmass Base Plate, Country Borders, and Coastlines Meshes Render Correctly	PASS
+tests/map-visualization.test.ts	[TEST 4] Plotted Threat Markers Use Validated Coordinates (6 findings checked)	PASS
+tests/map-visualization.test.ts	[TEST 5] Japan Filter Isolates Tokyo Mirror (tokyo-auth-enterpriseprotectedentity.jp, Risk Score: 82/100)	PASS
+tests/map-visualization.test.ts	[TEST 6] Clearing Filters Restores Expected Baseline (6 findings total)	PASS
+tests/map-visualization.test.ts	[TEST 7] Missing & Micro-State Coordinates Handled Safely with Honest Labels	PASS
+tests/map-visualization.test.ts	[TEST 8] Invalid Geographic Coordinates Strictly Rejected	PASS
+tests/map-visualization.test.ts	[TEST 9] Empty Map Data Gracefully Handled Without Runtime Exceptions	PASS
+tests/map-visualization.test.ts	[TEST 10] Resizing Across Viewports (640px to 1920px) Preserves Scale & Aspect Ratio	PASS
+tests/map-visualization.test.ts	[TEST 11] Contrast Verified Across Light and Dark Color Spaces (Ocean, Land, Coastlines, Borders)	PASS
+tests/map-visualization.test.ts	[TEST 12] Duplicate Map Instance & Memory Leak Protections Verified	PASS
+tests/map-visualization.test.ts	[TEST 13] Map & Top Origin Jurisdictions Synchronized (Ranked: US: 3, NL: 1, CN: 1, JP: 1)	PASS
+tests/map-visualization.test.ts	[TEST 14] Dynamic Tooltip Bounds Clamping Verified (950px, 420px in 1200x600px container)	PASS
+tests/map-visualization.test.ts	[TEST 15] Animated Dash-Flow Threat Vectors & Exfiltration Arcs Validated (Seamless 14px period, 4 origin vectors)	PASS
+tests/map-visualization.test.ts	[TEST 16] Threat Marker Tooltip Payload Integrity Validated (Threat Type, Confidence Score, and Timestamps across all 6 findings)	PASS
+tests/map-visualization.test.ts	[TEST 17] Threat Map Legend Component Taxonomy & Visual Semantics Validated (13 taxonomy entries, active exfiltration vs passive monitoring verified)	PASS
+tests/map-visualization.test.ts	[TEST 18] Standard Zoom-In/Out & Dense Cluster Precision Centering Verified (Extents [1x - 10x], Tokyo centered at [480, 240], US centered at [480, 240])	PASS
+tests/map-visualization.test.ts	[TEST 19] Range-Based Threat Density Filter & High/Low Intensity Toggles Verified (High: 1 hubs / 3 threats, Low: 3 vectors / 3 threats, Legend items: 2)	PASS
+tests/map-visualization.test.ts	[TEST 20] Threat Marker Clustering & Dynamic Unbundling Verified (Zoom 1.0x: 4 markers [3 US threats grouped into 1 cluster] vs Zoom 3.0x: 6 unbundled markers, Legend taxonomy verified)	PASS
+tests/map-visualization.test.ts	[TEST 21] Full-Screen Viewport Expansion & Security Briefing Calculations Verified (4 viewports from 1080p to 4K tested, aspect ratio & tooltip bounds clamped, Escape key exit handler verified)	PASS
+tests/map-visualization.test.ts	[TEST 22] Intuitive Plus/Minus Zoom Control Navigation & Sensitive Area Precision Bounds Verified (5 sensitive corridors tested, standard ±35% and fine-grained ±15% factors verified, [1.0x - 10.0x] extents clamped, keyboard shortcuts [+, -, 0] verified)	PASS
+tests/map-visualization.test.ts	[TEST 23] Dynamic Threat Intelligence Legend & Connector Telemetry Verified (5 active exfiltration streams, 1 passive monitoring vectors, live dash vs dotted styles resolved, non-blocking compact HUD toggle verified)	PASS
+tests/map-visualization.test.ts	[TEST 24] Subtle Breathing Animation for Active Exfiltration Markers Verified (5 active markers breathing with halo/core pulse, 1 passive markers static, 2.8s ease-in-out cycle, WCAG reduced-motion override verified)	PASS
+tests/map-visualization.test.ts	[TEST 25] Threat Timeline Side Panel & Historical Record of Detected Threats for Selected Geographical Region Verified (1 JP threats, 3 US threats, 1 NL threats, 6 global records, chronological sequence and button triggers verified)	PASS
+tests/map-visualization.test.ts	[TEST 26] Structured PDF Threat Report Generation for Selected Geographical Region Verified (JP PDF: 14953B / 1p, US PDF: 21173B / 1p, Global PDF: 31872B / 2p, 'Download Threat Report' button verified)	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 1] Baseline Tenant Mappings Seeding	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 2] Mapping Creation & Version Initialization	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 3] Mapping Versioning & Audit History Preservation	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 4] Single Governed Evidence Artifact Existence	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 5] Governed Multi-Framework Evidence Reuse	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 6] Strict Multi-Tenant Isolation Enforcement	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 7] Scope Mismatch Detection (Staging vs. Production)	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 8] Stale Evidence Expiration Detection	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 9] Contradictory & Revoked Evidence Detection	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 10] Independent Framework Criteria Preservation (ISO vs. MAS TRM)	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 11] Change Impact Dependency Traversal	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 12] Audit Trail Integrity & Cryptographic Sealing	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 13] Persisted Dashboard Summary Calculations	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 1] Implementations exist for tenant	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 2] Journey exposes exactly 6 canonical stages	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 3] Default active stage is Stage 4 (Evidence)	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 4] Implementation targets ISO_27001_2022	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 5] Implementation targets SOC_2_TYPE_2	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 6] Stage 1 (Discover) is completed	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 7] Stage 1 contains required deliverables	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 8] Stage 1 activities are all completed	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 9] Stage 4 (Evidence) is in_progress	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 10] Stage 4 owner is assigned	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 11] Found an incomplete activity in Stage 4 to toggle	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 12] Activity successfully marked completed	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 13] Stage completion count dynamically incremented	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 14] Strict business gatekeeper blocked skipping unfulfilled stages	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 15] Approval request logged with status pending_approval	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 16] Stage 4 successfully transitioned to completed	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 17] Stage 5 (Validate) automatically unlocked to in_progress upon Stage 4 sign-off	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 18] Reopening stage requires non-empty regulatory justification	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 19] Stage status updated to reopened with documented justification	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 20] Stage status reflects reopened in ledger	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 21] Pipeline retrieves ingested evidentiary records	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 22] New artifact ingested at Step 1 (Ingestion) with status uploaded	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 23] Artifact assigned immutable SHA-256 cryptographic digest upon intake	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 24] Antivirus scan status verified as CLEAN	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 25] AI analysis executed successfully	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 26] Artifact advanced to Step 2 (AI Analysis)	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 27] AI Classification generated	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 28] AI classification confidence score meets threshold	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 29] Control mapping executed successfully	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 30] Artifact advanced to Step 3 (Control Mapping)	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 31] Multi-framework controls linked across ISO 27001, SOC 2, and MAS TRM	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 32] Auditor review completed successfully	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 33] Approved artifact advanced to Evidence Ready Vault (Step 5) with status verified	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 34] Review decision logged as APPROVED	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 35] Cryptographic WORM Block ID registered	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 36] Implementation Intelligence engine generated actionable recommendations	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 37] Includes high severity remediation actions	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 38] Department accountability matrix generated for IT, HR, Legal, DevOps	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 39] Department control evidence collection integrity maintained	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 1] tenant_skanda possesses all 16 registered enterprise risks	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 2] All tenant_skanda risks are strictly isolated by tenantId	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 3] tenant_apex possesses all 16 registered enterprise risks	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 4] All tenant_apex risks are strictly isolated by tenantId	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 5] Fallback resolves 16 risks for unseeded tenant	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 6] First risk code is RSK-2026-01	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 7] Cell 1-1 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 8] Cell 1-2 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 9] Cell 1-3 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 10] Cell 1-4 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 11] Cell 1-5 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 12] Cell 2-1 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 13] Cell 2-2 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 14] Cell 2-3 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 15] Cell 2-4 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 16] Cell 2-5 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 17] Cell 3-1 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 18] Cell 3-2 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 19] Cell 3-3 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 20] Cell 3-4 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 21] Cell 3-5 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 22] Cell 4-1 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 23] Cell 4-2 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 24] Cell 4-3 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 25] Cell 4-4 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 26] Cell 4-5 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 27] Cell 5-1 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 28] Cell 5-2 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 29] Cell 5-3 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 30] Cell 5-4 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 31] Cell 5-5 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 32] Sum of all 25 residual matrix cells matches total risks (16)	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 33] Cell 1-1 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 34] Cell 1-2 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 35] Cell 1-3 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 36] Cell 1-4 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 37] Cell 1-5 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 38] Cell 2-1 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 39] Cell 2-2 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 40] Cell 2-3 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 41] Cell 2-4 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 42] Cell 2-5 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 43] Cell 3-1 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 44] Cell 3-2 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 45] Cell 3-3 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 46] Cell 3-4 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 47] Cell 3-5 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 48] Cell 4-1 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 49] Cell 4-2 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 50] Cell 4-3 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 51] Cell 4-4 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 52] Cell 4-5 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 53] Cell 5-1 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 54] Cell 5-2 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 55] Cell 5-3 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 56] Cell 5-4 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 57] Cell 5-5 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 58] Sum of all 25 inherent matrix cells matches total risks (16)	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 59] Residual buckets sum to total risks (Critical + High + Medium + Low == Total)	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 60] Zero critical residual risks in active posture	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 61] Board risk appetite status is 100% compliant (Within Appetite)	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 62] Zero breaches outside risk appetite ceiling	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 63] Inherent pre-controls baseline detects critical exposures	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 64] Average inherent score exceeds mitigated residual score	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 65] Risk reduction (Control ROI) is at least 50%	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 66] Risks categorized across at least 5 business departments	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 67] Sum of departmental risks equals total risks	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 68] Department Software Engineering & DevOps control effectiveness ≥ 80%	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 69] Department Software Engineering & DevOps demonstrates positive risk reduction	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 70] Department Operations & Business Continuity control effectiveness ≥ 80%	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 71] Department Operations & Business Continuity demonstrates positive risk reduction	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 72] Department Information Technology (IT) control effectiveness ≥ 80%	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 73] Department Information Technology (IT) demonstrates positive risk reduction	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 74] Department Human Resources & People Ops control effectiveness ≥ 80%	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 75] Department Human Resources & People Ops demonstrates positive risk reduction	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 76] Department Finance & Accounting control effectiveness ≥ 80%	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 77] Department Finance & Accounting demonstrates positive risk reduction	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 78] Department Procurement & Vendor Management control effectiveness ≥ 80%	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 79] Department Procurement & Vendor Management demonstrates positive risk reduction	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 80] Department Information Security & Compliance control effectiveness ≥ 80%	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 81] Department Information Security & Compliance demonstrates positive risk reduction	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 82] Department Legal & Regulatory Affairs control effectiveness ≥ 80%	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 83] Department Legal & Regulatory Affairs demonstrates positive risk reduction	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 84] Department Product Management & UX control effectiveness ≥ 80%	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 85] Department Product Management & UX demonstrates positive risk reduction	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 86] Exact 7 stages represented in closed-loop lifecycle	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 87] Sum of risks across all 7 stages equals total risks	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 88] AI produces at least 3 contextual risk recommendations	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 89] AI recommendation targets registered SKANDA risk code: RSK-2026-01	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 90] Framework controls mapped for RSK-2026-01	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 91] Positive projected residual drop for RSK-2026-01	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 92] Auditor defense justification populated for RSK-2026-01	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 93] AI recommendation targets registered SKANDA risk code: RSK-2026-02	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 94] Framework controls mapped for RSK-2026-02	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 95] Positive projected residual drop for RSK-2026-02	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 96] Auditor defense justification populated for RSK-2026-02	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 97] AI recommendation targets registered SKANDA risk code: RSK-2026-10	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 98] Framework controls mapped for RSK-2026-10	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 99] Positive projected residual drop for RSK-2026-10	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 100] Auditor defense justification populated for RSK-2026-10	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 101] AI recommendation targets registered SKANDA risk code: RSK-2026-04	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 102] Framework controls mapped for RSK-2026-04	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 103] Positive projected residual drop for RSK-2026-04	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 104] Auditor defense justification populated for RSK-2026-04	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 01] All 7 normative clauses (4 to 10) are present	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 02] Clause sequence strictly follows ISO/IEC 42001:2023 (4 through 10)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 03] Clause 4 contains all normative subclauses 4.1, 4.2, 4.3, 4.4	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 04] Clause 5 contains all normative subclauses 5.1, 5.2, 5.3	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 05] Clause 6 contains 6.1.1, 6.1.2 (AI risk assessment), 6.1.3 (AI Statement of Applicability), 6.1.4 (AI-SIA), 6.2, 6.3	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 06] Clause 7 contains 7.1, 7.2, 7.3, 7.4, 7.5	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 07] Clause 8 contains 8.1 (Operational planning), 8.2 (AI risk assessment ops), 8.3 (Treatment ops), 8.4 (AI-SIA ops)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 08] Clause 9 contains 9.1 (Monitoring), 9.2 (Internal audit), 9.3 (Management review)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 09] Clause 10.1 is Continual improvement	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 10] Clause 10.2 is Nonconformity and corrective action	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 11] MASTER_ISO42001_CONTROLS contains exactly 38 controls	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 12] FULL_ISO42001_SOA_CONTROLS contains exactly 38 controls	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 13] Invented control A.10.5 eliminated (Annex A.10 has only A.10.2, A.10.3, A.10.4)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 14] Invented control A.10.6 eliminated	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 15] Invented control A.10.7 eliminated	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 16] Invented control A.10.8 eliminated	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 17] Genuine control A.4.4 (Tooling resources) is present in Domain A.4	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 18] Genuine control A.4.5 (Computing and communications resources) is present in Domain A.4	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 19] Genuine control A.4.6 (Human resources) is present in Domain A.4	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 20] Genuine control A.6.1.2 (AI system requirements) is present in Domain A.6	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 21] Genuine control A.6.2.8 (AI system recording) is present in Domain A.6	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 22] Genuine control A.7.6 (Data governance) is present in Domain A.7	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 23] Genuine control A.8.4 (Interested party reporting) is present in Domain A.8	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 24] Genuine control A.8.5 (Communication to interested parties) is present in Domain A.8	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 25] Domain A.2 (AI Policies) has exactly 3 controls (A.2.2, A.2.3, A.2.4)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 26] Domain A.3 (Internal Organization) has exactly 2 controls (A.3.2, A.3.3)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 27] Domain A.4 (Resources for AI Systems) has exactly 5 controls (A.4.2-A.4.6)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 28] Domain A.5 (Impact Assessment) has exactly 4 controls (A.5.2-A.5.5)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 29] Domain A.6 (AI System Lifecycle) has exactly 9 controls (A.6.1.2-A.6.2.8)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 30] Domain A.7 (Data for AI Systems) has exactly 5 controls (A.7.2-A.7.6)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 31] Domain A.8 (Information for Interested Parties) has exactly 4 controls (A.8.2-A.8.5)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 32] Domain A.9 (Use of AI Systems) has exactly 3 controls (A.9.2-A.9.4)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 33] Domain A.10 (Third-Party & Suppliers) has exactly 3 controls (A.10.2-A.10.4)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 34] Sum of all normative domain controls equals exactly 38	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 35] Annex B implementation guidance descriptor present	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 36] Annex C risk sources cover Technical, Societal, and Operational categories	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 37] Annex D sector profiles cover FinTech, Healthcare, and SaaS	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 38] Cross-framework mappings to ISO 27001 populated with authentic control codes	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 39] ISO 42001 to ISO 27001:2022 crosswalk verified	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 40] Enterprise AI System Inventory contains registered systems	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 41] High-Risk AI systems correctly categorized according to EU AI Act / ISO 42001	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 42] Scoping filter AI_DEPLOYER correctly retrieves deployer models	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 43] Scoping filter REGULATED_FINTECH correctly filters financial risk models	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 44] AI-SIA Impact Assessments repository populated	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 45] Credit Underwriting Scorer possesses formal AI-SIA	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 46] Credit Underwriting Scorer derived risk tier is HIGH_RISK	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 47] Applied mitigations reduce inherent impact to residual	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 48] AI-SIA has formal approval sign-off	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 49] Third-party AI Supplier registry populated with foundation model providers	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 50] Critical foundation model vendors possess contractual Zero Data Retention	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 51] Model telemetry stream active across deployed systems	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 52] All production models maintain >= 99.0% SLA uptime	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 53] Adversarial red-teaming vectors registered and tested	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 54] Red-team runs are labelled simulated / not executed and claim no protection	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 55] Every seeded red-team run carries simulated: true	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 56] Clause 9.2 internal audit checklist covers mandatory requirements	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 57] Clause 9.3 Management Review minutes formally signed by CISO and leadership	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 58] Key decisions formally ratified in Management Review	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 59] Clause 10.2 Nonconformity & CAPA register active	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 60] Closed CAPA requires independent auditor effectiveness sign-off	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 61] AIMS overall readiness score >= 90.0% (Surpassing certification threshold)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 62] Executive summary reports exact 38 Annex A controls	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 63] SoA implementation readiness >= 90%	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 64] Unauthenticated request to /overview returns HTTP 401	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 65] Anonymous caller attempting tenant spoofing via headers/query params is blocked with 401	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 66] READ_ONLY user without ai_system.manage is blocked with HTTP 403 on POST /ai-systems	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 67] GRC Analyst without ai_soa.manage is blocked with HTTP 403 on POST /soa/update	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 68] Assessor attempting self-approval on AI-SIA is rejected with HTTP 422 (Separation of Duties)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 69] Excluding Annex A control without mandatory justification returns HTTP 400 (Clause 6.1.3)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 70] Excluding Annex A control with valid justification succeeds with HTTP 200	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 71] SoA exclusion successfully persisted in tenant store	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 72] New tenant starts with 0 registered systems under Zero Fake Data Protocol	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 73] New tenant starts with 0% unassessed baseline score (no fake scores)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 74] Tenant data completely isolated: fresh tenant does not leak demonstration records	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 75] No red-team run is counted as blocked (simulated results excluded)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 76] No prompt injections are reported as blocked from sample telemetry	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 77] Overview declares that no telemetry source is connected	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 78] Readiness score is the computed control progress for every tenant (no 92.4 override)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 79] POST /redteam returns a simulated, not-executed result	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 80] clausesSummary.totalClauses equals the normative clause set from iso42001MasterData	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 81] GET /overview for tenant_skanda no longer reports a hard-coded 7 of 7 compliant clauses	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 82] clausesSummary equals the count computed from stored clause records (none stored → 0 assessed, 0 compliant)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 83] certificationStage is NOT_ASSESSED because no stored certification-stage source exists	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 84] Clause summary is computed identically for every tenant (no tenant-specific branch)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 85] SoA version/ratification are null for every tenant (no ratification record is stored)	PASS
+tests/ztna-policy-engine.test.ts	ZTNA-001: no published policy ⇒ DENY (deny by default)	PASS
+tests/ztna-policy-engine.test.ts	ZTNA-001: published policy whose rule does not match ⇒ DENY	PASS
+tests/ztna-policy-engine.test.ts	Healthy user + compliant bound device + matching rule ⇒ ALLOW with obligations and trace	PASS
+tests/ztna-policy-engine.test.ts	ZTNA-002: suspended account with HIGH risk stays DENY (no downgrade to STEP_UP)	PASS
+tests/ztna-policy-engine.test.ts	ZTNA-002: unknown identity + stale device stays DENY (no downgrade to REMEDIATION)	PASS
+tests/ztna-policy-engine.test.ts	Stale device telemetry ⇒ REQUIRE_DEVICE_REMEDIATION for a known user	PASS
+tests/ztna-policy-engine.test.ts	Missing device for non-public app ⇒ DENY; device bound to another user ⇒ DENY	PASS
+tests/ztna-policy-engine.test.ts	HIGH identity risk with otherwise-permitted request ⇒ STEP_UP_AUTHENTICATION	PASS
+tests/ztna-policy-engine.test.ts	DENY rule overrides ALLOW rule (deny-overrides); DENY rule semantics = deny unless conditions met	PASS
+tests/ztna-policy-engine.test.ts	Old evaluateRule bug: disallowedCountries on an ALLOW rule no longer matches the disallowed country	PASS
+tests/ztna-policy-engine.test.ts	Condition predicates fail closed on unknown values (risk, patch age, IP)	PASS
+tests/ztna-policy-engine.test.ts	mostRestrictive is monotonic	PASS
+tests/ztna-policy-engine.test.ts	Simulation uses the same path, is labelled, and is NOT written to the decision ledger	PASS
+tests/ztna-policy-engine.test.ts	ZTNA-008: authored rules are persisted exactly and hashed; publish creates an immutable version	PASS
+tests/ztna-policy-engine.test.ts	ZTNA-008: legacy policy rows (no persisted rules) are surfaced but never evaluated or publishable	PASS
+tests/ztna-policy-engine.test.ts	Separation of duties: policy author cannot publish own policy; empty or invalid rules rejected	PASS
+tests/ztna-policy-engine.test.ts	ZTNA-016: TERMINATED identity reads back as TERMINATED and is denied	PASS
+tests/ztna-policy-engine.test.ts	Cross-tenant: tenant B cannot evaluate against tenant A objects	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-005: unsigned event is rejected	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-005: missing timestamp or idempotency key is rejected	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-005: no fallback secret — missing ZTNA_WEBHOOK_SECRET disables ingestion (503)	PASS
+tests/ztna-cae-pipeline.test.ts	Expired timestamp (>300s) is rejected even with a valid signature for that timestamp	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-015: replay with a refreshed timestamp fails (timestamp is covered by the HMAC)	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-015: replay with a new idempotency key but the old signature fails	PASS
+tests/ztna-cae-pipeline.test.ts	Exact replay is de-duplicated durably (survives cache clear); dedup is tenant-scoped	PASS
+tests/ztna-cae-pipeline.test.ts	Unsupported event type is rejected	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-004: subject-less event never fans out to all tenant sessions	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-004: caeEnabled=false ⇒ event recorded, no enforcement	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-003/004: with the real (unimplemented) adapter, CAE leaves sessions ACTIVE with ENFORCEMENT_UNSUPPORTED	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-003: every shipped adapter is NOT_IMPLEMENTED with all capabilities off and never confirms	PASS
+tests/ztna-cae-pipeline.test.ts	Item 4: provider confirms synchronously ⇒ CONFIRMED and session TERMINATED	PASS
+tests/ztna-cae-pipeline.test.ts	Item 4: provider timeout ⇒ ENFORCEMENT_FAILED and session stays ACTIVE (never "revoked")	PASS
+tests/ztna-cae-pipeline.test.ts	Item 4: provider error ⇒ FAILED; no connection configured ⇒ UNSUPPORTED; state unchanged	PASS
+tests/ztna-cae-pipeline.test.ts	Item 4: accepted-then-confirmed via follow-up read ⇒ CONFIRMED (FOLLOW_UP_READ)	PASS
+tests/ztna-cae-pipeline.test.ts	Item 4: accepted-never-confirmed stays REQUESTED, then reconciliation times out to FAILED + HIGH drift finding	PASS
+tests/ztna-cae-pipeline.test.ts	Item 4: reconciliation flags sessions terminated in SKANDA but still active at the provider (CRITICAL)	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-007: emergency disconnect reports per-session outcome; never a blanket CONFIRMED	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-007: identity lifecycle suspends in SKANDA but sessions are not claimed revoked without confirmation	PASS
+tests/ztna-cae-pipeline.test.ts	Terminating an already-terminated session is rejected (409)	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-009: JIT state machine — security approval before sponsor is rejected	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-009: applicant cannot sponsor; sponsor cannot give security approval; happy path sets expiry from approval	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-009: designated sponsor only; duration ceiling 8h; unknown application rejected	PASS
+tests/ztna-cae-pipeline.test.ts	JIT expiry revokes only the applicant sessions on the granted app via verified enforcement	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-014: flags default OFF, reject unknown keys / wrong types, persist across cache reset	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-010: a fresh tenant has no seeded data; KPIs are zero / null (no data)	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-010: device posture requires every attribute (no healthy defaults); provenance is labelled	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-010: GRC evidence contains no compliance percentage and labels mappings as unverified examples	PASS
+tests/ztna-cae-pipeline.test.ts	Item 5: SLO metrics are computed from recorded timestamps; NO_DATA when there are no samples	PASS
+tests/ztna-security-verification.test.ts	setup: start server and create tenant A fixtures (no seeded data)	PASS
+tests/ztna-security-verification.test.ts	Route inventory matches the permission matrix (no unreviewed routes)	PASS
+tests/ztna-security-verification.test.ts	401 without a bearer token on every route	PASS
+tests/ztna-security-verification.test.ts	401 with a forged / wrong-secret token on every route	PASS
+tests/ztna-security-verification.test.ts	403 PERMISSION_DENIED on every route for a token holding every OTHER ztna permission	PASS
+tests/ztna-security-verification.test.ts	403 ZTNA_FEATURE_DISABLED on every route except /flags when the module is disabled (default)	PASS
+tests/ztna-security-verification.test.ts	Step-up MFA: every high-impact route rejects missing amr, stale auth_time; accepts fresh strong auth	PASS
+tests/ztna-security-verification.test.ts	Cross-tenant: every :id route with tenant A IDs under a tenant B admin token returns 404 and changes nothing	PASS
+tests/ztna-security-verification.test.ts	Cross-tenant: tenant B list endpoints never return tenant A records	PASS
+tests/ztna-security-verification.test.ts	Cross-tenant/ZTNA-006: tenantId in request body is ignored by /evaluate and /simulate	PASS
+tests/ztna-security-verification.test.ts	ZTNA-012: token without email/sub cannot perform actor-attributed writes (401)	PASS
+tests/ztna-security-verification.test.ts	ZTNA-009 over HTTP: applicant identity comes from the token; self-approval is blocked	PASS
+tests/ztna-security-verification.test.ts	Policy publish over HTTP: author cannot self-publish (403); another admin can (200)	PASS
+tests/ztna-security-verification.test.ts	Webhook over HTTP: bad signature 401, stale timestamp 401, missing key 400, replay deduplicated, valid 202	PASS
+tests/ztna-security-verification.test.ts	Errors never leak internals (no SQL / stack in responses)	PASS
+tests/ztna-security-verification.test.ts	teardown	PASS
+tests/ztna-storage-policy.test.ts	Driver is detected and classified (better-sqlite3 = STABLE, node:sqlite = EXPERIMENTAL)	PASS
+tests/ztna-storage-policy.test.ts	Non-production: writes accepted with either driver	PASS
+tests/ztna-storage-policy.test.ts	Production + experimental driver without operator acceptance ⇒ ZTNA writes fail closed (503)	PASS
+tests/ztna-storage-policy.test.ts	Production + experimental driver WITH explicit operator acceptance ⇒ writes accepted	PASS
+tests/ztna-storage-policy.test.ts	Production without a durable audit ledger ⇒ ZTNA writes fail closed	PASS
+tests/platform-audit-ledger.test.ts	Records are persisted to disk (readable from an independent connection) and flagged persisted	PASS
+tests/platform-audit-ledger.test.ts	Ledger is append-only: UPDATE and DELETE are rejected by the database	PASS
+tests/platform-audit-ledger.test.ts	Hash chain verifies across all stored records	PASS
+tests/platform-audit-ledger.test.ts	Tampering with a stored payload (bypassing triggers) is detected by chain verification	PASS
+tests/platform-audit-ledger.test.ts	getAuditLogs reads from the durable ledger, tenant-scoped, newest first	PASS
+VITEST	tests/unit/securityQuickFixes.test.ts > request identity (findings F-03, F-05, F-07) > uses the verified token tenant and ignores client-supplied values	PASS
+VITEST	tests/unit/securityQuickFixes.test.ts > request identity (findings F-03, F-05, F-07) > without sign-in, only accepts safe identifiers (no path traversal)	PASS
+VITEST	tests/unit/securityQuickFixes.test.ts > evidence vault path guard (finding F-03) > refuses a tenant id that would write outside the vault	PASS
+VITEST	tests/ui/navConfig.test.ts > single navigation config > has exactly ten destinations with Administration placed at the bottom	PASS
+VITEST	tests/ui/navConfig.test.ts > single navigation config > every sidebar link opens a screen that exists in App.tsx	PASS
+VITEST	tests/ui/navConfig.test.ts > single navigation config > every legacy route key in App.tsx resolves to a new location (nothing orphaned)	PASS
+VITEST	tests/ui/navConfig.test.ts > single navigation config > builds real URLs and still reads old ?module= links	PASS
+VITEST	tests/ui/navConfig.test.ts > single navigation config > gives plain-language breadcrumbs	PASS
+VITEST	tests/ui/ProductTour.test.tsx > ProductTour > shows step 1 of N as an accessible dialog and moves forward and back	PASS
+VITEST	tests/ui/ProductTour.test.tsx > ProductTour > closes on Escape without marking it finished, and Finish on the last step reports completion	PASS
+VITEST	tests/ui/ProductTour.test.tsx > ProductTour > falls back to a centred card when the target is not on screen	PASS
+VITEST	tests/ui/ProductTour.test.tsx > ProductTour > remembers completion	PASS
+VITEST	tests/ui/LandingAndLayout.test.tsx > LandingPage > has one H1 and the two entry actions	PASS
+VITEST	tests/ui/LandingAndLayout.test.tsx > LandingPage > shows no invented statistics	PASS
+VITEST	tests/ui/LandingAndLayout.test.tsx > PageLayout > renders title, breadcrumbs and content when ready	PASS
+VITEST	tests/ui/tokens.test.ts > one token source > CSS brand scale matches designTokens.ts	PASS
+VITEST	tests/ui/tokens.test.ts > one token source > CSS type scale matches designTokens.ts and never goes below 12px	PASS
+VITEST	tests/ui/tokens.test.ts > one token source > no component uses an arbitrary font size below 12px	PASS
+VITEST	tests/ui/LandingAndLayout.test.tsx > PageLayout > renders the { kind: 'loading' } state instead of content	PASS
+VITEST	tests/ui/LandingAndLayout.test.tsx > PageLayout > renders the { kind: 'empty', title: 'No risks yet' } state instead of content	PASS
+VITEST	tests/ui/LandingAndLayout.test.tsx > PageLayout > renders the { kind: 'error' } state instead of content	PASS
+VITEST	tests/ui/LandingAndLayout.test.tsx > PageLayout > renders the { kind: 'no-permission' } state instead of content	PASS
+VITEST	tests/ui/LandingAndLayout.test.tsx > PageLayout > error state offers a retry	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 01] Anonymous POST /api/v1/ai/transcribe -> 401	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 02] Anonymous POST /api/v1/ai/multi-turn-chat -> 401	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 03] Anonymous GET /api/ai/policy-templates -> 401	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 04] Anonymous POST /api/ai/generate-policy -> 401	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 05] Anonymous POST /api/v1/meetings/generate-scope -> 401	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 06] Body tenant that contradicts the token tenant is refused with 403 and an audit entry	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 07] Header tenant spoofing is refused by authenticateTenant (403)	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 08] Identical prompt produces different cache keys per tenant	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 09] Tenant A starts with an empty cache (miss)	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 10] Tenant A gets its own cached response back	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 11] Tenant B misses the cache for the identical prompt	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 12] The provider was called once for tenant B (no reuse of tenant A content)	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 13] Each tenant still reads only its own cached response	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 14] Tenant A never receives tenant B content	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 15] A human-readable legacy key is not a tenant-scoped key	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 16] A write under a tenant-less key is refused and reads as a miss	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 17] No tenant id => no cache key (cache bypassed)	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 18] A signed-in READ_ONLY user can still load AI policy templates	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 19] Every canonical role carries ai_assistant.use (no role lost access)	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 20] requireAiAssistantPermission fails closed (401) without a verified tenant context	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 01] No tenant id => throws and the transaction runner is never invoked	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 02] An empty tenant id is rejected before any query	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 03] Unsafe tenant id rejected: "tenant a"	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 04] Unsafe tenant id rejected: "tenant_a; DROP TABLE guard_rows"	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 05] Unsafe tenant id rejected: "../../etc/passwd"	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 06] Unsafe tenant id rejected: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 07] SET LOCAL is issued inside the transaction	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 08] The tenant is passed as a bind parameter, not interpolated into the SQL	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 09] The tenant id does not appear anywhere in the SQL text	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 10] BEGIN happens first, then set_config, then the caller statements	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 11] COMMIT closes the scope	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 12] Tenant A reads exactly its own two rows	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 13] Tenant B reads only its own row; A is invisible	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 14] No session tenant => the policy yields zero rows (fail closed)	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 15] Writing a row for another tenant is refused by the policy (WITH CHECK)	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 16] The refused write rolls back	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 17] Nothing was persisted by the cross-tenant insert	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 18] dbConnector.withTenantTransaction throws TenantGuardError without a tenant	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 19] It fails on the tenant check, not on database configuration (the pool is never reached)	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 20] The facade rejects an undefined tenant identically	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 21] A SQLite read cannot be built without a tenant	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 22] The predicate is appended and parameterised	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 23] The tenant is the first bound parameter	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 24] An existing WHERE becomes AND tenant_id = ?, with the tenant still first	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 25] A statement that already narrows tenant_id is refused rather than double-filtered	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 26] A row owned by the current tenant is accepted	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 27] A row owned by another tenant is refused	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 28] A tenant-owned row with no tenant_id is refused	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 01] Anonymous GET /api/telemetry/stream -> 401	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 02] The refusal is a JSON error, not an open stream	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 03] Anonymous GET /api/v1/compliance-news-ticker/stream -> 401 (O-18 closed)	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 04] The hub refuses to register a connection with no tenant (fails closed)	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 05] Signed-in tenant A opens the stream	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 06] The response is an event stream	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 07] Tenant A receives its connected frame	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 08] The connected frame names the connection tenant from the token	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 09] The registry shows exactly one connection, for tenant A	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 10] An event for tenant B is delivered to 0 sockets while only tenant A is connected	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 11] Tenant A never receives tenant B event content	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 12] An event for tenant A is delivered to exactly its one socket	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 13] Tenant A receives its own event over the live socket	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 14] An event with no tenant is delivered to nobody	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 15] The drop is counted	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 16] The orphan event never reaches tenant A either	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 17] The drop is logged as a count only — no event content	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 18] Both connected tenants receive a heartbeat (2 sockets)	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 19] Tenant B receives its own heartbeat frame	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 20] Tenant A receives its heartbeat on the live socket	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 21] The heartbeat carries a per-tenant subscriber count	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 22] Tenant A heartbeat frames carry no tenant B information	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 23] Removing a connection clears its tenant count	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 24] server.ts mounts /api/telemetry/stream with authenticateTenant	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 25] server.ts binds the stream buffer to the token tenant	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 26] The global cross-tenant SSE broadcast no longer exists in server.ts	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 27] Telemetry events are published by the event record tenant	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 28] The compliance-news stream requires a verified tenant (O-18 closed)	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 29] src/components/modules/LiveTelemetryStreamModule.tsx streams with fetch + Authorization header (no EventSource)	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 30] src/services/telemetry/enterpriseRealTimeService.ts streams with fetch + Authorization header (no EventSource)	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 31] src/components/dashboard/ComplianceNewsTicker.tsx streams with fetch + Authorization header (no EventSource)	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 01] Tenant A gets the provider text back	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 02] The provider is called once for tenant A	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 03] A repeat call for tenant A is served from the tenant-scoped cache (no second provider call)	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 04] The identical prompt for tenant B misses the cache and calls the provider again	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 05] Tenant A never receives tenant B content for the same prompt	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 06] A and B produce different tenant-scoped cache keys	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 07] No tenant => no cache key at all (the cache cannot be used without a tenant)	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 08] A missing tenant throws before the provider is called	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 09] An undefined tenant is refused identically	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 10] Identity value never reaches the prompt: tenantId	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 11] Identity value never reaches the prompt: Spoofed Tenant B	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 12] Identity value never reaches the prompt: ORG-B-999	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 13] Identity value never reaches the prompt: Spoofed Org Name	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 14] Identity value never reaches the prompt: SUPER_ADMINISTRATOR	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 15] Identity value never reaches the prompt: user-from-body	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 16] Identity value never reaches the prompt: attacker@tenant-b.test	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 17] Identity value never reaches the prompt: admin.all	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 18] The descriptive organization name is kept	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 19] The descriptive industry is kept	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 20] The descriptive readiness score is kept	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 21] The remaining text is labelled as user-supplied context	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 22] The role system instruction is preserved unchanged	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 23] No client context => the system instruction is unchanged	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 24] A role sent only as context is dropped	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 25] A null context is handled without throwing	PASS

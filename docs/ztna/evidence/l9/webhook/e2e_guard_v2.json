@@ -1,0 +1,263 @@
+{
+ "cases": [
+  {
+   "id": "W01",
+   "desc": "valid signature, canonical bytes",
+   "expected": [
+    202
+   ],
+   "status": 202,
+   "duplicate": false,
+   "internalLeak": false,
+   "ms": 77,
+   "pass": true
+  },
+  {
+   "id": "W02",
+   "desc": "exact replay of W01",
+   "expected": [
+    409,
+    200
+   ],
+   "status": 200,
+   "duplicate": true,
+   "internalLeak": false,
+   "ms": 4,
+   "pass": true
+  },
+  {
+   "id": "W03",
+   "desc": "valid signature over exact NON-canonical bytes (pretty-printed)",
+   "expected": [
+    202
+   ],
+   "status": 202,
+   "duplicate": false,
+   "internalLeak": false,
+   "ms": 4,
+   "pass": true
+  },
+  {
+   "id": "W04",
+   "desc": "valid signature over exact bytes using \\u00e9 escape",
+   "expected": [
+    202
+   ],
+   "status": 202,
+   "duplicate": false,
+   "internalLeak": false,
+   "ms": 4,
+   "pass": true
+  },
+  {
+   "id": "W05",
+   "desc": "valid signature over exact bytes, raw UTF-8 e-acute",
+   "expected": [
+    202
+   ],
+   "status": 202,
+   "duplicate": false,
+   "internalLeak": false,
+   "ms": 4,
+   "pass": true
+  },
+  {
+   "id": "W06",
+   "desc": "valid signature over exact bytes with number 1.0",
+   "expected": [
+    202
+   ],
+   "status": 202,
+   "duplicate": false,
+   "internalLeak": false,
+   "ms": 4,
+   "pass": true
+  },
+  {
+   "id": "W07",
+   "desc": "invalid signature",
+   "expected": [
+    401
+   ],
+   "status": 401,
+   "code": "WEBHOOK_SIGNATURE_INVALID",
+   "duplicate": false,
+   "internalLeak": false,
+   "ms": 3,
+   "pass": true
+  },
+  {
+   "id": "W08",
+   "desc": "altered payload after signing",
+   "expected": [
+    401
+   ],
+   "status": 401,
+   "code": "WEBHOOK_SIGNATURE_INVALID",
+   "duplicate": false,
+   "internalLeak": false,
+   "ms": 2,
+   "pass": true
+  },
+  {
+   "id": "W09",
+   "desc": "altered idempotency header after signing",
+   "expected": [
+    401
+   ],
+   "status": 401,
+   "code": "WEBHOOK_SIGNATURE_INVALID",
+   "duplicate": false,
+   "internalLeak": false,
+   "ms": 2,
+   "pass": true
+  },
+  {
+   "id": "W10",
+   "desc": "expired timestamp (now - 1000 s)",
+   "expected": [
+    401
+   ],
+   "status": 401,
+   "code": "WEBHOOK_TIMESTAMP_INVALID",
+   "duplicate": false,
+   "internalLeak": false,
+   "ms": 2,
+   "pass": true
+  },
+  {
+   "id": "W11",
+   "desc": "signature made with a different secret",
+   "expected": [
+    401
+   ],
+   "status": 401,
+   "code": "WEBHOOK_SIGNATURE_INVALID",
+   "duplicate": false,
+   "internalLeak": false,
+   "ms": 2,
+   "pass": true
+  },
+  {
+   "id": "W12",
+   "desc": "malformed JSON",
+   "expected": [
+    400,
+    401
+   ],
+   "status": 400,
+   "code": "VALIDATION_ERROR",
+   "duplicate": false,
+   "internalLeak": false,
+   "ms": 1,
+   "pass": true
+  },
+  {
+   "id": "W13",
+   "desc": "empty body",
+   "expected": [
+    400,
+    401
+   ],
+   "status": 400,
+   "code": "VALIDATION_ERROR",
+   "duplicate": false,
+   "internalLeak": false,
+   "ms": 2,
+   "pass": true
+  },
+  {
+   "id": "W14",
+   "desc": "missing signature header",
+   "expected": [
+    401
+   ],
+   "status": 401,
+   "code": "WEBHOOK_SIGNATURE_INVALID",
+   "duplicate": false,
+   "internalLeak": false,
+   "ms": 2,
+   "pass": true
+  },
+  {
+   "id": "W15",
+   "desc": "5 MB body with invalid signature",
+   "expected": [
+    401,
+    413
+   ],
+   "status": 413,
+   "duplicate": false,
+   "internalLeak": true,
+   "ms": 117,
+   "pass": true
+  },
+  {
+   "id": "W16",
+   "desc": "valid signature, caller holds only ztna.viewer",
+   "expected": [
+    403
+   ],
+   "status": 403,
+   "code": "PERMISSION_DENIED",
+   "duplicate": false,
+   "internalLeak": false,
+   "ms": 2,
+   "pass": true
+  },
+  {
+   "id": "W17",
+   "desc": "valid signature, no bearer token",
+   "expected": [
+    401
+   ],
+   "status": 401,
+   "code": "AUTH_TOKEN_MISSING",
+   "duplicate": false,
+   "internalLeak": false,
+   "ms": 1,
+   "pass": true
+  },
+  {
+   "id": "W18",
+   "desc": "concurrent duplicate delivery x6",
+   "expected": [
+    "exactly one 202, rest deduplicated"
+   ],
+   "status": "202,200,200,200,200,200",
+   "pass": true
+  },
+  {
+   "id": "W19",
+   "desc": "text/plain body, valid signature",
+   "expected": [
+    415
+   ],
+   "status": 415,
+   "code": "UNSUPPORTED_MEDIA_TYPE",
+   "duplicate": false,
+   "internalLeak": false,
+   "ms": 2,
+   "pass": true
+  },
+  {
+   "id": "W20",
+   "desc": "unknown x-ztna-key-id",
+   "expected": [
+    401
+   ],
+   "status": 401,
+   "code": "AUTHENTICATION_FAILED",
+   "duplicate": false,
+   "internalLeak": false,
+   "ms": 2,
+   "pass": true
+  }
+ ],
+ "leak": {
+  "webhookSecretInServerLog": false,
+  "jwtSecretInServerLog": false,
+  "anySignatureInServerLog": false,
+  "syntheticUserIdInServerLog": false
+ }
+}

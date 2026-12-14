@@ -62,7 +62,7 @@ export const Clause42StakeholderObligations: React.FC = () => {
     },
     {
       id: 'OBL-003',
-      stakeholder: 'Tier-1 Enterprise Enterprise Clients',
+      stakeholder: 'Tier-1 Enterprise Clients',
       category: 'Contractual',
       jurisdictionOrScope: 'Global B2B SaaS Customers',
       needsAndExpectations: 'Independent third-party SOC 2 Type II and ISO 27001 certification, 99.9% uptime SLA, and vendor risk assessments.',

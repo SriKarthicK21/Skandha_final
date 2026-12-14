@@ -1,0 +1,22 @@
+{
+  "title": "Compliance Management & Frameworks",
+  "subtitle": "Continuously map, enforce, and substantiate compliance with ISO, MAS TRM, DPDP, and NIST baselines.",
+  "soa": {
+    "title": "Statement of Applicability (SoA)",
+    "controlId": "Control ID",
+    "controlName": "Control Name",
+    "status": "Applicability Status",
+    "justification": "Legal & Technical Justification",
+    "evidenceLinked": "Linked Evidence Artifacts",
+    "lockBaseline": "Lock SoA Cryptographic Baseline"
+  },
+  "frameworks": {
+    "iso27001": "ISO/IEC 27001:2022 (ISMS)",
+    "iso42001": "ISO/IEC 42001:2023 (AIMS)",
+    "iso27701": "ISO/IEC 27701:2019 (PIMS)",
+    "masTrm": "MAS Technology Risk Management (2021)",
+    "dpdp": "Digital Personal Data Protection Act, 2023",
+    "activeFrameworks": "Active Subscribed Frameworks",
+    "complianceRate": "Maturity & Implementation Rate"
+  }
+}

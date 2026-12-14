@@ -1,0 +1,16 @@
+{
+  "title": "Third-Party Risk Management (TPRM)",
+  "vendorName": "Vendor / Supplier Name",
+  "tier": "Criticality Tier",
+  "soc2Status": "SOC 2 / ISO 27001 Certification Status",
+  "table": {
+    "vendorId": "Vendor ID",
+    "name": "Organization / Provider",
+    "services": "Services Provided",
+    "tier": "Risk Tier (Tier 1 - Critical to Tier 4 - Low)",
+    "soc2": "SOC 2 Type II",
+    "iso27001": "ISO 27001 Certified",
+    "nextReviewDate": "Next Security Audit Due",
+    "dpaSigned": "Data Protection Agreement Signed"
+  }
+}

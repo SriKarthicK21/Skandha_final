@@ -42,8 +42,8 @@ export const ScopePageHeader: React.FC<ScopePageHeaderProps> = ({
   return (
     <header className="relative p-6 rounded-2xl bg-skanda-secondary border border-skanda shadow-lg space-y-6">
       {/* Top Banner Row */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="space-y-2">
+      <div className="flex flex-col gap-4">
+        <div className="space-y-2 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-md text-[12px] font-semibold uppercase tracking-wider bg-sky-500/10 text-sky-400 border border-sky-500/25">
               <ShieldCheck className="w-3.5 h-3.5" />
@@ -72,7 +72,7 @@ export const ScopePageHeader: React.FC<ScopePageHeaderProps> = ({
         </div>
 
         {/* Action Toolbar */}
-        <div className="flex flex-wrap items-center gap-2.5 shrink-0 pt-2 lg:pt-0">
+        <div className="flex flex-wrap items-center gap-2.5 pt-1">
           <button
             onClick={onEditScope}
             className="px-3.5 py-2 rounded-xl text-[14px] font-medium bg-skanda-card hover:bg-skanda-elevated text-slate-200 hover:text-white border border-skanda hover:border-slate-600 transition flex items-center space-x-2"

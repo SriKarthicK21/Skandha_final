@@ -1,0 +1,5 @@
+  PASS  setup: one decision with its explanation still pending
+  FAIL  Explanation: a one-argument audit double that ignores the hook never yields BUILT without a row
+  PASS  Explanation: with the real audit service the same decision then builds once (retryable, not poisoned)
+  FAIL  Replay: a one-argument audit double never yields a "new" replay without its row
+RESULT_JSON {"suite":"ztna-decision-audit-double","total":4,"passed":2,"failed":2}

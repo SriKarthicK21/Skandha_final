@@ -411,7 +411,24 @@ export const ROLE_DEFINITIONS: Record<UserRole, RoleDefinition> = {
       'integrations',
       'mas_policy_generator'
     ]
-  }
+  },
+
+  // Canonical role aliases mapping 1:1 to base RBAC personas
+  get SUPER_ADMINISTRATOR(): RoleDefinition {
+    return { ...this.SUPER_ADMIN, role: 'SUPER_ADMINISTRATOR' };
+  },
+  get CISO(): RoleDefinition {
+    return { ...this.COMPANY_ADMIN, role: 'CISO', title: 'Chief Information Security Officer (CISO)' };
+  },
+  get EXTERNAL_AUDITOR(): RoleDefinition {
+    return { ...this.PLATFORM_AUDITOR, role: 'EXTERNAL_AUDITOR', title: 'External Certification Auditor' };
+  },
+  get GRC_ADMINISTRATOR(): RoleDefinition {
+    return { ...this.COMPANY_ADMIN, role: 'GRC_ADMINISTRATOR', title: 'GRC Administrator' };
+  },
+  get GRC_ANALYST(): RoleDefinition {
+    return { ...this.DEPARTMENT_CONTRIBUTOR, role: 'GRC_ANALYST', title: 'GRC & Security Analyst' };
+  },
 };
 
 export const MODULE_CANONICAL_MAP: Record<string, string> = {

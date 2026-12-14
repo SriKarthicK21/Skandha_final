@@ -49,10 +49,16 @@ function badRequest(res: Response, message: string, code = 'INVALID_REQUEST') {
 
 /**
  * Development-only helper so the workspace can authenticate against a local
- * server without an external identity provider. It is disabled in production.
+ * server without an external identity provider.
+ * Hardened to fail-closed: disabled in production AND disabled unless an explicit
+ * operator opt-in flag SKANDA_DEV_AUTH_BYPASS=1 is present.
  */
 liveMonitoringRouter.post('/dev/session-token', (req: Request, res: Response) => {
-  if ((process.env.NODE_ENV || '').toLowerCase() === 'production') {
+  const isProduction = (process.env.NODE_ENV || '').toLowerCase() === 'production';
+  const devOptIn = process.env.SKANDA_DEV_AUTH_BYPASS === '1';
+
+  // Hardened fail-closed: disabled in production AND disabled unless explicit operator opt-in SKANDA_DEV_AUTH_BYPASS=1
+  if (isProduction || !devOptIn) {
     res.status(404).json({ success: false, error: 'Not found', code: 'NOT_FOUND' });
     return;
   }
@@ -60,6 +66,17 @@ liveMonitoringRouter.post('/dev/session-token', (req: Request, res: Response) =>
   const { email, role, tenantId } = req.body || {};
   if (!email || !role || !tenantId) {
     badRequest(res, 'email, role and tenantId are required to mint a development session token.');
+    return;
+  }
+
+  // Prevent privilege escalation to platform/super admin via dev bootstrap
+  const normalizedRole = String(role).toUpperCase();
+  if (normalizedRole === 'PLATFORM_ADMIN' || normalizedRole === 'SUPER_ADMIN' || normalizedRole === 'SUPER_ADMINISTRATOR') {
+    res.status(403).json({
+      success: false,
+      error: 'Forbidden: Cannot mint platform-administrator credentials via development bootstrap.',
+      code: 'DEV_BOOTSTRAP_PRIVILEGE_RESTRICTED'
+    });
     return;
   }
 
@@ -610,3 +627,16 @@ liveMonitoringRouter.get(
     res.json({ success: true, data: { ...health, permissions: connector.getPermissions(), capabilities: connector.getCapabilities() } });
   })
 );
+
+// ---------------------------------------------------------------------------
+// SAFE JSON ERROR BOUNDARY (Section 9.1: Safe errors without sensitive content)
+// ---------------------------------------------------------------------------
+liveMonitoringRouter.use((err: any, req: Request, res: Response, next: NextFunction) => {
+  const isNotFound = err?.message && /not found/i.test(err.message);
+  const status = isNotFound ? 404 : (err.status || err.statusCode || 500);
+  res.status(status).json({
+    success: false,
+    error: isNotFound ? 'NOT_FOUND' : (err.code || 'INTERNAL_SERVER_ERROR'),
+    message: err?.message || 'An error occurred during live monitoring processing.'
+  });
+});

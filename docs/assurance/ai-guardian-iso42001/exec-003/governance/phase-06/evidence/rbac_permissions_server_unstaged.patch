@@ -1,0 +1,12 @@
+diff --git a/server/rbac/permissions.ts b/server/rbac/permissions.ts
+index 0f9824f..f9e3cc2 100644
+--- a/server/rbac/permissions.ts
++++ b/server/rbac/permissions.ts
+@@ -615,6 +615,7 @@ export function mapLegacyRoleToCanonical(role: string): RbacRole {
+     case 'GRC_MANAGER':
+       return ROLES.CISO;
+     case 'INTERNAL_AUDITOR':
++    case 'AUDITOR':
+       return ROLES.INTERNAL_AUDITOR;
+     case 'PLATFORM_AUDITOR':
+     case 'EXTERNAL_AUDITOR':

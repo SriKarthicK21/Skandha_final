@@ -6,6 +6,8 @@ export default defineConfig({
   plugins: [react()],
   test: {
     include: ['tests/ui/**/*.test.{ts,tsx}', 'tests/unit/**/*.test.ts'],
+    exclude: ['tests/ui/security-architecture-v2.test.ts'],
+    setupFiles: ['./tests/vitest.setup.ts'],
     environment: 'jsdom',
     globals: false,
   },

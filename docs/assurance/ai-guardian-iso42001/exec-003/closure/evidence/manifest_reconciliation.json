@@ -1,0 +1,260 @@
+{
+  "checkedAtUtc": "2026-12-02T13:56:19.599Z",
+  "branchNow": "ai-guardian/gate-3b",
+  "headNow": "eaa2b34d3d93b146103a89ae620033d7f239e9f8",
+  "gitStatusBaselineEntries": 442,
+  "gitStatusNowEntries": 442,
+  "gitStatusAdded": [
+    "﻿1 A. N... 000000 100644 100644 0000000000000000000000000000000000000000 ea89c73643cee903ffc07285096977e11a0ddd2d .ws2-scan.mjs"
+  ],
+  "gitStatusRemoved": [
+    "1 A. N... 000000 100644 100644 0000000000000000000000000000000000000000 ea89c73643cee903ffc07285096977e11a0ddd2d .ws2-scan.mjs"
+  ],
+  "trackedCount": 1938,
+  "untrackedNonIgnoredCount": 2179,
+  "independentManifestCountExcludingExec003": 4088,
+  "baselineManifestCount": 10223,
+  "exitManifestCount": 10223,
+  "baselineSha256": "029b24eff15f6b7ed3240b2d1fa93239d752e252e50a1b2885c8e115146c965b",
+  "exitSha256": "029b24eff15f6b7ed3240b2d1fa93239d752e252e50a1b2885c8e115146c965b",
+  "baseVsExitDiffCount": 0,
+  "inIndepNotBaselineCount": 24,
+  "inIndepNotBaseline": [
+    ".wxt/tsconfig.json",
+    "ISMS-POL-01_Access_Control_Policy_ISO27001_Formatted.pdf",
+    "ISMS-POL-01______________ISO27001_Formatted.pdf",
+    "LICENSE.txt",
+    "README-DESKTOP.md",
+    "README.md",
+    "build-desktop.bat",
+    "build-desktop.ps1",
+    "bun.lock",
+    "catalogue_table.md",
+    "electron-builder.json",
+    "extension/.output/chrome-mv3/background.js",
+    "extension/.output/chrome-mv3/chunks/options-dGIj3nqP.js",
+    "extension/.output/chrome-mv3/content-scripts/content.js",
+    "extension/.output/chrome-mv3/manifest.json",
+    "extension/.output/chrome-mv3/options.html",
+    "extension/.wxt/tsconfig.json",
+    "extension/.wxt/types/globals.d.ts",
+    "extension/.wxt/types/i18n.d.ts",
+    "extension/.wxt/types/imports-module.d.ts",
+    "extension/.wxt/types/imports.d.ts",
+    "extension/.wxt/types/paths.d.ts",
+    "extension/.wxt/wxt.d.ts",
+    "metadata.json"
+  ],
+  "inBaseNotIndepTotalCount": 6159,
+  "inBaseNotIndepIgnoredCount": 6159,
+  "inBaseNotIndepNotIgnored": [],
+  "inBaseNotIndepIgnoredSample": [
+    ".env",
+    ".freebuff/.gitignore",
+    ".freebuff/project-id",
+    ".gate3a-devserver.log",
+    ".gate3b-devserver.log",
+    ".gate3b3-devserver.log",
+    "Claude outputs/02-implementation-report.md",
+    "Claude outputs/better-sqlite3-v11.10.0-node-v127-win32-x64.tar.gz",
+    "data/.dev-jwt-secret",
+    "data/auth_store.json",
+    "data/backups/skanda_pre_016.sqlite",
+    "data/billing_entitlements.json",
+    "data/continuous_compliance_db.json",
+    "data/grc_database.json",
+    "data/live_monitoring_store.json",
+    "data/policy_governance_store.json",
+    "data/questionnaire_intelligence_store.json",
+    "data/skanda.sqlite",
+    "data/skanda.sqlite-shm",
+    "data/skanda.sqlite-wal",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/extension_tests_adapters_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/extension_tests_characterization_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/extension_tests_cryptoIdentity_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/extension_tests_domSecurity_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/extension_tests_enrollmentClient_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/extension_tests_manifest_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/extension_tests_policyLifecycle_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/extension_tests_privacy_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/extension_tests_telemetryOutbox_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai_gemini-adapter_test_ts.log"
+  ],
+  "inBaseNotIndepHashChanged": [],
+  "hashMismatchesBaseVsIndepCount": 0,
+  "hashMismatchesBaseVsIndep": [],
+  "gitFilesModifiedDuringPhase0OutsideExec003": [],
+  "ignoredTopEntriesCount": 250,
+  "ignoredTopEntries": [
+    ".env",
+    ".freebuff/",
+    ".gate3a-devserver.log",
+    ".gate3b-devserver.log",
+    ".gate3b3-devserver.log",
+    "Claude outputs/",
+    "data/.dev-jwt-secret",
+    "data/auth_store.json",
+    "data/backups/",
+    "data/backups/skanda_pre_016.sqlite",
+    "data/billing_entitlements.json",
+    "data/continuous_compliance_db.json",
+    "data/evidence_vault/",
+    "data/grc_database.json",
+    "data/live_monitoring_store.json",
+    "data/policy_governance_store.json",
+    "data/questionnaire_intelligence_store.json",
+    "data/skanda.sqlite",
+    "data/skanda.sqlite-shm",
+    "data/skanda.sqlite-wal",
+    "dist/",
+    "docs/assurance/ai-guardian-iso42001/exec-003/runs/p0-baseline/rbac_test.log",
+    "docs/assurance/ai-guardian-iso42001/exec-003/runs/p0-baseline/tsc_ext.log",
+    "docs/assurance/ai-guardian-iso42001/exec-003/runs/p0-baseline/tsc_root.log",
+    "docs/assurance/ai-guardian-iso42001/exec-003/runs/p0-baseline/vitest.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/extension_tests_adapters_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/extension_tests_characterization_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/extension_tests_cryptoIdentity_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/extension_tests_domSecurity_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/extension_tests_enrollmentClient_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/extension_tests_manifest_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/extension_tests_policyLifecycle_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/extension_tests_privacy_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/extension_tests_telemetryOutbox_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_ai-context-and-docx-tenant_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_device-enrollment-integration_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_iso42001-title-consistency_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_isolation-ai-paths_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_no-ai-content-in-logs_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_no-fabricated-enforcement_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_persistence-tenant-isolation_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_telemetry-policy-integration_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_telemetry-privacy-redteam_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_tenant-db-guard_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_tenant-stream-isolation_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_ws1-telemetry-containment_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_ws1-webhook-security_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_ws2-tenant-isolation_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_ws3-activation-lock-multiprocess_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_ws3-cryptographic-architecture_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_ws4-payload-privacy_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_ws5-persistence-cache_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_ws6-database-rehearsal_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_ws7-activation-lock_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai_gemini-adapter_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai_import-boundary_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_auth-security-hardening_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ci_claims-scanner_test_ts.log",
+    "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_iso42001-compliance-revalidation_test_ts.log"
+  ],
+  "sweepModifiedDuringPhase0": [
+    {
+      "file": "node_modules/.vite/vitest/da39a3ee5e6b4b0d3255bfef95601890afd80709/results.json",
+      "bytes": 537,
+      "mtimeUtc": "2026-12-02T13:21:11.745Z",
+      "sha256": "1df1779309a2c1baa1a252b293105d28ab0261ee4eb044965092b8e4ba253ccc"
+    }
+  ],
+  "tsbuildinfoFiles": [],
+  "dbAndStoreFilesCount": 13,
+  "dbAndStoreFiles": [
+    {
+      "file": "data/.dev-jwt-secret",
+      "bytes": 96,
+      "mtimeUtc": "2026-10-30T06:52:28.154Z",
+      "sha256": "eb466829f31f1b982e673e68be920150dd665f5bd6617fb04e4844bf2c331687"
+    },
+    {
+      "file": "data/.gitkeep",
+      "bytes": 0,
+      "mtimeUtc": "2026-10-30T06:52:28.171Z",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "data/auth_store.json",
+      "bytes": 24110,
+      "mtimeUtc": "2026-12-02T11:09:11.573Z",
+      "sha256": "da619768642753a29b9df06c3823177a06b1127a5f4eb8386ed984c8036c7f63"
+    },
+    {
+      "file": "data/backups/skanda_pre_016.sqlite",
+      "bytes": 5566464,
+      "mtimeUtc": "2026-11-18T06:52:22.836Z",
+      "sha256": "a89de070f61703e4a890bfba4487fc3e0a70c7bf4c4788afd528d1c33bb53a16"
+    },
+    {
+      "file": "data/billing_entitlements.json",
+      "bytes": 822,
+      "mtimeUtc": "2026-10-30T07:32:27.525Z",
+      "sha256": "326ce578a954ee98f70b543dc115d89bb0ef7b7f7cb4ae4c4401d146a924df3d"
+    },
+    {
+      "file": "data/continuous_compliance_db.json",
+      "bytes": 315246,
+      "mtimeUtc": "2026-11-25T06:49:19.076Z",
+      "sha256": "cb50dc15cf80aaae89bf1c3089aad924741163c707bd176bc424f8521e735e28"
+    },
+    {
+      "file": "data/grc_database.json",
+      "bytes": 7198175,
+      "mtimeUtc": "2026-11-16T05:41:55.291Z",
+      "sha256": "781f1179f115e2410c2b1de3051532d59df470363b367b4f00a1e0ed6a0aab15"
+    },
+    {
+      "file": "data/live_monitoring_store.json",
+      "bytes": 6103,
+      "mtimeUtc": "2026-11-30T06:30:51.917Z",
+      "sha256": "907ee8e9242320ade9c589f6b27ee42578b5c922229f389723100e3b21bf4d9d"
+    },
+    {
+      "file": "data/policy_governance_store.json",
+      "bytes": 1720180,
+      "mtimeUtc": "2026-11-30T06:30:50.192Z",
+      "sha256": "9f20d490f7217e69e4ab2b965c4f5c8a4b22c1b0abe024c52a68879c3e50644e"
+    },
+    {
+      "file": "data/questionnaire_intelligence_store.json",
+      "bytes": 488,
+      "mtimeUtc": "2026-11-30T05:07:14.444Z",
+      "sha256": "d17e8a71931bd347acbf74d97fd54b1e971f42b5fe8f004fc113d066b8dd3d7a"
+    },
+    {
+      "file": "data/skanda.sqlite",
+      "bytes": 5804032,
+      "mtimeUtc": "2026-11-26T10:58:06.014Z",
+      "sha256": "c4712d8dce9944292f01aa069704c6fc680bd598ce6ad3a8f9f60587f4b2599b"
+    },
+    {
+      "file": "data/skanda.sqlite-shm",
+      "bytes": 32768,
+      "mtimeUtc": "2026-11-30T08:03:48.448Z",
+      "sha256": "95f7984aea319061d4a49953b10ecd97c9aef373b8197f7382f8e2cf83dc6adb"
+    },
+    {
+      "file": "data/skanda.sqlite-wal",
+      "bytes": 1120672,
+      "mtimeUtc": "2026-11-30T08:05:03.447Z",
+      "sha256": "3a56cbd9938fbd2edf350434772e68f6476df729991e5ace156bd5c1936db624"
+    }
+  ],
+  "priorReverification": {
+    "assuranceDocs": {
+      "expectedCount": 317,
+      "matched": 317,
+      "mismatched": [],
+      "missing": []
+    },
+    "exec001Docs": {
+      "expectedCount": 54,
+      "matched": 54,
+      "mismatched": [],
+      "missing": []
+    },
+    "exec002Docs": {
+      "expectedCount": 26,
+      "matched": 26,
+      "mismatched": [],
+      "missing": []
+    }
+  }
+}

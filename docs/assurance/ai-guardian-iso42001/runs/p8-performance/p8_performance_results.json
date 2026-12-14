@@ -1,0 +1,65 @@
+{
+  "executedAt": "2026-12-02T11:45:38.762Z",
+  "environmentDisclaimer": "Single-process isolated Node v26 + :memory: SQLite micro-benchmark; non-representative of production distributed PostgreSQL or Chrome extension IPC.",
+  "benchmarks": {
+    "dlpShort1000x": {
+      "n": 1000,
+      "minMs": 0.008,
+      "p50Ms": 0.011,
+      "p95Ms": 0.028,
+      "p99Ms": 0.046,
+      "maxMs": 1.36,
+      "totalMs": 14.66,
+      "opsPerSec": 68191
+    },
+    "dlp32KB200x": {
+      "n": 200,
+      "minMs": 0.641,
+      "p50Ms": 0.706,
+      "p95Ms": 0.959,
+      "p99Ms": 1.645,
+      "maxMs": 4.43,
+      "totalMs": 153.03,
+      "opsPerSec": 1307
+    },
+    "policyNormalize25Rules500x": {
+      "n": 500,
+      "minMs": 0.01,
+      "p50Ms": 0.027,
+      "p95Ms": 0.06,
+      "p99Ms": 0.096,
+      "maxMs": 3.574,
+      "totalMs": 18.35,
+      "opsPerSec": 27247
+    },
+    "jwsSignAndVerify50x": {
+      "n": 50,
+      "minMs": 0.928,
+      "p50Ms": 1.314,
+      "p95Ms": 2.849,
+      "p99Ms": 7.426,
+      "maxMs": 15.658,
+      "totalMs": 93.03,
+      "opsPerSec": 537
+    },
+    "telemetryBatch10Events100x": {
+      "n": 100,
+      "minMs": 0.119,
+      "p50Ms": 0.138,
+      "p95Ms": 0.279,
+      "p99Ms": 0.299,
+      "maxMs": 1.035,
+      "totalMs": 16.71,
+      "opsPerSec": 5984,
+      "totalEventsPersisted": 0
+    },
+    "outboundProtectionBurst200Concurrent": {
+      "count": 200,
+      "totalMs": 3.35,
+      "throughputPerSec": 59701
+    }
+  },
+  "resilience": {
+    "fakeProviderTimeoutThrowsCleanlyAndReconcilesQuota": true
+  }
+}

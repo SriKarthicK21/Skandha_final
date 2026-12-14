@@ -76,7 +76,23 @@ function writeSession(session: CachedSession): void {
   }
 }
 
+export function clearMonitoringSession(): void {
+  try {
+    window.sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+  } catch {
+    /* ignore */
+  }
+}
+
 export async function ensureMonitoringSession(bootstrap: SessionBootstrap): Promise<string | null> {
+  // Reuse the authenticated SKANDA portal session token first (eliminates unnecessary 404 dev-token calls)
+  try {
+    const portalToken = window.localStorage.getItem('grc_portal_state_v1_session_token');
+    if (portalToken) return portalToken;
+  } catch {
+    /* storage unavailable */
+  }
+
   const existing = readSession();
   if (existing && existing.tenantId === bootstrap.tenantId && existing.role === bootstrap.role) {
     return existing.token;
@@ -120,6 +136,9 @@ async function request<T>(
 
   const payload = await res.json().catch(() => ({}));
   if (!res.ok || payload.success === false) {
+    if (res.status === 401) {
+      clearMonitoringSession();
+    }
     throw new LiveMonitoringApiError(
       res.status,
       payload.error || 'HTTP_ERROR',

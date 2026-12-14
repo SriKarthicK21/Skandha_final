@@ -1,0 +1,16 @@
+{
+  "title": "Asset & Information Inventory",
+  "assetName": "Asset Name & Asset ID",
+  "classification": "Data Classification (Confidential / Restricted / Public)",
+  "cia": "CIA Triad Impact Rating",
+  "table": {
+    "assetId": "Asset ID",
+    "name": "Asset Title",
+    "type": "Asset Type (Hardware / Software / Cloud / Data)",
+    "owner": "Asset Custodian",
+    "confidentiality": "Confidentiality (C)",
+    "integrity": "Integrity (I)",
+    "availability": "Availability (A)",
+    "backupStatus": "Backup & Redundancy Posture"
+  }
+}

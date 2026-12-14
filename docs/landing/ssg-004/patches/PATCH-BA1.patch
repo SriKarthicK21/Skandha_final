@@ -1,0 +1,19 @@
+diff --git a/src/components/landing/landingContent.ts b/src/components/landing/landingContent.ts
+
+--- a/src/components/landing/landingContent.ts
++++ b/src/components/landing/landingContent.ts
+@@ -376,10 +376,10 @@ export const LANDING_CONTENT = {
+         badgeColor: 'slate'
+       },
+       {
+-        code: 'ISO/IEC 26585',
+-        title: 'Secure software development framework',
+-        category: 'Secure Software Development',
+-        description: 'Secure software development framework',
++        code: 'ISO/IEC 26585:2026',
++        title: 'Information technology — Cybersecurity — Secure software development framework',
++        category: 'Secure Software Development Governance',
++        description: 'Publication status: Published — November 2026. International cybersecurity framework for governing and assuring secure software development practices across the software development lifecycle.',
+         status: 'IN_DEVELOPMENT',
+         statusLabel: 'Under Development',
+         badgeColor: 'amber'

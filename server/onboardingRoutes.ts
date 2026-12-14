@@ -10,25 +10,29 @@ import { Router, Request, Response } from 'express';
 import { onboardingService } from './services/OnboardingService.js';
 import { questionnaireEngine } from './services/QuestionnaireEngine.js';
 import { businessDiscoveryService } from './services/BusinessDiscoveryService.js';
+import { authenticateTenant } from './middleware/authMiddleware.js';
 
 export const onboardingRouter = Router();
 
-// Helper to extract authenticated tenant context or default
+onboardingRouter.use(authenticateTenant);
+
+// Tenant and actor come only from the verified token. The client-supplied
+// header/query/body fallbacks and the 'tenant-default' literal are removed:
+// they let an unauthenticated caller write onboarding state into any tenant.
 function getTenantId(req: Request): string {
-  if (req.tenantContext && req.tenantContext.tenantId) {
-    return req.tenantContext.tenantId;
+  const tenantId = req.tenantContext?.tenantId;
+  if (!tenantId) {
+    throw new Error('AUTH_TENANT_MISSING: onboarding routes require a verified tenant');
   }
-  const queryTenant = req.query.tenantId as string;
-  const headerTenant = req.headers['x-tenant-id'] as string;
-  const bodyTenant = req.body?.tenantId as string;
-  return queryTenant || headerTenant || bodyTenant || 'tenant-default';
+  return tenantId;
 }
 
 function getUserEmail(req: Request): string {
-  if (req.tenantContext && req.tenantContext.email) {
-    return req.tenantContext.email;
+  const email = req.tenantContext?.email;
+  if (!email) {
+    throw new Error('AUTH_ACTOR_MISSING: onboarding routes require a verified user');
   }
-  return (req.headers['x-user-email'] as string) || req.body?.actorEmail || 'ciso@enterprise.io';
+  return email;
 }
 
 // ----------------------------------------------------------------------------

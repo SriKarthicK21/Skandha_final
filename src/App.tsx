@@ -595,7 +595,7 @@ const MainAppLayout: React.FC = () => {
       'login', 'home', 'command_center', 'dashboard', 'dashboards', 'executive_view', 'executive',
       'my_work', 'governance', 'compliance', 'risk', 'controls_evidence', 'audit', 'audit_assurance',
       'assets_third_parties', 'third_party_assets', 'reports_insights', 'reports_intelligence',
-      'skanda_intelligence', 'threat_intelligence', 'settings',
+      'skanda_intelligence', 'threat_intelligence', 'attack_surface', 'easm', 'easm_takeover', 'brandguard', 'settings',
       'business_discovery', 'org_scope', 'departments', 'processes', 'assets', 'data_information', 'data_info', 'vendors', 'vendor_risk',
       'evidence_upload', 'risk_map', 'frameworks', 'gap_assessment', 'risk_assessment', 'risk_register',
       'requirements', 'control_library', 'controls', 'implementation', 'meeting_scheduler', 'policies',
@@ -809,6 +809,18 @@ const MainAppLayout: React.FC = () => {
       case 'dpdp_processors':
       case 'dpdp_cross_border':
       case 'dpdp_dpia':
+      case 'hipaa':
+      case 'hipaa_compliance':
+      case 'hipaa_safeguards':
+      case 'hipaa_risk_analysis':
+      case 'hipaa_baa':
+      case 'hipaa_breach':
+      case 'pci_dss':
+      case 'pci-dss':
+      case 'pci_dss_compliance':
+      case 'pci_dss_cde':
+      case 'pci_dss_scans':
+      case 'pci_dss_tra':
       case 'iso27701_soa':
       case 'iso27701_soa_workbench':
       case 'iso27701_pims':
@@ -1028,22 +1040,20 @@ const MainAppLayout: React.FC = () => {
             initialTab={
               (navigationContext?.tab as any) ||
               (activeModule === 'my_cases'
-                ? 'my_cases'
+                ? 'inbox'
                 : activeModule === 'incidents' || activeModule === 'incident_command'
                 ? 'incidents'
                 : activeModule === 'sla_monitor'
                 ? 'sla_monitor'
                 : activeModule === 'knowledge_base'
                 ? 'knowledge'
-                : activeModule === 'service_catalog'
-                ? 'catalog'
-                : activeModule === 'service_health'
-                ? 'health'
+                : activeModule === 'service_catalog' || activeModule === 'service_health'
+                ? 'service_health'
                 : activeModule === 'problem_management'
                 ? 'problems'
                 : activeModule === 'ai_support_copilot'
-                ? 'copilot'
-                : 'queue')
+                ? 'ai_copilot'
+                : 'inbox')
             }
           />
         );

@@ -43,19 +43,42 @@ export interface IKmsProvider {
   isHealthy(): Promise<{ healthy: boolean; latencyMs: number; error?: string }>;
 }
 
+// Ephemeral in-memory fallback for local dev/test when SKANDA_DEV_MASTER_KEY is not set
+declare global {
+  var __skanda_ephemeral_dev_key: Buffer | undefined;
+}
+
+function getLocalMasterKey(): Buffer {
+  const env = (process.env.NODE_ENV || '').toLowerCase();
+  if (env === 'production' && process.env.KMS_PROVIDER !== 'AWS_KMS') {
+    throw new Error('SECURITY ERROR: Local KMS is prohibited in production. Configure a valid KMS_PROVIDER and KMS_KEY_ARN.');
+  }
+
+  const devKey = process.env.SKANDA_DEV_MASTER_KEY;
+  if (devKey && devKey.trim().length >= 32) {
+    return crypto.createHash('sha256').update(devKey.trim()).digest();
+  }
+
+  if (!globalThis.__skanda_ephemeral_dev_key) {
+    globalThis.__skanda_ephemeral_dev_key = crypto.randomBytes(32);
+  }
+  return globalThis.__skanda_ephemeral_dev_key;
+}
+
 /**
- * Local Development HSM Provider:
- * Uses an in-memory 256-bit AES Master Key for developer velocity & automated CI tests.
+ * Local Development HSM Provider (WS-3 / FIND-004):
+ * Uses an in-memory 256-bit AES Master Key from SKANDA_DEV_MASTER_KEY (or ephemeral CSPRNG).
+ * Zero hardcoded literals in source. Prohibited in production.
  */
 export class LocalDevelopmentKmsProvider implements IKmsProvider {
   public readonly providerType = 'LOCAL_DEVELOPMENT';
   public readonly keyArn: string;
   private masterKey: Buffer;
-  private currentVersion = 'v1-local-cmk';
+  private currentVersion = 'v2-local-cmk';
 
   constructor(keyArn = 'arn:aws:kms:ap-southeast-1:566728183327:key/skanda-dev-envelope-cmk') {
     this.keyArn = keyArn;
-    this.masterKey = crypto.createHash('sha256').update('skanda-hsm-master-kms-cmk-2026').digest();
+    this.masterKey = getLocalMasterKey();
   }
 
   public async wrapKey(dek: Buffer): Promise<{ encryptedDek: string; keyVersion: string }> {
@@ -201,7 +224,7 @@ export class EnterpriseSecretsManager {
     const authTag = cipher.getAuthTag().toString('hex');
 
     // 3. Encrypt DEK using Master KMS Key provider (Synchronous CBC wrapping for sync API)
-    const masterKey = crypto.createHash('sha256').update('skanda-hsm-master-kms-cmk-2026').digest();
+    const masterKey = getLocalMasterKey();
     const dekIv = crypto.randomBytes(16);
     const dekCipher = crypto.createCipheriv('aes-256-cbc', masterKey, dekIv);
     let encryptedDek = dekCipher.update(dek.toString('hex'), 'utf-8', 'hex');
@@ -215,7 +238,7 @@ export class EnterpriseSecretsManager {
       authTag,
       encryptedDek: packedDek,
       kmsKeyId: this.kmsMasterKeyArn,
-      keyVersion: 'v1-cmk-2026',
+      keyVersion: 'v2-cmk-2026',
       algorithm: 'AES-256-GCM'
     };
   }
@@ -231,8 +254,20 @@ export class EnterpriseSecretsManager {
 
     const iv = Buffer.from(payload.iv, 'hex');
 
-    // 1. Decrypt DEK using Master KMS Key
-    const masterKey = crypto.createHash('sha256').update('skanda-hsm-master-kms-cmk-2026').digest();
+    // 1. Decrypt DEK using Master KMS Key (supporting v2 and dual-read legacy v1)
+    let masterKey: Buffer;
+    if (payload.keyVersion === 'v1-cmk-2026') {
+      const legacyKey = process.env.SKANDA_LEGACY_KMS_KEY;
+      if (!legacyKey || legacyKey.trim().length === 0) {
+        throw new Error(
+          'LEGACY_KEY_NOT_CONFIGURED: Payload encrypted with legacy key version v1-cmk-2026 requires SKANDA_LEGACY_KMS_KEY environment variable.'
+        );
+      }
+      masterKey = crypto.createHash('sha256').update(legacyKey.trim()).digest();
+    } else {
+      masterKey = getLocalMasterKey();
+    }
+
     const [dekIvHex, cipherDekHex] = payload.encryptedDek.split(':');
     if (!dekIvHex || !cipherDekHex) {
       throw new Error('Cryptographic error: Malformed encrypted DEK envelope.');

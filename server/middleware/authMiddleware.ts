@@ -246,6 +246,8 @@ export function getQuestionnairePermissionsForRole(role: string): string[] {
   const FULL = [...AUTHORING, 'questionnaire.approve', 'questionnaire.export', 'questionnaire.library.manage', 'questionnaire.orgfacts.manage'];
 
   switch (normalizedRole) {
+    case 'SUPER_ADMIN':
+    case 'SUPER_ADMINISTRATOR':
     case 'PLATFORM_ADMIN':
     case 'PLATFORM ADMIN':
       return [...FULL, 'questionnaire.disclose'];
@@ -273,17 +275,31 @@ export function getQuestionnairePermissionsForRole(role: string): string[] {
   }
 }
 
+const RECOGNIZED_ROLES = new Set([
+  'SUPER_ADMIN', 'SUPER_ADMINISTRATOR', 'PLATFORM_ADMIN', 'PLATFORM ADMIN',
+  'COMPANY_ADMIN', 'CISO', 'TENANT_ADMIN', 'TENANT ADMIN',
+  'COMPLIANCE_MANAGER', 'COMPLIANCE MANAGER', 'GRC_MANAGER', 'GRC MANAGER',
+  'INTERNAL_AUDITOR', 'AUDITOR', 'PLATFORM_AUDITOR', 'EXTERNAL_AUDITOR',
+  'GRC_ADMINISTRATOR', 'GRC_ADMIN', 'DEPARTMENT_CONTRIBUTOR',
+  'RISK_OWNER', 'RISK OWNER', 'CONTROL_OWNER', 'CONTROL OWNER',
+  'GRC_ANALYST', 'EXECUTIVE_VIEWER', 'EXECUTIVE', 'READ_ONLY', 'READ ONLY'
+]);
+
 /**
  * Maps standard enterprise GRC roles to baseline granular permissions.
  * Delegates to the centralized RBAC permission registry.
  */
 export function getDefaultPermissionsForRole(role: string): string[] {
+  if (!role || !RECOGNIZED_ROLES.has(role.toUpperCase())) {
+    return [];
+  }
+
   // Use canonical permission system first
   const canonical = getCanonicalPermissions(role);
   if (canonical.length > 0) {
     return Array.from(new Set([...canonical, ...getQuestionnairePermissionsForRole(role)]));
   }
-  // Fallback to legacy base permissions
+  // Fallback to legacy base permissions for unmigrated roles only
   const base = getBasePermissionsForRole(role);
   return Array.from(new Set([...base, ...getQuestionnairePermissionsForRole(role)]));
 }
@@ -291,6 +307,8 @@ export function getDefaultPermissionsForRole(role: string): string[] {
 function getBasePermissionsForRole(role: string): string[] {
   const normalizedRole = role.toUpperCase();
   switch (normalizedRole) {
+    case 'SUPER_ADMIN':
+    case 'SUPER_ADMINISTRATOR':
     case 'PLATFORM_ADMIN':
     case 'PLATFORM ADMIN':
       return [
@@ -352,6 +370,7 @@ function getBasePermissionsForRole(role: string): string[] {
         'report.read'
       ];
     case 'AUDITOR':
+    case 'INTERNAL_AUDITOR':
       return [
         'risk.read',
         'control.read',
@@ -361,10 +380,17 @@ function getBasePermissionsForRole(role: string): string[] {
         'soa.read',
         'report.read', 'report.export'
       ];
+    case 'EXTERNAL_AUDITOR':
+    case 'PLATFORM_AUDITOR':
+      return [
+        'control.read',
+        'evidence.read',
+        'audit.read',
+        'report.read'
+      ];
     case 'READ_ONLY':
     case 'READ ONLY':
     case 'EXECUTIVE':
-    default:
       return [
         'risk.read',
         'control.read',
@@ -374,6 +400,9 @@ function getBasePermissionsForRole(role: string): string[] {
         'soa.read',
         'report.read'
       ];
+    default:
+      // Fail-closed: unlisted or unknown roles receive zero default permissions
+      return [];
   }
 }
 

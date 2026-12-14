@@ -1,0 +1,5 @@
+{"case":"npm_start_default","serverListening":"yes","fatalJwtSecretMessage":0,"devSecretGeneratedMessage":1,"devSecretFilePresentAfter":"yes"}
+{"case":"prod_missing","serverListening":"no","fatalJwtSecretMessage":1,"devSecretGeneratedMessage":0,"devSecretFilePresentAfter":"no"}
+{"case":"prod_empty","serverListening":"no","fatalJwtSecretMessage":1,"devSecretGeneratedMessage":0,"devSecretFilePresentAfter":"yes"}
+{"case":"prod_short_dev_style","serverListening":"no","fatalJwtSecretMessage":1,"devSecretGeneratedMessage":0,"devSecretFilePresentAfter":"yes"}
+{"case":"prod_devfile_only","serverListening":"no","fatalJwtSecretMessage":1,"devSecretGeneratedMessage":0,"devSecretFilePresentAfter":"yes"}

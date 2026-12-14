@@ -142,8 +142,29 @@ class EnterpriseRealTimeManager {
   };
 
   private constructor() {
-    this.initSSEConnection();
-    this.loadInitialLedger();
+    if (typeof window !== 'undefined') {
+      const hasToken = Boolean(localStorage.getItem('grc_portal_state_v1_session_token'));
+      if (hasToken) {
+        this.initSSEConnection();
+        this.loadInitialLedger();
+      } else {
+        this.stats.status = 'OFFLINE';
+      }
+      const onToken = () => {
+        const token = localStorage.getItem('grc_portal_state_v1_session_token');
+        if (token && !this.eventSource) {
+          this.initSSEConnection();
+          this.loadInitialLedger();
+        } else if (!token && this.eventSource) {
+          try { this.eventSource.close(); } catch {}
+          this.eventSource = null;
+          this.stats.status = 'OFFLINE';
+          this.notify();
+        }
+      };
+      window.addEventListener('grc:session-token-changed', onToken);
+      window.addEventListener('storage', onToken);
+    }
   }
 
   public static getInstance(): EnterpriseRealTimeManager {
@@ -184,6 +205,11 @@ class EnterpriseRealTimeManager {
 
   private initSSEConnection() {
     if (typeof window === 'undefined') return;
+    if (!localStorage.getItem('grc_portal_state_v1_session_token')) {
+      this.stats.status = 'OFFLINE';
+      this.notify();
+      return;
+    }
 
     if (this.eventSource) {
       try {
@@ -292,7 +318,11 @@ class EnterpriseRealTimeManager {
 
   private async loadInitialLedger() {
     try {
-      const res = await fetch('/api/telemetry/ledger');
+      const token = typeof window !== 'undefined' ? localStorage.getItem('grc_portal_state_v1_session_token') : null;
+      if (!token) return;
+      const res = await fetch('/api/telemetry/ledger', {
+        headers: { Authorization: `Bearer ${token}` }
+      });
       if (res.ok) {
         const data = await res.json();
         if (data && data.blocks) {

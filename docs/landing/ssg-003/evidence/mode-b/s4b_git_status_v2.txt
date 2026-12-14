@@ -1,0 +1,441 @@
+1 A. N... 000000 100644 100644 0000000000000000000000000000000000000000 ea89c73643cee903ffc07285096977e11a0ddd2d .ws2-scan.mjs
+1 A. N... 000000 100644 100644 0000000000000000000000000000000000000000 34b454955bf5e71289c6d84bd00a7ffd601e31c3 .ws2-scan2.mjs
+1 .D N... 100644 100644 000000 b6d6fd53de6dbc26fe2cf8e3ede95a534c030a30 b6d6fd53de6dbc26fe2cf8e3ede95a534c030a30 ISMS-POL-01_Access_Control_Policy_ISO27001_Formatted.pdf
+1 .D N... 100644 100644 000000 5bbba6681b13e41c77d8ed3d46eed207b305305c 5bbba6681b13e41c77d8ed3d46eed207b305305c ISMS-POL-01______________ISO27001_Formatted.pdf
+1 .D N... 100644 100644 000000 50c68346e3b59d6bc13a3c3780fc419e2617fd09 50c68346e3b59d6bc13a3c3780fc419e2617fd09 LICENSE.txt
+1 .D N... 100644 100644 000000 84715c35c9de8d663536c5e75505565f976d586c 84715c35c9de8d663536c5e75505565f976d586c README-DESKTOP.md
+1 .D N... 100644 100644 000000 5c5c8750dcbf1348b7d60ebf1eb51588e08ce5ba 5c5c8750dcbf1348b7d60ebf1eb51588e08ce5ba README.md
+1 .D N... 100644 100644 000000 680852ade4e64c20b3db9bee6727431fda9bc7b3 680852ade4e64c20b3db9bee6727431fda9bc7b3 build-desktop.bat
+1 .D N... 100644 100644 000000 f30da1a202fe13a1315875b388cb13e74d361f23 f30da1a202fe13a1315875b388cb13e74d361f23 build-desktop.ps1
+1 .D N... 100644 100644 000000 7912e673587abafdc447690cb3d75eb0d5b25759 7912e673587abafdc447690cb3d75eb0d5b25759 bun.lock
+1 .D N... 100644 100644 000000 7134267802eef5b3344b2998ade90aced804e1ab 7134267802eef5b3344b2998ade90aced804e1ab catalogue_table.md
+1 .M N... 100644 100644 100644 8e35bd7cd5397c44a14a17e8625eb807b4dc8d08 8e35bd7cd5397c44a14a17e8625eb807b4dc8d08 docs/lira/DECISIONS.md
+1 .M N... 100644 100644 100644 b84ff19747df35d157f4e00955b80353776265a3 b84ff19747df35d157f4e00955b80353776265a3 docs/lira/IMPLEMENTATION_LOG.md
+1 .M N... 100644 100644 100644 e0c07d60df0092c378ef94b3da3db81ca4852955 e0c07d60df0092c378ef94b3da3db81ca4852955 docs/lira/PHASE_STATUS.md
+1 .M N... 100644 100644 100644 b3e66af2f445b0075f3ba75d35fbbfd73c3657d4 b3e66af2f445b0075f3ba75d35fbbfd73c3657d4 docs/ztna/04-defect-register.md
+1 .M N... 100644 100644 100644 528016f1cf18a9b8834290ba934abe0611edf9da 528016f1cf18a9b8834290ba934abe0611edf9da docs/ztna/production-readiness.md
+1 .M N... 100644 100644 100644 2cb71d195ffb42ce369ff5cabb2b1b78032a579a 2cb71d195ffb42ce369ff5cabb2b1b78032a579a docs/ztna/progress.md
+1 .D N... 100644 100644 000000 79b8249a45f974b70f56365c02b86500c23fb3a5 79b8249a45f974b70f56365c02b86500c23fb3a5 electron-builder.json
+1 .D N... 100644 100644 000000 fce080b045ca4f5cfbfb5ddb76c105ca9882563c fce080b045ca4f5cfbfb5ddb76c105ca9882563c metadata.json
+1 .M N... 100644 100644 100644 9d8ab2b7f584501c0509407e1501a6d958c13d3b 9d8ab2b7f584501c0509407e1501a6d958c13d3b package-lock.json
+1 MM N... 100644 100644 100644 fe3425013907925ea75c2e60766f11b885196825 efbb5bf1361ef62d2c053ab28741cc80781cd83f package.json
+1 MM N... 100644 100644 100644 7ab8a0eb63c3f8d8d6ab2f5d12cf896e150c21c6 6d4b4746ad83d1288b3b4b1df60b45394d5f984e server.ts
+1 .M N... 100644 100644 100644 4646bdadb36bab5f3d72a0d6ba51c546987a5616 4646bdadb36bab5f3d72a0d6ba51c546987a5616 server/apiV1Routes.ts
+1 .M N... 100644 100644 100644 5cc94da98842df669981e349bfc90a8b2b1b7dc3 5cc94da98842df669981e349bfc90a8b2b1b7dc3 server/authRoutes.ts
+1 .M N... 100644 100644 100644 6e62ee679be9cafb1d74b4f41dd5e61f90a1faae 6e62ee679be9cafb1d74b4f41dd5e61f90a1faae server/config/environmentConfig.ts
+1 .M N... 100644 100644 100644 a5abb944c3c7dcf7b4c41eb47a7eadc72e1330c2 a5abb944c3c7dcf7b4c41eb47a7eadc72e1330c2 server/crossFrameworkComplianceRoutes.ts
+1 .M N... 100644 100644 100644 3419f705dc9c7fd1e805783be743f8b788a5fcd4 3419f705dc9c7fd1e805783be743f8b788a5fcd4 server/dashboardRoutes.ts
+1 .M N... 100644 100644 100644 45cf186202a79f263550c89ca234d62f8ab41d07 45cf186202a79f263550c89ca234d62f8ab41d07 server/db/sqliteManager.ts
+1 .M N... 100644 100644 100644 a74955ea529ee7cd6d0940a8da4ecf5f7b93001e a74955ea529ee7cd6d0940a8da4ecf5f7b93001e server/discoveryRoutes.ts
+1 .M N... 100644 100644 100644 53ef7efb971030bd04f8bb9b3612463daf7cc7e1 53ef7efb971030bd04f8bb9b3612463daf7cc7e1 server/frameworkFactoryRoutes.ts
+1 .M N... 100644 100644 100644 5dac57ceb5ec6e823c362f88d77ace1ce484451e 5dac57ceb5ec6e823c362f88d77ace1ce484451e server/governanceFoundationRoutes.ts
+1 .M N... 100644 100644 100644 d1b6f4483a5a4f025bf61c93e63f590fd68ee77f d1b6f4483a5a4f025bf61c93e63f590fd68ee77f server/implementationRoutes.ts
+1 .M N... 100644 100644 100644 02cc0241aa715439f3911a01f24a0c54a2a00930 02cc0241aa715439f3911a01f24a0c54a2a00930 server/lib/aiResponseCache.ts
+1 A. N... 000000 100644 100644 0000000000000000000000000000000000000000 7ffcea24c2008dc340be6126cfb83726fa057168 server/lib/persistenceKeyGuard.ts
+1 M. N... 100644 100644 100644 e466fdbe3acb2bd269a4d7c96b49cbed7eaf496b 3bda716e2b296af494f61dffc5d928abe0df57eb server/lib/tenantGuard.ts
+1 .M N... 100644 100644 100644 ac597161b1ea552e52b45bef915ed549497a6e67 ac597161b1ea552e52b45bef915ed549497a6e67 server/liveMonitoringRoutes.ts
+1 M. N... 100644 100644 100644 59d6c893958b40b707fe2cde5316fdeeafeff6a8 b10fc62b917b698194a81dfb2458f124f19c38f5 server/middleware/aiAccess.ts
+1 .M N... 100644 100644 100644 fe6ce6568508b5f3989ef77c9ffc05ccc0beafac fe6ce6568508b5f3989ef77c9ffc05ccc0beafac server/middleware/authMiddleware.ts
+1 .M N... 100644 100644 100644 3f57d6811cd56271d8e1222e60d1fda510328f6c 3f57d6811cd56271d8e1222e60d1fda510328f6c server/middleware/rbacMiddleware.ts
+1 .M N... 100644 100644 100644 1c95ad921522a4f6a8ef7e8c302bf2201e3a8dfd 1c95ad921522a4f6a8ef7e8c302bf2201e3a8dfd server/onboardingRoutes.ts
+1 .M N... 100644 100644 100644 fac1427f5ebd00283404ba6d355d9dcf2fe4d671 fac1427f5ebd00283404ba6d355d9dcf2fe4d671 server/phase12ApiRoutes.ts
+1 .M N... 100644 100644 100644 016f98300c8207a9a4f9fdb0948a594a5fd760a2 016f98300c8207a9a4f9fdb0948a594a5fd760a2 server/policyGenerationRoutes.ts
+1 .M N... 100644 100644 100644 c906a8b78dcc8bdb72ba0c1f802cac3110ad9026 c906a8b78dcc8bdb72ba0c1f802cac3110ad9026 server/policyGovernanceRoutes.ts
+1 .M N... 100644 100644 100644 0f9824f839aecae1b18e7b86268b96629a506c3c 0f9824f839aecae1b18e7b86268b96629a506c3c server/rbac/permissions.ts
+1 .M N... 100644 100644 100644 d5eb964048a651aa0bf893f247b7da68fc53464c d5eb964048a651aa0bf893f247b7da68fc53464c server/repositories/MySqlGrcRepository.ts
+1 .M N... 100644 100644 100644 cd89818199f9e750db761e2b3eab1f88b4b5a500 cd89818199f9e750db761e2b3eab1f88b4b5a500 server/repositories/ZtnaRepository.ts
+1 .M N... 100644 100644 100644 89da94d10fdaa93fb6a6f5cf028e66e3b7dea909 89da94d10fdaa93fb6a6f5cf028e66e3b7dea909 server/services/AuthSessionService.ts
+1 .M N... 100644 100644 100644 00755b3aa2125ac80814636f43c7df37ae4dc5ee 00755b3aa2125ac80814636f43c7df37ae4dc5ee server/services/EnterpriseAuditService.ts
+1 .M N... 100644 100644 100644 78849659db13390cdcea47ac10e22646e982b11a 78849659db13390cdcea47ac10e22646e982b11a server/services/EnterpriseDocumentationEngine.ts
+1 .M N... 100644 100644 100644 14e4102f9a9d61d7230cf79902be955d17b49f3f 14e4102f9a9d61d7230cf79902be955d17b49f3f server/services/EnterpriseSecretsManager.ts
+1 .M N... 100644 100644 100644 b4fe8db6601e3ea9c6aa067e28a658c9426d24fa b4fe8db6601e3ea9c6aa067e28a658c9426d24fa server/services/PolicyAcknowledgementSecurityService.ts
+1 .M N... 100644 100644 100644 799d056375c50f5731712ac038b4c7afcc01f4ec 799d056375c50f5731712ac038b4c7afcc01f4ec server/services/PolicyDocxGenerator.ts
+1 .M N... 100644 100644 100644 2c6ee61522ce52b75f892121b5499f0e352c54b5 2c6ee61522ce52b75f892121b5499f0e352c54b5 server/services/PolicyGovernanceEngine.ts
+1 .M N... 100644 100644 100644 ff4383b20226b27301514f468cc668288d7896c1 ff4383b20226b27301514f468cc668288d7896c1 server/services/PolicyQualityEngine.ts
+1 .M N... 100644 100644 100644 778a39f36c4463183cd1874113d0c856e3992312 778a39f36c4463183cd1874113d0c856e3992312 server/services/liveMonitoring/LiveMonitoringPipeline.ts
+1 .M N... 100644 100644 100644 610e37327674fb099c2371643bbe5420b54fb657 610e37327674fb099c2371643bbe5420b54fb657 server/services/liveMonitoring/signalNormalization.ts
+1 .M N... 100644 100644 100644 771610e55f565779308a5e6766ff902e176d08bc 771610e55f565779308a5e6766ff902e176d08bc server/services/ztna/ZtnaBackgroundJobs.ts
+1 .M N... 100644 100644 100644 9e0c2485bc908212a2b4dab94b4e00c8064346dc 9e0c2485bc908212a2b4dab94b4e00c8064346dc server/services/ztna/ZtnaErrors.ts
+1 .M N... 100644 100644 100644 873f6b49dd0923c2d2ff805e4ccf76c4e3f79d5d 873f6b49dd0923c2d2ff805e4ccf76c4e3f79d5d server/services/ztna/ZtnaGrcIntegrationService.ts
+1 .M N... 100644 100644 100644 3c8b9c1cb20aaaed5000af03a6381f4e26a787a5 3c8b9c1cb20aaaed5000af03a6381f4e26a787a5 server/services/ztna/ZtnaPolicyEngine.ts
+1 .M N... 100644 100644 100644 d3cab3f67485491acc5ee69403742f9e5bfdf856 d3cab3f67485491acc5ee69403742f9e5bfdf856 server/services/ztna/ZtnaPolicyService.ts
+1 .M N... 100644 100644 100644 37eaf036924d90ab21c0ab44841a1b8d74782acd 37eaf036924d90ab21c0ab44841a1b8d74782acd server/services/ztna/ZtnaSecurityEventPipeline.ts
+1 .M N... 100644 100644 100644 57deccb68895a0bae07857a17a6594ee051e1242 57deccb68895a0bae07857a17a6594ee051e1242 server/telemetryMonitoringRoutes.ts
+1 .M N... 100644 100644 100644 0130ecee9ecb902152622bd07b88e94c286c4913 0130ecee9ecb902152622bd07b88e94c286c4913 server/ztnaRoutes.ts
+1 .M N... 100644 100644 100644 f2307121dfaf4ca84e25eacd9cb77da26ebb943c f2307121dfaf4ca84e25eacd9cb77da26ebb943c src/App.tsx
+1 .M N... 100644 100644 100644 0fce6f802cd39f74e45fdc04ae832fdba4eca1e4 0fce6f802cd39f74e45fdc04ae832fdba4eca1e4 src/components/ai/AICopilotWidget.tsx
+1 .M N... 100644 100644 100644 ffe3d6942c9a4cb7f3c0975aa04e19bd5e296abd ffe3d6942c9a4cb7f3c0975aa04e19bd5e296abd src/components/ai/CopilotPositionManager.ts
+1 .M N... 100644 100644 100644 e06a3592128ad445b9deea9491d4f464d6aa71d9 e06a3592128ad445b9deea9491d4f464d6aa71d9 src/components/analytics/ComplianceMaturityScorecard.tsx
+1 .M N... 100644 100644 100644 f9d5d2c5ef376001699353cc0cebcacd17bd073e f9d5d2c5ef376001699353cc0cebcacd17bd073e src/components/auth/EnterpriseArchitectureVisual.tsx
+1 .M N... 100644 100644 100644 6f63cdb596afa126f4e063835711a5fd0cc4846b 6f63cdb596afa126f4e063835711a5fd0cc4846b src/components/auth/LoginPage.tsx
+1 .M N... 100644 100644 100644 c150fde9538ab938e9073806e7ddcaf00567c04d c150fde9538ab938e9073806e7ddcaf00567c04d src/components/brandguard/BrandGuardModule.tsx
+1 .M N... 100644 100644 100644 f7f30fdd09c4aa54ad45381024c77b807c0bcf38 f7f30fdd09c4aa54ad45381024c77b807c0bcf38 src/components/common/CountryFlag.tsx
+1 .M N... 100644 100644 100644 a9afe4483ebb98e88365932c4a6287ac2eea697c a9afe4483ebb98e88365932c4a6287ac2eea697c src/components/common/ToastContainer.tsx
+1 .M N... 100644 100644 100644 0f03cafc27c94d2cebce23d71ed63bc1cdf3b965 0f03cafc27c94d2cebce23d71ed63bc1cdf3b965 src/components/dashboard/ExecutiveAdvancedVisualizations.tsx
+1 .M N... 100644 100644 100644 3e655309aa217d48aa5baf14e559ff7e8692c31c 3e655309aa217d48aa5baf14e559ff7e8692c31c src/components/executive/CISOExecutiveOnePager.tsx
+1 .M N... 100644 100644 100644 9fe2fe588743dc3f902b96205886535a4138a515 9fe2fe588743dc3f902b96205886535a4138a515 src/components/framework-factory/CrossFrameworkGraphView.tsx
+1 .M N... 100644 100644 100644 5d58033850ea690964cce87e59cc9f3a3de557cf 5d58033850ea690964cce87e59cc9f3a3de557cf src/components/governance/Clause42StakeholderObligations.tsx
+1 .M N... 100644 100644 100644 48cbf52f6663565a13eb23627bd41708236799f4 48cbf52f6663565a13eb23627bd41708236799f4 src/components/grc/ControlTestingWorkspace.tsx
+1 .M N... 100644 100644 100644 4b049916e38a21682a4c859fde82ad97347e0c51 4b049916e38a21682a4c859fde82ad97347e0c51 src/components/grc/MyWorkWorkspace.tsx
+1 .M N... 100644 100644 100644 4f8bcf89e13cb4a43604c5fff367b63f5343e83f 4f8bcf89e13cb4a43604c5fff367b63f5343e83f src/components/grc/OrganizationalDiscoveryWorkspace.tsx
+1 .M N... 100644 100644 100644 b35b6e7a2e99563da2a3dba2cbaf69bc51a552d5 b35b6e7a2e99563da2a3dba2cbaf69bc51a552d5 src/components/grc/PolicyGovernanceWorkspace.tsx
+1 .M N... 100644 100644 100644 4cba5c6505d7f7e0001ec62c666c8d0cd230c05b 4cba5c6505d7f7e0001ec62c666c8d0cd230c05b src/components/integrations/IntegrationsWorkspace.tsx
+1 .M N... 100644 100644 100644 36d9a66b6ae9636dc423e024729dbb3462c19ed6 36d9a66b6ae9636dc423e024729dbb3462c19ed6 src/components/iso/ISOImplementationJourneyModule.tsx
+1 .M N... 100644 100644 100644 d8965d5e7ae429c35bae3c75f125a44953f73c8d d8965d5e7ae429c35bae3c75f125a44953f73c8d src/components/landing/LandingPage.tsx
+1 .M N... 100644 100644 100644 4bb2584ce818680cf97ca3849316815afb9316dc 4bb2584ce818680cf97ca3849316815afb9316dc src/components/language/LanguageSelector.tsx
+1 .M N... 100644 100644 100644 91966dd8e0a945bab6ae0f1b7b4f71ec3949c196 91966dd8e0a945bab6ae0f1b7b4f71ec3949c196 src/components/layout/FontReadabilityMenu.tsx
+1 .M N... 100644 100644 100644 96507e5189d708156fce8e832a298e1de3c7a909 96507e5189d708156fce8e832a298e1de3c7a909 src/components/layout/GlobalFooter.tsx
+1 .M N... 100644 100644 100644 da55eeade261720a14d44e505ee603d6c254d3dd da55eeade261720a14d44e505ee603d6c254d3dd src/components/layout/Header.tsx
+1 .M N... 100644 100644 100644 176f0c66978cccad1b2c7e6fe8746efb3b598ab1 176f0c66978cccad1b2c7e6fe8746efb3b598ab1 src/components/layout/Sidebar.tsx
+1 .M N... 100644 100644 100644 061ea7fd0e164d44007b5bd8fc7f406511be86b2 061ea7fd0e164d44007b5bd8fc7f406511be86b2 src/components/live-monitoring/LiveMonitoringWorkspace.tsx
+1 .M N... 100644 100644 100644 bd99b818546a205a3e8af67ea228ae3cf8954ccf bd99b818546a205a3e8af67ea228ae3cf8954ccf src/components/mas/MASModuleInapplicableView.tsx
+1 .M N... 100644 100644 100644 0c8e9daa687616728e4c33330c5c330148024fea 0c8e9daa687616728e4c33330c5c330148024fea src/components/modules/AIPolicyGeneratorModule.tsx
+1 .M N... 100644 100644 100644 e67107758070cd978265f4080fb986a95d588f25 e67107758070cd978265f4080fb986a95d588f25 src/components/modules/CrossFrameworkCrosswalkModule.tsx
+1 .M N... 100644 100644 100644 ea9978eef36c278b3da02eacef884d6ffa8b5b5c ea9978eef36c278b3da02eacef884d6ffa8b5b5c src/components/modules/PoliciesModule.tsx
+1 .M N... 100644 100644 100644 082a0729707d0257354f65a4667e8981de3bb343 082a0729707d0257354f65a4667e8981de3bb343 src/components/modules/UserAccessManagementModule.tsx
+1 .M N... 100644 100644 100644 d0e1a4414a14d778a33ad2fd2303f790edf3f8d9 d0e1a4414a14d778a33ad2fd2303f790edf3f8d9 src/components/navigation/CommandPalette.tsx
+1 .M N... 100644 100644 100644 fefd1d32bb123cd54aaf010497c650ff813a5398 fefd1d32bb123cd54aaf010497c650ff813a5398 src/components/policies/Clause52And75AuditEvidenceHub.tsx
+1 .M N... 100644 100644 100644 be07f756cc6b611380007c0dbe8853ba1c1f4cb8 be07f756cc6b611380007c0dbe8853ba1c1f4cb8 src/components/policies/PolicyImplementationRemediationHub.tsx
+1 .M N... 100644 100644 100644 85dfdc5e4db075ef7d8f56c791ac124a2612815b 85dfdc5e4db075ef7d8f56c791ac124a2612815b src/components/policies/PolicySignatureModal.tsx
+1 .M N... 100644 100644 100644 a185ca399d5e9321cdf55899d35ef01b6c128105 a185ca399d5e9321cdf55899d35ef01b6c128105 src/components/policies/PolicyWaiverRegisterHub.tsx
+1 .M N... 100644 100644 100644 72509b253ab4eea13b9065d1e1805e28a73b84ac 72509b253ab4eea13b9065d1e1805e28a73b84ac src/components/saas/EnterpriseSaaSHub.tsx
+1 .M N... 100644 100644 100644 f86735a1cbfd8f35a08d9e2a19093a59b0c09425 f86735a1cbfd8f35a08d9e2a19093a59b0c09425 src/components/scope/ScopePageHeader.tsx
+1 .M N... 100644 100644 100644 8701868910cdddb327580ad4e322554dae6c9e3c 8701868910cdddb327580ad4e322554dae6c9e3c src/components/soa/SoADocumentPreviewModal.tsx
+1 .M N... 100644 100644 100644 c864a2741badd8af0068b63132784a58aeafd8f1 c864a2741badd8af0068b63132784a58aeafd8f1 src/components/soa/SoAVersionDiffModal.tsx
+1 .M N... 100644 100644 100644 957d20536962b0575071f6a28be08c982cb7a33c 957d20536962b0575071f6a28be08c982cb7a33c src/components/support/CustomerSupportWorkspace.tsx
+1 .M N... 100644 100644 100644 04316c790a9d151bf4b505d6efce07eb52359d4b 04316c790a9d151bf4b505d6efce07eb52359d4b src/components/trust/CustomerTrustCenterWorkspace.tsx
+1 .M N... 100644 100644 100644 518554e2ec2496f6b356fd716276df4639c85bdf 518554e2ec2496f6b356fd716276df4639c85bdf src/components/workspaces/AuditAssuranceWorkspace.tsx
+1 .M N... 100644 100644 100644 b16bc3aebfd09917c33abe25707fa57ce7f1de76 b16bc3aebfd09917c33abe25707fa57ce7f1de76 src/components/workspaces/ComplianceWorkspace.tsx
+1 .M N... 100644 100644 100644 f4f29c52820598d9571c073fa607a63fea3c0828 f4f29c52820598d9571c073fa607a63fea3c0828 src/components/workspaces/PlatformSettingsWorkspace.tsx
+1 .M N... 100644 100644 100644 91f39d03ab509ba8544918a7c641acf977c46834 91f39d03ab509ba8544918a7c641acf977c46834 src/components/workspaces/RiskWorkspace.tsx
+1 .M N... 100644 100644 100644 579f94114aceaefd7b737e5d5a5f041b356425af 579f94114aceaefd7b737e5d5a5f041b356425af src/components/workspaces/WorkspaceLayout.tsx
+1 .M N... 100644 100644 100644 899d8676e7dfe0b967713ee924cf4ce3c54da65f 899d8676e7dfe0b967713ee924cf4ce3c54da65f src/components/ztna/ZtnaCommandCenter.tsx
+1 MM N... 100644 100644 100644 b474fcc98c551843fc2b32b7dd728dc9268d0b3d b1f70e3f00936693ea22fff7f433209c9bccb3f3 src/context/GRCContext.tsx
+1 .M N... 100644 100644 100644 21c342aa9cdffcc13650bc32c83d1883bb1c357a 21c342aa9cdffcc13650bc32c83d1883bb1c357a src/data/frameworkMasterCatalogData.ts
+1 .M N... 100644 100644 100644 a70ca6ead35b0cad6099a0c916e9c7b40c942ca7 a70ca6ead35b0cad6099a0c916e9c7b40c942ca7 src/data/initialData.ts
+1 .M N... 100644 100644 100644 bc3ebbb064c3974f415c9df87da5cd1d37d8d406 bc3ebbb064c3974f415c9df87da5cd1d37d8d406 src/data/iso42001MasterData.ts
+1 .M N... 100644 100644 100644 a54e8a19c1430980e9c1dfaad505f57d2f07e1a3 a54e8a19c1430980e9c1dfaad505f57d2f07e1a3 src/data/masRegulatoryMasterData.ts
+1 .M N... 100644 100644 100644 69214f089dd12e5d3eb21bb5ecf0d0d26d2ea345 69214f089dd12e5d3eb21bb5ecf0d0d26d2ea345 src/data/trustCenterData.ts
+1 .M N... 100644 100644 100644 5e07ccd3d0599cb1bfd60d4f7c0d5e20410b012f 5e07ccd3d0599cb1bfd60d4f7c0d5e20410b012f src/i18n/bundledResources.ts
+1 .M N... 100644 100644 100644 8addbea36e3dab3c8687f776cd601fa3446b3580 8addbea36e3dab3c8687f776cd601fa3446b3580 src/i18n/config.ts
+1 .M N... 100644 100644 100644 0671304ce76f3ccff6bae3ebd23088b5d3af0567 0671304ce76f3ccff6bae3ebd23088b5d3af0567 src/i18n/languageDetector.ts
+1 .M N... 100644 100644 100644 1c41421dc7ce138afddd426f8d920800d25c8626 1c41421dc7ce138afddd426f8d920800d25c8626 src/i18n/localeRegistry.ts
+1 .M N... 100644 100644 100644 7f10687e9aa15560015a7f47124fe4131641caef 7f10687e9aa15560015a7f47124fe4131641caef src/index.css
+1 .M N... 100644 100644 100644 d582bdd9eac173b354f484259010ec7d5c924a6c d582bdd9eac173b354f484259010ec7d5c924a6c src/main.tsx
+1 .M N... 100644 100644 100644 6392d1c2f523abe57f45751cc22ac1c56c0b867f 6392d1c2f523abe57f45751cc22ac1c56c0b867f src/navigation/legacyRouteMap.ts
+1 .M N... 100644 100644 100644 2b2684ab7d9185721ddf7ba007cb860c76228569 2b2684ab7d9185721ddf7ba007cb860c76228569 src/navigation/navConfig.ts
+1 .M N... 100644 100644 100644 a70c6944aa99a5385be441a0f8e348d0af4cab89 a70c6944aa99a5385be441a0f8e348d0af4cab89 src/services/auth/identityGatewayService.ts
+1 .M N... 100644 100644 100644 a318b7b5280d94d1cfb5db14fde105b18d5d8a52 a318b7b5280d94d1cfb5db14fde105b18d5d8a52 src/services/brandguard/brandguardEasmService.ts
+1 .M N... 100644 100644 100644 e07497e66b8725f25b18740d525cfae59e0b5cd6 e07497e66b8725f25b18740d525cfae59e0b5cd6 src/services/compliance/ComplianceProgramEngine.ts
+1 .M N... 100644 100644 100644 6c01c08bd7dc7968db2852b1cb3fa9ec7f6f6993 6c01c08bd7dc7968db2852b1cb3fa9ec7f6f6993 src/services/compliance/CrossFrameworkComplianceEngine.ts
+1 .M N... 100644 100644 100644 4b24a89fb3a64a66ebed7566dc82c29628115b7c 4b24a89fb3a64a66ebed7566dc82c29628115b7c src/services/compliance/implementationOrchestrationService.ts
+1 .M N... 100644 100644 100644 911874a33bfad786924321b234bb99d01bb89db1 911874a33bfad786924321b234bb99d01bb89db1 src/services/governanceFoundationService.ts
+1 .M N... 100644 100644 100644 af1e9e8b761fce26d691dec4d6c70660e7c1bdd0 af1e9e8b761fce26d691dec4d6c70660e7c1bdd0 src/services/liveMonitoring/liveMonitoringApiClient.ts
+1 .M N... 100644 100644 100644 392d3d6d810457af81ad0a05fae848c1c39f0d38 392d3d6d810457af81ad0a05fae848c1c39f0d38 src/services/questionnaire/questionnaireApiClient.ts
+1 .M N... 100644 100644 100644 938383c8e4c3c0eb5e8c4847e7561a1d8650b3ae 938383c8e4c3c0eb5e8c4847e7561a1d8650b3ae src/services/telemetry/TelemetryService.ts
+1 .M N... 100644 100644 100644 c628eecbc9fbcf37ed82f8af1c14ffa10d012553 c628eecbc9fbcf37ed82f8af1c14ffa10d012553 src/services/telemetry/enterpriseRealTimeService.ts
+1 .M N... 100644 100644 100644 9d9fe26568a74dc65fe212652fe4bf3e0cce8978 9d9fe26568a74dc65fe212652fe4bf3e0cce8978 src/types/brandguard.ts
+1 .M N... 100644 100644 100644 b710fb151d5528466197e47ff4e7033877915fd7 b710fb151d5528466197e47ff4e7033877915fd7 src/types/frameworkFactoryTypes.ts
+1 .M N... 100644 100644 100644 516823943900bd35d20dac4544a1b1d2ed9d5ace 516823943900bd35d20dac4544a1b1d2ed9d5ace src/types/i18n.ts
+1 .M N... 100644 100644 100644 e6a8cac1885d63168f6dc6febfce3d75ace6b44e e6a8cac1885d63168f6dc6febfce3d75ace6b44e src/types/identityTypes.ts
+1 .M N... 100644 100644 100644 309559ec9b72153803c899a93c3b3aa1a0136b94 309559ec9b72153803c899a93c3b3aa1a0136b94 src/types/regulatoryTypes.ts
+1 .M N... 100644 100644 100644 309a25a1791749000d246dff46187202a6c64ed4 309a25a1791749000d246dff46187202a6c64ed4 src/types/ztnaTypes.ts
+1 .M N... 100644 100644 100644 4d14f3016cb1c435ee3f6f2317ebc00bd1726b84 4d14f3016cb1c435ee3f6f2317ebc00bd1726b84 src/utils/frameworkVisibility.ts
+1 .M N... 100644 100644 100644 9366f7e01003b88b7fe9375f37df3a90b495e077 9366f7e01003b88b7fe9375f37df3a90b495e077 src/utils/policyLifecycleUtils.ts
+1 .M N... 100644 100644 100644 a387f281d254691a58a119e02ef07eb18de8fe81 a387f281d254691a58a119e02ef07eb18de8fe81 src/utils/rbacFrontend.ts
+1 .M N... 100644 100644 100644 06d70b7f194b5aa6c158b2a0ab431e3712391ef3 06d70b7f194b5aa6c158b2a0ab431e3712391ef3 src/utils/rbacPermissions.ts
+1 A. N... 000000 100644 100644 0000000000000000000000000000000000000000 645da4b37f62b49645a8ae868f1145d2bc20e6c5 tests/ai-guardian/persistence-tenant-isolation.test.ts
+1 .M N... 100644 100644 100644 166b0ab28b9d0a44a932fddbaf2aaaa094c53147 166b0ab28b9d0a44a932fddbaf2aaaa094c53147 tests/implementation-orchestration-engine.test.ts
+1 .M N... 100644 100644 100644 fc95b8a7506e5cc82270cc9f5cf541dfb50f7a08 fc95b8a7506e5cc82270cc9f5cf541dfb50f7a08 tests/map-visualization.test.ts
+1 .M N... 100644 100644 100644 427621072c5f0a3b0f75c8ac57a13b62c50cf5f2 427621072c5f0a3b0f75c8ac57a13b62c50cf5f2 tests/multilingual-localization-engine.test.ts
+1 .M N... 100644 100644 100644 7bf7ff593cbe98233d0ef0b9729390b752ff84a4 7bf7ff593cbe98233d0ef0b9729390b752ff84a4 tests/ztna-cae-pipeline.test.ts
+1 .M N... 100644 100644 100644 dc76c8714826a9caace3e9b34f2c3fb45e0da81a dc76c8714826a9caace3e9b34f2c3fb45e0da81a tests/ztna-policy-engine.test.ts
+1 .M N... 100644 100644 100644 5df8e046c8d7b785dc3d211c2c5e4440c62269c6 5df8e046c8d7b785dc3d211c2c5e4440c62269c6 tests/ztna-security-verification.test.ts
+1 .M N... 100644 100644 100644 0cae67e3a45ad2ec47648d44782f0f5cb1336893 0cae67e3a45ad2ec47648d44782f0f5cb1336893 tests/ztna/env.ts
+1 .M N... 100644 100644 100644 586c573d67501fb487eb45777eb23f7c774c12bd 586c573d67501fb487eb45777eb23f7c774c12bd tests/ztna/helpers.ts
+1 .M N... 100644 100644 100644 d64ad80f1a2e4dcbd0fb53b00904b82dea800614 d64ad80f1a2e4dcbd0fb53b00904b82dea800614 vitest.config.ts
+? .aig1-xfer/
+? .wxt/
+? docs/ai-guardian/AIG_DEPENDENCY_GRAPH.md
+? docs/ai-guardian/AIG_DLP_0_COMPLETION_REPORT.md
+? docs/ai-guardian/AIG_GUARDIAN_MASTER_EXECUTION_DIRECTIVE.md
+? docs/ai-guardian/AI_DLP_ARCHITECTURE.md
+? docs/ai-guardian/AI_ENFORCEMENT_ARCHITECTURE.md
+? docs/ai-guardian/AI_MONITORING_COVERAGE_MODEL.md
+? docs/ai-guardian/AI_SECURITY_POLICY_MODEL.md
+? docs/ai-guardian/CURRENT_STATE_ASSESSMENT.md
+? docs/ai-guardian/DECISIONS.md
+? docs/ai-guardian/EMPLOYEE_MONITORING_PRIVACY_STANDARD.md
+? docs/ai-guardian/ENTITY_REUSE_MATRIX.md
+? docs/ai-guardian/EVALUATION_PLAN_AND_BUDGETS.md
+? docs/ai-guardian/EXECUTION_EVIDENCE_INDEX.md
+? docs/ai-guardian/EXT_PROD_001/
+? docs/ai-guardian/EXT_PROD_003/
+? docs/ai-guardian/IMPLEMENTATION_LOG.md
+? docs/ai-guardian/INTEGRATION_IMPLEMENTATION_MATRIX.md
+? docs/ai-guardian/MASTER_ACCEPTANCE_MATRIX.md
+? docs/ai-guardian/METRIC_DEFINITION_REGISTER.md
+? docs/ai-guardian/P0_1_RECOVERY_AND_CLOSURE/
+? docs/ai-guardian/P0_2_GOVERNANCE_DECISION_PACK/
+? docs/ai-guardian/P0_3_INDEPENDENT_ASSURANCE/
+? docs/ai-guardian/PHASE_STATUS.md
+? docs/ai-guardian/PREREQUISITE_MATRIX.md
+? docs/ai-guardian/PROD_001/
+? docs/ai-guardian/README.md
+? docs/ai-guardian/RELEASE_READINESS_REPORT.md
+? docs/ai-guardian/ROLE_AND_PERMISSION_MATRIX.md
+? docs/ai-guardian/SECURITY_CONTAINMENT_SC01/
+? docs/ai-guardian/SECURITY_CONTAINMENT_SC01_HR01/
+? docs/ai-guardian/SENSITIVE_DATA_DETECTION_STANDARD.md
+? docs/ai-guardian/THREAT_MODEL.md
+? docs/ai-guardian/aig-dlp-0.1/
+? docs/ai-guardian/aig-dlp-0/
+? docs/ai-guardian/aig-dlp-1.1/
+? docs/ai-guardian/aig-dlp-1/
+? docs/ai-guardian/assurance/
+? docs/ai-guardian/dlp/
+? docs/ai-guardian/extension-backend/
+? docs/ai-guardian/extension-hardening/
+? docs/ai-guardian/extension-integration/
+? docs/ai-guardian/production-readiness/
+? docs/ai-guardian/proposed-migrations/
+? docs/ai-guardian/remediation/
+? docs/ai-guardian/rtm/
+? docs/ai-guardian/telemetry-policy/
+? docs/architecture/
+? docs/compliance-frameworks/
+? docs/control-mapping/
+? docs/design-system/
+? docs/design/EXECUTIVE_INTELLIGENCE_ACCESSIBILITY_REPORT.md
+? docs/design/EXECUTIVE_INTELLIGENCE_CURRENT_STATE.md
+? docs/design/EXECUTIVE_INTELLIGENCE_DESIGN_SYSTEM.md
+? docs/design/EXECUTIVE_INTELLIGENCE_IMPLEMENTATION_REPORT.md
+? docs/design/EXECUTIVE_INTELLIGENCE_METRIC_DICTIONARY.md
+? docs/design/EXECUTIVE_INTELLIGENCE_REDESIGN.md
+? docs/design/EXECUTIVE_INTELLIGENCE_TEST_REPORT.md
+? docs/design/PHASE2_ACCESSIBILITY_REPORT.md
+? docs/design/PHASE2_API_SECURITY_REPORT.md
+? docs/design/PHASE2_BROWSER_VERIFICATION_REPORT.md
+? docs/design/PHASE2_CURRENT_STATE_REASSESSMENT.md
+? docs/design/PHASE2_DATA_PROVENANCE_REPORT.md
+? docs/design/PHASE2_ENTERPRISE_ANALYTICS_ARCHITECTURE.md
+? docs/design/PHASE2_METRIC_VALIDATION_REPORT.md
+? docs/design/PHASE2_PERFORMANCE_REPORT.md
+? docs/design/PHASE2_PRODUCTION_READINESS_REPORT.md
+? docs/design/PHASE2_TEST_REPORT.md
+? docs/design/SECURITY_ARCHITECTURE_V2_REPORT.md
+? docs/design/screenshots/executive_intelligence_phase2_verified.png
+? docs/design/screenshots/executive_intelligence_verified.png
+? docs/design/screenshots/security-architecture/
+? docs/intelligence/
+? docs/landing-transformation/
+? docs/landing/
+? docs/lira/LIRA_1B_0_COMPLETION_REPORT.md
+? docs/lira/LIRA_1B_0_EXECUTION_PLAN.md
+? docs/lira/LIRA_1B_0_EXECUTIVE_APPROVAL_MATRIX.md
+? docs/lira/LIRA_1B_0_EXECUTIVE_AUTHORIZATION_PACK.md
+? docs/lira/LIRA_1B_0_PLATFORM_PREREQUISITE_ASSESSMENT.md
+? docs/lira/LIRA_1B_0_REPOSITORY_VERIFICATION.md
+? docs/lira/LIRA_1B_0_SECURITY_CONTAINMENT_REGISTER.md
+? docs/lira/LIRA_1_API_SPECIFICATION.md
+? docs/lira/LIRA_1_APPLICABILITY_FRAMEWORK.md
+? docs/lira/LIRA_1_COMPLETION_REPORT.md
+? docs/lira/LIRA_1_CURRENT_STATE_REASSESSMENT.md
+? docs/lira/LIRA_1_ENTERPRISE_ARCHITECTURE.md
+? docs/lira/LIRA_1_LEGAL_DOMAIN_MODEL.md
+? docs/lira/LIRA_1_LEGAL_MATTER_WORKFLOW.md
+? docs/lira/LIRA_1_OBLIGATION_ENGINE.md
+? docs/lira/LIRA_1_REGULATORY_CHANGE_MANAGEMENT.md
+? docs/lira/LIRA_1_SECURITY_ASSESSMENT.md
+? docs/lira/LIRA_1_SOURCE_GOVERNANCE.md
+? docs/lira/LIRA_1_TEST_REPORT.md
+? docs/lira/registers/LIRA-1_Approval_Policy_Catalogue.csv
+? docs/lira/registers/LIRA-1_Audit_Event_Catalogue.csv
+? docs/lira/registers/LIRA-1_Endpoint_Coverage_Register.csv
+? docs/lira/registers/LIRA-1_Entity_Reuse_Matrix.csv
+? docs/lira/registers/LIRA-1_Metric_Definition_Register.csv
+? docs/lira/registers/LIRA-1_Prerequisite_Gate.csv
+? docs/lira/registers/LIRA-1_Role_Qualification_Matrix.csv
+? docs/lira/registers/LIRA_1B_0_EXECUTIVE_APPROVAL_MATRIX.csv
+? docs/live-monitoring/
+? docs/localization/
+? docs/policy-procedure-remediation/
+? docs/skanda-intelligent-experience/
+? docs/skanda-navigator/
+? docs/skanda-onboarding/
+? docs/skanda-transformation/
+? docs/ssdf/
+? docs/testing/
+? docs/ucme/
+? docs/ztna/DELTA_APPLICATION_RECORD.md
+? docs/ztna/L9C_ASA02_JWT_SECURITY_REMEDIATION.md
+? docs/ztna/L9C_AUDIT_SERVICE_AUTHORIZATION.md
+? docs/ztna/L9C_BASELINE_RECORD.md
+? docs/ztna/L9C_DATABASE_DRIVER_ASSURANCE.md
+? docs/ztna/L9C_DELIVERY_NOTE.md
+? docs/ztna/L9C_ENTERPRISE_SECURITY_REMEDIATION_REPORT.md
+? docs/ztna/L9C_INTEGRATED_SECURITY_ASSESSMENT.md
+? docs/ztna/L9C_NDA_CRYPTOGRAPHIC_INTEGRITY.md
+? docs/ztna/L9C_NODE22_COMPATIBILITY.md
+? docs/ztna/L9C_OUTSTANDING_DECISION_REGISTER.md
+? docs/ztna/L9C_RELEASE_BLOCKER_REGISTER.md
+? docs/ztna/L9C_ZTNA020_WEBHOOK_ASSURANCE.md
+? docs/ztna/L9_BASELINE_INTEGRITY_REPORT.md
+? docs/ztna/L9_CROSS_MODULE_COMPATIBILITY.md
+? docs/ztna/L9_DATABASE_SAFETY_ASSESSMENT.md
+? docs/ztna/L9_ENTERPRISE_PRODUCTION_ASSURANCE_REPORT.md
+? docs/ztna/L9_ENTERPRISE_SECURITY_ASSESSMENT.md
+? docs/ztna/L9_EXECUTIVE_MANAGEMENT_SUMMARY.md
+? docs/ztna/L9_GUARD_APPLICATION_RECORD.md
+? docs/ztna/L9_HUMAN_DECISION_GOVERNANCE.md
+? docs/ztna/L9_JWT_PRODUCTION_SECURITY.md
+? docs/ztna/L9_PRODUCTION_OPERATING_MODEL.md
+? docs/ztna/L9_SQLITE_COMPATIBILITY_REPORT.md
+? docs/ztna/L9_WEBHOOK_INTEGRATION_ASSURANCE.md
+? docs/ztna/P1_I7_PROD/
+? docs/ztna/PRODUCTION_ASSURANCE_REPORT.md
+? docs/ztna/PRODUCTION_ASSURANCE_REPORT_REV2.md
+? docs/ztna/PRODUCTION_COMPLETION/
+? docs/ztna/ZTNA_ACCESS_DECISION_ENGINE.md
+? docs/ztna/ZTNA_DECISION_API_CONTRACT.md
+? docs/ztna/ZTNA_DECISION_DATA_MODEL.md
+? docs/ztna/ZTNA_DECISION_PHASE_LEDGER.md
+? docs/ztna/ZTNA_DECISION_SECURITY_MODEL.md
+? docs/ztna/ZTNA_DECISION_TEST_REPORT.md
+? docs/ztna/adr/ADR-007-pilot-storage-topology.md
+? docs/ztna/adr/ADR-008-durable-audit-ledger.md
+? docs/ztna/adr/ADR-009-policy-lifecycle-safe-rollout.md
+? docs/ztna/adr/ADR-010-access-decision-intelligence.md
+? docs/ztna/advanced-security-assessment.md
+? docs/ztna/evidence/
+? docs/ztna/ledger-concurrency-remediation.md
+? docs/ztna/migrations/
+? docs/ztna/observability-and-monitoring.md
+? docs/ztna/performance-benchmark-report.md
+? docs/ztna/webhook-security-assurance.md
+? extension/
+? scripts/benchmarkImportEngine.cjs
+? scripts/scaffoldGlobalLocales.ts
+? scripts/scanProductClaims.cjs
+? scripts/validateExecutiveIntelligence.ts
+? scripts/verifyMigration016.cjs
+? server/controlMappingRoutes.ts
+? server/db/migrations/013_control_mapping_engine.sql
+? server/db/migrations/014_fix_cross_framework_rls.sql
+? server/db/migrations/015_unified_control_mapping_foundation.sql
+? server/db/migrations/016_ucme_library_and_import_governance.sql
+? server/db/migrations/017_pci_dss_and_hipaa_production.sql
+? server/db/migrations/rollback/
+? server/hipaaRoutes.ts
+? server/lib/apiAuthPolicy.ts
+? server/lib/tenantScope.ts
+? server/middleware/deviceAuthMiddleware.ts
+? server/middleware/telemetryValidationMiddleware.ts
+? server/pciDssRoutes.ts
+? server/repositories/ZtnaDecisionRepository.ts
+? server/routes/
+? server/services/ai/
+? server/services/aiGuardian/
+? server/services/controlMapping/
+? server/services/hipaa/
+? server/services/onboarding/
+? server/services/pci/
+? server/services/ztna/ZtnaPolicyLint.ts
+? server/services/ztna/ZtnaSchemaGuard.ts
+? server/services/ztna/ZtnaWebhookVerificationService.ts
+? server/services/ztna/decision/
+? server/ztnaDecisionRoutes.ts
+? src/components/common/DualTermBadge.tsx
+? src/components/common/DualTermInline.tsx
+? src/components/hipaa/
+? src/components/landing/LandingFooter.tsx
+? src/components/landing/LandingHeader.tsx
+? src/components/landing/LandingHero.tsx
+? src/components/landing/ProductPreviewFrame.tsx
+? src/components/landing/landingContent.ts
+? src/components/landing/landingTokens.ts
+? src/components/onboarding/v2/
+? src/components/pci/
+? src/components/ztna/ZtnaDecisionIntelligence.tsx
+? src/components/ztna/ZtnaPolicyLifecyclePanel.tsx
+? src/data/hipaaMasterData.ts
+? src/data/pciDssMasterData.ts
+? src/data/terminology/
+? src/locales/de-DE/
+? src/locales/en-GB/
+? src/locales/en-IN/auth.json
+? src/locales/en-NG/
+? src/locales/en-PH/auth.json
+? src/locales/en-SG/auth.json
+? src/locales/en-US/
+? src/locales/fil-PH/auth.json
+? src/locales/ha-NG/
+? src/locales/hi-IN/auth.json
+? src/locales/ig-NG/
+? src/locales/ja-JP/
+? src/locales/ms-SG/auth.json
+? src/locales/ta-IN/auth.json
+? src/locales/ta-SG/auth.json
+? src/locales/yo-NG/
+? src/locales/zh-SG/auth.json
+? src/services/analytics/
+? src/services/onboarding/
+? src/services/terminology/
+? src/types/terminology.ts
+? tests/agx/
+? tests/ai-guardian/aig-dlp-1-regression-all.ts
+? tests/ai-guardian/characterization-inc2-shared.test.ts
+? tests/ai-guardian/device-enrollment-integration.test.ts
+? tests/ai-guardian/local-e2e-simulation.test.ts
+? tests/ai-guardian/telemetry-policy-integration.test.ts
+? tests/ai-guardian/telemetry-privacy-redteam.test.ts
+? tests/ai-guardian/ws1-telemetry-containment.test.ts
+? tests/ai-guardian/ws1-webhook-security.test.ts
+? tests/ai-guardian/ws2-tenant-isolation.test.ts
+? tests/ai-guardian/ws3-activation-lock-multiprocess.test.ts
+? tests/ai-guardian/ws3-cryptographic-architecture.test.ts
+? tests/ai-guardian/ws4-payload-privacy.test.ts
+? tests/ai-guardian/ws5-persistence-cache.test.ts
+? tests/ai-guardian/ws6-database-rehearsal.test.ts
+? tests/ai-guardian/ws7-activation-lock.test.ts
+? tests/ai/
+? tests/aig-p01-rbac-containment.test.ts
+? tests/auth-security-hardening.test.ts
+? tests/ci/
+? tests/control-mapping/
+? tests/executive-intelligence.test.ts
+? tests/hipaa-compliance.test.ts
+? tests/live-monitoring-data-integrity.test.ts
+? tests/live-monitoring-rbac.test.ts
+? tests/live-monitoring-security.test.ts
+? tests/onboarding/
+? tests/pci-dss-compliance.test.ts
+? tests/policy-procedure-completion.test.ts
+? tests/policy-procedure-generation.test.ts
+? tests/policy-procedure-reproduction.test.ts
+? tests/security/
+? tests/tenant-isolation/
+? tests/ui/security-architecture-v2.test.ts
+? tests/ui/ztna-command-center.ui.cjs
+? tests/ui/ztna-decision-intelligence.ui.cjs
+? tests/unit/executive-intelligence.test.ts
+? tests/vitest.setup.ts
+? tests/ztna-decision-adversarial.test.ts
+? tests/ztna-decision-api-hardening.test.ts
+? tests/ztna-decision-audit-double.test.ts
+? tests/ztna-decision-equivalence.test.ts
+? tests/ztna-decision-integrity-extended.test.ts
+? tests/ztna-decision-intelligence.test.ts
+? tests/ztna-decision-latency.bench.ts
+? tests/ztna-decision-ledger-concurrency.test.ts
+? tests/ztna-decision-schema.test.ts
+? tests/ztna-decision-viewer-privacy.test.ts
+? tests/ztna-decision-volume.bench.ts
+? tests/ztna-decision-volume.writer.ts
+? tests/ztna-policy-lifecycle.test.ts
+? tests/ztna-schema-guard.test.ts
+? tests/ztna/decisionCorpus.ts
+? tests/ztna/ledgerConcurrencyChild.ts
+? tests/ztna/schemaGuardChild.ts
+? tsc_diag_now.txt
+? tsc_output.txt

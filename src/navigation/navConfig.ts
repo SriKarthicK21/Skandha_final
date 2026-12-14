@@ -87,6 +87,8 @@ export const NAV_DESTINATIONS: NavDestination[] = [
       { moduleId: 'iso27701_pims', label: 'Privacy (ISO 27701)', technical: 'ISO/IEC 27701 PIMS' },
       { moduleId: 'dpdp', label: 'India data law (DPDP)', technical: 'DPDP Act 2023' },
       { moduleId: 'mas_trm', label: 'Singapore MAS TRM', technical: 'MAS TRM 2021' },
+      { moduleId: 'hipaa', label: 'Healthcare (HIPAA)', technical: 'HIPAA Security, Privacy & Breach Rules (45 CFR Parts 160 & 164)' },
+      { moduleId: 'pci_dss', label: 'Payment Cards (PCI-DSS v4.0)', technical: 'PCI DSS v4.0.1 Reqs 1–12 & CDE Scope' },
     ],
   },
   {

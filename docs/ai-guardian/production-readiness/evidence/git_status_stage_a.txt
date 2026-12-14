@@ -1,0 +1,438 @@
+A  .ws2-scan.mjs
+A  .ws2-scan2.mjs
+ D ISMS-POL-01_Access_Control_Policy_ISO27001_Formatted.pdf
+ D ISMS-POL-01______________ISO27001_Formatted.pdf
+ D LICENSE.txt
+ D README-DESKTOP.md
+ D README.md
+ D build-desktop.bat
+ D build-desktop.ps1
+ D bun.lock
+ D catalogue_table.md
+ M docs/lira/DECISIONS.md
+ M docs/lira/IMPLEMENTATION_LOG.md
+ M docs/lira/PHASE_STATUS.md
+ M docs/ztna/04-defect-register.md
+ M docs/ztna/production-readiness.md
+ M docs/ztna/progress.md
+ D electron-builder.json
+ D metadata.json
+ M package-lock.json
+MM package.json
+MM server.ts
+ M server/apiV1Routes.ts
+ M server/authRoutes.ts
+ M server/config/environmentConfig.ts
+ M server/crossFrameworkComplianceRoutes.ts
+ M server/dashboardRoutes.ts
+ M server/db/sqliteManager.ts
+ M server/discoveryRoutes.ts
+ M server/frameworkFactoryRoutes.ts
+ M server/governanceFoundationRoutes.ts
+ M server/implementationRoutes.ts
+ M server/lib/aiResponseCache.ts
+A  server/lib/persistenceKeyGuard.ts
+M  server/lib/tenantGuard.ts
+ M server/liveMonitoringRoutes.ts
+M  server/middleware/aiAccess.ts
+ M server/middleware/authMiddleware.ts
+ M server/middleware/rbacMiddleware.ts
+ M server/onboardingRoutes.ts
+ M server/phase12ApiRoutes.ts
+ M server/policyGenerationRoutes.ts
+ M server/policyGovernanceRoutes.ts
+ M server/rbac/permissions.ts
+ M server/repositories/MySqlGrcRepository.ts
+ M server/repositories/ZtnaRepository.ts
+ M server/services/AuthSessionService.ts
+ M server/services/EnterpriseAuditService.ts
+ M server/services/EnterpriseDocumentationEngine.ts
+ M server/services/EnterpriseSecretsManager.ts
+ M server/services/PolicyAcknowledgementSecurityService.ts
+ M server/services/PolicyDocxGenerator.ts
+ M server/services/PolicyGovernanceEngine.ts
+ M server/services/PolicyQualityEngine.ts
+ M server/services/liveMonitoring/LiveMonitoringPipeline.ts
+ M server/services/liveMonitoring/signalNormalization.ts
+ M server/services/ztna/ZtnaBackgroundJobs.ts
+ M server/services/ztna/ZtnaErrors.ts
+ M server/services/ztna/ZtnaGrcIntegrationService.ts
+ M server/services/ztna/ZtnaPolicyEngine.ts
+ M server/services/ztna/ZtnaPolicyService.ts
+ M server/services/ztna/ZtnaSecurityEventPipeline.ts
+ M server/telemetryMonitoringRoutes.ts
+ M server/ztnaRoutes.ts
+ M src/App.tsx
+ M src/components/ai/AICopilotWidget.tsx
+ M src/components/ai/CopilotPositionManager.ts
+ M src/components/analytics/ComplianceMaturityScorecard.tsx
+ M src/components/auth/EnterpriseArchitectureVisual.tsx
+ M src/components/auth/LoginPage.tsx
+ M src/components/brandguard/BrandGuardModule.tsx
+ M src/components/common/CountryFlag.tsx
+ M src/components/common/ToastContainer.tsx
+ M src/components/dashboard/ExecutiveAdvancedVisualizations.tsx
+ M src/components/executive/CISOExecutiveOnePager.tsx
+ M src/components/framework-factory/CrossFrameworkGraphView.tsx
+ M src/components/governance/Clause42StakeholderObligations.tsx
+ M src/components/grc/ControlTestingWorkspace.tsx
+ M src/components/grc/MyWorkWorkspace.tsx
+ M src/components/grc/OrganizationalDiscoveryWorkspace.tsx
+ M src/components/grc/PolicyGovernanceWorkspace.tsx
+ M src/components/integrations/IntegrationsWorkspace.tsx
+ M src/components/iso/ISOImplementationJourneyModule.tsx
+ M src/components/landing/LandingPage.tsx
+ M src/components/language/LanguageSelector.tsx
+ M src/components/layout/FontReadabilityMenu.tsx
+ M src/components/layout/GlobalFooter.tsx
+ M src/components/layout/Header.tsx
+ M src/components/layout/Sidebar.tsx
+ M src/components/live-monitoring/LiveMonitoringWorkspace.tsx
+ M src/components/mas/MASModuleInapplicableView.tsx
+ M src/components/modules/AIPolicyGeneratorModule.tsx
+ M src/components/modules/CrossFrameworkCrosswalkModule.tsx
+ M src/components/modules/PoliciesModule.tsx
+ M src/components/modules/UserAccessManagementModule.tsx
+ M src/components/navigation/CommandPalette.tsx
+ M src/components/policies/Clause52And75AuditEvidenceHub.tsx
+ M src/components/policies/PolicyImplementationRemediationHub.tsx
+ M src/components/policies/PolicySignatureModal.tsx
+ M src/components/policies/PolicyWaiverRegisterHub.tsx
+ M src/components/saas/EnterpriseSaaSHub.tsx
+ M src/components/scope/ScopePageHeader.tsx
+ M src/components/soa/SoADocumentPreviewModal.tsx
+ M src/components/soa/SoAVersionDiffModal.tsx
+ M src/components/support/CustomerSupportWorkspace.tsx
+ M src/components/trust/CustomerTrustCenterWorkspace.tsx
+ M src/components/workspaces/AuditAssuranceWorkspace.tsx
+ M src/components/workspaces/ComplianceWorkspace.tsx
+ M src/components/workspaces/PlatformSettingsWorkspace.tsx
+ M src/components/workspaces/RiskWorkspace.tsx
+ M src/components/workspaces/WorkspaceLayout.tsx
+ M src/components/ztna/ZtnaCommandCenter.tsx
+MM src/context/GRCContext.tsx
+ M src/data/frameworkMasterCatalogData.ts
+ M src/data/initialData.ts
+ M src/data/iso42001MasterData.ts
+ M src/data/masRegulatoryMasterData.ts
+ M src/data/trustCenterData.ts
+ M src/i18n/bundledResources.ts
+ M src/i18n/config.ts
+ M src/i18n/languageDetector.ts
+ M src/i18n/localeRegistry.ts
+ M src/index.css
+ M src/main.tsx
+ M src/navigation/legacyRouteMap.ts
+ M src/navigation/navConfig.ts
+ M src/services/auth/identityGatewayService.ts
+ M src/services/brandguard/brandguardEasmService.ts
+ M src/services/compliance/ComplianceProgramEngine.ts
+ M src/services/compliance/CrossFrameworkComplianceEngine.ts
+ M src/services/compliance/implementationOrchestrationService.ts
+ M src/services/governanceFoundationService.ts
+ M src/services/liveMonitoring/liveMonitoringApiClient.ts
+ M src/services/questionnaire/questionnaireApiClient.ts
+ M src/services/telemetry/TelemetryService.ts
+ M src/services/telemetry/enterpriseRealTimeService.ts
+ M src/types/brandguard.ts
+ M src/types/frameworkFactoryTypes.ts
+ M src/types/i18n.ts
+ M src/types/identityTypes.ts
+ M src/types/regulatoryTypes.ts
+ M src/types/ztnaTypes.ts
+ M src/utils/frameworkVisibility.ts
+ M src/utils/policyLifecycleUtils.ts
+ M src/utils/rbacFrontend.ts
+ M src/utils/rbacPermissions.ts
+A  tests/ai-guardian/persistence-tenant-isolation.test.ts
+ M tests/implementation-orchestration-engine.test.ts
+ M tests/map-visualization.test.ts
+ M tests/multilingual-localization-engine.test.ts
+ M tests/ztna-cae-pipeline.test.ts
+ M tests/ztna-policy-engine.test.ts
+ M tests/ztna-security-verification.test.ts
+ M tests/ztna/env.ts
+ M tests/ztna/helpers.ts
+ M vitest.config.ts
+?? .aig1-xfer/
+?? .wxt/
+?? docs/ai-guardian/AIG_DEPENDENCY_GRAPH.md
+?? docs/ai-guardian/AIG_DLP_0_COMPLETION_REPORT.md
+?? docs/ai-guardian/AIG_GUARDIAN_MASTER_EXECUTION_DIRECTIVE.md
+?? docs/ai-guardian/AI_DLP_ARCHITECTURE.md
+?? docs/ai-guardian/AI_ENFORCEMENT_ARCHITECTURE.md
+?? docs/ai-guardian/AI_MONITORING_COVERAGE_MODEL.md
+?? docs/ai-guardian/AI_SECURITY_POLICY_MODEL.md
+?? docs/ai-guardian/CURRENT_STATE_ASSESSMENT.md
+?? docs/ai-guardian/DECISIONS.md
+?? docs/ai-guardian/EMPLOYEE_MONITORING_PRIVACY_STANDARD.md
+?? docs/ai-guardian/ENTITY_REUSE_MATRIX.md
+?? docs/ai-guardian/EVALUATION_PLAN_AND_BUDGETS.md
+?? docs/ai-guardian/EXECUTION_EVIDENCE_INDEX.md
+?? docs/ai-guardian/EXT_PROD_001/
+?? docs/ai-guardian/EXT_PROD_003/
+?? docs/ai-guardian/IMPLEMENTATION_LOG.md
+?? docs/ai-guardian/INTEGRATION_IMPLEMENTATION_MATRIX.md
+?? docs/ai-guardian/MASTER_ACCEPTANCE_MATRIX.md
+?? docs/ai-guardian/METRIC_DEFINITION_REGISTER.md
+?? docs/ai-guardian/P0_1_RECOVERY_AND_CLOSURE/
+?? docs/ai-guardian/P0_2_GOVERNANCE_DECISION_PACK/
+?? docs/ai-guardian/P0_3_INDEPENDENT_ASSURANCE/
+?? docs/ai-guardian/PHASE_STATUS.md
+?? docs/ai-guardian/PREREQUISITE_MATRIX.md
+?? docs/ai-guardian/PROD_001/
+?? docs/ai-guardian/README.md
+?? docs/ai-guardian/RELEASE_READINESS_REPORT.md
+?? docs/ai-guardian/ROLE_AND_PERMISSION_MATRIX.md
+?? docs/ai-guardian/SECURITY_CONTAINMENT_SC01/
+?? docs/ai-guardian/SECURITY_CONTAINMENT_SC01_HR01/
+?? docs/ai-guardian/SENSITIVE_DATA_DETECTION_STANDARD.md
+?? docs/ai-guardian/THREAT_MODEL.md
+?? docs/ai-guardian/aig-dlp-0.1/
+?? docs/ai-guardian/aig-dlp-0/
+?? docs/ai-guardian/aig-dlp-1.1/
+?? docs/ai-guardian/aig-dlp-1/
+?? docs/ai-guardian/assurance/
+?? docs/ai-guardian/dlp/
+?? docs/ai-guardian/extension-backend/
+?? docs/ai-guardian/extension-hardening/
+?? docs/ai-guardian/extension-integration/
+?? docs/ai-guardian/proposed-migrations/
+?? docs/ai-guardian/rtm/
+?? docs/ai-guardian/telemetry-policy/
+?? docs/architecture/
+?? docs/compliance-frameworks/
+?? docs/control-mapping/
+?? docs/design-system/
+?? docs/design/EXECUTIVE_INTELLIGENCE_ACCESSIBILITY_REPORT.md
+?? docs/design/EXECUTIVE_INTELLIGENCE_CURRENT_STATE.md
+?? docs/design/EXECUTIVE_INTELLIGENCE_DESIGN_SYSTEM.md
+?? docs/design/EXECUTIVE_INTELLIGENCE_IMPLEMENTATION_REPORT.md
+?? docs/design/EXECUTIVE_INTELLIGENCE_METRIC_DICTIONARY.md
+?? docs/design/EXECUTIVE_INTELLIGENCE_REDESIGN.md
+?? docs/design/EXECUTIVE_INTELLIGENCE_TEST_REPORT.md
+?? docs/design/PHASE2_ACCESSIBILITY_REPORT.md
+?? docs/design/PHASE2_API_SECURITY_REPORT.md
+?? docs/design/PHASE2_BROWSER_VERIFICATION_REPORT.md
+?? docs/design/PHASE2_CURRENT_STATE_REASSESSMENT.md
+?? docs/design/PHASE2_DATA_PROVENANCE_REPORT.md
+?? docs/design/PHASE2_ENTERPRISE_ANALYTICS_ARCHITECTURE.md
+?? docs/design/PHASE2_METRIC_VALIDATION_REPORT.md
+?? docs/design/PHASE2_PERFORMANCE_REPORT.md
+?? docs/design/PHASE2_PRODUCTION_READINESS_REPORT.md
+?? docs/design/PHASE2_TEST_REPORT.md
+?? docs/design/SECURITY_ARCHITECTURE_V2_REPORT.md
+?? docs/design/screenshots/executive_intelligence_phase2_verified.png
+?? docs/design/screenshots/executive_intelligence_verified.png
+?? docs/design/screenshots/security-architecture/
+?? docs/intelligence/
+?? docs/landing-transformation/
+?? docs/lira/LIRA_1B_0_COMPLETION_REPORT.md
+?? docs/lira/LIRA_1B_0_EXECUTION_PLAN.md
+?? docs/lira/LIRA_1B_0_EXECUTIVE_APPROVAL_MATRIX.md
+?? docs/lira/LIRA_1B_0_EXECUTIVE_AUTHORIZATION_PACK.md
+?? docs/lira/LIRA_1B_0_PLATFORM_PREREQUISITE_ASSESSMENT.md
+?? docs/lira/LIRA_1B_0_REPOSITORY_VERIFICATION.md
+?? docs/lira/LIRA_1B_0_SECURITY_CONTAINMENT_REGISTER.md
+?? docs/lira/LIRA_1_API_SPECIFICATION.md
+?? docs/lira/LIRA_1_APPLICABILITY_FRAMEWORK.md
+?? docs/lira/LIRA_1_COMPLETION_REPORT.md
+?? docs/lira/LIRA_1_CURRENT_STATE_REASSESSMENT.md
+?? docs/lira/LIRA_1_ENTERPRISE_ARCHITECTURE.md
+?? docs/lira/LIRA_1_LEGAL_DOMAIN_MODEL.md
+?? docs/lira/LIRA_1_LEGAL_MATTER_WORKFLOW.md
+?? docs/lira/LIRA_1_OBLIGATION_ENGINE.md
+?? docs/lira/LIRA_1_REGULATORY_CHANGE_MANAGEMENT.md
+?? docs/lira/LIRA_1_SECURITY_ASSESSMENT.md
+?? docs/lira/LIRA_1_SOURCE_GOVERNANCE.md
+?? docs/lira/LIRA_1_TEST_REPORT.md
+?? docs/lira/registers/LIRA-1_Approval_Policy_Catalogue.csv
+?? docs/lira/registers/LIRA-1_Audit_Event_Catalogue.csv
+?? docs/lira/registers/LIRA-1_Endpoint_Coverage_Register.csv
+?? docs/lira/registers/LIRA-1_Entity_Reuse_Matrix.csv
+?? docs/lira/registers/LIRA-1_Metric_Definition_Register.csv
+?? docs/lira/registers/LIRA-1_Prerequisite_Gate.csv
+?? docs/lira/registers/LIRA-1_Role_Qualification_Matrix.csv
+?? docs/lira/registers/LIRA_1B_0_EXECUTIVE_APPROVAL_MATRIX.csv
+?? docs/live-monitoring/
+?? docs/localization/
+?? docs/policy-procedure-remediation/
+?? docs/skanda-intelligent-experience/
+?? docs/skanda-navigator/
+?? docs/skanda-onboarding/
+?? docs/skanda-transformation/
+?? docs/ssdf/
+?? docs/testing/
+?? docs/ucme/
+?? docs/ztna/DELTA_APPLICATION_RECORD.md
+?? docs/ztna/L9C_ASA02_JWT_SECURITY_REMEDIATION.md
+?? docs/ztna/L9C_AUDIT_SERVICE_AUTHORIZATION.md
+?? docs/ztna/L9C_BASELINE_RECORD.md
+?? docs/ztna/L9C_DATABASE_DRIVER_ASSURANCE.md
+?? docs/ztna/L9C_DELIVERY_NOTE.md
+?? docs/ztna/L9C_ENTERPRISE_SECURITY_REMEDIATION_REPORT.md
+?? docs/ztna/L9C_INTEGRATED_SECURITY_ASSESSMENT.md
+?? docs/ztna/L9C_NDA_CRYPTOGRAPHIC_INTEGRITY.md
+?? docs/ztna/L9C_NODE22_COMPATIBILITY.md
+?? docs/ztna/L9C_OUTSTANDING_DECISION_REGISTER.md
+?? docs/ztna/L9C_RELEASE_BLOCKER_REGISTER.md
+?? docs/ztna/L9C_ZTNA020_WEBHOOK_ASSURANCE.md
+?? docs/ztna/L9_BASELINE_INTEGRITY_REPORT.md
+?? docs/ztna/L9_CROSS_MODULE_COMPATIBILITY.md
+?? docs/ztna/L9_DATABASE_SAFETY_ASSESSMENT.md
+?? docs/ztna/L9_ENTERPRISE_PRODUCTION_ASSURANCE_REPORT.md
+?? docs/ztna/L9_ENTERPRISE_SECURITY_ASSESSMENT.md
+?? docs/ztna/L9_EXECUTIVE_MANAGEMENT_SUMMARY.md
+?? docs/ztna/L9_GUARD_APPLICATION_RECORD.md
+?? docs/ztna/L9_HUMAN_DECISION_GOVERNANCE.md
+?? docs/ztna/L9_JWT_PRODUCTION_SECURITY.md
+?? docs/ztna/L9_PRODUCTION_OPERATING_MODEL.md
+?? docs/ztna/L9_SQLITE_COMPATIBILITY_REPORT.md
+?? docs/ztna/L9_WEBHOOK_INTEGRATION_ASSURANCE.md
+?? docs/ztna/P1_I7_PROD/
+?? docs/ztna/PRODUCTION_ASSURANCE_REPORT.md
+?? docs/ztna/PRODUCTION_ASSURANCE_REPORT_REV2.md
+?? docs/ztna/PRODUCTION_COMPLETION/
+?? docs/ztna/ZTNA_ACCESS_DECISION_ENGINE.md
+?? docs/ztna/ZTNA_DECISION_API_CONTRACT.md
+?? docs/ztna/ZTNA_DECISION_DATA_MODEL.md
+?? docs/ztna/ZTNA_DECISION_PHASE_LEDGER.md
+?? docs/ztna/ZTNA_DECISION_SECURITY_MODEL.md
+?? docs/ztna/ZTNA_DECISION_TEST_REPORT.md
+?? docs/ztna/adr/ADR-007-pilot-storage-topology.md
+?? docs/ztna/adr/ADR-008-durable-audit-ledger.md
+?? docs/ztna/adr/ADR-009-policy-lifecycle-safe-rollout.md
+?? docs/ztna/adr/ADR-010-access-decision-intelligence.md
+?? docs/ztna/advanced-security-assessment.md
+?? docs/ztna/evidence/
+?? docs/ztna/ledger-concurrency-remediation.md
+?? docs/ztna/migrations/
+?? docs/ztna/observability-and-monitoring.md
+?? docs/ztna/performance-benchmark-report.md
+?? docs/ztna/webhook-security-assurance.md
+?? extension/
+?? scripts/benchmarkImportEngine.cjs
+?? scripts/scaffoldGlobalLocales.ts
+?? scripts/scanProductClaims.cjs
+?? scripts/validateExecutiveIntelligence.ts
+?? scripts/verifyMigration016.cjs
+?? server/controlMappingRoutes.ts
+?? server/db/migrations/013_control_mapping_engine.sql
+?? server/db/migrations/014_fix_cross_framework_rls.sql
+?? server/db/migrations/015_unified_control_mapping_foundation.sql
+?? server/db/migrations/016_ucme_library_and_import_governance.sql
+?? server/db/migrations/017_pci_dss_and_hipaa_production.sql
+?? server/db/migrations/rollback/
+?? server/hipaaRoutes.ts
+?? server/lib/apiAuthPolicy.ts
+?? server/lib/tenantScope.ts
+?? server/middleware/deviceAuthMiddleware.ts
+?? server/middleware/telemetryValidationMiddleware.ts
+?? server/pciDssRoutes.ts
+?? server/repositories/ZtnaDecisionRepository.ts
+?? server/routes/
+?? server/services/ai/
+?? server/services/aiGuardian/
+?? server/services/controlMapping/
+?? server/services/hipaa/
+?? server/services/onboarding/
+?? server/services/pci/
+?? server/services/ztna/ZtnaPolicyLint.ts
+?? server/services/ztna/ZtnaSchemaGuard.ts
+?? server/services/ztna/ZtnaWebhookVerificationService.ts
+?? server/services/ztna/decision/
+?? server/ztnaDecisionRoutes.ts
+?? src/components/common/DualTermBadge.tsx
+?? src/components/common/DualTermInline.tsx
+?? src/components/hipaa/
+?? src/components/landing/LandingFooter.tsx
+?? src/components/landing/LandingHeader.tsx
+?? src/components/landing/LandingHero.tsx
+?? src/components/landing/ProductPreviewFrame.tsx
+?? src/components/landing/landingContent.ts
+?? src/components/landing/landingTokens.ts
+?? src/components/onboarding/v2/
+?? src/components/pci/
+?? src/components/ztna/ZtnaDecisionIntelligence.tsx
+?? src/components/ztna/ZtnaPolicyLifecyclePanel.tsx
+?? src/data/hipaaMasterData.ts
+?? src/data/pciDssMasterData.ts
+?? src/data/terminology/
+?? src/locales/de-DE/
+?? src/locales/en-GB/
+?? src/locales/en-IN/auth.json
+?? src/locales/en-NG/
+?? src/locales/en-PH/auth.json
+?? src/locales/en-SG/auth.json
+?? src/locales/en-US/
+?? src/locales/fil-PH/auth.json
+?? src/locales/ha-NG/
+?? src/locales/hi-IN/auth.json
+?? src/locales/ig-NG/
+?? src/locales/ja-JP/
+?? src/locales/ms-SG/auth.json
+?? src/locales/ta-IN/auth.json
+?? src/locales/ta-SG/auth.json
+?? src/locales/yo-NG/
+?? src/locales/zh-SG/auth.json
+?? src/services/analytics/
+?? src/services/onboarding/
+?? src/services/terminology/
+?? src/types/terminology.ts
+?? tests/agx/
+?? tests/ai-guardian/aig-dlp-1-regression-all.ts
+?? tests/ai-guardian/characterization-inc2-shared.test.ts
+?? tests/ai-guardian/device-enrollment-integration.test.ts
+?? tests/ai-guardian/local-e2e-simulation.test.ts
+?? tests/ai-guardian/telemetry-policy-integration.test.ts
+?? tests/ai-guardian/telemetry-privacy-redteam.test.ts
+?? tests/ai-guardian/ws1-telemetry-containment.test.ts
+?? tests/ai-guardian/ws1-webhook-security.test.ts
+?? tests/ai-guardian/ws2-tenant-isolation.test.ts
+?? tests/ai-guardian/ws3-activation-lock-multiprocess.test.ts
+?? tests/ai-guardian/ws3-cryptographic-architecture.test.ts
+?? tests/ai-guardian/ws4-payload-privacy.test.ts
+?? tests/ai-guardian/ws5-persistence-cache.test.ts
+?? tests/ai-guardian/ws6-database-rehearsal.test.ts
+?? tests/ai-guardian/ws7-activation-lock.test.ts
+?? tests/ai/
+?? tests/aig-p01-rbac-containment.test.ts
+?? tests/auth-security-hardening.test.ts
+?? tests/ci/
+?? tests/control-mapping/
+?? tests/executive-intelligence.test.ts
+?? tests/hipaa-compliance.test.ts
+?? tests/live-monitoring-data-integrity.test.ts
+?? tests/live-monitoring-rbac.test.ts
+?? tests/live-monitoring-security.test.ts
+?? tests/onboarding/
+?? tests/pci-dss-compliance.test.ts
+?? tests/policy-procedure-completion.test.ts
+?? tests/policy-procedure-generation.test.ts
+?? tests/policy-procedure-reproduction.test.ts
+?? tests/security/
+?? tests/tenant-isolation/
+?? tests/ui/security-architecture-v2.test.ts
+?? tests/ui/ztna-command-center.ui.cjs
+?? tests/ui/ztna-decision-intelligence.ui.cjs
+?? tests/unit/executive-intelligence.test.ts
+?? tests/vitest.setup.ts
+?? tests/ztna-decision-adversarial.test.ts
+?? tests/ztna-decision-api-hardening.test.ts
+?? tests/ztna-decision-audit-double.test.ts
+?? tests/ztna-decision-equivalence.test.ts
+?? tests/ztna-decision-integrity-extended.test.ts
+?? tests/ztna-decision-intelligence.test.ts
+?? tests/ztna-decision-latency.bench.ts
+?? tests/ztna-decision-ledger-concurrency.test.ts
+?? tests/ztna-decision-schema.test.ts
+?? tests/ztna-decision-viewer-privacy.test.ts
+?? tests/ztna-decision-volume.bench.ts
+?? tests/ztna-decision-volume.writer.ts
+?? tests/ztna-policy-lifecycle.test.ts
+?? tests/ztna-schema-guard.test.ts
+?? tests/ztna/decisionCorpus.ts
+?? tests/ztna/ledgerConcurrencyChild.ts
+?? tests/ztna/schemaGuardChild.ts
+?? tsc_diag_now.txt
+?? tsc_output.txt

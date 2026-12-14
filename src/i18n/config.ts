@@ -12,16 +12,25 @@ export const SUPPORTED_LOCALES_LIST: SupportedLocale[] = [
   'en-IN',
   'ta-IN',
   'hi-IN',
+  'en-US',
+  'en-GB',
+  'de-DE',
+  'en-PH',
+  'fil-PH',
   'en-SG',
   'zh-SG',
   'ms-SG',
   'ta-SG',
-  'en-PH',
-  'fil-PH'
+  'ja-JP',
+  'en-NG',
+  'ha-NG',
+  'yo-NG',
+  'ig-NG'
 ];
 
 export const TRANSLATION_NAMESPACES = [
   'common',
+  'auth',
   'navigation',
   'dashboard',
   'governance',
@@ -43,7 +52,7 @@ export const TRANSLATION_NAMESPACES = [
 
 export type TranslationNamespace = typeof TRANSLATION_NAMESPACES[number];
 
-export const CORE_NAMESPACES: TranslationNamespace[] = ['common', 'navigation'];
+export const CORE_NAMESPACES: TranslationNamespace[] = ['common', 'navigation', 'auth'];
 
 export const STORAGE_KEYS = {
   USER_LOCALE: 'skanda_user_locale_v1',

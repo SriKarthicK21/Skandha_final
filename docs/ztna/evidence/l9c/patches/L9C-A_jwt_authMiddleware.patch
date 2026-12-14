@@ -1,0 +1,86 @@
+diff --git a/server/middleware/authMiddleware.ts b/server/middleware/authMiddleware.ts
+index 74a7d54..1a2b66c 100644
+--- a/server/middleware/authMiddleware.ts
++++ b/server/middleware/authMiddleware.ts
+@@ -55,23 +55,44 @@ const JWT_ISSUER = process.env.JWT_ISSUER || 'skanda-grc-auth';
+ const JWT_AUDIENCE = process.env.JWT_AUDIENCE || 'skanda-grc-api';
+ const MIN_SECRET_LENGTH = 32;
+ 
++/**
++ * L9C ASA-02 (PROPOSED for platform-authentication owner approval): the deployment environment is the explicit
++ * SKANDA_ENV in {development, test, staging, production}. Missing or unknown values are treated as production, and
++ * NODE_ENV=production can never be relaxed by SKANDA_ENV. Production and staging refuse to start when the signing
++ * key is missing, empty, too short, or equal to the local development value; there is no fallback key there.
++ */
++export function resolveSkandaEnv(): 'development' | 'test' | 'staging' | 'production' {
++  const raw = String(process.env.SKANDA_ENV || '').trim().toLowerCase();
++  const env = (['development', 'test', 'staging', 'production'] as const).find(e => e === raw) || 'production';
++  if (process.env.NODE_ENV === 'production' && (env === 'development' || env === 'test')) return 'production';
++  return env;
++}
++
++function devSecretFileValue(): string | null {
++  try {
++    const file = path.join(path.resolve(process.cwd(), 'data'), '.dev-jwt-secret');
++    return fs.existsSync(file) ? fs.readFileSync(file, 'utf8').trim() : null;
++  } catch { return null; }
++}
++
+ function resolveJwtSecret(): string {
+   const configured = process.env.JWT_SECRET;
+-  if (configured && configured.length >= MIN_SECRET_LENGTH) {
+-    return configured;
+-  }
+-  if (process.env.NODE_ENV === 'production') {
++  const env = resolveSkandaEnv();
++  if (env === 'production' || env === 'staging') {
+     if (!configured) {
+-      throw new Error(
+-        'FATAL: JWT_SECRET is not set. Refusing to boot in production without an ' +
+-        'operator-managed signing secret (generate 32+ random bytes).'
+-      );
++      throw new Error(`FATAL: JWT_SECRET is not set. Refusing to start (SKANDA_ENV resolved to ${env}); configure an operator-managed signing key of at least ${MIN_SECRET_LENGTH} characters.`);
++    }
++    if (configured.length < MIN_SECRET_LENGTH) {
++      throw new Error(`FATAL: JWT_SECRET is shorter than ${MIN_SECRET_LENGTH} characters. Refusing to start (SKANDA_ENV resolved to ${env}).`);
++    }
++    const dev = devSecretFileValue();
++    if (dev && dev === configured.trim()) {
++      throw new Error(`FATAL: JWT_SECRET equals the local development key (data/.dev-jwt-secret). Refusing to start (SKANDA_ENV resolved to ${env}).`);
+     }
+-    throw new Error(
+-      `FATAL: JWT_SECRET is only ${configured.length} characters; ` +
+-      `production requires at least ${MIN_SECRET_LENGTH}.`
+-    );
++    return configured;
+   }
++  // Explicit development / test only.
++  if (configured && configured.length >= MIN_SECRET_LENGTH) return configured;
+   if (configured) {
+     console.warn('[auth] JWT_SECRET is shorter than 32 characters; acceptable for development only.');
+     return configured;
+@@ -201,6 +222,10 @@ export function verifyJwtToken(token: string): { valid: boolean; claims?: any; e
+     if (header.alg !== 'HS256' || header.typ !== 'JWT') {
+       return { valid: false, error: 'Unsupported JWT algorithm or format' };
+     }
++    // L9C ASA-02 (PROPOSED): never accept header-supplied key material or key locations.
++    if (['jku', 'x5u', 'jwk', 'x5c'].some(k => Object.prototype.hasOwnProperty.call(header, k))) {
++      return { valid: false, error: 'JWT header carries key material or a key location, which is not accepted' };
++    }
+ 
+     const claims = JSON.parse(base64UrlDecode(encodedClaims));
+     const now = Math.floor(Date.now() / 1000);
+@@ -215,8 +240,11 @@ export function verifyJwtToken(token: string): { valid: boolean; claims?: any; e
+       return { valid: false, error: `Invalid audience: expected ${JWT_AUDIENCE}` };
+     }
+ 
+-    // Validate Expiry
+-    if (claims.exp && claims.exp < now) {
++    // Validate Expiry (L9C ASA-01, PROPOSED: exp is mandatory)
++    if (typeof claims.exp !== 'number') {
++      return { valid: false, error: 'Token has no expiry' };
++    }
++    if (claims.exp < now) {
+       return { valid: false, error: 'Token has expired' };
+     }
+ 

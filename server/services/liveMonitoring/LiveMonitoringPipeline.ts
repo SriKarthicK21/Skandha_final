@@ -346,7 +346,7 @@ export class LiveMonitoringPipeline {
             sourceEventSha256: computePayloadSha256(params.input?.payload ?? null),
             receivedFromUntrustedChannel: params.binding.receivedFromUntrustedChannel,
             signatureVerification: params.binding.signatureVerification,
-            rawPayloadPreserved: true
+            rawPayloadPreserved: false
           },
           correlationId: `corr-rejected-${crypto.randomUUID().slice(0, 12)}`,
           idempotencyKey: `rejected|${params.binding.tenantId}|${params.binding.connectorId}|${computePayloadSha256(params.input?.payload ?? null)}|${Date.now()}`,
@@ -371,6 +371,23 @@ export class LiveMonitoringPipeline {
 
     if (!saved.created) {
       const existing = saved.signal;
+
+      // Section 6.2: same key with a different payload is rejected or quarantined per established contract
+      const payloadHashMismatch =
+        existing.provenance?.sourceEventSha256 &&
+        signal.provenance?.sourceEventSha256 &&
+        existing.provenance.sourceEventSha256 !== signal.provenance.sourceEventSha256;
+
+      if (payloadHashMismatch) {
+        return {
+          accepted: false,
+          processingStatus: 'REJECTED_MALFORMED',
+          signalId: existing.id,
+          duplicate: false,
+          reason: 'Conflicting payload hash detected for existing idempotency key. Request is rejected to prevent payload tampering.'
+        };
+      }
+
       const duplicateStatus: SignalProcessingStatus =
         existing.processingStatus === 'PROCESSED' ? 'DUPLICATE_SUPPRESSED' : existing.processingStatus;
       return {

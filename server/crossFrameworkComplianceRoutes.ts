@@ -16,12 +16,21 @@
 
 import { Router, Request, Response } from 'express';
 import { crossFrameworkComplianceEngine } from '../src/services/compliance/CrossFrameworkComplianceEngine.js';
+import { authenticateTenant } from './middleware/authMiddleware.js';
 
 export const crossFrameworkRouter = Router();
 
-// Middleware helper to extract tenant
+crossFrameworkRouter.use(authenticateTenant);
+
+// Middleware helper to extract tenant — verified token only. The previous
+// query/body/header precedence plus the 'tenant-acme-corp' default let an
+// anonymous caller read and write any tenant's cross-framework mappings.
 function getTenantId(req: Request): string {
-  return (req.query.tenantId as string) || (req.body?.tenantId as string) || (req.headers['x-tenant-id'] as string) || 'tenant-acme-corp';
+  const tenantId = req.tenantContext?.tenantId;
+  if (!tenantId) {
+    throw new Error('AUTH_TENANT_MISSING: cross-framework routes require a verified tenant');
+  }
+  return tenantId;
 }
 
 // ----------------------------------------------------------------------------

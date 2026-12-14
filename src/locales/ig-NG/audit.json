@@ -1,0 +1,24 @@
+{
+  "title": "Audit & Assurance",
+  "subtitle": "Independent internal audit campaigns, auditor clean room, statistical sampling, and CAPA remediation.",
+  "internalAudit": {
+    "title": "Internal Audit Program",
+    "planName": "Audit Engagement Plan",
+    "leadAuditor": "Lead Auditor",
+    "schedule": "Audit Scope & Dates",
+    "samplingSize": "ISO 19011 Statistical Sampling Size"
+  },
+  "capa": {
+    "title": "Corrective and Preventive Action (CAPA)",
+    "findingId": "Finding ID",
+    "clause": "Standard Clause / Control",
+    "nonConformity": "Non-Conformity Type (Major/Minor/OFI)",
+    "rootCause": "Root Cause Analysis (5-Whys)",
+    "remediationAction": "Remediation Action Plan",
+    "verification": "Auditor Sign-off & Verification"
+  },
+  "cleanRoom": {
+    "title": "Auditor Clean Room",
+    "subtitle": "Secure, isolated access portal for external certification bodies and accreditation auditors."
+  }
+}

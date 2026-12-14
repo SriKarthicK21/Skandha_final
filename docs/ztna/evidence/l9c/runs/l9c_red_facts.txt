@@ -1,0 +1,7 @@
+C1 {"case":"C1","node":"v22.23.5","driver":"better-sqlite3","supportLevel":"STABLE"}
+C2 {"case":"C2","node":"v22.23.5","driver":"node:sqlite","supportLevel":"EXPERIMENTAL"}
+C3 {"case":"C3","node":"v26.13.0","driver":"node:sqlite","supportLevel":"EXPERIMENTAL"}
+C4 {"case":"C4","node":"v26.13.0","driver":"node:sqlite","supportLevel":"EXPERIMENTAL"}
+C5 {"case":"C5","node":"v26.13.0","driver":"node:sqlite","supportLevel":"EXPERIMENTAL"}
+PR03_OBSERVED {"ztnaBase":"OK","item7":"OK","schemaChanged":true}
+NDA_FACTS {"N1":{"case":"N1","committedFallbackPresentInSource":true,"sign":"SIGNED","sealUsesCommittedLiteral":true,"sealUsesJwtSecret":false,"sealUsesNdaSecret":false,"tokenCarriesKeyId":false,"delimiterCollision":true,"forgedUnregisteredAccepted":false,"registeredBadSealAccepted":true},"N2":{"case":"N2","committedFallbackPresentInSource":true,"sign":"SIGNED","sealUsesCommittedLiteral":false,"sealUsesJwtSecret":true,"sealUsesNdaSecret":false,"tokenCarriesKeyId":false,"delimiterCollision":true,"forgedUnregisteredAccepted":false,"registeredBadSealAccepted":true},"N3":{"case":"N3","committedFallbackPresentInSource":true,"sign":"SIGNED","sealUsesCommittedLiteral":false,"sealUsesJwtSecret":false,"sealUsesNdaSecret":true,"tokenCarriesKeyId":false,"delimiterCollision":true,"forgedUnregisteredAccepted":false,"registeredBadSealAccepted":true}}

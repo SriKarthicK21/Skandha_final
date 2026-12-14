@@ -1,0 +1,1351 @@
+tests/brandguard-regression.test.ts	[TEST-A] Image Compared with Itself	PASS
+tests/brandguard-regression.test.ts	[TEST-B] Exact Duplicate Image with Different Filename	PASS
+tests/brandguard-regression.test.ts	[TEST-C] Resized Version of Same Image	PASS
+tests/brandguard-regression.test.ts	[TEST-D] Compressed Version of Same Image (JPEG Q25)	PASS
+tests/brandguard-regression.test.ts	[TEST-E] Slightly Modified Version of Same Logo	PASS
+tests/brandguard-regression.test.ts	[TEST-F] Unrelated Photograph (Reported Bug Fixture)	PASS
+tests/brandguard-regression.test.ts	[TEST-G] Logo Embedded inside Webpage Screenshot (Cropped Region Match)	PASS
+tests/brandguard-regression.test.ts	[TEST-H] Corrupted or Unsupported Image Buffer	PASS
+tests/brandguard-regression.test.ts	[TEST-I] Missing Reference Image	PASS
+tests/brandguard-regression.test.ts	[TEST-J] Incorrect Asset-ID / Tenant Cross-Contamination Guard	PASS
+tests/brandguard-regression.test.ts	[TEST-K] Stale Cached Result Invalidation	PASS
+tests/brandguard-regression.test.ts	[TEST-L] Failed / Low Visual Match Gating (No Fabricated Confidence)	PASS
+tests/map-visualization.test.ts	[TEST 1] Natural Earth Basemap Sphere Renders Successfully	PASS
+tests/map-visualization.test.ts	[TEST 2] Country Boundaries Visible & Geometrically Sound (Japan area: 0.0100 sr, bounds: 23x40px)	PASS
+tests/map-visualization.test.ts	[TEST 3] Landmass Base Plate, Country Borders, and Coastlines Meshes Render Correctly	PASS
+tests/map-visualization.test.ts	[TEST 4] Plotted Threat Markers Use Validated Coordinates (6 findings checked)	PASS
+tests/map-visualization.test.ts	[TEST 5] Japan Filter Isolates Tokyo Mirror (tokyo-auth-enterpriseprotectedentity.jp, Risk Score: 82/100)	PASS
+tests/map-visualization.test.ts	[TEST 6] Clearing Filters Restores Expected Baseline (6 findings total)	PASS
+tests/map-visualization.test.ts	[TEST 7] Missing & Micro-State Coordinates Handled Safely with Honest Labels	PASS
+tests/map-visualization.test.ts	[TEST 8] Invalid Geographic Coordinates Strictly Rejected	PASS
+tests/map-visualization.test.ts	[TEST 9] Empty Map Data Gracefully Handled Without Runtime Exceptions	PASS
+tests/map-visualization.test.ts	[TEST 10] Resizing Across Viewports (640px to 1920px) Preserves Scale & Aspect Ratio	PASS
+tests/map-visualization.test.ts	[TEST 11] Contrast Verified Across Light and Dark Color Spaces (Ocean, Land, Coastlines, Borders)	PASS
+tests/map-visualization.test.ts	[TEST 12] Duplicate Map Instance & Memory Leak Protections Verified	PASS
+tests/map-visualization.test.ts	[TEST 13] Map & Top Origin Jurisdictions Synchronized (Ranked: US: 3, NL: 1, CN: 1, JP: 1)	PASS
+tests/map-visualization.test.ts	[TEST 14] Dynamic Tooltip Bounds Clamping Verified (950px, 420px in 1200x600px container)	PASS
+tests/map-visualization.test.ts	[TEST 15] Animated Dash-Flow Threat Vectors & Exfiltration Arcs Validated (Seamless 14px period, 4 origin vectors)	PASS
+tests/map-visualization.test.ts	[TEST 16] Threat Marker Tooltip Payload Integrity Validated (Threat Type, Confidence Score, and Timestamps across all 6 findings)	PASS
+tests/map-visualization.test.ts	[TEST 17] Threat Map Legend Component Taxonomy & Visual Semantics Validated (13 taxonomy entries, active exfiltration vs passive monitoring verified)	PASS
+tests/map-visualization.test.ts	[TEST 18] Standard Zoom-In/Out & Dense Cluster Precision Centering Verified (Extents [1x - 10x], Tokyo centered at [480, 240], US centered at [480, 240])	PASS
+tests/map-visualization.test.ts	[TEST 19] Range-Based Threat Density Filter & High/Low Intensity Toggles Verified (High: 1 hubs / 3 threats, Low: 3 vectors / 3 threats, Legend items: 2)	PASS
+tests/map-visualization.test.ts	[TEST 20] Threat Marker Clustering & Dynamic Unbundling Verified (Zoom 1.0x: 4 markers [3 US threats grouped into 1 cluster] vs Zoom 3.0x: 6 unbundled markers, Legend taxonomy verified)	PASS
+tests/map-visualization.test.ts	[TEST 21] Full-Screen Viewport Expansion & Security Briefing Calculations Verified (4 viewports from 1080p to 4K tested, aspect ratio & tooltip bounds clamped, Escape key exit handler verified)	PASS
+tests/map-visualization.test.ts	[TEST 22] Intuitive Plus/Minus Zoom Control Navigation & Sensitive Area Precision Bounds Verified (5 sensitive corridors tested, standard ±35% and fine-grained ±15% factors verified, [1.0x - 10.0x] extents clamped, keyboard shortcuts [+, -, 0] verified)	PASS
+tests/map-visualization.test.ts	[TEST 23] Dynamic Threat Intelligence Legend & Connector Telemetry Verified (5 active exfiltration streams, 1 passive monitoring vectors, live dash vs dotted styles resolved, non-blocking compact HUD toggle verified)	PASS
+tests/map-visualization.test.ts	[TEST 24] Subtle Breathing Animation for Active Exfiltration Markers Verified (5 active markers breathing with halo/core pulse, 1 passive markers static, 2.8s ease-in-out cycle, WCAG reduced-motion override verified)	PASS
+tests/map-visualization.test.ts	[TEST 25] Threat Timeline Side Panel & Historical Record of Detected Threats for Selected Geographical Region Verified (1 JP threats, 3 US threats, 1 NL threats, 6 global records, chronological sequence and button triggers verified)	PASS
+tests/map-visualization.test.ts	[TEST 26] Structured PDF Threat Report Generation for Selected Geographical Region Verified (JP PDF: 14953B / 1p, US PDF: 21173B / 1p, Global PDF: 31872B / 2p, 'Download Threat Report' button verified)	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 1] Baseline Tenant Mappings Seeding	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 2] Mapping Creation & Version Initialization	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 3] Mapping Versioning & Audit History Preservation	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 4] Single Governed Evidence Artifact Existence	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 5] Governed Multi-Framework Evidence Reuse	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 6] Strict Multi-Tenant Isolation Enforcement	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 7] Scope Mismatch Detection (Staging vs. Production)	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 8] Stale Evidence Expiration Detection	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 9] Contradictory & Revoked Evidence Detection	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 10] Independent Framework Criteria Preservation (ISO vs. MAS TRM)	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 11] Change Impact Dependency Traversal	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 12] Audit Trail Integrity & Cryptographic Sealing	PASS
+tests/cross-framework-compliance-engine.test.ts	[TEST 13] Persisted Dashboard Summary Calculations	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 1] Implementations exist for tenant	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 2] Journey exposes exactly 6 canonical stages	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 3] Default active stage is Stage 4 (Evidence)	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 4] Implementation targets ISO_27001_2022	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 5] Implementation targets SOC_2_TYPE_2	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 6] Stage 1 (Discover) is completed	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 7] Stage 1 contains required deliverables	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 8] Stage 1 activities are all completed	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 9] Stage 4 (Evidence) is in_progress	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 10] Stage 4 owner is assigned	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 11] Found an incomplete activity in Stage 4 to toggle	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 12] Activity successfully marked completed	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 13] Stage completion count dynamically incremented	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 14] Strict business gatekeeper blocked skipping unfulfilled stages	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 15] Approval request logged with status pending_approval	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 16] Stage 4 successfully transitioned to completed	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 17] Stage 5 (Validate) automatically unlocked to in_progress upon Stage 4 sign-off	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 18] Reopening stage requires non-empty regulatory justification	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 19] Stage status updated to reopened with documented justification	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 20] Stage status reflects reopened in ledger	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 21] Pipeline retrieves ingested evidentiary records	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 22] New artifact ingested at Step 1 (Ingestion) with status uploaded	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 23] Artifact assigned immutable SHA-256 cryptographic digest upon intake	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 24] Antivirus scan status verified as CLEAN	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 25] AI analysis executed successfully	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 26] Artifact advanced to Step 2 (AI Analysis)	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 27] AI Classification generated	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 28] AI classification confidence score meets threshold	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 29] Control mapping executed successfully	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 30] Artifact advanced to Step 3 (Control Mapping)	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 31] Multi-framework controls linked across ISO 27001, SOC 2, and MAS TRM	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 32] Auditor review completed successfully	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 33] Approved artifact advanced to Evidence Ready Vault (Step 5) with status verified	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 34] Review decision logged as APPROVED	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 35] Cryptographic WORM Block ID registered	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 36] Implementation Intelligence engine generated actionable recommendations	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 37] Includes high severity remediation actions	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 38] Department accountability matrix generated for IT, HR, Legal, DevOps	PASS
+tests/implementation-orchestration-engine.test.ts	[TEST 39] Department control evidence collection integrity maintained	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 1] tenant_skanda possesses all 16 registered enterprise risks	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 2] All tenant_skanda risks are strictly isolated by tenantId	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 3] tenant_apex possesses all 16 registered enterprise risks	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 4] All tenant_apex risks are strictly isolated by tenantId	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 5] Fallback resolves 16 risks for unseeded tenant	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 6] First risk code is RSK-2026-01	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 7] Cell 1-1 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 8] Cell 1-2 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 9] Cell 1-3 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 10] Cell 1-4 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 11] Cell 1-5 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 12] Cell 2-1 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 13] Cell 2-2 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 14] Cell 2-3 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 15] Cell 2-4 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 16] Cell 2-5 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 17] Cell 3-1 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 18] Cell 3-2 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 19] Cell 3-3 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 20] Cell 3-4 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 21] Cell 3-5 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 22] Cell 4-1 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 23] Cell 4-2 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 24] Cell 4-3 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 25] Cell 4-4 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 26] Cell 4-5 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 27] Cell 5-1 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 28] Cell 5-2 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 29] Cell 5-3 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 30] Cell 5-4 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 31] Cell 5-5 exists in residual matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 32] Sum of all 25 residual matrix cells matches total risks (16)	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 33] Cell 1-1 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 34] Cell 1-2 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 35] Cell 1-3 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 36] Cell 1-4 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 37] Cell 1-5 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 38] Cell 2-1 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 39] Cell 2-2 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 40] Cell 2-3 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 41] Cell 2-4 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 42] Cell 2-5 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 43] Cell 3-1 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 44] Cell 3-2 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 45] Cell 3-3 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 46] Cell 3-4 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 47] Cell 3-5 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 48] Cell 4-1 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 49] Cell 4-2 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 50] Cell 4-3 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 51] Cell 4-4 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 52] Cell 4-5 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 53] Cell 5-1 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 54] Cell 5-2 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 55] Cell 5-3 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 56] Cell 5-4 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 57] Cell 5-5 exists in inherent matrix	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 58] Sum of all 25 inherent matrix cells matches total risks (16)	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 59] Residual buckets sum to total risks (Critical + High + Medium + Low == Total)	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 60] Zero critical residual risks in active posture	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 61] Board risk appetite status is 100% compliant (Within Appetite)	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 62] Zero breaches outside risk appetite ceiling	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 63] Inherent pre-controls baseline detects critical exposures	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 64] Average inherent score exceeds mitigated residual score	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 65] Risk reduction (Control ROI) is at least 50%	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 66] Risks categorized across at least 5 business departments	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 67] Sum of departmental risks equals total risks	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 68] Department Software Engineering & DevOps control effectiveness ≥ 80%	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 69] Department Software Engineering & DevOps demonstrates positive risk reduction	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 70] Department Operations & Business Continuity control effectiveness ≥ 80%	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 71] Department Operations & Business Continuity demonstrates positive risk reduction	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 72] Department Information Technology (IT) control effectiveness ≥ 80%	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 73] Department Information Technology (IT) demonstrates positive risk reduction	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 74] Department Human Resources & People Ops control effectiveness ≥ 80%	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 75] Department Human Resources & People Ops demonstrates positive risk reduction	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 76] Department Finance & Accounting control effectiveness ≥ 80%	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 77] Department Finance & Accounting demonstrates positive risk reduction	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 78] Department Procurement & Vendor Management control effectiveness ≥ 80%	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 79] Department Procurement & Vendor Management demonstrates positive risk reduction	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 80] Department Information Security & Compliance control effectiveness ≥ 80%	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 81] Department Information Security & Compliance demonstrates positive risk reduction	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 82] Department Legal & Regulatory Affairs control effectiveness ≥ 80%	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 83] Department Legal & Regulatory Affairs demonstrates positive risk reduction	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 84] Department Product Management & UX control effectiveness ≥ 80%	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 85] Department Product Management & UX demonstrates positive risk reduction	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 86] Exact 7 stages represented in closed-loop lifecycle	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 87] Sum of risks across all 7 stages equals total risks	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 88] AI produces at least 3 contextual risk recommendations	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 89] AI recommendation targets registered SKANDA risk code: RSK-2026-01	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 90] Framework controls mapped for RSK-2026-01	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 91] Positive projected residual drop for RSK-2026-01	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 92] Auditor defense justification populated for RSK-2026-01	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 93] AI recommendation targets registered SKANDA risk code: RSK-2026-02	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 94] Framework controls mapped for RSK-2026-02	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 95] Positive projected residual drop for RSK-2026-02	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 96] Auditor defense justification populated for RSK-2026-02	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 97] AI recommendation targets registered SKANDA risk code: RSK-2026-10	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 98] Framework controls mapped for RSK-2026-10	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 99] Positive projected residual drop for RSK-2026-10	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 100] Auditor defense justification populated for RSK-2026-10	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 101] AI recommendation targets registered SKANDA risk code: RSK-2026-04	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 102] Framework controls mapped for RSK-2026-04	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 103] Positive projected residual drop for RSK-2026-04	PASS
+tests/risk-intelligence-reconciliation.test.ts	[TEST 104] Auditor defense justification populated for RSK-2026-04	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 01] All 7 normative clauses (4 to 10) are present	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 02] Clause sequence strictly follows ISO/IEC 42001:2023 (4 through 10)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 03] Clause 4 contains all normative subclauses 4.1, 4.2, 4.3, 4.4	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 04] Clause 5 contains all normative subclauses 5.1, 5.2, 5.3	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 05] Clause 6 contains 6.1.1, 6.1.2 (AI risk assessment), 6.1.3 (AI Statement of Applicability), 6.1.4 (AI-SIA), 6.2, 6.3	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 06] Clause 7 contains 7.1, 7.2, 7.3, 7.4, 7.5	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 07] Clause 8 contains 8.1 (Operational planning), 8.2 (AI risk assessment ops), 8.3 (Treatment ops), 8.4 (AI-SIA ops)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 08] Clause 9 contains 9.1 (Monitoring), 9.2 (Internal audit), 9.3 (Management review)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 09] Clause 10.1 is Continual improvement	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 10] Clause 10.2 is Nonconformity and corrective action	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 11] MASTER_ISO42001_CONTROLS contains exactly 38 controls	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 12] FULL_ISO42001_SOA_CONTROLS contains exactly 38 controls	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 13] Invented control A.10.5 eliminated (Annex A.10 has only A.10.2, A.10.3, A.10.4)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 14] Invented control A.10.6 eliminated	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 15] Invented control A.10.7 eliminated	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 16] Invented control A.10.8 eliminated	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 17] Genuine control A.4.4 (Tooling resources) is present in Domain A.4	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 18] Genuine control A.4.5 (Computing and communications resources) is present in Domain A.4	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 19] Genuine control A.4.6 (Human resources) is present in Domain A.4	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 20] Genuine control A.6.1.2 (AI system requirements) is present in Domain A.6	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 21] Genuine control A.6.2.8 (AI system recording) is present in Domain A.6	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 22] Genuine control A.7.6 (Data governance) is present in Domain A.7	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 23] Genuine control A.8.4 (Interested party reporting) is present in Domain A.8	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 24] Genuine control A.8.5 (Communication to interested parties) is present in Domain A.8	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 25] Domain A.2 (AI Policies) has exactly 3 controls (A.2.2, A.2.3, A.2.4)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 26] Domain A.3 (Internal Organization) has exactly 2 controls (A.3.2, A.3.3)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 27] Domain A.4 (Resources for AI Systems) has exactly 5 controls (A.4.2-A.4.6)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 28] Domain A.5 (Impact Assessment) has exactly 4 controls (A.5.2-A.5.5)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 29] Domain A.6 (AI System Lifecycle) has exactly 9 controls (A.6.1.2-A.6.2.8)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 30] Domain A.7 (Data for AI Systems) has exactly 5 controls (A.7.2-A.7.6)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 31] Domain A.8 (Information for Interested Parties) has exactly 4 controls (A.8.2-A.8.5)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 32] Domain A.9 (Use of AI Systems) has exactly 3 controls (A.9.2-A.9.4)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 33] Domain A.10 (Third-Party & Suppliers) has exactly 3 controls (A.10.2-A.10.4)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 34] Sum of all normative domain controls equals exactly 38	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 35] Annex B implementation guidance descriptor present	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 36] Annex C risk sources cover Technical, Societal, and Operational categories	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 37] Annex D sector profiles cover FinTech, Healthcare, and SaaS	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 38] Cross-framework mappings to ISO 27001 populated with authentic control codes	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 39] ISO 42001 to ISO 27001:2022 crosswalk verified	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 40] Enterprise AI System Inventory contains registered systems	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 41] High-Risk AI systems correctly categorized according to EU AI Act / ISO 42001	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 42] Scoping filter AI_DEPLOYER correctly retrieves deployer models	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 43] Scoping filter REGULATED_FINTECH correctly filters financial risk models	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 44] AI-SIA Impact Assessments repository populated	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 45] Credit Underwriting Scorer possesses formal AI-SIA	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 46] Credit Underwriting Scorer derived risk tier is HIGH_RISK	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 47] Applied mitigations reduce inherent impact to residual	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 48] AI-SIA has formal approval sign-off	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 49] Third-party AI Supplier registry populated with foundation model providers	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 50] Critical foundation model vendors possess contractual Zero Data Retention	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 51] Model telemetry stream active across deployed systems	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 52] All production models maintain >= 99.0% SLA uptime	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 53] Adversarial red-teaming vectors registered and tested	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 54] Red-team runs are labelled simulated / not executed and claim no protection	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 55] Every seeded red-team run carries simulated: true	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 56] Clause 9.2 internal audit checklist covers mandatory requirements	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 57] Clause 9.3 Management Review minutes formally signed by CISO and leadership	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 58] Key decisions formally ratified in Management Review	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 59] Clause 10.2 Nonconformity & CAPA register active	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 60] Closed CAPA requires independent auditor effectiveness sign-off	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 61] AIMS overall readiness score >= 90.0% (Surpassing certification threshold)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 62] Executive summary reports exact 38 Annex A controls	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 63] SoA implementation readiness >= 90%	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 64] Unauthenticated request to /overview returns HTTP 401	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 65] Anonymous caller attempting tenant spoofing via headers/query params is blocked with 401	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 66] READ_ONLY user without ai_system.manage is blocked with HTTP 403 on POST /ai-systems	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 67] GRC Analyst without ai_soa.manage is blocked with HTTP 403 on POST /soa/update	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 68] Assessor attempting self-approval on AI-SIA is rejected with HTTP 422 (Separation of Duties)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 69] Excluding Annex A control without mandatory justification returns HTTP 400 (Clause 6.1.3)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 70] Excluding Annex A control with valid justification succeeds with HTTP 200	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 71] SoA exclusion successfully persisted in tenant store	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 72] New tenant starts with 0 registered systems under Zero Fake Data Protocol	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 73] New tenant starts with 0% unassessed baseline score (no fake scores)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 74] Tenant data completely isolated: fresh tenant does not leak demonstration records	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 75] No red-team run is counted as blocked (simulated results excluded)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 76] No prompt injections are reported as blocked from sample telemetry	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 77] Overview declares that no telemetry source is connected	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 78] Readiness score is the computed control progress for every tenant (no 92.4 override)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 79] POST /redteam returns a simulated, not-executed result	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 80] clausesSummary.totalClauses equals the normative clause set from iso42001MasterData	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 81] GET /overview for tenant_skanda no longer reports a hard-coded 7 of 7 compliant clauses	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 82] clausesSummary equals the count computed from stored clause records (none stored → 0 assessed, 0 compliant)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 83] certificationStage is NOT_ASSESSED because no stored certification-stage source exists	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 84] Clause summary is computed identically for every tenant (no tenant-specific branch)	PASS
+tests/iso42001-compliance-revalidation.test.ts	[TEST 85] SoA version/ratification are null for every tenant (no ratification record is stored)	PASS
+tests/ztna-policy-engine.test.ts	ZTNA-001: no published policy ⇒ DENY (deny by default)	PASS
+tests/ztna-policy-engine.test.ts	ZTNA-001: published policy whose rule does not match ⇒ DENY	PASS
+tests/ztna-policy-engine.test.ts	Healthy user + compliant bound device + matching rule ⇒ ALLOW with obligations and trace	PASS
+tests/ztna-policy-engine.test.ts	ZTNA-002: suspended account with HIGH risk stays DENY (no downgrade to STEP_UP)	PASS
+tests/ztna-policy-engine.test.ts	ZTNA-002: unknown identity + stale device stays DENY (no downgrade to REMEDIATION)	PASS
+tests/ztna-policy-engine.test.ts	Stale device telemetry ⇒ REQUIRE_DEVICE_REMEDIATION for a known user	PASS
+tests/ztna-policy-engine.test.ts	Missing device for non-public app ⇒ DENY; device bound to another user ⇒ DENY	PASS
+tests/ztna-policy-engine.test.ts	HIGH identity risk with otherwise-permitted request ⇒ STEP_UP_AUTHENTICATION	PASS
+tests/ztna-policy-engine.test.ts	DENY rule overrides ALLOW rule (deny-overrides); DENY rule semantics = deny unless conditions met	PASS
+tests/ztna-policy-engine.test.ts	Old evaluateRule bug: disallowedCountries on an ALLOW rule no longer matches the disallowed country	PASS
+tests/ztna-policy-engine.test.ts	Condition predicates fail closed on unknown values (risk, patch age, IP)	PASS
+tests/ztna-policy-engine.test.ts	mostRestrictive is monotonic	PASS
+tests/ztna-policy-engine.test.ts	Simulation uses the same path, is labelled, and is NOT written to the decision ledger	PASS
+tests/ztna-policy-engine.test.ts	ZTNA-008: authored rules are persisted exactly and hashed; leaving DRAFT freezes an immutable version	PASS
+tests/ztna-policy-engine.test.ts	ZTNA-008: legacy policy rows (no persisted rules) are surfaced but never evaluated or publishable	PASS
+tests/ztna-policy-engine.test.ts	Separation of duties: policy author cannot promote own version; publish only from MONITOR; empty or invalid rules rejected	PASS
+tests/ztna-policy-engine.test.ts	ZTNA-016: TERMINATED identity reads back as TERMINATED and is denied	PASS
+tests/ztna-policy-engine.test.ts	Cross-tenant: tenant B cannot evaluate against tenant A objects	PASS
+tests/ztna-policy-lifecycle.test.ts	Lifecycle gates: reason required, allowed-from enforced, every transition recorded with evidence and audit	PASS
+tests/ztna-policy-lifecycle.test.ts	Test cases: none ⇒ MONITOR blocked; failing case ⇒ blocked; malformed cases rejected at authoring	PASS
+tests/ztna-policy-lifecycle.test.ts	SIMULATE and MONITOR are never enforced; MONITOR records a shadow evaluation on real decisions	PASS
+tests/ztna-policy-lifecycle.test.ts	Versioning: editing an enforced policy creates v2 in DRAFT while v1 stays enforced; promoting v2 replaces it	PASS
+tests/ztna-policy-lifecycle.test.ts	Rollback: restores a previously enforced version (audited); never-enforced versions and bad input rejected	PASS
+tests/ztna-policy-lifecycle.test.ts	RETIRED: removes the policy from enforcement (deny by default) and requires a reason	PASS
+tests/ztna-policy-lifecycle.test.ts	Lint: empty, overly broad, high-sensitivity without device/MFA, conflicts, duplicates, unreachable, wildcard, no tests	PASS
+tests/ztna-policy-lifecycle.test.ts	Diff: rule-level added / removed / changed between versions; enforced vs current by default	PASS
+tests/ztna-policy-lifecycle.test.ts	What-if: replays recorded decisions against the candidate; simulation only, nothing recorded	PASS
+tests/ztna-policy-lifecycle.test.ts	Tenant isolation: lifecycle operations on another tenant's policy are NOT_FOUND	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-005: unsigned event is rejected	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-005: missing timestamp or idempotency key is rejected	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-005: no fallback secret — missing ZTNA_WEBHOOK_SECRET disables ingestion (503)	PASS
+tests/ztna-cae-pipeline.test.ts	Expired timestamp (>300s) is rejected even with a valid signature for that timestamp	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-015: replay with a refreshed timestamp fails (timestamp is covered by the HMAC)	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-015: replay with a new idempotency key but the old signature fails	PASS
+tests/ztna-cae-pipeline.test.ts	Exact replay is de-duplicated durably (survives cache clear); dedup is tenant-scoped	PASS
+tests/ztna-cae-pipeline.test.ts	Unsupported event type is rejected	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-004: subject-less event never fans out to all tenant sessions	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-004: caeEnabled=false ⇒ event recorded, no enforcement	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-003/004: with the real (unimplemented) adapter, CAE leaves sessions ACTIVE with ENFORCEMENT_UNSUPPORTED	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-003: every shipped adapter is NOT_IMPLEMENTED with all capabilities off and never confirms	PASS
+tests/ztna-cae-pipeline.test.ts	Item 4: provider confirms synchronously ⇒ CONFIRMED and session TERMINATED	PASS
+tests/ztna-cae-pipeline.test.ts	Item 4: provider timeout ⇒ ENFORCEMENT_FAILED and session stays ACTIVE (never "revoked")	PASS
+tests/ztna-cae-pipeline.test.ts	Item 4: provider error ⇒ FAILED; no connection configured ⇒ UNSUPPORTED; state unchanged	PASS
+tests/ztna-cae-pipeline.test.ts	Item 4: accepted-then-confirmed via follow-up read ⇒ CONFIRMED (FOLLOW_UP_READ)	PASS
+tests/ztna-cae-pipeline.test.ts	Item 4: accepted-never-confirmed stays REQUESTED, then reconciliation times out to FAILED + HIGH drift finding	PASS
+tests/ztna-cae-pipeline.test.ts	Item 4: reconciliation flags sessions terminated in SKANDA but still active at the provider (CRITICAL)	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-007: emergency disconnect reports per-session outcome; never a blanket CONFIRMED	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-007: identity lifecycle suspends in SKANDA but sessions are not claimed revoked without confirmation	PASS
+tests/ztna-cae-pipeline.test.ts	Terminating an already-terminated session is rejected (409)	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-009: JIT state machine — security approval before sponsor is rejected	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-009: applicant cannot sponsor; sponsor cannot give security approval; happy path sets expiry from approval	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-009: designated sponsor only; duration ceiling 8h; unknown application rejected	PASS
+tests/ztna-cae-pipeline.test.ts	JIT expiry revokes only the applicant sessions on the granted app via verified enforcement	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-014: flags default OFF, reject unknown keys / wrong types, persist across cache reset	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-010: a fresh tenant has no seeded data; KPIs are zero / null (no data)	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-010: device posture requires every attribute (no healthy defaults); provenance is labelled	PASS
+tests/ztna-cae-pipeline.test.ts	ZTNA-010: GRC evidence contains no compliance percentage and labels mappings as unverified examples	PASS
+tests/ztna-cae-pipeline.test.ts	Item 5: SLO metrics are computed from recorded timestamps; NO_DATA when there are no samples	PASS
+tests/ztna-security-verification.test.ts	setup: start server and create tenant A fixtures (no seeded data)	PASS
+tests/ztna-security-verification.test.ts	Route inventory matches the permission matrix (no unreviewed routes)	PASS
+tests/ztna-security-verification.test.ts	401 without a bearer token on every route	PASS
+tests/ztna-security-verification.test.ts	401 with a forged / wrong-secret token on every route	PASS
+tests/ztna-security-verification.test.ts	403 PERMISSION_DENIED on every route for a token holding every OTHER ztna permission	PASS
+tests/ztna-security-verification.test.ts	403 ZTNA_FEATURE_DISABLED on every route except /flags when the module is disabled (default)	PASS
+tests/ztna-security-verification.test.ts	Step-up MFA: every high-impact route rejects missing amr, stale auth_time; accepts fresh strong auth	PASS
+tests/ztna-security-verification.test.ts	Cross-tenant: every :id route with tenant A IDs under a tenant B admin token returns 404 and changes nothing	PASS
+tests/ztna-security-verification.test.ts	Cross-tenant: tenant B list endpoints never return tenant A records	PASS
+tests/ztna-security-verification.test.ts	Cross-tenant/ZTNA-006: tenantId in request body is ignored by /evaluate and /simulate	PASS
+tests/ztna-security-verification.test.ts	ZTNA-012: token without email/sub cannot perform actor-attributed writes (401)	PASS
+tests/ztna-security-verification.test.ts	ZTNA-009 over HTTP: applicant identity comes from the token; self-approval is blocked	PASS
+tests/ztna-security-verification.test.ts	Policy lifecycle over HTTP: author cannot self-approve (403 SOD); another admin promotes to ENFORCE (200)	PASS
+tests/ztna-security-verification.test.ts	Webhook over HTTP: bad signature 401, stale timestamp 401, missing key 400, replay deduplicated, valid 202	PASS
+tests/ztna-security-verification.test.ts	Errors never leak internals (no SQL / stack in responses)	PASS
+tests/ztna-security-verification.test.ts	teardown	PASS
+tests/ztna-storage-policy.test.ts	Driver is detected and classified (better-sqlite3 = STABLE, node:sqlite = EXPERIMENTAL)	PASS
+tests/ztna-storage-policy.test.ts	Non-production: writes accepted with either driver	PASS
+tests/ztna-storage-policy.test.ts	Production + experimental driver without operator acceptance ⇒ ZTNA writes fail closed (503)	PASS
+tests/ztna-storage-policy.test.ts	Production + experimental driver WITH explicit operator acceptance ⇒ writes accepted	PASS
+tests/ztna-storage-policy.test.ts	Production without a durable audit ledger ⇒ ZTNA writes fail closed	PASS
+tests/platform-audit-ledger.test.ts	Records are persisted to disk (readable from an independent connection) and flagged persisted	PASS
+tests/platform-audit-ledger.test.ts	Ledger is append-only: UPDATE and DELETE are rejected by the database	PASS
+tests/platform-audit-ledger.test.ts	Hash chain verifies across all stored records	PASS
+tests/platform-audit-ledger.test.ts	Tampering with a stored payload (bypassing triggers) is detected by chain verification	PASS
+tests/platform-audit-ledger.test.ts	getAuditLogs reads from the durable ledger, tenant-scoped, newest first	PASS
+tests/tenant-isolation/api-auth-policy.test.ts	[TEST 01] No NODE_ENV and no opt-out -> gate ENFORCED	PASS
+tests/tenant-isolation/api-auth-policy.test.ts	[TEST 02] NODE_ENV=development without an opt-out -> gate ENFORCED	PASS
+tests/tenant-isolation/api-auth-policy.test.ts	[TEST 03] NODE_ENV=staging -> gate ENFORCED (this was the leak path)	PASS
+tests/tenant-isolation/api-auth-policy.test.ts	[TEST 04] An explicit local opt-out is honoured in development and warns	PASS
+tests/tenant-isolation/api-auth-policy.test.ts	[TEST 05] Production ignores an opt-out and keeps the gate ENFORCED	PASS
+tests/tenant-isolation/api-auth-policy.test.ts	[TEST 06] Anonymous dashboard read -> 401 (previously 200 with tenant_skanda data)	PASS
+tests/tenant-isolation/api-auth-policy.test.ts	[TEST 07] Dashboard data is computed for the token tenant	PASS
+tests/tenant-isolation/api-auth-policy.test.ts	[TEST 08] A query tenant that contradicts the token is refused (403)	PASS
+tests/tenant-isolation/api-auth-policy.test.ts	[TEST 09] Anonymous framework catalogue read -> 401	PASS
+tests/tenant-isolation/api-auth-policy.test.ts	[TEST 10] Anonymous SoA baseline read -> 401	PASS
+tests/tenant-isolation/api-auth-policy.test.ts	[TEST 11] The public health probe discloses no tenant context	PASS
+tests/tenant-isolation/api-auth-policy.test.ts	[TEST 12] Anonymous context read -> 401	PASS
+tests/tenant-isolation/api-auth-policy.test.ts	[TEST 13] Context reports the caller’s own tenant	PASS
+tests/tenant-isolation/api-auth-policy.test.ts	[TEST 14] Anonymous context switch -> 401	PASS
+tests/tenant-isolation/api-auth-policy.test.ts	[TEST 15] An authenticated selection of an unknown organisation returns 404 and no tenant data	PASS
+tests/tenant-isolation/tenant-records.test.ts	[TEST 01] Tenant user listing tenants sees only their own tenant	PASS
+tests/tenant-isolation/tenant-records.test.ts	[TEST 02] Tenant list response contains no field of another tenant	PASS
+tests/tenant-isolation/tenant-records.test.ts	[TEST 03] Reading another tenant by id answers 404 without leaking data	PASS
+tests/tenant-isolation/tenant-records.test.ts	[TEST 04] Reading own tenant by id still works	PASS
+tests/tenant-isolation/tenant-records.test.ts	[TEST 05] Platform administrator still lists all tenants	PASS
+tests/tenant-isolation/tenant-records.test.ts	[TEST 06] Tenant administrator cannot update another tenant (404, file unchanged)	PASS
+tests/tenant-isolation/tenant-records.test.ts	[TEST 07] Viewer without tenant-settings permission cannot update own tenant	PASS
+tests/tenant-isolation/tenant-records.test.ts	[TEST 08] Mass assignment of protected fields is rejected and listed	PASS
+tests/tenant-isolation/tenant-records.test.ts	[TEST 09] A rejected update writes nothing	PASS
+tests/tenant-isolation/tenant-records.test.ts	[TEST 10] Wrong field type is rejected	PASS
+tests/tenant-isolation/tenant-records.test.ts	[TEST 11] Tenant administrator can update allow-listed fields on own tenant	PASS
+tests/tenant-isolation/tenant-records.test.ts	[TEST 12] Platform administrator can set platform-only fields	PASS
+tests/tenant-isolation/tenant-records.test.ts	[TEST 13] Each cross-tenant attempt is recorded as a security event	PASS
+tests/tenant-isolation/tenant-records.test.ts	[TEST 14] Audit trail records the authenticated actor, not a default	PASS
+tests/control-mapping/readiness-engine.test.ts	[TEST 01] Denominator excludes only the validated Not-Applicable item	PASS
+tests/control-mapping/readiness-engine.test.ts	[TEST 02] One requirement fully covered	PASS
+tests/control-mapping/readiness-engine.test.ts	[TEST 03] One requirement partially covered	PASS
+tests/control-mapping/readiness-engine.test.ts	[TEST 04] Three requirements not covered (A-4 unassessed, A-5 unvalidated, A-6 related)	PASS
+tests/control-mapping/readiness-engine.test.ts	[TEST 05] The unassessed requirement is counted separately	PASS
+tests/control-mapping/readiness-engine.test.ts	[TEST 06] Readiness is 30.0% (1.5 / 5)	PASS
+tests/control-mapping/readiness-engine.test.ts	[TEST 07] The formula is human-readable and repeats the arithmetic	PASS
+tests/control-mapping/readiness-engine.test.ts	[TEST 08] A Related mapping contributes zero coverage	PASS
+tests/control-mapping/readiness-engine.test.ts	[TEST 09] Partial Alignment without a residual gap is not credited	PASS
+tests/control-mapping/readiness-engine.test.ts	[TEST 10] The deduction names the missing residual gap	PASS
+tests/control-mapping/readiness-engine.test.ts	[TEST 11] A Dependent relationship never satisfies a requirement	PASS
+tests/control-mapping/readiness-engine.test.ts	[TEST 12] The dependent requirement is reported as blocked, not covered	PASS
+tests/control-mapping/readiness-engine.test.ts	[TEST 13] Expired evidence withdraws coverage immediately	PASS
+tests/control-mapping/readiness-engine.test.ts	[TEST 14] The deduction names invalid evidence	PASS
+tests/control-mapping/readiness-engine.test.ts	[TEST 15] Evidence reuse does not imply sufficiency for another requirement link	PASS
+tests/control-mapping/readiness-engine.test.ts	[TEST 16] An ungoverned Not-Applicable claim is not excluded from the denominator	PASS
+tests/control-mapping/readiness-engine.test.ts	[TEST 17] The ungoverned N/A is surfaced as a deduction	PASS
+tests/control-mapping/readiness-engine.test.ts	[TEST 18] Self-approved N/A is invalid	PASS
+tests/control-mapping/readiness-engine.test.ts	[TEST 19] A control owner assessing their own effectiveness is not credited	PASS
+tests/control-mapping/readiness-engine.test.ts	[TEST 20] The deduction names the independence failure	PASS
+tests/control-mapping/readiness-engine.test.ts	[TEST 21] Framework A is fully ready through the shared implementation	PASS
+tests/control-mapping/readiness-engine.test.ts	[TEST 22] Framework B is only 50% ready: one implementation does not auto-satisfy an unmapped requirement	PASS
+tests/control-mapping/readiness-engine.test.ts	[TEST 23] A dependency cycle is detected and reported	PASS
+tests/control-mapping/readiness-engine.test.ts	[TEST 24] A linear dependency chain is not reported as a cycle	PASS
+tests/control-mapping/readiness-engine.test.ts	[TEST 25] The proposer cannot approve their own mapping	PASS
+tests/control-mapping/readiness-engine.test.ts	[TEST 26] A mapping needs a substantive rationale	PASS
+tests/control-mapping/readiness-engine.test.ts	[TEST 27] A Related mapping cannot carry coverage	PASS
+tests/control-mapping/readiness-engine.test.ts	[TEST 28] Partial alignment requires a residual gap	PASS
+tests/control-mapping/readiness-engine.test.ts	[TEST 29] A governed partial mapping is accepted	PASS
+tests/control-mapping/readiness-engine.test.ts	[TEST 30] Readiness always stays within 0..100 across 200 seeded fixtures	PASS
+tests/control-mapping/readiness-engine.test.ts	[TEST 31] No requirement is credited more than once	PASS
+tests/control-mapping/readiness-engine.test.ts	[TEST 32] Removing a mapping never increases readiness (200 comparisons)	PASS
+tests/control-mapping/seeded-attestations.test.ts	[TEST 01] Both seeded rule sets are loaded (12 MAS + 5 ISO 42001, unique)	PASS
+tests/control-mapping/seeded-attestations.test.ts	[TEST 02] No seeded rule claims human verification	PASS
+tests/control-mapping/seeded-attestations.test.ts	[TEST 03] No seeded rule names a reviewer or review date	PASS
+tests/control-mapping/seeded-attestations.test.ts	[TEST 04] No seeded rule carries an uncalibrated confidence percentage	PASS
+tests/control-mapping/seeded-attestations.test.ts	[TEST 05] Every seeded rule is marked SEEDED_PENDING_VALIDATION	PASS
+tests/control-mapping/seeded-attestations.test.ts	[TEST 06] Every ISO 42001 source ID exists in the 42001 control list	PASS
+tests/control-mapping/seeded-attestations.test.ts	[TEST 07] MAP-AI-05 cites A.5.2 (AI system impact assessment process)	PASS
+tests/control-mapping/seeded-attestations.test.ts	[TEST 08] Every ISO 27001 Annex A target cited exists in the 27001 library	PASS
+tests/control-mapping/seeded-attestations.test.ts	[TEST 09] No catalogue edge claims an official publisher mapping without a source on record	PASS
+tests/control-mapping/seeded-attestations.test.ts	[TEST 10] Every catalogue edge is pending validation with no named verifier	PASS
+tests/control-mapping/seeded-attestations.test.ts	[TEST 11] Harmonised mappings report confidence as null and status as pending, not a default 95%	PASS
+tests/control-mapping/seeded-attestations.test.ts	[TEST 12] Evidence linkages report confidence as null, not a default 94%	PASS
+VITEST	1. Terminology: Zero occurrences of "control plane" in source code	PASS
+VITEST	2. Terminology: Heading is "SKANDA SECURITY ARCHITECTURE"	PASS
+VITEST	3. Terminology: Center circle displays "SKANDA" only without clutter	PASS
+VITEST	4. Geometry: Central core to node radius ratio is strictly between 1.4x and 1.7x	PASS
+VITEST	5. Geometry: 5 capability nodes arranged at exact 72° intervals starting at top (0°)	PASS
+VITEST	6. Geometry: Connecting spokes run strictly edge-to-edge with zero disc penetration	PASS
+VITEST	7. Typography: Rendered label font size is >= 12px with high-contrast text halo	PASS
+VITEST	8. State & Accessibility: Uses PremiumBadge with Active/Paused real state	PASS
+VITEST	9. Accessibility: Keyboard interaction with Enter, Space, and Arrow keys	PASS
+VITEST	10. Lifecycle & Advisory: Retains 5 lifecycle stages and 3 advisory statements	PASS
+VITEST	11. Content Integrity: Preserves approved copy for Mechanism & Assurance Outcome	PASS
+VITEST	SKANDA Security Architecture (v2) Regression Tests	PASS
+VITEST	tests/unit/securityQuickFixes.test.ts > request identity (findings F-03, F-05, F-07) > uses the verified token tenant and ignores client-supplied values	PASS
+VITEST	tests/unit/securityQuickFixes.test.ts > request identity (findings F-03, F-05, F-07) > without sign-in, only accepts safe identifiers (no path traversal)	PASS
+VITEST	tests/unit/securityQuickFixes.test.ts > evidence vault path guard (finding F-03) > refuses a tenant id that would write outside the vault	PASS
+VITEST	tests/unit/executive-intelligence.test.ts > Executive Intelligence Platform – Metric Integrity & Calculation Verification > verifies ISO/IEC 27001:2022 Annex A master dataset contains exactly 93 controls	PASS
+VITEST	tests/unit/executive-intelligence.test.ts > Executive Intelligence Platform – Metric Integrity & Calculation Verification > validates Tri-Dimensional Control Accounting formula disambiguation	PASS
+VITEST	tests/unit/executive-intelligence.test.ts > Executive Intelligence Platform – Metric Integrity & Calculation Verification > validates Residual Risk Exposure index and Board Appetite ceiling compliance	PASS
+VITEST	tests/unit/executive-intelligence.test.ts > Executive Intelligence Platform – Metric Integrity & Calculation Verification > validates CAPA Remediation SLA Adherence Rate	PASS
+VITEST	tests/unit/executive-intelligence.test.ts > Executive Intelligence Platform – Metric Integrity & Calculation Verification > validates Multi-Framework Compliance Health scores vs 90% benchmark	PASS
+VITEST	tests/unit/executive-intelligence.test.ts > Executive Intelligence Platform – Metric Integrity & Calculation Verification > validates Department Compliance Health scores vs 90% target baseline	PASS
+VITEST	tests/ui/navConfig.test.ts > single navigation config > has exactly ten destinations with Administration placed at the bottom	PASS
+VITEST	tests/ui/navConfig.test.ts > single navigation config > every sidebar link opens a screen that exists in App.tsx	PASS
+VITEST	tests/ui/navConfig.test.ts > single navigation config > every legacy route key in App.tsx resolves to a new location (nothing orphaned)	FAIL
+VITEST	tests/ui/navConfig.test.ts > single navigation config > builds real URLs and still reads old ?module= links	PASS
+VITEST	tests/ui/navConfig.test.ts > single navigation config > gives plain-language breadcrumbs	PASS
+VITEST	tests/ui/tokens.test.ts > one token source > CSS brand scale matches designTokens.ts	PASS
+VITEST	tests/ui/tokens.test.ts > one token source > CSS type scale matches designTokens.ts and never goes below 12px	PASS
+VITEST	tests/ui/tokens.test.ts > one token source > no component uses an arbitrary font size below 12px	FAIL
+VITEST	tests/ui/ProductTour.test.tsx > ProductTour > shows step 1 of N as an accessible dialog and moves forward and back	PASS
+VITEST	tests/ui/ProductTour.test.tsx > ProductTour > closes on Escape without marking it finished, and Finish on the last step reports completion	PASS
+VITEST	tests/ui/ProductTour.test.tsx > ProductTour > falls back to a centred card when the target is not on screen	PASS
+VITEST	tests/ui/ProductTour.test.tsx > ProductTour > remembers completion	PASS
+VITEST	tests/ui/LandingAndLayout.test.tsx > LandingPage > has one H1 and the two entry actions	FAIL
+VITEST	tests/ui/LandingAndLayout.test.tsx > LandingPage > shows no invented statistics	FAIL
+VITEST	tests/ui/LandingAndLayout.test.tsx > PageLayout > renders title, breadcrumbs and content when ready	PASS
+VITEST	tests/ui/LandingAndLayout.test.tsx > PageLayout > renders the { kind: 'loading' } state instead of content	PASS
+VITEST	tests/ui/LandingAndLayout.test.tsx > PageLayout > renders the { kind: 'empty', title: 'No risks yet' } state instead of content	PASS
+VITEST	tests/ui/LandingAndLayout.test.tsx > PageLayout > renders the { kind: 'error' } state instead of content	PASS
+VITEST	tests/ui/LandingAndLayout.test.tsx > PageLayout > renders the { kind: 'no-permission' } state instead of content	PASS
+VITEST	tests/ui/LandingAndLayout.test.tsx > PageLayout > error state offers a retry	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 01] Anonymous POST /api/v1/ai/transcribe -> 401	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 02] Anonymous POST /api/v1/ai/multi-turn-chat -> 401	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 03] Anonymous GET /api/ai/policy-templates -> 401	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 04] Anonymous POST /api/ai/generate-policy -> 401	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 05] Anonymous POST /api/v1/meetings/generate-scope -> 401	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 06] Body tenant that contradicts the token tenant is refused with 403 and an audit entry	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 07] Header tenant spoofing is refused by authenticateTenant (403)	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 08] Identical prompt produces different cache keys per tenant	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 09] Tenant A starts with an empty cache (miss)	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 10] Tenant A gets its own cached response back	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 11] Tenant B misses the cache for the identical prompt	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 12] The provider was called once for tenant B (no reuse of tenant A content)	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 13] Each tenant still reads only its own cached response	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 14] Tenant A never receives tenant B content	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 15] A human-readable legacy key is not a tenant-scoped key	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 16] A write under a tenant-less key is refused and reads as a miss	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 17] No tenant id => no cache key (cache bypassed)	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 18] A signed-in READ_ONLY user can still load AI policy templates	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 19] Every canonical role carries ai_assistant.use (no role lost access)	PASS
+tests/ai-guardian/isolation-ai-paths.test.ts	[TEST 20] requireAiAssistantPermission fails closed (401) without a verified tenant context	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 01] No tenant id => throws and the transaction runner is never invoked	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 02] An empty tenant id is rejected before any query	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 03] Unsafe tenant id rejected: "tenant a"	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 04] Unsafe tenant id rejected: "tenant_a; DROP TABLE guard_rows"	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 05] Unsafe tenant id rejected: "../../etc/passwd"	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 06] Unsafe tenant id rejected: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 07] SET LOCAL is issued inside the transaction	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 08] The tenant is passed as a bind parameter, not interpolated into the SQL	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 09] The tenant id does not appear anywhere in the SQL text	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 10] BEGIN happens first, then set_config, then the caller statements	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 11] COMMIT closes the scope	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 12] Tenant A reads exactly its own two rows	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 13] Tenant B reads only its own row; A is invisible	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 14] No session tenant => the policy yields zero rows (fail closed)	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 15] Writing a row for another tenant is refused by the policy (WITH CHECK)	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 16] The refused write rolls back	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 17] Nothing was persisted by the cross-tenant insert	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 18] dbConnector.withTenantTransaction throws TenantGuardError without a tenant	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 19] It fails on the tenant check, not on database configuration (the pool is never reached)	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 20] The facade rejects an undefined tenant identically	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 21] A SQLite read cannot be built without a tenant	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 22] The predicate is appended and parameterised	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 23] The tenant is the first bound parameter	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 24] An existing WHERE becomes AND tenant_id = ?, with the tenant still first	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 25] A statement that already narrows tenant_id is refused rather than double-filtered	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 26] A row owned by the current tenant is accepted	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 27] A row owned by another tenant is refused	PASS
+tests/ai-guardian/tenant-db-guard.test.ts	[TEST 28] A tenant-owned row with no tenant_id is refused	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 01] Anonymous GET /api/telemetry/stream -> 401	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 02] The refusal is a JSON error, not an open stream	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 03] Anonymous GET /api/v1/compliance-news-ticker/stream -> 401 (O-18 closed)	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 04] The hub refuses to register a connection with no tenant (fails closed)	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 05] Signed-in tenant A opens the stream	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 06] The response is an event stream	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 07] Tenant A receives its connected frame	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 08] The connected frame names the connection tenant from the token	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 09] The registry shows exactly one connection, for tenant A	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 10] An event for tenant B is delivered to 0 sockets while only tenant A is connected	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 11] Tenant A never receives tenant B event content	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 12] An event for tenant A is delivered to exactly its one socket	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 13] Tenant A receives its own event over the live socket	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 14] An event with no tenant is delivered to nobody	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 15] The drop is counted	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 16] The orphan event never reaches tenant A either	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 17] The drop is logged as a count only — no event content	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 18] Both connected tenants receive a heartbeat (2 sockets)	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 19] Tenant B receives its own heartbeat frame	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 20] Tenant A receives its heartbeat on the live socket	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 21] The heartbeat carries a per-tenant subscriber count	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 22] Tenant A heartbeat frames carry no tenant B information	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 23] Removing a connection clears its tenant count	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 24] server.ts mounts /api/telemetry/stream with authenticateTenant	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 25] server.ts binds the stream buffer to the token tenant	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 26] The global cross-tenant SSE broadcast no longer exists in server.ts	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 27] Telemetry events are published by the event record tenant	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 28] The compliance-news stream requires a verified tenant (O-18 closed)	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 29] src/components/modules/LiveTelemetryStreamModule.tsx streams with fetch + Authorization header (no EventSource)	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 30] src/services/telemetry/enterpriseRealTimeService.ts streams with fetch + Authorization header (no EventSource)	PASS
+tests/ai-guardian/tenant-stream-isolation.test.ts	[TEST 31] src/components/dashboard/ComplianceNewsTicker.tsx streams with fetch + Authorization header (no EventSource)	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 01] Tenant A gets the provider text back	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 02] The provider is called once for tenant A	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 03] A repeat call for tenant A is served from the tenant-scoped cache (no second provider call)	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 04] The identical prompt for tenant B misses the cache and calls the provider again	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 05] Tenant A never receives tenant B content for the same prompt	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 06] A and B produce different tenant-scoped cache keys	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 07] No tenant => no cache key at all (the cache cannot be used without a tenant)	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 08] A missing tenant throws before the provider is called	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 09] An undefined tenant is refused identically	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 10] Identity value never reaches the prompt: tenantId	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 11] Identity value never reaches the prompt: Spoofed Tenant B	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 12] Identity value never reaches the prompt: ORG-B-999	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 13] Identity value never reaches the prompt: Spoofed Org Name	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 14] Identity value never reaches the prompt: SUPER_ADMINISTRATOR	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 15] Identity value never reaches the prompt: user-from-body	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 16] Identity value never reaches the prompt: attacker@tenant-b.test	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 17] Identity value never reaches the prompt: admin.all	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 18] The descriptive organization name is kept	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 19] The descriptive industry is kept	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 20] The descriptive readiness score is kept	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 21] The remaining text is labelled as user-supplied context	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 22] The role system instruction is preserved unchanged	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 23] No client context => the system instruction is unchanged	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 24] A role sent only as context is dropped	PASS
+tests/ai-guardian/ai-context-and-docx-tenant.test.ts	[TEST 25] A null context is handled without throwing	PASS
+tests/ai-guardian/persistence-tenant-isolation.test.ts	[TEST 01] An ordinary state payload is accepted	PASS
+tests/ai-guardian/persistence-tenant-isolation.test.ts	[TEST 02] A top-level aig_ key is detected	PASS
+tests/ai-guardian/persistence-tenant-isolation.test.ts	[TEST 03] A nested ai_guardian_ key is detected	PASS
+tests/ai-guardian/persistence-tenant-isolation.test.ts	[TEST 04] Detection is case-insensitive	PASS
+tests/ai-guardian/persistence-tenant-isolation.test.ts	[TEST 05] Keys inside arrays are inspected	PASS
+tests/ai-guardian/persistence-tenant-isolation.test.ts	[TEST 06] Values are never mistaken for keys	PASS
+tests/ai-guardian/persistence-tenant-isolation.test.ts	[TEST 07] Above the depth limit the walk stops instead of scanning without bound	PASS
+tests/ai-guardian/persistence-tenant-isolation.test.ts	[TEST 08] Anonymous call -> 401	PASS
+tests/ai-guardian/persistence-tenant-isolation.test.ts	[TEST 09] A body tenant that MATCHES the token is accepted	PASS
+tests/ai-guardian/persistence-tenant-isolation.test.ts	[TEST 10] Tenant B token + tenant A in the body -> 403 TENANT_MISMATCH_BLOCKED	PASS
+tests/ai-guardian/persistence-tenant-isolation.test.ts	[TEST 11] Tenant B token + tenant A in the query -> 403	PASS
+tests/ai-guardian/persistence-tenant-isolation.test.ts	[TEST 12] Tenant B token + tenant A in the header -> 403	PASS
+tests/ai-guardian/persistence-tenant-isolation.test.ts	[TEST 13] Tenant B never receives tenant A context: it is answered with its own tenant	PASS
+tests/ai-guardian/characterization-inc2-shared.test.ts	requireTenantId rejects null/undefined/empty tenant string	PASS
+tests/ai-guardian/characterization-inc2-shared.test.ts	rejectTenantMismatch factory returns middleware that denies token/body mismatch	PASS
+tests/ai-guardian/characterization-inc2-shared.test.ts	assertRowTenant confirms row belongs to expected tenant or throws	PASS
+tests/ai-guardian/characterization-inc2-shared.test.ts	Characterization - tenantGuard.ts	PASS
+tests/ai-guardian/characterization-inc2-shared.test.ts	AI_ASSISTANT_PERMISSION is defined	PASS
+tests/ai-guardian/characterization-inc2-shared.test.ts	requireAiAssistantPermission enforces verified tenant identity and permissions	PASS
+tests/ai-guardian/characterization-inc2-shared.test.ts	Characterization - aiAccess.ts	PASS
+tests/ai-guardian/characterization-inc2-shared.test.ts	all governed capabilities default strictly to LOCKED	PASS
+tests/ai-guardian/characterization-inc2-shared.test.ts	assertUnlocked throws ActivationLockError on locked capability	PASS
+tests/ai-guardian/characterization-inc2-shared.test.ts	emergency global kill switch relocks everything immediately	PASS
+tests/ai-guardian/characterization-inc2-shared.test.ts	Characterization - activationLock.ts	PASS
+tests/ai-guardian/device-enrollment-integration.test.ts	E2E-01: Full 3-phase enrollment protocol completes with real ECDSA P-256 keys	PASS
+tests/ai-guardian/device-enrollment-integration.test.ts	E2E-02: User-claimed enrollment mode binds claiming user	PASS
+tests/ai-guardian/device-enrollment-integration.test.ts	SEC-ENR-01: Secret brute-force lockout after max attempts	PASS
+tests/ai-guardian/device-enrollment-integration.test.ts	SEC-ENR-02: Expired secret is marked EXPIRED and rejected	PASS
+tests/ai-guardian/device-enrollment-integration.test.ts	SEC-ENR-03: Reused completed enrollment secret is rejected	PASS
+tests/ai-guardian/device-enrollment-integration.test.ts	SEC-ENR-04: Non-P-256 public key (e.g. RSA or ed25519) rejected during begin	PASS
+tests/ai-guardian/device-enrollment-integration.test.ts	SEC-ENR-05: Corrupted / off-curve SPKI bytes rejected	PASS
+tests/ai-guardian/device-enrollment-integration.test.ts	SEC-ENR-07: Public key of previously REVOKED device rejected from re-registration	PASS
+tests/ai-guardian/device-enrollment-integration.test.ts	SEC-ENR-08: Signature with mismatched challenge nonce rejected	PASS
+tests/ai-guardian/device-enrollment-integration.test.ts	SEC-ENR-09: Replayed complete request rejected (single-use challenge consumed)	PASS
+tests/ai-guardian/device-enrollment-integration.test.ts	SEC-ENR-13: Cross-tenant enrollment claim returns 404 (no existence leak)	PASS
+tests/ai-guardian/device-enrollment-integration.test.ts	SEC-TOK-01 & 02: Rejection of alg none and symmetric alg HS256	PASS
+tests/ai-guardian/device-enrollment-integration.test.ts	SEC-TOK-03: Rejection of embedded key header in access token	PASS
+tests/ai-guardian/device-enrollment-integration.test.ts	SEC-TOK-05: Expired token rejected by token verifier	PASS
+tests/ai-guardian/device-enrollment-integration.test.ts	SEC-TOK-10: Legacy prototype API key header strictly rejected	PASS
+tests/ai-guardian/device-enrollment-integration.test.ts	SEC-DPOP-01 & 02: DPoP sender constraint verification & mismatched key detection	PASS
+tests/ai-guardian/device-enrollment-integration.test.ts	SEC-REV-01 & 02: Revocation and Suspension state enforcement on Heartbeat	PASS
+tests/ai-guardian/device-enrollment-integration.test.ts	SEC-REV-04: Emergency key revocation (kid) invalidates access tokens	PASS
+tests/ai-guardian/device-enrollment-integration.test.ts	SEC-LOCK-01: ActivationLockGuard defaults EXTERNAL_INTEGRATIONS to LOCKED	PASS
+tests/ai-guardian/device-enrollment-integration.test.ts	SEC-LOCK-03: Schema presence guard fails closed when table is absent	PASS
+tests/ai-guardian/device-enrollment-integration.test.ts	SEC-CLNT-01: Rejection of client-asserted tenantId and userId	PASS
+tests/ai-guardian/device-enrollment-integration.test.ts	HEARTBEAT-01: Write coalescing suppresses redundant database updates within 5 minutes	PASS
+tests/ai-guardian/device-enrollment-integration.test.ts	POST-TEST CHECK: Authoritative database data/skanda.sqlite remains bit-level identical	FAIL
+tests/ai-guardian/local-e2e-simulation.test.ts	LOCAL_E2E: Full lifecycle policy authoring, distribution, extension verification, and telemetry ingestion	PASS
+tests/ai-guardian/telemetry-policy-integration.test.ts	PRE-TEST: Authoritative database data/skanda.sqlite is unmodified	FAIL
+tests/ai-guardian/telemetry-policy-integration.test.ts	ACT-LOCK-01: Ingestion and Policy Distribution default strictly to LOCKED	PASS
+tests/ai-guardian/telemetry-policy-integration.test.ts	SCHEMA-01: SchemaPresenceGuards fail closed with 503 on empty database	PASS
+tests/ai-guardian/telemetry-policy-integration.test.ts	PRIV-01: Valid telemetry event passes privacy guard	PASS
+tests/ai-guardian/telemetry-policy-integration.test.ts	PRIV-02: Class A fields (prompt_text, raw_text, payload) are unconditionally rejected	PASS
+tests/ai-guardian/telemetry-policy-integration.test.ts	PRIV-03: Full URL in destination_domain is rejected with Class A privacy violation	PASS
+tests/ai-guardian/telemetry-policy-integration.test.ts	PRIV-04: Negative sequence number or NaN entropy is rejected	PASS
+tests/ai-guardian/telemetry-policy-integration.test.ts	DEDUP-01: Idempotent replay returns DUPLICATE, conflicting digest returns REJECTED	PASS
+tests/ai-guardian/telemetry-policy-integration.test.ts	INGEST-01: Batch ingestion processes valid, duplicate, and invalid events with savepoint isolation	PASS
+tests/ai-guardian/telemetry-policy-integration.test.ts	COMP-01: Compiler produces byte-identical JSON and identical SHA-256 regardless of property order	PASS
+tests/ai-guardian/telemetry-policy-integration.test.ts	SOD-01: Author cannot approve their own policy draft; distinct approver succeeds	PASS
+tests/ai-guardian/telemetry-policy-integration.test.ts	CRYPTO-01: Valid JWS ES256 signs and verifies; tampered payload or altered rule action fails	PASS
+tests/ai-guardian/telemetry-policy-integration.test.ts	MANIFEST-01: Trust manifest enforces monotonic epochs and rejects downgrades	PASS
+tests/ai-guardian/telemetry-policy-integration.test.ts	PUB-01: Publishing approved policy atomically supersedes previous active policy and signs with JWS	PASS
+tests/ai-guardian/telemetry-policy-integration.test.ts	POST-TEST: Authoritative database data/skanda.sqlite remains bit-level identical	FAIL
+tests/ai-guardian/telemetry-privacy-redteam.test.ts	RED-PRIV-01: Direct Class A prompt injection in top-level fields is rejected	PASS
+tests/ai-guardian/telemetry-privacy-redteam.test.ts	RED-PRIV-02: Content smuggling in metadata keys and values is rejected	PASS
+tests/ai-guardian/telemetry-privacy-redteam.test.ts	RED-PRIV-03: Prototype pollution keys (__proto__, constructor) are rejected	PASS
+tests/ai-guardian/telemetry-privacy-redteam.test.ts	RED-PRIV-04: Non-bare FQDNs (URL schemes, paths, queries, ports) are rejected	PASS
+tests/ai-guardian/telemetry-privacy-redteam.test.ts	RED-PRIV-05: Deeply nested metadata or non-flat objects are rejected	PASS
+tests/ai-guardian/telemetry-privacy-redteam.test.ts	RED-PRIV-06: Catastrophic backtracking (ReDoS) resistance check	PASS
+tests/ai-guardian/ws1-telemetry-containment.test.ts	Environment Classification & Startup Decision	PASS
+tests/ai-guardian/ws1-telemetry-containment.test.ts	Provenance Validation & Immutability	PASS
+tests/ai-guardian/ws1-telemetry-containment.test.ts	Read-Path Filtering & Legacy Row Treatment	PASS
+tests/ai-guardian/ws1-telemetry-containment.test.ts	WS-1 Synthetic Telemetry Containment (FIND-001)	PASS
+tests/ai-guardian/ws1-webhook-security.test.ts	[TEST 01] valid signature matching raw bytes, correct keyId, valid timestamp is accepted	PASS
+tests/ai-guardian/ws1-webhook-security.test.ts	[TEST 02] missing required headers fail with HTTP 401	PASS
+tests/ai-guardian/ws1-webhook-security.test.ts	[TEST 03] timestamp skew tolerance rejects past and future timestamps beyond 300s	PASS
+tests/ai-guardian/ws1-webhook-security.test.ts	[TEST 04] exact 300s boundary tolerance is accepted, 301s is rejected	PASS
+tests/ai-guardian/ws1-webhook-security.test.ts	[TEST 05] replay attack with identical nonce / idempotency key is rejected	PASS
+tests/ai-guardian/ws1-webhook-security.test.ts	[TEST 06] concurrent replay attempts allow exactly one success	PASS
+tests/ai-guardian/ws1-webhook-security.test.ts	[TEST 07] cross-tenant credential substitution is rejected (Tenant A secret presented with Tenant B keyId)	PASS
+tests/ai-guardian/ws1-webhook-security.test.ts	[TEST 08] cross-tenant payload forgery is blocked (Tenant A credential presenting payload claiming Tenant B)	PASS
+tests/ai-guardian/ws1-webhook-security.test.ts	[TEST 09] raw byte fidelity: whitespace or key reordering alters raw buffer and is rejected	PASS
+tests/ai-guardian/ws1-webhook-security.test.ts	[TEST 10] credential rotation overlap allows both primary and secondary keys	PASS
+tests/ai-guardian/ws1-webhook-security.test.ts	[TEST 11] revoked credential is unconditionally rejected with generic 401	PASS
+tests/ai-guardian/ws1-webhook-security.test.ts	[TEST 12] activation lock refusal: locked EXTERNAL_INTEGRATIONS capability rejects webhook with HTTP 423	PASS
+tests/ai-guardian/ws1-webhook-security.test.ts	[TEST 13] schema presence guard: unapplied schema fails closed with HTTP 503	PASS
+tests/ai-guardian/ws1-webhook-security.test.ts	[TEST 14] log scrubbing: negative tests leak no secret material, raw signatures or unencrypted payloads	PASS
+tests/ai-guardian/ws1-webhook-security.test.ts	[TEST 15] generic indistinguishable 401 errors across unknown key, bad sig, revoked key	PASS
+tests/ai-guardian/ws1-webhook-security.test.ts	WS-1 ZTNA Webhook Security & Tenant Isolation Verification	PASS
+tests/ai-guardian/ws2-tenant-isolation.test.ts	[TEST 01] rejects anonymous caller to /health with 401 Unauthorized	PASS
+tests/ai-guardian/ws2-tenant-isolation.test.ts	[TEST 02] rejects Tenant A attempting query spoofing ?tenantId=tenant_b with 403 Forbidden	PASS
+tests/ai-guardian/ws2-tenant-isolation.test.ts	[TEST 03] rejects Tenant A attempting header spoofing x-tenant-id with 403 Forbidden	PASS
+tests/ai-guardian/ws2-tenant-isolation.test.ts	[TEST 04] tolerates matching client-supplied tenantId for backward compatibility	PASS
+tests/ai-guardian/ws2-tenant-isolation.test.ts	[TEST 05] allows Tenant A to access its own monitoring health with valid token	PASS
+tests/ai-guardian/ws2-tenant-isolation.test.ts	[TEST 06] rejects forged token with tampered signature	PASS
+tests/ai-guardian/ws2-tenant-isolation.test.ts	[TEST 07] TenantScope factory throws TenantAuthenticationRequiredError when context is missing	PASS
+tests/ai-guardian/ws2-tenant-isolation.test.ts	[TEST 08] TenantScope factory throws TenantMismatchError when query contradicts token	PASS
+tests/ai-guardian/ws2-tenant-isolation.test.ts	[TEST 09] TenantScope factory constructs branded scope when token is verified and query matches	PASS
+tests/ai-guardian/ws2-tenant-isolation.test.ts	WS-2 Tenant Identity & Isolation (FIND-002)	PASS
+tests/ai-guardian/ws3-activation-lock-multiprocess.test.ts	Part 1: Segregation of Duties (SoD) Principal Hardening	PASS
+tests/ai-guardian/ws3-activation-lock-multiprocess.test.ts	Part 2: Emergency Global Kill-Switch	PASS
+tests/ai-guardian/ws3-activation-lock-multiprocess.test.ts	Part 3: Cross-Process Distributed Persistence & Revocation Delay	PASS
+tests/ai-guardian/ws3-activation-lock-multiprocess.test.ts	WS-3 Activation Lock Hardening & Multi-Process Verification	PASS
+tests/ai-guardian/ws4-payload-privacy.test.ts	Allowlist-Based Redaction	PASS
+tests/ai-guardian/ws4-payload-privacy.test.ts	Error Message Sanitization	PASS
+tests/ai-guardian/ws4-payload-privacy.test.ts	Metadata-Only Persistence & Database Byte Scan	FAIL
+tests/ai-guardian/ws4-payload-privacy.test.ts	WS-4 Payload Privacy & Canary Verification (FIND-005)	FAIL
+tests/ai-guardian/ws7-activation-lock.test.ts	[TEST 01] all 7 governed capabilities default strictly to LOCKED	PASS
+tests/ai-guardian/ws7-activation-lock.test.ts	[TEST 02] assertUnlocked throws ActivationLockError on locked capability	PASS
+tests/ai-guardian/ws7-activation-lock.test.ts	[TEST 03] unlocking one capability does not unlock any other capability	PASS
+tests/ai-guardian/ws7-activation-lock.test.ts	[TEST 04] rejects same-actor unlock approval (Segregation of Duties enforcement)	PASS
+tests/ai-guardian/ws7-activation-lock.test.ts	[TEST 05] emergency global kill-switch relocks all capabilities immediately	PASS
+tests/ai-guardian/ws7-activation-lock.test.ts	[TEST 06] live entry point registry associates entry points and validates guards	PASS
+tests/ai-guardian/ws7-activation-lock.test.ts	WS-7 Activation Lock & Choke Point Guard	PASS
+tests/ai/gemini-adapter.test.ts	Gate SI-D01 & Mode P Enforcement	PASS
+tests/ai/gemini-adapter.test.ts	Secret Management Subsystem	PASS
+tests/ai/gemini-adapter.test.ts	Model Registry & Pricing Integration	PASS
+tests/ai/gemini-adapter.test.ts	Adapter Request & Response Normalization	PASS
+tests/ai/gemini-adapter.test.ts	Error Taxonomy & Bounded Retries	PASS
+tests/ai/gemini-adapter.test.ts	Outbound Data Protection Pipeline	PASS
+tests/ai/gemini-adapter.test.ts	Usage, Quota and Cost Governance	PASS
+tests/ai/gemini-adapter.test.ts	Provider Router & Health Observability	PASS
+tests/ai/gemini-adapter.test.ts	SI-3B-2: Enterprise AI Gateway & Gemini Adapter Test Suite	PASS
+tests/ai/import-boundary.test.ts	enforces that no file outside the designated transport seam and legacy allowlist imports @google/genai	PASS
+tests/ai/import-boundary.test.ts	guarantees zero client-side files in src/ import @google/genai	PASS
+tests/ai/import-boundary.test.ts	verifies that no production bundle in dist/ embeds plaintext Gemini API keys	PASS
+tests/ai/import-boundary.test.ts	SI-3B-2: AI SDK Import Boundary & Client Isolation Ratchet	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 01] RequestContext extracts tenantId from verified token	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 02] RequestContext derives normalized CISO role	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 03] RequestContext parses license entitlements header	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 04] RequestContext preserves correlation ID	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 05] Platform admin is authorized to manage master libraries	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 06] Non-platform admin is forbidden from managing master libraries	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 07] CISO is authorized to propose control mappings	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 08] Auditor is forbidden from proposing control mappings	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 09] PolicyRegistry enforces Four-Eyes segregation (proposer cannot validate)	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 10] Independent reviewer passes Four-Eyes validation check	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 11] Requirement marked as redacted for unlicensed tenant	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 12] Official text is completely redacted (null) for unlicensed tenant	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 13] Paraphrase summary remains accessible	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 14] Redaction notice explains commercial copyright terms	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 15] Requirement is unredacted for entitled tenant	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 16] Official text is visible for entitled tenant	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 17] PUBLIC_DOMAIN requirement is never redacted even without licence	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 18] Canonical seeded frameworks loaded (ISO 27001, SOC 2, ISO 42001, NIST CSF)	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 19] ISO 27001:2022 version retrieved	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 20] ISO 27001 correctly classified as RESTRICTED_COMMERCIAL	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 21] Seeded ISO 27001 requirements retrieved	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 22] Requirement A.5.15 retrieved by ID	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 23] Custom framework version created with composite ID	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 24] Business activity created with valid category	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 25] Creation with invalid category is rejected fail-closed	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 26] Activity updated with matching row_version	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 27] Mismatched row_version triggers 409 CONFLICT optimistic lock error	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 28] Atomic control ID allocated matching pattern: SK-IAM-001	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 29] Unified control starts at content version 1	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 30] Updating control increments content version (v1 -> v2)	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 31] Control marked as retired	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 32] Retirement records supersededByControlId	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 33] Mapping initially proposed with PROPOSED status	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 34] Proposer cannot self-validate mapping (FOUR_EYES_VIOLATION)	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 35] Independent reviewer validates mapping	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 36] Audit trail records validator identity	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 37] N/A proposal transitions to pending approval	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 38] Proposer cannot self-approve Not-Applicable decision	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 39] Independent approver validates NOT_APPLICABLE determination	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 40] Adopted control is pinned to current master version 2	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 41] Local title customization flags divergence	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 42] Version diff detects master update (v2 -> v3)	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 43] Version diff detects local custom title	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 44] Diff identifies title divergence between master and tenant	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 45] Upgrade decision advances pinned version to 3	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 46] Validated Not-Applicable requirement excluded from denominator (2 - 1 = 1)	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 47] Fully covered requirement credited	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 48] Readiness is 100% (1 covered ÷ 1 applicable)	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 49] Cryptographic audit chain is fully intact (7 events verified)	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 50] Multiple mutations (mapping propose/validate, applicability, overrides) recorded	PASS
+tests/control-mapping/api-and-services.test.ts	[TEST 51] Global audit chain is intact	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 01] Exactly 12 states defined in state machine	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 02] Disallowed transition strictly rejected: DRAFT -> DRAFT	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 03] Permitted transition: DRAFT -> SUBMITTED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 04] Disallowed transition strictly rejected: DRAFT -> SOURCE_VERIFICATION	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 05] Disallowed transition strictly rejected: DRAFT -> VALIDATING	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 06] Disallowed transition strictly rejected: DRAFT -> VALIDATION_FAILED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 07] Disallowed transition strictly rejected: DRAFT -> VALIDATED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 08] Disallowed transition strictly rejected: DRAFT -> DUPLICATE_REVIEW	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 09] Disallowed transition strictly rejected: DRAFT -> CONFLICT_REVIEW	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 10] Disallowed transition strictly rejected: DRAFT -> PENDING_APPROVAL	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 11] Disallowed transition strictly rejected: DRAFT -> APPROVED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 12] Disallowed transition strictly rejected: DRAFT -> PUBLISHED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 13] Permitted transition: DRAFT -> REJECTED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 14] Disallowed transition strictly rejected: SUBMITTED -> DRAFT	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 15] Disallowed transition strictly rejected: SUBMITTED -> SUBMITTED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 16] Permitted transition: SUBMITTED -> SOURCE_VERIFICATION	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 17] Disallowed transition strictly rejected: SUBMITTED -> VALIDATING	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 18] Disallowed transition strictly rejected: SUBMITTED -> VALIDATION_FAILED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 19] Disallowed transition strictly rejected: SUBMITTED -> VALIDATED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 20] Disallowed transition strictly rejected: SUBMITTED -> DUPLICATE_REVIEW	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 21] Disallowed transition strictly rejected: SUBMITTED -> CONFLICT_REVIEW	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 22] Disallowed transition strictly rejected: SUBMITTED -> PENDING_APPROVAL	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 23] Disallowed transition strictly rejected: SUBMITTED -> APPROVED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 24] Disallowed transition strictly rejected: SUBMITTED -> PUBLISHED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 25] Permitted transition: SUBMITTED -> REJECTED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 26] Permitted transition: SOURCE_VERIFICATION -> DRAFT	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 27] Disallowed transition strictly rejected: SOURCE_VERIFICATION -> SUBMITTED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 28] Disallowed transition strictly rejected: SOURCE_VERIFICATION -> SOURCE_VERIFICATION	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 29] Permitted transition: SOURCE_VERIFICATION -> VALIDATING	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 30] Disallowed transition strictly rejected: SOURCE_VERIFICATION -> VALIDATION_FAILED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 31] Disallowed transition strictly rejected: SOURCE_VERIFICATION -> VALIDATED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 32] Disallowed transition strictly rejected: SOURCE_VERIFICATION -> DUPLICATE_REVIEW	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 33] Disallowed transition strictly rejected: SOURCE_VERIFICATION -> CONFLICT_REVIEW	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 34] Disallowed transition strictly rejected: SOURCE_VERIFICATION -> PENDING_APPROVAL	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 35] Disallowed transition strictly rejected: SOURCE_VERIFICATION -> APPROVED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 36] Disallowed transition strictly rejected: SOURCE_VERIFICATION -> PUBLISHED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 37] Permitted transition: SOURCE_VERIFICATION -> REJECTED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 38] Disallowed transition strictly rejected: VALIDATING -> DRAFT	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 39] Disallowed transition strictly rejected: VALIDATING -> SUBMITTED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 40] Disallowed transition strictly rejected: VALIDATING -> SOURCE_VERIFICATION	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 41] Disallowed transition strictly rejected: VALIDATING -> VALIDATING	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 42] Permitted transition: VALIDATING -> VALIDATION_FAILED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 43] Permitted transition: VALIDATING -> VALIDATED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 44] Disallowed transition strictly rejected: VALIDATING -> DUPLICATE_REVIEW	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 45] Disallowed transition strictly rejected: VALIDATING -> CONFLICT_REVIEW	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 46] Disallowed transition strictly rejected: VALIDATING -> PENDING_APPROVAL	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 47] Disallowed transition strictly rejected: VALIDATING -> APPROVED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 48] Disallowed transition strictly rejected: VALIDATING -> PUBLISHED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 49] Permitted transition: VALIDATING -> REJECTED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 50] Permitted transition: VALIDATION_FAILED -> DRAFT	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 51] Disallowed transition strictly rejected: VALIDATION_FAILED -> SUBMITTED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 52] Disallowed transition strictly rejected: VALIDATION_FAILED -> SOURCE_VERIFICATION	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 53] Disallowed transition strictly rejected: VALIDATION_FAILED -> VALIDATING	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 54] Disallowed transition strictly rejected: VALIDATION_FAILED -> VALIDATION_FAILED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 55] Disallowed transition strictly rejected: VALIDATION_FAILED -> VALIDATED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 56] Disallowed transition strictly rejected: VALIDATION_FAILED -> DUPLICATE_REVIEW	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 57] Disallowed transition strictly rejected: VALIDATION_FAILED -> CONFLICT_REVIEW	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 58] Disallowed transition strictly rejected: VALIDATION_FAILED -> PENDING_APPROVAL	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 59] Disallowed transition strictly rejected: VALIDATION_FAILED -> APPROVED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 60] Disallowed transition strictly rejected: VALIDATION_FAILED -> PUBLISHED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 61] Permitted transition: VALIDATION_FAILED -> REJECTED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 62] Disallowed transition strictly rejected: VALIDATED -> DRAFT	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 63] Disallowed transition strictly rejected: VALIDATED -> SUBMITTED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 64] Disallowed transition strictly rejected: VALIDATED -> SOURCE_VERIFICATION	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 65] Disallowed transition strictly rejected: VALIDATED -> VALIDATING	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 66] Disallowed transition strictly rejected: VALIDATED -> VALIDATION_FAILED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 67] Disallowed transition strictly rejected: VALIDATED -> VALIDATED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 68] Permitted transition: VALIDATED -> DUPLICATE_REVIEW	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 69] Disallowed transition strictly rejected: VALIDATED -> CONFLICT_REVIEW	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 70] Disallowed transition strictly rejected: VALIDATED -> PENDING_APPROVAL	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 71] Disallowed transition strictly rejected: VALIDATED -> APPROVED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 72] Disallowed transition strictly rejected: VALIDATED -> PUBLISHED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 73] Permitted transition: VALIDATED -> REJECTED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 74] Disallowed transition strictly rejected: DUPLICATE_REVIEW -> DRAFT	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 75] Disallowed transition strictly rejected: DUPLICATE_REVIEW -> SUBMITTED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 76] Disallowed transition strictly rejected: DUPLICATE_REVIEW -> SOURCE_VERIFICATION	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 77] Disallowed transition strictly rejected: DUPLICATE_REVIEW -> VALIDATING	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 78] Disallowed transition strictly rejected: DUPLICATE_REVIEW -> VALIDATION_FAILED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 79] Disallowed transition strictly rejected: DUPLICATE_REVIEW -> VALIDATED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 80] Disallowed transition strictly rejected: DUPLICATE_REVIEW -> DUPLICATE_REVIEW	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 81] Permitted transition: DUPLICATE_REVIEW -> CONFLICT_REVIEW	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 82] Disallowed transition strictly rejected: DUPLICATE_REVIEW -> PENDING_APPROVAL	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 83] Disallowed transition strictly rejected: DUPLICATE_REVIEW -> APPROVED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 84] Disallowed transition strictly rejected: DUPLICATE_REVIEW -> PUBLISHED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 85] Permitted transition: DUPLICATE_REVIEW -> REJECTED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 86] Disallowed transition strictly rejected: CONFLICT_REVIEW -> DRAFT	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 87] Disallowed transition strictly rejected: CONFLICT_REVIEW -> SUBMITTED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 88] Disallowed transition strictly rejected: CONFLICT_REVIEW -> SOURCE_VERIFICATION	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 89] Disallowed transition strictly rejected: CONFLICT_REVIEW -> VALIDATING	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 90] Disallowed transition strictly rejected: CONFLICT_REVIEW -> VALIDATION_FAILED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 91] Disallowed transition strictly rejected: CONFLICT_REVIEW -> VALIDATED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 92] Disallowed transition strictly rejected: CONFLICT_REVIEW -> DUPLICATE_REVIEW	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 93] Disallowed transition strictly rejected: CONFLICT_REVIEW -> CONFLICT_REVIEW	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 94] Permitted transition: CONFLICT_REVIEW -> PENDING_APPROVAL	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 95] Disallowed transition strictly rejected: CONFLICT_REVIEW -> APPROVED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 96] Disallowed transition strictly rejected: CONFLICT_REVIEW -> PUBLISHED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 97] Permitted transition: CONFLICT_REVIEW -> REJECTED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 98] Disallowed transition strictly rejected: PENDING_APPROVAL -> DRAFT	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 99] Disallowed transition strictly rejected: PENDING_APPROVAL -> SUBMITTED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 100] Disallowed transition strictly rejected: PENDING_APPROVAL -> SOURCE_VERIFICATION	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 101] Disallowed transition strictly rejected: PENDING_APPROVAL -> VALIDATING	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 102] Disallowed transition strictly rejected: PENDING_APPROVAL -> VALIDATION_FAILED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 103] Disallowed transition strictly rejected: PENDING_APPROVAL -> VALIDATED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 104] Disallowed transition strictly rejected: PENDING_APPROVAL -> DUPLICATE_REVIEW	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 105] Disallowed transition strictly rejected: PENDING_APPROVAL -> CONFLICT_REVIEW	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 106] Disallowed transition strictly rejected: PENDING_APPROVAL -> PENDING_APPROVAL	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 107] Permitted transition: PENDING_APPROVAL -> APPROVED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 108] Disallowed transition strictly rejected: PENDING_APPROVAL -> PUBLISHED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 109] Permitted transition: PENDING_APPROVAL -> REJECTED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 110] Disallowed transition strictly rejected: APPROVED -> DRAFT	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 111] Disallowed transition strictly rejected: APPROVED -> SUBMITTED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 112] Disallowed transition strictly rejected: APPROVED -> SOURCE_VERIFICATION	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 113] Disallowed transition strictly rejected: APPROVED -> VALIDATING	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 114] Disallowed transition strictly rejected: APPROVED -> VALIDATION_FAILED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 115] Disallowed transition strictly rejected: APPROVED -> VALIDATED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 116] Disallowed transition strictly rejected: APPROVED -> DUPLICATE_REVIEW	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 117] Permitted transition: APPROVED -> CONFLICT_REVIEW	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 118] Permitted transition: APPROVED -> PENDING_APPROVAL	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 119] Disallowed transition strictly rejected: APPROVED -> APPROVED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 120] Permitted transition: APPROVED -> PUBLISHED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 121] Permitted transition: APPROVED -> REJECTED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 122] Disallowed transition strictly rejected: PUBLISHED -> DRAFT	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 123] Disallowed transition strictly rejected: PUBLISHED -> SUBMITTED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 124] Disallowed transition strictly rejected: PUBLISHED -> SOURCE_VERIFICATION	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 125] Disallowed transition strictly rejected: PUBLISHED -> VALIDATING	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 126] Disallowed transition strictly rejected: PUBLISHED -> VALIDATION_FAILED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 127] Disallowed transition strictly rejected: PUBLISHED -> VALIDATED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 128] Disallowed transition strictly rejected: PUBLISHED -> DUPLICATE_REVIEW	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 129] Disallowed transition strictly rejected: PUBLISHED -> CONFLICT_REVIEW	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 130] Disallowed transition strictly rejected: PUBLISHED -> PENDING_APPROVAL	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 131] Disallowed transition strictly rejected: PUBLISHED -> APPROVED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 132] Disallowed transition strictly rejected: PUBLISHED -> PUBLISHED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 133] Disallowed transition strictly rejected: PUBLISHED -> REJECTED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 134] Disallowed transition strictly rejected: REJECTED -> DRAFT	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 135] Disallowed transition strictly rejected: REJECTED -> SUBMITTED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 136] Disallowed transition strictly rejected: REJECTED -> SOURCE_VERIFICATION	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 137] Disallowed transition strictly rejected: REJECTED -> VALIDATING	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 138] Disallowed transition strictly rejected: REJECTED -> VALIDATION_FAILED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 139] Disallowed transition strictly rejected: REJECTED -> VALIDATED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 140] Disallowed transition strictly rejected: REJECTED -> DUPLICATE_REVIEW	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 141] Disallowed transition strictly rejected: REJECTED -> CONFLICT_REVIEW	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 142] Disallowed transition strictly rejected: REJECTED -> PENDING_APPROVAL	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 143] Disallowed transition strictly rejected: REJECTED -> APPROVED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 144] Disallowed transition strictly rejected: REJECTED -> PUBLISHED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 145] Disallowed transition strictly rejected: REJECTED -> REJECTED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 146] Full 144-pair transition matrix verified	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 147] PUBLISHED state is strictly terminal (0 outgoing transitions)	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 148] REJECTED state is strictly terminal (0 outgoing transitions)	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 149] KAT Vector 1 (Vector 1: Simple object key reordering) produces identical hash	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 150] KAT Vector 2 (Vector 2: Nested objects with unicode decomposition) produces identical hash	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 151] KAT Vector 3 (Vector 3: Fixed known hash check) matches expected SHA-256	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 152] detectContentType correctly recognizes JSON	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 153] detectContentType handles UTF-8 BOM JSON	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 154] detectContentType correctly recognizes CSV	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 155] Binary garbage rejected by magic byte detection	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 156] Prototype pollution payload (__proto__) rejected	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 157] Server-controlled field (approved_by) rejected in payload	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 158] Formula injection (=) neutralized with leading quote	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 159] Formula injection (+) neutralized	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 160] Formula injection (@) neutralized	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 161] Normal text left unmodified	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 162] Valid Business Activity passes validation with 0 blocking errors	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 163] Invalid Business Activity category flagged as blocking error	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 164] Banned phrase flagged as non-blocking warning	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 165] Valid Unified Control passes validation	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 166] Invalid control code format rejected	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 167] Derived relationship REQUIRES_SEPARATE_IMPLEMENTATION rejected	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 168] Applicability state NOT_APPLICABLE rejected as mapping relationship	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 169] Unregistered requirement reference flagged as blocking error	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 170] Exact key identifier detected as duplicate candidate	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 171] Lexical similarity detected near-duplicate candidate	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 172] Job created in DRAFT state	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 173] Batch staged with 1 record	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 174] Job transitioned to SUBMITTED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 175] Job transitioned to VALIDATING	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 176] Job transitioned to VALIDATED	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 177] Job advanced through DUPLICATE_REVIEW to CONFLICT_REVIEW	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 178] Job transitioned to PENDING_APPROVAL	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 179] Four-Eyes enforcement strictly blocks author from self-approving import job	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 180] Independent approver successfully approves job	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 181] Job transitioned to terminal PUBLISHED state	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 182] Publication event recorded outcome SUCCESS	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 183] Re-publication of already PUBLISHED job blocked by state machine	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 184] Compensating job spawned in DRAFT state	PASS
+tests/control-mapping/import-engine.test.ts	[TEST 185] Compensating job links to original target	PASS
+tests/control-mapping/migration-015.test.ts	[TEST 01] Migration 015 forward SQL file exists on disk	PASS
+tests/control-mapping/migration-015.test.ts	[TEST 02] Migration 015 declares cm_business_activities table	PASS
+tests/control-mapping/migration-015.test.ts	[TEST 03] Migration 015 enforces 20 primary categories CHECK constraint	PASS
+tests/control-mapping/migration-015.test.ts	[TEST 04] Migration 015 extends cm_common_control_objectives	PASS
+tests/control-mapping/migration-015.test.ts	[TEST 05] Migration 015 adds 6-relationship constraint to cm_requirement_mappings	PASS
+tests/control-mapping/migration-015.test.ts	[TEST 06] Migration 015 declares cm_tenant_control_overrides	PASS
+tests/control-mapping/migration-015.test.ts	[TEST 07] Migration 015 declares cm_tenant_control_version_history	PASS
+tests/control-mapping/migration-015.test.ts	[TEST 08] Migration 015 applies FORCE ROW LEVEL SECURITY to all tenant tables	PASS
+tests/control-mapping/migration-015.test.ts	[TEST 09] Migration 015 rollback down SQL file exists on disk	PASS
+tests/control-mapping/migration-015.test.ts	[TEST 10] Rollback script cleanly drops cm_business_activities	PASS
+tests/control-mapping/migration-015.test.ts	[TEST 11] Rollback script cleanly drops cm_tenant_control_overrides	PASS
+tests/control-mapping/migration-015.test.ts	[TEST 12] Exactly 20 Business Activity categories defined in code	PASS
+tests/control-mapping/migration-015.test.ts	[TEST 13] Business Activity successfully persisted with UUID	PASS
+tests/control-mapping/migration-015.test.ts	[TEST 14] Primary category matches input	PASS
+tests/control-mapping/migration-015.test.ts	[TEST 15] Secondary tags correctly stored as array	PASS
+tests/control-mapping/migration-015.test.ts	[TEST 16] Creation with invalid category is rejected fail-closed	PASS
+tests/control-mapping/migration-015.test.ts	[TEST 17] Valid control ID SK-IAM-001 is accepted	PASS
+tests/control-mapping/migration-015.test.ts	[TEST 18] Valid control ID SK-ACC-042 is accepted	PASS
+tests/control-mapping/migration-015.test.ts	[TEST 19] Valid control ID SK-AIG-100 is accepted	PASS
+tests/control-mapping/migration-015.test.ts	[TEST 20] Invalid control ID IAM-001 (missing SK- prefix) is rejected	PASS
+tests/control-mapping/migration-015.test.ts	[TEST 21] Invalid control ID SK-IAM-1 (insufficient sequence digits) is rejected	PASS
+tests/control-mapping/migration-015.test.ts	[TEST 22] Freeform string CUSTOM-CONTROL is rejected	PASS
+tests/control-mapping/migration-015.test.ts	[TEST 23] Unified Control persisted successfully with UUID	PASS
+tests/control-mapping/migration-015.test.ts	[TEST 24] Unified Control correctly links to Business Activity	PASS
+tests/control-mapping/migration-015.test.ts	[TEST 25] Initial content version is 1	PASS
+tests/control-mapping/migration-015.test.ts	[TEST 26] EQUIVALENT mapping with 100% coverage band is accepted	PASS
+tests/control-mapping/migration-015.test.ts	[TEST 27] DIRECT_ALIGNMENT mapping is accepted	PASS
+tests/control-mapping/migration-015.test.ts	[TEST 28] PARTIAL_ALIGNMENT without residual gap is rejected	PASS
+tests/control-mapping/migration-015.test.ts	[TEST 29] PARTIAL_ALIGNMENT with substantive residual gap is accepted	PASS
+tests/control-mapping/migration-015.test.ts	[TEST 30] RELATED mapping with coverage band is rejected	PASS
+tests/control-mapping/migration-015.test.ts	[TEST 31] NOT_EQUIVALENT mapping with coverage band is rejected	PASS
+tests/control-mapping/migration-015.test.ts	[TEST 32] Proposer attempting to self-approve mapping is rejected with FOUR_EYES_REQUIRED	PASS
+tests/control-mapping/migration-016.test.ts	[TEST 01] Migration 016 forward SQL file exists on disk	PASS
+tests/control-mapping/migration-016.test.ts	[TEST 02] Migration 016 declares cm_activity_control_associations	PASS
+tests/control-mapping/migration-016.test.ts	[TEST 03] Migration 016 declares cm_import_jobs	PASS
+tests/control-mapping/migration-016.test.ts	[TEST 04] Migration 016 extends cm_business_activities	PASS
+tests/control-mapping/migration-016.test.ts	[TEST 05] Migration 016 extends cm_common_control_objectives	PASS
+tests/control-mapping/migration-016.test.ts	[TEST 06] Migration 016 includes Business Mode 6 questions	PASS
+tests/control-mapping/migration-016.test.ts	[TEST 07] Migration 016 rollback down SQL file exists on disk	PASS
+tests/control-mapping/migration-016.test.ts	[TEST 08] Rollback script drops cm_activity_control_associations	PASS
+tests/control-mapping/migration-016.test.ts	[TEST 09] Rollback script drops cm_import_jobs	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 01] Alpha N/A proposal enters pending approval state	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 02] Beta requirement remains APPLICABLE independently	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 03] Beta context returns Beta decision, completely isolated from Alpha	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 04] Alpha listDecisions returns strictly Alpha data	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 05] Beta listDecisions returns strictly Beta data	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 06] Direct SQLite query enforces tenant_id boundary	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 07] Self-approval rejected with FOUR_EYES_VIOLATION	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 08] Proposer cannot self-approve NOT_APPLICABLE determination	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 09] Second approver successfully validates NOT_APPLICABLE status	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 10] ApprovedBy audit trail records second approver identity	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 11] Master control starts at content version 1	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 12] Alpha pinned version matches master version 1	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 13] Freshly adopted control is not divergent	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 14] Alpha override records divergence from master	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 15] Divergence details records modified title	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 16] Global Master control title remains untouched by tenant override	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 17] Global Master content version remains 1	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 18] Tenant Beta has clean adoption with 0 divergence	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 19] Tenant Beta has no local title override from Tenant Alpha	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 20] Master control advanced to version 2	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 21] Version diff detects pending update on master (v1 -> v2)	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 22] Version diff detects local customisations (isDivergent=true)	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 23] Version diff identifies title divergence	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 24] Upgrade decision advances pinned version to 2	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 25] Immutable version history entry recorded	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 26] History records v1 -> v2 upgrade	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 27] History records upgrading actor	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 28] Migration 015 enables RLS on cm_business_activities	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 29] Migration 015 forces RLS (FORCE ROW LEVEL SECURITY) on cm_business_activities	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 30] Migration 015 enables RLS on cm_tenant_control_overrides	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 31] Migration 015 forces RLS (FORCE ROW LEVEL SECURITY) on cm_tenant_control_overrides	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 32] Migration 015 enables RLS on cm_tenant_control_version_history	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 33] Migration 015 forces RLS (FORCE ROW LEVEL SECURITY) on cm_tenant_control_version_history	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 34] Migration 013 enables RLS on cm_requirement_mappings	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 35] Migration 013 forces RLS (FORCE ROW LEVEL SECURITY) on cm_requirement_mappings	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 36] Migration 013 enables RLS on cm_mapping_reviews	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 37] Migration 013 forces RLS (FORCE ROW LEVEL SECURITY) on cm_mapping_reviews	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 38] Migration 013 enables RLS on cm_applicability_decisions	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 39] Migration 013 forces RLS (FORCE ROW LEVEL SECURITY) on cm_applicability_decisions	PASS
+tests/control-mapping/sqlite-isolation.test.ts	[TEST 40] Both migrations bind tenant policies via get_current_tenant_id()	PASS
+tests/onboarding/adaptive-selection.test.ts	guarantees pure determinism (byte-identical JSON serialization across runs)	PASS
+tests/onboarding/adaptive-selection.test.ts	selects industry and framework questions accurately based on profile inputs	PASS
+tests/onboarding/adaptive-selection.test.ts	records human-readable skip reason when controlling condition evaluates to FALSE	PASS
+tests/onboarding/adaptive-selection.test.ts	identifies candidate reuse for questions sharing canonical keys with prior active answers	PASS
+tests/onboarding/adaptive-selection.test.ts	generates transparent selection trace linking decisions to rule IDs	PASS
+tests/onboarding/adaptive-selection.test.ts	AdaptiveSelectionEngine — Determinism & Dynamic Selection	PASS
+tests/onboarding/api-v2-routes.test.ts	[TEST 01] returns 404 Not Found when feature flag is disabled	FAIL
+tests/onboarding/api-v2-routes.test.ts	[TEST 02] returns 404 Not Found when schema tables are missing	FAIL
+tests/onboarding/api-v2-routes.test.ts	[TEST 03] GET /catalogues returns governed metadata and entitlement notes	FAIL
+tests/onboarding/api-v2-routes.test.ts	[TEST 04] GET /questions/:stage returns question definitions for stage 3 and 5	FAIL
+tests/onboarding/api-v2-routes.test.ts	[TEST 05] POST /session creates session and supports Idempotency-Key	FAIL
+tests/onboarding/api-v2-routes.test.ts	[TEST 06] PATCH /session/:id/profile validates and normalizes profile	FAIL
+tests/onboarding/api-v2-routes.test.ts	[TEST 07] PATCH /session/:id/profile enforces optimistic concurrency conflict	FAIL
+tests/onboarding/api-v2-routes.test.ts	[TEST 08] PUT /session/:id/responses validates stage responses	FAIL
+tests/onboarding/api-v2-routes.test.ts	[TEST 09] GET /session/:id/review computes practice summary & provenance labels	FAIL
+tests/onboarding/api-v2-routes.test.ts	[TEST 10] POST /session/:id/confirm creates immutable profile version snapshot	FAIL
+tests/onboarding/api-v2-routes.test.ts	[TEST 11] POST /session/:id/provision returns safe 503 blocked by Decision 10	FAIL
+tests/onboarding/api-v2-routes.test.ts	[TEST 12] cross-tenant isolation: Tenant B cannot access Tenant A session (404 not found)	FAIL
+tests/onboarding/api-v2-routes.test.ts	Onboarding REST API V2 Endpoints & Security Controls	FAIL
+tests/onboarding/condition-evaluator-3vl.test.ts	correctly derives UNKNOWN from missing, undefined, or NOT_SURE answers	PASS
+tests/onboarding/condition-evaluator-3vl.test.ts	proves Kleene AND truth table across all 9 combinations	PASS
+tests/onboarding/condition-evaluator-3vl.test.ts	proves Kleene OR truth table across all 9 combinations	PASS
+tests/onboarding/condition-evaluator-3vl.test.ts	proves Unary NOT truth table	PASS
+tests/onboarding/condition-evaluator-3vl.test.ts	handles onUnknown directives (PENDING_DEPENDENCY vs SHOW)	PASS
+tests/onboarding/condition-evaluator-3vl.test.ts	ConditionEvaluator — Kleene Three-Valued Logic (3VL)	PASS
+tests/onboarding/condition-evaluator-3vl.test.ts	evaluates GREATER_THAN and LESS_THAN for numbers and dates	PASS
+tests/onboarding/condition-evaluator-3vl.test.ts	rejects GREATER_THAN on non-ordered types	PASS
+tests/onboarding/condition-evaluator-3vl.test.ts	evaluates EXISTS operator	PASS
+tests/onboarding/condition-evaluator-3vl.test.ts	enforces maximum evaluation depth budget	PASS
+tests/onboarding/condition-evaluator-3vl.test.ts	ConditionEvaluator — Operators & Resource Limits	PASS
+tests/onboarding/condition-evaluator-3vl.test.ts	detects forward references where question references later question in evaluation order	PASS
+tests/onboarding/condition-evaluator-3vl.test.ts	ConditionEvaluator — Graph Validation & Forward Reference Checks	PASS
+tests/onboarding/condition-evaluator-3vl.test.ts	inactivates child responses when controlling answer changes, and restores them when reactivated	PASS
+tests/onboarding/condition-evaluator-3vl.test.ts	ConditionEvaluator — Branch Retention and Restoration	PASS
+tests/onboarding/migration-018-rehearsal.test.ts	executes full 6-step lifecycle: create, apply, inspect, rollback, reapply, teardown	PASS
+tests/onboarding/migration-018-rehearsal.test.ts	guarantees authoritative database data/skanda.sqlite has zero migration 018 tables	FAIL
+tests/onboarding/migration-018-rehearsal.test.ts	Proposed Migration 018 — 6-Step Rehearsal Protocol	FAIL
+tests/onboarding/packs-integrity.test.ts	loads exactly 13 industry packs	PASS
+tests/onboarding/packs-integrity.test.ts	validates industry pack 'ind_tech_saas' (Technology / SaaS)	PASS
+tests/onboarding/packs-integrity.test.ts	validates industry pack 'ind_healthcare' (Healthcare & Life Sciences)	PASS
+tests/onboarding/packs-integrity.test.ts	validates industry pack 'ind_bfsi' (Banking, Financial Services & Insurance)	PASS
+tests/onboarding/packs-integrity.test.ts	validates industry pack 'ind_retail_ecommerce' (Retail & E-Commerce)	PASS
+tests/onboarding/packs-integrity.test.ts	validates industry pack 'ind_manufacturing' (Manufacturing & Industrial)	PASS
+tests/onboarding/packs-integrity.test.ts	validates industry pack 'ind_telecom' (Telecommunications)	PASS
+tests/onboarding/packs-integrity.test.ts	validates industry pack 'ind_energy_utilities' (Energy & Utilities)	PASS
+tests/onboarding/packs-integrity.test.ts	validates industry pack 'ind_government_public_sector' (Government & Public Sector)	PASS
+tests/onboarding/packs-integrity.test.ts	validates industry pack 'ind_education' (Education & Higher Ed)	PASS
+tests/onboarding/packs-integrity.test.ts	validates industry pack 'ind_professional_services' (Professional Services)	PASS
+tests/onboarding/packs-integrity.test.ts	validates industry pack 'ind_media_entertainment' (Media & Entertainment)	PASS
+tests/onboarding/packs-integrity.test.ts	validates industry pack 'ind_logistics_supply_chain' (Logistics, Transportation & Supply Chain)	PASS
+tests/onboarding/packs-integrity.test.ts	validates industry pack 'ind_non_profit' (Non-Profit & NGO)	PASS
+tests/onboarding/packs-integrity.test.ts	Industry Question Packs Integrity (13 Packs)	PASS
+tests/onboarding/packs-integrity.test.ts	loads exactly 6 framework packs	PASS
+tests/onboarding/packs-integrity.test.ts	validates framework pack 'fw_iso27001_2022' (ISO/IEC 27001:2022)	PASS
+tests/onboarding/packs-integrity.test.ts	validates framework pack 'fw_iso27701_2019' (ISO/IEC 27701:2019)	PASS
+tests/onboarding/packs-integrity.test.ts	validates framework pack 'fw_iso42001_2023' (ISO/IEC 42001:2023)	PASS
+tests/onboarding/packs-integrity.test.ts	validates framework pack 'fw_soc2_tsc_2017' (SOC 2 (2017 TSC))	PASS
+tests/onboarding/packs-integrity.test.ts	validates framework pack 'fw_gdpr_2016_679' (GDPR (2016/679))	PASS
+tests/onboarding/packs-integrity.test.ts	validates framework pack 'fw_dpdp_act_2023' (DPDP Act 2023)	PASS
+tests/onboarding/packs-integrity.test.ts	proves all 6 framework coverage matrices exist with disclaimer and incomplete flag	PASS
+tests/onboarding/packs-integrity.test.ts	guarantees interimQuestionPack remains the fail-safe default production provider	PASS
+tests/onboarding/packs-integrity.test.ts	Framework Question Packs Integrity (6 Frameworks)	PASS
+tests/onboarding/persona-expectations.test.ts	verifies PERSONA_EXPECTATIONS.md has exact pre-freeze SHA-256 digest	PASS
+tests/onboarding/persona-expectations.test.ts	Persona Benchmark Frozen Specification Integrity	PASS
+tests/onboarding/persona-expectations.test.ts	satisfies Persona A requirements: minimal question count, plain language, no enterprise/AI/clinical questions	PASS
+tests/onboarding/persona-expectations.test.ts	Persona A — Early-Stage Startup Founder (SaaS, ISO 27001, 20 Employees)	PASS
+tests/onboarding/persona-expectations.test.ts	satisfies Persona B requirements: healthcare discovery and cross-framework answer reuse	PASS
+tests/onboarding/persona-expectations.test.ts	Persona B — Regulated Healthcare Organization (ISO 27001 + ISO 27701)	PASS
+tests/onboarding/persona-expectations.test.ts	satisfies Persona C requirements: AI governance, data provenance, and human oversight	PASS
+tests/onboarding/persona-expectations.test.ts	Persona C — Artificial Intelligence Enterprise (ISO 42001)	PASS
+tests/onboarding/persona-expectations.test.ts	satisfies Persona D requirements: country-conditioned regulatory questions and zero cross-scope leakage	PASS
+tests/onboarding/persona-expectations.test.ts	Persona D — Multi-National Enterprise (Multi-Unit & Multi-Country Isolation)	PASS
+tests/onboarding/persona-expectations.test.ts	satisfies Persona E requirements: professional wording, clause mappings, and separated 5-concept scoring	PASS
+tests/onboarding/persona-expectations.test.ts	Persona E — Lead GRC Professional (Multi-Framework Audit Scoping)	PASS
+tests/onboarding/persona-walkthroughs.test.ts	[PERSONA A] Founder completes guided onboarding end-to-end for small SaaS startup	FAIL
+tests/onboarding/persona-walkthroughs.test.ts	[PERSONA B] IT Manager verifies entitled and unentitled objective variants	FAIL
+tests/onboarding/persona-walkthroughs.test.ts	[PERSONA C] GRC Manager completes guided path; advanced config blocked by ONB-6	FAIL
+tests/onboarding/persona-walkthroughs.test.ts	[PERSONA D] Enterprise Administrator captures scale and multiple countries accurately	FAIL
+tests/onboarding/persona-walkthroughs.test.ts	ONB-3 Persona Scripted Walkthroughs (Synthetic Scenarios)	FAIL
+tests/onboarding/profile-and-summary.test.ts	[TEST 01] successfully normalizes and validates a complete organization profile	PASS
+tests/onboarding/profile-and-summary.test.ts	[TEST 02] derives size bands accurately according to banding rules	PASS
+tests/onboarding/profile-and-summary.test.ts	[TEST 03] rejects non-http/https protocols to prevent SSRF and injection	PASS
+tests/onboarding/profile-and-summary.test.ts	[TEST 04] rejects duplicate entries within submission (countries & activities)	PASS
+tests/onboarding/profile-and-summary.test.ts	[TEST 05] requires otherText when industry is OTHER	PASS
+tests/onboarding/profile-and-summary.test.ts	ProfileValidator & Normalization (Stage 2)	PASS
+tests/onboarding/profile-and-summary.test.ts	[TEST 06] computes qualitative distribution and disclaimer with zero numeric score	PASS
+tests/onboarding/profile-and-summary.test.ts	[TEST 07] excludes not_sure and not_applicable from gap counts	PASS
+tests/onboarding/profile-and-summary.test.ts	PracticeSummaryEngine (Stage 5 / DEC-02)	PASS
+tests/onboarding/provisioning-saga.test.ts	[TEST 01] successfully executes all default saga steps to COMPLETED	PASS
+tests/onboarding/provisioning-saga.test.ts	[TEST 02] guarantees idempotency: multiple calls with same key produce same result without re-executing	PASS
+tests/onboarding/provisioning-saga.test.ts	[TEST 03] produces distinct jobs for different idempotency keys	PASS
+tests/onboarding/provisioning-saga.test.ts	[TEST 04] handles injected step failure and marks job FAILED with error state	PASS
+tests/onboarding/provisioning-saga.test.ts	[TEST 05] resumes from failed step on retry, reusing previous step output	PASS
+tests/onboarding/provisioning-saga.test.ts	[TEST 06] executes reverse compensations when failure compensation is triggered	PASS
+tests/onboarding/provisioning-saga.test.ts	[TEST 07] rejects execution if tenant is not entitled to framework	PASS
+tests/onboarding/question-schema-validation.test.ts	detects and rejects prototype pollution attempts in pack definitions	PASS
+tests/onboarding/question-schema-validation.test.ts	rejects raw validationRegex in question definitions in favor of named allowlist	PASS
+tests/onboarding/question-schema-validation.test.ts	enforces resource limits on question count and options per question	PASS
+tests/onboarding/question-schema-validation.test.ts	QuestionValidator — Schema Structure & Security Defense	PASS
+tests/onboarding/question-schema-validation.test.ts	validates SINGLE_CHOICE against defined options	PASS
+tests/onboarding/question-schema-validation.test.ts	validates MULTI_CHOICE and respects maxSelections	PASS
+tests/onboarding/question-schema-validation.test.ts	validates TRI_STATE answers and permits NOT_SURE and NOT_APPLICABLE	PASS
+tests/onboarding/question-schema-validation.test.ts	validates allowlisted named validators (EMAIL, IPV4, URL, ISO_DATE)	PASS
+tests/onboarding/question-schema-validation.test.ts	validates NUMBER, PERCENTAGE, and reference identifiers	PASS
+tests/onboarding/question-schema-validation.test.ts	QuestionValidator — Answer Type Validation	PASS
+tests/onboarding/questionnaire-provider.test.ts	[TEST 01] evaluates simple EQUALS condition accurately	PASS
+tests/onboarding/questionnaire-provider.test.ts	[TEST 02] evaluates NOT_EQUALS and IN conditions accurately	PASS
+tests/onboarding/questionnaire-provider.test.ts	[TEST 03] evaluates compound AND / OR conditions accurately	PASS
+tests/onboarding/questionnaire-provider.test.ts	[TEST 04] detects cycles in question condition dependency graph	PASS
+tests/onboarding/questionnaire-provider.test.ts	[TEST 05] detects references to non-existent question IDs	PASS
+tests/onboarding/questionnaire-provider.test.ts	[TEST 06] detects references to non-existent parent option values	PASS
+tests/onboarding/questionnaire-provider.test.ts	ConditionEvaluator & Declarative Condition Grammar	PASS
+tests/onboarding/questionnaire-provider.test.ts	[TEST 07] initializes cleanly with default interim pack (graph valid)	PASS
+tests/onboarding/questionnaire-provider.test.ts	[TEST 08] evaluates stage applicability dynamically	PASS
+tests/onboarding/questionnaire-provider.test.ts	[TEST 09] rejects answers for non-applicable questions on validation	PASS
+tests/onboarding/questionnaire-provider.test.ts	[TEST 10] enforces required answers for applicable questions	PASS
+tests/onboarding/questionnaire-provider.test.ts	PackQuestionProvider & Interim Question Pack	PASS
+tests/onboarding/questionnaire-state-machines.test.ts	transitions DRAFT -> SUBMIT_FOR_REVIEW -> UNDER_REVIEW	PASS
+tests/onboarding/questionnaire-state-machines.test.ts	rejects SUBMIT_FOR_REVIEW when questions count is 0	PASS
+tests/onboarding/questionnaire-state-machines.test.ts	rejects SUBMIT_FOR_REVIEW when graph has cycles	PASS
+tests/onboarding/questionnaire-state-machines.test.ts	enforces segregation of duties on APPROVE (author cannot approve)	PASS
+tests/onboarding/questionnaire-state-machines.test.ts	allows approval with DEC-06 single-person fallback	PASS
+tests/onboarding/questionnaire-state-machines.test.ts	allows approval when reviewer is distinct from author	PASS
+tests/onboarding/questionnaire-state-machines.test.ts	transitions UNDER_REVIEW -> REJECT -> DRAFT with recorded reason	PASS
+tests/onboarding/questionnaire-state-machines.test.ts	rejects REJECT without reason	PASS
+tests/onboarding/questionnaire-state-machines.test.ts	transitions APPROVED -> PUBLISH -> PUBLISHED with content hash	PASS
+tests/onboarding/questionnaire-state-machines.test.ts	proves published, deprecated and archived states are immutable	PASS
+tests/onboarding/questionnaire-state-machines.test.ts	transitions PUBLISHED -> DEPRECATE -> DEPRECATED and prevents premature archive if active sessions exist	PASS
+tests/onboarding/questionnaire-state-machines.test.ts	QuestionnaireVersionStateMachine (Pure Lifecycle)	PASS
+tests/onboarding/questionnaire-state-machines.test.ts	transitions IN_PROGRESS -> SUBMIT -> SUBMITTED when required questions answered	PASS
+tests/onboarding/questionnaire-state-machines.test.ts	rejects SUBMIT when required applicable questions are unanswered	PASS
+tests/onboarding/questionnaire-state-machines.test.ts	transitions IN_PROGRESS -> ABANDON -> ABANDONED	PASS
+tests/onboarding/questionnaire-state-machines.test.ts	transitions SUBMITTED -> REOPEN -> IN_PROGRESS for authorized assessor and signals incrementRevision	PASS
+tests/onboarding/questionnaire-state-machines.test.ts	rejects REOPEN from unauthorized user	PASS
+tests/onboarding/questionnaire-state-machines.test.ts	AssessmentSessionStateMachine (Pure Lifecycle)	PASS
+tests/onboarding/questionnaire-versioning.test.ts	produces byte-identical SHA-256 content hashes across repeated calls	PASS
+tests/onboarding/questionnaire-versioning.test.ts	detects changes in question text or options and produces distinct hash	PASS
+tests/onboarding/questionnaire-versioning.test.ts	enforces immutability: refuses writes on PUBLISHED or DEPRECATED states	PASS
+tests/onboarding/questionnaire-versioning.test.ts	publishes version with segregation of duties and records immutable publication digest	PASS
+tests/onboarding/questionnaire-versioning.test.ts	VersioningEngine — Canonical Content Hashing & Immutability	PASS
+tests/onboarding/questionnaire-versioning.test.ts	correctly maps answers: CARRIED, CARRIED_NEEDS_CONFIRMATION, and DROPPED_WITH_REASON	PASS
+tests/onboarding/questionnaire-versioning.test.ts	VersioningEngine — Answer Carry-Forward Across Versions	PASS
+tests/onboarding/repository-persistence.test.ts	[TEST 01] harness guard confirms test database is isolated from authoritative database	PASS
+tests/onboarding/repository-persistence.test.ts	[TEST 02] test harness guard correctly intercepts and aborts when given authoritative path	PASS
+tests/onboarding/repository-persistence.test.ts	[TEST 03] SchemaPresenceGuard reports true on migrated database and false on empty database	PASS
+tests/onboarding/repository-persistence.test.ts	[TEST 04] persists and retrieves onboarding sessions with optimistic locking	PASS
+tests/onboarding/repository-persistence.test.ts	[TEST 05] persists organization profiles and supports upsert	PASS
+tests/onboarding/repository-persistence.test.ts	[TEST 06] creates immutable profile versions and preserves snapshots	PASS
+tests/onboarding/repository-persistence.test.ts	[TEST 07] atomically records audit entries in the same transaction and rolls back on failure	PASS
+tests/onboarding/repository-persistence.test.ts	[TEST 08] OnboardingFeatureFlag operates safely with default off and explicit toggling	PASS
+tests/onboarding/scoring-engine.test.ts	strictly separates the 5 concepts and returns NOT_ASSESSED for control effectiveness and compliance status	PASS
+tests/onboarding/scoring-engine.test.ts	guarantees UNANSWERED, NOT_SURE and NOT_APPLICABLE are NEVER scored as Level 0	PASS
+tests/onboarding/scoring-engine.test.ts	scores Level 0 only when affirmative declaration of non-established practice is provided	PASS
+tests/onboarding/scoring-engine.test.ts	returns INSUFFICIENT_DATA when assessment completion is below minimum threshold (20%)	PASS
+tests/onboarding/scoring-engine.test.ts	generates traceable risk indicators linking to rule IDs	PASS
+tests/onboarding/scoring-engine.test.ts	produces byte-identical snapshot hash and score across repeated computations	PASS
+tests/onboarding/scoring-engine.test.ts	ScoringEngine — Fixed-Point Arithmetic & Concept Separation	PASS
+tests/onboarding/security-and-idor.test.ts	[TEST 01] cross-tenant read is denied with not-found semantics (zero existence leakage)	PASS
+tests/onboarding/security-and-idor.test.ts	[TEST 02] cross-tenant mutation is denied (Tenant B cannot transition Tenant A session)	PASS
+tests/onboarding/security-and-idor.test.ts	[TEST 03] cross-tenant profile version approval is denied	PASS
+tests/onboarding/security-and-idor.test.ts	[TEST 04] static test confirms all SQL statements in SqliteOnboardingRepository enforce tenant_id predicate	PASS
+tests/onboarding/security-and-regression.test.ts	Multi-Tenant Isolation (IDOR Defense)	FAIL
+tests/onboarding/security-and-regression.test.ts	Optimistic Concurrency & Versioning	FAIL
+tests/onboarding/security-and-regression.test.ts	Mass-Assignment & Input Filtering	FAIL
+tests/onboarding/security-and-regression.test.ts	SQL Injection Payload Resilience	FAIL
+tests/onboarding/security-and-regression.test.ts	SSRF Protection (ProfileValidator)	FAIL
+tests/onboarding/security-and-regression.test.ts	Unicode Normalization & Control Character Sanitization	FAIL
+tests/onboarding/security-and-regression.test.ts	Feature Flag 404 Leak-Proof Guard	FAIL
+tests/onboarding/security-and-regression.test.ts	Practice Summary Engine (DEC-02 Compliance)	FAIL
+tests/onboarding/security-and-regression.test.ts	Idempotency-Key Support	FAIL
+tests/onboarding/security-and-regression.test.ts	ONB-3 Security, Resilience & Multi-Tenant Regression Suite	FAIL
+tests/onboarding/security-hardening-v4.test.ts	strictly isolates assessment sessions between Tenant A and Tenant B	PASS
+tests/onboarding/security-hardening-v4.test.ts	Security Hardening — Multi-Tenant Isolation & IDOR Defense	PASS
+tests/onboarding/security-hardening-v4.test.ts	safely handles malicious SQL injection payloads in answers via parameterization	PASS
+tests/onboarding/security-hardening-v4.test.ts	detects and rejects prototype pollution keys in inputs	PASS
+tests/onboarding/security-hardening-v4.test.ts	defends against algorithmic condition complexity exhaustion (budget exceeded)	PASS
+tests/onboarding/security-hardening-v4.test.ts	Security Hardening — Injection & Prototype Pollution Defense	PASS
+tests/onboarding/security-hardening-v4.test.ts	guarantees synthetic canary token stored in answer is never leaked to logs or external caches	PASS
+tests/onboarding/security-hardening-v4.test.ts	Security Hardening — Synthetic Canary Token Leakage Defense	PASS
+tests/onboarding/state-machines.test.ts	[TEST 01] transitions NOT_STARTED -> START -> IN_PROGRESS	PASS
+tests/onboarding/state-machines.test.ts	[TEST 02] transitions NOT_STARTED -> ABANDON -> ABANDONED	PASS
+tests/onboarding/state-machines.test.ts	[TEST 03] transitions IN_PROGRESS -> SUBMIT_FOR_ASSESSMENT -> ASSESSMENT_PENDING	PASS
+tests/onboarding/state-machines.test.ts	[TEST 04] transitions IN_PROGRESS -> SKIP_ASSESSMENT -> REVIEW_REQUIRED (Skip Rule)	PASS
+tests/onboarding/state-machines.test.ts	[TEST 05] transitions IN_PROGRESS -> EXPIRE -> EXPIRED	PASS
+tests/onboarding/state-machines.test.ts	[TEST 06] transitions IN_PROGRESS -> ABANDON -> ABANDONED	PASS
+tests/onboarding/state-machines.test.ts	[TEST 07] transitions ASSESSMENT_PENDING -> COMPLETE_ASSESSMENT -> REVIEW_REQUIRED	PASS
+tests/onboarding/state-machines.test.ts	[TEST 08] transitions REVIEW_REQUIRED -> SUBMIT_FOR_APPROVAL -> APPROVAL_PENDING	PASS
+tests/onboarding/state-machines.test.ts	[TEST 09] transitions APPROVAL_PENDING -> APPROVE -> APPROVED	PASS
+tests/onboarding/state-machines.test.ts	[TEST 10] transitions APPROVAL_PENDING -> REJECT_APPROVAL -> REVIEW_REQUIRED	PASS
+tests/onboarding/state-machines.test.ts	[TEST 11] transitions APPROVED -> RESTART -> IN_PROGRESS when authorized	PASS
+tests/onboarding/state-machines.test.ts	[TEST 12] transitions REVIEW_REQUIRED -> RESTART -> IN_PROGRESS when authorized	PASS
+tests/onboarding/state-machines.test.ts	[TEST 13] transitions EXPIRED -> RESTART -> IN_PROGRESS when authorized	PASS
+tests/onboarding/state-machines.test.ts	[TEST 14] transitions ABANDONED -> RESTART -> IN_PROGRESS when authorized	PASS
+tests/onboarding/state-machines.test.ts	[TEST 15] rejects RESTART from APPROVED if authorizedRestart is false or omitted	PASS
+tests/onboarding/state-machines.test.ts	[TEST 16] rejects RESTART from REVIEW_REQUIRED without authorization	PASS
+tests/onboarding/state-machines.test.ts	[TEST 17] rejects RESTART from EXPIRED without authorization	PASS
+tests/onboarding/state-machines.test.ts	[TEST 18] rejects RESTART from ABANDONED without authorization	PASS
+tests/onboarding/state-machines.test.ts	[TEST 19] rejects SKIP_ASSESSMENT when skipAssessmentAllowed is explicitly false	PASS
+tests/onboarding/state-machines.test.ts	[TEST 20] rejects invalid jumps across stages	PASS
+tests/onboarding/state-machines.test.ts	[TEST 21] assertOnboardingTransition throws descriptive Error on invalid transition	PASS
+tests/onboarding/state-machines.test.ts	[TEST 22] transitions PENDING -> START -> PROVISIONING	PASS
+tests/onboarding/state-machines.test.ts	[TEST 23] transitions PENDING -> FAIL -> FAILED	PASS
+tests/onboarding/state-machines.test.ts	[TEST 24] transitions PROVISIONING -> SUCCEED -> COMPLETED	PASS
+tests/onboarding/state-machines.test.ts	[TEST 25] transitions PROVISIONING -> FAIL -> FAILED	PASS
+tests/onboarding/state-machines.test.ts	[TEST 26] transitions FAILED -> RETRY -> PROVISIONING when attempts within cap	PASS
+tests/onboarding/state-machines.test.ts	[TEST 27] transitions FAILED -> START_COMPENSATION -> COMPENSATING	PASS
+tests/onboarding/state-machines.test.ts	[TEST 28] transitions COMPENSATING -> COMPENSATION_COMPLETE -> FAILED	PASS
+tests/onboarding/state-machines.test.ts	[TEST 29] is idempotent on COMPLETED state for SUCCEED or START events	PASS
+tests/onboarding/state-machines.test.ts	[TEST 30] rejects RETRY from FAILED if maxAttempts cap exceeded	PASS
+tests/onboarding/state-machines.test.ts	[TEST 31] rejects invalid transitions on COMPLETED state	PASS
+tests/onboarding/state-machines.test.ts	[TEST 32] rejects invalid transitions on PENDING state	PASS
+tests/onboarding/state-machines.test.ts	[TEST 33] assertProvisioningTransition throws descriptive Error on failure	PASS
+tests/ztna-decision-adversarial.test.ts	setup	PASS
+tests/ztna-decision-adversarial.test.ts	API2 token tampering: alg none, HS512 header, tampered payload, expired, not-yet-valid, wrong iss/aud ⇒ 401	PASS
+tests/ztna-decision-adversarial.test.ts	OBSERVE (platform authMiddleware): a validly signed token WITHOUT an exp claim	PASS
+tests/ztna-decision-adversarial.test.ts	API3/API6 mass assignment: tenantId, status, enforcedVersion and author fields in policy bodies are ignored	PASS
+tests/ztna-decision-adversarial.test.ts	Concurrent policy modification: 10 parallel edits leave a consistent policy (no mixed state); lost-update behaviour recorded	PASS
+tests/ztna-decision-adversarial.test.ts	API4 resource limits: page size, analytics window and oversized filters are bounded	PASS
+tests/ztna-decision-adversarial.test.ts	Injection and identifier manipulation: SQL-ish filters and path tricks are rejected without leaks	PASS
+tests/ztna-decision-adversarial.test.ts	Decision metadata leakage: /decisions/meta is identical across tenants (static registry only)	PASS
+tests/ztna-decision-adversarial.test.ts	Report observations	PASS
+tests/ztna-decision-adversarial.test.ts	teardown	PASS
+tests/ztna-decision-api-hardening.test.ts	setup	PASS
+tests/ztna-decision-api-hardening.test.ts	Cross-tenant: another tenant's decision is byte-identical (status, body, headers) to a missing one on every :id route	PASS
+tests/ztna-decision-api-hardening.test.ts	Cross-tenant timing: measured (interleaved, 200 pairs), reported, not asserted	PASS
+tests/ztna-decision-api-hardening.test.ts	Correlation id on every item-7 route, including route refusals; valid inbound echoed, invalid replaced	PASS
+tests/ztna-decision-api-hardening.test.ts	Evidence read: exactly one audit record with identifiers only; refused and missing reads record nothing	PASS
+tests/ztna-decision-api-hardening.test.ts	Evidence reads are rate limited (60 per minute per bucket)	PASS
+tests/ztna-decision-api-hardening.test.ts	teardown	PASS
+tests/ztna-decision-audit-double.test.ts	setup: one decision with its explanation still pending	PASS
+tests/ztna-decision-audit-double.test.ts	Explanation: a one-argument audit double that ignores the hook never yields BUILT without a row	PASS
+tests/ztna-decision-audit-double.test.ts	Explanation: with the real audit service the same decision then builds once (retryable, not poisoned)	PASS
+tests/ztna-decision-audit-double.test.ts	Replay: a one-argument audit double never yields a "new" replay without its row	PASS
+tests/ztna-decision-equivalence.test.ts	G01 Healthy user, compliant bound device, matching rule ⇒ ALLOW	PASS
+tests/ztna-decision-equivalence.test.ts	G02 No enforced policy for the application ⇒ DENY	PASS
+tests/ztna-decision-equivalence.test.ts	G03 Enforced policy, no rule permits ⇒ DENY	PASS
+tests/ztna-decision-equivalence.test.ts	G04 Unknown identity using another user's device ⇒ DENY	PASS
+tests/ztna-decision-equivalence.test.ts	G05 Suspended account with HIGH risk stays DENY ⇒ DENY	PASS
+tests/ztna-decision-equivalence.test.ts	G06 CRITICAL identity risk ⇒ DENY	PASS
+tests/ztna-decision-equivalence.test.ts	G07 HIGH identity risk, otherwise permitted ⇒ step-up ⇒ STEP_UP_AUTHENTICATION	PASS
+tests/ztna-decision-equivalence.test.ts	G08 Unknown identity risk level fails closed ⇒ DENY	PASS
+tests/ztna-decision-equivalence.test.ts	G09 Unregistered application ⇒ DENY	PASS
+tests/ztna-decision-equivalence.test.ts	G10 Non-public application without a device ⇒ DENY	PASS
+tests/ztna-decision-equivalence.test.ts	G11 Device ID not registered ⇒ DENY	PASS
+tests/ztna-decision-equivalence.test.ts	G12 Device bound to another user ⇒ DENY	PASS
+tests/ztna-decision-equivalence.test.ts	G13 Quarantined device ⇒ DENY	PASS
+tests/ztna-decision-equivalence.test.ts	G14 Stale device telemetry ⇒ remediation ⇒ REQUIRE_DEVICE_REMEDIATION	PASS
+tests/ztna-decision-equivalence.test.ts	G15 Non-compliant device ⇒ remediation ⇒ REQUIRE_DEVICE_REMEDIATION	PASS
+tests/ztna-decision-equivalence.test.ts	G16 Unverified device posture fails closed ⇒ DENY	PASS
+tests/ztna-decision-equivalence.test.ts	G17 DENY rule (geo) matched ⇒ DENY	PASS
+tests/ztna-decision-equivalence.test.ts	G18 ALLOW_RESTRICTED rule ⇒ ALLOW_RESTRICTED	PASS
+tests/ztna-decision-equivalence.test.ts	G19 STEP_UP_AUTHENTICATION rule ⇒ STEP_UP_AUTHENTICATION	PASS
+tests/ztna-decision-equivalence.test.ts	G20 FIRST_APPLICABLE stops at the first matching permit rule ⇒ ALLOW	PASS
+tests/ztna-decision-equivalence.test.ts	G21 Conflict: one policy permits, another denies ⇒ DENY ⇒ DENY	PASS
+tests/ztna-decision-equivalence.test.ts	G22 Public application without device ⇒ ALLOW	PASS
+tests/ztna-decision-equivalence.test.ts	G23 Multiple reasons: stale device and HIGH risk ⇒ REQUIRE_DEVICE_REMEDIATION	PASS
+tests/ztna-decision-equivalence.test.ts	Canonical dump written (when GOLDEN_OUT is set)	PASS
+tests/ztna-decision-integrity-extended.test.ts	setup: tenant, enforced v1 ALLOW policy, one ALLOW decision	PASS
+tests/ztna-decision-integrity-extended.test.ts	Replay after supersession uses the RECORDED policy version, never the newer enforced one	PASS
+tests/ztna-decision-integrity-extended.test.ts	Corrupted record (malformed JSON) is refused at insert by the item-7 schema (generated column)	PASS
+tests/ztna-decision-integrity-extended.test.ts	Corrupted record (valid JSON, wrong structure): NOT_REPLAYABLE with a reason; explanation never BUILT; list still served	PASS
+tests/ztna-decision-integrity-extended.test.ts	Missing inputs: NOT_REPLAYABLE (NO_RECORDED_INPUTS)	PASS
+tests/ztna-decision-integrity-extended.test.ts	Tampered inputs (digest mismatch): NOT_REPLAYABLE (INPUT_DIGEST_MISMATCH), never replayed on altered inputs	PASS
+tests/ztna-decision-integrity-extended.test.ts	Unregistered reason code: visible as unregistered (limitation, no borrowed definition), never contradicts; decision unchanged	PASS
+tests/ztna-decision-integrity-extended.test.ts	Incomplete reason codes (fewer structured reasons than recorded reasons): no reason dropped, no code fabricated	PASS
+tests/ztna-decision-integrity-extended.test.ts	Concurrent evaluation: 40 parallel requests ⇒ 40 distinct decisions, one explanation and one ledger entry each	PASS
+tests/ztna-decision-integrity-extended.test.ts	Cross-tenant replay: another tenant cannot replay this tenant's decision (NOT_FOUND)	PASS
+tests/ztna-decision-intelligence.test.ts	setup: HTTP server	PASS
+tests/ztna-decision-intelligence.test.ts	Registry ⇔ engine: every code the engine source can emit has an entry, and vice versa	PASS
+tests/ztna-decision-intelligence.test.ts	Golden corpus: every case recorded with structured reasons; every emitted code is registered	PASS
+tests/ztna-decision-intelligence.test.ts	Explanations built asynchronously for every corpus decision; consistency invariants hold; deterministic	PASS
+tests/ztna-decision-intelligence.test.ts	Generated corpus (seeded, 150 decisions): consistency invariants hold for every explanation	PASS
+tests/ztna-decision-intelligence.test.ts	Seeded defects are detected by the consistency checker (discrimination)	PASS
+tests/ztna-decision-intelligence.test.ts	Signals: no signal is VERIFIED (no provider integrated); session MFA is UNAVAILABLE, never passed or failed (ZTNA-011)	PASS
+tests/ztna-decision-intelligence.test.ts	ZTNA-011 trace: strong amr/auth_time on the caller token do not reach the PDP input; MFA stays UNAVAILABLE	PASS
+tests/ztna-decision-intelligence.test.ts	Policy trace: unreached rules NOT_EVALUATED (FIRST_APPLICABLE); conflict reported with DENY winner; non-applicable policy listed	PASS
+tests/ztna-decision-intelligence.test.ts	Injection: user-controlled names are treated as data (control/bidi stripped, length capped, no markup rendering)	PASS
+tests/ztna-decision-intelligence.test.ts	Enforcement independence: evaluation returns before the explanation exists; a build failure is EXPLANATION_FAILED and never changes the decision	PASS
+tests/ztna-decision-intelligence.test.ts	Idempotent processing: redelivery creates no second explanation, reason set or ledger entry; conflicting digest rejected and recorded	PASS
+tests/ztna-decision-intelligence.test.ts	Audit integrity: every built explanation has a ledger entry binding the decision digest; chain verifies	PASS
+tests/ztna-decision-intelligence.test.ts	Replay MATCH for every corpus decision (recorded inputs + recorded policy versions)	PASS
+tests/ztna-decision-intelligence.test.ts	Replay is isolated: only one replay row and one ledger entry are written; no decision, enforcement, session or outbox change	PASS
+tests/ztna-decision-intelligence.test.ts	Replay NOT_REPLAYABLE: legacy record, unknown evaluator version, missing policy snapshot — never guessed	PASS
+tests/ztna-decision-intelligence.test.ts	Replay MISMATCH detected with field-level differences (SIMULATED evaluator drift record)	PASS
+tests/ztna-decision-intelligence.test.ts	Replay over HTTP: step-up, idempotency key, no caller inputs, 404 cross-tenant, rate limit	PASS
+tests/ztna-decision-intelligence.test.ts	Policy-change comparison: substitutes a selected version on recorded inputs; bounded; tenant-scoped	PASS
+tests/ztna-decision-intelligence.test.ts	Explorer: keyset pagination is complete and ordered; filters validated; tenant-scoped	PASS
+tests/ztna-decision-intelligence.test.ts	Analytics equal independent SQL counts; unavailable metrics are not zero	PASS
+tests/ztna-decision-intelligence.test.ts	Detail, explanation, timeline, policy trace and evidence endpoints agree with the database; no secrets or e-mail	PASS
+tests/ztna-decision-intelligence.test.ts	Evidence masks network identifiers and flags dangling references	PASS
+tests/ztna-decision-intelligence.test.ts	Canary: a secret-like identity attribute never appears in explanation, timeline, evidence, explorer or logs	PASS
+tests/ztna-decision-intelligence.test.ts	Webhook regression (other team): signed tenant webhooks still accepted/rejected as before	PASS
+tests/ztna-decision-ledger-concurrency.test.ts	Driver under test is reported (scope of every guarantee below)	PASS
+tests/ztna-decision-ledger-concurrency.test.ts	Explanations: 4 processes sweep 400 pending decisions concurrently (rep 1) ⇒ one row and one ledger entry per decision	PASS
+tests/ztna-decision-ledger-concurrency.test.ts	Explanations: 4 processes sweep 400 pending decisions concurrently (rep 2) ⇒ one row and one ledger entry per decision	PASS
+tests/ztna-decision-ledger-concurrency.test.ts	Replays: 4 processes × 3 shared idempotency keys ⇒ 3 rows, 3 ledger entries, no errors	PASS
+tests/ztna-decision-ledger-concurrency.test.ts	Hash chain verifies after all concurrent appends; no cross-tenant reference	PASS
+tests/ztna-decision-schema.test.ts	Path override honoured: the disposable database is in the temp directory	PASS
+tests/ztna-decision-schema.test.ts	Failure atomicity: a failing statement mid-migration leaves no partial schema	PASS
+tests/ztna-decision-schema.test.ts	Apply: objects, idempotent re-apply	PASS
+tests/ztna-decision-schema.test.ts	Decisions recorded through the real engine (two tenants)	PASS
+tests/ztna-decision-schema.test.ts	Foreign keys: a child row cannot reference another tenant's decision	PASS
+tests/ztna-decision-schema.test.ts	Constraints: result/status CHECKs and per-tenant idempotency key uniqueness	PASS
+tests/ztna-decision-schema.test.ts	Append-only: UPDATE and DELETE rejected on decisions, explanations, reasons and replays	PASS
+tests/ztna-decision-schema.test.ts	Query plans: investigation queries use the new indexes	PASS
+tests/ztna-decision-schema.test.ts	Rollback: rollback script restores the pre-migration schema exactly; data in ztna_decisions untouched	PASS
+tests/ztna-decision-viewer-privacy.test.ts	setup: HTTP server and synthetic decisions with e-mail-shaped subject and canary IP	PASS
+tests/ztna-decision-viewer-privacy.test.ts	Precondition: stored decision records contain the canaries (identity e-mail and source IP)	PASS
+tests/ztna-decision-viewer-privacy.test.ts	Viewer: GET /decisions returns only the allowlisted summary fields, with no personal data	PASS
+tests/ztna-decision-viewer-privacy.test.ts	Viewer: every query variant (limit, sort, filter, unknown keys) on viewer routes leaks nothing	PASS
+tests/ztna-decision-viewer-privacy.test.ts	Viewer: analyst/admin decision routes refuse (403) and the refusal leaks nothing	PASS
+tests/ztna-decision-viewer-privacy.test.ts	Unknown, malformed and empty-permission principals fail closed on all 12 decision routes	PASS
+tests/ztna-decision-viewer-privacy.test.ts	Narrowing only: an analyst still reads the full decision detail (unchanged access)	PASS
+tests/ztna-decision-viewer-privacy.test.ts	teardown	PASS
+tests/ztna-schema-guard.test.ts	G1 default configuration (no opt-in): ZTNA operations fail safely (503) and the schema is unchanged	PASS
+tests/ztna-schema-guard.test.ts	G2 jobs: not started at module load by default; a tick under the guard changes nothing; SKANDA_ZTNA_JOBS=on starts them	PASS
+tests/ztna-schema-guard.test.ts	G3 opt-in for a path OUTSIDE the allowlist (stand-in for an unexpected production path): refused, unchanged	PASS
+tests/ztna-schema-guard.test.ts	G4 production refuses start-up schema changes even when opted in and allowlisted	PASS
+tests/ztna-schema-guard.test.ts	G5 opt-in with an empty allowlist: refused, unchanged	PASS
+tests/ztna-schema-guard.test.ts	G6 positive control: explicit opt-in for an allowlisted non-production database creates the ZTNA schema	PASS
+tests/ztna-schema-guard.test.ts	G7 provisioned database + default configuration: verify-only passes, operations work, nothing changes	PASS
+tests/ztna-schema-guard.test.ts	G8 partial schema (one item-7 index missing): verify-only refuses and does not repair	PASS
+tests/ztna-schema-guard.test.ts	G9 missing path (SQLITE_DB_PATH unset; default path under the process cwd): ZTNA schema never created	PASS
+tests/ztna-schema-guard.test.ts	G10 invalid path (directory does not exist): no ZTNA schema anywhere, no silent directory creation by ZTNA	PASS
+tests/ztna-schema-guard.test.ts	G11 database write-locked by another connection: verify-only behaviour unchanged, nothing written	PASS
+tests/ztna-schema-guard.test.ts	teardown	PASS

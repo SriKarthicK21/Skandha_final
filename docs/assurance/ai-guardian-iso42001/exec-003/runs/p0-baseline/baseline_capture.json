@@ -1,0 +1,636 @@
+{
+  "summary": {
+    "capturedAtIst": "2026-12-02T13:16:48.947Z",
+    "branch": "ai-guardian/gate-3b",
+    "headSha": "eaa2b34d3d93b146103a89ae620033d7f239e9f8",
+    "porcelainV2": {
+      "totalLines": 442,
+      "trackedModifiedCount": 156,
+      "untrackedCount": 286
+    },
+    "repoManifestFileCount": 10223,
+    "priorDocsCounts": {
+      "assuranceFiles": 317,
+      "exec001Files": 54,
+      "exec002Files": 26
+    },
+    "lockFiles": [
+      {
+        "path": "package.json",
+        "exists": true,
+        "sha256": "ad0b59860054622413b56ea773673bfccc0b5c170d00d7e29ee77b3525b43171",
+        "bytes": 5217
+      },
+      {
+        "path": "package-lock.json",
+        "exists": true,
+        "sha256": "9fe68b5dc4651247987344ec356cd0ad984d8b3f540759f4a4d1a49e6cfc764c",
+        "bytes": 454341
+      },
+      {
+        "path": "extension/package.json",
+        "exists": true,
+        "sha256": "b8d640dd7aec69a836172180fccb8372330c38ab4613ce741cd8906f6c5a14d2",
+        "bytes": 356
+      },
+      {
+        "path": "extension/package-lock.json",
+        "exists": true,
+        "sha256": "76e9641b1ed97ad997aedecd693cb448424d46c6d4b7f27c75804696e587afa7",
+        "bytes": 192391
+      }
+    ],
+    "sqlMigrationsTotal": 40,
+    "sqlForwardCollisions": [
+      [
+        "018",
+        [
+          "docs/ai-guardian/proposed-migrations/018_ai_guardian_security_foundation.sql",
+          "docs/skanda-onboarding/proposed-migrations/018_enterprise_questionnaire_engine.sql"
+        ]
+      ],
+      [
+        "017",
+        [
+          "docs/policy-procedure-remediation/PPG_003/migrations/017_policy_procedure_relationships.sql",
+          "docs/skanda-onboarding/proposed-migrations/017_tenant_onboarding_foundation.sql",
+          "server/db/migrations/017_pci_dss_and_hipaa_production.sql"
+        ]
+      ],
+      [
+        "001",
+        [
+          "server/db/migrations/001_canonical_schema.sql",
+          "server/migrations/001_canonical_mysql.sql"
+        ]
+      ]
+    ],
+    "aiEgressFileCount": 30,
+    "envFiles": [
+      {
+        "file": ".env",
+        "exists": true
+      },
+      {
+        "file": ".env.local",
+        "exists": false
+      },
+      {
+        "file": ".env.example",
+        "exists": true
+      },
+      {
+        "file": ".env.test",
+        "exists": false
+      },
+      {
+        "file": "docker-compose.yml",
+        "exists": false
+      }
+    ]
+  },
+  "sqlFiles": [
+    {
+      "path": "docs/ai-guardian/proposed-migrations/018_ai_guardian_security_foundation.sql",
+      "seq": "018",
+      "isRollback": false,
+      "moduleGroup": "docs/ai-guardian/proposed-migrations",
+      "execEnableRls": false,
+      "execForceRls": false,
+      "sha256": "7b9f8e96f388d856ded65346a620df3300f8dcc254aa951132ac404292b9dce0"
+    },
+    {
+      "path": "docs/ai-guardian/proposed-migrations/019_ztna_webhook_credentials.sql",
+      "seq": "019",
+      "isRollback": false,
+      "moduleGroup": "docs/ai-guardian/proposed-migrations",
+      "execEnableRls": false,
+      "execForceRls": false,
+      "sha256": "fd1ba01f8c1889646356b6cf69bd8694b7d46e9fc1a4b89e39f373294c42193d"
+    },
+    {
+      "path": "docs/ai-guardian/proposed-migrations/020_ai_guardian_device_enrollment_registry.sql",
+      "seq": "020",
+      "isRollback": false,
+      "moduleGroup": "docs/ai-guardian/proposed-migrations",
+      "execEnableRls": false,
+      "execForceRls": false,
+      "sha256": "b075779a70646d0e6f6b33f5919386e6b0417463290ce4ffdf70b6daf787919c"
+    },
+    {
+      "path": "docs/ai-guardian/proposed-migrations/021_ai_guardian_telemetry_policy_sync.sql",
+      "seq": "021",
+      "isRollback": false,
+      "moduleGroup": "docs/ai-guardian/proposed-migrations",
+      "execEnableRls": false,
+      "execForceRls": false,
+      "sha256": "e676bf43cea1a27303fbcce8942d2097d9a2feef8b646f33c0252b203344a4d7"
+    },
+    {
+      "path": "docs/ai-guardian/proposed-migrations/rollback/018_ai_guardian_security_foundation_rollback.sql",
+      "seq": "018",
+      "isRollback": true,
+      "moduleGroup": "docs/ai-guardian/proposed-migrations",
+      "execEnableRls": false,
+      "execForceRls": false,
+      "sha256": "565229e1ce305611f90cf84530c2a1c1e7fcfa1304498b1395993a105236d0db"
+    },
+    {
+      "path": "docs/ai-guardian/proposed-migrations/rollback/019_ztna_webhook_credentials_down.sql",
+      "seq": "019",
+      "isRollback": true,
+      "moduleGroup": "docs/ai-guardian/proposed-migrations",
+      "execEnableRls": false,
+      "execForceRls": false,
+      "sha256": "c24a9b1440bef988a914519e42b2340708fa0a51b0629173cdaa85a52569e67c"
+    },
+    {
+      "path": "docs/ai-guardian/proposed-migrations/rollback/020_ai_guardian_device_enrollment_registry_rollback.sql",
+      "seq": "020",
+      "isRollback": true,
+      "moduleGroup": "docs/ai-guardian/proposed-migrations",
+      "execEnableRls": false,
+      "execForceRls": false,
+      "sha256": "6e87e8344924383dc401a74426d602c4fd570bcf97b18e4faf50d03d206e32a5"
+    },
+    {
+      "path": "docs/ai-guardian/proposed-migrations/rollback/021_ai_guardian_telemetry_policy_sync_rollback.sql",
+      "seq": "021",
+      "isRollback": true,
+      "moduleGroup": "docs/ai-guardian/proposed-migrations",
+      "execEnableRls": false,
+      "execForceRls": false,
+      "sha256": "280091508319d72ca706260ad0720541f4c008e294d718b528d85405573633c2"
+    },
+    {
+      "path": "docs/compliance-frameworks/phase-0.4/proposals/UNNUMBERED_migration_checksum_tracking.sql",
+      "seq": null,
+      "isRollback": false,
+      "moduleGroup": "docs/compliance-frameworks/phase-0.4",
+      "execEnableRls": false,
+      "execForceRls": false,
+      "sha256": "3224ada7682d360cd68be7a5773696ebfff347c9f804609a649bf98f55a8ab83"
+    },
+    {
+      "path": "docs/control-mapping/a6/evidence/db-bypass-probe.sql",
+      "seq": null,
+      "isRollback": false,
+      "moduleGroup": "docs/control-mapping/a6",
+      "execEnableRls": false,
+      "execForceRls": true,
+      "sha256": "ed4690b148be9a5bc6be390e8574e3f21bfa6b85d927645b01e89f86cc4dfb1f"
+    },
+    {
+      "path": "docs/policy-procedure-remediation/PPG_003/migrations/017_policy_procedure_relationships.sql",
+      "seq": "017",
+      "isRollback": false,
+      "moduleGroup": "docs/policy-procedure-remediation/PPG_003",
+      "execEnableRls": false,
+      "execForceRls": false,
+      "sha256": "92c579b2d503639c94384d29b1cc875eab70eec8f221b1941b06126aaecbf74b"
+    },
+    {
+      "path": "docs/policy-procedure-remediation/PPG_003/migrations/rollback_017_policy_procedure_relationships.sql",
+      "seq": null,
+      "isRollback": true,
+      "moduleGroup": "docs/policy-procedure-remediation/PPG_003",
+      "execEnableRls": false,
+      "execForceRls": false,
+      "sha256": "810e7d58f08c7a1c2fc147870b4e5f5c2e96078f8741c31d27994dcdbe51be6b"
+    },
+    {
+      "path": "docs/skanda-onboarding/proposed-migrations/017_tenant_onboarding_foundation.sql",
+      "seq": "017",
+      "isRollback": false,
+      "moduleGroup": "docs/skanda-onboarding/proposed-migrations",
+      "execEnableRls": false,
+      "execForceRls": false,
+      "sha256": "b1e5418ccbeb759247f59b1ae74eb7bb67f2ac84d390b84ea9ce9d62a7e75e58"
+    },
+    {
+      "path": "docs/skanda-onboarding/proposed-migrations/018_enterprise_questionnaire_engine.sql",
+      "seq": "018",
+      "isRollback": false,
+      "moduleGroup": "docs/skanda-onboarding/proposed-migrations",
+      "execEnableRls": false,
+      "execForceRls": false,
+      "sha256": "d3e8b024d7b8f5e782d3defc468b2bd9d2216b5e3a662cf619ad120fd4ee6568"
+    },
+    {
+      "path": "docs/skanda-onboarding/proposed-migrations/018_enterprise_questionnaire_engine_rollback.sql",
+      "seq": "018",
+      "isRollback": true,
+      "moduleGroup": "docs/skanda-onboarding/proposed-migrations",
+      "execEnableRls": false,
+      "execForceRls": false,
+      "sha256": "1ead54f9153351897d244e74625e110a4df35f70560c43577162cc3a901672cc"
+    },
+    {
+      "path": "server/db/migrations/001_canonical_schema.sql",
+      "seq": "001",
+      "isRollback": false,
+      "moduleGroup": "server/db/migrations",
+      "execEnableRls": false,
+      "execForceRls": false,
+      "sha256": "22c0561762a9002036961f1299efb97ed0f43fd189420334e36e44249a3c170a"
+    },
+    {
+      "path": "server/db/migrations/002_rls_policies.sql",
+      "seq": "002",
+      "isRollback": false,
+      "moduleGroup": "server/db/migrations",
+      "execEnableRls": true,
+      "execForceRls": true,
+      "sha256": "ca477ff911e860e76f900663eba3526e6f2ad04f00630229add398a0f6e23c09"
+    },
+    {
+      "path": "server/db/migrations/003_enterprise_risk_os.sql",
+      "seq": "003",
+      "isRollback": false,
+      "moduleGroup": "server/db/migrations",
+      "execEnableRls": true,
+      "execForceRls": false,
+      "sha256": "83022766103d5a445dd9535fb516218378776d1ef0d69b0db6794497bb96d0ad"
+    },
+    {
+      "path": "server/db/migrations/004_enterprise_tprm_continuous_assurance.sql",
+      "seq": "004",
+      "isRollback": false,
+      "moduleGroup": "server/db/migrations",
+      "execEnableRls": true,
+      "execForceRls": false,
+      "sha256": "6e5c31dd5e8c42af31e50568d084f6bf1c2801282dfbc7541f67b3f5499ec9df"
+    },
+    {
+      "path": "server/db/migrations/005_enterprise_policy_governance.sql",
+      "seq": "005",
+      "isRollback": false,
+      "moduleGroup": "server/db/migrations",
+      "execEnableRls": true,
+      "execForceRls": false,
+      "sha256": "15696f84f4d2888697051440f417df7834625efd1fa764e4090d918548efafb9"
+    },
+    {
+      "path": "server/db/migrations/006_security_questionnaire_intelligence.sql",
+      "seq": "006",
+      "isRollback": false,
+      "moduleGroup": "server/db/migrations",
+      "execEnableRls": true,
+      "execForceRls": true,
+      "sha256": "d97341655430d44c2992ada66279451e4ccfafa7765d570380c984e0bce91283"
+    },
+    {
+      "path": "server/db/migrations/007_live_monitoring_pipeline.sql",
+      "seq": "007",
+      "isRollback": false,
+      "moduleGroup": "server/db/migrations",
+      "execEnableRls": true,
+      "execForceRls": true,
+      "sha256": "f3a06d8e09b5cc872caad4468e6ad1b729f998517ed83e45b282c51cff405cc2"
+    },
+    {
+      "path": "server/db/migrations/008_questionnaire_continuous_assurance.sql",
+      "seq": "008",
+      "isRollback": false,
+      "moduleGroup": "server/db/migrations",
+      "execEnableRls": true,
+      "execForceRls": true,
+      "sha256": "10673adeae4fa7d263296768f4549871fa56c4fdce56cdf5c4208b501bb8c8bc"
+    },
+    {
+      "path": "server/db/migrations/009_cross_framework_compliance_engine.sql",
+      "seq": "009",
+      "isRollback": false,
+      "moduleGroup": "server/db/migrations",
+      "execEnableRls": true,
+      "execForceRls": false,
+      "sha256": "afe3dcb0b0217e7d74d209d8136031a67b75ac3c75d35423c0474a7120506e69"
+    },
+    {
+      "path": "server/db/migrations/010_rbac_user_access.sql",
+      "seq": "010",
+      "isRollback": false,
+      "moduleGroup": "server/db/migrations",
+      "execEnableRls": false,
+      "execForceRls": false,
+      "sha256": "8cb3fe1e157a0d33bd3d5fec9dadd6df6933ef199bf4f1f5fb82a06b33a03b0b"
+    },
+    {
+      "path": "server/db/migrations/011_governance_foundation.sql",
+      "seq": "011",
+      "isRollback": false,
+      "moduleGroup": "server/db/migrations",
+      "execEnableRls": false,
+      "execForceRls": false,
+      "sha256": "98c680ed5e765d4bc80c1fa39c6c832b633a73d7cfd3fcfb44f2c91a6b8e175e"
+    },
+    {
+      "path": "server/db/migrations/012_ztna_foundation.sql",
+      "seq": "012",
+      "isRollback": false,
+      "moduleGroup": "server/db/migrations",
+      "execEnableRls": false,
+      "execForceRls": false,
+      "sha256": "266ced739d422dbd5aa5989c1a69cc2fa1681c49c2e548fe6edbfcf79ceb3f12"
+    },
+    {
+      "path": "server/db/migrations/013_control_mapping_engine.sql",
+      "seq": "013",
+      "isRollback": false,
+      "moduleGroup": "server/db/migrations",
+      "execEnableRls": true,
+      "execForceRls": true,
+      "sha256": "7d47b574d94e08620ba44c99f5d24cbe99392f09832471a603db6728a721c527"
+    },
+    {
+      "path": "server/db/migrations/014_fix_cross_framework_rls.sql",
+      "seq": "014",
+      "isRollback": false,
+      "moduleGroup": "server/db/migrations",
+      "execEnableRls": true,
+      "execForceRls": true,
+      "sha256": "f99e9e11aad0e50b493684d8f1e8a22cb35aa9a1cde510e657af66543043b928"
+    },
+    {
+      "path": "server/db/migrations/015_unified_control_mapping_foundation.sql",
+      "seq": "015",
+      "isRollback": false,
+      "moduleGroup": "server/db/migrations",
+      "execEnableRls": true,
+      "execForceRls": true,
+      "sha256": "33783994e01fbdf37e6d758f189bee25e2e553a7881f1c12328a276bfa2bd1d2"
+    },
+    {
+      "path": "server/db/migrations/016_ucme_library_and_import_governance.sql",
+      "seq": "016",
+      "isRollback": false,
+      "moduleGroup": "server/db/migrations",
+      "execEnableRls": true,
+      "execForceRls": false,
+      "sha256": "588b59fbf62cc05c723000d6bbe4434c5f952ed300ed3ef841b35e38686d9ea7"
+    },
+    {
+      "path": "server/db/migrations/017_pci_dss_and_hipaa_production.sql",
+      "seq": "017",
+      "isRollback": false,
+      "moduleGroup": "server/db/migrations",
+      "execEnableRls": true,
+      "execForceRls": true,
+      "sha256": "978f6d1ec799e43f17cb44ae8324b09c4294a21c5bfb2424b31f683b6d59e32c"
+    },
+    {
+      "path": "server/db/migrations/rollback/013_control_mapping_engine.down.sql",
+      "seq": "013",
+      "isRollback": true,
+      "moduleGroup": "server/db/migrations",
+      "execEnableRls": false,
+      "execForceRls": false,
+      "sha256": "74b527aef19852cb14b2d80d96a6f83a25bb2eded923fbc54f221824ab1f664f"
+    },
+    {
+      "path": "server/db/migrations/rollback/014_fix_cross_framework_rls.down.sql",
+      "seq": "014",
+      "isRollback": true,
+      "moduleGroup": "server/db/migrations",
+      "execEnableRls": false,
+      "execForceRls": true,
+      "sha256": "734fd070a8f11ee9bfcc35edbf16b7f9f1b4af78ac1338b4a42e1785befbf03d"
+    },
+    {
+      "path": "server/db/migrations/rollback/015_unified_control_mapping_foundation.down.sql",
+      "seq": "015",
+      "isRollback": true,
+      "moduleGroup": "server/db/migrations",
+      "execEnableRls": false,
+      "execForceRls": false,
+      "sha256": "8ab63e414305a7c14a88759e3d0378dde46e17872d138e464b31f4ab281104cc"
+    },
+    {
+      "path": "server/db/migrations/rollback/016_ucme_library_and_import_governance.down.sql",
+      "seq": "016",
+      "isRollback": true,
+      "moduleGroup": "server/db/migrations",
+      "execEnableRls": false,
+      "execForceRls": false,
+      "sha256": "40e0b9a92e6ad5dd8a865d09b3a2c1a3e72d116ad16548fb2350bea88f2c7cd6"
+    },
+    {
+      "path": "server/db/migrations/rollback/017_pci_dss_and_hipaa_production.down.sql",
+      "seq": "017",
+      "isRollback": true,
+      "moduleGroup": "server/db/migrations",
+      "execEnableRls": false,
+      "execForceRls": false,
+      "sha256": "2c1b2317e10d335084be2ee47c45819f8ee819f5271d07f6f7f5347346895d82"
+    },
+    {
+      "path": "server/migrations/001_canonical_mysql.sql",
+      "seq": "001",
+      "isRollback": false,
+      "moduleGroup": "server/migrations/001_canonical_mysql.sql",
+      "execEnableRls": false,
+      "execForceRls": false,
+      "sha256": "d32783b16ca499d7122f063493332fafd684e1fef47791672d0a4657d1527689"
+    },
+    {
+      "path": "src/db/enterprise_schema.sql",
+      "seq": null,
+      "isRollback": false,
+      "moduleGroup": "src/db/enterprise_schema.sql",
+      "execEnableRls": false,
+      "execForceRls": false,
+      "sha256": "47acfc3eb912cbc8204e2f7db101d8d89ada981ca8954844178d0e1462d51465"
+    },
+    {
+      "path": "src/db/schema.sql",
+      "seq": null,
+      "isRollback": false,
+      "moduleGroup": "src/db/schema.sql",
+      "execEnableRls": false,
+      "execForceRls": false,
+      "sha256": "6a0d1dd9a6754cda623f01e1e9aea6d0987e965440c3fb739b63550b0ac1f428"
+    }
+  ],
+  "aiEgressMatches": [
+    {
+      "path": "server/complianceNewsTickerRoutes.ts",
+      "hasSdkOrEndpointRef": true,
+      "hasAiApiKeyEnvRef": true,
+      "usesProviderRouterOrOdp": false
+    },
+    {
+      "path": "server/geminiAiChatRoutes.ts",
+      "hasSdkOrEndpointRef": true,
+      "hasAiApiKeyEnvRef": true,
+      "usesProviderRouterOrOdp": false
+    },
+    {
+      "path": "server/iso42001Routes.ts",
+      "hasSdkOrEndpointRef": true,
+      "hasAiApiKeyEnvRef": false,
+      "usesProviderRouterOrOdp": false
+    },
+    {
+      "path": "server/meetingAiScopeRoutes.ts",
+      "hasSdkOrEndpointRef": true,
+      "hasAiApiKeyEnvRef": true,
+      "usesProviderRouterOrOdp": false
+    },
+    {
+      "path": "server/policyGenerationRoutes.ts",
+      "hasSdkOrEndpointRef": true,
+      "hasAiApiKeyEnvRef": true,
+      "usesProviderRouterOrOdp": false
+    },
+    {
+      "path": "server/policyGovernanceRoutes.ts",
+      "hasSdkOrEndpointRef": true,
+      "hasAiApiKeyEnvRef": false,
+      "usesProviderRouterOrOdp": false
+    },
+    {
+      "path": "server/services/ai/gateway/OutboundDataProtection.ts",
+      "hasSdkOrEndpointRef": false,
+      "hasAiApiKeyEnvRef": false,
+      "usesProviderRouterOrOdp": true
+    },
+    {
+      "path": "server/services/ai/gateway/ProviderRouter.ts",
+      "hasSdkOrEndpointRef": false,
+      "hasAiApiKeyEnvRef": false,
+      "usesProviderRouterOrOdp": true
+    },
+    {
+      "path": "server/services/ai/providers/gemini/GeminiProviderAdapter.ts",
+      "hasSdkOrEndpointRef": false,
+      "hasAiApiKeyEnvRef": true,
+      "usesProviderRouterOrOdp": false
+    },
+    {
+      "path": "server/services/ai/providers/gemini/GeminiTransport.ts",
+      "hasSdkOrEndpointRef": true,
+      "hasAiApiKeyEnvRef": false,
+      "usesProviderRouterOrOdp": false
+    },
+    {
+      "path": "server/services/aiGuardian/policy/types.ts",
+      "hasSdkOrEndpointRef": true,
+      "hasAiApiKeyEnvRef": false,
+      "usesProviderRouterOrOdp": false
+    },
+    {
+      "path": "server/services/BusinessDiscoveryService.ts",
+      "hasSdkOrEndpointRef": true,
+      "hasAiApiKeyEnvRef": false,
+      "usesProviderRouterOrOdp": false
+    },
+    {
+      "path": "server/services/ImplementationOrchestrationService.ts",
+      "hasSdkOrEndpointRef": true,
+      "hasAiApiKeyEnvRef": false,
+      "usesProviderRouterOrOdp": false
+    },
+    {
+      "path": "server/services/PolicyDocxGenerator.ts",
+      "hasSdkOrEndpointRef": true,
+      "hasAiApiKeyEnvRef": true,
+      "usesProviderRouterOrOdp": false
+    },
+    {
+      "path": "server/services/TprmScanningService.ts",
+      "hasSdkOrEndpointRef": true,
+      "hasAiApiKeyEnvRef": false,
+      "usesProviderRouterOrOdp": false
+    },
+    {
+      "path": "src/components/analytics/ComplianceMaturityRecommendationsPanel.tsx",
+      "hasSdkOrEndpointRef": true,
+      "hasAiApiKeyEnvRef": false,
+      "usesProviderRouterOrOdp": false
+    },
+    {
+      "path": "src/components/analytics/ComplianceMaturityScorecard.tsx",
+      "hasSdkOrEndpointRef": true,
+      "hasAiApiKeyEnvRef": false,
+      "usesProviderRouterOrOdp": false
+    },
+    {
+      "path": "src/components/mas/ComplianceGapVisualization.tsx",
+      "hasSdkOrEndpointRef": true,
+      "hasAiApiKeyEnvRef": false,
+      "usesProviderRouterOrOdp": false
+    },
+    {
+      "path": "src/components/mas/realtime/FEATGenAIRiskSentinel.tsx",
+      "hasSdkOrEndpointRef": true,
+      "hasAiApiKeyEnvRef": false,
+      "usesProviderRouterOrOdp": false
+    },
+    {
+      "path": "src/data/auditCalendarData.ts",
+      "hasSdkOrEndpointRef": true,
+      "hasAiApiKeyEnvRef": false,
+      "usesProviderRouterOrOdp": false
+    },
+    {
+      "path": "src/data/departmentScopeMasterData.ts",
+      "hasSdkOrEndpointRef": true,
+      "hasAiApiKeyEnvRef": false,
+      "usesProviderRouterOrOdp": false
+    },
+    {
+      "path": "src/data/evidenceChecklistMasterData.ts",
+      "hasSdkOrEndpointRef": true,
+      "hasAiApiKeyEnvRef": false,
+      "usesProviderRouterOrOdp": false
+    },
+    {
+      "path": "src/data/frameworkPreviewData.ts",
+      "hasSdkOrEndpointRef": true,
+      "hasAiApiKeyEnvRef": false,
+      "usesProviderRouterOrOdp": false
+    },
+    {
+      "path": "src/data/iso42001ExtendedMasterData.ts",
+      "hasSdkOrEndpointRef": true,
+      "hasAiApiKeyEnvRef": false,
+      "usesProviderRouterOrOdp": false
+    },
+    {
+      "path": "src/data/iso42001MasterData.ts",
+      "hasSdkOrEndpointRef": true,
+      "hasAiApiKeyEnvRef": false,
+      "usesProviderRouterOrOdp": false
+    },
+    {
+      "path": "src/data/standardsKnowledgeData.ts",
+      "hasSdkOrEndpointRef": true,
+      "hasAiApiKeyEnvRef": false,
+      "usesProviderRouterOrOdp": false
+    },
+    {
+      "path": "src/data/tprmMasterData.ts",
+      "hasSdkOrEndpointRef": true,
+      "hasAiApiKeyEnvRef": false,
+      "usesProviderRouterOrOdp": false
+    },
+    {
+      "path": "extension/lib/registry/platforms.ts",
+      "hasSdkOrEndpointRef": true,
+      "hasAiApiKeyEnvRef": false,
+      "usesProviderRouterOrOdp": false
+    },
+    {
+      "path": "extension/tests/characterization.test.ts",
+      "hasSdkOrEndpointRef": true,
+      "hasAiApiKeyEnvRef": false,
+      "usesProviderRouterOrOdp": false
+    },
+    {
+      "path": "server.ts",
+      "hasSdkOrEndpointRef": true,
+      "hasAiApiKeyEnvRef": true,
+      "usesProviderRouterOrOdp": false
+    }
+  ]
+}

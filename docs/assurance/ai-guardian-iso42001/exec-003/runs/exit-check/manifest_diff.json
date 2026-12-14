@@ -1,0 +1,14 @@
+{
+  "checkedAtIso": "2026-12-02T13:32:18.130Z",
+  "branch": "ai-guardian/gate-3b",
+  "headSha": "eaa2b34d3d93b146103a89ae620033d7f239e9f8",
+  "baselineFileCount": 10223,
+  "exitFileCount": 10223,
+  "identicalOutsideExec003": true,
+  "addedOutsideExec003": [],
+  "removedOutsideExec003": [],
+  "modifiedOutsideExec003": [],
+  "sqliteSha256Before": "c4712d8dce9944292f01aa069704c6fc680bd598ce6ad3a8f9f60587f4b2599b",
+  "sqliteSha256After": "c4712d8dce9944292f01aa069704c6fc680bd598ce6ad3a8f9f60587f4b2599b",
+  "sqliteUnchanged": true
+}

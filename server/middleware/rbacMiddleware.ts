@@ -39,6 +39,31 @@ export function requireRole(allowedRoles: string[]) {
 }
 
 /**
+ * Canonical and coarse-grained permission compatibility matrix.
+ * Allows fine-grained canonical permissions (e.g. 'audit.control.read', 'grc.control.read')
+ * to satisfy coarse legacy requirements (e.g. 'control.read') and vice versa.
+ */
+const PERMISSION_EQUIVALENCE_MAP: Record<string, string[]> = {
+  'control.read': ['control.read', 'grc.control.read', 'audit.control.read', 'ciso.compliance.read', 'ciso.compliance.manage', 'admin.all'],
+  'control.manage': ['control.manage', 'grc.control.manage', 'ciso.compliance.manage', 'admin.all'],
+  'control.test': ['control.test', 'audit.control.test', 'admin.all'],
+  'risk.read': ['risk.read', 'grc.risk.read', 'ciso.risk.read', 'executive.risk_summary.read', 'admin.all'],
+  'risk.create': ['risk.create', 'grc.risk.create', 'admin.all'],
+  'risk.update': ['risk.update', 'grc.risk.update', 'admin.all'],
+  'risk.accept': ['risk.accept', 'ciso.risk.accept', 'admin.all'],
+  'evidence.read': ['evidence.read', 'audit.evidence.read', 'grc.evidence.read', 'external_auditor.evidence.read', 'admin.all'],
+  'evidence.upload': ['evidence.upload', 'grc.evidence.submit', 'admin.all'],
+  'evidence.verify': ['evidence.verify', 'audit.evidence.verify', 'admin.all'],
+  'audit.read': ['audit.read', 'audit.engagement.read', 'audit.report.read', 'audit.schedule.read', 'external_auditor.engagement.read', 'admin.all'],
+  'audit.manage': ['audit.manage', 'audit.engagement.manage', 'grc.audit_schedule.manage', 'admin.all'],
+  'capa.read': ['capa.read', 'grc.finding.read', 'audit.finding.read', 'ciso.finding.read', 'admin.all'],
+  'capa.manage': ['capa.manage', 'grc.remediation.execute', 'ciso.finding.approve', 'ciso.remediation.approve', 'admin.all'],
+  'capa.close': ['capa.close', 'ciso.remediation.approve', 'admin.all'],
+  'report.read': ['report.read', 'reports.read', 'ciso.report.read', 'audit.report.read', 'external_auditor.report.read', 'executive.report.read', 'admin.all'],
+  'report.export': ['report.export', 'reports.export', 'ciso.report.export', 'audit.report.export', 'external_auditor.report.export', 'admin.all'],
+};
+
+/**
  * Middleware: Requires the user to hold a specific granular permission
  * Examples: 'risk.accept', 'control.manage', 'evidence.verify', 'soa.approve', 'exception.approve', 'capa.close'
  */
@@ -54,14 +79,18 @@ export function requirePermission(permission: string) {
     }
 
     const permissions = req.tenantContext.permissions || [];
-    const hasPerm = permissions.includes(permission) || permissions.includes('admin.all') || req.tenantContext.isPlatformAdmin;
+    const equivalents = PERMISSION_EQUIVALENCE_MAP[permission] || [permission];
+    const hasPerm =
+      equivalents.some(p => permissions.includes(p)) ||
+      permissions.includes(permission) ||
+      permissions.includes('admin.all') ||
+      req.tenantContext.isPlatformAdmin;
 
     if (!hasPerm) {
       res.status(403).json({
         success: false,
-        error: `Forbidden: Missing required permission '${permission}'.`,
-        code: 'PERMISSION_DENIED',
-        requiredPermission: permission
+        error: 'Forbidden: Insufficient permissions for this action.',
+        code: 'PERMISSION_DENIED'
       });
       return;
     }

@@ -332,11 +332,9 @@ export const CROSS_FRAMEWORK_MAPPINGS: CrossFrameworkMappingRule[] = [
     targetControlOrClauseCode: 'A.5.15 / A.5.18 / A.8.2',
     targetTitle: 'Access control, Access rights & Privileged access rights',
     mappingType: 'EXACT_EQUIVALENT',
-    confidenceScore: 98,
     justificationNotes: 'MAS Notice 655 Para 4.1 mandates restricting administrative accounts to dedicated personnel, prohibiting general internet access from admin sessions, and enforcing zero-standing-privilege via jump hosts. This is fully satisfied by ISO 27001:2022 A.5.15, A.5.18, and A.8.2.',
-    humanVerified: true,
-    verifiedBy: 'Lead MAS Regulatory Specialist',
-    verifiedDate: '2026-08-20',
+    humanVerified: false,
+    validationStatus: 'SEEDED_PENDING_VALIDATION',
     evidenceReusability: 'DIRECT_REUSE'
   },
   {
@@ -348,11 +346,9 @@ export const CROSS_FRAMEWORK_MAPPINGS: CrossFrameworkMappingRule[] = [
     targetControlOrClauseCode: 'A.5.17 / A.8.5',
     targetTitle: 'Authentication information & Secure authentication',
     mappingType: 'EXACT_EQUIVALENT',
-    confidenceScore: 99,
     justificationNotes: 'MAS Notice 655 Para 4.2 enforces mandatory multi-factor authentication (MFA) using hardware tokens, push authenticators, or FIDO2 keys for all administrative logins and external remote connections, mirroring ISO 27001:2022 A.8.5 and A.5.17.',
-    humanVerified: true,
-    verifiedBy: 'Lead Cyber Architect',
-    verifiedDate: '2026-08-20',
+    humanVerified: false,
+    validationStatus: 'SEEDED_PENDING_VALIDATION',
     evidenceReusability: 'DIRECT_REUSE'
   },
   {
@@ -364,11 +360,9 @@ export const CROSS_FRAMEWORK_MAPPINGS: CrossFrameworkMappingRule[] = [
     targetControlOrClauseCode: 'A.8.8',
     targetTitle: 'Management of technical vulnerabilities',
     mappingType: 'EXACT_EQUIVALENT',
-    confidenceScore: 97,
     justificationNotes: 'MAS Notice 655 Para 4.3 legally requires financial institutions to apply security patches to address critical vulnerabilities within established timeframes (e.g. 72h for critical). This is directly equivalent to ISO 27001:2022 A.8.8.',
-    humanVerified: true,
-    verifiedBy: 'Principal GRC Auditor',
-    verifiedDate: '2026-08-20',
+    humanVerified: false,
+    validationStatus: 'SEEDED_PENDING_VALIDATION',
     evidenceReusability: 'DIRECT_REUSE'
   },
   {
@@ -380,11 +374,9 @@ export const CROSS_FRAMEWORK_MAPPINGS: CrossFrameworkMappingRule[] = [
     targetControlOrClauseCode: 'A.8.9',
     targetTitle: 'Configuration management',
     mappingType: 'EXACT_EQUIVALENT',
-    confidenceScore: 96,
     justificationNotes: 'MAS Notice 655 Para 4.4 requires formal written baseline configurations (e.g. CIS Benchmarks Level 2) for OS, databases, containers, and network appliances, directly aligned with ISO 27001:2022 A.8.9.',
-    humanVerified: true,
-    verifiedBy: 'Senior Cloud Security Architect',
-    verifiedDate: '2026-08-20',
+    humanVerified: false,
+    validationStatus: 'SEEDED_PENDING_VALIDATION',
     evidenceReusability: 'DIRECT_REUSE'
   },
   {
@@ -396,11 +388,9 @@ export const CROSS_FRAMEWORK_MAPPINGS: CrossFrameworkMappingRule[] = [
     targetControlOrClauseCode: 'A.8.20 / A.8.21 / A.8.22',
     targetTitle: 'Network security, Security of network services & Segregation of networks',
     mappingType: 'EXACT_EQUIVALENT',
-    confidenceScore: 98,
     justificationNotes: 'MAS Notice 655 Para 4.5 mandates network perimeter controls, firewalls, and DMZ network segregation to block unauthorized access between untrusted external networks and critical system tiers, matching ISO 27001:2022 A.8.20, A.8.21, and A.8.22.',
-    humanVerified: true,
-    verifiedBy: 'Infrastructure Security Lead',
-    verifiedDate: '2026-08-20',
+    humanVerified: false,
+    validationStatus: 'SEEDED_PENDING_VALIDATION',
     evidenceReusability: 'DIRECT_REUSE'
   },
   {
@@ -412,11 +402,9 @@ export const CROSS_FRAMEWORK_MAPPINGS: CrossFrameworkMappingRule[] = [
     targetControlOrClauseCode: 'A.8.7',
     targetTitle: 'Protection against malware',
     mappingType: 'EXACT_EQUIVALENT',
-    confidenceScore: 99,
     justificationNotes: 'MAS Notice 655 Para 4.6 requires deploying automated anti-malware software with daily signature updates and continuous EDR telemetry across all corporate endpoints and servers, mirroring ISO 27001:2022 A.8.7.',
-    humanVerified: true,
-    verifiedBy: 'SecOps Team Lead',
-    verifiedDate: '2026-08-20',
+    humanVerified: false,
+    validationStatus: 'SEEDED_PENDING_VALIDATION',
     evidenceReusability: 'DIRECT_REUSE'
   },
   {
@@ -428,11 +416,9 @@ export const CROSS_FRAMEWORK_MAPPINGS: CrossFrameworkMappingRule[] = [
     targetControlOrClauseCode: 'A.5.1 / A.5.2',
     targetTitle: 'Policies for information security & Roles and responsibilities',
     mappingType: 'EXACT_EQUIVALENT',
-    confidenceScore: 96,
     justificationNotes: 'Direct alignment: Both require formal executive policy sign-off, clear RACI allocation, and continuous governance oversight.',
-    humanVerified: true,
-    verifiedBy: 'Senior MAS Regulatory Specialist',
-    verifiedDate: '2026-08-15',
+    humanVerified: false,
+    validationStatus: 'SEEDED_PENDING_VALIDATION',
     evidenceReusability: 'DIRECT_REUSE'
   },
   {
@@ -444,11 +430,9 @@ export const CROSS_FRAMEWORK_MAPPINGS: CrossFrameworkMappingRule[] = [
     targetControlOrClauseCode: 'A.8.25 / A.8.28',
     targetTitle: 'Secure development life cycle & Coding standards',
     mappingType: 'EXACT_EQUIVALENT',
-    confidenceScore: 94,
     justificationNotes: 'Both require automated static analysis, secure coding standards (OWASP), and segregation of test and production environments.',
-    humanVerified: true,
-    verifiedBy: 'Lead Cyber Architect',
-    verifiedDate: '2026-08-15',
+    humanVerified: false,
+    validationStatus: 'SEEDED_PENDING_VALIDATION',
     evidenceReusability: 'DIRECT_REUSE'
   },
   {
@@ -460,11 +444,9 @@ export const CROSS_FRAMEWORK_MAPPINGS: CrossFrameworkMappingRule[] = [
     targetControlOrClauseCode: 'Req 3.4 / Req 3.5 / Req 4.1',
     targetTitle: 'Protect stored cardholder data & strong cryptography in transit',
     mappingType: 'SUPERSET',
-    confidenceScore: 92,
     justificationNotes: 'MAS TRM requires AES-256 and HSM key custody covering all sensitive customer data, which fully satisfies PCI DSS Requirements 3 and 4.',
-    humanVerified: true,
-    verifiedBy: 'Principal GRC Auditor',
-    verifiedDate: '2026-08-15',
+    humanVerified: false,
+    validationStatus: 'SEEDED_PENDING_VALIDATION',
     evidenceReusability: 'DIRECT_REUSE'
   },
   {
@@ -476,11 +458,9 @@ export const CROSS_FRAMEWORK_MAPPINGS: CrossFrameworkMappingRule[] = [
     targetControlOrClauseCode: 'CC6.1 / CC6.2 / CC6.3',
     targetTitle: 'Logical and physical access controls & IAM authorization',
     mappingType: 'EXACT_EQUIVALENT',
-    confidenceScore: 95,
     justificationNotes: 'Satisfies SOC 2 Common Criteria 6.1 through 6.3 regarding least privilege, MFA verification, and quarterly access recertification.',
-    humanVerified: true,
-    verifiedBy: 'Lead SOC 2 Practitioner',
-    verifiedDate: '2026-08-15',
+    humanVerified: false,
+    validationStatus: 'SEEDED_PENDING_VALIDATION',
     evidenceReusability: 'DIRECT_REUSE'
   },
   {
@@ -492,11 +472,9 @@ export const CROSS_FRAMEWORK_MAPPINGS: CrossFrameworkMappingRule[] = [
     targetControlOrClauseCode: 'RS.CO-02 / RS.CO-03',
     targetTitle: 'Incident coordination & regulatory reporting',
     mappingType: 'RELATED_OVERLAP',
-    confidenceScore: 88,
     justificationNotes: 'MAS specifies strict 1-hour SLA whereas NIST CSF provides functional guidance for external notification.',
-    humanVerified: true,
-    verifiedBy: 'MAS Compliance Specialist',
-    verifiedDate: '2026-08-15',
+    humanVerified: false,
+    validationStatus: 'SEEDED_PENDING_VALIDATION',
     evidenceReusability: 'REQUIRES_ADDITIONAL_METRIC'
   },
   {
@@ -508,11 +486,9 @@ export const CROSS_FRAMEWORK_MAPPINGS: CrossFrameworkMappingRule[] = [
     targetControlOrClauseCode: 'A.5.29 / A.5.30 / A.8.14',
     targetTitle: 'Information security during disruption & Redundancy',
     mappingType: 'SUPERSET',
-    confidenceScore: 90,
     justificationNotes: 'MAS TRM imposes quantitative SLA limits (RTO 4h, RPO 1h, 4h max annual downtime) which exceeds general ISO 27001 qualitative requirements.',
-    humanVerified: true,
-    verifiedBy: 'Senior Lead Auditor',
-    verifiedDate: '2026-08-15',
+    humanVerified: false,
+    validationStatus: 'SEEDED_PENDING_VALIDATION',
     evidenceReusability: 'DIRECT_REUSE'
   },
   ...ISO42001_CROSS_MAPPINGS

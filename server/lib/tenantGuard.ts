@@ -16,9 +16,11 @@
 // Deliberately no dialect abstraction: repositories own their SQL; these helpers
 // only make forgetting the tenant impossible.
 // ============================================================================
+import type { Request, Response, NextFunction } from 'express';
 import type { PoolClient } from 'pg';
 
 import { isSafeTenantId } from './requestIdentity.js';
+import { enterpriseAuditService } from '../services/EnterpriseAuditService.js';
 
 export type TenantGuardCode =
   | 'TENANT_REQUIRED'
@@ -93,6 +95,74 @@ export function tenantScopedQuery(
   const clause = hasWhere ? ' AND tenant_id = ?' : ' WHERE tenant_id = ?';
   // Tenant first in the parameter list so a caller appending params cannot shift it.
   return { sql: `${sql}${clause}`, params: [tenant, ...params] };
+}
+
+/**
+ * Gate 3b-2 (WS-4): the ONE tenant-mismatch guard. Refuses a request whose body,
+ * query or header carries a tenant that contradicts the verified token, and writes
+ * an audit event. The token tenant always wins; a contradiction is an explicit 403,
+ * never a silent downgrade.
+ *
+ * Configured as a factory so each surface keeps its own audit action name and the
+ * set of sources it can actually receive (the AI routes only accept a body field;
+ * headers and query strings are already refused by authenticateTenant).
+ */
+export function rejectTenantMismatch(options: {
+  action?: string;
+  sources?: Array<'body' | 'query' | 'header'>;
+} = {}) {
+  const { action = 'TENANT_MISMATCH_BLOCKED', sources = ['body', 'query', 'header'] } = options;
+
+  return function tenantMismatchGuard(req: Request, res: Response, next: NextFunction): void {
+    const ctx = req.tenantContext;
+    if (!ctx || !ctx.tenantId) {
+      res.status(401).json({ success: false, error: 'Unauthorized: verified token required', code: 'AUTH_TOKEN_MISSING' });
+      return;
+    }
+
+    const candidates: Array<{ source: string; value: unknown }> = [];
+    if (sources.includes('body')) {
+      candidates.push({
+        source: 'body',
+        value: req.body && typeof req.body === 'object' ? (req.body as any).tenantId : undefined,
+      });
+    }
+    if (sources.includes('query')) {
+      candidates.push({ source: 'query', value: (req.query as any)?.tenantId });
+    }
+    if (sources.includes('header')) {
+      candidates.push({ source: 'header', value: req.headers['x-tenant-id'] });
+    }
+
+    const offending = candidates.find(
+      (c) => typeof c.value === 'string' && (c.value as string).length > 0 && c.value !== ctx.tenantId
+    );
+
+    if (offending) {
+      try {
+        enterpriseAuditService.recordAuditLog({
+          tenantId: ctx.tenantId,
+          actor: ctx.email || ctx.userId || 'unknown',
+          actorRole: ctx.role || 'UNKNOWN',
+          action,
+          entity: 'TenantBoundary',
+          entityId: req.originalUrl || req.path,
+          reason: `Request ${offending.source} carried a tenant that differs from the authenticated token tenant; request refused.`,
+          actorIp: (req.ip as string) || 'unknown',
+        } as any);
+      } catch {
+        // Audit failures must never widen access: the 403 below still applies.
+      }
+      res.status(403).json({
+        success: false,
+        error: 'Forbidden: the tenant in the request does not match the authenticated tenant',
+        code: 'TENANT_MISMATCH_BLOCKED',
+      });
+      return;
+    }
+
+    next();
+  };
 }
 
 /**

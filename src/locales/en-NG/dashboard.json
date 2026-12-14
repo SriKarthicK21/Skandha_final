@@ -1,0 +1,26 @@
+{
+  "title": "SKANDA Command Center",
+  "subtitle": "Real-time enterprise governance, continuous risk quantification, and multi-framework audit assurance.",
+  "metrics": {
+    "overallReadiness": "Overall Audit Readiness",
+    "activeRisks": "Active Identified Risks",
+    "criticalFindings": "Open Critical Findings",
+    "controlsImplemented": "Controls Implemented",
+    "evidenceHealth": "Evidence Freshness Health",
+    "vendorRiskScore": "Vendor Risk Exposure",
+    "cloudTelemetryDrift": "Zero Telemetry Drift"
+  },
+  "sections": {
+    "postureOverview": "Enterprise Compliance Posture",
+    "frameworkProgress": "Framework Implementation Progress",
+    "urgentActions": "Immediate Action Items",
+    "telemetryStream": "Live Telemetry & Cloud Security Events",
+    "recentAudits": "Scheduled Audit Milestones"
+  },
+  "actions": {
+    "launchAuditBinder": "Generate Audit Pack (ZIP)",
+    "runReadinessScan": "Run ISO Readiness Verifier",
+    "openCopilot": "Ask Skanda AI Copilot",
+    "viewTrustCenter": "View Customer Trust Center"
+  }
+}

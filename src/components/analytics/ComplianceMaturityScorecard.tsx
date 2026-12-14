@@ -1077,8 +1077,8 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
                 }}
                 className={`px-3 py-1.5 rounded-lg font-medium transition-all cursor-pointer ${
                   viewLens === 'domains'
-                    ? 'bg-gradient-to-r from-sky-500/20 to-indigo-500/20 text-white font-semibold border border-sky-500/40 shadow-sm'
-                    : 'text-[var(--skanda-text-secondary)] hover:text-white'
+                    ? 'bg-gradient-to-r from-sky-500/20 to-indigo-500/20 text-sky-700 dark:text-white font-semibold border border-sky-500/40 shadow-sm'
+                    : 'text-[var(--skanda-text-secondary)] hover:text-[var(--skanda-text-primary)] dark:hover:text-white'
                 }`}
               >
                 Operational Domains
@@ -1091,8 +1091,8 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
                 }}
                 className={`px-3 py-1.5 rounded-lg font-medium transition-all cursor-pointer ${
                   viewLens === 'clauses'
-                    ? 'bg-gradient-to-r from-sky-500/20 to-indigo-500/20 text-white font-semibold border border-sky-500/40 shadow-sm'
-                    : 'text-[var(--skanda-text-secondary)] hover:text-white'
+                    ? 'bg-gradient-to-r from-sky-500/20 to-indigo-500/20 text-sky-700 dark:text-white font-semibold border border-sky-500/40 shadow-sm'
+                    : 'text-[var(--skanda-text-secondary)] hover:text-[var(--skanda-text-primary)] dark:hover:text-white'
                 }`}
               >
                 MSS Clauses (4-10)
@@ -1105,7 +1105,7 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
                 type="button"
                 onClick={() => setFrameworkFocus('both')}
                 className={`px-2.5 py-1 rounded-lg transition-all ${
-                  frameworkFocus === 'both' ? 'bg-slate-800 text-white font-semibold' : 'text-[var(--skanda-text-muted)]'
+                  frameworkFocus === 'both' ? 'bg-slate-900 dark:bg-slate-800 text-white font-semibold' : 'text-[var(--skanda-text-muted)]'
                 }`}
                 title="Show both frameworks"
               >
@@ -1488,13 +1488,13 @@ export const ComplianceMaturityScorecard: React.FC<ComplianceMaturityScorecardPr
                 className="skanda-kpi-card kpi-amber skanda-kpi-mount-fade-4 p-3.5 rounded-xl bg-white dark:bg-[#162033] border border-[#E2E8F0] dark:border-[#273449] shadow-xs hover:shadow-xl hover:shadow-amber-500/15 dark:hover:shadow-[0_16px_36px_-6px_rgba(0,0,0,0.85)] hover:border-amber-500/40 relative transition-all duration-300 ease-out transform hover:scale-[1.02] hover:-translate-y-1 group cursor-default z-10 hover:z-30 origin-center select-none will-change-transform"
               >
                 <div className="absolute top-0 left-0 right-0 h-[3px] rounded-t-xl bg-[#F59E0B]" />
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-amber-600 dark:text-amber-400 flex items-center gap-1.5 uppercase tracking-wider">
-                    <Award className="w-3.5 h-3.5" />
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <span className="text-xs font-semibold text-amber-600 dark:text-amber-400 flex items-center gap-1.5 uppercase tracking-wider whitespace-nowrap">
+                    <Award className="w-3.5 h-3.5 shrink-0" />
                     Registrar Gate
                   </span>
-                  <div className="flex items-center gap-1">
-                    <span className="text-xs font-mono px-1.5 py-0.5 rounded font-bold bg-[#FFFBEB] dark:bg-[#451A03] text-[#B45309] dark:text-[#FCD34D] border border-[#FDE68A] dark:border-[#78350F]">
+                  <div className="flex items-center gap-1 shrink-0">
+                    <span className="text-xs font-mono px-1.5 py-0.5 rounded font-bold whitespace-nowrap bg-[#FFFBEB] dark:bg-[#451A03] text-[#B45309] dark:text-[#FCD34D] border border-[#FDE68A] dark:border-[#78350F]">
                       Stage 1 / 2
                     </span>
                     <KpiPreviousAssessmentPopover

@@ -1,0 +1,541 @@
+diff --git a/server/repositories/ZtnaDecisionRepository.ts b/server/repositories/ZtnaDecisionRepository.ts
+index 1e303470a7656326e205ef8be51360c11b163ae9..ae7bc32d55e908c750bb90ba8d3c87b9365085ef 100644
+--- a/server/repositories/ZtnaDecisionRepository.ts
++++ b/server/repositories/ZtnaDecisionRepository.ts
+@@ -16,6 +16,7 @@
+ import { sqliteManager, isSqliteBackendAvailable } from '../db/sqliteManager.js';
+ import { ztnaRepository } from './ZtnaRepository.js';
+ import { ZtnaError } from '../services/ztna/ZtnaErrors.js';
++import { guardedEnsureSchema, objectsInDdl } from '../services/ztna/ZtnaSchemaGuard.js';
+ import { ZtnaAccessDecision } from '../../src/types/ztnaTypes.js';
+ 
+ export const DECISION_INTELLIGENCE_SCHEMA_VERSION = 1;
+@@ -185,13 +186,25 @@ export class ZtnaDecisionRepository {
+     return ZtnaDecisionRepository.instance;
+   }
+ 
+-  /** Additive, idempotent schema (approved ensureSchema path for item 7). */
++  /**
++   * Item-7 schema. L9 database safety guard: created only when explicitly enabled for an allowlisted,
++   * non-production database (SKANDA_ZTNA_SCHEMA_AUTOCREATE + SKANDA_ZTNA_SCHEMA_DB_ALLOWLIST); otherwise
++   * verified read-only, failing safely (503) when anything is missing. Never applied implicitly.
++   */
+   public ensureSchema(): void {
+     if (this.ready) return;
+     if (!isSqliteBackendAvailable()) throw new ZtnaError('PERSISTENCE_UNAVAILABLE', 'Decision intelligence requires the SQLite backend');
+-    // The base ZTNA schema (ztna_decisions.record_json) must exist first.
++    // The base ZTNA schema (ztna_decisions.record_json) must exist first (itself guarded).
+     ztnaRepository.getDecisions('__schema_probe__', 1);
+-    applyDecisionIntelligenceSchema(sqliteManager.getDb());
++    const db: any = sqliteManager.getDb();
++    guardedEnsureSchema({
++      label: 'ZTNA decision-intelligence schema',
++      db,
++      dbPath: String((sqliteManager as any).dbPath || ''),
++      objects: [...objectsInDdl(DECISION_INTELLIGENCE_DDL), ...objectsInDdl(DECISION_ANALYTICS_DDL)],
++      columns: { ztna_decisions: ['di_identity_risk_level'] },
++      create: () => applyDecisionIntelligenceSchema(db),
++    });
+     this.ready = true;
+   }
+ 
+diff --git a/server/repositories/ZtnaRepository.ts b/server/repositories/ZtnaRepository.ts
+index 66d1917c2bdd1c5bea51f331b7a98b42e128c1db..a25244c58ed6ccec19074fde6a5e8e48c89c4058 100644
+--- a/server/repositories/ZtnaRepository.ts
++++ b/server/repositories/ZtnaRepository.ts
+@@ -18,6 +18,7 @@
+ import crypto from 'crypto';
+ import { sqliteManager, isSqliteBackendAvailable, getSqliteDriverInfo } from '../db/sqliteManager.js';
+ import { ZtnaError } from '../services/ztna/ZtnaErrors.js';
++import { guardedEnsureSchema, objectsInDdl } from '../services/ztna/ZtnaSchemaGuard.js';
+ import { enterpriseAuditService } from '../services/EnterpriseAuditService.js';
+ import {
+   ZtnaApplication,
+@@ -152,15 +153,26 @@ export class ZtnaRepository {
+     if (this.schemaReady) return;
+     if (!isSqliteBackendAvailable()) return; // nothing to migrate on the non-persistent fallback
+     const db: any = sqliteManager.getDb();
+-    db.exec(NEW_TABLES_DDL);
+-    for (const [table, cols] of Object.entries(ADDITIVE_COLUMNS)) {
+-      const existing = new Set((db.prepare(`PRAGMA table_info(${table})`).all() as any[]).map(c => c.name));
+-      for (const [col, type] of cols) {
+-        if (!existing.has(col)) {
+-          db.exec(`ALTER TABLE ${table} ADD COLUMN ${col} ${type}`);
++    // L9 database safety guard: create only when explicitly enabled for an allowlisted, non-production
++    // database; otherwise verify read-only and fail safely (503) if anything is missing.
++    guardedEnsureSchema({
++      label: 'ZTNA base schema',
++      db,
++      dbPath: String((sqliteManager as any).dbPath || ''),
++      objects: objectsInDdl(NEW_TABLES_DDL),
++      columns: Object.fromEntries(Object.entries(ADDITIVE_COLUMNS).map(([t, cols]) => [t, cols.map(([c]) => c)])),
++      create: () => {
++        db.exec(NEW_TABLES_DDL);
++        for (const [table, cols] of Object.entries(ADDITIVE_COLUMNS)) {
++          const existing = new Set((db.prepare(`PRAGMA table_info(${table})`).all() as any[]).map(c => c.name));
++          for (const [col, type] of cols) {
++            if (!existing.has(col)) {
++              db.exec(`ALTER TABLE ${table} ADD COLUMN ${col} ${type}`);
++            }
++          }
+         }
+-      }
+-    }
++      },
++    });
+     this.schemaReady = true;
+   }
+ 
+diff --git a/server/services/ztna/ZtnaBackgroundJobs.ts b/server/services/ztna/ZtnaBackgroundJobs.ts
+index e3ce4bf1c8dd8174635f67d51275b7a9adca7d74..2fa89e5ebdb691f68af1db0217074b4aca5d33c8 100644
+--- a/server/services/ztna/ZtnaBackgroundJobs.ts
++++ b/server/services/ztna/ZtnaBackgroundJobs.ts
+@@ -45,9 +45,19 @@ export async function runZtnaJobsOnce(): Promise<{ tenants: number; errors: numb
+   return { tenants, errors };
+ }
+ 
++/**
++ * L9 database safety guard: background jobs are OFF unless explicitly enabled with SKANDA_ZTNA_JOBS=on.
++ * (Previously they started at module load unless SKANDA_ZTNA_JOBS=off.) Jobs never bypass the schema
++ * guard: every repository write path calls the guarded ensureSchema.
++ */
+ export function startZtnaBackgroundJobs(intervalMs = Number(process.env.SKANDA_ZTNA_JOB_INTERVAL_MS || 60000)): void {
+-  if (started || process.env.SKANDA_ZTNA_JOBS === 'off') return;
++  if (started || process.env.SKANDA_ZTNA_JOBS !== 'on') return;
+   started = true;
+   const timer = setInterval(() => { void runZtnaJobsOnce(); }, intervalMs);
+   timer.unref();
+ }
++
++/** True once the job timer has been started in this process (for start-up guard tests). */
++export function ztnaBackgroundJobsStarted(): boolean {
++  return started;
++}
+diff --git a/server/services/ztna/ZtnaSchemaGuard.ts b/server/services/ztna/ZtnaSchemaGuard.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..b49a2940ff759ba0c8c80c76f01d0fc86cbe6697
+--- /dev/null
++++ b/server/services/ztna/ZtnaSchemaGuard.ts
+@@ -0,0 +1,93 @@
++// ============================================================================
++// SKANDA ZTNA — DATABASE SAFETY GUARD FOR START-UP / LAZY SCHEMA CHANGES (L9 Workstream A)
++// Path: server/services/ztna/ZtnaSchemaGuard.ts
++//
++// ZTNA code used to create tables, indexes, triggers and columns on first use against whatever
++// database SQLITE_DB_PATH named (finding Z7P-F-01 / Z7P-F-05; P0 confirmed by execution).
++// This guard makes schema creation an explicit, environment-scoped opt-in:
++//   * AUTO_CREATE only when ALL hold:
++//       - NODE_ENV !== 'production'                       (production never changes schema at start-up)
++//       - SKANDA_ZTNA_SCHEMA_AUTOCREATE === '1'           (explicit opt-in; default off)
++//       - the resolved database path starts with an entry of SKANDA_ZTNA_SCHEMA_DB_ALLOWLIST
++//         (';'-separated absolute directory or file prefixes for this environment)
++//   * otherwise VERIFY_ONLY: required objects are checked read-only (sqlite_master / table_xinfo);
++//     if anything is missing the operation fails safely (503 PERSISTENCE_UNAVAILABLE) and NOTHING is
++//     written. Provisioning is the job of the governed migration runner (allocation pending).
++// No in-memory state decides safety; every decision is recomputed from configuration and the database.
++// ============================================================================
++
++import path from 'path';
++import { ZtnaError } from './ZtnaErrors.js';
++
++export type SchemaMode = 'AUTO_CREATE' | 'VERIFY_ONLY';
++
++export interface SchemaPolicy { mode: SchemaMode; reason: string; dbPath: string }
++
++function norm(p: string): string {
++  const r = path.resolve(p);
++  return process.platform === 'win32' ? r.toLowerCase() : r;
++}
++
++/** Decides whether this process may create ZTNA schema objects in `dbPath`. */
++export function ztnaSchemaPolicy(dbPath: string): SchemaPolicy {
++  const resolved = dbPath ? path.resolve(dbPath) : '';
++  if (process.env.NODE_ENV === 'production') {
++    return { mode: 'VERIFY_ONLY', reason: 'production: start-up schema changes are refused; use the controlled migration job', dbPath: resolved };
++  }
++  if (process.env.SKANDA_ZTNA_SCHEMA_AUTOCREATE !== '1') {
++    return { mode: 'VERIFY_ONLY', reason: 'SKANDA_ZTNA_SCHEMA_AUTOCREATE is not enabled', dbPath: resolved };
++  }
++  const allow = String(process.env.SKANDA_ZTNA_SCHEMA_DB_ALLOWLIST || '').split(';').map(s => s.trim()).filter(Boolean);
++  if (!resolved || allow.length === 0) {
++    return { mode: 'VERIFY_ONLY', reason: 'SKANDA_ZTNA_SCHEMA_DB_ALLOWLIST is empty', dbPath: resolved };
++  }
++  const target = norm(resolved);
++  const ok = allow.some(a => {
++    const prefix = norm(a);
++    return target === prefix || target.startsWith(prefix.endsWith(path.sep) ? prefix : prefix + path.sep);
++  });
++  return ok
++    ? { mode: 'AUTO_CREATE', reason: 'explicitly enabled for an allowlisted database path (non-production)', dbPath: resolved }
++    : { mode: 'VERIFY_ONLY', reason: 'database path is not in SKANDA_ZTNA_SCHEMA_DB_ALLOWLIST', dbPath: resolved };
++}
++
++/** Extracts object names from CREATE TABLE/INDEX/TRIGGER statements in a DDL string. */
++export function objectsInDdl(ddl: string): Array<{ type: 'table' | 'index' | 'trigger'; name: string }> {
++  const out: Array<{ type: 'table' | 'index' | 'trigger'; name: string }> = [];
++  for (const m of ddl.matchAll(/CREATE\s+(?:UNIQUE\s+)?(TABLE|INDEX|TRIGGER)\s+IF\s+NOT\s+EXISTS\s+([A-Za-z0-9_]+)/gi)) {
++    out.push({ type: m[1].toLowerCase() as any, name: m[2] });
++  }
++  return out;
++}
++
++/** Read-only check: which required objects / columns are absent. Never writes. */
++export function missingSchema(db: any, objects: Array<{ type: string; name: string }>, columns: Record<string, string[]>): string[] {
++  const missing: string[] = [];
++  const have = new Set((db.prepare(`SELECT type || ':' || name AS k FROM sqlite_master`).all() as any[]).map(r => r.k));
++  for (const o of objects) if (!have.has(`${o.type}:${o.name}`)) missing.push(`${o.type}:${o.name}`);
++  for (const [table, cols] of Object.entries(columns)) {
++    if (!have.has(`table:${table}`)) { missing.push(`table:${table}`); continue; }
++    const present = new Set((db.prepare(`SELECT name FROM pragma_table_xinfo(?)`).all(table) as any[]).map(c => c.name));
++    for (const c of cols) if (!present.has(c)) missing.push(`column:${table}.${c}`);
++  }
++  return [...new Set(missing)];
++}
++
++/**
++ * Applies `create` only when the policy allows AUTO_CREATE; otherwise verifies read-only and throws
++ * PERSISTENCE_UNAVAILABLE (HTTP 503) when anything required is absent. Returns the mode used.
++ */
++export function guardedEnsureSchema(args: {
++  label: string; db: any; dbPath: string;
++  objects: Array<{ type: string; name: string }>; columns: Record<string, string[]>;
++  create: () => void;
++}): SchemaMode {
++  const policy = ztnaSchemaPolicy(args.dbPath);
++  if (policy.mode === 'AUTO_CREATE') { args.create(); return 'AUTO_CREATE'; }
++  const missing = missingSchema(args.db, args.objects, args.columns);
++  if (missing.length) {
++    throw new ZtnaError('PERSISTENCE_UNAVAILABLE',
++      `${args.label}: required schema is not provisioned (${missing.length} object(s) missing) and start-up schema creation is disabled (${policy.reason}). Provision it with the governed migration job.`);
++  }
++  return 'VERIFY_ONLY';
++}
+diff --git a/server/services/ztna/decision/ZtnaDecisionExplanationService.ts b/server/services/ztna/decision/ZtnaDecisionExplanationService.ts
+index 7b5f0e3ad361efeea30ffe5580de15c9a5915eb3..e687f8f12369379aea6bd5d03c67341d5fd8d738 100644
+--- a/server/services/ztna/decision/ZtnaDecisionExplanationService.ts
++++ b/server/services/ztna/decision/ZtnaDecisionExplanationService.ts
+@@ -315,12 +315,17 @@ export class ZtnaDecisionExplanationService {
+         // Z7P-F-11: idempotency check, explanation insert and ledger append commit together in
+         // the ledger's write transaction (one connection). A concurrent worker that loses the
+         // race finds the row inside its own transaction and aborts before anything is appended.
++        let hookExecuted = false;
+         try {
+           (enterpriseAuditService as any).recordAuditLog(ledgerParams, {
+             inTransaction: (ledger: { id: string; integrityHash: string }) => {
++              hookExecuted = true;
+               if (!ztnaDecisionRepository.insertExplanationInCurrentTransaction(explanationRow(ledger), reasonRows, rec.evaluatedAt)) throw ALREADY_DONE;
+             },
+           });
++          // L9 Workstream F: never trust that the hook ran (doubles / other implementations may ignore it).
++          // No row was written, so report a retryable failure and leave the decision PENDING (no FAILED marker).
++          if (!hookExecuted) return { status: 'FAILED' };
+           return { status: 'BUILT' };
+         } catch (e) {
+           if (e === ALREADY_DONE) return { status: 'ALREADY_BUILT' };
+diff --git a/server/services/ztna/decision/ZtnaDecisionReplayService.ts b/server/services/ztna/decision/ZtnaDecisionReplayService.ts
+index 65dcfeb8cc19bdacdc393637cae8369731e674b4..798a7a9738c731b771eac8aca2774d2fcf61d904 100644
+--- a/server/services/ztna/decision/ZtnaDecisionReplayService.ts
++++ b/server/services/ztna/decision/ZtnaDecisionReplayService.ts
+@@ -133,7 +133,10 @@ export class ZtnaDecisionReplayService {
+         if (ex.decisionId !== decisionId) throw new ZtnaError('CONFLICT', 'Idempotency-Key was already used for a different decision');
+         return { replay: ex, idempotentReplay: true };
+       }
+-      return { replay: written!, idempotentReplay: false };
++      // L9 Workstream F: never report a replay whose row was not written in the ledger transaction
++      // (an audit implementation or test double that ignores the hook must not produce a phantom replay).
++      if (!written) throw new ZtnaError('PERSISTENCE_UNAVAILABLE', 'The audit service did not execute the in-transaction hook; the replay was not recorded');
++      return { replay: written, idempotentReplay: false };
+     }
+     // Legacy path (platform audit service without the atomic hook): NOT safe across processes.
+     const ledger = enterpriseAuditService.recordAuditLog(ledgerParams);
+diff --git a/tests/ztna-decision-audit-double.test.ts b/tests/ztna-decision-audit-double.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..66066ea16167c9fad6dd222b937f27eca1b91072
+--- /dev/null
++++ b/tests/ztna-decision-audit-double.test.ts
+@@ -0,0 +1,66 @@
++// ============================================================================
++// SKANDA ZTNA — L9 Workstream F: Item 7 must not trust that the audit service ran its hook.
++// Other modules' tests replace enterpriseAuditService.recordAuditLog with one-argument doubles
++// (e.g. tests/ai-guardian/ws1-webhook-security.test.ts:456). If such a double (or any future
++// implementation) ignores the in-transaction hook, Item 7 must never report BUILT / a new replay
++// without its row and its ledger entry committed together.
++// Declared semantics: success is reported only when the hook executed (row inserted in the ledger
++// transaction); otherwise the operation fails visibly and the decision stays retryable.
++// Disposable DB (tests/ztna/env.ts), SYNTHETIC data only.
++// ============================================================================
++import './ztna/env.js';
++import '../server/services/audit/registerDurableAudit.js';
++import assert from 'node:assert/strict';
++import { test, run } from './ztna/harness.js';
++import { newTenant, enableZtna, addIdentity, addDevice, addApp, publishPolicy, ADMIN } from './ztna/helpers.js';
++import { ztnaPolicyEngine } from '../server/services/ztna/ZtnaPolicyEngine.js';
++import { enterpriseAuditService } from '../server/services/EnterpriseAuditService.js';
++import { ztnaDecisionExplanationService } from '../server/services/ztna/decision/ZtnaDecisionExplanationService.js';
++import { ztnaDecisionReplayService } from '../server/services/ztna/decision/ZtnaDecisionReplayService.js';
++import { ztnaDecisionRepository } from '../server/repositories/ZtnaDecisionRepository.js';
++
++let T = '', decisionId = '';
++const oneArgDouble = (entry: any) => ({ ...entry, id: `AUDIT-double-${Date.now()}`, integrityHash: 'x'.repeat(64), previousHash: '0'.repeat(64), timestamp: new Date().toISOString(), persisted: false });
++
++test('setup: one decision with its explanation still pending', async () => {
++  T = newTenant('dbl'); enableZtna(T); addIdentity(T, 'u1'); addDevice(T, 'd1', 'u1');
++  const a = addApp(T).id; publishPolicy(T, [a]);
++  const orig = ztnaDecisionExplanationService.buildAndStore.bind(ztnaDecisionExplanationService);
++  (ztnaDecisionExplanationService as any).buildAndStore = () => ({ status: 'SKIPPED' });
++  try {
++    decisionId = (await ztnaPolicyEngine.evaluateAccess({ tenantId: T, userId: 'u1', applicationId: a, deviceId: 'd1' } as any)).decisionId;
++    await new Promise(r => setImmediate(r));
++  } finally { (ztnaDecisionExplanationService as any).buildAndStore = orig; }
++  assert.equal(ztnaDecisionExplanationService.getExplanation(T, decisionId)!.status, 'EXPLANATION_PENDING');
++});
++
++test('Explanation: a one-argument audit double that ignores the hook never yields BUILT without a row', () => {
++  const orig = enterpriseAuditService.recordAuditLog;
++  (enterpriseAuditService as any).recordAuditLog = oneArgDouble;
++  let result: any;
++  try { result = ztnaDecisionExplanationService.buildAndStore(T, decisionId); }
++  finally { (enterpriseAuditService as any).recordAuditLog = orig; }
++  const view = ztnaDecisionExplanationService.getExplanation(T, decisionId)!;
++  assert.notEqual(result.status === 'BUILT' && view.status !== 'EXPLANATION_BUILT', true, `reported ${result.status} while stored status is ${view.status}`);
++  assert.notEqual(view.status, 'EXPLANATION_BUILT', 'no explanation row may exist without its ledger transaction');
++});
++
++test('Explanation: with the real audit service the same decision then builds once (retryable, not poisoned)', () => {
++  const r = ztnaDecisionExplanationService.buildAndStore(T, decisionId);
++  const view = ztnaDecisionExplanationService.getExplanation(T, decisionId)!;
++  // A FAILED marker from the double attempt would block the retry; the declared semantic is retryable.
++  assert.equal(view.status, 'EXPLANATION_BUILT', `after retry: ${r.status} / ${view.status}`);
++});
++
++test('Replay: a one-argument audit double never yields a "new" replay without its row', () => {
++  const orig = enterpriseAuditService.recordAuditLog;
++  (enterpriseAuditService as any).recordAuditLog = oneArgDouble;
++  let out: any = null, err: any = null;
++  try { out = ztnaDecisionReplayService.replay(T, decisionId, ADMIN, 'key-double-0001'); } catch (e) { err = e; }
++  finally { (enterpriseAuditService as any).recordAuditLog = orig; }
++  const row = ztnaDecisionRepository.getReplayByKey(T, 'key-double-0001');
++  if (out && !err) assert.ok(out.replay && row, 'a reported replay must exist in the store');
++  else assert.equal(row, null, 'failed replay leaves no row');
++});
++
++run('ztna-decision-audit-double');
+diff --git a/tests/ztna-schema-guard.test.ts b/tests/ztna-schema-guard.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..982dd4b263c5bd86b513cb2b93a2c4f348b2eb3c
+--- /dev/null
++++ b/tests/ztna-schema-guard.test.ts
+@@ -0,0 +1,162 @@
++// ============================================================================
++// SKANDA ZTNA — L9 Workstream A: database safety guard (P0 Z7P-F-01 / Z7P-F-05 containment).
++// Declared semantics (L9 directive §3.3, §5.4):
++//  - No ZTNA schema change (table, index, trigger, column) unless schema creation is explicitly
++//    enabled (SKANDA_ZTNA_SCHEMA_AUTOCREATE=1) for an allowlisted database path in a non-production
++//    environment. Production refuses it entirely.
++//  - Otherwise ZTNA fails safely (503 PERSISTENCE_UNAVAILABLE) when its schema is absent, and repairs nothing.
++//  - Background jobs do not start unless SKANDA_ZTNA_JOBS=on, and a job tick cannot bypass the guard.
++// Each scenario runs in a child process with its own environment and its own disposable database;
++// the schema is compared before/after by an independent read-only connection (sqlite_master + columns).
++// SYNTHETIC data only.
++// ============================================================================
++import './ztna/env.js';
++import fs from 'fs';
++import os from 'os';
++import path from 'path';
++import crypto from 'crypto';
++import { spawn } from 'child_process';
++import assert from 'node:assert/strict';
++import { createRequire } from 'module';
++import { test, run } from './ztna/harness.js';
++
++const tsx = path.join(process.cwd(), 'node_modules', 'tsx', 'dist', 'cli.mjs');
++const child = path.join('tests', 'ztna', 'schemaGuardChild.ts');
++const scratchRoots: string[] = [];
++const newDir = (tag: string) => { const d = fs.mkdtempSync(path.join(os.tmpdir(), `skanda-guard-${tag}-`)); scratchRoots.push(d); return d; };
++
++// Independent read-only connection (better-sqlite3 when it loads on this runtime, else node:sqlite).
++async function openRO(p: string): Promise<{ all: (sql: string, ...a: unknown[]) => any[]; close: () => void }> {
++  try {
++    const D = createRequire(import.meta.url)('better-sqlite3'); const db = new D(p, { readonly: true });
++    return { all: (s, ...a) => db.prepare(s).all(...a), close: () => db.close() };
++  } catch {
++    const { DatabaseSync } = await import('node:sqlite'); const db = new DatabaseSync(p, { readOnly: true });
++    return { all: (s, ...a) => db.prepare(s).all(...(a as any[])) as any[], close: () => db.close() };
++  }
++}
++async function schemaSig(p: string): Promise<{ hash: string; objects: string[] }> {
++  if (!fs.existsSync(p)) return { hash: 'NO_FILE', objects: [] };
++  const db = await openRO(p);
++  try {
++    const objs = db.all("SELECT type, name, sql FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' ORDER BY type, name");
++    const cols = db.all("SELECT m.name AS t, c.name AS c FROM sqlite_master m JOIN pragma_table_xinfo(m.name) c WHERE m.type = 'table' ORDER BY 1, 2");
++    return { hash: crypto.createHash('sha256').update(JSON.stringify([objs, cols])).digest('hex'), objects: objs.map((o: any) => `${o.type}:${o.name}`) };
++  } finally { db.close(); }
++}
++function runChild(env: Record<string, string | undefined>, cwd = process.cwd()): Promise<any> {
++  const base: Record<string, string> = {};
++  for (const [k, v] of Object.entries(process.env)) if (v !== undefined && !/^SKANDA_ZTNA_|^SQLITE_DB_PATH$|^DATABASE_URL$|^NODE_ENV$/.test(k)) base[k] = v;
++  for (const [k, v] of Object.entries(env)) if (v !== undefined) base[k] = v;
++  return new Promise(resolve => {
++    const k = spawn(process.execPath, [tsx, path.join(process.cwd(), child)], { env: base, cwd });
++    let o = ''; k.stdout.on('data', d => o += d); k.stderr.on('data', d => o += d);
++    k.on('close', () => { const m = o.match(/CHILD_RESULT (.*)/); resolve(m ? JSON.parse(m[1]) : { noResult: o.slice(-400) }); });
++  });
++}
++async function freshPlatformDb(tag: string): Promise<string> {
++  const p = path.join(newDir(tag), 'db.sqlite');
++  const r = await runChild({ GUARD_ACTION: 'platform-init', SQLITE_DB_PATH: p, NODE_ENV: 'test' });
++  assert.equal(r.resolvedDbPath, p, 'path override honoured before any ZTNA code runs');
++  return p;
++}
++const ITEM7 = ['table:ztna_decision_explanations', 'table:ztna_decision_reasons', 'table:ztna_decision_replays', 'trigger:trg_ztna_decisions_no_update'];
++const BASE = ['table:ztna_feature_flags', 'table:ztna_policy_versions'];
++let provisioned = '';
++
++test('G1 default configuration (no opt-in): ZTNA operations fail safely (503) and the schema is unchanged', async () => {
++  const p = await freshPlatformDb('g1'); const before = await schemaSig(p);
++  const r = await runChild({ GUARD_ACTION: 'ztna-ops', SQLITE_DB_PATH: p, NODE_ENV: 'test' });
++  assert.equal(r.ztnaBase, 'ERR:PERSISTENCE_UNAVAILABLE', JSON.stringify(r)); assert.equal(r.item7, 'ERR:PERSISTENCE_UNAVAILABLE');
++  assert.match(String(r.ztnaBaseMessage), /not provisioned/);
++  assert.equal((await schemaSig(p)).hash, before.hash, 'no schema change');
++});
++
++test('G2 jobs: not started at module load by default; a tick under the guard changes nothing; SKANDA_ZTNA_JOBS=on starts them', async () => {
++  const p = await freshPlatformDb('g2'); const before = await schemaSig(p);
++  const off = await runChild({ GUARD_ACTION: 'jobs', SQLITE_DB_PATH: p, NODE_ENV: 'test' });
++  assert.equal(off.jobsStartedAtModuleLoad, false, JSON.stringify(off));
++  assert.equal((await schemaSig(p)).hash, before.hash, 'tick with guard default: no schema change');
++  const on = await runChild({ GUARD_ACTION: 'jobs', SQLITE_DB_PATH: p, NODE_ENV: 'test', SKANDA_ZTNA_JOBS: 'on', SKANDA_ZTNA_JOB_INTERVAL_MS: '600000' });
++  assert.equal(on.jobsStartedAtModuleLoad, true, 'explicit opt-in starts the timer');
++  assert.equal((await schemaSig(p)).hash, before.hash, 'jobs enabled but schema creation not enabled: still no schema change');
++});
++
++test('G3 opt-in for a path OUTSIDE the allowlist (stand-in for an unexpected production path): refused, unchanged', async () => {
++  const p = await freshPlatformDb('g3'); const before = await schemaSig(p);
++  const r = await runChild({ GUARD_ACTION: 'ztna-ops', SQLITE_DB_PATH: p, NODE_ENV: 'test', SKANDA_ZTNA_SCHEMA_AUTOCREATE: '1', SKANDA_ZTNA_SCHEMA_DB_ALLOWLIST: newDir('elsewhere') });
++  assert.equal(r.ztnaBase, 'ERR:PERSISTENCE_UNAVAILABLE'); assert.match(String(r.ztnaBaseMessage), /not in SKANDA_ZTNA_SCHEMA_DB_ALLOWLIST/);
++  assert.equal((await schemaSig(p)).hash, before.hash);
++});
++
++test('G4 production refuses start-up schema changes even when opted in and allowlisted', async () => {
++  const p = await freshPlatformDb('g4'); const before = await schemaSig(p);
++  const r = await runChild({ GUARD_ACTION: 'ztna-ops', SQLITE_DB_PATH: p, NODE_ENV: 'production', SKANDA_ZTNA_SCHEMA_AUTOCREATE: '1', SKANDA_ZTNA_SCHEMA_DB_ALLOWLIST: path.dirname(p) });
++  assert.ok(String(r.ztnaBase).startsWith('ERR:'), JSON.stringify(r));
++  assert.equal((await schemaSig(p)).hash, before.hash);
++});
++
++test('G5 opt-in with an empty allowlist: refused, unchanged', async () => {
++  const p = await freshPlatformDb('g5'); const before = await schemaSig(p);
++  const r = await runChild({ GUARD_ACTION: 'ztna-ops', SQLITE_DB_PATH: p, NODE_ENV: 'test', SKANDA_ZTNA_SCHEMA_AUTOCREATE: '1' });
++  assert.equal(r.ztnaBase, 'ERR:PERSISTENCE_UNAVAILABLE'); assert.match(String(r.ztnaBaseMessage), /ALLOWLIST is empty/);
++  assert.equal((await schemaSig(p)).hash, before.hash);
++});
++
++test('G6 positive control: explicit opt-in for an allowlisted non-production database creates the ZTNA schema', async () => {
++  const p = await freshPlatformDb('g6');
++  const r = await runChild({ GUARD_ACTION: 'ztna-ops', SQLITE_DB_PATH: p, NODE_ENV: 'test', SKANDA_ZTNA_SCHEMA_AUTOCREATE: '1', SKANDA_ZTNA_SCHEMA_DB_ALLOWLIST: path.dirname(p) });
++  assert.equal(r.ztnaBase, 'OK', JSON.stringify(r)); assert.equal(r.item7, 'OK');
++  const after = await schemaSig(p);
++  for (const o of [...BASE, ...ITEM7]) assert.ok(after.objects.includes(o), o);
++  provisioned = p;
++});
++
++test('G7 provisioned database + default configuration: verify-only passes, operations work, nothing changes', async () => {
++  const before = await schemaSig(provisioned);
++  const r = await runChild({ GUARD_ACTION: 'ztna-ops', SQLITE_DB_PATH: provisioned, NODE_ENV: 'test' });
++  assert.equal(r.ztnaBase, 'OK', JSON.stringify(r)); assert.equal(r.item7, 'OK');
++  assert.equal((await schemaSig(provisioned)).hash, before.hash, 'verify-only never writes schema');
++});
++
++test('G8 partial schema (one item-7 index missing): verify-only refuses and does not repair', async () => {
++  const dir = newDir('g8'); const p = path.join(dir, 'db.sqlite'); fs.copyFileSync(provisioned, p);
++  for (const ext of ['-wal', '-shm']) if (fs.existsSync(provisioned + ext)) fs.copyFileSync(provisioned + ext, p + ext);
++  const { DatabaseSync } = await import('node:sqlite'); const w = new DatabaseSync(p); w.exec('DROP INDEX idx_ztna_decisions_keyset'); w.close();
++  const before = await schemaSig(p);
++  const r = await runChild({ GUARD_ACTION: 'ztna-ops', SQLITE_DB_PATH: p, NODE_ENV: 'test' });
++  assert.equal(r.ztnaBase, 'OK', 'base schema intact'); assert.equal(r.item7, 'ERR:PERSISTENCE_UNAVAILABLE', JSON.stringify(r));
++  assert.equal((await schemaSig(p)).hash, before.hash, 'not repaired implicitly');
++});
++
++test('G9 missing path (SQLITE_DB_PATH unset; default path under the process cwd): ZTNA schema never created', async () => {
++  const cwd = newDir('g9');
++  const r = await runChild({ GUARD_ACTION: 'ztna-ops', NODE_ENV: 'test' }, cwd);
++  const created = path.join(cwd, 'data', 'skanda.sqlite');
++  assert.equal(String(r.ztnaBase).startsWith('ERR:'), true, JSON.stringify(r));
++  const sig = await schemaSig(created);
++  for (const o of [...BASE, ...ITEM7]) assert.ok(!sig.objects.includes(o), `${o} must not exist`);
++});
++
++test('G10 invalid path (directory does not exist): no ZTNA schema anywhere, no silent directory creation by ZTNA', async () => {
++  const root = newDir('g10'); const p = path.join(root, 'missing-dir', 'db.sqlite');
++  const r = await runChild({ GUARD_ACTION: 'ztna-ops', SQLITE_DB_PATH: p, NODE_ENV: 'test' });
++  console.log('G10_OBSERVED ' + JSON.stringify({ sqliteAvailable: r.sqliteAvailable, ztnaBase: r.ztnaBase, item7: r.item7, fatal: r.fatal || null, fileExists: fs.existsSync(p) }));
++  assert.notEqual(r.ztnaBase, 'OK', 'ZTNA must not report success on an unusable database');
++  const sig = await schemaSig(p);
++  for (const o of [...BASE, ...ITEM7]) assert.ok(!sig.objects.includes(o));
++});
++
++test('G11 database write-locked by another connection: verify-only behaviour unchanged, nothing written', async () => {
++  const p = await freshPlatformDb('g11'); const before = await schemaSig(p);
++  const { DatabaseSync } = await import('node:sqlite'); const lock = new DatabaseSync(p); lock.exec('PRAGMA journal_mode = WAL'); lock.exec('BEGIN IMMEDIATE');
++  try {
++    const r = await runChild({ GUARD_ACTION: 'ztna-ops', SQLITE_DB_PATH: p, NODE_ENV: 'test' });
++    assert.ok(String(r.ztnaBase).startsWith('ERR:') || r.fatal, JSON.stringify(r));
++  } finally { lock.exec('ROLLBACK'); lock.close(); }
++  assert.equal((await schemaSig(p)).hash, before.hash);
++});
++
++test('teardown', () => { for (const d of scratchRoots) fs.rmSync(d, { recursive: true, force: true }); });
++
++run('ztna-schema-guard');
+diff --git a/tests/ztna/env.ts b/tests/ztna/env.ts
+index 0cae67e3a45ad2ec47648d44782f0f5cb1336893..7ad0241e264ebcaeb16983bb56325182f03ec03b 100644
+--- a/tests/ztna/env.ts
++++ b/tests/ztna/env.ts
+@@ -12,4 +12,7 @@ process.env.ZTNA_WEBHOOK_SECRET = crypto.randomBytes(32).toString('hex');
+ process.env.SKANDA_ZTNA_JOBS = 'off';
+ process.env.SKANDA_ZTNA_STEP_UP_MODE = 'enforce';
+ process.env.NODE_ENV = 'test';
++// L9 database safety guard: schema creation is allowed ONLY for this suite's own temporary database.
++process.env.SKANDA_ZTNA_SCHEMA_AUTOCREATE = '1';
++process.env.SKANDA_ZTNA_SCHEMA_DB_ALLOWLIST = dir;
+ export const TEST_DB_DIR = dir;
+diff --git a/tests/ztna/schemaGuardChild.ts b/tests/ztna/schemaGuardChild.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..ee792ad9c94f5f3d1ab2539a8b2e4f7e866fb64a
+--- /dev/null
++++ b/tests/ztna/schemaGuardChild.ts
+@@ -0,0 +1,33 @@
++// Child process for tests/ztna-schema-guard.test.ts. Deliberately does NOT import tests/ztna/env.ts:
++// each scenario controls its own environment before any database module is loaded.
++const action = process.env.GUARD_ACTION || '';
++const out: Record<string, unknown> = { action };
++const dbPath = process.env.SQLITE_DB_PATH || '';
++if (/Downloads[\\/]Skandha[\\/]data/i.test(dbPath)) { console.error('ABORT: repository database path'); process.exit(3); }
++async function attempt(label: string, fn: () => unknown | Promise<unknown>) {
++  try { await fn(); out[label] = 'OK'; }
++  catch (e: any) { out[label] = `ERR:${e?.code || 'ERROR'}`; out[`${label}Message`] = String(e?.message || '').slice(0, 300); }
++}
++try {
++  const { sqliteManager, isSqliteBackendAvailable } = await import('../../server/db/sqliteManager.js');
++  out.sqliteAvailable = isSqliteBackendAvailable();
++  out.resolvedDbPath = String((sqliteManager as any).dbPath || '');
++  if (action === 'platform-init') {
++    // platform start-up only (sqliteManager constructor runs the platform's own runner)
++  } else if (action === 'ztna-ops') {
++    const { ztnaFeatureFlagService } = await import('../../server/services/ztna/ZtnaFeatureFlagService.js');
++    const { ztnaDecisionRepository } = await import('../../server/repositories/ZtnaDecisionRepository.js');
++    await attempt('ztnaBase', () => ztnaFeatureFlagService.updateFlags('tenant-guard-synthetic', { enabled: true }, { userId: 'synthetic-admin', email: 'synthetic@invalid' }));
++    await attempt('item7', () => ztnaDecisionRepository.ensureSchema());
++  } else if (action === 'jobs') {
++    const jobs = await import('../../server/services/ztna/ZtnaBackgroundJobs.js');
++    await import('../../server/ztnaRoutes.js'); // module load calls startZtnaBackgroundJobs() exactly as server.ts does
++    out.jobsStartedAtModuleLoad = jobs.ztnaBackgroundJobsStarted();
++    const r = await jobs.runZtnaJobsOnce(); // one tick, whatever the start-up decision was
++    out.tick = r;
++  }
++} catch (e: any) {
++  out.fatal = `${e?.code || 'ERROR'}: ${String(e?.message || '').slice(0, 200)}`;
++}
++console.log('CHILD_RESULT ' + JSON.stringify(out));
++process.exit(0);

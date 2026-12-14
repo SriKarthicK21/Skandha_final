@@ -1,0 +1,800 @@
+{
+  "wtOnly20Count": 20,
+  "wtOnly20": [
+    {
+      "statusLine": "1 A. N... 000000 100644 100644 0000000000000000000000000000000000000000 645da4b37f62b49645a8ae868f1145d2bc20e6c5 tests/ai-guardian/persistence-tenant-isolation.test.ts",
+      "path": "tests/ai-guardian/persistence-tenant-isolation.test.ts"
+    },
+    {
+      "statusLine": "? extension/",
+      "path": "extension/"
+    },
+    {
+      "statusLine": "? server/middleware/deviceAuthMiddleware.ts",
+      "path": "server/middleware/deviceAuthMiddleware.ts"
+    },
+    {
+      "statusLine": "? server/middleware/telemetryValidationMiddleware.ts",
+      "path": "server/middleware/telemetryValidationMiddleware.ts"
+    },
+    {
+      "statusLine": "? server/services/aiGuardian/",
+      "path": "server/services/aiGuardian/"
+    },
+    {
+      "statusLine": "? tests/ai-guardian/aig-dlp-1-regression-all.ts",
+      "path": "tests/ai-guardian/aig-dlp-1-regression-all.ts"
+    },
+    {
+      "statusLine": "? tests/ai-guardian/characterization-inc2-shared.test.ts",
+      "path": "tests/ai-guardian/characterization-inc2-shared.test.ts"
+    },
+    {
+      "statusLine": "? tests/ai-guardian/device-enrollment-integration.test.ts",
+      "path": "tests/ai-guardian/device-enrollment-integration.test.ts"
+    },
+    {
+      "statusLine": "? tests/ai-guardian/local-e2e-simulation.test.ts",
+      "path": "tests/ai-guardian/local-e2e-simulation.test.ts"
+    },
+    {
+      "statusLine": "? tests/ai-guardian/telemetry-policy-integration.test.ts",
+      "path": "tests/ai-guardian/telemetry-policy-integration.test.ts"
+    },
+    {
+      "statusLine": "? tests/ai-guardian/telemetry-privacy-redteam.test.ts",
+      "path": "tests/ai-guardian/telemetry-privacy-redteam.test.ts"
+    },
+    {
+      "statusLine": "? tests/ai-guardian/ws1-telemetry-containment.test.ts",
+      "path": "tests/ai-guardian/ws1-telemetry-containment.test.ts"
+    },
+    {
+      "statusLine": "? tests/ai-guardian/ws1-webhook-security.test.ts",
+      "path": "tests/ai-guardian/ws1-webhook-security.test.ts"
+    },
+    {
+      "statusLine": "? tests/ai-guardian/ws2-tenant-isolation.test.ts",
+      "path": "tests/ai-guardian/ws2-tenant-isolation.test.ts"
+    },
+    {
+      "statusLine": "? tests/ai-guardian/ws3-activation-lock-multiprocess.test.ts",
+      "path": "tests/ai-guardian/ws3-activation-lock-multiprocess.test.ts"
+    },
+    {
+      "statusLine": "? tests/ai-guardian/ws3-cryptographic-architecture.test.ts",
+      "path": "tests/ai-guardian/ws3-cryptographic-architecture.test.ts"
+    },
+    {
+      "statusLine": "? tests/ai-guardian/ws4-payload-privacy.test.ts",
+      "path": "tests/ai-guardian/ws4-payload-privacy.test.ts"
+    },
+    {
+      "statusLine": "? tests/ai-guardian/ws5-persistence-cache.test.ts",
+      "path": "tests/ai-guardian/ws5-persistence-cache.test.ts"
+    },
+    {
+      "statusLine": "? tests/ai-guardian/ws6-database-rehearsal.test.ts",
+      "path": "tests/ai-guardian/ws6-database-rehearsal.test.ts"
+    },
+    {
+      "statusLine": "? tests/ai-guardian/ws7-activation-lock.test.ts",
+      "path": "tests/ai-guardian/ws7-activation-lock.test.ts"
+    }
+  ],
+  "a1Details": [
+    {
+      "path": "tests/ai-guardian/persistence-tenant-isolation.test.ts",
+      "type": "FILE",
+      "tracked": true,
+      "inHead": false,
+      "headBlob": "ABSENT",
+      "indexBlob": "645da4b37f62b49645a8ae868f1145d2bc20e6c5",
+      "wtSha": "9c230f86a0ade45410e0e024ea670350250ca4b18248356efe01c8739e797e26",
+      "mtimeUtc": "2026-11-16T05:34:28.816Z",
+      "inExec2Wt": false,
+      "exec2WtSha": "ABSENT",
+      "baselineManifestMatch": true
+    },
+    {
+      "path": "extension/",
+      "type": "DIRECTORY",
+      "tracked": false,
+      "inHead": false,
+      "headBlob": "ABSENT",
+      "indexBlob": "ABSENT",
+      "wtSha": "DIRECTORY",
+      "mtimeUtc": "2026-11-19T18:46:17.922Z",
+      "inExec2Wt": false,
+      "exec2WtSha": "ABSENT",
+      "baselineManifestMatch": "46 child files"
+    },
+    {
+      "path": "server/middleware/deviceAuthMiddleware.ts",
+      "type": "FILE",
+      "tracked": false,
+      "inHead": false,
+      "headBlob": "ABSENT",
+      "indexBlob": "ABSENT",
+      "wtSha": "766935d9dc140c12a7435df7d1fd8abd131db30790cdcd257abe961749ccb5ba",
+      "mtimeUtc": "2026-11-19T19:50:06.666Z",
+      "inExec2Wt": false,
+      "exec2WtSha": "ABSENT",
+      "baselineManifestMatch": true
+    },
+    {
+      "path": "server/middleware/telemetryValidationMiddleware.ts",
+      "type": "FILE",
+      "tracked": false,
+      "inHead": false,
+      "headBlob": "ABSENT",
+      "indexBlob": "ABSENT",
+      "wtSha": "3b18f5b87a06fa9c3fe2f08b987279ed91b8ef937c65fb89292678ff66b612f8",
+      "mtimeUtc": "2026-11-20T04:44:47.608Z",
+      "inExec2Wt": false,
+      "exec2WtSha": "ABSENT",
+      "baselineManifestMatch": true
+    },
+    {
+      "path": "server/services/aiGuardian/",
+      "type": "DIRECTORY",
+      "tracked": false,
+      "inHead": false,
+      "headBlob": "ABSENT",
+      "indexBlob": "ABSENT",
+      "wtSha": "DIRECTORY",
+      "mtimeUtc": "2026-11-20T04:45:16.104Z",
+      "inExec2Wt": false,
+      "exec2WtSha": "ABSENT",
+      "baselineManifestMatch": "23 child files"
+    },
+    {
+      "path": "tests/ai-guardian/aig-dlp-1-regression-all.ts",
+      "type": "FILE",
+      "tracked": false,
+      "inHead": false,
+      "headBlob": "ABSENT",
+      "indexBlob": "ABSENT",
+      "wtSha": "c4d8d87026c2e32864efe8e326d2eceae417241e7142f9bf87800803831a90c6",
+      "mtimeUtc": "2026-11-19T15:47:35.377Z",
+      "inExec2Wt": false,
+      "exec2WtSha": "ABSENT",
+      "baselineManifestMatch": true
+    },
+    {
+      "path": "tests/ai-guardian/characterization-inc2-shared.test.ts",
+      "type": "FILE",
+      "tracked": false,
+      "inHead": false,
+      "headBlob": "ABSENT",
+      "indexBlob": "ABSENT",
+      "wtSha": "ad63d41aab647c6fe274b921d80763846f719d65c87b0eebcafb8d11b0f8ca07",
+      "mtimeUtc": "2026-11-30T06:22:59.312Z",
+      "inExec2Wt": false,
+      "exec2WtSha": "ABSENT",
+      "baselineManifestMatch": true
+    },
+    {
+      "path": "tests/ai-guardian/device-enrollment-integration.test.ts",
+      "type": "FILE",
+      "tracked": false,
+      "inHead": false,
+      "headBlob": "ABSENT",
+      "indexBlob": "ABSENT",
+      "wtSha": "60506f9ddcb349b0709f02d56dadc1104a03651cd22ce620ade8e684b2b9961e",
+      "mtimeUtc": "2026-11-30T06:23:18.618Z",
+      "inExec2Wt": false,
+      "exec2WtSha": "ABSENT",
+      "baselineManifestMatch": true
+    },
+    {
+      "path": "tests/ai-guardian/local-e2e-simulation.test.ts",
+      "type": "FILE",
+      "tracked": false,
+      "inHead": false,
+      "headBlob": "ABSENT",
+      "indexBlob": "ABSENT",
+      "wtSha": "ec0a441274fb1ac7933f6a4064e8c13abd722270cacb32b621d21bdff67cd48c",
+      "mtimeUtc": "2026-11-20T05:34:50.051Z",
+      "inExec2Wt": false,
+      "exec2WtSha": "ABSENT",
+      "baselineManifestMatch": true
+    },
+    {
+      "path": "tests/ai-guardian/telemetry-policy-integration.test.ts",
+      "type": "FILE",
+      "tracked": false,
+      "inHead": false,
+      "headBlob": "ABSENT",
+      "indexBlob": "ABSENT",
+      "wtSha": "c1cb174b4a8708208615ecf090750a15840378f4c0b8543f20f4732e0e9eff8e",
+      "mtimeUtc": "2026-11-30T06:23:02.109Z",
+      "inExec2Wt": false,
+      "exec2WtSha": "ABSENT",
+      "baselineManifestMatch": true
+    },
+    {
+      "path": "tests/ai-guardian/telemetry-privacy-redteam.test.ts",
+      "type": "FILE",
+      "tracked": false,
+      "inHead": false,
+      "headBlob": "ABSENT",
+      "indexBlob": "ABSENT",
+      "wtSha": "05e89b1dcf9b4ae74a35fc0b3ac5ab28649bb39e143d916a8f964d27deef6753",
+      "mtimeUtc": "2026-11-20T05:30:34.432Z",
+      "inExec2Wt": false,
+      "exec2WtSha": "ABSENT",
+      "baselineManifestMatch": true
+    },
+    {
+      "path": "tests/ai-guardian/ws1-telemetry-containment.test.ts",
+      "type": "FILE",
+      "tracked": false,
+      "inHead": false,
+      "headBlob": "ABSENT",
+      "indexBlob": "ABSENT",
+      "wtSha": "17bb311169198b8af5547bd979936146a3f262dbe02800ab24d6fcee9afef75b",
+      "mtimeUtc": "2026-11-19T11:03:02.824Z",
+      "inExec2Wt": false,
+      "exec2WtSha": "ABSENT",
+      "baselineManifestMatch": true
+    },
+    {
+      "path": "tests/ai-guardian/ws1-webhook-security.test.ts",
+      "type": "FILE",
+      "tracked": false,
+      "inHead": false,
+      "headBlob": "ABSENT",
+      "indexBlob": "ABSENT",
+      "wtSha": "77afb46b6b13d28696f672e22e945add2c4adbcb4c89b5127b82ea30763c03c5",
+      "mtimeUtc": "2026-11-19T15:42:18.320Z",
+      "inExec2Wt": false,
+      "exec2WtSha": "ABSENT",
+      "baselineManifestMatch": true
+    },
+    {
+      "path": "tests/ai-guardian/ws2-tenant-isolation.test.ts",
+      "type": "FILE",
+      "tracked": false,
+      "inHead": false,
+      "headBlob": "ABSENT",
+      "indexBlob": "ABSENT",
+      "wtSha": "fa951bb9a53f3248bc2470f7fc4ea323998167a194b47fd5912608c507067c71",
+      "mtimeUtc": "2026-11-19T10:40:14.202Z",
+      "inExec2Wt": false,
+      "exec2WtSha": "ABSENT",
+      "baselineManifestMatch": true
+    },
+    {
+      "path": "tests/ai-guardian/ws3-activation-lock-multiprocess.test.ts",
+      "type": "FILE",
+      "tracked": false,
+      "inHead": false,
+      "headBlob": "ABSENT",
+      "indexBlob": "ABSENT",
+      "wtSha": "371b6bfc6d8d181ad8c8361e1a699e5ecb7a638e250c30ccf5f7b5ac064fdd17",
+      "mtimeUtc": "2026-11-19T15:46:22.778Z",
+      "inExec2Wt": false,
+      "exec2WtSha": "ABSENT",
+      "baselineManifestMatch": true
+    },
+    {
+      "path": "tests/ai-guardian/ws3-cryptographic-architecture.test.ts",
+      "type": "FILE",
+      "tracked": false,
+      "inHead": false,
+      "headBlob": "ABSENT",
+      "indexBlob": "ABSENT",
+      "wtSha": "672c4718a745fd2ecacedff3f0d29b332de253331efeb81e71ca93c4c58240af",
+      "mtimeUtc": "2026-11-19T10:51:57.502Z",
+      "inExec2Wt": false,
+      "exec2WtSha": "ABSENT",
+      "baselineManifestMatch": true
+    },
+    {
+      "path": "tests/ai-guardian/ws4-payload-privacy.test.ts",
+      "type": "FILE",
+      "tracked": false,
+      "inHead": false,
+      "headBlob": "ABSENT",
+      "indexBlob": "ABSENT",
+      "wtSha": "b197c98d40bfd1700dc0fe6637c84968e947cc219f56d509d471d47b835a9eb5",
+      "mtimeUtc": "2026-11-19T10:58:17.315Z",
+      "inExec2Wt": false,
+      "exec2WtSha": "ABSENT",
+      "baselineManifestMatch": true
+    },
+    {
+      "path": "tests/ai-guardian/ws5-persistence-cache.test.ts",
+      "type": "FILE",
+      "tracked": false,
+      "inHead": false,
+      "headBlob": "ABSENT",
+      "indexBlob": "ABSENT",
+      "wtSha": "b98a9525441f87e53e07f00eab55cbda3763f6b5fd787df58739a9ccf54004fb",
+      "mtimeUtc": "2026-11-19T10:48:22.600Z",
+      "inExec2Wt": false,
+      "exec2WtSha": "ABSENT",
+      "baselineManifestMatch": true
+    },
+    {
+      "path": "tests/ai-guardian/ws6-database-rehearsal.test.ts",
+      "type": "FILE",
+      "tracked": false,
+      "inHead": false,
+      "headBlob": "ABSENT",
+      "indexBlob": "ABSENT",
+      "wtSha": "23889fd2b38e0d414df19dd1544898ecb615f43fae8dcf11e09dead79a124233",
+      "mtimeUtc": "2026-11-19T10:54:45.754Z",
+      "inExec2Wt": false,
+      "exec2WtSha": "ABSENT",
+      "baselineManifestMatch": true
+    },
+    {
+      "path": "tests/ai-guardian/ws7-activation-lock.test.ts",
+      "type": "FILE",
+      "tracked": false,
+      "inHead": false,
+      "headBlob": "ABSENT",
+      "indexBlob": "ABSENT",
+      "wtSha": "56abb2b9b61fad34fea71e81861c7d405015bc37b1cceee795301cee2e120bbf",
+      "mtimeUtc": "2026-11-19T10:42:34.779Z",
+      "inExec2Wt": false,
+      "exec2WtSha": "ABSENT",
+      "baselineManifestMatch": true
+    }
+  ],
+  "serverRoutesEntriesInGitStatus": [
+    "? server/routes/"
+  ],
+  "aigSubfilesCount": 110,
+  "aigSubfiles": [
+    "docs/ai-guardian/proposed-migrations/018_ai_guardian_security_foundation.sql",
+    "docs/ai-guardian/proposed-migrations/019_ztna_webhook_credentials.sql",
+    "docs/ai-guardian/proposed-migrations/020_ai_guardian_device_enrollment_registry.sql",
+    "docs/ai-guardian/proposed-migrations/021_ai_guardian_telemetry_policy_sync.sql",
+    "docs/ai-guardian/proposed-migrations/rollback/018_ai_guardian_security_foundation_rollback.sql",
+    "docs/ai-guardian/proposed-migrations/rollback/019_ztna_webhook_credentials_down.sql",
+    "docs/ai-guardian/proposed-migrations/rollback/020_ai_guardian_device_enrollment_registry_rollback.sql",
+    "docs/ai-guardian/proposed-migrations/rollback/021_ai_guardian_telemetry_policy_sync_rollback.sql",
+    "extension/.output/chrome-mv3/background.js",
+    "extension/.output/chrome-mv3/chunks/options-dGIj3nqP.js",
+    "extension/.output/chrome-mv3/content-scripts/content.js",
+    "extension/.output/chrome-mv3/manifest.json",
+    "extension/.output/chrome-mv3/options.html",
+    "extension/.wxt/tsconfig.json",
+    "extension/.wxt/types/globals.d.ts",
+    "extension/.wxt/types/i18n.d.ts",
+    "extension/.wxt/types/imports-module.d.ts",
+    "extension/.wxt/types/imports.d.ts",
+    "extension/.wxt/types/paths.d.ts",
+    "extension/.wxt/wxt.d.ts",
+    "extension/entrypoints/background.ts",
+    "extension/entrypoints/content.ts",
+    "extension/entrypoints/options/index.html",
+    "extension/entrypoints/options/main.ts",
+    "extension/lib/adapters/chatgpt.ts",
+    "extension/lib/adapters/claude.ts",
+    "extension/lib/adapters/copilot.ts",
+    "extension/lib/adapters/gemini.ts",
+    "extension/lib/adapters/index.ts",
+    "extension/lib/adapters/perplexity.ts",
+    "extension/lib/adapters/types.ts",
+    "extension/lib/crypto/deviceKey.ts",
+    "extension/lib/destinations.ts",
+    "extension/lib/detectors.ts",
+    "extension/lib/documents.ts",
+    "extension/lib/enrollment/client.ts",
+    "extension/lib/messages/types.ts",
+    "extension/lib/policy/baselinePolicy.ts",
+    "extension/lib/policy/client.ts",
+    "extension/lib/policy/lifecycle.ts",
+    "extension/lib/policy/manifestManager.ts",
+    "extension/lib/policy/signatureVerifier.ts",
+    "extension/lib/policy/store.ts",
+    "extension/lib/policy/types.ts",
+    "extension/lib/privacy/dataClasses.ts",
+    "extension/lib/registry/platforms.ts",
+    "extension/lib/storage/db.ts",
+    "extension/lib/telemetry/client.ts",
+    "extension/lib/telemetry/outbox.ts",
+    "extension/lib/telemetry/types.ts",
+    "extension/lib/types.ts",
+    "extension/lib/ui/noticeHost.ts",
+    "extension/lib/utils/logger.ts",
+    "extension/package-lock.json",
+    "extension/package.json",
+    "extension/tests/adapters.test.ts",
+    "extension/tests/characterization.test.ts",
+    "extension/tests/cryptoIdentity.test.ts",
+    "extension/tests/domSecurity.test.ts",
+    "extension/tests/enrollmentClient.test.ts",
+    "extension/tests/manifest.test.ts",
+    "extension/tests/policyLifecycle.test.ts",
+    "extension/tests/privacy.test.ts",
+    "extension/tests/telemetryOutbox.test.ts",
+    "extension/tsconfig.json",
+    "extension/wxt.config.ts",
+    "server/routes/assessmentV2Routes.ts",
+    "server/routes/deviceRoutes.ts",
+    "server/routes/onboardingV2Routes.ts",
+    "server/routes/policyRoutes.ts",
+    "server/routes/questionnaireAdminRoutes.ts",
+    "server/routes/telemetryRoutes.ts",
+    "server/services/aiGuardian/SchemaPresenceGuard.ts",
+    "server/services/aiGuardian/activationLock.ts",
+    "server/services/aiGuardian/crypto/KeyProvider.ts",
+    "server/services/aiGuardian/device/cryptoUtils.ts",
+    "server/services/aiGuardian/device/enrollmentService.ts",
+    "server/services/aiGuardian/device/heartbeatService.ts",
+    "server/services/aiGuardian/device/schemaPresenceGuard.ts",
+    "server/services/aiGuardian/device/tokenService.ts",
+    "server/services/aiGuardian/device/types.ts",
+    "server/services/aiGuardian/payloadPrivacy.ts",
+    "server/services/aiGuardian/persistence/AiGuardianPersistenceService.ts",
+    "server/services/aiGuardian/policy/compiler.ts",
+    "server/services/aiGuardian/policy/policyService.ts",
+    "server/services/aiGuardian/policy/schemaPresenceGuard.ts",
+    "server/services/aiGuardian/policy/signingService.ts",
+    "server/services/aiGuardian/policy/trustManifestService.ts",
+    "server/services/aiGuardian/policy/types.ts",
+    "server/services/aiGuardian/telemetry/deduplicationService.ts",
+    "server/services/aiGuardian/telemetry/ingestionService.ts",
+    "server/services/aiGuardian/telemetry/privacyGuard.ts",
+    "server/services/aiGuardian/telemetry/schemaPresenceGuard.ts",
+    "server/services/aiGuardian/telemetry/types.ts",
+    "server/services/aiGuardian/telemetryContainment.ts",
+    "tests/ai-guardian/aig-dlp-1-regression-all.ts",
+    "tests/ai-guardian/characterization-inc2-shared.test.ts",
+    "tests/ai-guardian/device-enrollment-integration.test.ts",
+    "tests/ai-guardian/local-e2e-simulation.test.ts",
+    "tests/ai-guardian/telemetry-policy-integration.test.ts",
+    "tests/ai-guardian/telemetry-privacy-redteam.test.ts",
+    "tests/ai-guardian/ws1-telemetry-containment.test.ts",
+    "tests/ai-guardian/ws1-webhook-security.test.ts",
+    "tests/ai-guardian/ws2-tenant-isolation.test.ts",
+    "tests/ai-guardian/ws3-activation-lock-multiprocess.test.ts",
+    "tests/ai-guardian/ws3-cryptographic-architecture.test.ts",
+    "tests/ai-guardian/ws4-payload-privacy.test.ts",
+    "tests/ai-guardian/ws5-persistence-cache.test.ts",
+    "tests/ai-guardian/ws6-database-rehearsal.test.ts",
+    "tests/ai-guardian/ws7-activation-lock.test.ts"
+  ],
+  "a2": {
+    "serverTs": {
+      "path": "server.ts",
+      "mtimeUtc": "2026-11-26T10:53:04.160Z",
+      "headBlob": "7ab8a0eb63c3f8d8d6ab2f5d12cf896e150c21c6",
+      "headSha": "cd5108bc182e7899c88500050f93da566db804d5fff8641cb298e7cdf0db0bf0",
+      "indexBlob": "6d4b4746ad83d1288b3b4b1df60b45394d5f984e",
+      "indexSha": "c251ca4e4376a4c4cea852f118b8260b89f12a829f5c620348bd7e681687656a",
+      "wtSha": "137bf4b7f65ecf330092ed05bb23c7c3bd9c9f4101b29c6cd4a502965abdad2c",
+      "baselineShaMatch": true,
+      "stagedHunks": [
+        "@@ -79,6 +79,8 @@ import {",
+        "@@ -641,7 +643,11 @@ async function ensureDataDir() {",
+        "@@ -662,14 +668,46 @@ app.get('/api/persistence/status', (req, res) => {",
+        "@@ -694,13 +732,25 @@ app.post('/api/persistence/save', async (req, res) => {"
+      ],
+      "unstagedHunks": [
+        "@@ -49,9 +49,13 @@ import { geminiAiChatRouter } from './server/geminiAiChatRoutes';",
+        "@@ -66,6 +70,7 @@ import { postgresConnectionManager } from './server/services/PostgresConnectionM",
+        "@@ -84,13 +89,19 @@ import { findForbiddenPersistenceKey } from './server/lib/persistenceKeyGuard.js",
+        "@@ -147,9 +158,14 @@ const PUBLIC_API_PATHS = [",
+        "@@ -160,23 +176,24 @@ function isPublicApiPath(requestPath: string): boolean {",
+        "@@ -209,16 +226,22 @@ app.get('/health', (_req, res) => {",
+        "@@ -238,6 +261,9 @@ app.use('/api/monitoring', telemetryMonitoringRouter);",
+        "@@ -285,6 +311,12 @@ app.use('/api/trust', trustCenterRouter);",
+        "@@ -348,6 +380,23 @@ app.use('/api/iso42001', iso42001Router);",
+        "@@ -708,6 +757,44 @@ app.post('/api/persistence/save', authenticateTenant, async (req, res) => {",
+        "@@ -4692,7 +4779,8 @@ app.post('/api/ai/copilot-chat', ...authenticateAiTenant, async (req, res) => {",
+        "@@ -4709,10 +4797,13 @@ Tenant: ${tenantName}",
+        "@@ -4730,7 +4821,7 @@ Output JSON format:",
+        "@@ -7331,12 +7422,16 @@ async function startServer() {"
+      ],
+      "headToWtHunks": [
+        "@@ -49,9 +49,13 @@ import { geminiAiChatRouter } from './server/geminiAiChatRoutes';",
+        "@@ -66,6 +70,7 @@ import { postgresConnectionManager } from './server/services/PostgresConnectionM",
+        "@@ -79,16 +84,24 @@ import {",
+        "@@ -145,9 +158,14 @@ const PUBLIC_API_PATHS = [",
+        "@@ -158,23 +176,24 @@ function isPublicApiPath(requestPath: string): boolean {",
+        "@@ -207,16 +226,22 @@ app.get('/health', (_req, res) => {",
+        "@@ -236,6 +261,9 @@ app.use('/api/monitoring', telemetryMonitoringRouter);",
+        "@@ -283,6 +311,12 @@ app.use('/api/trust', trustCenterRouter);",
+        "@@ -346,6 +380,23 @@ app.use('/api/iso42001', iso42001Router);",
+        "@@ -641,7 +692,11 @@ async function ensureDataDir() {",
+        "@@ -662,14 +717,84 @@ app.get('/api/persistence/status', (req, res) => {",
+        "@@ -694,13 +819,25 @@ app.post('/api/persistence/save', async (req, res) => {",
+        "@@ -4642,7 +4779,8 @@ app.post('/api/ai/copilot-chat', ...authenticateAiTenant, async (req, res) => {",
+        "@@ -4659,10 +4797,13 @@ Tenant: ${tenantName}",
+        "@@ -4680,7 +4821,7 @@ Output JSON format:",
+        "@@ -7281,12 +7422,16 @@ async function startServer() {"
+      ],
+      "filesSaved": {
+        "stagedPatch": {
+          "file": "server_ts_staged.patch",
+          "bytes": 4226,
+          "sha256": "81898b49f4abd1e7ff54d2124b30f905c4737b43e6bd8dd8c55fb230e627cfae"
+        },
+        "unstagedPatch": {
+          "file": "server_ts_unstaged.patch",
+          "bytes": 13594,
+          "sha256": "cb6674149351e75d36d4f182a019f81c82cb2738f9f0bbfddeb2e388a42e5f42"
+        }
+      }
+    },
+    "packageJson": {
+      "path": "package.json",
+      "mtimeUtc": "2026-11-24T12:39:46.690Z",
+      "headBlob": "fe3425013907925ea75c2e60766f11b885196825",
+      "headSha": "0bc4d61a2f34a5b5153cb3fe2cae53de84791a8bf099ffa931903cfa023af900",
+      "indexBlob": "efbb5bf1361ef62d2c053ab28741cc80781cd83f",
+      "indexSha": "6ba6b3dfa43baaa2a2a7738e434c40c3eb98dac72e67296830ccf201a84e0c05",
+      "wtSha": "ad0b59860054622413b56ea773673bfccc0b5c170d00d7e29ee77b3525b43171",
+      "baselineShaMatch": true,
+      "stagedHunks": [
+        "@@ -19,7 +19,7 @@"
+      ],
+      "unstagedHunks": [
+        "@@ -6,7 +6,7 @@",
+        "@@ -17,8 +17,8 @@",
+        "@@ -27,9 +27,12 @@",
+        "@@ -88,5 +91,8 @@"
+      ],
+      "headToWtHunks": [
+        "@@ -6,7 +6,7 @@",
+        "@@ -17,9 +17,9 @@",
+        "@@ -27,9 +27,12 @@",
+        "@@ -88,5 +91,8 @@"
+      ],
+      "filesSaved": {
+        "stagedPatch": {
+          "file": "package_json_staged.patch",
+          "bytes": 1980,
+          "sha256": "367ba105bda709b2c4301a8064c8ee0f58d2e0e5a317b439c3c3ea9dfed19929"
+        },
+        "unstagedPatch": {
+          "file": "package_json_unstaged.patch",
+          "bytes": 4082,
+          "sha256": "700c92bc1d8310ac26e366233136a193fdb3346d5c870878803ff3efe71d2b31"
+        }
+      }
+    },
+    "packageLock": {
+      "path": "package-lock.json",
+      "mtimeUtc": "2026-11-17T09:04:15.752Z",
+      "headBlob": "9d8ab2b7f584501c0509407e1501a6d958c13d3b",
+      "headSha": "529b034269aa45c7ad8d4263c4a4303b914f26ee7aae30e51698dbef5616d009",
+      "indexBlob": "9d8ab2b7f584501c0509407e1501a6d958c13d3b",
+      "indexSha": "529b034269aa45c7ad8d4263c4a4303b914f26ee7aae30e51698dbef5616d009",
+      "wtSha": "9fe68b5dc4651247987344ec356cd0ad984d8b3f540759f4a4d1a49e6cfc764c",
+      "baselineShaMatch": true,
+      "stagedHunks": [],
+      "unstagedHunks": [
+        "@@ -8,6 +8,7 @@",
+        "@@ -64,6 +65,9 @@",
+        "@@ -3488,6 +3492,12 @@"
+      ],
+      "headToWtHunks": [
+        "@@ -8,6 +8,7 @@",
+        "@@ -64,6 +65,9 @@",
+        "@@ -3488,6 +3492,12 @@"
+      ],
+      "filesSaved": {
+        "unstagedPatch": {
+          "file": "package_lock_unstaged.patch",
+          "bytes": 1082,
+          "sha256": "d083be478537b50d79976ace9633ead5b296fadeb2d9182c4631f60538058242"
+        }
+      }
+    },
+    "nodeModulesLockCheck": {
+      "name": "skanda-grc",
+      "lockfileVersion": 3,
+      "rootDepsCount": 0,
+      "rootPkg22": null,
+      "hasNodeModules22Dir": true
+    }
+  },
+  "a3": {
+    "rbacFrontend": {
+      "path": "src/utils/rbacFrontend.ts",
+      "mtimeUtc": "2026-11-30T05:50:27.031Z",
+      "headBlob": "a387f281d254691a58a119e02ef07eb18de8fe81",
+      "headSha": "4171a84c73abb917f9751e362478e1cb7309a077f5dcfeba59cbd4a417bbb434",
+      "indexBlob": "a387f281d254691a58a119e02ef07eb18de8fe81",
+      "indexSha": "4171a84c73abb917f9751e362478e1cb7309a077f5dcfeba59cbd4a417bbb434",
+      "wtSha": "9d6b8f69706dd073e0974d34a5f897cd7a8359c4af555f2fdcfe2c7623c9544b",
+      "baselineShaMatch": true,
+      "stagedHunks": [],
+      "unstagedHunks": [
+        "@@ -416,11 +416,17 @@ export function canAccessModuleFE("
+      ],
+      "headToWtHunks": [
+        "@@ -416,11 +416,17 @@ export function canAccessModuleFE("
+      ],
+      "filesSaved": {
+        "unstagedPatch": {
+          "file": "rbacFrontend_unstaged.patch",
+          "bytes": 1278,
+          "sha256": "2f13ef6a83a5ec78750d4e16a5eec9352a1c22047b63cf0762a4de7ea95b9bc1"
+        },
+        "headToWtPatch": {
+          "file": "rbacFrontend_head_to_wt.patch",
+          "bytes": 1278,
+          "sha256": "2f13ef6a83a5ec78750d4e16a5eec9352a1c22047b63cf0762a4de7ea95b9bc1"
+        }
+      }
+    },
+    "extraRbac": [
+      {
+        "path": "server/rbac/permissions.ts",
+        "mtimeUtc": "2026-11-23T13:33:22.980Z",
+        "headBlob": "0f9824f839aecae1b18e7b86268b96629a506c3c",
+        "headSha": "ab0eabf98ab7ae84d346aa98052edfca59d559dd3212d4c68b831338ee20c1d7",
+        "indexBlob": "0f9824f839aecae1b18e7b86268b96629a506c3c",
+        "indexSha": "ab0eabf98ab7ae84d346aa98052edfca59d559dd3212d4c68b831338ee20c1d7",
+        "wtSha": "f1257d15f8bfa38feed2a0621b2562aa669c4e043bdac33886e6cdd2c6e2225c",
+        "baselineShaMatch": true,
+        "stagedHunks": [],
+        "unstagedHunks": [
+          "@@ -615,6 +615,7 @@ export function mapLegacyRoleToCanonical(role: string): RbacRole {"
+        ],
+        "headToWtHunks": [
+          "@@ -615,6 +615,7 @@ export function mapLegacyRoleToCanonical(role: string): RbacRole {"
+        ],
+        "filesSaved": {
+          "unstagedPatch": {
+            "file": "rbac_permissions_server_unstaged.patch",
+            "bytes": 452,
+            "sha256": "b9cc572697da094e8a2ed01fad8755362ac2da146e5d50f75bd507831674be1e"
+          }
+        }
+      },
+      {
+        "path": "src/utils/rbacPermissions.ts",
+        "mtimeUtc": "2026-11-30T05:16:03.583Z",
+        "headBlob": "06d70b7f194b5aa6c158b2a0ab431e3712391ef3",
+        "headSha": "cbee2de3e05f7e0429b3a83708ea8b53d60436361fa6dd6f20ed893be9261682",
+        "indexBlob": "06d70b7f194b5aa6c158b2a0ab431e3712391ef3",
+        "indexSha": "cbee2de3e05f7e0429b3a83708ea8b53d60436361fa6dd6f20ed893be9261682",
+        "wtSha": "e0f728022b9509507c04e6579e736de3bb492da54c6bcfe7421e98fc14a27810",
+        "baselineShaMatch": true,
+        "stagedHunks": [],
+        "unstagedHunks": [
+          "@@ -411,7 +411,24 @@ export const ROLE_DEFINITIONS: Record<UserRole, RoleDefinition> = {"
+        ],
+        "headToWtHunks": [
+          "@@ -411,7 +411,24 @@ export const ROLE_DEFINITIONS: Record<UserRole, RoleDefinition> = {"
+        ],
+        "filesSaved": {
+          "unstagedPatch": {
+            "file": "rbac_permissions_client_unstaged.patch",
+            "bytes": 1180,
+            "sha256": "cff35b5fb9c500145f2b92e35cb51e1c19c52eddba8f7596051bebf63956a216"
+          }
+        }
+      }
+    ]
+  },
+  "a4": {
+    "authRoutes": {
+      "path": "server/authRoutes.ts",
+      "mtimeUtc": "2026-11-17T09:44:11.099Z",
+      "headBlob": "5cc94da98842df669981e349bfc90a8b2b1b7dc3",
+      "headSha": "7c4bc3687216d5c97ff389aafdff6b78a04239492aa80eca71cb16ea9ad3e2ae",
+      "indexBlob": "5cc94da98842df669981e349bfc90a8b2b1b7dc3",
+      "indexSha": "7c4bc3687216d5c97ff389aafdff6b78a04239492aa80eca71cb16ea9ad3e2ae",
+      "wtSha": "362c0db8b08d81b01bf68e663de4b4d8e26beae678317f1038b4b01d63e965ad",
+      "baselineShaMatch": true,
+      "stagedHunks": [],
+      "unstagedHunks": [
+        "@@ -22,7 +22,10 @@ import {",
+        "@@ -52,7 +55,15 @@ authRouter.post('/login', (req: Request, res: Response) => {",
+        "@@ -65,6 +76,7 @@ authRouter.post('/login', (req: Request, res: Response) => {",
+        "@@ -73,19 +85,25 @@ authRouter.post('/login', (req: Request, res: Response) => {",
+        "@@ -136,4 +154,54 @@ authRouter.get('/bootstrap-status', (_req: Request, res: Response) => {"
+      ],
+      "headToWtHunks": [
+        "@@ -22,7 +22,10 @@ import {",
+        "@@ -52,7 +55,15 @@ authRouter.post('/login', (req: Request, res: Response) => {",
+        "@@ -65,6 +76,7 @@ authRouter.post('/login', (req: Request, res: Response) => {",
+        "@@ -73,19 +85,25 @@ authRouter.post('/login', (req: Request, res: Response) => {",
+        "@@ -136,4 +154,54 @@ authRouter.get('/bootstrap-status', (_req: Request, res: Response) => {"
+      ],
+      "filesSaved": {
+        "unstagedPatch": {
+          "file": "authRoutes_unstaged.patch",
+          "bytes": 4042,
+          "sha256": "2acf2d2552ea817e3f756d7d2b294e0dcc8fa753e9deb3afdf807dc3a11c30d9"
+        }
+      }
+    },
+    "authMiddleware": {
+      "path": "server/middleware/authMiddleware.ts",
+      "mtimeUtc": "2026-11-24T05:09:52.737Z",
+      "headBlob": "fe6ce6568508b5f3989ef77c9ffc05ccc0beafac",
+      "headSha": "12baeb57cb9dc8eb6d1453079c5f7d23567b992a4bedcd724cde871cb3db0926",
+      "indexBlob": "fe6ce6568508b5f3989ef77c9ffc05ccc0beafac",
+      "indexSha": "12baeb57cb9dc8eb6d1453079c5f7d23567b992a4bedcd724cde871cb3db0926",
+      "wtSha": "e5ff8af039f5277f7f40c90b0d70b9dceb649cb04d68943be8c3a7a2b6bf81a1",
+      "baselineShaMatch": true,
+      "stagedHunks": [],
+      "unstagedHunks": [
+        "@@ -246,6 +246,8 @@ export function getQuestionnairePermissionsForRole(role: string): string[] {",
+        "@@ -273,17 +275,31 @@ export function getQuestionnairePermissionsForRole(role: string): string[] {",
+        "@@ -291,6 +307,8 @@ export function getDefaultPermissionsForRole(role: string): string[] {",
+        "@@ -352,6 +370,7 @@ function getBasePermissionsForRole(role: string): string[] {",
+        "@@ -361,10 +380,17 @@ function getBasePermissionsForRole(role: string): string[] {",
+        "@@ -374,6 +400,9 @@ function getBasePermissionsForRole(role: string): string[] {"
+      ],
+      "headToWtHunks": [
+        "@@ -246,6 +246,8 @@ export function getQuestionnairePermissionsForRole(role: string): string[] {",
+        "@@ -273,17 +275,31 @@ export function getQuestionnairePermissionsForRole(role: string): string[] {",
+        "@@ -291,6 +307,8 @@ export function getDefaultPermissionsForRole(role: string): string[] {",
+        "@@ -352,6 +370,7 @@ function getBasePermissionsForRole(role: string): string[] {",
+        "@@ -361,10 +380,17 @@ function getBasePermissionsForRole(role: string): string[] {",
+        "@@ -374,6 +400,9 @@ function getBasePermissionsForRole(role: string): string[] {"
+      ],
+      "filesSaved": {
+        "unstagedPatch": {
+          "file": "authMiddleware_unstaged.patch",
+          "bytes": 3385,
+          "sha256": "eeb46d059f355dbdb1dc2bb87a997ba00a7fa8ac184707a2de94cf02182a7d9d"
+        }
+      }
+    },
+    "rbacMiddleware": {
+      "path": "server/middleware/rbacMiddleware.ts",
+      "mtimeUtc": "2026-11-24T10:06:06.699Z",
+      "headBlob": "3f57d6811cd56271d8e1222e60d1fda510328f6c",
+      "headSha": "9fb6a807ddbc817cda868a78c0408b75da26bed7d1c23cf2a51a585cbdc8f427",
+      "indexBlob": "3f57d6811cd56271d8e1222e60d1fda510328f6c",
+      "indexSha": "9fb6a807ddbc817cda868a78c0408b75da26bed7d1c23cf2a51a585cbdc8f427",
+      "wtSha": "4236b0fafc4533cdf8263eb04f0692cb4454106ab20d371c2f1a3c860ea7576b",
+      "baselineShaMatch": true,
+      "stagedHunks": [],
+      "unstagedHunks": [
+        "@@ -38,6 +38,31 @@ export function requireRole(allowedRoles: string[]) {",
+        "@@ -54,14 +79,18 @@ export function requirePermission(permission: string) {"
+      ],
+      "headToWtHunks": [
+        "@@ -38,6 +38,31 @@ export function requireRole(allowedRoles: string[]) {",
+        "@@ -54,14 +79,18 @@ export function requirePermission(permission: string) {"
+      ],
+      "filesSaved": {
+        "unstagedPatch": {
+          "file": "rbacMiddleware_unstaged.patch",
+          "bytes": 3525,
+          "sha256": "4cb18b15824314fdc3ca21c14ed910451e0a2fafff62a56753bf8ba6fa57c700"
+        }
+      }
+    },
+    "tenantGuard": {
+      "path": "server/lib/tenantGuard.ts",
+      "mtimeUtc": "2026-11-16T05:29:34.682Z",
+      "headBlob": "e466fdbe3acb2bd269a4d7c96b49cbed7eaf496b",
+      "headSha": "37ad1c5bb3ef3fdbd9eed735fc32ea545b115b5483e219945201e035259a48c5",
+      "indexBlob": "3bda716e2b296af494f61dffc5d928abe0df57eb",
+      "indexSha": "bf9215c30c6c7f1e4e5bea037d389900db9d803eee78d40421c84ac4f82eb565",
+      "wtSha": "bf9215c30c6c7f1e4e5bea037d389900db9d803eee78d40421c84ac4f82eb565",
+      "baselineShaMatch": true,
+      "stagedHunks": [
+        "@@ -16,9 +16,11 @@",
+        "@@ -95,6 +97,74 @@ export function tenantScopedQuery("
+      ],
+      "unstagedHunks": [],
+      "headToWtHunks": [
+        "@@ -16,9 +16,11 @@",
+        "@@ -95,6 +97,74 @@ export function tenantScopedQuery("
+      ],
+      "filesSaved": {
+        "stagedPatch": {
+          "file": "tenantGuard_staged.patch",
+          "bytes": 3637,
+          "sha256": "234d206596f1f869bee7b3bde3885a0eb58aa24b0c8a1988a1c0b5db77482c27"
+        }
+      }
+    }
+  }
+}

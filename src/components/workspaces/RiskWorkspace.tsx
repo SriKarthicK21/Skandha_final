@@ -53,7 +53,16 @@ interface RiskWorkspaceProps {
 
 export const RiskWorkspace: React.FC<RiskWorkspaceProps> = ({ initialTab }) => {
   const { currentTenant, risks: canonicalGrcRisks } = useGRC();
-  const [activeTab, setActiveTab] = useState<string>(initialTab || 'command_center');
+  const resolveRiskTab = (tab?: string): string => {
+    if (!tab || tab === 'risk') return 'command_center';
+    if (tab === 'risk_map') return 'heatmap';
+    if (tab === 'risk_register' || tab === 'risk_assessment') return 'register';
+    if (tab === 'risk_treatment' || tab === 'risk_treatment_simulator' || tab === 'risk_simulator') return 'treatment';
+    if (tab === 'risk_waivers' || tab === 'security_exceptions') return 'exceptions';
+    if (tab === 'board_risk_appetite' || tab === 'risk_appetite_dashboard' || tab === 'brc_ras_dashboard') return 'appetite';
+    return tab;
+  };
+  const [activeTab, setActiveTab] = useState<string>(() => resolveRiskTab(initialTab));
 
   // Enterprise Risk State
   const [risksList, setRisksList] = useState<EnterpriseRiskRecord[]>([...MASTER_ENTERPRISE_RISKS]);
@@ -64,32 +73,7 @@ export const RiskWorkspace: React.FC<RiskWorkspaceProps> = ({ initialTab }) => {
   // Synchronize Tab on prop change
   useEffect(() => {
     if (initialTab) {
-      if (
-        [
-          'command_center',
-          'decision_queue',
-          'register',
-          'quantitative',
-          'appetite',
-          'treatment_ledger',
-          'connectors',
-          'heatmap',
-          'treatment',
-          'exceptions',
-          'telemetry',
-          'copilot'
-        ].includes(initialTab)
-      ) {
-        setActiveTab(initialTab);
-      } else if (initialTab === 'risk_map') {
-        setActiveTab('heatmap');
-      } else if (initialTab === 'risk_assessment') {
-        setActiveTab('register');
-      } else if (initialTab === 'board_risk_appetite') {
-        setActiveTab('appetite');
-      } else {
-        setActiveTab(initialTab);
-      }
+      setActiveTab(resolveRiskTab(initialTab));
     }
   }, [initialTab]);
 
@@ -463,7 +447,7 @@ export const RiskWorkspace: React.FC<RiskWorkspaceProps> = ({ initialTab }) => {
   const stats: WorkspaceStat[] = [
     { label: 'Active Enterprise Risks', value: risksList.length },
     { label: 'Pending Executive Decisions', value: decisionItems.length },
-    { label: 'Appetite Breaches', value: summaryKPIs.outsideAppetiteCount > 0 ? `${summaryKPIs.outsideAppetiteCount} Breached` : '0 Nominal' },
+    { label: 'Appetite Breaches', value: summaryKPIs.outsideAppetiteCount > 0 ? `${summaryKPIs.outsideAppetiteCount} Over Limit` : '0 Within Limit' },
     { label: 'Avg Control Effectiveness', value: `${summaryKPIs.averageControlEffectivenessPercent}%` }
   ];
 

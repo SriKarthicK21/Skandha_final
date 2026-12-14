@@ -131,6 +131,16 @@ export class PolicyQualityEngine {
       });
     };
 
+    // Extract open placeholders from raw markdown and content
+    const rawMarkdown = (params.content as any)?.rawMarkdown || JSON.stringify(params.content || {});
+    const openPlaceholders = Array.from(new Set(rawMarkdown.match(/\bNEEDS_CLIENT_INPUT[A-Z0-9_]*\b/g) || []));
+
+    const fullText = [
+      params.content.purpose || '',
+      params.content.scope || '',
+      ...(params.content.requirementsOrSteps?.map(s => `${s.actor} ${s.system} ${s.action}`) || [])
+    ].join(' ');
+
     // ------------------------------------------------------------------------
     // 1. COMPLETENESS (Weight: 10%, Threshold: 70)
     // ------------------------------------------------------------------------
@@ -139,6 +149,13 @@ export class PolicyQualityEngine {
       const recommendations: string[] = [];
       let score = 100;
 
+      if (openPlaceholders.length > 0) {
+        const penalty = Math.min(60, openPlaceholders.length * 15);
+        score -= penalty;
+        observations.push(`Document contains ${openPlaceholders.length} unresolved client input placeholder(s): ${openPlaceholders.slice(0, 3).join(', ')}${openPlaceholders.length > 3 ? '...' : ''}.`);
+        recommendations.push('Supply required organizational context to eliminate all unresolved NEEDS_CLIENT_INPUT placeholders.');
+        addFinding('HIGH', 'Completeness', `Document contains ${openPlaceholders.length} open placeholders.`, 'Provide specific organizational inputs.');
+      }
       if (!params.content.purpose || params.content.purpose.trim().length < 30) {
         score -= 25;
         observations.push('Purpose statement is missing or too brief (<30 characters).');
@@ -194,27 +211,44 @@ export class PolicyQualityEngine {
       const recommendations: string[] = [];
       let score = 95;
 
-      const fullText = [
-        params.content.purpose || '',
-        params.content.scope || '',
-        ...(params.content.requirementsOrSteps?.map(s => `${s.actor} ${s.system} ${s.action}`) || [])
-      ].join(' ');
+      if (fullText.trim().length === 0) {
+        score = 0;
+        observations.push('Document body text is completely empty.');
+        recommendations.push('Author comprehensive policy requirements and operational content.');
+        addFinding('CRITICAL', 'Clarity & Readability', 'Document text is empty.', 'Draft policy statements.');
+      } else {
+        // Check for passive/ambiguous language
+        const passiveTerms = ['should try to', 'may consider', 'as far as possible', 'best effort', 'it is recommended that'];
+        const foundPassive = passiveTerms.filter(t => fullText.toLowerCase().includes(t));
+        if (foundPassive.length > 0) {
+          score -= foundPassive.length * 15;
+          observations.push(`Ambiguous or non-binding phrasing detected: "${foundPassive.join('", "')}".`);
+          recommendations.push('Replace discretionary phrasing with imperative policy terms ("shall", "must", "is required to").');
+          addFinding('HIGH', 'Clarity & Readability', `Ambiguous language: "${foundPassive.join(', ')}"`, 'Replace with definitive requirements.');
+        }
 
-      // Check for passive/ambiguous language
-      const passiveTerms = ['should try to', 'may consider', 'as far as possible', 'best effort', 'it is recommended that'];
-      const foundPassive = passiveTerms.filter(t => fullText.toLowerCase().includes(t));
-      if (foundPassive.length > 0) {
-        score -= foundPassive.length * 15;
-        observations.push(`Ambiguous or non-binding phrasing detected: "${foundPassive.join('", "')}".`);
-        recommendations.push('Replace discretionary phrasing with imperative policy terms ("shall", "must", "is required to").');
-        addFinding('HIGH', 'Clarity & Readability', `Ambiguous language: "${foundPassive.join(', ')}"`, 'Replace with definitive requirements.');
-      }
+        // Check for unresolved placeholders in prose
+        if (openPlaceholders.length > 0) {
+          score -= Math.min(25, openPlaceholders.length * 8);
+          observations.push(`Unresolved placeholder tokens detected in document prose (${openPlaceholders.length} items).`);
+        }
 
-      // Check average word length or excessive sentence complexity
-      if (fullText.length > 0 && fullText.length < 100) {
-        score -= 20;
-        observations.push('Policy body text is extremely sparse.');
-        recommendations.push('Provide adequate operational detail in the policy requirements.');
+        // Check for unsupported superlatives and unverified assertions
+        const unsupportedClaims = ['military-grade', 'bank-level', '100% secure', 'unbreakable', 'zero risk', 'bulletproof'];
+        const foundClaims = unsupportedClaims.filter(c => fullText.toLowerCase().includes(c));
+        if (foundClaims.length > 0) {
+          score -= foundClaims.length * 20;
+          observations.push(`Unsupported or unverifiable claim(s) detected: "${foundClaims.join('", "')}".`);
+          recommendations.push('Remove superlatives and unprovable claims; replace with specific, measurable security standards.');
+          addFinding('HIGH', 'Clarity & Readability', `Unsupported claims: "${foundClaims.join(', ')}"`, 'Eliminate unverifiable superlatives.');
+        }
+
+        // Check average word length or excessive sentence complexity
+        if (fullText.length > 0 && fullText.length < 100) {
+          score -= 20;
+          observations.push('Policy body text is extremely sparse.');
+          recommendations.push('Provide adequate operational detail in the policy requirements.');
+        }
       }
 
       score = Math.max(0, score);
@@ -238,8 +272,11 @@ export class PolicyQualityEngine {
       const recommendations: string[] = [];
       let score = 100;
 
-      // Check for contradictory retention or roles
-      if (params.content.exceptionHandling?.maxDays && params.content.exceptionHandling.maxDays > 365) {
+      if (fullText.trim().length === 0) {
+        score = 0;
+        observations.push('No policy content available to evaluate for internal consistency.');
+        recommendations.push('Provide policy prose to establish consistent governance rules.');
+      } else if (params.content.exceptionHandling?.maxDays && params.content.exceptionHandling.maxDays > 365) {
         score -= 30;
         observations.push(`Exception maximum duration (${params.content.exceptionHandling.maxDays} days) exceeds enterprise ceiling of 365 days.`);
         recommendations.push('Cap policy exceptions to 90 or 180 days with mandatory formal re-evaluation.');
@@ -268,7 +305,12 @@ export class PolicyQualityEngine {
       let score = 90;
 
       const steps = params.content.requirementsOrSteps || [];
-      if (steps.length === 0) {
+      if (fullText.trim().length === 0 && steps.length === 0) {
+        score = 0;
+        observations.push('No actionable requirements or operational steps defined.');
+        recommendations.push('Define concrete requirements with explicit Actor, System, and Action.');
+        addFinding('CRITICAL', 'Enforceability', 'No actionable requirements defined.', 'Add step-by-step technical enforcement requirements.');
+      } else if (steps.length === 0) {
         score -= 40;
         observations.push('No actionable requirements or operational steps defined.');
         recommendations.push('Define concrete requirements with explicit Actor, System, and Action.');
@@ -279,6 +321,13 @@ export class PolicyQualityEngine {
           score -= 15;
           observations.push(`${missingSystems.length} requirement(s) omit target system/platform.`);
           recommendations.push('Identify the specific enforcement technology (e.g. AWS IAM, Okta, ServiceNow, CrowdStrike).');
+        }
+        const placeholderSystems = steps.filter(s => s.system && s.system.includes('NEEDS_CLIENT_INPUT'));
+        if (placeholderSystems.length > 0) {
+          score -= 25;
+          observations.push(`${placeholderSystems.length} requirement(s) target unresolved placeholder systems.`);
+          recommendations.push('Resolve placeholder systems to actual enterprise infrastructure platforms.');
+          addFinding('HIGH', 'Enforceability', `${placeholderSystems.length} steps target unresolved placeholder systems.`, 'Bind steps to actual infrastructure.');
         }
       }
 
@@ -509,6 +558,10 @@ export class PolicyQualityEngine {
         observations.push('No downstream implementation tasks have been derived from policy statements.');
         recommendations.push('Generate operational implementation tasks for assigned owners upon publication.');
       }
+      if (openPlaceholders.length > 0) {
+        score -= Math.min(40, openPlaceholders.length * 10);
+        observations.push(`Implementation readiness hindered by ${openPlaceholders.length} open placeholders.`);
+      }
 
       score = Math.max(0, score);
       dimensionScores.push({
@@ -567,6 +620,9 @@ export class PolicyQualityEngine {
     else if (overallScore >= 55) maturityTier = 'L2_DEFINED';
 
     // Compile Publication Blockers
+    if (openPlaceholders.length > 0) {
+      blockers.push(`Document contains ${openPlaceholders.length} unresolved client input placeholder(s): ${openPlaceholders.slice(0, 3).join(', ')}. All placeholders must be resolved prior to publication.`);
+    }
     const failedDimensions = dimensionScores.filter(d => !d.passed);
     if (failedDimensions.length > 0) {
       blockers.push(`Failed quality dimensions: ${failedDimensions.map(d => d.name).join(', ')}`);
@@ -584,7 +640,7 @@ export class PolicyQualityEngine {
       documentVersion: params.currentVersion,
       overallScore,
       maturityTier,
-      isPublicationReady: blockers.length === 0,
+      isPublicationReady: blockers.length === 0 && openPlaceholders.length === 0,
       blockers,
       dimensionScores,
       actionableFindings,

@@ -1,0 +1,6 @@
+// Presence-only secret scan of source (server, src, scripts, electron, tests, server.ts). Prints file:line:type only.
+const fs = require('fs'), path = require('path');
+const root = process.argv[2]; const out = [];
+const pats = { privateKeyPem: /-----BEGIN [A-Z ]*PRIVATE KEY-----/, awsAccessKey: /AKIA[0-9A-Z]{16}/, stripeLive: /sk_live_[0-9A-Za-z]{16,}/, slackToken: /xox[baprs]-[0-9A-Za-z-]{10,}/, githubToken: /gh[pousr]_[0-9A-Za-z]{30,}/, hardcodedSecretAssign: /(secret|password|passwd|api[_-]?key|token)[A-Za-z_]*\s*[:=]\s*['"][A-Za-z0-9+/=_.-]{16,}['"]/i, envFallbackLiteral: /process\.env\.[A-Z0-9_]*(SECRET|KEY|TOKEN|PASSWORD)[A-Z0-9_]*\s*\|\|\s*['"][^'"]{8,}['"]/ };
+(function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { if (['node_modules', 'dist', '.git', 'data', 'docs'].includes(e.name)) continue; const p = path.join(d, e.name); if (e.isDirectory()) walk(p); else if (/\.(ts|tsx|js|mjs|cjs|json)$/.test(e.name) && !/package-lock/.test(e.name)) { const lines = fs.readFileSync(p, 'utf8').split('\n'); lines.forEach((l, i) => { for (const [k, re] of Object.entries(pats)) if (re.test(l)) out.push(`${path.relative(root, p).split(path.sep).join('/')}:${i + 1}:${k}`); }); } } })(root);
+console.log(out.join('\n')); console.error('findings=' + out.length);

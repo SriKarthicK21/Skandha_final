@@ -1,0 +1,24 @@
+SKANDA-LANDING-SSG-003 — S2 Official Source Retrieval Log
+Recorded UTC: 2026-12-02T07:53:20.872Z
+Recorded IST: 2026-12-02T13:23:20.872+05:30
+Target URL: https://www.iso.org/standard/93532.html
+
+1. Live Agent HTTP Attempt (inside execution sandbox):
+   Command: node -e fetch("https://www.iso.org/standard/93532.html")
+   Result: FAILED — TypeError: fetch failed (cause: getaddrinfo ENOTFOUND www.iso.org)
+   Interpretation: Execution sandbox blocks outbound DNS/network access; direct HTML + screenshot capture cannot be completed from sandbox.
+
+2. Historical Direct Automated Retrieval (carried forward from SKANDA-LANDING-SSG-002):
+   Timestamp: Tue, 01 Dec 2026 12:39:38 GMT (2026-12-01T18:09:38+05:30 IST)
+   HTTP Status: HTTP/1.1 403 Forbidden | Cf-Mitigated: challenge | Server: cloudflare
+   Copied Evidence HTML: docs/landing/ssg-003/evidence/s2_iso_93532_page_ssg002.html (5426 bytes, SHA-256: 108c6b560b0e23419f75f5a7e979274e82ac777ef7dae84640df1f9cb0f30f9f)
+   Copied Evidence Headers: docs/landing/ssg-003/evidence/s2_iso_93532_headers_ssg002.txt (2157 bytes, SHA-256: 89ef2e23b9109c17137c6431e88984081e5b2bd005a131bc56549b49799dbe3a)
+   Rule Applied: Anti-bot / Cloudflare Turnstile challenge NEVER bypassed.
+
+3. Search Engine / Secondary Listings Observed via search_web (Secondary Only — cannot replace Section 5.1-5.2 captures):
+   - Search index of iso.org (site:iso.org): Reference ISO/IEC 26585:2026; Title "Information technology — Cybersecurity — Secure software development framework"; Item 93532; Technical Committee ISO/IEC JTC 1.
+   - Secondary catalogue listings (iec.ch, vde-verlag.de, genorma.com): Edition 1.0, Publication Date November 5, 2026 (2026-11), Stage Code 60.60.
+
+4. Human Capture Supplied in Prompt (AR-01): NONE
+
+Overall S2 Status: NOT_VERIFIABLE (awaiting human-captured HTML/screenshot of https://www.iso.org/standard/93532.html under AR-01)

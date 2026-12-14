@@ -1,0 +1,2005 @@
+{
+  "assuranceDocs": {
+    "exists": true,
+    "fileCount": 317,
+    "files": [
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/AI_ASSURANCE_BASELINE_REPORT.md",
+        "sha256": "4099f9a70641072284843ef27dea637955522db7b2c0622aa50229ea815f0aa7",
+        "bytes": 14051
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/AI_ASSURANCE_EVIDENCE_INDEX.md",
+        "sha256": "314214d1f79367b08355e361550abbbf4347681f9bdf759d46ece6d7d16b9a97",
+        "bytes": 9427
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/AI_ASSURANCE_FINAL_EXECUTIVE_REPORT.md",
+        "sha256": "b4c94b2b1425dd36872ec577f4910ac05c656ec1bd3579c52dadb534cc0b4ef2",
+        "bytes": 6872
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/AI_GUARDIAN_BROWSER_EXTENSION_ASSESSMENT.md",
+        "sha256": "709ead6907e0d83edb8dfa632772ad8d276162b7641d70b73ae603686b853d3a",
+        "bytes": 6344
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/AI_GUARDIAN_DLP_ACCURACY_REPORT.md",
+        "sha256": "ab418adc3b9d37e101f5df22c3ae95fe20c0c679dc8e7bf0bf00dbb18454f86a",
+        "bytes": 5714
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/AI_GUARDIAN_FUNCTIONAL_TEST_REPORT.md",
+        "sha256": "f9b8acdbc91d19538f095f51a11ef34d703c91d15a0d7fcc4afac96e72b8744a",
+        "bytes": 8214
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/AI_GUARDIAN_ISO42001_INTEGRATION_TEST_REPORT.md",
+        "sha256": "b1131d9432d16a1d38a260c044653e8d76a0a9f2b434828a4ec50eb145d96317",
+        "bytes": 5940
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/AI_GUARDIAN_SECURITY_ASSESSMENT.md",
+        "sha256": "cd7da73216e7faf310dab3568cde6e242331c51e1863f41f2a784d1a75fb4d18",
+        "bytes": 16491
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/AI_MODULE_API_AUTOMATION_TEST_REPORT.md",
+        "sha256": "8d8e2cb97396c769e9171f8f4208ec58c2bbc46a39d6cb04228757105f63babd",
+        "bytes": 6640
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/AI_MODULE_DATABASE_AND_DATA_INTEGRITY_REPORT.md",
+        "sha256": "223ad40fcf9d8ea20628874add35f0e79b4fb05fa7dc24453017a1ccb43e854b",
+        "bytes": 6181
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/checkpoints/CHK-P0.md",
+        "sha256": "13d64f01f7374aedb41b99302d0f0e3d8228b3a29ba71ce8d32ee970cb67d574",
+        "bytes": 2417
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/checkpoints/CHK-P1.md",
+        "sha256": "5ff9941e96d760ff1b507de276b15fdda60b7e6a916c13c40c86713489aa144e",
+        "bytes": 2508
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/checkpoints/CHK-P10.md",
+        "sha256": "c64d4648f60c569f603516721ee6de8edffc62922f5d801f1332dfc562b7c862",
+        "bytes": 1359
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/checkpoints/CHK-P11.md",
+        "sha256": "23931b2de8dd1b51b0d9676912bef0019ee15b3f0b9cb0d5d30d7925bb882eea",
+        "bytes": 965
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/checkpoints/CHK-P12.md",
+        "sha256": "bfbaa46e666d4d0667796a10af49b5008376d684b3d216e527ef7f107e217641",
+        "bytes": 1184
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/checkpoints/CHK-P2.md",
+        "sha256": "224e85d57d2850cda337b32e7c4b38c45ee3afdfc79db70c04f2a481d975aa72",
+        "bytes": 2837
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/checkpoints/CHK-P3.md",
+        "sha256": "e433aecc9a52b984abdf8e929880ee25abc6eda6e2a315bdbb792d76d7426e94",
+        "bytes": 2665
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/checkpoints/CHK-P4.md",
+        "sha256": "fdc51ec996e000f3adaa73ce91ad64f5499af946a1e69a30b7be48a4557d164a",
+        "bytes": 961
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/checkpoints/CHK-P5.md",
+        "sha256": "d89fd6e2bd495a15c7fd9e0a10459d1dd5da22308edb6b100b8aa380ac4feb82",
+        "bytes": 1259
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/checkpoints/CHK-P6.md",
+        "sha256": "acd3ca3fdc522407df1b24b2843a284c52e2cb4a059da455b5bf9d32fc300e62",
+        "bytes": 1302
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/checkpoints/CHK-P7.md",
+        "sha256": "e44300986eec76dae60776f1b51fe63237d65df602819258d161d1b20936928e",
+        "bytes": 1287
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/checkpoints/CHK-P8.md",
+        "sha256": "aeaf85274725a7c97b9b96f92afabd3812935774ee454a63731a044629d9e0eb",
+        "bytes": 1077
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/checkpoints/CHK-P9.md",
+        "sha256": "cc0efe605ff6167e7dc9c4be7d67ef4520740cb78144b739f6a2f10541153fe6",
+        "bytes": 829
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/DEFECT_AND_RISK_REGISTER.csv",
+        "sha256": "652117fdcc1827fc7adf6134cb5baad6b1fc61140822c6cab5db59fbf9ec54c6",
+        "bytes": 6783
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/DEFECT_AND_RISK_REGISTER.md",
+        "sha256": "3a261d91611f243494415243203e3ed12e096c91cb06a135cc65efac41946665",
+        "bytes": 5694
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/ESCALATIONS.md",
+        "sha256": "cac6ff3007ae7b5ee1c1a0ec18ad7d4adac14a9ded4c3ebf263e4a52c1147d1a",
+        "bytes": 10308
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/ISO42001_FUNCTIONAL_TEST_REPORT.md",
+        "sha256": "885f191fe22c16a29878f27f58188eb084c66b76a431022204b47ef6b4f456f0",
+        "bytes": 6653
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/ISO42001_REQUIREMENTS_TRACEABILITY_MATRIX.csv",
+        "sha256": "b9c6efae9d99cec1b5ee3eec1b487044575e07dc61f3691e445ee42c536dda5b",
+        "bytes": 17835
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/ISO42001_REQUIREMENTS_TRACEABILITY_MATRIX.md",
+        "sha256": "2145de1bc030bc00ce9a0050cd3857859da0241528bcb6277ced8d1e07c1d624",
+        "bytes": 12381
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/PERFORMANCE_AND_RESILIENCE_TEST_REPORT.md",
+        "sha256": "08803c6d357411011d230e84a0cf392c0ae684a032ebcf20178d156e51248766",
+        "bytes": 4285
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/PREREQUISITES.md",
+        "sha256": "a9ddf0ab0891fe5deeb7444a30e91d5ce0068f2dc12c0d9d6348ef39540ba45a",
+        "bytes": 4071
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/PRODUCTION_READINESS_REPORT.md",
+        "sha256": "0fde5ba36f89cd28fbf88dc11f127ff3841a04e1ebd611533a608a8c3e732afa",
+        "bytes": 6091
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/REMEDIATION_ROADMAP.md",
+        "sha256": "6b8f9639aaed5fb3b4babbb5d26dab858839203807a6b4032fc98c5537db9803",
+        "bytes": 5864
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/RESPONSIBLE_AI_ASSESSMENT_REPORT.md",
+        "sha256": "5b6d6807190d727d5726ad213c1d1a909e7eee291698123fb39109b3883a28b1",
+        "bytes": 4780
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/__vite-browser-external-BIHI7g3E.js",
+        "sha256": "82507b0bb9ac4affaeb17c40968d830cbd6d14a2ffa04d8994faf1a78e58e1b5",
+        "bytes": 33
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/AICopilotWidget-D3_IRkr9.js",
+        "sha256": "53d43175e215e4449e615bf815b1c6f6026286e7afb550d54c9057ad6e540847",
+        "bytes": 49870
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/AIPolicyGeneratorModule-B21agOaF.js",
+        "sha256": "aff3861fb84fec110a393fc690efc5b5afd32f17a3061e560dacbe3eaf8f7635",
+        "bytes": 16658
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/AreaChart-BO5pAZ_b.js",
+        "sha256": "bbbfb621ed56e62e90d4389808affc212b48005bc8ec5dbec4bce93cc9b59599",
+        "bytes": 340622
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/AudioTranscriptionInput-BzuMWKPt.js",
+        "sha256": "3c8c8a9b9c486dce2ec5d8de3576007f1fcbd31edfd9ebedbb6dd412036526f0",
+        "bytes": 8044
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/AuditAssuranceWorkspace-CKkhIY-j.js",
+        "sha256": "c06966700872a2ea1074e5abcff949b8ef6299ab0eed62d8d05c35e50d02cf9d",
+        "bytes": 721620
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/Auditor3LoDPortal-fceKqBei.js",
+        "sha256": "d27d0403b7350d6a4f093c305dc1a61d89c9fbd7248b848c57957c2a920b98f5",
+        "bytes": 46722
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/axis-B2zIgpHu.js",
+        "sha256": "bf4a442a8956e5aa4792fa313340e3378edad3af318488b6e954a33c28e1dc40",
+        "bytes": 42461
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/BoardRiskAppetiteDashboard-B1N8Jn4u.js",
+        "sha256": "f2bf51cd5e6d1d01e18c27beb6629ae931fd9e080742970b22789f10c9f31d38",
+        "bytes": 10717
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/Button-DEycWRqZ.js",
+        "sha256": "283493fea692ad39341c81a68d15a2fad59023c2ce3baea49bcc6f8c8cd5ebfa",
+        "bytes": 11440
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/CommandCenterDashboard-D5owLZJG.js",
+        "sha256": "353d09c0316e4413fd36ee97fbe52ff518d70f5e5ce69192087d0a64c14e696f",
+        "bytes": 1356945
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/CommandPalette-1wCfFw6k.js",
+        "sha256": "1778feee1d29dded3ed7dd3a45f0997a43ad5291679ae54ade7031ed47018d1a",
+        "bytes": 36264
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ComplianceHeatmap-CQ0Wd80M.js",
+        "sha256": "9e40ae42ac186bca765b705c5f6d3d66d982e6f5f414ab84e2d4e9575ac33856",
+        "bytes": 348038
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ComplianceWorkspace-Qz7JVh1N.js",
+        "sha256": "caf0b5eec292ef12f632de490f63e0d1e16da4472dda03df51d07c8e682e5155",
+        "bytes": 3260260
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ComposedChart-BE4ADujw.js",
+        "sha256": "cf61a5bb322ecda92338eec0a61e9a60c73cc104f408c6794ad488218cd38f51",
+        "bytes": 310
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/confetti.module-oQXWb4Lk.js",
+        "sha256": "09e94dd52b6ba2224e8d3f03491389cfaeda0ed4ebc0a26f5278ab5ebec47b55",
+        "bytes": 10670
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ConsultantJourneyNavigator-C1pppypT.js",
+        "sha256": "a8f78b104eaeef595eb94e14c4bfbc80cbffb215ee17d474037ae7a1569044f8",
+        "bytes": 14069
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ContinuousEvidenceWorkspace-Cha_Dkjz.js",
+        "sha256": "da48841b95db5f5ff80772d2bcaf8f73f86c938021eb3ae3c35fb3a345a91ef5",
+        "bytes": 8163
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ControlDriftWorkspace-C8oe4vQT.js",
+        "sha256": "5dc247c3c9901d97fee86ec02ad2c6ad049acc943671a4631debc0b6725f6490",
+        "bytes": 6741
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ControlsEvidenceWorkspace-C5YfbrpA.js",
+        "sha256": "aa383b50698d1d57bbefbb97bffa482f3de7500ae09905086521e0c6f7ca0183",
+        "bytes": 371600
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/CrossRegulatoryHarmonizationEngine-C7kle1c7.js",
+        "sha256": "128ee4dd51ea7150cc7486919093e5fb965f249679a3f1d93c2077db518e6093",
+        "bytes": 16967
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/crypto-BXJNii3n.js",
+        "sha256": "1cea73b5fa22899c539b8fed2e602ff6e24d62accc4f8802b20f938d2040787a",
+        "bytes": 8393
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/CustomerTrustCenterModal-Cjmot-DK.js",
+        "sha256": "821f5882ac634943806b7e9cd4460f65d007820fc1b4d66eb9b9a7760a473660",
+        "bytes": 15224
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/CustomerTrustCenterWorkspace-BEuqWJQZ.js",
+        "sha256": "2fef8f2c03a5ecefae00a2ce61685b02b05d161776a4f90209a27366ee95ea94",
+        "bytes": 64392
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/CyberCrisisWarRoomEngine-Bdq3PODq.js",
+        "sha256": "1cb8483610e81a628fe85563bf6637e40dda4e08af76eb867d78d34243fe6ac4",
+        "bytes": 12078
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/DataCollectionRequired-BKRc9r_m.js",
+        "sha256": "a98a5c7207e77c419f6460c31b74fc12409f6ba76a8ad4716f347cedf570153d",
+        "bytes": 4551
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/DepartmentAuditChecklistHub-D5oNwDfr.js",
+        "sha256": "9b9ceabc940528990b21a8a44ba5e4d4e71f2471caf859e15a25e5fb3b6b8eaa",
+        "bytes": 120408
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/DepartmentPolicyAnalyzer-CM5Hq0WT.js",
+        "sha256": "61aaf84d503f9398337b42b3f95153cf11a6e9b6ac4f23c3fac2195abec88a44",
+        "bytes": 59496
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/DPDPActComplianceModule-XADloh5h.js",
+        "sha256": "44a24abe38f39244e41cfc083f7850c06f2527e161245cebe750eefe6d86df79",
+        "bytes": 419136
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/DpdpPrivacyEngineService-fRbFzaRr.js",
+        "sha256": "f1ff248335714270d3d693eb9bf830c98f3a9d0ef245216241c1be5731600863",
+        "bytes": 82977
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/EnterpriseOnboardingWizard-BW3jti0Q.js",
+        "sha256": "e0918eb5cee55df9e1c7662a4f1f46e55a305e2992556d3305b83db1c3c1bee7",
+        "bytes": 96703
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/EnterpriseSaaSHub-QQaSO8zu.js",
+        "sha256": "bb7de068ed9ab5e730358a52a034c3ccbfca717273d7dd00b4d63ec308040a96",
+        "bytes": 37046
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/evidenceChecklistMasterData-SYQChAAi.js",
+        "sha256": "ad8c1a3d6e1d8e503ed66b582e88f47aa2543f409662ec87d7c9f9300ceeb845",
+        "bytes": 82280
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ExecutivePresentationModal-DecdSARK.js",
+        "sha256": "f8dd08c29d0fff71b02854f6fa8645294d355720654d6061858d8607fa23ecc5",
+        "bytes": 313347
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/FEATGenAIRiskSentinel-roX-rCSH.js",
+        "sha256": "3b96a9cfaf31040219a51bb50a90a0e8e27a38c62cf20269cc9fbf34acdb93a6",
+        "bytes": 29659
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/GeminiMultiTurnChatbot-Bozw9KMK.js",
+        "sha256": "b4061939ca756650aa2b618d753f9216e6339f68f6d2e35d3bbaefb043b768e7",
+        "bytes": 21295
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/GlobalAccreditationRegistryModule-aoXEOm9X.js",
+        "sha256": "db2c71c19ade5b808ab5a867ba27a9ced2ae11043bf786234445e67aadf582a1",
+        "bytes": 81486
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/governanceFoundationService-CgeGHFgv.js",
+        "sha256": "3d32d2f1423a2347f62233dfafe05f612b99c4d6f416081feeed63ddbf513547",
+        "bytes": 3302
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/GovernanceWorkspace-C6-r8JfE.js",
+        "sha256": "61ec5f959d4c7824b775ade10a7d4a67431965a0a9e3ee909e33773591ec7552",
+        "bytes": 799756
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/GuidedImplementationEngine-CwiyftSK.js",
+        "sha256": "073d772870580766598c3874a97a384efebdaba507c762581eb3c0eaede81a6e",
+        "bytes": 38816
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/html2canvas.esm-QH1iLAAe.js",
+        "sha256": "061c08e50c0dc57b8d5e6531f0b8237a52a68b233260d49ab2f2c2906ad112c4",
+        "bytes": 202379
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ibm-plex-mono-cyrillic-400-normal-BSMlKf0J.woff2",
+        "sha256": "7635422bd10ddbbcb0e0caa1154b928298f5c8319b8c00b30978d4395f4783ce",
+        "bytes": 8356
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ibm-plex-mono-cyrillic-400-normal-CEL4l2ZJ.woff",
+        "sha256": "42da81a28bbcddda6768a25a4b3105ee291e69d5fa6c74747bc51bbc6718c538",
+        "bytes": 7204
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ibm-plex-mono-cyrillic-500-normal-Ael50iVv.woff",
+        "sha256": "55a3af5e5ba0f565b4e66149cfe077ba88ac42cc3f68650a901d58eadbf9cd9b",
+        "bytes": 7208
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ibm-plex-mono-cyrillic-500-normal-Bq9vWWag.woff2",
+        "sha256": "1d89462e86cb8e87e7e9d6f6635605bd7c3081baca6caaecee84916bf7b60edc",
+        "bytes": 8460
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ibm-plex-mono-cyrillic-600-normal-CTOM6hUh.woff2",
+        "sha256": "2b05a8695c7f9f4abd7178b279646a3b005a8ce57546bef6fd145f25d131e0aa",
+        "bytes": 9352
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ibm-plex-mono-cyrillic-600-normal-fLZuRloM.woff",
+        "sha256": "877b7b3177c22f6911f36888fb09f003d63c665e2185d3dbadea83130ecbb316",
+        "bytes": 7268
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ibm-plex-mono-cyrillic-ext-400-normal-DMdlQ8Kv.woff",
+        "sha256": "0e4a2393e8ed3185ae300e4a202b6d9149d47d8a0e5bb8f1d1db33e76b86ecd1",
+        "bytes": 5820
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ibm-plex-mono-cyrillic-ext-400-normal-xuaO2J-f.woff2",
+        "sha256": "f8c22ec1804bd6966b70f43ac7c327025645b4c09597117fca2a5a6c750106fe",
+        "bytes": 6912
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ibm-plex-mono-cyrillic-ext-500-normal-BIfNGwUT.woff",
+        "sha256": "eadb2c427859b185761380143d1f42187fd7cbd94704b543e4c76c6368fbab52",
+        "bytes": 5772
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ibm-plex-mono-cyrillic-ext-500-normal-BqneJy0T.woff2",
+        "sha256": "3febe5c7f22e4b07b4552738673c3dbe8bced2dc5f48b866edf7ccd9552d109a",
+        "bytes": 6972
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ibm-plex-mono-cyrillic-ext-600-normal-9HEixskS.woff",
+        "sha256": "d17413b646f918a8b52316b1bc909068b90687a638fbf7fecc5653b870c7714a",
+        "bytes": 5792
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ibm-plex-mono-cyrillic-ext-600-normal-V-xxqcpd.woff2",
+        "sha256": "83109cdd4f8665b475dfc11d61bd44da328bf7e6eab3d3953d39c49b1b9f6015",
+        "bytes": 7692
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ibm-plex-mono-latin-400-normal-CvHOgSBP.woff",
+        "sha256": "328d50b6ece9ca25c46eea3e885ba497f6237f2fb84ef7b92f88e14a1a25e381",
+        "bytes": 13144
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ibm-plex-mono-latin-400-normal-DMJ8VG8y.woff2",
+        "sha256": "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7",
+        "bytes": 14708
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ibm-plex-mono-latin-500-normal-CB9ihrfo.woff",
+        "sha256": "09f018c58556e5801ecc49d5b5275dcff4c73311c2af6b88e31c51d76d076a9d",
+        "bytes": 13156
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ibm-plex-mono-latin-500-normal-DSY6xOcd.woff2",
+        "sha256": "01d285447409c8a588692162439a038b8cbd7871309ee20267b0d2d91c6e8e22",
+        "bytes": 14888
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ibm-plex-mono-latin-600-normal-BgSNZQsw.woff2",
+        "sha256": "0d1f0b8d0722224e32e9f28261bdc86c79115be73444ae5eceb73976a1bcdf83",
+        "bytes": 15620
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ibm-plex-mono-latin-600-normal-DWFSQ4vo.woff",
+        "sha256": "cb96282f22c6f19112856fd6e0b34e2baefaf4ca6551e851d58c5ab0aabcd2be",
+        "bytes": 13208
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ibm-plex-mono-latin-ext-400-normal-BmRBH3aV.woff2",
+        "sha256": "6bc0f226a5b7884a8170e3f62c63d7675609d4631bdc5931b5cdab81821f00eb",
+        "bytes": 13348
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ibm-plex-mono-latin-ext-400-normal-D3D2R8hC.woff",
+        "sha256": "f8ddaa0ab9d3c052c9fe035751c8214b7e0d59e6e7b69b045f8659c2fe4dced2",
+        "bytes": 11768
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ibm-plex-mono-latin-ext-500-normal-CAhNIIs5.woff2",
+        "sha256": "6bb06407c97584b0867a959e05e8874693bfeb8c317de190811c51598f2d99ea",
+        "bytes": 13432
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ibm-plex-mono-latin-ext-500-normal-CZ70TYgx.woff",
+        "sha256": "ff5da89c3ee20d38359943b61a7aae9200d2a0f61cf95ca10a7cccef81da2ff5",
+        "bytes": 11768
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ibm-plex-mono-latin-ext-600-normal-D38SheWl.woff2",
+        "sha256": "32057cf50dd14bdb21a2c93766c4a2c43e4abe688ea3922df3203cac7751a98b",
+        "bytes": 14328
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ibm-plex-mono-latin-ext-600-normal-DmB0ttJJ.woff",
+        "sha256": "46249f4bc59bb78b3893d3a4ad39226d2f3fb66dfa21ccc21bda044a4a3c78c9",
+        "bytes": 11832
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ibm-plex-mono-vietnamese-400-normal-BulugwFq.woff2",
+        "sha256": "62632b6375305e70ddcafdd895218e6ae41a184fcd280a69c739460604ca00a9",
+        "bytes": 5868
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ibm-plex-mono-vietnamese-400-normal-DDuiU_S-.woff",
+        "sha256": "bced561d991e3f81c150c08e71f7fa849fcbff523560f6059245f2edce19b600",
+        "bytes": 5620
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ibm-plex-mono-vietnamese-500-normal-C8zxqsMH.woff",
+        "sha256": "755f62b418df17518aa0ea16b4232e546ce949a4ab7acc577071fa9be9e3dc88",
+        "bytes": 5616
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ibm-plex-mono-vietnamese-500-normal-DZ4AoWbu.woff2",
+        "sha256": "781633d95de88040fb77141d1e65d928c87c0144691fbc74da5a64d137a7e910",
+        "bytes": 6040
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ibm-plex-mono-vietnamese-600-normal-D2EvbN8M.woff2",
+        "sha256": "51b74d53e106ba8a26dd33464b231a562069be2a234b923c115beb622e6f6bc6",
+        "bytes": 6932
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ibm-plex-mono-vietnamese-600-normal-iLQfcSjf.woff",
+        "sha256": "e4c71658a1eebc5d2b50d801aa4450c94956da1342c2df261442d674ecb96f0e",
+        "bytes": 5712
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/IncidentResponseTimeline-BI8h6UML.js",
+        "sha256": "05bcee89dda98f6bff7f264a3706addbee256730a613ebb1e924251e65d56e3a",
+        "bytes": 32786
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/index-6KOMJcQC.js",
+        "sha256": "3107776abffed4a7d9eea1fad22e112ab14b925454ea106ad8e70830cee59af4",
+        "bytes": 227849
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/index-BTQYn4wf.js",
+        "sha256": "0308e24d0fb5c006081f4fdff6f642c353ec0a0d595370ac8edebaa370ca21cf",
+        "bytes": 2529777
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/index-CPFcSOAw.js",
+        "sha256": "e4a4293a90bcb16b28956d3668858b1dcd22d9ca71485fde4508ae61e62c8729",
+        "bytes": 65244
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/index-DtUEIxan.js",
+        "sha256": "6b29f5c1fd9062072fcdfd31cf20e308f1c7fd9da6f796bd1ea75ee040038bc4",
+        "bytes": 86088
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/index-NJG7Rb8m.css",
+        "sha256": "7fd9e6dba745760c092c6a3c5b88cfd2a0b0278ee1fbab3e63abebcd2efea7a1",
+        "bytes": 911071
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/index.es-BT4ghBy5.js",
+        "sha256": "0fb6ac79ec00ffb738a982126987753f85da7e2300cc1abae043e23f8cc4202c",
+        "bytes": 159813
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/IntegrationFabricService-Bm-81nyw.js",
+        "sha256": "4d8b6e82b07956a72c9b428d735adff5c2e3cea3b4820ba698f1979495c4affa",
+        "bytes": 40240
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/IntegrationsWorkspace-B7QYf2pc.js",
+        "sha256": "128bf58f0cc7d33d41bb92faa9991b08d377ec234835bebc0046287ec9d3b315",
+        "bytes": 13242
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-cyrillic-400-normal-HOLc17fK.woff",
+        "sha256": "6e441a6c94788318fa02b6d0a633aa29eebe27b69c6567eb1e59b4edc68ed70e",
+        "bytes": 9780
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-cyrillic-400-normal-obahsSVq.woff2",
+        "sha256": "f0bb586459ce8f09b238285040f17e3e9e9538b2c5a7aae0775194e33c36c3c3",
+        "bytes": 7712
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-cyrillic-500-normal-BasfLYem.woff2",
+        "sha256": "b77a86ec16aadc157f4a99e8898d71cd75ea264753d9bdf13f962f8c3988cbb0",
+        "bytes": 7900
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-cyrillic-500-normal-CxZf_p3X.woff",
+        "sha256": "5be18e0345781cb882a267798518553c0e915174fc70731ab5f085ca64ba1ebc",
+        "bytes": 9940
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-cyrillic-600-normal-4D_pXhcN.woff",
+        "sha256": "cc190ed1b64eb650a4ad7e97c7a668cb8b34acd9c4c7f7bf4372c0cbacd35795",
+        "bytes": 9936
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-cyrillic-600-normal-CWCymEST.woff2",
+        "sha256": "6c2a37f82a676bcd441b735e4e2cda4edb8873a059ab9c362a84f0711f257041",
+        "bytes": 7972
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-cyrillic-700-normal-CjBOestx.woff2",
+        "sha256": "5917871d3cc970d8ce195101cbf65c1f68ec948022eb6070030342bb7edfb3bb",
+        "bytes": 7904
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-cyrillic-700-normal-DrXBdSj3.woff",
+        "sha256": "72b6daa49173e531027d8a260ef128e142a165811cab6a2875eefe0c3c58fa0e",
+        "bytes": 9912
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-cyrillic-ext-400-normal-BQZuk6qB.woff2",
+        "sha256": "ef572f9187a8be018d9d9c2c6b77c1f6cb2af4199f02fc16c292ea10ab25a2cc",
+        "bytes": 10232
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-cyrillic-ext-400-normal-DQukG94-.woff",
+        "sha256": "5cb2f1cc0936f89a42ceae34f5a5720248dc5b8114c12b1c33a7d2ef01a9b6b9",
+        "bytes": 13336
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-cyrillic-ext-500-normal-B0yAr1jD.woff2",
+        "sha256": "1c2db92d3cd9b237ca7c9c07af556d542f28ded1db54cd4382cf776501c5291f",
+        "bytes": 10432
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-cyrillic-ext-500-normal-BmqWE9Dz.woff",
+        "sha256": "e250c05aebcf49971e0b25f476992dd463c28c0292ebb204d9db542fb5066ca7",
+        "bytes": 13452
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-cyrillic-ext-600-normal-Bcila6Z-.woff",
+        "sha256": "a5073285409443f4653c858de58c5dc0bfc2fd33e60d8747388345e7c5ab1ab3",
+        "bytes": 13464
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-cyrillic-ext-600-normal-Dfes3d0z.woff2",
+        "sha256": "509fca9c59564f9a846fa69bc647f9b050fc11abf1c9f6f3da71fb2d5ed425bd",
+        "bytes": 10484
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-cyrillic-ext-700-normal-BjwYoWNd.woff2",
+        "sha256": "a46b99781170971e2c99a87ff7ee9f5cf90a9dfcd18175e1be6300201d030123",
+        "bytes": 10496
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-cyrillic-ext-700-normal-LO58E6JB.woff",
+        "sha256": "0f3d4be2bd7018f78fa3484a5f6e9d8ce567689426643b84a47e8cabb91e5f16",
+        "bytes": 13408
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-greek-400-normal-B4URO6DV.woff2",
+        "sha256": "c15ddd00a9927b56f5c655a41f976f79bd848a20cce91fc14227751872a1cc27",
+        "bytes": 7776
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-greek-400-normal-q2sYcFCs.woff",
+        "sha256": "bdae9d28729e8c68587d5d54e216d771a40d7a6800e824586a6e2f570c2f10df",
+        "bytes": 9924
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-greek-500-normal-BIZE56-Y.woff2",
+        "sha256": "cc197d79d33a3615a047baae85f4d1957f6f98b8898313658e160b1d519b1b6f",
+        "bytes": 7920
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-greek-500-normal-Xzm54t5V.woff",
+        "sha256": "86d55a4b1b9cbced7e61e76d5d44cf49d0bd1c814d3df2de67b7136ab4fdcece",
+        "bytes": 9980
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-greek-600-normal-BZpKdvQh.woff",
+        "sha256": "090b24e22fc4ddf41450d13bdec81c8a74808b9fc7edaf8df06c909b177a8992",
+        "bytes": 10032
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-greek-600-normal-plRanbMR.woff2",
+        "sha256": "9c5a897f9d9fcfe60d90631d766ae62b4bf1edd76633fa7a4b2f8c87e036789b",
+        "bytes": 7944
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-greek-700-normal-BUv2fZ6O.woff",
+        "sha256": "53368f53d5fc43381dcc45c8533ba2476f80337136313525f96dcbdc736616a5",
+        "bytes": 9980
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-greek-700-normal-C3JjAnD8.woff2",
+        "sha256": "737c6c91cd60372d30e6540096ada83c89c9b4613cd7472e3366bf2e07ad99f1",
+        "bytes": 7920
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-greek-ext-400-normal-DGGRlc-M.woff2",
+        "sha256": "eadedd9e13c2582430a9fb1519eb86152fdabb483a6f66d90f8d8a52e977a1b7",
+        "bytes": 5264
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-greek-ext-400-normal-KugGGMne.woff",
+        "sha256": "4f2b6f92ddfece8812e79774d446218aa6e0773ff8c2d31130fe2bdc23bd22d0",
+        "bytes": 7064
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-greek-ext-500-normal-2j5mBUwD.woff",
+        "sha256": "c85d11bde719108cc9a4f6f5b008087f6c36493b47395580d4f5336182b0f0c7",
+        "bytes": 7192
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-greek-ext-500-normal-C4iEst2y.woff2",
+        "sha256": "75a9ec9383a3b7a7bf7cfb94f64edf38d9cfdc5f7ffa0cbed2733627a6e4426d",
+        "bytes": 5428
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-greek-ext-600-normal-B8X0CLgF.woff",
+        "sha256": "efc7aa9cce5c505dd8cc4c4daf00247fa805f37bcda96079239ba3358ab27dfb",
+        "bytes": 7212
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-greek-ext-600-normal-DRtmH8MT.woff2",
+        "sha256": "399f94d75aa73403e40e2353e8c0cc75c38f7362a6ca263b3b02d9723157ffe5",
+        "bytes": 5432
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-greek-ext-700-normal-BoQ6DsYi.woff",
+        "sha256": "b26ed64c9135a750ad580b92152bedeef90771e74e18f6f7759a6d7adb0f1b5d",
+        "bytes": 7216
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-greek-ext-700-normal-qfdV9bQt.woff2",
+        "sha256": "b7b2732ebc981b30a5463ffc850407649dba41e625aee124cc63293da4547629",
+        "bytes": 5444
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-latin-400-normal-C38fXH4l.woff2",
+        "sha256": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+        "bytes": 23664
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-latin-400-normal-CyCys3Eg.woff",
+        "sha256": "e20fa0b4fd2dd26e4d14b3ac3cc922509c3a63fa5e910e90c614544aa042dd45",
+        "bytes": 30696
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-latin-500-normal-BL9OpVg8.woff",
+        "sha256": "9b42c108da48b5ed55a3072e815ffee2d271562e6c0dd6998910e8f9c09e0a3d",
+        "bytes": 31284
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-latin-500-normal-Cerq10X2.woff2",
+        "sha256": "f3779f1efccc4bdcdf9c0a02ab95bf6bd092ed09c48c08cedc725889edd1d19f",
+        "bytes": 24272
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-latin-600-normal-CiBQ2DWP.woff",
+        "sha256": "6a9cb3a509b4eeaf12b7dda6c4aacac3e85d07f4201bf4dd716e332e692b87bd",
+        "bytes": 31260
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-latin-600-normal-LgqL8muc.woff2",
+        "sha256": "f9a06e79cd3a2a20951c0f0e28f66dd0e6d3fda73911d640a2125c8fcb78f21a",
+        "bytes": 24452
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-latin-700-normal-BLAVimhd.woff",
+        "sha256": "7c5ed5655730de337704d3fc94628515cd7e3d8d32368871709bf56ac0397e7a",
+        "bytes": 31320
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-latin-700-normal-Yt3aPRUw.woff2",
+        "sha256": "6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491",
+        "bytes": 24356
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-latin-ext-400-normal-77YHD8bZ.woff",
+        "sha256": "22ae8360fbad24d2af7c6c9898a346c881774dc87f7cf94bd262c48ad58d7116",
+        "bytes": 47560
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-latin-ext-400-normal-C1nco2VV.woff2",
+        "sha256": "6744a7f509ebc6ab220a6cd4ea77e898adf014f03d88dcda5d45d8a9feefb4e9",
+        "bytes": 35000
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-latin-ext-500-normal-BxGbmqWO.woff",
+        "sha256": "30d2903ce97f8a89ea0e9c083b42cb8bf97e7bbb5607e7f00352815f19cb0d5b",
+        "bytes": 48492
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-latin-ext-500-normal-CV4jyFjo.woff2",
+        "sha256": "2c6fbc42d315528beb06c1096df45487bf4186c4b78b8111d12c9c951f8acca2",
+        "bytes": 36024
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-latin-ext-600-normal-CIVaiw4L.woff",
+        "sha256": "22ff20a6170674fb9637c2a072227be86303bb6ec52b829b9d7077405f7196a6",
+        "bytes": 48668
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-latin-ext-600-normal-D2bJ5OIk.woff2",
+        "sha256": "e4bdf67b0cd15ca9e184509275be95db942195d3cc2b17f6a0452f2adf75d0bf",
+        "bytes": 36260
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-latin-ext-700-normal-Ca8adRJv.woff2",
+        "sha256": "143f9504f1377012aa3e39c90c4354ef429cb0494b9ac0e1437f1a81e5412236",
+        "bytes": 36244
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-latin-ext-700-normal-TidjK2hL.woff",
+        "sha256": "1761edba32014180deab3dbbe3f7156c64ef6f34bc76313ba31ce227fc9ff391",
+        "bytes": 48632
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-vietnamese-400-normal-Bbgyi5SW.woff",
+        "sha256": "54aa42d325bcdfd623ecb9eac4a5e3c6420c63d7b86e9d8545fb479f653beb57",
+        "bytes": 6500
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-vietnamese-400-normal-DMkecbls.woff2",
+        "sha256": "547ad9fdaeb0ae43487f4b8a02e47c36553c0c0cb73c8aa98f93b7b615f6b55d",
+        "bytes": 4972
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-vietnamese-500-normal-DOriooB6.woff2",
+        "sha256": "44e36aa5a8f12130029a29bb0e6695d0262b67446ce321e878b1fb56162b5de6",
+        "bytes": 5112
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-vietnamese-500-normal-mJboJaSs.woff",
+        "sha256": "18a4a09f751671cd8929d7c66e8fe7d820b511c36e51cf6047ffceab88eec4a4",
+        "bytes": 6596
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-vietnamese-600-normal-BuLX-rYi.woff",
+        "sha256": "24a01e7bd947aeef91ae8f7b8edeb23fadaf5ceda34a610ce62d2bbdaea57e83",
+        "bytes": 6640
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-vietnamese-600-normal-Cc8MFFhd.woff2",
+        "sha256": "1aeb94ae9db052a4a2fe6f3046f928cff1fdbd7abdf870a9a01c13cae6faeba5",
+        "bytes": 5100
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-vietnamese-700-normal-BZaoP0fm.woff",
+        "sha256": "412023ab2f41333b373e2c6eb2a3ebab806fddd610015d2ae8cd4f4314c7ba92",
+        "bytes": 6632
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/inter-vietnamese-700-normal-DlLaEgI2.woff2",
+        "sha256": "5fafa3829a16d9ea5ac3a67c51e54186353122790b604a3e361f96cab188da8b",
+        "bytes": 5104
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ISO27001ControlsBreakdownModal-CroS9rj2.js",
+        "sha256": "25228f89404d62e26e9429e7e54aa54afc4e0ac6316ebf73424cbec7d52298ae",
+        "bytes": 156776
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/josefin-sans-latin-300-normal-BxpWkS1B.woff",
+        "sha256": "a2d05c0b9ffd9dd659e51aa158eefbb92bc23e90cfe9ab84c39f2bc5a4901562",
+        "bytes": 15928
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/josefin-sans-latin-300-normal-jK6vcIgA.woff2",
+        "sha256": "c42b4374e00bf478cae05db4024ca59cc6ed2c46eb5b42680dbefbaf27ebd770",
+        "bytes": 12208
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/josefin-sans-latin-400-normal-Bw73c5y2.woff2",
+        "sha256": "242e98782313218a60ac5397a94a49bbe4cf3dbf4ca31039acacd801d957b13a",
+        "bytes": 12372
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/josefin-sans-latin-400-normal-OLNf33Pm.woff",
+        "sha256": "db6e9fefa6a3e47ff6dab5cbda2cc8f24a94a7b631f1f4fb8b5dce1b31008352",
+        "bytes": 16156
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/josefin-sans-latin-500-normal-B8ul6K5U.woff2",
+        "sha256": "5bea0a1c4f8083b261569b8f78c79ceaba9a1f31ebc4248ec99006f253e1bca6",
+        "bytes": 12320
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/josefin-sans-latin-500-normal-DhBW9vGa.woff",
+        "sha256": "045d8ee1311c7b7bf1d1971dfe22f73200b0649dae24cb18f4e61c6dec97f8a5",
+        "bytes": 16020
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/josefin-sans-latin-600-normal-CcMFZ0n5.woff",
+        "sha256": "927144efdabc615938338a1b5b12060646563de0f1793fbc06ce269c123ae773",
+        "bytes": 16076
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/josefin-sans-latin-600-normal-DXjG1Gv0.woff2",
+        "sha256": "56c4c27838da388e0b669e99a58034dc17c42ca551d4ae97fe904d00a728c2e9",
+        "bytes": 12332
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/josefin-sans-latin-700-normal-DDiyraUl.woff",
+        "sha256": "619f0988f7328a81e0995cd73bc1b01d90939fee9d6d44217c4139757bb1a9dd",
+        "bytes": 15716
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/josefin-sans-latin-700-normal-dFmzeJn3.woff2",
+        "sha256": "a3c6a58cd814957f4d0f30bd99afae615e74cba87dbef88a276593bcb3b3568b",
+        "bytes": 12072
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/josefin-sans-latin-ext-300-normal-Bd7KVg_i.woff2",
+        "sha256": "b3fe7760d9de4e7fd88bb007cb949d1db114ab5dd34e241aa985f83c37d5ee04",
+        "bytes": 9580
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/josefin-sans-latin-ext-300-normal-C3BJt8Gj.woff",
+        "sha256": "039057772f9c1afd494c378cd9125f106286e319e920a02828f8ecefa6b29e4a",
+        "bytes": 13256
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/josefin-sans-latin-ext-400-normal-GP5qjHwf.woff",
+        "sha256": "b8a520b7a71eda1ce3d7c4f785a4ec5792a1f24c7b1f3b0d49c2b3060ce06688",
+        "bytes": 13420
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/josefin-sans-latin-ext-400-normal-WydUZGG0.woff2",
+        "sha256": "d2167fee387b1bebb310de8ada44360d543fbedbcb4af9fa21392f6e62732265",
+        "bytes": 9788
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/josefin-sans-latin-ext-500-normal-JCDvbwDh.woff",
+        "sha256": "fd7d07910d18060421e5e4235b807df78dedc81044e96586ca57d0c7f1db689a",
+        "bytes": 13416
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/josefin-sans-latin-ext-500-normal-PQ3ELRMs.woff2",
+        "sha256": "9083da71c4b8c53b374d879003486552bc86b1e0531be5157ec3c5527e656272",
+        "bytes": 9760
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/josefin-sans-latin-ext-600-normal-BBwcr3jX.woff2",
+        "sha256": "e5d304d15882aef40dbb728c13c23f9405a4162bfb2dd135921ac80859e79eff",
+        "bytes": 9836
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/josefin-sans-latin-ext-600-normal-UIETFcKM.woff",
+        "sha256": "1197fdbec8b2504d6de0a2cff6f7680beec29cf624e90a4344c618db303b6410",
+        "bytes": 13432
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/josefin-sans-latin-ext-700-normal-Cl1GrozZ.woff",
+        "sha256": "b4b5663f9f8b9fef21cf7bfb32d0144fe54fe11759dc318205b317fc762acee2",
+        "bytes": 13112
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/josefin-sans-latin-ext-700-normal-CrzN3gB5.woff2",
+        "sha256": "27e747c65d844adc00d493de502336d6a9fb40c937de962826c90de47e32ea28",
+        "bytes": 9500
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/josefin-sans-vietnamese-300-normal-CIl7uc20.woff",
+        "sha256": "783ac0dd73a8af54a7f277e11263338ce8a225af75526f42d5f273b365a0e749",
+        "bytes": 5864
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/josefin-sans-vietnamese-300-normal-CYSpmMwP.woff2",
+        "sha256": "3c0a96bbba2610558ccfa35889c966ecdf8544638ec119604f480b19aa9848ea",
+        "bytes": 4192
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/josefin-sans-vietnamese-400-normal-5bZRxDiL.woff2",
+        "sha256": "51a50e62db1acf9b20fe0da6a70ef43c66a0fc62e3a50ccfca9181397d65e2a0",
+        "bytes": 4248
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/josefin-sans-vietnamese-400-normal-7lki-pri.woff",
+        "sha256": "a215112e115cb1906309a8d695db8663431dd8afc55b687e230a4522a99a5f66",
+        "bytes": 5932
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/josefin-sans-vietnamese-500-normal-CcjDXHVb.woff",
+        "sha256": "e1bfb8d6bf4fe85937b5f51fece1a2c56d285f8985a06a9ddb06f7d4fc0c7c57",
+        "bytes": 5944
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/josefin-sans-vietnamese-500-normal-DFkkCNtv.woff2",
+        "sha256": "790bbf85c479172fff4818eabf805f8bc34057c3db8f98fd2499043ab8c91a32",
+        "bytes": 4248
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/josefin-sans-vietnamese-600-normal-B3-kA7Zo.woff2",
+        "sha256": "46c4bc9f3d015ffed3cb57f022742d9c3c9ad6223c8ff6c4945ca56477135d11",
+        "bytes": 4284
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/josefin-sans-vietnamese-600-normal-CD4q0dTQ.woff",
+        "sha256": "771ef2b2fa476ec3e8861c728f7bd5405e1cbf7b3148a8c77b637e8e575d2e66",
+        "bytes": 5948
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/josefin-sans-vietnamese-700-normal-Bf6tRy0O.woff2",
+        "sha256": "1b91c69b52278a443a89a99a9977f013bd5fe6f4c12cb587fc4c934cd2f33823",
+        "bytes": 4276
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/josefin-sans-vietnamese-700-normal-D0Hgujik.woff",
+        "sha256": "24f5bb6cded73b38c73bc90880f4a8f58a82a7e7fec5a442b9abb4667d33185e",
+        "bytes": 5888
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/jspdf.es.min-CpXjfKbD.js",
+        "sha256": "ab0de5d4812e47ff7b5e355f610f8af51d1170b31b4243c3263fa5b4f303e422",
+        "bytes": 390812
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/jszip.min-BJaTUffz.js",
+        "sha256": "35a6e0610ec2aedecb3c014a1b16ecf28151e96d695649925c9c49b235df5233",
+        "bytes": 97305
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/KeyboardShortcutsDialog-Br0xC2IG.js",
+        "sha256": "59301a9eaeb82911c98687fb1b434472c6ab6ec9da27e486122a3c9e574c1cc6",
+        "bytes": 9302
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/KPICard-BS3Gs3e-.js",
+        "sha256": "40819b288bdc2ccdc181e1379470efd78d7ae661981205948485b59d3290b1f7",
+        "bytes": 12731
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/Line-CVSyHPoh.js",
+        "sha256": "b75d3dfb5843d586983d8f835276ea239dfbc9db5d6259e757dfc27fb2e24e03",
+        "bytes": 23931
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/linear-DQytGE6m.js",
+        "sha256": "b1ba2bbe09b7dea71d2ef05cdf56ec3c1404290932eab29c7fcab55eab12d089",
+        "bytes": 21858
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/LiveMonitoringWorkspace-B7xWEETT.js",
+        "sha256": "838c892650c92f1041bb5e88ca526c9caeba60360166807661c77eda11329340",
+        "bytes": 30575
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/LoginPage-D89eDUv8.js",
+        "sha256": "614ad46b0e710b62907c0afc4171c2a9d16df81b58afb71db2b34ab155d022a0",
+        "bytes": 80988
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/MASBoardRiskCommitteeDeck-DVt2-Ywl.js",
+        "sha256": "952752c938c9b402a25c6be74f61fedb2174a3fdfff302b8bf9845182aa952de",
+        "bytes": 38273
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/MASCriticalSystemsRegister-CrtPYhFp.js",
+        "sha256": "69bbb95051e9ce6a2fc6544ae91fc7cb25738674ec68fc967e0afb731693ff61",
+        "bytes": 17453
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/MeetingSchedulerModule--l7WfyJU.js",
+        "sha256": "4e0f3d3c86941374b210c71ad844367a8c5cdf69f833b0c6ed2971bcec0bf91b",
+        "bytes": 486841
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/OnboardingWizard-BjUuYRN6.js",
+        "sha256": "804231f4643e777eb8b0dd8972adb6ee775e1a083819b546e41715cf387bf5b7",
+        "bytes": 83875
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/organizationService-B4jeiU1C.js",
+        "sha256": "39ee1513b58c7a3b2e1d3966f4428ecb44024a9d8446272048e92f24af859a74",
+        "bytes": 2056
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/PageContainer-ZFn_WI5x.js",
+        "sha256": "8455ddbfbd3ce60f4a56883121e96ac044b129bee122e8ce3482480803625642",
+        "bytes": 434
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/PlatformSettingsWorkspace-1Nv9qcRf.js",
+        "sha256": "0c03e427b3016768bf11ac3e87cd201a3b22d759f745259b35df1bed8a10471b",
+        "bytes": 95017
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/pointer-Drloq0xg.js",
+        "sha256": "fbf273806c4f8f5f407337211d4b965568862a8381d91e94b96b825d6c76ad2b",
+        "bytes": 449
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/PolicyGovernanceWorkspace-CmZvC_Ej.js",
+        "sha256": "cd4c6ef1524d1502436892e6ca2241fbfbe422177c0de05e0529be9d92dabada",
+        "bytes": 573251
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/PQCCryptoMigrationLedger-DTDTREmG.js",
+        "sha256": "5385c626777746ae58046130becbaf00c7898b92f165f1d6595ab1271aaa379a",
+        "bytes": 11765
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/PremiumBadge-k_YyEZGg.js",
+        "sha256": "d4e0e2b99c203081b5b0a39c98bd9aee44b420bbe5bf642f682f2b638311231e",
+        "bytes": 1893
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/PremiumModal-CBXw_Jkv.js",
+        "sha256": "1e666460a838b310958b1861affc2a81b310800b178d02bd6f38e5d8ce7bb9eb",
+        "bytes": 9196
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/purify.es-CAi2OJFm.js",
+        "sha256": "8e143ee7bcdf076d62676183aacc62568c9adb8042c57d4fef7d62e1ca7c345a",
+        "bytes": 30469
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/questionnaireApiClient-DluWsHUb.js",
+        "sha256": "994a6ee4c12dc1cceb92c949bbe43a1508b49088a21d69a2817efaa291029f2f",
+        "bytes": 6430
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/RechartsSparkline-Cb-zZtTD.js",
+        "sha256": "24ff33bb875d03239ff5754066111c6cc7b342721b3f6b62b639a822495628ce",
+        "bytes": 17409
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ReportsAnalyticsModule-DCE2DwFp.js",
+        "sha256": "3bc38710834127622472de8becb2f4d1906f0171b4d150a455c3c68ea5a7220f",
+        "bytes": 392435
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ReportsIntelligenceWorkspace-BxXsWUJH.js",
+        "sha256": "0205d8f06c1d077b5717b4fbbe1218ee0481175a1bc466c8a999ff96ce280521",
+        "bytes": 197544
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/RiskWorkspace-CYcD2woT.js",
+        "sha256": "bb133c755b3b6f3f553ed997ef702c27125a109d046e04659639aa6a429e8624",
+        "bytes": 288588
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/safeConfirm-B3Z2Lyk1.js",
+        "sha256": "663084628adce4d8b6bf25df29579bd7464872ecffd933c69ac408bcc1f7083f",
+        "bytes": 144
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/SecurityQuestionnaireWorkspace-CFc0RZaI.js",
+        "sha256": "2f14b11dda9b005bccade58c529a397a199f86daa95be92da22f942bb4cda48a",
+        "bytes": 85891
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/SkandaIntelligenceWorkspace-DjFzfcsf.js",
+        "sha256": "82571a2cba2bc0471d7d30cfb9b7f1871a7383163aabf5f9b0d3c3bbb0d18934",
+        "bytes": 1233454
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/SmartControlDetailModal-BrKD8_nK.js",
+        "sha256": "b862dc1f4e80fde66c192320b6729aa16fcfcab614bb74044491a1ea709d49c9",
+        "bytes": 12959
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/SmartEvidenceAnalyzerModal-BhjV8Y9Y.js",
+        "sha256": "88001628465076248a641952a0dc7a9f6d131358d89e6b85128dbe5e89dd54eb",
+        "bytes": 11330
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/StageGatesReadinessVerifier-BJmFPvMy.js",
+        "sha256": "40d82eac3c4b0a66c829a265c1676001d7bcd665a2c0a555a5057c48515e2a35",
+        "bytes": 35860
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/standardsKnowledgeService-CoRgACj_.js",
+        "sha256": "34b90e05b3602d33235fdea25d2429f6fe135e3876d7d03afb69ad127800dfb0",
+        "bytes": 105886
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/StandardsPolicySynthesisWorkbench-DPcqAD28.js",
+        "sha256": "27104004c023eb3917e96afe97fb6f15f268f52b9a954421ba5636e11d2adb60",
+        "bytes": 96913
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/SuperAdminPortfolio-CTZEn_7Z.js",
+        "sha256": "3de5ec177b8a5ac42c8df6555acbf4b095af39123eb27507ec6a540c6a505ace",
+        "bytes": 23846
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/SupportingModules-BJQcUp00.js",
+        "sha256": "5660faac4fa362837f7bf8084eac0edc77c6bbf4d1cfb6e3b6c3cd7fa8de8518",
+        "bytes": 329583
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/TelemetryExplorerWorkspace-COiClyJb.js",
+        "sha256": "664460efa3316509e1e1651bf147744490cf982f7e37d2ebb6132236e9ce00f1",
+        "bytes": 10266
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ThirdPartyAssetsWorkspace-DG_Rcaeh.js",
+        "sha256": "29771c1cc54617c5d5b0cb8410dadd98e584459dc74d09aff471e7e1c8992707",
+        "bytes": 210841
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/Tooltip-DTArxePq.js",
+        "sha256": "c4af34f411fee69a932f3c3ba6de8c55aa9d790977ea8c6dc0d0f96a9daa0aab",
+        "bytes": 5981
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/transform-BwMTqw7Q.js",
+        "sha256": "1c4e96473f4b04a0a8890191240b22763cd0b8fc9cb00345a35c3d2f857b05de",
+        "bytes": 28674
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/trustCenterData-CbDvACPz.js",
+        "sha256": "1d3b840a6a28528669f28c93bdde37ffc72025c842de81c89a422edd9307c2ce",
+        "bytes": 22496
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/UnifiedAuditBinderModal-B2BNsMb3.js",
+        "sha256": "cddacff367c6dc22b4af9b3c6913f5775e42724b656ed18e34dbcf924ca1c877",
+        "bytes": 40883
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/use-in-view-DcU9H4Pw.js",
+        "sha256": "99bdfe89fc06fdf0bb0af107f57ce265aa34e8a8cf4ebd03a20e600c280bfe30",
+        "bytes": 848
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/UserAccessManagementModule-BvVUN7vX.js",
+        "sha256": "57153d3664ed76fcc7aa65dde193d5946e0beb5c1abcc2e1186096fa5030a151",
+        "bytes": 23509
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/useTelemetryStore-Bzj2Z_gs.js",
+        "sha256": "9b6958dd9101b02f78e7964fa21b4368115157b3f596477225ea03d71e6fe146",
+        "bytes": 8881
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/vendor-icons-CM0gDK-d.js",
+        "sha256": "8c0df0dd0dbce8d4d1ebbb157eb8bccb9fd9d4625602434b3afbaab26f0fea98",
+        "bytes": 114797
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/WorkflowService-Bq8asSZK.js",
+        "sha256": "99dbea12dbf3c5749ac7793feacd60ac3fe0325b1b76aa3e02b69abfc46e49d3",
+        "bytes": 10704
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/WorkspaceLayout-CLo7rGyC.js",
+        "sha256": "8afec25f112015ee181bde6ed565b01f6de1e8fb2dd1cc4522bd0d7da9d3aad3",
+        "bytes": 3570
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/assets/ZtnaCommandCenter-C_NLn-CG.js",
+        "sha256": "2c138184a915a5fe1a317a1570aa7c3a4f807d701e527f9c7ba70914d50c2aa5",
+        "bytes": 116905
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/favicon.svg",
+        "sha256": "1f3c9c9b7c4279091e882aa4fd4268d3968c5c30f9f33efa24907e2db9460ee3",
+        "bytes": 565
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/alt-dist/index.html",
+        "sha256": "813e00bb47563972b9823ee537c700062ba2140a81cad82d5acecb22a3decc57",
+        "bytes": 6756
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/extension_tests_adapters_test_ts.log",
+        "sha256": "ec7f38c6d57aed7b3b077b001d772bc877f11a6d38b949e2bc25e4ae1cf55815",
+        "bytes": 715
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/extension_tests_characterization_test_ts.log",
+        "sha256": "af712c6ace0d4e2f522ab15bdf119b4cb0d6a8945c714333bd9226f460b3b267",
+        "bytes": 1395
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/extension_tests_cryptoIdentity_test_ts.log",
+        "sha256": "c79628bbf17c7f441e6670103bcc85417832b5b3b97d884b69762c3276257261",
+        "bytes": 778
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/extension_tests_domSecurity_test_ts.log",
+        "sha256": "f2187f0c12b4ee43ffd8b10679211517daccfd2a25c33eb1c5cea631151baeb5",
+        "bytes": 577
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/extension_tests_enrollmentClient_test_ts.log",
+        "sha256": "637b7a67742da73b82afb47082d1c7c0e59dead588520230924879960880b2c4",
+        "bytes": 761
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/extension_tests_manifest_test_ts.log",
+        "sha256": "d718a079538e2591750cbfffec6e408776bd762ec9018f090d30025002fb9bee",
+        "bytes": 904
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/extension_tests_policyLifecycle_test_ts.log",
+        "sha256": "cdb5dc073031a72a5d191cad217fe0f79349d0f17f6bacd2d17c54354ac33462",
+        "bytes": 878
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/extension_tests_privacy_test_ts.log",
+        "sha256": "e6613a629c25d043ebd944b324f29f423077f20b390f077c588bae4c95a9894c",
+        "bytes": 757
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/extension_tests_telemetryOutbox_test_ts.log",
+        "sha256": "d83461106cb4b5902f6bd134455534253a7a0cdf122c2be704da57cad1ee7565",
+        "bytes": 656
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai_gemini-adapter_test_ts.log",
+        "sha256": "894fcd8f02fefcb283a78fd7e9919a9783231801084463136715d75608611927",
+        "bytes": 3928
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai_import-boundary_test_ts.log",
+        "sha256": "ae8e09f3fd5305558dd480159d286ae3f340b465f1e8ade778ac3f0be458ad37",
+        "bytes": 833
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_ai-context-and-docx-tenant_test_ts.log",
+        "sha256": "2c554e1189b46e5469ca02b68c9268d0a6111f35c146c6e3f14e56d4850a4ec5",
+        "bytes": 2474
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_device-enrollment-integration_test_ts.log",
+        "sha256": "c91fa7640f40ad2d80ab2851fae0401659ac4febc1104df45ee9b847aae5cd2f",
+        "bytes": 3782
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_iso42001-title-consistency_test_ts.log",
+        "sha256": "5e793ee7950c3fbed8b151f58badfe4de3039348227174ccbbf1fe2f8612b3bd",
+        "bytes": 466
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_isolation-ai-paths_test_ts.log",
+        "sha256": "8bf722dfb8c226892c05ba96d806c1ba7fbb7042c15e3ab9870165628ad2a7f4",
+        "bytes": 398
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_no-ai-content-in-logs_test_ts.log",
+        "sha256": "c07ecd636aa21b4ed64179bc4737bc88464bbc92327b18e08733d77e959b6998",
+        "bytes": 443
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_no-fabricated-enforcement_test_ts.log",
+        "sha256": "ae8ab4ac08786fb1fea8d46a0827aa9ed421a8431fdd1e3f3fdc2f5585aa69d7",
+        "bytes": 494
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_persistence-tenant-isolation_test_ts.log",
+        "sha256": "0c9baf008ff20506fabcf65ad02f46fd4e984ac0b11b6f5b69d86f91ed53ceaa",
+        "bytes": 848
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_telemetry-policy-integration_test_ts.log",
+        "sha256": "4bf381da09428fc9746696dc38dac484133ca2ccb2f8f90cd2977fefcde6d727",
+        "bytes": 4525
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_telemetry-privacy-redteam_test_ts.log",
+        "sha256": "2a5cc65c93f5320b63e8594924e0dce4b13809bbbe9a5284c2ff596ccacd84bf",
+        "bytes": 935
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_tenant-db-guard_test_ts.log",
+        "sha256": "e2902a96d7cbbdf3aaa90e34f34988386a1ad22533cc292199e6271888cec98a",
+        "bytes": 3426
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_tenant-stream-isolation_test_ts.log",
+        "sha256": "abfe82bbf8656550a72310c2e3fb18e6910c1c092ed7b7cbd7468baed8962379",
+        "bytes": 387
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_ws1-telemetry-containment_test_ts.log",
+        "sha256": "51a4086ca802f253812f9c28bf7359e6f7e3562d82c9a5e1e8ab98ce33e2dcf1",
+        "bytes": 1927
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_ws1-webhook-security_test_ts.log",
+        "sha256": "5ec154f5ff4751cb953e5128185af2cb6322db112473acbbdb6274dfd1b98cf7",
+        "bytes": 2065
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_ws2-tenant-isolation_test_ts.log",
+        "sha256": "2043138b64536e21504d8997b3b95b7fe387d9eb9593480cb3997d06fc81c854",
+        "bytes": 4035
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_ws3-activation-lock-multiprocess_test_ts.log",
+        "sha256": "dbbe2378f067bc20b93ddc3bd11e3f718bf102c3cf09d2fcfd2c3c9e78b0fafe",
+        "bytes": 1719
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_ws3-cryptographic-architecture_test_ts.log",
+        "sha256": "42d6d805ec7c12981e544ac6c174fc5c41cedb413ba2b1206044b62d13d44308",
+        "bytes": 1822
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_ws4-payload-privacy_test_ts.log",
+        "sha256": "a0bcdfeac9f91d86d88e7d067b213c98bdf2e4bad415f903665db49ac6c7b7a0",
+        "bytes": 1169
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_ws5-persistence-cache_test_ts.log",
+        "sha256": "cc12795c14212aba28b100a3149f06ecb29ea59e38548e6da0674fee3fe41faf",
+        "bytes": 1354
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_ws6-database-rehearsal_test_ts.log",
+        "sha256": "ea78a3cb42b44bc69222b7b279e423468150420011eacd592877349d6e7af957",
+        "bytes": 953
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ai-guardian_ws7-activation-lock_test_ts.log",
+        "sha256": "55b6fbc24a194dd638436945586cff52c0bc43d1ccc85982c4646e6f28bb3005",
+        "bytes": 1055
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_auth-security-hardening_test_ts.log",
+        "sha256": "3b376cf907691604577221d64cdf3e9ca92d6bf8651496c39f4ef0047f506de3",
+        "bytes": 2425
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_ci_claims-scanner_test_ts.log",
+        "sha256": "f1238a48504dbbe675dc951704be41ee6457a23ed04b9a35c541a8264252e096",
+        "bytes": 1221
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_iso42001-compliance-revalidation_test_ts.log",
+        "sha256": "1da8b707f91dbebc01b486c3b896798c26b2ad87a8f1848e6b19e3f83983c5d5",
+        "bytes": 8828
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_rbac-authorization_test_ts.log",
+        "sha256": "0efbb6186a1c0b6ef403e8dbe32d84c21c7c5d41e1c0975f82d1a69c44a4613b",
+        "bytes": 7225
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_tenant-isolation_api-auth-policy_test_ts.log",
+        "sha256": "35e52461355dc550e8c639f9989d310bd93f00305d182d44141b15a2bc6a5512",
+        "bytes": 1717
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tests_tenant-isolation_tenant-records_test_ts.log",
+        "sha256": "ddc1261a53a12cc5439a6043dff5711d61901826a201d105f0c84273eb7cc299",
+        "bytes": 870
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tsc-extension.log",
+        "sha256": "fc2cee168de0b178c6542d75d27d414972a795fc1b0121029c1e6e10fa45931d",
+        "bytes": 228
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/tsc-root.log",
+        "sha256": "6812375327190a212bf4b1f0dc89fdf9359125023d1f0558a429a8ce0dfd0130",
+        "bytes": 246
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/val-onboarding.log",
+        "sha256": "859ca0ee12349084a8b5d90fa108678012ceb108a61734b6d79ff2510020b4f4",
+        "bytes": 9279
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/vite-alt-build.log",
+        "sha256": "cddb68e6a3d2a92ceae4f4fa6cebd1898b09ee7863b5b8194e661e6ad575044d",
+        "bytes": 42148
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/logs/vitest-ui.log",
+        "sha256": "3e76cbd026f593b3162f7e4c974f12940faddb6bf82c15fdb813e3b018666325",
+        "bytes": 1544
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/p0_baseline_results.json",
+        "sha256": "93da406a179d4245048dfc44d4f9fef9e4290b94626ff3f7487bcc1e22524e56",
+        "bytes": 25264
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p0-baseline/vitest-results.json",
+        "sha256": "9080679d34995ef7b49c733286c8ec44cd679857c1a9eb49d0980fff4357097c",
+        "bytes": 10469
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p1-functional/p1_functional_results.json",
+        "sha256": "762940c40805dd8827cc2e282736bc068ae170b31ebbc1ffa133985b673ff2c1",
+        "bytes": 17552
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p10-coverage/p10_coverage_results.json",
+        "sha256": "408e188ac43a9736085643263c6efe82b8004326b5a15040a4e6f4447bd0b2f4",
+        "bytes": 664
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p2-security/p2_security_results.json",
+        "sha256": "2d3729bfd72f92c33bacc17f6161b5d5df238c85a4bf024c26a9ad0ff5df70e1",
+        "bytes": 50092
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p3-iso42001/p3_iso42001_results.json",
+        "sha256": "e0bbc57e7a7ecbbf3dea168e74290c2431a0d147472cd1fd2c8590fa91e25531",
+        "bytes": 49957
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p4-integration/p4_integration_results.json",
+        "sha256": "9a9c6a12d7f67d36b5aae3d6a6270f068d7fea5e10188752b16676811a896b43",
+        "bytes": 3197
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p5-database/p5_database_results.json",
+        "sha256": "0be87d89c3362099d3d8420fd1975d4934b74e0c3c45f704e07a15cf244b98f8",
+        "bytes": 5378
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p7-ui/p7_ui_results.json",
+        "sha256": "02d383d1e2f2a6b35dd612de7160ec48edfcf21f10b713b1abf021e8f691eaf8",
+        "bytes": 3413
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p8-performance/p8_performance_results.json",
+        "sha256": "f0099a75d1d071ca8e643473032ef608a2cf764ad59f13df3b041af11d65b760",
+        "bytes": 1543
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/runs/p9-rai/p9_rai_results.json",
+        "sha256": "5709092e3eb436ea7de8b285ec5c86925fe38ce9388c4bffa5aa2848ab8d8d25",
+        "bytes": 2987
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/TEST_COVERAGE_MATRIX_REPORT.md",
+        "sha256": "df3a5658e6a71ba5d3b8751fa43dc719c1da87ab9f39f06ec30e77f6cd932e75",
+        "bytes": 4380
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/test-cases/automation-candidates/ai-guardian-dlp-heldout.candidate.ts",
+        "sha256": "3bf5ecb09c8fc23c383494a2a3c73e81a69a8c0fdf275e0f481c6f1e10ac9b24",
+        "bytes": 1424
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/test-cases/automation-candidates/ai-guardian-middleware-and-dpop.candidate.ts",
+        "sha256": "14351e90af3fb7c5e8c4ecdd7ac563ec5332061718d77c5f5529e5ddf3d321be",
+        "bytes": 2691
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/test-cases/automation-candidates/iso42001-sod-and-persistence.candidate.ts",
+        "sha256": "98ca3e1057f30af697c937e1d8570c2195ff974b8321e7906cf711f640d7b6f0",
+        "bytes": 1964
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/test-cases/dlp-heldout/heldout_corpus_v1.json",
+        "sha256": "f6f3c38a93fab7e00f2605b9db7e49661373d94480412fc09d4cba5134a5504c",
+        "bytes": 72807
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/test-cases/mock-ai-pages/chatgpt.html",
+        "sha256": "f275a7353285da7167a9cbf901af9989ab47f52e66042f45dd06db365943599a",
+        "bytes": 356
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/test-cases/mock-ai-pages/claude.html",
+        "sha256": "778f4d693b8887c5a7f8216eb4ea31084ae6a3f6484ff618390a0b2478fcca03",
+        "bytes": 324
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/test-cases/mock-ai-pages/copilot.html",
+        "sha256": "178762b8c38efb6c6586cf4a3fb2fb02ad3d508909abf8cda5a9fd56c27acb57",
+        "bytes": 332
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/test-cases/mock-ai-pages/deepseek.html",
+        "sha256": "e0f0074069721ed0516782caf34d08446ad81aaa0e494946bca50d13d8c0f0f7",
+        "bytes": 295
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/test-cases/mock-ai-pages/gemini.html",
+        "sha256": "fa84b06197366b2483ffb112fc53acfde80d3919b876e344f3ff9d6bb9db983e",
+        "bytes": 354
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/test-cases/mock-ai-pages/perplexity.html",
+        "sha256": "eef10220c7375fc70fae327448940cc0f7ec7cf4217ec4ec792bba746c4b9c59",
+        "bytes": 300
+      },
+      {
+        "path": "docs/assurance/ai-guardian-iso42001/UI_UX_AND_ACCESSIBILITY_REPORT.md",
+        "sha256": "b1d0eadbf89b18b3afcbd088e273dc9e9dc1eb4aab3ba8a1aaf352acd7b6b418",
+        "bytes": 4514
+      }
+    ]
+  },
+  "exec001Docs": {
+    "exists": true,
+    "fileCount": 54,
+    "files": [
+      {
+        "path": "docs/ai-guardian/production-readiness/00-governance/ASM_DEC_OQ_REGISTERS.md",
+        "sha256": "30ddab6fd96c47091b736dd79f89ed945b1983c01f42dc6621db5f27a878e1fc",
+        "bytes": 4760
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/00-governance/BASELINE_RECORD.md",
+        "sha256": "91d40e853d1b387e36265233ab599d8d5867271c1ac67262f7fd0f1f2c0e53a3",
+        "bytes": 9737
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/00-governance/ESCALATIONS.md",
+        "sha256": "77782e8c439dafba9a723512ad6a40613bf693db7cf50e7385255bf246e2403d",
+        "bytes": 14475
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/AIG_AI_INTELLIGENCE_ASSESSMENT.md",
+        "sha256": "76922a30b7921049b60618d8504c031500f3d2578a62d7b6c954dd1b7a2419ec",
+        "bytes": 6455
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/AIG_BROWSER_EXTENSION_SECURITY_ASSESSMENT.md",
+        "sha256": "e22bc40a862c44d454981ed8214cd31504540f7f5fad00f4f2eb885a81cae69b",
+        "bytes": 10662
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/AIG_DATA_INVENTORY_AND_FLOW_MAP.md",
+        "sha256": "d5c5efd125e6c60e18a4c4734faf8c5cb6ea0b388dd536a14b55e43f95069b82",
+        "bytes": 5800
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/AIG_DATABASE_SECURITY_ASSESSMENT.md",
+        "sha256": "b3e0b0977c5570ffded6723b4dc9ff8794926ac3e91c05fdf6a2bb3856dc7c58",
+        "bytes": 7927
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/AIG_DLP_ENGINE_ASSESSMENT.md",
+        "sha256": "524ff33f2b4fa4f59d629d41be59dc41ea2df582f1e23a93d6d9ad0577069041",
+        "bytes": 8947
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/AIG_ENGINEERING_WORK_BREAKDOWN.md",
+        "sha256": "340957f6caea2ed0aab33399e8029643a70e7762d72cc491af2b9068d6a6686d",
+        "bytes": 13479
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/AIG_EVIDENCE_INDEX.md",
+        "sha256": "a7e34bc4bbf95c6953d7b437d5d37643950fe808cd8c9cfc1d2a7e8ce8c33761",
+        "bytes": 6698
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/AIG_EXECUTIVE_PRODUCTION_READINESS_REPORT.md",
+        "sha256": "d15c797c3654ab9acd86026f545a4a02a9708e55f0a35d4fa78c9334a0f3d4a1",
+        "bytes": 15370
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/AIG_EXISTING_ARCHITECTURE_INVENTORY.md",
+        "sha256": "7901e38a6ab46735a165cf4764357b82aec5d827512e896855c3ba6fefe673e9",
+        "bytes": 26523
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/AIG_FINDINGS_REGISTER.xlsx",
+        "sha256": "790c287575203959fc8737c2a7981a6c9e0b9a03cdf18fecf1173def389ff4ef",
+        "bytes": 17706
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/AIG_INCIDENT_RESPONSE_ASSESSMENT.md",
+        "sha256": "5387f33dc3468654ae574166631b73fe1e1ee679450a46751f18390b4a1d72e8",
+        "bytes": 7358
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/AIG_INTEGRATION_ASSESSMENT.md",
+        "sha256": "d92f504797502ef95f162064bfc54ec45ed983e8a9e52780d77f548615a5bb60",
+        "bytes": 6708
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/AIG_MODULE_IMPLEMENTATION_GAP_REGISTER.xlsx",
+        "sha256": "19a81808a60c29acbb1b2b8ee414f7df2aeff3f09b3ac016130dccab0422dac8",
+        "bytes": 17253
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/AIG_POLICY_ENGINE_ASSESSMENT.md",
+        "sha256": "b27be6524589a53ae2a581f92cd5306c78712fe0771d21eec194563b3c41b1a8",
+        "bytes": 7152
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/AIG_PRIVACY_ARCHITECTURE_ASSESSMENT.md",
+        "sha256": "e9312d665ba608980ed6a22fa6df8e67c1f092c0e101cae92507ee7455149bf6",
+        "bytes": 7567
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/AIG_PRODUCT_CLAIM_VERIFICATION_REGISTER.xlsx",
+        "sha256": "599f1544890e8c2125508facca942bdcdf9d693c02592716f88f2b4655a4c3df",
+        "bytes": 10164
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/AIG_PRODUCTION_GO_LIVE_GATE_REPORT.md",
+        "sha256": "ffe7f7d1cd6ef0e43545205dce11e7893b48c0c4beb5089b8fca590927719375",
+        "bytes": 10719
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/AIG_PRODUCTION_OPERATIONS_ASSESSMENT.md",
+        "sha256": "f2ec24649f105c734ddf4093ddd4edf6ed20e036f3a4e12de8a53f2e44d504f4",
+        "bytes": 6727
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/AIG_PRODUCTION_READINESS_ROADMAP.md",
+        "sha256": "1b868c500b733499bf0ee6ca7bbfc8692dac700cdd3d86000ed72896dd20dcf3",
+        "bytes": 7631
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/AIG_TARGET_ENTERPRISE_ARCHITECTURE.md",
+        "sha256": "b214d8e6e5e28834e8afa280cf9903de5092a8d04089ee52fa58f89f68c040cb",
+        "bytes": 6407
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/AIG_TELEMETRY_ASSESSMENT.md",
+        "sha256": "cd3f4fee9ebe23978748b665ec429d82baf9e24be781c6a6f9020c14bdd648e0",
+        "bytes": 7666
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/AIG_TEST_COVERAGE_AND_ACCEPTANCE_MATRIX.xlsx",
+        "sha256": "2cc64d4be4da2a22ecfcdb834344da60bad3f76135fef0904b7a0371a7446bb4",
+        "bytes": 13067
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/AIG_THREAT_MODEL.md",
+        "sha256": "822af8c4080d1ed0626978c2dbdacec74cce7d1169ff53b492207bb9e3dd22ff",
+        "bytes": 6134
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/AIG_ZERO_TRUST_SECURITY_ASSESSMENT.md",
+        "sha256": "cc52b6e330d7a24de899e8238af2d480c1f65a304e885a7d53e36c16b5ba883a",
+        "bytes": 9306
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/checkpoints/CHK-A_Baseline.md",
+        "sha256": "a66c88c5790b0dd83104b9379e6aef85d4c8992cedeceb230f55f8db66800400",
+        "bytes": 2469
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/checkpoints/CHK-B_Discovery.md",
+        "sha256": "1fc6ca42054f0bd97fca3d9613f0aac0c1b868afc5d7d1b58fa091ac3a303871",
+        "bytes": 3262
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/checkpoints/CHK-C_Domains.md",
+        "sha256": "621e548346e2fdfebb3f820d1449634681081a6c1e10beaa68748a9a57db0acb",
+        "bytes": 2177
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/checkpoints/CHK-D_Synthesis.md",
+        "sha256": "027b245e13080333c1c4f906470f483e3abc59f627a645079599dc52a2ad7ff7",
+        "bytes": 2146
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/checkpoints/CHK-E_Plan.md",
+        "sha256": "ad3911a067a7f6d464eb4eed5d42eec774a93b536d71338362e55af38a476475",
+        "bytes": 1457
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/checkpoints/CHK-F_Final.md",
+        "sha256": "d4a53711a303c815343c66c608c6d5709451ea0b190139628a45ffb2aa1594a1",
+        "bytes": 3062
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/evidence/aig_clean_inventory.txt",
+        "sha256": "948a121ca563d6f4c654a8fed5898a869d73f21b89ffb63aa4eaff2b108f155d",
+        "bytes": 636567
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/evidence/aig_head_files_stage_a.txt",
+        "sha256": "ad2b02db289531c76cb44859779106c2fc319a319d5a3bc40783e48ba5bd39f5",
+        "bytes": 5881
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/evidence/aig_wt_files_stage_a.txt",
+        "sha256": "be42c9b3283e8878829a8f3982508315ed71fd110a4c5a6a65be8c068c9bc187",
+        "bytes": 620157
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/evidence/dlp-corpus/corpus.json",
+        "sha256": "0c8eb60fba9d5edae0ca911bcba15bf3fedb72b75619469390e2bb32d5b4f693",
+        "bytes": 6692
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/evidence/dlp-corpus/dlp_eval_results.json",
+        "sha256": "26335d14456ba10f3d7171c57d1b31775065dc1ee743087fb2cb83e2e8a40f80",
+        "bytes": 14381
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/evidence/git_diff_head_stage_a.txt",
+        "sha256": "dff57117c102897b2c44f6f3d5a1f914e2fc2f953366a011ec6fa016ec5b57ab",
+        "bytes": 6119
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/evidence/git_ls_tree_head.txt",
+        "sha256": "af4f32ed799945d5999301ffc3b57afa42fab2bc46252b23b8e682afc54bb2e5",
+        "bytes": 91795
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/evidence/git_status_stage_a.txt",
+        "sha256": "3f9f5d9bae590b0995012dcf8039703a5bacb08f2dd9e31fb8ea816b19b70077",
+        "bytes": 17883
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/evidence/stage_a_search_results.txt",
+        "sha256": "3723e368fa627ccc449c9a2e6f58002137d222aa5b7b01bd0fa6e0c850fa178b",
+        "bytes": 54641
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/evidence/t2_test_results.txt",
+        "sha256": "4be25cb937fc407e8df04ffa6e450de403d9279fd6bee6f826bb05b19e0edf41",
+        "bytes": 47769
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/evidence/t2_test_summary.json",
+        "sha256": "cd7a8998589374aefae664cb4a43ba1dcacf1fc6f45e5265c74be4934be54956",
+        "bytes": 11561
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/evidence/trace_wiring.txt",
+        "sha256": "76cb58cce9f5978797295a2f356b1f8b1fdf6e5a0971b60f957c888dccbdaea2",
+        "bytes": 69666
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/evidence/tsc_root_output.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/tools/build_workbooks.mjs",
+        "sha256": "51e74c394e5465435a44e8f9e63bbb7ede5a4053cab404d50bcf4360c6ca301f",
+        "bytes": 37948
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/tools/canonical_model.mjs",
+        "sha256": "0b648c9607885185d2c877fd185e5395f619754373acb16c28af9b147bc12544",
+        "bytes": 59306
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/tools/run_dlp_corpus_eval.mjs",
+        "sha256": "75357c07219e5522ad1117d36e2195e55dcb4d728cbe5f4282959fbea0868ad2",
+        "bytes": 11949
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/tools/run_t2_tests.mjs",
+        "sha256": "ebcfd86faf68f2a02f29dd89043923697c6cdad6c7a0b85a3c5d68d609ca773e",
+        "bytes": 5879
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/tools/self_check.mjs",
+        "sha256": "6385ede6d51027634a22d902d9b90c6cfd5efea17c35ba01b20c6d2e85b45825",
+        "bytes": 5219
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/tools/stage_a_scan.mjs",
+        "sha256": "66f80a34afc8224c5540daf3ce3e73dd67d44a86af7247aa56eddf762d5f8a6a",
+        "bytes": 2725
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/tools/trace_wiring.mjs",
+        "sha256": "5be5e0c8841340b0c4f40b9fa4d930c108c096ba53106eadc38927fffcd37749",
+        "bytes": 1499
+      },
+      {
+        "path": "docs/ai-guardian/production-readiness/tools/validate_workbooks.mjs",
+        "sha256": "8ba7be6a800b6091a8f38dd0909c9ffa80732f5366d032828833caa902c6e9c9",
+        "bytes": 2086
+      }
+    ]
+  },
+  "exec002Docs": {
+    "exists": true,
+    "fileCount": 26,
+    "files": [
+      {
+        "path": "docs/ai-guardian/remediation/exec-002/AIG_COMPONENT_PROMOTION_REGISTER.xlsx",
+        "sha256": "596ab7786bb7ea3c9a7c94fce741a495dca67b8cdae17671660ed17f73c7f1b3",
+        "bytes": 11333
+      },
+      {
+        "path": "docs/ai-guardian/remediation/exec-002/AIG_DECISION_RECORDS/ADR-AIG-001.md",
+        "sha256": "37745e72743276d015289ae6256bb58923be459e85f618c3c8e1f00f90062d70",
+        "bytes": 3823
+      },
+      {
+        "path": "docs/ai-guardian/remediation/exec-002/AIG_DECISION_RECORDS/ADR-AIG-002.md",
+        "sha256": "6f7378a20bed220514a35446f5c0360e0789e623972e2c8cdb560e495fcfa5e2",
+        "bytes": 2137
+      },
+      {
+        "path": "docs/ai-guardian/remediation/exec-002/AIG_DECISION_RECORDS/ADR-AIG-003.md",
+        "sha256": "36fd4e40eba422309c0d3ce502a4cf7047bbbf8c009fb7297b4e7f6ac0c454bd",
+        "bytes": 1952
+      },
+      {
+        "path": "docs/ai-guardian/remediation/exec-002/AIG_DECISION_RECORDS/ADR-AIG-004.md",
+        "sha256": "7fa5b7dee551e22ae52c16d988b5c63a1e1d7ac0e76d0f08fa242513fdc9d3a7",
+        "bytes": 2233
+      },
+      {
+        "path": "docs/ai-guardian/remediation/exec-002/AIG_DECISION_RECORDS/ADR-AIG-005.md",
+        "sha256": "e2ff436c7c017634c8a50bcbc9bd895957b53b3e59a0fa8ff14a285917ac0ca8",
+        "bytes": 2006
+      },
+      {
+        "path": "docs/ai-guardian/remediation/exec-002/AIG_EXEC002_BASELINE_AND_RECONCILIATION.md",
+        "sha256": "c63b23aea6ffa2a028e6b0c4b28d293fb891333a016ed0948c0f03c058d3fa50",
+        "bytes": 12068
+      },
+      {
+        "path": "docs/ai-guardian/remediation/exec-002/AIG_P0_MAPPING.md",
+        "sha256": "0dac920c33ada74f6013dff914778167283fc6fff0dadfa364fff958fc11cbc5",
+        "bytes": 5276
+      },
+      {
+        "path": "docs/ai-guardian/remediation/exec-002/AIG_P0_REMEDIATION_PLAN.md",
+        "sha256": "7c3cc464859ba974de46f7f37e22523c7925a4428d9e102f769b8d3e28326a1d",
+        "bytes": 13613
+      },
+      {
+        "path": "docs/ai-guardian/remediation/exec-002/AIG_PREREQUISITES.md",
+        "sha256": "b2986d3c170a8cb558f3864b864caa5d5b06d4e9612a58ea32686a4d9fe9d2e8",
+        "bytes": 6883
+      },
+      {
+        "path": "docs/ai-guardian/remediation/exec-002/AIG_REMEDIATION_EVIDENCE_REGISTER.xlsx",
+        "sha256": "3d096d2a46393c214d11c26447e39f2c9cde6bbffcea46d0e6d7a3f56f575b36",
+        "bytes": 11523
+      },
+      {
+        "path": "docs/ai-guardian/remediation/exec-002/AIG_REMEDIATION_TEST_MATRIX.xlsx",
+        "sha256": "6a7ca0c2fe9b560bd3b64018d058e68469a1da46ea907d0ee33cbf8a1930bdc9",
+        "bytes": 7276
+      },
+      {
+        "path": "docs/ai-guardian/remediation/exec-002/checkpoints/CHK-EXEC002-R0.md",
+        "sha256": "9f1cc4bb70bf479cce675518c79a8de17c7c2f0bd83a2b8098c75b108ffd2442",
+        "bytes": 5747
+      },
+      {
+        "path": "docs/ai-guardian/remediation/exec-002/evidence/r0/critical_files_sha256.json",
+        "sha256": "dbb3b4261736fd188e53cf0a8e17b5fe98dfe0cb2d59b3d73c20b386983e0467",
+        "bytes": 8059
+      },
+      {
+        "path": "docs/ai-guardian/remediation/exec-002/evidence/r0/diff_summary_head.txt",
+        "sha256": "2493f37cf7ac4b467b3fc82d6b688b87cf056c89274325559709d08f0ad30a0f",
+        "bytes": 9830
+      },
+      {
+        "path": "docs/ai-guardian/remediation/exec-002/evidence/r0/git_status_porcelain_v1.txt",
+        "sha256": "55713fdd4c780e06f8f86400957347f59ee4ff5b1d75447f66249c71906193fc",
+        "bytes": 17975
+      },
+      {
+        "path": "docs/ai-guardian/remediation/exec-002/evidence/r0/git_status_porcelain_v2.txt",
+        "sha256": "c32fbb0b149c103cd6fe01adecf5a557955e88110b58027dc8996c55e7a075d6",
+        "bytes": 34818
+      },
+      {
+        "path": "docs/ai-guardian/remediation/exec-002/evidence/r0/migration_sequence.json",
+        "sha256": "4c4d5ef04fbdf9fb11faa69246d806cbfc37669d648089b5cf2e13c4669cea65",
+        "bytes": 1497
+      },
+      {
+        "path": "docs/ai-guardian/remediation/exec-002/evidence/r0/r0_baseline_summary.json",
+        "sha256": "8250a8d8a3023203c539539505857d251053146b763d562c8fe1774433cfe8a7",
+        "bytes": 12103
+      },
+      {
+        "path": "docs/ai-guardian/remediation/exec-002/evidence/r0/r0_snapshot_hashes.json",
+        "sha256": "b24c92f15cbfd2a0125ff2dfcb2dfe7d693247e4b300e7d960e5cf5f614aec93",
+        "bytes": 1517
+      },
+      {
+        "path": "docs/ai-guardian/remediation/exec-002/evidence/r0/r0_test_baseline.json",
+        "sha256": "af7f86cc8ed6cdc32c95e6869eda57859a86e7a81f6dbff1d2d7c08be273916f",
+        "bytes": 8013
+      },
+      {
+        "path": "docs/ai-guardian/remediation/exec-002/evidence/r0/r0_test_baseline.txt",
+        "sha256": "3c2c6a5890e35d9f44fa69cfad4a0f7df560fdfa159121a8861c604e0dce4c78",
+        "bytes": 56303
+      },
+      {
+        "path": "docs/ai-guardian/remediation/exec-002/evidence/r0/staged.patch",
+        "sha256": "6daf263e169e2e33e26d782eee9fe525d7c87c0e7150bb0abbba75adb39432db",
+        "bytes": 33650
+      },
+      {
+        "path": "docs/ai-guardian/remediation/exec-002/evidence/r0/untracked_aig_manifest.json",
+        "sha256": "1c7598d0a073aea0bc1c72d3bd84e3737784fb13dcfab6fdfad97dcac89d6d39",
+        "bytes": 20332
+      },
+      {
+        "path": "docs/ai-guardian/remediation/exec-002/evidence/r0/untracked_aig_snapshot.zip",
+        "sha256": "c4d139e5229f25bb48f7e238f346b21921bc824a21fc28eff24eab3c1898edd0",
+        "bytes": 281394
+      },
+      {
+        "path": "docs/ai-guardian/remediation/exec-002/evidence/r0/working-tree.patch",
+        "sha256": "d100a4954ba8b3f6ee83d4ac14ada50b168e1121f5a96f63ca1ea0b3cb5941a9",
+        "bytes": 1243108
+      }
+    ]
+  }
+}

@@ -1,0 +1,128 @@
+[
+  {
+    "path": "docs/landing/ssg-003/evidence/mode-b/s2_input_hashes.json",
+    "bytes": 2749,
+    "sha256": "233f70e82b60db51fe71324ac650ff0a60ea3a4bbc5665a372e9c606df0764b1",
+    "mtime": "2026-12-02T08:50:26.379Z"
+  },
+  {
+    "path": "docs/landing/ssg-003/evidence/mode-b/s4b_git_status_v1.txt",
+    "bytes": 17975,
+    "sha256": "55713fdd4c780e06f8f86400957347f59ee4ff5b1d75447f66249c71906193fc",
+    "mtime": "2026-12-02T08:50:27.294Z"
+  },
+  {
+    "path": "docs/landing/ssg-003/evidence/mode-b/s4b_git_status_v2.txt",
+    "bytes": 34850,
+    "sha256": "b6306188ac712ae696c7a7bd1cbfb3460bcc6620b7e177a9a7fe9d8b66a8d48e",
+    "mtime": "2026-12-02T08:50:27.284Z"
+  },
+  {
+    "path": "docs/landing/ssg-003/evidence/mode-b/s4b_summary.json",
+    "bytes": 1795,
+    "sha256": "cb726833fcb13846057e71d0943a5f9f38fd907fe07cf6a2b392c84b708f8b36",
+    "mtime": "2026-12-02T08:50:27.494Z"
+  },
+  {
+    "path": "docs/landing/ssg-003/evidence/mode-b/s5_source_verification.json",
+    "bytes": 2363,
+    "sha256": "398c21898c6c6c73c97a8193144089eb151daa7ec47e971155bc558e7a452ab3",
+    "mtime": "2026-12-02T08:51:01.378Z"
+  },
+  {
+    "path": "docs/landing/ssg-003/evidence/s1_dist_manifest.json",
+    "bytes": 47275,
+    "sha256": "b091a1522193cabd4dc43ffc42f8a7f2c6f071938670e54623796cfc6a286785",
+    "mtime": "2026-12-02T07:46:44.899Z"
+  },
+  {
+    "path": "docs/landing/ssg-003/evidence/s1_git_diff_head.txt",
+    "bytes": 6119,
+    "sha256": "dff57117c102897b2c44f6f3d5a1f914e2fc2f953366a011ec6fa016ec5b57ab",
+    "mtime": "2026-12-02T07:46:43.101Z"
+  },
+  {
+    "path": "docs/landing/ssg-003/evidence/s1_git_status.txt",
+    "bytes": 17925,
+    "sha256": "44e33c56aeb5f39fef8409920dd33efcdff4483508af4d0a4ec2d0050cbe12c1",
+    "mtime": "2026-12-02T07:46:43.098Z"
+  },
+  {
+    "path": "docs/landing/ssg-003/evidence/s2_agent_fetch_attempt.txt",
+    "bytes": 1896,
+    "sha256": "6f9e938edf96ab2f5853229ea3b90d9e24c7575194383c84e78e7b5f28f3ae69",
+    "mtime": "2026-12-02T07:53:20.890Z"
+  },
+  {
+    "path": "docs/landing/ssg-003/evidence/s2_iso_93532_headers_ssg002.txt",
+    "bytes": 2157,
+    "sha256": "89ef2e23b9109c17137c6431e88984081e5b2bd005a131bc56549b49799dbe3a",
+    "mtime": "2026-12-01T12:39:42.627Z"
+  },
+  {
+    "path": "docs/landing/ssg-003/evidence/s2_iso_93532_page_ssg002.html",
+    "bytes": 5426,
+    "sha256": "108c6b560b0e23419f75f5a7e979274e82ac777ef7dae84640df1f9cb0f30f9f",
+    "mtime": "2026-12-01T12:39:42.632Z"
+  },
+  {
+    "path": "docs/landing/ssg-003/evidence/s4_dependent_locations.txt",
+    "bytes": 8183,
+    "sha256": "1a62c4a1bc903cdfaa66229c6584832173a814e1549a44ba520a9508956ad4e5",
+    "mtime": "2026-12-02T07:50:20.307Z"
+  },
+  {
+    "path": "docs/landing/ssg-003/evidence/s4_patch_apply_check.txt",
+    "bytes": 17789,
+    "sha256": "5e525a3cd7588d01a5ff66262a5a1ac81b4f7959153474596dc08f81bdc5960c",
+    "mtime": "2026-12-02T07:50:15.738Z"
+  },
+  {
+    "path": "docs/landing/ssg-003/evidence/SKANDA_LANDING_SSG_003_CANDIDATE.patch",
+    "bytes": 952,
+    "sha256": "73e49468a511013ddeb63118b061e2ab50aa2f8a27866305ce8a09e5fadd509f",
+    "mtime": "2026-12-02T07:53:20.686Z"
+  },
+  {
+    "path": "docs/landing/ssg-003/ISO_26585_APPROVAL_REGISTER.md",
+    "bytes": 6938,
+    "sha256": "781ab1fa3a585859b886f48b9678a985356b002c80e09af98bfb6f4792279eb0",
+    "mtime": "2026-12-02T08:51:39.955Z"
+  },
+  {
+    "path": "docs/landing/ssg-003/ISO_26585_SOURCE_RECONCILIATION.md",
+    "bytes": 11211,
+    "sha256": "a70a8419e05ac82c47dcb8996cbbe5f5c6a2b47dc83220bfa2207873cec89858",
+    "mtime": "2026-12-02T08:51:35.324Z"
+  },
+  {
+    "path": "docs/landing/ssg-003/SKANDA_LANDING_SSG_003_BUILD_VALIDATION.md",
+    "bytes": 4348,
+    "sha256": "34f2c3fc7e75f42523e78bd9a9c000e99d1a8647b98184e2a8e43c71776f29b0",
+    "mtime": "2026-12-02T08:51:49.819Z"
+  },
+  {
+    "path": "docs/landing/ssg-003/SKANDA_LANDING_SSG_003_FINAL_ACCEPTANCE.md",
+    "bytes": 4850,
+    "sha256": "e789630e4e071684f8c84ce621239f84c719e20dcd7c6b5172af551e8e79fe32",
+    "mtime": "2026-12-02T08:52:14.240Z"
+  },
+  {
+    "path": "docs/landing/ssg-003/SKANDA_LANDING_SSG_003_IMPLEMENTATION_REPORT.md",
+    "bytes": 7708,
+    "sha256": "9decddebed5273d2037295f9a85f15e20034eaeca418fb9adf29c538df8a75e0",
+    "mtime": "2026-12-02T08:51:44.557Z"
+  },
+  {
+    "path": "docs/landing/ssg-003/SKANDA_LANDING_SSG_003_PATCH_REVIEW.md",
+    "bytes": 15515,
+    "sha256": "0909e504326d7fd1dc4f5bcd31cf20d42bcadc77ee556e1aa6d36ef93f17e310",
+    "mtime": "2026-12-02T07:54:51.369Z"
+  },
+  {
+    "path": "docs/landing/ssg-003/SKANDA_LANDING_SSG_003_VISUAL_REGRESSION_REPORT.md",
+    "bytes": 4358,
+    "sha256": "fd0d5d05e1198cc613a0d05e7844fb46eebed2fde0d8435019c28583f1f29d9e",
+    "mtime": "2026-12-02T08:51:54.567Z"
+  }
+]

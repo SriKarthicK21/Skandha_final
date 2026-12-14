@@ -5,7 +5,9 @@ export type SupportedFrameworkKey =
   | 'DPDP'
   | 'BRANDGUARD'
   | 'SOC_2'
-  | 'ISO_22301';
+  | 'ISO_22301'
+  | 'HIPAA'
+  | 'PCI_DSS';
 
 export interface GranularRequirement {
   id: string;
@@ -542,6 +544,24 @@ export function isFrameworkSelected(
           f === 'iso_22301'
       );
 
+    case 'HIPAA':
+      return normalized.some(
+        f =>
+          f.includes('hipaa') ||
+          f.includes('ephi') ||
+          f.includes('healthcare') ||
+          f === 'hipaa'
+      );
+
+    case 'PCI_DSS':
+      return normalized.some(
+        f =>
+          f.includes('pci') ||
+          f.includes('cardholder') ||
+          f.includes('payment') ||
+          f === 'pci_dss'
+      );
+
     default:
       return false;
   }
@@ -658,6 +678,10 @@ export function isModuleAllowed(
   const isBrandguardActive = isFrameworkSelected('BRANDGUARD', selectedFrameworks);
   const isSoc2Active = isFrameworkSelected('SOC_2', selectedFrameworks);
   const isIso22301Active = isFrameworkSelected('ISO_22301', selectedFrameworks);
+  const isHipaaActive = isFrameworkSelected('HIPAA', selectedFrameworks);
+  void isHipaaActive;
+  const isPciDssActive = isFrameworkSelected('PCI_DSS', selectedFrameworks);
+  void isPciDssActive;
 
   // 3. Framework-Exclusive Modules
   // ISO 27001 ISMS specific modules:

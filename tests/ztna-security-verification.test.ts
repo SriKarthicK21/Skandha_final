@@ -19,6 +19,7 @@ import { mintToken, enableZtna, addIdentity, addDevice, addApp, publishPolicy, a
 import { ztnaRouter } from '../server/ztnaRoutes.js';
 import { ztnaRepository } from '../server/repositories/ZtnaRepository.js';
 import { signWebhook } from '../server/services/ztna/ZtnaSecurityEventPipeline.js';
+import { ztnaPolicyEngine } from '../server/services/ztna/ZtnaPolicyEngine.js';
 
 const ALL_PERMS = ['ztna.viewer', 'ztna.analyst', 'ztna.policy_admin', 'ztna.session_admin', 'ztna.approver', 'ztna.integration_admin'];
 
@@ -28,6 +29,9 @@ const ROUTE_PERMISSION: Record<string, string> = {
   'GET /identities': 'ztna.viewer', 'POST /identities/sync': 'ztna.policy_admin', 'POST /identities/:id/lifecycle': 'ztna.session_admin',
   'GET /devices': 'ztna.viewer', 'POST /devices/telemetry': 'ztna.policy_admin', 'GET /policies': 'ztna.viewer',
   'GET /policies/:id/versions': 'ztna.viewer', 'POST /policies': 'ztna.policy_admin', 'POST /policies/:id/publish': 'ztna.policy_admin',
+  'PUT /policies/:id': 'ztna.policy_admin', 'POST /policies/:id/transition': 'ztna.policy_admin', 'POST /policies/:id/rollback': 'ztna.policy_admin',
+  'GET /policies/:id/lint': 'ztna.viewer', 'GET /policies/:id/diff': 'ztna.viewer', 'GET /policies/:id/transitions': 'ztna.viewer',
+  'POST /policies/:id/test': 'ztna.analyst', 'POST /policies/:id/what-if': 'ztna.analyst',
   'POST /evaluate': 'ztna.analyst', 'POST /simulate': 'ztna.analyst', 'GET /decisions': 'ztna.viewer', 'GET /sessions': 'ztna.viewer',
   'POST /sessions/emergency-disconnect': 'ztna.session_admin', 'POST /sessions/:id/terminate': 'ztna.session_admin',
   'POST /sessions/:id/challenge-mfa': 'ztna.session_admin', 'GET /access-requests': 'ztna.viewer', 'POST /access-requests': 'ztna.viewer',
@@ -37,11 +41,16 @@ const ROUTE_PERMISSION: Record<string, string> = {
   'POST /enforcement/reconcile': 'ztna.session_admin', 'GET /drift-findings': 'ztna.viewer', 'GET /slo': 'ztna.viewer',
   'GET /compliance': 'ztna.viewer', 'POST /compliance/export-pack': 'ztna.integration_admin', 'GET /flags': 'ztna.viewer',
   'PUT /flags': 'ztna.integration_admin',
+  // P1 item 7 — Access Decision Intelligence (interim mapping onto existing permissions; see ADR-010)
+  'GET /decisions/meta': 'ztna.viewer', 'GET /decisions/explorer': 'ztna.analyst', 'GET /decisions/analytics': 'ztna.viewer',
+  'POST /decisions/compare': 'ztna.analyst', 'GET /decisions/:id': 'ztna.analyst', 'GET /decisions/:id/explanation': 'ztna.analyst',
+  'GET /decisions/:id/timeline': 'ztna.analyst', 'GET /decisions/:id/policy-trace': 'ztna.analyst', 'GET /decisions/:id/evidence': 'ztna.analyst',
+  'GET /decisions/:id/replays': 'ztna.analyst', 'POST /decisions/:id/replay': 'ztna.policy_admin',
 };
 const STEP_UP_ROUTES = new Set([
-  'POST /connectors/enroll', 'POST /identities/:id/lifecycle', 'POST /policies/:id/publish', 'POST /sessions/emergency-disconnect',
+  'POST /connectors/enroll', 'POST /identities/:id/lifecycle', 'POST /policies/:id/publish', 'POST /policies/:id/transition', 'POST /policies/:id/rollback', 'POST /sessions/emergency-disconnect',
   'POST /sessions/:id/terminate', 'POST /sessions/:id/challenge-mfa', 'POST /access-requests/:id/approve-sponsor',
-  'POST /access-requests/:id/approve-security', 'PUT /flags',
+  'POST /access-requests/:id/approve-security', 'PUT /flags', 'POST /decisions/:id/replay',
 ]);
 
 function routerRoutes(): Array<{ method: string; path: string }> {
@@ -85,6 +94,7 @@ function idFor(path: string): string {
   if (path.startsWith('/policies')) return fixtures.policyId;
   if (path.startsWith('/sessions')) return fixtures.sessionId;
   if (path.startsWith('/access-requests')) return fixtures.requestId;
+  if (path.startsWith('/decisions')) return fixtures.decisionId;
   return 'none';
 }
 
@@ -99,6 +109,7 @@ test('setup: start server and create tenant A fixtures (no seeded data)', async 
   const req = await call('POST', '/access-requests', tok(TENANT_A, 'applicant', ['ztna.viewer']), { targetApplicationId: a.id, requestedDurationHours: 1, justification: 'Fixture access request' });
   assert.equal(req.status, 201, JSON.stringify(req.body));
   fixtures.requestId = req.body.data.id;
+  fixtures.decisionId = (await ztnaPolicyEngine.evaluateAccess({ tenantId: TENANT_A, userId: 'victim', applicationId: a.id, deviceId: 'dv' })).decisionId;
 });
 
 test('Route inventory matches the permission matrix (no unreviewed routes)', () => {
@@ -205,14 +216,31 @@ test('ZTNA-009 over HTTP: applicant identity comes from the token; self-approval
   assert.equal(skip.status, 409);
 });
 
-test('Policy publish over HTTP: author cannot self-publish (403); another admin can (200)', async () => {
+test('Policy lifecycle over HTTP: author cannot self-approve (403 SOD); another admin promotes to ENFORCE (200)', async () => {
   const author = tok(TENANT_A, 'author', ALL_PERMS, true);
-  const draft = await call('POST', '/policies', author, { name: 'HTTP policy', applicationIds: [fixtures.appId], rules: [ALLOW_MANAGED_RULE] });
+  const reviewer = tok(TENANT_A, 'reviewer', ALL_PERMS, true);
+  const draft = await call('POST', '/policies', author, {
+    name: 'HTTP policy', applicationIds: [fixtures.appId], rules: [ALLOW_MANAGED_RULE],
+    testCases: [{ name: 'unknown denied', request: { userId: 'nobody', applicationId: fixtures.appId }, expectedDecision: 'DENY' }],
+  });
   assert.equal(draft.status, 201, JSON.stringify(draft.body));
-  const self = await call('POST', `/policies/${draft.body.data.id}/publish`, author);
+  const id = draft.body.data.id;
+  const early = await call('POST', `/policies/${id}/publish`, reviewer);
+  assert.equal(early.status, 409, JSON.stringify(early.body));
+  const sim = await call('POST', `/policies/${id}/transition`, author, { targetStatus: 'SIMULATE', reason: 'ready for simulation' });
+  assert.equal(sim.status, 200, JSON.stringify(sim.body));
+  const noReason = await call('POST', `/policies/${id}/transition`, reviewer, { targetStatus: 'MONITOR' });
+  assert.equal(noReason.status, 400);
+  const self = await call('POST', `/policies/${id}/transition`, author, { targetStatus: 'MONITOR', reason: 'self approval' });
   assert.equal(self.status, 403); assert.equal(self.body.code, 'SOD_VIOLATION');
-  const ok = await call('POST', `/policies/${draft.body.data.id}/publish`, tok(TENANT_A, 'reviewer', ALL_PERMS, true));
-  assert.equal(ok.status, 200); assert.equal(ok.body.data.status, 'PUBLISHED');
+  const mon = await call('POST', `/policies/${id}/transition`, reviewer, { targetStatus: 'MONITOR', reason: 'independent approval' });
+  assert.equal(mon.status, 200, JSON.stringify(mon.body));
+  const selfPub = await call('POST', `/policies/${id}/publish`, author);
+  assert.equal(selfPub.status, 403); assert.equal(selfPub.body.code, 'SOD_VIOLATION');
+  const ok = await call('POST', `/policies/${id}/publish`, reviewer, { reason: 'shadow results reviewed' });
+  assert.equal(ok.status, 200); assert.equal(ok.body.data.status, 'ENFORCE'); assert.equal(ok.body.data.enforcedVersion, 1);
+  const hist = await call('GET', `/policies/${id}/transitions`, author);
+  assert.deepEqual(hist.body.data.map((x: any) => x.toStatus), ['ENFORCE', 'MONITOR', 'SIMULATE']); // newest first
 });
 
 test('Webhook over HTTP: bad signature 401, stale timestamp 401, missing key 400, replay deduplicated, valid 202', async () => {

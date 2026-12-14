@@ -87,7 +87,10 @@ function getRoleStyle(canonicalRole: string) {
 // ── API helper ────────────────────────────────────────────────────────────────
 
 async function apiCall(path: string, options: RequestInit = {}) {
-  const token = localStorage.getItem('skanda_auth_token') || sessionStorage.getItem('skanda_auth_token');
+  const token =
+    localStorage.getItem('grc_portal_state_v1_session_token') ||
+    localStorage.getItem('skanda_auth_token') ||
+    sessionStorage.getItem('skanda_auth_token');
   const res = await fetch(`/api/v1/admin${path}`, {
     ...options,
     headers: {
@@ -141,6 +144,22 @@ export const UserAccessManagementModule: React.FC = () => {
   // Invite form
   const [inviteForm, setInviteForm] = useState({ email: '', role: 'GRC_ANALYST', temporaryPassword: '' });
   const [inviteLoading, setInviteLoading] = useState(false);
+
+  useEffect(() => {
+    if (!inviteModal && !roleModal && !engagementModal && !historyModal) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        setInviteModal(false);
+        setRoleModal(null);
+        setEngagementModal(null);
+        setHistoryModal(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown, true);
+    return () => window.removeEventListener('keydown', onKeyDown, true);
+  }, [inviteModal, roleModal, engagementModal, historyModal]);
 
   const fetchUsers = useCallback(async () => {
     try {
@@ -545,13 +564,15 @@ export const UserAccessManagementModule: React.FC = () => {
       </div>
 
       {/* ── Invite User Modal ── */}
-      <AnimatePresence>
         {inviteModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
+          <div
+            onClick={e => { if (e.target === e.currentTarget) setInviteModal(false); }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm"
+          >
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Invite User"
               className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-xl w-full max-w-md"
             >
               <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800">
@@ -612,16 +633,18 @@ export const UserAccessManagementModule: React.FC = () => {
                   {inviteLoading ? 'Inviting…' : 'Send Invitation'}
                 </button>
               </div>
-            </motion.div>
+            </div>
           </div>
         )}
-      </AnimatePresence>
 
       {/* ── Role Change Modal ── */}
       <AnimatePresence>
         {roleModal && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Change Role"
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}

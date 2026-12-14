@@ -1,0 +1,27 @@
+diff --git a/server/services/ztna/ZtnaSchemaGuard.ts b/server/services/ztna/ZtnaSchemaGuard.ts
+index b49a294..6c1211d 100644
+--- a/server/services/ztna/ZtnaSchemaGuard.ts
++++ b/server/services/ztna/ZtnaSchemaGuard.ts
+@@ -42,10 +42,19 @@ export function ztnaSchemaPolicy(dbPath: string): SchemaPolicy {
+     return { mode: 'VERIFY_ONLY', reason: 'SKANDA_ZTNA_SCHEMA_DB_ALLOWLIST is empty', dbPath: resolved };
+   }
+   const target = norm(resolved);
+-  const ok = allow.some(a => {
+-    const prefix = norm(a);
++  const under = (prefixRaw: string) => {
++    const prefix = norm(prefixRaw);
+     return target === prefix || target.startsWith(prefix.endsWith(path.sep) ? prefix : prefix + path.sep);
+-  });
++  };
++  // L9C §4.3 (PROPOSED for ZTNA owner approval): protected locations that no allowlist can override — the
++  // repository's own data directory (default database location, resolved from the process cwd) plus any entry of
++  // SKANDA_ZTNA_SCHEMA_PROTECTED_PATHS. Schema there is provisioned only by the governed migration job.
++  const protectedPaths = [path.resolve(process.cwd(), 'data'),
++    ...String(process.env.SKANDA_ZTNA_SCHEMA_PROTECTED_PATHS || '').split(';').map(s => s.trim()).filter(Boolean)];
++  if (protectedPaths.some(under)) {
++    return { mode: 'VERIFY_ONLY', reason: 'database path is a protected location (repository data directory or SKANDA_ZTNA_SCHEMA_PROTECTED_PATHS)', dbPath: resolved };
++  }
++  const ok = allow.some(under);
+   return ok
+     ? { mode: 'AUTO_CREATE', reason: 'explicitly enabled for an allowlisted database path (non-production)', dbPath: resolved }
+     : { mode: 'VERIFY_ONLY', reason: 'database path is not in SKANDA_ZTNA_SCHEMA_DB_ALLOWLIST', dbPath: resolved };

@@ -1,0 +1,1954 @@
+{
+ "G01": {
+  "decision": "ALLOW",
+  "reasons": [
+   "Rule \"Allow managed encrypted devices\" of policy \"Test policy\" (v1) matched (ALLOW)"
+  ],
+  "obligations": {
+   "maxSessionDurationMinutes": 240
+  },
+  "decidingPolicy": "Test policy",
+  "decidingVersion": 1,
+  "trace": [
+   {
+    "step": "BASELINE",
+    "attribute": "identity.accountStatus",
+    "value": "ACTIVE",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "Account must be ACTIVE"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "identity.riskLevel",
+    "value": "LOW",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "CRITICAL ⇒ DENY, HIGH ⇒ STEP_UP"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "application.sensitivity",
+    "value": "CONFIDENTIAL",
+    "source": "ZTNA_APPLICATIONS",
+    "result": "INFO",
+    "detail": "Non-PUBLIC applications require a verified, compliant, fresh device bound to the user"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.boundToUser",
+    "value": true,
+    "source": "MICROSOFT_INTUNE",
+    "result": "PASS",
+    "detail": "device owner u1"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.postureStatus",
+    "value": "COMPLIANT",
+    "source": "MICROSOFT_INTUNE",
+    "result": "PASS",
+    "detail": "TTL 3600s; provenance MANUAL_API_SUBMISSION"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-allow-managed",
+    "attribute": "allowedUserGroups",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "PASS",
+    "detail": "user groups [grp-eng] vs required any of [grp-eng]"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-allow-managed",
+    "attribute": "maxIdentityRiskScore",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "PASS",
+    "detail": "identity risk 0 <= 50"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-allow-managed",
+    "attribute": "requireCorporateManagedDevice",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "PASS",
+    "detail": "device type CORPORATE_MANAGED"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-allow-managed",
+    "attribute": "requireDiskEncryption",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "PASS",
+    "detail": "disk encryption true"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-allow-managed",
+    "attribute": "requireActiveEdr",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "PASS",
+    "detail": "EDR active true"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-allow-managed",
+    "attribute": "rule.matched",
+    "value": true,
+    "source": "policy v1",
+    "result": "INFO",
+    "detail": "effect ALLOW"
+   },
+   {
+    "step": "COMBINING",
+    "attribute": "decision",
+    "value": "ALLOW",
+    "source": "skanda-pdp-2.0.0",
+    "result": "INFO",
+    "detail": "most-restrictive(baseline=ALLOW, policy=ALLOW)"
+   }
+  ]
+ },
+ "G02": {
+  "decision": "DENY",
+  "reasons": [
+   "No enforced policy applies to this application (deny by default)"
+  ],
+  "obligations": {},
+  "decidingPolicy": null,
+  "decidingVersion": 0,
+  "trace": [
+   {
+    "step": "BASELINE",
+    "attribute": "identity.accountStatus",
+    "value": "ACTIVE",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "Account must be ACTIVE"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "identity.riskLevel",
+    "value": "LOW",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "CRITICAL ⇒ DENY, HIGH ⇒ STEP_UP"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "application.sensitivity",
+    "value": "CONFIDENTIAL",
+    "source": "ZTNA_APPLICATIONS",
+    "result": "INFO",
+    "detail": "Non-PUBLIC applications require a verified, compliant, fresh device bound to the user"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.boundToUser",
+    "value": true,
+    "source": "MICROSOFT_INTUNE",
+    "result": "PASS",
+    "detail": "device owner u1"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.postureStatus",
+    "value": "COMPLIANT",
+    "source": "MICROSOFT_INTUNE",
+    "result": "PASS",
+    "detail": "TTL 3600s; provenance MANUAL_API_SUBMISSION"
+   },
+   {
+    "step": "COMBINING",
+    "attribute": "decision",
+    "value": "DENY",
+    "source": "skanda-pdp-2.0.0",
+    "result": "INFO",
+    "detail": "most-restrictive(baseline=ALLOW, policy=DENY)"
+   }
+  ]
+ },
+ "G03": {
+  "decision": "DENY",
+  "reasons": [
+   "No policy rule permitted this request (deny by default)"
+  ],
+  "obligations": {},
+  "decidingPolicy": null,
+  "decidingVersion": 0,
+  "trace": [
+   {
+    "step": "BASELINE",
+    "attribute": "identity.accountStatus",
+    "value": "ACTIVE",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "Account must be ACTIVE"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "identity.riskLevel",
+    "value": "LOW",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "CRITICAL ⇒ DENY, HIGH ⇒ STEP_UP"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "application.sensitivity",
+    "value": "CONFIDENTIAL",
+    "source": "ZTNA_APPLICATIONS",
+    "result": "INFO",
+    "detail": "Non-PUBLIC applications require a verified, compliant, fresh device bound to the user"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.boundToUser",
+    "value": true,
+    "source": "MICROSOFT_INTUNE",
+    "result": "PASS",
+    "detail": "device owner u1"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.postureStatus",
+    "value": "COMPLIANT",
+    "source": "MICROSOFT_INTUNE",
+    "result": "PASS",
+    "detail": "TTL 3600s; provenance MANUAL_API_SUBMISSION"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-group",
+    "attribute": "allowedUserGroups",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "FAIL",
+    "detail": "user groups [grp-eng] vs required any of [grp-finance-only]"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-group",
+    "attribute": "rule.matched",
+    "value": false,
+    "source": "policy v1",
+    "result": "INFO",
+    "detail": "effect ALLOW"
+   },
+   {
+    "step": "COMBINING",
+    "attribute": "decision",
+    "value": "DENY",
+    "source": "skanda-pdp-2.0.0",
+    "result": "INFO",
+    "detail": "most-restrictive(baseline=ALLOW, policy=DENY)"
+   }
+  ]
+ },
+ "G04": {
+  "decision": "DENY",
+  "reasons": [
+   "Identity not registered in tenant directory",
+   "Device is not bound to the requesting user",
+   "No policy rule permitted this request (deny by default)"
+  ],
+  "obligations": {},
+  "decidingPolicy": null,
+  "decidingVersion": 0,
+  "trace": [
+   {
+    "step": "BASELINE",
+    "attribute": "identity.exists",
+    "value": false,
+    "source": "ZTNA_IDENTITY_LINKS",
+    "result": "FAIL",
+    "detail": "No identity link for user"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "application.sensitivity",
+    "value": "CONFIDENTIAL",
+    "source": "ZTNA_APPLICATIONS",
+    "result": "INFO",
+    "detail": "Non-PUBLIC applications require a verified, compliant, fresh device bound to the user"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.boundToUser",
+    "value": false,
+    "source": "MICROSOFT_INTUNE",
+    "result": "FAIL",
+    "detail": "device owner u1"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.postureStatus",
+    "value": "COMPLIANT",
+    "source": "MICROSOFT_INTUNE",
+    "result": "PASS",
+    "detail": "TTL 3600s; provenance MANUAL_API_SUBMISSION"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-allow-managed",
+    "attribute": "allowedUserGroups",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "FAIL",
+    "detail": "user groups [] vs required any of [grp-eng]"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-allow-managed",
+    "attribute": "maxIdentityRiskScore",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "FAIL",
+    "detail": "identity risk UNKNOWN <= 50"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-allow-managed",
+    "attribute": "requireCorporateManagedDevice",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "PASS",
+    "detail": "device type CORPORATE_MANAGED"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-allow-managed",
+    "attribute": "requireDiskEncryption",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "PASS",
+    "detail": "disk encryption true"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-allow-managed",
+    "attribute": "requireActiveEdr",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "PASS",
+    "detail": "EDR active true"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-allow-managed",
+    "attribute": "rule.matched",
+    "value": false,
+    "source": "policy v1",
+    "result": "INFO",
+    "detail": "effect ALLOW"
+   },
+   {
+    "step": "COMBINING",
+    "attribute": "decision",
+    "value": "DENY",
+    "source": "skanda-pdp-2.0.0",
+    "result": "INFO",
+    "detail": "most-restrictive(baseline=DENY, policy=DENY)"
+   }
+  ]
+ },
+ "G05": {
+  "decision": "DENY",
+  "reasons": [
+   "User account is SUSPENDED",
+   "Identity risk is HIGH; step-up authentication required",
+   "No policy rule permitted this request (deny by default)"
+  ],
+  "obligations": {},
+  "decidingPolicy": null,
+  "decidingVersion": 0,
+  "trace": [
+   {
+    "step": "BASELINE",
+    "attribute": "identity.accountStatus",
+    "value": "SUSPENDED",
+    "source": "MANUAL_API",
+    "result": "FAIL",
+    "detail": "Account must be ACTIVE"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "identity.riskLevel",
+    "value": "HIGH",
+    "source": "MANUAL_API",
+    "result": "FAIL",
+    "detail": "CRITICAL ⇒ DENY, HIGH ⇒ STEP_UP"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "application.sensitivity",
+    "value": "CONFIDENTIAL",
+    "source": "ZTNA_APPLICATIONS",
+    "result": "INFO",
+    "detail": "Non-PUBLIC applications require a verified, compliant, fresh device bound to the user"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.boundToUser",
+    "value": true,
+    "source": "MICROSOFT_INTUNE",
+    "result": "PASS",
+    "detail": "device owner u1"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.postureStatus",
+    "value": "COMPLIANT",
+    "source": "MICROSOFT_INTUNE",
+    "result": "PASS",
+    "detail": "TTL 3600s; provenance MANUAL_API_SUBMISSION"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-allow-managed",
+    "attribute": "allowedUserGroups",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "PASS",
+    "detail": "user groups [grp-eng] vs required any of [grp-eng]"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-allow-managed",
+    "attribute": "maxIdentityRiskScore",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "FAIL",
+    "detail": "identity risk 80 <= 50"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-allow-managed",
+    "attribute": "requireCorporateManagedDevice",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "PASS",
+    "detail": "device type CORPORATE_MANAGED"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-allow-managed",
+    "attribute": "requireDiskEncryption",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "PASS",
+    "detail": "disk encryption true"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-allow-managed",
+    "attribute": "requireActiveEdr",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "PASS",
+    "detail": "EDR active true"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-allow-managed",
+    "attribute": "rule.matched",
+    "value": false,
+    "source": "policy v1",
+    "result": "INFO",
+    "detail": "effect ALLOW"
+   },
+   {
+    "step": "COMBINING",
+    "attribute": "decision",
+    "value": "DENY",
+    "source": "skanda-pdp-2.0.0",
+    "result": "INFO",
+    "detail": "most-restrictive(baseline=DENY, policy=DENY)"
+   }
+  ]
+ },
+ "G06": {
+  "decision": "DENY",
+  "reasons": [
+   "Identity risk is CRITICAL",
+   "Rule \"Engineers\" of policy \"Test policy\" (v1) matched (ALLOW)"
+  ],
+  "obligations": {},
+  "decidingPolicy": "Test policy",
+  "decidingVersion": 1,
+  "trace": [
+   {
+    "step": "BASELINE",
+    "attribute": "identity.accountStatus",
+    "value": "ACTIVE",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "Account must be ACTIVE"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "identity.riskLevel",
+    "value": "CRITICAL",
+    "source": "MANUAL_API",
+    "result": "FAIL",
+    "detail": "CRITICAL ⇒ DENY, HIGH ⇒ STEP_UP"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "application.sensitivity",
+    "value": "CONFIDENTIAL",
+    "source": "ZTNA_APPLICATIONS",
+    "result": "INFO",
+    "detail": "Non-PUBLIC applications require a verified, compliant, fresh device bound to the user"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.boundToUser",
+    "value": true,
+    "source": "MICROSOFT_INTUNE",
+    "result": "PASS",
+    "detail": "device owner u1"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.postureStatus",
+    "value": "COMPLIANT",
+    "source": "MICROSOFT_INTUNE",
+    "result": "PASS",
+    "detail": "TTL 3600s; provenance MANUAL_API_SUBMISSION"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-group",
+    "attribute": "allowedUserGroups",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "PASS",
+    "detail": "user groups [grp-eng] vs required any of [grp-eng]"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-group",
+    "attribute": "rule.matched",
+    "value": true,
+    "source": "policy v1",
+    "result": "INFO",
+    "detail": "effect ALLOW"
+   },
+   {
+    "step": "COMBINING",
+    "attribute": "decision",
+    "value": "DENY",
+    "source": "skanda-pdp-2.0.0",
+    "result": "INFO",
+    "detail": "most-restrictive(baseline=DENY, policy=ALLOW)"
+   }
+  ]
+ },
+ "G07": {
+  "decision": "STEP_UP_AUTHENTICATION",
+  "reasons": [
+   "Identity risk is HIGH; step-up authentication required",
+   "Rule \"Engineers\" of policy \"Test policy\" (v1) matched (ALLOW)"
+  ],
+  "obligations": {},
+  "decidingPolicy": "Test policy",
+  "decidingVersion": 1,
+  "trace": [
+   {
+    "step": "BASELINE",
+    "attribute": "identity.accountStatus",
+    "value": "ACTIVE",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "Account must be ACTIVE"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "identity.riskLevel",
+    "value": "HIGH",
+    "source": "MANUAL_API",
+    "result": "FAIL",
+    "detail": "CRITICAL ⇒ DENY, HIGH ⇒ STEP_UP"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "application.sensitivity",
+    "value": "CONFIDENTIAL",
+    "source": "ZTNA_APPLICATIONS",
+    "result": "INFO",
+    "detail": "Non-PUBLIC applications require a verified, compliant, fresh device bound to the user"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.boundToUser",
+    "value": true,
+    "source": "MICROSOFT_INTUNE",
+    "result": "PASS",
+    "detail": "device owner u1"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.postureStatus",
+    "value": "COMPLIANT",
+    "source": "MICROSOFT_INTUNE",
+    "result": "PASS",
+    "detail": "TTL 3600s; provenance MANUAL_API_SUBMISSION"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-group",
+    "attribute": "requireDiskEncryption",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "PASS",
+    "detail": "disk encryption true"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-group",
+    "attribute": "rule.matched",
+    "value": true,
+    "source": "policy v1",
+    "result": "INFO",
+    "detail": "effect ALLOW"
+   },
+   {
+    "step": "COMBINING",
+    "attribute": "decision",
+    "value": "STEP_UP_AUTHENTICATION",
+    "source": "skanda-pdp-2.0.0",
+    "result": "INFO",
+    "detail": "most-restrictive(baseline=STEP_UP_AUTHENTICATION, policy=ALLOW)"
+   }
+  ]
+ },
+ "G08": {
+  "decision": "DENY",
+  "reasons": [
+   "Identity risk level unknown (BOGUS)",
+   "Rule \"Engineers\" of policy \"Test policy\" (v1) matched (ALLOW)"
+  ],
+  "obligations": {},
+  "decidingPolicy": "Test policy",
+  "decidingVersion": 1,
+  "trace": [
+   {
+    "step": "BASELINE",
+    "attribute": "identity.accountStatus",
+    "value": "ACTIVE",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "Account must be ACTIVE"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "identity.riskLevel",
+    "value": "BOGUS",
+    "source": "MANUAL_API",
+    "result": "FAIL",
+    "detail": "CRITICAL ⇒ DENY, HIGH ⇒ STEP_UP"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "application.sensitivity",
+    "value": "CONFIDENTIAL",
+    "source": "ZTNA_APPLICATIONS",
+    "result": "INFO",
+    "detail": "Non-PUBLIC applications require a verified, compliant, fresh device bound to the user"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.boundToUser",
+    "value": true,
+    "source": "MICROSOFT_INTUNE",
+    "result": "PASS",
+    "detail": "device owner u1"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.postureStatus",
+    "value": "COMPLIANT",
+    "source": "MICROSOFT_INTUNE",
+    "result": "PASS",
+    "detail": "TTL 3600s; provenance MANUAL_API_SUBMISSION"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-group",
+    "attribute": "allowedUserGroups",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "PASS",
+    "detail": "user groups [grp-eng] vs required any of [grp-eng]"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-group",
+    "attribute": "rule.matched",
+    "value": true,
+    "source": "policy v1",
+    "result": "INFO",
+    "detail": "effect ALLOW"
+   },
+   {
+    "step": "COMBINING",
+    "attribute": "decision",
+    "value": "DENY",
+    "source": "skanda-pdp-2.0.0",
+    "result": "INFO",
+    "detail": "most-restrictive(baseline=DENY, policy=ALLOW)"
+   }
+  ]
+ },
+ "G09": {
+  "decision": "DENY",
+  "reasons": [
+   "Requested application does not exist or is not registered",
+   "No enforced policy applies to this application (deny by default)"
+  ],
+  "obligations": {},
+  "decidingPolicy": null,
+  "decidingVersion": 0,
+  "trace": [
+   {
+    "step": "BASELINE",
+    "attribute": "identity.accountStatus",
+    "value": "ACTIVE",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "Account must be ACTIVE"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "identity.riskLevel",
+    "value": "LOW",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "CRITICAL ⇒ DENY, HIGH ⇒ STEP_UP"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "application.exists",
+    "value": false,
+    "source": "ZTNA_APPLICATIONS",
+    "result": "FAIL",
+    "detail": "Unknown application"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.boundToUser",
+    "value": true,
+    "source": "MICROSOFT_INTUNE",
+    "result": "PASS",
+    "detail": "device owner u1"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.postureStatus",
+    "value": "COMPLIANT",
+    "source": "MICROSOFT_INTUNE",
+    "result": "PASS",
+    "detail": "TTL 3600s; provenance MANUAL_API_SUBMISSION"
+   },
+   {
+    "step": "COMBINING",
+    "attribute": "decision",
+    "value": "DENY",
+    "source": "skanda-pdp-2.0.0",
+    "result": "INFO",
+    "detail": "most-restrictive(baseline=DENY, policy=DENY)"
+   }
+  ]
+ },
+ "G10": {
+  "decision": "DENY",
+  "reasons": [
+   "Non-public resource requires a registered device",
+   "Rule \"Engineers\" of policy \"Test policy\" (v1) matched (ALLOW)"
+  ],
+  "obligations": {},
+  "decidingPolicy": "Test policy",
+  "decidingVersion": 1,
+  "trace": [
+   {
+    "step": "BASELINE",
+    "attribute": "identity.accountStatus",
+    "value": "ACTIVE",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "Account must be ACTIVE"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "identity.riskLevel",
+    "value": "LOW",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "CRITICAL ⇒ DENY, HIGH ⇒ STEP_UP"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "application.sensitivity",
+    "value": "CONFIDENTIAL",
+    "source": "ZTNA_APPLICATIONS",
+    "result": "INFO",
+    "detail": "Non-PUBLIC applications require a verified, compliant, fresh device bound to the user"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.exists",
+    "value": false,
+    "source": "ZTNA_DEVICE_POSTURES",
+    "result": "FAIL",
+    "detail": "No posture record"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-group",
+    "attribute": "allowedUserGroups",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "PASS",
+    "detail": "user groups [grp-eng] vs required any of [grp-eng]"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-group",
+    "attribute": "rule.matched",
+    "value": true,
+    "source": "policy v1",
+    "result": "INFO",
+    "detail": "effect ALLOW"
+   },
+   {
+    "step": "COMBINING",
+    "attribute": "decision",
+    "value": "DENY",
+    "source": "skanda-pdp-2.0.0",
+    "result": "INFO",
+    "detail": "most-restrictive(baseline=DENY, policy=ALLOW)"
+   }
+  ]
+ },
+ "G11": {
+  "decision": "DENY",
+  "reasons": [
+   "Device not registered in tenant",
+   "Rule \"Engineers\" of policy \"Test policy\" (v1) matched (ALLOW)"
+  ],
+  "obligations": {},
+  "decidingPolicy": "Test policy",
+  "decidingVersion": 1,
+  "trace": [
+   {
+    "step": "BASELINE",
+    "attribute": "identity.accountStatus",
+    "value": "ACTIVE",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "Account must be ACTIVE"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "identity.riskLevel",
+    "value": "LOW",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "CRITICAL ⇒ DENY, HIGH ⇒ STEP_UP"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "application.sensitivity",
+    "value": "CONFIDENTIAL",
+    "source": "ZTNA_APPLICATIONS",
+    "result": "INFO",
+    "detail": "Non-PUBLIC applications require a verified, compliant, fresh device bound to the user"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.exists",
+    "value": false,
+    "source": "ZTNA_DEVICE_POSTURES",
+    "result": "FAIL",
+    "detail": "No posture record"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-group",
+    "attribute": "allowedUserGroups",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "PASS",
+    "detail": "user groups [grp-eng] vs required any of [grp-eng]"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-group",
+    "attribute": "rule.matched",
+    "value": true,
+    "source": "policy v1",
+    "result": "INFO",
+    "detail": "effect ALLOW"
+   },
+   {
+    "step": "COMBINING",
+    "attribute": "decision",
+    "value": "DENY",
+    "source": "skanda-pdp-2.0.0",
+    "result": "INFO",
+    "detail": "most-restrictive(baseline=DENY, policy=ALLOW)"
+   }
+  ]
+ },
+ "G12": {
+  "decision": "DENY",
+  "reasons": [
+   "Device is not bound to the requesting user",
+   "Rule \"Engineers\" of policy \"Test policy\" (v1) matched (ALLOW)"
+  ],
+  "obligations": {},
+  "decidingPolicy": "Test policy",
+  "decidingVersion": 1,
+  "trace": [
+   {
+    "step": "BASELINE",
+    "attribute": "identity.accountStatus",
+    "value": "ACTIVE",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "Account must be ACTIVE"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "identity.riskLevel",
+    "value": "LOW",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "CRITICAL ⇒ DENY, HIGH ⇒ STEP_UP"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "application.sensitivity",
+    "value": "CONFIDENTIAL",
+    "source": "ZTNA_APPLICATIONS",
+    "result": "INFO",
+    "detail": "Non-PUBLIC applications require a verified, compliant, fresh device bound to the user"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.boundToUser",
+    "value": false,
+    "source": "MICROSOFT_INTUNE",
+    "result": "FAIL",
+    "detail": "device owner u1"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.postureStatus",
+    "value": "COMPLIANT",
+    "source": "MICROSOFT_INTUNE",
+    "result": "PASS",
+    "detail": "TTL 3600s; provenance MANUAL_API_SUBMISSION"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-group",
+    "attribute": "allowedUserGroups",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "PASS",
+    "detail": "user groups [grp-eng] vs required any of [grp-eng]"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-group",
+    "attribute": "rule.matched",
+    "value": true,
+    "source": "policy v1",
+    "result": "INFO",
+    "detail": "effect ALLOW"
+   },
+   {
+    "step": "COMBINING",
+    "attribute": "decision",
+    "value": "DENY",
+    "source": "skanda-pdp-2.0.0",
+    "result": "INFO",
+    "detail": "most-restrictive(baseline=DENY, policy=ALLOW)"
+   }
+  ]
+ },
+ "G13": {
+  "decision": "DENY",
+  "reasons": [
+   "Device is QUARANTINED",
+   "Rule \"Engineers\" of policy \"Test policy\" (v1) matched (ALLOW)"
+  ],
+  "obligations": {},
+  "decidingPolicy": "Test policy",
+  "decidingVersion": 1,
+  "trace": [
+   {
+    "step": "BASELINE",
+    "attribute": "identity.accountStatus",
+    "value": "ACTIVE",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "Account must be ACTIVE"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "identity.riskLevel",
+    "value": "LOW",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "CRITICAL ⇒ DENY, HIGH ⇒ STEP_UP"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "application.sensitivity",
+    "value": "CONFIDENTIAL",
+    "source": "ZTNA_APPLICATIONS",
+    "result": "INFO",
+    "detail": "Non-PUBLIC applications require a verified, compliant, fresh device bound to the user"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.boundToUser",
+    "value": true,
+    "source": "MICROSOFT_INTUNE",
+    "result": "PASS",
+    "detail": "device owner u1"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.postureStatus",
+    "value": "QUARANTINED",
+    "source": "MICROSOFT_INTUNE",
+    "result": "FAIL",
+    "detail": "TTL 3600s; provenance MANUAL_API_SUBMISSION"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-group",
+    "attribute": "allowedUserGroups",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "PASS",
+    "detail": "user groups [grp-eng] vs required any of [grp-eng]"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-group",
+    "attribute": "rule.matched",
+    "value": true,
+    "source": "policy v1",
+    "result": "INFO",
+    "detail": "effect ALLOW"
+   },
+   {
+    "step": "COMBINING",
+    "attribute": "decision",
+    "value": "DENY",
+    "source": "skanda-pdp-2.0.0",
+    "result": "INFO",
+    "detail": "most-restrictive(baseline=DENY, policy=ALLOW)"
+   }
+  ]
+ },
+ "G14": {
+  "decision": "REQUIRE_DEVICE_REMEDIATION",
+  "reasons": [
+   "Device telemetry is stale; fresh attestation required",
+   "Rule \"Engineers\" of policy \"Test policy\" (v1) matched (ALLOW)"
+  ],
+  "obligations": {},
+  "decidingPolicy": "Test policy",
+  "decidingVersion": 1,
+  "trace": [
+   {
+    "step": "BASELINE",
+    "attribute": "identity.accountStatus",
+    "value": "ACTIVE",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "Account must be ACTIVE"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "identity.riskLevel",
+    "value": "LOW",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "CRITICAL ⇒ DENY, HIGH ⇒ STEP_UP"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "application.sensitivity",
+    "value": "CONFIDENTIAL",
+    "source": "ZTNA_APPLICATIONS",
+    "result": "INFO",
+    "detail": "Non-PUBLIC applications require a verified, compliant, fresh device bound to the user"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.boundToUser",
+    "value": true,
+    "source": "MICROSOFT_INTUNE",
+    "result": "PASS",
+    "detail": "device owner u1"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.postureStatus",
+    "value": "STALE_TELEMETRY",
+    "source": "MICROSOFT_INTUNE",
+    "result": "FAIL",
+    "detail": "TTL 3600s; provenance MANUAL_API_SUBMISSION"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-group",
+    "attribute": "allowedUserGroups",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "PASS",
+    "detail": "user groups [grp-eng] vs required any of [grp-eng]"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-group",
+    "attribute": "rule.matched",
+    "value": true,
+    "source": "policy v1",
+    "result": "INFO",
+    "detail": "effect ALLOW"
+   },
+   {
+    "step": "COMBINING",
+    "attribute": "decision",
+    "value": "REQUIRE_DEVICE_REMEDIATION",
+    "source": "skanda-pdp-2.0.0",
+    "result": "INFO",
+    "detail": "most-restrictive(baseline=REQUIRE_DEVICE_REMEDIATION, policy=ALLOW)"
+   }
+  ]
+ },
+ "G15": {
+  "decision": "REQUIRE_DEVICE_REMEDIATION",
+  "reasons": [
+   "Device is non-compliant: Disk encryption disabled",
+   "Rule \"Engineers\" of policy \"Test policy\" (v1) matched (ALLOW)"
+  ],
+  "obligations": {},
+  "decidingPolicy": "Test policy",
+  "decidingVersion": 1,
+  "trace": [
+   {
+    "step": "BASELINE",
+    "attribute": "identity.accountStatus",
+    "value": "ACTIVE",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "Account must be ACTIVE"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "identity.riskLevel",
+    "value": "LOW",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "CRITICAL ⇒ DENY, HIGH ⇒ STEP_UP"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "application.sensitivity",
+    "value": "CONFIDENTIAL",
+    "source": "ZTNA_APPLICATIONS",
+    "result": "INFO",
+    "detail": "Non-PUBLIC applications require a verified, compliant, fresh device bound to the user"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.boundToUser",
+    "value": true,
+    "source": "MICROSOFT_INTUNE",
+    "result": "PASS",
+    "detail": "device owner u1"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.postureStatus",
+    "value": "NON_COMPLIANT",
+    "source": "MICROSOFT_INTUNE",
+    "result": "FAIL",
+    "detail": "TTL 3600s; provenance MANUAL_API_SUBMISSION"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-group",
+    "attribute": "allowedUserGroups",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "PASS",
+    "detail": "user groups [grp-eng] vs required any of [grp-eng]"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-group",
+    "attribute": "rule.matched",
+    "value": true,
+    "source": "policy v1",
+    "result": "INFO",
+    "detail": "effect ALLOW"
+   },
+   {
+    "step": "COMBINING",
+    "attribute": "decision",
+    "value": "REQUIRE_DEVICE_REMEDIATION",
+    "source": "skanda-pdp-2.0.0",
+    "result": "INFO",
+    "detail": "most-restrictive(baseline=REQUIRE_DEVICE_REMEDIATION, policy=ALLOW)"
+   }
+  ]
+ },
+ "G16": {
+  "decision": "DENY",
+  "reasons": [
+   "Device posture is UNVERIFIED",
+   "Rule \"Engineers\" of policy \"Test policy\" (v1) matched (ALLOW)"
+  ],
+  "obligations": {},
+  "decidingPolicy": "Test policy",
+  "decidingVersion": 1,
+  "trace": [
+   {
+    "step": "BASELINE",
+    "attribute": "identity.accountStatus",
+    "value": "ACTIVE",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "Account must be ACTIVE"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "identity.riskLevel",
+    "value": "LOW",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "CRITICAL ⇒ DENY, HIGH ⇒ STEP_UP"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "application.sensitivity",
+    "value": "CONFIDENTIAL",
+    "source": "ZTNA_APPLICATIONS",
+    "result": "INFO",
+    "detail": "Non-PUBLIC applications require a verified, compliant, fresh device bound to the user"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.boundToUser",
+    "value": true,
+    "source": "MICROSOFT_INTUNE",
+    "result": "PASS",
+    "detail": "device owner u1"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.postureStatus",
+    "value": "UNVERIFIED",
+    "source": "MICROSOFT_INTUNE",
+    "result": "FAIL",
+    "detail": "TTL 3600s; provenance MANUAL_API_SUBMISSION"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-group",
+    "attribute": "allowedUserGroups",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "PASS",
+    "detail": "user groups [grp-eng] vs required any of [grp-eng]"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-group",
+    "attribute": "rule.matched",
+    "value": true,
+    "source": "policy v1",
+    "result": "INFO",
+    "detail": "effect ALLOW"
+   },
+   {
+    "step": "COMBINING",
+    "attribute": "decision",
+    "value": "DENY",
+    "source": "skanda-pdp-2.0.0",
+    "result": "INFO",
+    "detail": "most-restrictive(baseline=DENY, policy=ALLOW)"
+   }
+  ]
+ },
+ "G17": {
+  "decision": "DENY",
+  "reasons": [
+   "Denied by policy \"Test policy\" (v1) rule \"Block outside IN\"",
+   "Rule \"Allow managed encrypted devices\" of policy \"Test policy\" (v1) matched (ALLOW)"
+  ],
+  "obligations": {},
+  "decidingPolicy": "Test policy",
+  "decidingVersion": 1,
+  "trace": [
+   {
+    "step": "BASELINE",
+    "attribute": "identity.accountStatus",
+    "value": "ACTIVE",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "Account must be ACTIVE"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "identity.riskLevel",
+    "value": "LOW",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "CRITICAL ⇒ DENY, HIGH ⇒ STEP_UP"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "application.sensitivity",
+    "value": "CONFIDENTIAL",
+    "source": "ZTNA_APPLICATIONS",
+    "result": "INFO",
+    "detail": "Non-PUBLIC applications require a verified, compliant, fresh device bound to the user"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.boundToUser",
+    "value": true,
+    "source": "MICROSOFT_INTUNE",
+    "result": "PASS",
+    "detail": "device owner u1"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.postureStatus",
+    "value": "COMPLIANT",
+    "source": "MICROSOFT_INTUNE",
+    "result": "PASS",
+    "detail": "TTL 3600s; provenance MANUAL_API_SUBMISSION"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-geo",
+    "attribute": "allowedCountries",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "FAIL",
+    "detail": "country US vs [IN]"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-geo",
+    "attribute": "rule.matched",
+    "value": true,
+    "source": "policy v1",
+    "result": "INFO",
+    "detail": "effect DENY"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-allow-managed",
+    "attribute": "allowedUserGroups",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "PASS",
+    "detail": "user groups [grp-eng] vs required any of [grp-eng]"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-allow-managed",
+    "attribute": "maxIdentityRiskScore",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "PASS",
+    "detail": "identity risk 0 <= 50"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-allow-managed",
+    "attribute": "requireCorporateManagedDevice",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "PASS",
+    "detail": "device type CORPORATE_MANAGED"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-allow-managed",
+    "attribute": "requireDiskEncryption",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "PASS",
+    "detail": "disk encryption true"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-allow-managed",
+    "attribute": "requireActiveEdr",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "PASS",
+    "detail": "EDR active true"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-allow-managed",
+    "attribute": "rule.matched",
+    "value": true,
+    "source": "policy v1",
+    "result": "INFO",
+    "detail": "effect ALLOW"
+   },
+   {
+    "step": "COMBINING",
+    "attribute": "decision",
+    "value": "DENY",
+    "source": "skanda-pdp-2.0.0",
+    "result": "INFO",
+    "detail": "most-restrictive(baseline=ALLOW, policy=DENY)"
+   }
+  ]
+ },
+ "G18": {
+  "decision": "ALLOW_RESTRICTED",
+  "reasons": [
+   "Rule \"Engineers\" of policy \"Test policy\" (v1) matched (ALLOW_RESTRICTED)"
+  ],
+  "obligations": {
+   "enforceReadOnly": true
+  },
+  "decidingPolicy": "Test policy",
+  "decidingVersion": 1,
+  "trace": [
+   {
+    "step": "BASELINE",
+    "attribute": "identity.accountStatus",
+    "value": "ACTIVE",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "Account must be ACTIVE"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "identity.riskLevel",
+    "value": "LOW",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "CRITICAL ⇒ DENY, HIGH ⇒ STEP_UP"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "application.sensitivity",
+    "value": "CONFIDENTIAL",
+    "source": "ZTNA_APPLICATIONS",
+    "result": "INFO",
+    "detail": "Non-PUBLIC applications require a verified, compliant, fresh device bound to the user"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.boundToUser",
+    "value": true,
+    "source": "MICROSOFT_INTUNE",
+    "result": "PASS",
+    "detail": "device owner u1"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.postureStatus",
+    "value": "COMPLIANT",
+    "source": "MICROSOFT_INTUNE",
+    "result": "PASS",
+    "detail": "TTL 3600s; provenance MANUAL_API_SUBMISSION"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-group",
+    "attribute": "allowedUserGroups",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "PASS",
+    "detail": "user groups [grp-eng] vs required any of [grp-eng]"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-group",
+    "attribute": "rule.matched",
+    "value": true,
+    "source": "policy v1",
+    "result": "INFO",
+    "detail": "effect ALLOW_RESTRICTED"
+   },
+   {
+    "step": "COMBINING",
+    "attribute": "decision",
+    "value": "ALLOW_RESTRICTED",
+    "source": "skanda-pdp-2.0.0",
+    "result": "INFO",
+    "detail": "most-restrictive(baseline=ALLOW, policy=ALLOW_RESTRICTED)"
+   }
+  ]
+ },
+ "G19": {
+  "decision": "STEP_UP_AUTHENTICATION",
+  "reasons": [
+   "Rule \"Engineers\" of policy \"Test policy\" (v1) matched (STEP_UP_AUTHENTICATION)"
+  ],
+  "obligations": {
+   "enforceMfaStepUp": true
+  },
+  "decidingPolicy": "Test policy",
+  "decidingVersion": 1,
+  "trace": [
+   {
+    "step": "BASELINE",
+    "attribute": "identity.accountStatus",
+    "value": "ACTIVE",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "Account must be ACTIVE"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "identity.riskLevel",
+    "value": "LOW",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "CRITICAL ⇒ DENY, HIGH ⇒ STEP_UP"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "application.sensitivity",
+    "value": "CONFIDENTIAL",
+    "source": "ZTNA_APPLICATIONS",
+    "result": "INFO",
+    "detail": "Non-PUBLIC applications require a verified, compliant, fresh device bound to the user"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.boundToUser",
+    "value": true,
+    "source": "MICROSOFT_INTUNE",
+    "result": "PASS",
+    "detail": "device owner u1"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.postureStatus",
+    "value": "COMPLIANT",
+    "source": "MICROSOFT_INTUNE",
+    "result": "PASS",
+    "detail": "TTL 3600s; provenance MANUAL_API_SUBMISSION"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-group",
+    "attribute": "allowedUserGroups",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "PASS",
+    "detail": "user groups [grp-eng] vs required any of [grp-eng]"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-group",
+    "attribute": "rule.matched",
+    "value": true,
+    "source": "policy v1",
+    "result": "INFO",
+    "detail": "effect STEP_UP_AUTHENTICATION"
+   },
+   {
+    "step": "COMBINING",
+    "attribute": "decision",
+    "value": "STEP_UP_AUTHENTICATION",
+    "source": "skanda-pdp-2.0.0",
+    "result": "INFO",
+    "detail": "most-restrictive(baseline=ALLOW, policy=STEP_UP_AUTHENTICATION)"
+   }
+  ]
+ },
+ "G20": {
+  "decision": "ALLOW",
+  "reasons": [
+   "Rule \"Engineers\" of policy \"First match\" (v1) matched (ALLOW)"
+  ],
+  "obligations": {},
+  "decidingPolicy": "First match",
+  "decidingVersion": 1,
+  "trace": [
+   {
+    "step": "BASELINE",
+    "attribute": "identity.accountStatus",
+    "value": "ACTIVE",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "Account must be ACTIVE"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "identity.riskLevel",
+    "value": "LOW",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "CRITICAL ⇒ DENY, HIGH ⇒ STEP_UP"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "application.sensitivity",
+    "value": "CONFIDENTIAL",
+    "source": "ZTNA_APPLICATIONS",
+    "result": "INFO",
+    "detail": "Non-PUBLIC applications require a verified, compliant, fresh device bound to the user"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.boundToUser",
+    "value": true,
+    "source": "MICROSOFT_INTUNE",
+    "result": "PASS",
+    "detail": "device owner u1"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.postureStatus",
+    "value": "COMPLIANT",
+    "source": "MICROSOFT_INTUNE",
+    "result": "PASS",
+    "detail": "TTL 3600s; provenance MANUAL_API_SUBMISSION"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "First match",
+    "ruleId": "r-first",
+    "attribute": "allowedUserGroups",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "PASS",
+    "detail": "user groups [grp-eng] vs required any of [grp-eng]"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "First match",
+    "ruleId": "r-first",
+    "attribute": "rule.matched",
+    "value": true,
+    "source": "policy v1",
+    "result": "INFO",
+    "detail": "effect ALLOW"
+   },
+   {
+    "step": "COMBINING",
+    "attribute": "decision",
+    "value": "ALLOW",
+    "source": "skanda-pdp-2.0.0",
+    "result": "INFO",
+    "detail": "most-restrictive(baseline=ALLOW, policy=ALLOW)"
+   }
+  ]
+ },
+ "G21": {
+  "decision": "DENY",
+  "reasons": [
+   "Denied by policy \"Test policy\" (v1) rule \"Block all\"",
+   "Rule \"Engineers\" of policy \"Test policy\" (v1) matched (ALLOW)"
+  ],
+  "obligations": {},
+  "decidingPolicy": "Test policy",
+  "decidingVersion": 1,
+  "trace": [
+   {
+    "step": "BASELINE",
+    "attribute": "identity.accountStatus",
+    "value": "ACTIVE",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "Account must be ACTIVE"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "identity.riskLevel",
+    "value": "LOW",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "CRITICAL ⇒ DENY, HIGH ⇒ STEP_UP"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "application.sensitivity",
+    "value": "CONFIDENTIAL",
+    "source": "ZTNA_APPLICATIONS",
+    "result": "INFO",
+    "detail": "Non-PUBLIC applications require a verified, compliant, fresh device bound to the user"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.boundToUser",
+    "value": true,
+    "source": "MICROSOFT_INTUNE",
+    "result": "PASS",
+    "detail": "device owner u1"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.postureStatus",
+    "value": "COMPLIANT",
+    "source": "MICROSOFT_INTUNE",
+    "result": "PASS",
+    "detail": "TTL 3600s; provenance MANUAL_API_SUBMISSION"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-block",
+    "attribute": "rule.matched",
+    "value": true,
+    "source": "policy v1",
+    "result": "INFO",
+    "detail": "effect DENY"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-group",
+    "attribute": "allowedUserGroups",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "PASS",
+    "detail": "user groups [grp-eng] vs required any of [grp-eng]"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-group",
+    "attribute": "rule.matched",
+    "value": true,
+    "source": "policy v1",
+    "result": "INFO",
+    "detail": "effect ALLOW"
+   },
+   {
+    "step": "COMBINING",
+    "attribute": "decision",
+    "value": "DENY",
+    "source": "skanda-pdp-2.0.0",
+    "result": "INFO",
+    "detail": "most-restrictive(baseline=ALLOW, policy=DENY)"
+   }
+  ]
+ },
+ "G22": {
+  "decision": "ALLOW",
+  "reasons": [
+   "Rule \"Engineers\" of policy \"Test policy\" (v1) matched (ALLOW)"
+  ],
+  "obligations": {},
+  "decidingPolicy": "Test policy",
+  "decidingVersion": 1,
+  "trace": [
+   {
+    "step": "BASELINE",
+    "attribute": "identity.accountStatus",
+    "value": "ACTIVE",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "Account must be ACTIVE"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "identity.riskLevel",
+    "value": "LOW",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "CRITICAL ⇒ DENY, HIGH ⇒ STEP_UP"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "application.sensitivity",
+    "value": "PUBLIC",
+    "source": "ZTNA_APPLICATIONS",
+    "result": "INFO",
+    "detail": "Non-PUBLIC applications require a verified, compliant, fresh device bound to the user"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-group",
+    "attribute": "allowedUserGroups",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "PASS",
+    "detail": "user groups [grp-eng] vs required any of [grp-eng]"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-group",
+    "attribute": "rule.matched",
+    "value": true,
+    "source": "policy v1",
+    "result": "INFO",
+    "detail": "effect ALLOW"
+   },
+   {
+    "step": "COMBINING",
+    "attribute": "decision",
+    "value": "ALLOW",
+    "source": "skanda-pdp-2.0.0",
+    "result": "INFO",
+    "detail": "most-restrictive(baseline=ALLOW, policy=ALLOW)"
+   }
+  ]
+ },
+ "G23": {
+  "decision": "REQUIRE_DEVICE_REMEDIATION",
+  "reasons": [
+   "Identity risk is HIGH; step-up authentication required",
+   "Device telemetry is stale; fresh attestation required",
+   "Rule \"Engineers\" of policy \"Test policy\" (v1) matched (ALLOW)"
+  ],
+  "obligations": {},
+  "decidingPolicy": "Test policy",
+  "decidingVersion": 1,
+  "trace": [
+   {
+    "step": "BASELINE",
+    "attribute": "identity.accountStatus",
+    "value": "ACTIVE",
+    "source": "MANUAL_API",
+    "result": "PASS",
+    "detail": "Account must be ACTIVE"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "identity.riskLevel",
+    "value": "HIGH",
+    "source": "MANUAL_API",
+    "result": "FAIL",
+    "detail": "CRITICAL ⇒ DENY, HIGH ⇒ STEP_UP"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "application.sensitivity",
+    "value": "CONFIDENTIAL",
+    "source": "ZTNA_APPLICATIONS",
+    "result": "INFO",
+    "detail": "Non-PUBLIC applications require a verified, compliant, fresh device bound to the user"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.boundToUser",
+    "value": true,
+    "source": "MICROSOFT_INTUNE",
+    "result": "PASS",
+    "detail": "device owner u1"
+   },
+   {
+    "step": "BASELINE",
+    "attribute": "device.postureStatus",
+    "value": "STALE_TELEMETRY",
+    "source": "MICROSOFT_INTUNE",
+    "result": "FAIL",
+    "detail": "TTL 3600s; provenance MANUAL_API_SUBMISSION"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-group",
+    "attribute": "allowedUserGroups",
+    "value": null,
+    "source": "REQUEST_CONTEXT",
+    "result": "PASS",
+    "detail": "user groups [grp-eng] vs required any of [grp-eng]"
+   },
+   {
+    "step": "POLICY_RULE",
+    "policy": "Test policy",
+    "ruleId": "r-group",
+    "attribute": "rule.matched",
+    "value": true,
+    "source": "policy v1",
+    "result": "INFO",
+    "detail": "effect ALLOW"
+   },
+   {
+    "step": "COMBINING",
+    "attribute": "decision",
+    "value": "REQUIRE_DEVICE_REMEDIATION",
+    "source": "skanda-pdp-2.0.0",
+    "result": "INFO",
+    "detail": "most-restrictive(baseline=REQUIRE_DEVICE_REMEDIATION, policy=ALLOW)"
+   }
+  ]
+ }
+}

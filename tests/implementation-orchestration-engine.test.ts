@@ -143,13 +143,12 @@ async function runTestSuite() {
 
   const ingestedItem = implementationOrchestrationService.ingestDocument({
     tenantId,
-    title: 'CloudFlare Web Application Firewall (WAF) Rule Deployment & Block Logs',
     fileName: 'cloudflare_waf_rules_2026.json',
     mimeType: 'application/json',
-    fileSize: 45200,
+    fileSizeBytes: 45200,
     department: 'SecOps / IT',
-    uploadedBy: 'Alex Chen (SecOps Engineer)',
-    extractedText: '{"waf_rules": [{"id": "rule-owasp-sqli", "action": "block", "mode": "enforced"}]}'
+    owner: 'Alex Chen (SecOps Engineer)',
+    buffer: Buffer.from('{"waf_rules": [{"id": "rule-owasp-sqli", "action": "block", "mode": "enforced"}]}', 'utf8')
   });
 
   assert(ingestedItem.status === 'uploaded', 'New artifact ingested at Step 1 (Ingestion) with status uploaded');

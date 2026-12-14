@@ -1,0 +1,157 @@
+[
+ {
+  "name": "KPI \"Decisions\": UI=72 SQL=72 API=72",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "KPI \"Allowed\": UI=24 SQL=24",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "KPI \"Denied by policy\": UI=36 SQL=36 API=36",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "KPI \"Device remediation\": UI=12 SQL=12",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "KPI \"Challenged (step-up)\": UI=0 SQL=0",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "KPI \"Restricted\": UI=0 SQL=0",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "KPI \"Explanations\": UI=\"72 built · 0 pending · 0 failed\" SQL built=72",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Unavailable metrics shown as not available (never zero)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Explorer page 1: 25 rows, order = SQL keyset order",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Explorer after \"Load more\": 50 rows, no duplicates, = SQL",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Explorer DENY filter: 25 rows = SQL, all labelled \"Denied\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Drawer is not obscured by the application header (Close button hit-testable)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Drawer shows 10 sections (10)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Drawer explanation: API = stored row (DB)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Drawer reasons = stored reasons (every reason text rendered)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Unavailable signal displayed: session MFA \"Unavailable\", never passed/failed",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Outcome label in UI equals DB decision",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Drawer contrast WCAG AA at 1440px",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Drawer contrast WCAG AA at 1024px",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Drawer contrast WCAG AA at 768px",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Timeline distinguishes Executed failed / Never executed / Not available in deployment",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Policy trace: deciding policy, unreached rule \"Not evaluated\", other-app policies \"Not applicable\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Replay from UI: DB rows 0→1, result MATCH, shown in UI",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Cross-tenant decision → 404, identical to nonexistent (404)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Explorer never returns tenant-B rows",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Panel at 1440px: contrast AA, no horizontal page overflow",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Panel at 1024px: contrast AA, no horizontal page overflow",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Panel at 768px: contrast AA, no horizontal page overflow",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Keyboard: Enter opens drawer, focus moves into dialog, Escape closes",
+  "ok": true,
+  "detail": "opened=true focusInDialog=true closed=true"
+ },
+ {
+  "name": "Viewer-only token: dashboard aggregates load; explorer shows a permission error (ztna.analyst required)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "No uncaught page errors (0)",
+  "ok": true,
+  "detail": ""
+ }
+]

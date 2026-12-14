@@ -1,0 +1,23 @@
+test	processes	opens	drivers	alerts	distinct_files
+test-tests_brandguard-regression.test.ts	2	0	none	0	
+test-tests_cross-framework-compliance-engine.test.ts	2	0	none	0	
+test-tests_governance-foundation.test.ts	2	1	better-sqlite3	0	C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\dbs\L4_headenv_A_test-tests_governance-foundation.test.ts.sqlite
+test-tests_implementation-orchestration-engine.test.ts	2	0	none	0	
+test-tests_iso42001-compliance-revalidation.test.ts	2	0	none	0	
+test-tests_map-visualization.test.ts	2	0	none	0	
+test-tests_multilingual-localization-engine.test.ts	2	0	none	0	
+test-tests_rbac-authorization.test.ts	2	0	none	0	
+test-tests_risk-intelligence-reconciliation.test.ts	2	0	none	0	
+test_ai-guardian-tests_ai-guardian_ai-context-and-docx-tenant.test.ts	2	0	none	0	
+test_ai-guardian-tests_ai-guardian_iso42001-title-consistency.test.ts	2	0	none	0	
+test_ai-guardian-tests_ai-guardian_isolation-ai-paths.test.ts	2	0	none	0	
+test_ai-guardian-tests_ai-guardian_no-ai-content-in-logs.test.ts	2	0	none	0	
+test_ai-guardian-tests_ai-guardian_no-fabricated-enforcement.test.ts	2	0	none	0	
+test_ai-guardian-tests_ai-guardian_tenant-db-guard.test.ts	2	0	none	0	
+test_ai-guardian-tests_ai-guardian_tenant-stream-isolation.test.ts	2	0	none	0	
+test_ui-VITEST	18	0	none	0	
+test_ztna-tests_platform-audit-ledger.test.ts	2	3	better-sqlite3	0	C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\tmp\skanda-ztna-test-fWPq20\ztna-test.sqlite
+test_ztna-tests_ztna-cae-pipeline.test.ts	2	1	better-sqlite3	0	C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\tmp\skanda-ztna-test-FY6H5z\ztna-test.sqlite
+test_ztna-tests_ztna-policy-engine.test.ts	2	1	better-sqlite3	0	C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\tmp\skanda-ztna-test-pUZHq1\ztna-test.sqlite
+test_ztna-tests_ztna-security-verification.test.ts	2	1	better-sqlite3	0	C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\tmp\skanda-ztna-test-fX9fIi\ztna-test.sqlite
+test_ztna-tests_ztna-storage-policy.test.ts	2	1	better-sqlite3	0	C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\tmp\skanda-ztna-test-gHTyTj\ztna-test.sqlite

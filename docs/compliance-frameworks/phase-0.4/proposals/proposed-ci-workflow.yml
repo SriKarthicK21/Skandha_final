@@ -1,0 +1,46 @@
+# =============================================================================
+# PROPOSAL ONLY — CI WORKFLOW CHANGE REQUEST (PHASE 0.4)
+# NOT ACTIVE: Placed under docs/compliance-frameworks/phase-0.4/proposals/
+# Requires CI/Platform Owner approval before merging into .github/workflows/.
+# =============================================================================
+name: Skanda Runtime, Migration & Compliance Framework Gate (Proposed)
+
+on:
+  pull_request:
+    branches: [main, master]
+  push:
+    branches: [main, master]
+
+jobs:
+  enterprise-quality-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Pin Node.js 22 LTS from .nvmrc
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Validate supported runtime & native ABI (better-sqlite3)
+        run: node scripts/validateRuntimeEnv.cjs
+
+      - name: Validate migration numbering, duplicates & checksum drift
+        run: node scripts/checkMigrationAllocation.cjs --strict-sequence
+
+      - name: Run Compliance Frameworks & Governance Test Suite
+        env:
+          SQLITE_DB_PATH: ${{ runner.temp }}/skanda-ci-disposable.sqlite
+          JWT_SECRET: ci-disposable-test-secret-00000000000000000000
+          NODE_ENV: test
+        run: node --import tsx --test tests/compliance-frameworks/*.ts
+
+      - name: Run TypeScript typecheck & production bundle check
+        run: |
+          npx tsc --noEmit
+          npx vite build --outDir ${{ runner.temp }}/vite-dist

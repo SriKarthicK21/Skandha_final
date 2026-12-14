@@ -1,4 +1,4 @@
-import { Router, Request, Response } from 'express';
+import { Router, Request, Response, NextFunction } from 'express';
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
@@ -8,28 +8,61 @@ import { getGrcDataStore } from './repositories/GrcRepositoryFactory.js';
 import { DataMigrationService } from './services/DataMigrationService.js';
 import { Iso27001PostgresService } from './services/iso27001PostgresService.js';
 import { dbConnector, validateDbConfig, checkDbHealth } from './lib/DbConnector.js';
+import { authenticateTenant } from './middleware/authMiddleware.js';
+import { authorize, writeAuditLog, PERMISSIONS } from './rbac/index.js';
 
 export const apiV1Router = Router();
 
 const DB_PATH = path.join(process.cwd(), 'data', 'grc_database.json');
 
-// Server-side active context state
-let serverActiveContext = {
-  activeTenantId: 'tenant_skanda',
-  activeOrgId: 'org_skanda_operations',
-  switchedAt: new Date().toISOString()
-};
+// The router used to keep a process-global "active tenant context" that any
+// caller could switch with POST /context/organization (body-supplied tenantId,
+// no authentication), and every endpoint without an explicit tenant fell back
+// to it. One request therefore changed the tenant other requests were served
+// from. There is no global mutable context any more: a request's tenant and
+// organisation come only from its verified token.
+
+// Every route except the liveness probe requires a verified token. The probe
+// stays public because /api/v1/health is on the server's public-path allowlist
+// and is used by deployment health checks.
+apiV1Router.use((req: Request, res: Response, next: NextFunction) => {
+  // This router is mounted at both '/api/v1' and '/api', so the path seen here
+  // is '/health' on the first mount and '/v1/health' on the second. Match the
+  // suffix, otherwise the second mount would demand a token for a probe the
+  // server's public-path allowlist already released.
+  if (/(^|\/)health$/.test(req.path)) {
+    next();
+    return;
+  }
+  // The inbound integration webhook is on the server's public-path allowlist and
+  // authenticates by connector signature, not by session. It is declared after
+  // this router's mounts, so the router must let it through untouched.
+  if (/(^|\/)webhooks\/incoming$/.test(req.path)) {
+    next();
+    return;
+  }
+  // The development session-token route for live monitoring is exempt from the global token gate
+  if (/(^|\/)live-monitoring\/dev\/session-token$/.test(req.path)) {
+    next();
+    return;
+  }
+  authenticateTenant(req, res, next);
+});
 
 function resolveTenantId(req: Request): string {
-  const headerTenant = req.headers['x-tenant-id'] as string;
-  const queryTenant = req.query.tenantId as string;
-  return headerTenant || queryTenant || serverActiveContext.activeTenantId || 'tenant_skanda';
+  const tenantId = req.tenantContext?.tenantId;
+  if (!tenantId) {
+    throw new Error('AUTH_TENANT_MISSING: this endpoint requires a verified tenant');
+  }
+  return tenantId;
 }
 
 function resolveOrgId(req: Request): string {
-  const headerOrg = req.headers['x-organization-id'] as string;
-  const queryOrg = req.query.organizationId as string;
-  return headerOrg || queryOrg || serverActiveContext.activeOrgId || 'org_skanda_operations';
+  const orgId = req.tenantContext?.orgId;
+  if (!orgId) {
+    throw new Error('AUTH_ORG_MISSING: this endpoint requires a verified organisation');
+  }
+  return orgId;
 }
 
 // Helper to load persistent GRC database
@@ -84,7 +117,7 @@ function saveGrcDb(data: any): boolean {
 // Log audit event helper
 function recordAuditEvent(db: any, tenantId: string, action: string, entityType: string, details: string, actor: string = 'System Administrator') {
   if (!db.state.auditTrail) db.state.auditTrail = [];
-  const resolvedTenant = tenantId || serverActiveContext.activeTenantId || 'tenant_skanda';
+  const resolvedTenant = tenantId;
   const event = {
     id: `aud_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
     tenantId: resolvedTenant,
@@ -105,7 +138,7 @@ function recordAuditEvent(db: any, tenantId: string, action: string, entityType:
 // ==========================================
 // 1. HEALTH & SYSTEM INFO
 // ==========================================
-apiV1Router.get('/health', async (_req: Request, res: Response) => {
+apiV1Router.get('/health', async (req: Request, res: Response) => {
   const store = getGrcDataStore();
   const stats = await store.getStats();
 
@@ -113,7 +146,11 @@ apiV1Router.get('/health', async (_req: Request, res: Response) => {
     status: 'HEALTHY',
     version: '3.0.0-enterprise',
     environment: process.env.NODE_ENV === 'production' ? 'production' : 'development',
-    activeContext: serverActiveContext,
+    // The caller's own context, or null: a public probe must not disclose which
+    // tenant happens to be active for the process.
+    activeContext: req.tenantContext
+      ? { activeTenantId: req.tenantContext.tenantId, activeOrgId: req.tenantContext.orgId, switchedAt: null }
+      : null,
     storageStrategy: store.getStorageType(),
     dataStats: stats,
     timestamp: new Date().toISOString(),
@@ -369,19 +406,81 @@ apiV1Router.get('/database/health', async (_req: Request, res: Response) => {
 // ==========================================
 // 2. TENANTS API
 // ==========================================
+// Tenant records are tenant-scoped. Platform-level reads and writes need a
+// platform permission; everyone else sees and edits only their own tenant
+// (CM-P0-05 / CM-P0-06). A request for another tenant answers 404, not 403,
+// so tenant IDs cannot be enumerated, and the attempt is recorded as a
+// security event.
+type TenantCtx = NonNullable<Request['tenantContext']>;
+
+function hasPlatformTenantPermission(ctx: TenantCtx, permission: string): boolean {
+  return authorize(ctx.permissions || [], ctx.role, [permission as any], {
+    isPlatformAdmin: ctx.isPlatformAdmin,
+  }).allowed;
+}
+
+function recordTenantAccessDenied(req: Request, ctx: TenantCtx, targetTenantId: string, reason: string): void {
+  writeAuditLog({
+    actor: { userId: ctx.userId, email: ctx.email, role: ctx.role, tenantId: ctx.tenantId },
+    action: 'tenancy.cross_tenant_access',
+    result: 'DENY',
+    reason,
+    target: { resourceType: 'TENANT', resourceId: targetTenantId, tenantId: targetTenantId },
+    metadata: { path: req.path, method: req.method },
+    ipAddress: req.ip,
+  } as any);
+}
+
+// Fields a tenant administrator may change on their own tenant record.
+// Everything else (controls, SoA lock, MoU, auditor assignment, scores, ids,
+// demo/active flags) is owned by dedicated workflows or the platform.
+const TENANT_SELF_SERVICE_FIELDS: Record<string, 'string' | 'string[]' | 'object'> = {
+  name: 'string',
+  displayName: 'string',
+  legalName: 'string',
+  contactEmail: 'string',
+  industry: 'string',
+  industryType: 'string',
+  country: 'string',
+  customDepartments: 'string[]',
+  selectedFrameworks: 'string[]',
+  settings: 'object',
+};
+const TENANT_PLATFORM_ONLY_FIELDS: Record<string, 'boolean' | 'string'> = {
+  isDemo: 'boolean',
+  isActive: 'boolean',
+  subscriptionTier: 'string',
+};
+
+function fieldTypeMatches(value: unknown, kind: string): boolean {
+  switch (kind) {
+    case 'string': return typeof value === 'string' && value.length <= 512;
+    case 'boolean': return typeof value === 'boolean';
+    case 'string[]': return Array.isArray(value) && value.length <= 200 && value.every(v => typeof v === 'string' && v.length <= 256);
+    case 'object': return !!value && typeof value === 'object' && !Array.isArray(value);
+    default: return false;
+  }
+}
+
+function presentTenant(db: any, t: any) {
+  const tenantControls = t.controls || [];
+  const tenantEvidence = (db.state.evidence || []).filter((e: any) => e.tenantId === t.id);
+  const tenantFindings = (db.state.findings || []).filter((f: any) => f.tenantId === t.id);
+  const tenantRisks = (db.state.risks || []).filter((r: any) => r.tenantId === t.id);
+  return calculateOrganizationCompliancePosture(t, tenantControls, tenantEvidence, tenantFindings, tenantRisks);
+}
+
 apiV1Router.get('/tenants', (req: Request, res: Response) => {
+  const ctx = req.tenantContext as TenantCtx;
   const db = loadGrcDb();
   const includeDemo = req.query.includeDemo === 'true';
   const rawTenants = db.state.tenants || [];
-  const filtered = includeDemo ? rawTenants : rawTenants.filter((t: any) => !t.isDemo);
+  const platformScope = hasPlatformTenantPermission(ctx, PERMISSIONS.PLATFORM_TENANT_READ);
+  const visible = platformScope ? rawTenants : rawTenants.filter((t: any) => t.id === ctx.tenantId);
+  const filtered = includeDemo ? visible : visible.filter((t: any) => !t.isDemo);
 
-  // Compute dynamic readiness score for each tenant from real data
   const computedTenants = filtered.map((t: any) => {
-    const tenantControls = t.controls || [];
-    const tenantEvidence = (db.state.evidence || []).filter((e: any) => e.tenantId === t.id);
-    const tenantFindings = (db.state.findings || []).filter((f: any) => f.tenantId === t.id);
-    const tenantRisks = (db.state.risks || []).filter((r: any) => r.tenantId === t.id);
-    const posture = calculateOrganizationCompliancePosture(t, tenantControls, tenantEvidence, tenantFindings, tenantRisks);
+    const posture = presentTenant(db, t);
     return {
       ...t,
       readinessScore: posture.score !== null ? posture.score : 0,
@@ -392,22 +491,25 @@ apiV1Router.get('/tenants', (req: Request, res: Response) => {
 
   res.json({
     success: true,
+    scope: platformScope ? 'platform' : 'tenant',
     count: computedTenants.length,
     tenants: computedTenants
   });
 });
 
 apiV1Router.get('/tenants/:id', (req: Request, res: Response) => {
+  const ctx = req.tenantContext as TenantCtx;
+  const targetId = req.params.id;
+  if (targetId !== ctx.tenantId && !hasPlatformTenantPermission(ctx, PERMISSIONS.PLATFORM_TENANT_READ)) {
+    recordTenantAccessDenied(req, ctx, targetId, 'Read of another tenant record');
+    return res.status(404).json({ success: false, error: 'Tenant not found' });
+  }
   const db = loadGrcDb();
-  const tenant = db.state.tenants?.find((t: any) => t.id === req.params.id);
+  const tenant = db.state.tenants?.find((t: any) => t.id === targetId);
   if (!tenant) {
     return res.status(404).json({ success: false, error: 'Tenant not found' });
   }
-  const tenantControls = tenant.controls || [];
-  const tenantEvidence = (db.state.evidence || []).filter((e: any) => e.tenantId === tenant.id);
-  const tenantFindings = (db.state.findings || []).filter((f: any) => f.tenantId === tenant.id);
-  const tenantRisks = (db.state.risks || []).filter((r: any) => r.tenantId === tenant.id);
-  const posture = calculateOrganizationCompliancePosture(tenant, tenantControls, tenantEvidence, tenantFindings, tenantRisks);
+  const posture = presentTenant(db, tenant);
 
   res.json({
     success: true,
@@ -420,14 +522,66 @@ apiV1Router.get('/tenants/:id', (req: Request, res: Response) => {
 });
 
 apiV1Router.put('/tenants/:id', (req: Request, res: Response) => {
+  const ctx = req.tenantContext as TenantCtx;
+  const targetId = req.params.id;
+  const platformScope = hasPlatformTenantPermission(ctx, PERMISSIONS.PLATFORM_TENANT_MANAGE);
+
+  if (targetId !== ctx.tenantId && !platformScope) {
+    recordTenantAccessDenied(req, ctx, targetId, 'Update of another tenant record');
+    return res.status(404).json({ success: false, error: 'Tenant not found' });
+  }
+  if (!platformScope && !hasPlatformTenantPermission(ctx, PERMISSIONS.ADMIN_TENANT_SETTINGS_MANAGE)) {
+    writeAuditLog({
+      actor: { userId: ctx.userId, email: ctx.email, role: ctx.role, tenantId: ctx.tenantId },
+      action: 'authz.permission_check',
+      result: 'DENY',
+      reason: `Missing ${PERMISSIONS.ADMIN_TENANT_SETTINGS_MANAGE}`,
+      metadata: { path: req.path, method: req.method },
+      ipAddress: req.ip,
+    } as any);
+    return res.status(403).json({
+      success: false,
+      error: 'Forbidden: tenant settings management permission required.',
+      code: 'INSUFFICIENT_PERMISSIONS',
+    });
+  }
+
+  const body = req.body;
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return res.status(400).json({ success: false, error: 'Request body must be a JSON object.', code: 'INVALID_BODY' });
+  }
+  const allowed: Record<string, string> = platformScope
+    ? { ...TENANT_SELF_SERVICE_FIELDS, ...TENANT_PLATFORM_ONLY_FIELDS }
+    : { ...TENANT_SELF_SERVICE_FIELDS };
+  const rejected = Object.keys(body).filter(k => !(k in allowed));
+  const invalid = Object.keys(body).filter(k => k in allowed && !fieldTypeMatches(body[k], allowed[k]));
+  if (rejected.length || invalid.length) {
+    return res.status(400).json({
+      success: false,
+      error: 'Tenant update contains fields that cannot be changed here or have the wrong type.',
+      code: 'TENANT_FIELDS_REJECTED',
+      rejectedFields: rejected,
+      invalidFields: invalid,
+    });
+  }
+
   const db = loadGrcDb();
-  const index = db.state.tenants?.findIndex((t: any) => t.id === req.params.id);
+  const index = db.state.tenants?.findIndex((t: any) => t.id === targetId);
   if (index === -1 || index === undefined) {
     return res.status(404).json({ success: false, error: 'Tenant not found' });
   }
-  
-  db.state.tenants[index] = { ...db.state.tenants[index], ...req.body, updatedAt: new Date().toISOString() };
-  recordAuditEvent(db, req.params.id, 'UPDATE', 'TENANT', `Updated settings for tenant ${db.state.tenants[index].name}`);
+
+  const changes: Record<string, unknown> = {};
+  for (const k of Object.keys(body)) changes[k] = body[k];
+  db.state.tenants[index] = { ...db.state.tenants[index], ...changes, updatedAt: new Date().toISOString() };
+  recordAuditEvent(
+    db,
+    targetId,
+    'UPDATE',
+    'TENANT',
+    `Updated fields [${Object.keys(changes).join(', ')}] for tenant ${db.state.tenants[index].name}`,
+    ctx.email || ctx.userId
+  );
   saveGrcDb(db);
   res.json({ success: true, tenant: db.state.tenants[index] });
 });
@@ -611,16 +765,25 @@ apiV1Router.put('/organizations/:id', (req: Request, res: Response) => {
 });
 
 // Server Context Management API
-apiV1Router.get('/context', (_req: Request, res: Response) => {
+// Reports the caller's own context. It is read-only for the process: nothing a
+// request sends can change what another request sees.
+apiV1Router.get('/context', (req: Request, res: Response) => {
+  const tenantId = resolveTenantId(req);
   res.json({
     success: true,
-    context: serverActiveContext
+    context: {
+      activeTenantId: tenantId,
+      activeOrgId: req.tenantContext?.orgId ?? null,
+      switchedAt: null
+    }
   });
 });
 
 apiV1Router.post('/context/organization', (req: Request, res: Response) => {
   const db = loadGrcDb();
-  const { organizationId, tenantId, requestedBy = 'Authorized Administrator' } = req.body;
+  const { organizationId } = req.body;
+  const callerTenantId = resolveTenantId(req);
+  const requestedBy = req.tenantContext?.email || 'authenticated user';
 
   if (!organizationId) {
     return res.status(400).json({ success: false, error: 'organizationId is required' });
@@ -631,21 +794,24 @@ apiV1Router.post('/context/organization', (req: Request, res: Response) => {
     return res.status(404).json({ success: false, error: 'Organization not found in database' });
   }
 
-  const resolvedTenantId = tenantId || org.tenantId;
+  // The body used to be able to name any tenant. An organisation that belongs
+  // to another tenant is now refused, and the tenant is always the token's.
+  if (!req.tenantContext?.isPlatformAdmin && org.tenantId && org.tenantId !== callerTenantId) {
+    return res.status(403).json({
+      success: false,
+      error: 'Forbidden: the organisation does not belong to the authenticated tenant',
+      code: 'TENANT_MISMATCH_BLOCKED'
+    });
+  }
 
-  // Server-side context update
-  serverActiveContext = {
-    activeTenantId: resolvedTenantId,
-    activeOrgId: org.id,
-    switchedAt: new Date().toISOString()
-  };
+  const resolvedTenantId = req.tenantContext?.isPlatformAdmin && org.tenantId ? org.tenantId : callerTenantId;
 
   recordAuditEvent(
     db,
     resolvedTenantId,
     'CONTEXT_SWITCH',
     'ORGANIZATION',
-    `User [${requestedBy}] switched active context to Organization [${org.displayName}] (Tenant: ${resolvedTenantId})`
+    `User [${requestedBy}] selected Organization [${org.displayName}] (Tenant: ${resolvedTenantId})`
   );
   saveGrcDb(db);
 
@@ -659,8 +825,12 @@ apiV1Router.post('/context/organization', (req: Request, res: Response) => {
 
   res.json({
     success: true,
-    message: `Active organization context successfully established for ${org.displayName}`,
-    activeContext: serverActiveContext,
+    message: `Organization context resolved for ${org.displayName}`,
+    activeContext: {
+      activeTenantId: resolvedTenantId,
+      activeOrgId: org.id,
+      switchedAt: null
+    },
     organization: org,
     compliancePosture: posture
   });

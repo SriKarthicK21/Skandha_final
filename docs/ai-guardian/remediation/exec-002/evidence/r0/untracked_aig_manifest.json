@@ -1,0 +1,602 @@
+[
+  {
+    "path": "docs/ai-guardian/proposed-migrations/018_ai_guardian_security_foundation.sql",
+    "bytes": 4096,
+    "sha256": "7b9f8e96f388d856ded65346a620df3300f8dcc254aa951132ac404292b9dce0"
+  },
+  {
+    "path": "docs/ai-guardian/proposed-migrations/019_ztna_webhook_credentials.sql",
+    "bytes": 1493,
+    "sha256": "fd1ba01f8c1889646356b6cf69bd8694b7d46e9fc1a4b89e39f373294c42193d"
+  },
+  {
+    "path": "docs/ai-guardian/proposed-migrations/020_ai_guardian_device_enrollment_registry.sql",
+    "bytes": 4861,
+    "sha256": "b075779a70646d0e6f6b33f5919386e6b0417463290ce4ffdf70b6daf787919c"
+  },
+  {
+    "path": "docs/ai-guardian/proposed-migrations/021_ai_guardian_telemetry_policy_sync.sql",
+    "bytes": 4656,
+    "sha256": "e676bf43cea1a27303fbcce8942d2097d9a2feef8b646f33c0252b203344a4d7"
+  },
+  {
+    "path": "docs/ai-guardian/proposed-migrations/rollback/018_ai_guardian_security_foundation_rollback.sql",
+    "bytes": 519,
+    "sha256": "565229e1ce305611f90cf84530c2a1c1e7fcfa1304498b1395993a105236d0db"
+  },
+  {
+    "path": "docs/ai-guardian/proposed-migrations/rollback/019_ztna_webhook_credentials_down.sql",
+    "bytes": 502,
+    "sha256": "c24a9b1440bef988a914519e42b2340708fa0a51b0629173cdaa85a52569e67c"
+  },
+  {
+    "path": "docs/ai-guardian/proposed-migrations/rollback/020_ai_guardian_device_enrollment_registry_rollback.sql",
+    "bytes": 644,
+    "sha256": "6e87e8344924383dc401a74426d602c4fd570bcf97b18e4faf50d03d206e32a5"
+  },
+  {
+    "path": "docs/ai-guardian/proposed-migrations/rollback/021_ai_guardian_telemetry_policy_sync_rollback.sql",
+    "bytes": 572,
+    "sha256": "280091508319d72ca706260ad0720541f4c008e294d718b528d85405573633c2"
+  },
+  {
+    "path": "extension/entrypoints/background.ts",
+    "bytes": 7335,
+    "sha256": "2b6e3cc69fd3be5effe41488b1ab3632e9496466a2e81d89ef33fcb90971787e"
+  },
+  {
+    "path": "extension/entrypoints/content.ts",
+    "bytes": 13443,
+    "sha256": "691619ca1769893f9b6ec7471133ebe51937a8e5690cc7125100833f6adb94b5"
+  },
+  {
+    "path": "extension/entrypoints/options/index.html",
+    "bytes": 243,
+    "sha256": "3e5087e07447026e6ab11f5bc557a9b02f75640159cc92c14c407af198f3d7b9"
+  },
+  {
+    "path": "extension/entrypoints/options/main.ts",
+    "bytes": 5858,
+    "sha256": "cdd63d98709c6a5203e100d99451508351633c21cd193c16aa3cdaabf5c54533"
+  },
+  {
+    "path": "extension/lib/adapters/chatgpt.ts",
+    "bytes": 3122,
+    "sha256": "1cf2d28e18a03e31e59e17f55f12b323b1192f9a9a2a84d4af903343067b673a"
+  },
+  {
+    "path": "extension/lib/adapters/claude.ts",
+    "bytes": 2798,
+    "sha256": "4054a6004eaf1a87af3ab187f01dd9fe0de280576ff2c748914e2ee2d62505fc"
+  },
+  {
+    "path": "extension/lib/adapters/copilot.ts",
+    "bytes": 2905,
+    "sha256": "baaf9074c87b56236e1541aee05b4d7601f657a2847be1f71f1650f7ac40676a"
+  },
+  {
+    "path": "extension/lib/adapters/gemini.ts",
+    "bytes": 2738,
+    "sha256": "7a019d100b65afd75b0ec45ef7cdd037810e6d397a38e1a800716bacbd366bae"
+  },
+  {
+    "path": "extension/lib/adapters/index.ts",
+    "bytes": 1126,
+    "sha256": "c2cf953b647e026db0468c26a818773988f85646ec61be0c3d9a1961f36fd170"
+  },
+  {
+    "path": "extension/lib/adapters/perplexity.ts",
+    "bytes": 2695,
+    "sha256": "03a38db9933109753cea359787c5c4dd8c9333d5585971de7f424700af1ccb31"
+  },
+  {
+    "path": "extension/lib/adapters/types.ts",
+    "bytes": 2193,
+    "sha256": "1007cbe84fe44b4a23397fcdb338aec9efd25e51aeb85bf6f3edb58563aa9d6e"
+  },
+  {
+    "path": "extension/lib/crypto/deviceKey.ts",
+    "bytes": 11713,
+    "sha256": "49b8a27f8e4aac809566518315a852bbd42f0b1dd1a5719a4dea386594180bcb"
+  },
+  {
+    "path": "extension/lib/destinations.ts",
+    "bytes": 1173,
+    "sha256": "23cd1d51f945f5dc983975c7da48b05849eb1e53a16eecd9766e7270ed073d12"
+  },
+  {
+    "path": "extension/lib/detectors.ts",
+    "bytes": 3679,
+    "sha256": "09eedd7f958e660c9574a1862690c1cca45f7063ba2515cc8af32c6ab5890edb"
+  },
+  {
+    "path": "extension/lib/documents.ts",
+    "bytes": 2755,
+    "sha256": "110a92ef49fed7a3543dfdf7c34250bb96a9a8c01d25fa3a14ae183ea69da85a"
+  },
+  {
+    "path": "extension/lib/enrollment/client.ts",
+    "bytes": 8721,
+    "sha256": "32150b09e2938c958a774f68748f8b34c70c54fe2ee35ba630d72305b64bdcc4"
+  },
+  {
+    "path": "extension/lib/messages/types.ts",
+    "bytes": 2973,
+    "sha256": "46c8a3bbf8dcb4aad5e91b13bfe427cd5c5f4948542520d1cd134c1043f12374"
+  },
+  {
+    "path": "extension/lib/policy/baselinePolicy.ts",
+    "bytes": 2024,
+    "sha256": "41cf638a0d32a4bff19a04b4ff281f28eccb25275cc7c5640addf124c6055341"
+  },
+  {
+    "path": "extension/lib/policy/client.ts",
+    "bytes": 3938,
+    "sha256": "302873b69817c257735bf366df402dc72d10e5ef7b2900e7b2cd1aed1426a9c0"
+  },
+  {
+    "path": "extension/lib/policy/lifecycle.ts",
+    "bytes": 6277,
+    "sha256": "fd8ea22a83efc64cbf522c9cc7d0f712b02bbce38991cd877be5b407f123640e"
+  },
+  {
+    "path": "extension/lib/policy/manifestManager.ts",
+    "bytes": 2842,
+    "sha256": "b54395e25af3f5c4f40985584087be08196ab474d4c154de4c7871e172bf2891"
+  },
+  {
+    "path": "extension/lib/policy/signatureVerifier.ts",
+    "bytes": 6300,
+    "sha256": "7fe955b1c7ca797a9a2b4377fbde0db93cdc87ed52c0091e2dc22b7935717f70"
+  },
+  {
+    "path": "extension/lib/policy/store.ts",
+    "bytes": 8741,
+    "sha256": "49bdb8b923c78b69c2f9fd567a220a3da39829d4e369f492334aac5bd1e7ca3f"
+  },
+  {
+    "path": "extension/lib/policy/types.ts",
+    "bytes": 1755,
+    "sha256": "d554f48d425bfb653db40441f1d7b55a2253c0930cc143e7b79d6161acb89d50"
+  },
+  {
+    "path": "extension/lib/privacy/dataClasses.ts",
+    "bytes": 5013,
+    "sha256": "b93a2a4655c100d757cfd1c678d6e0a21627edcefd2d0e45232b9026168683da"
+  },
+  {
+    "path": "extension/lib/registry/platforms.ts",
+    "bytes": 5134,
+    "sha256": "982ed0c4544abc9a4ed73a61b272c343a89e84d2c23f7225fe4118caacbc3aba"
+  },
+  {
+    "path": "extension/lib/storage/db.ts",
+    "bytes": 5631,
+    "sha256": "3778ae977727e5e8a070e15c7e4a68eb923ccca0d0566b84d3c69e3491fae3c3"
+  },
+  {
+    "path": "extension/lib/telemetry/client.ts",
+    "bytes": 3378,
+    "sha256": "4482498b42baf78172da9ffd7c4b54b5b11ce726a98d8b17e53ee3a2f8c0a6ae"
+  },
+  {
+    "path": "extension/lib/telemetry/outbox.ts",
+    "bytes": 3384,
+    "sha256": "01a8094c1657588e239c2b9517aacee7517b3831b025d81ca24b5106e6d1bbee"
+  },
+  {
+    "path": "extension/lib/telemetry/types.ts",
+    "bytes": 1528,
+    "sha256": "4616c9d9d9c3e849b1743dda3446a2f1a9586b7d964686c55126c30c772e314f"
+  },
+  {
+    "path": "extension/lib/types.ts",
+    "bytes": 1369,
+    "sha256": "0fe363cddb3f764cd8370aff0fbfb85028d7e0fc208a852a6c1b558c014520ec"
+  },
+  {
+    "path": "extension/lib/ui/noticeHost.ts",
+    "bytes": 9559,
+    "sha256": "ba6cf23b524f4d63c6dd47f122a0e4a84d6469b7e9f6bb64a0504e21c0e9677d"
+  },
+  {
+    "path": "extension/lib/utils/logger.ts",
+    "bytes": 2707,
+    "sha256": "fdbfdb212ed3d12170991d5167a659b0a6b924fa07a061de05e08ee02de012d2"
+  },
+  {
+    "path": "extension/package-lock.json",
+    "bytes": 192391,
+    "sha256": "76e9641b1ed97ad997aedecd693cb448424d46c6d4b7f27c75804696e587afa7"
+  },
+  {
+    "path": "extension/package.json",
+    "bytes": 356,
+    "sha256": "b8d640dd7aec69a836172180fccb8372330c38ab4613ce741cd8906f6c5a14d2"
+  },
+  {
+    "path": "extension/tests/adapters.test.ts",
+    "bytes": 4243,
+    "sha256": "657420d91bfcbad293751ea25f28398fcfb5a44828e9d3e48193b048667229e7"
+  },
+  {
+    "path": "extension/tests/characterization.test.ts",
+    "bytes": 7506,
+    "sha256": "5aac271e5fdc35ad2b89ac44004bd2b4c62701388a63c0bcd59931a948955771"
+  },
+  {
+    "path": "extension/tests/cryptoIdentity.test.ts",
+    "bytes": 4540,
+    "sha256": "b93559dbf501d8fe9ddafe5acc80e90510df20be3e684908dbd66c2e4560f9d8"
+  },
+  {
+    "path": "extension/tests/domSecurity.test.ts",
+    "bytes": 3560,
+    "sha256": "adbf5dc66e2821b7100eb6592a786f56656437bd9e5bdc154c2a88b696fa6f10"
+  },
+  {
+    "path": "extension/tests/enrollmentClient.test.ts",
+    "bytes": 4801,
+    "sha256": "db514876351b84c610f657a547d0e22fd0f91c9e1d48fad84b37178c601deb52"
+  },
+  {
+    "path": "extension/tests/manifest.test.ts",
+    "bytes": 4614,
+    "sha256": "55e814be51caa4df4053f1c7fb8a6f0d5a4156458f4d52022459db01191949cf"
+  },
+  {
+    "path": "extension/tests/policyLifecycle.test.ts",
+    "bytes": 6551,
+    "sha256": "8b72d7153f327b88362aa53632fda5f5c4d99baca6684218a15c71bcfea9ba64"
+  },
+  {
+    "path": "extension/tests/privacy.test.ts",
+    "bytes": 4564,
+    "sha256": "599857a2610e5daa7d616a585a2bd1f50dacd3e4a513afca1292d85ac622aafa"
+  },
+  {
+    "path": "extension/tests/telemetryOutbox.test.ts",
+    "bytes": 4330,
+    "sha256": "a3c1971e064878c345d768cde41330765c5f0c3d8b99b59d39f6f8a16504da30"
+  },
+  {
+    "path": "extension/tsconfig.json",
+    "bytes": 102,
+    "sha256": "1b03e7515aa4280b9d34c861c862ec9164237d12998469a97bb639c5853a6af2"
+  },
+  {
+    "path": "extension/wxt.config.ts",
+    "bytes": 823,
+    "sha256": "6032578542ea13f9ab6b73cc517ea71f95d2de474e8335ee9fd5e9c8b63fc1f1"
+  },
+  {
+    "path": "server/lib/tenantScope.ts",
+    "bytes": 4912,
+    "sha256": "82f69b94b39e29cd4e24ba4646676e1e854f963adfb5a3df3669450b7ed5470e"
+  },
+  {
+    "path": "server/middleware/deviceAuthMiddleware.ts",
+    "bytes": 8719,
+    "sha256": "766935d9dc140c12a7435df7d1fd8abd131db30790cdcd257abe961749ccb5ba"
+  },
+  {
+    "path": "server/middleware/telemetryValidationMiddleware.ts",
+    "bytes": 2844,
+    "sha256": "3b18f5b87a06fa9c3fe2f08b987279ed91b8ef937c65fb89292678ff66b612f8"
+  },
+  {
+    "path": "server/routes/deviceRoutes.ts",
+    "bytes": 12272,
+    "sha256": "ce3afd9db62eeef6c52a4041284bdd3b2901426be7ab9185b2b569c6171a86b0"
+  },
+  {
+    "path": "server/routes/policyRoutes.ts",
+    "bytes": 8813,
+    "sha256": "91dd01b871419bf34df6252ad4f02571177509562d5f85d7718c07d11f974963"
+  },
+  {
+    "path": "server/routes/telemetryRoutes.ts",
+    "bytes": 3716,
+    "sha256": "680aa3f103ec0b7237e402c98971d541f4ffd3dae37b321917f8d7d1522f786f"
+  },
+  {
+    "path": "server/services/ai/gateway/ModelRegistry.ts",
+    "bytes": 7689,
+    "sha256": "2bd7fd43d81a4fae274c038936e40bb7df5f4679a7f324123079782e4ed67c27"
+  },
+  {
+    "path": "server/services/ai/gateway/OutboundDataProtection.ts",
+    "bytes": 9528,
+    "sha256": "5c93d89bb7eeda3c84da6502f353b04439312f54580c7c74de434e215af82456"
+  },
+  {
+    "path": "server/services/ai/gateway/ProviderHealth.ts",
+    "bytes": 1199,
+    "sha256": "47e4702a57d2591a2c1b491e3f93177bb0ba1f657d9225fe1fce4272f8c15479"
+  },
+  {
+    "path": "server/services/ai/gateway/ProviderRouter.ts",
+    "bytes": 5032,
+    "sha256": "84c28cf1fa78653c27e60ce964afeb21d6c9b153e628a366bcfc419cc559e73f"
+  },
+  {
+    "path": "server/services/ai/gateway/QuotaManager.ts",
+    "bytes": 4989,
+    "sha256": "4d980f435852596f71f05cdedd382246fd2fd92086e62d7377388c1e8213643e"
+  },
+  {
+    "path": "server/services/ai/gateway/types.ts",
+    "bytes": 4035,
+    "sha256": "c5b84db00263e0c110b475f4f763cca48ef60215136046970d7a08031d4b484f"
+  },
+  {
+    "path": "server/services/ai/gateway/UsageAndCostLedger.ts",
+    "bytes": 2964,
+    "sha256": "4e9ffaae1f10817751d0ba39ce2342fcd3e211c3ddf31f1819770cc1b44b7fa2"
+  },
+  {
+    "path": "server/services/ai/providers/AIProvider.ts",
+    "bytes": 535,
+    "sha256": "c11a76e8fb156a13d658462cb1f65df641ffaa1ef8c9868ac9fcc0de7e1dae68"
+  },
+  {
+    "path": "server/services/ai/providers/FakeProvider.ts",
+    "bytes": 3124,
+    "sha256": "a797cdec0643a90045b4281a0647c1f43e72345e823d6b35a0f2831ffe37124f"
+  },
+  {
+    "path": "server/services/ai/providers/gemini/GeminiErrorMapper.ts",
+    "bytes": 6790,
+    "sha256": "fabd0b146aa775da25372a43e94cf290ae03a28120a184bbb1bff112ff092faa"
+  },
+  {
+    "path": "server/services/ai/providers/gemini/GeminiProviderAdapter.ts",
+    "bytes": 5783,
+    "sha256": "3e2089ac01213712029fb6973a16f207ca4c22a7db63dc6517efdba749b423e2"
+  },
+  {
+    "path": "server/services/ai/providers/gemini/GeminiRequestMapper.ts",
+    "bytes": 3767,
+    "sha256": "a765e7213fdf02d39ac78e2446fafc9674f2e6c2367765fc6d21ac2090fba963"
+  },
+  {
+    "path": "server/services/ai/providers/gemini/GeminiResponseMapper.ts",
+    "bytes": 4859,
+    "sha256": "e7833cf3fe648facff1cb07e35aab413b0a45b8e4eabe0c2198ea3686f5792de"
+  },
+  {
+    "path": "server/services/ai/providers/gemini/GeminiTransport.ts",
+    "bytes": 5527,
+    "sha256": "82d55060c7a1de5c2bd582c3f3ecddaaf0807f5f8d40c81234bc6f51bbe44d97"
+  },
+  {
+    "path": "server/services/ai/secrets/AzureKeyVaultProviderContract.ts",
+    "bytes": 2637,
+    "sha256": "6deb91b4d439df05cf922d8d01f035319f1408e5efc10823b17d9a8086cdf655"
+  },
+  {
+    "path": "server/services/ai/secrets/EnvSecretProvider.ts",
+    "bytes": 3086,
+    "sha256": "91cc660ab05f147119162699702bbb9f9d2a56b136cc0531c7dcfd0534acb631"
+  },
+  {
+    "path": "server/services/ai/secrets/RedactionScrubber.ts",
+    "bytes": 3211,
+    "sha256": "cbcc2f105ba5acd143e7a3c28bf6ef8bbc87dece9626387f1806396b6e24cfd3"
+  },
+  {
+    "path": "server/services/ai/secrets/SecretProvider.ts",
+    "bytes": 910,
+    "sha256": "3a394693bcf245c73a7e9c45610a360a262b4a7dc99a330ab7dc8889d9bab87b"
+  },
+  {
+    "path": "server/services/ai/secrets/SecretValue.ts",
+    "bytes": 1537,
+    "sha256": "02d83ee43dad025027889a2378e50a15273503056e4b97a6a597e7b2dd5aff5e"
+  },
+  {
+    "path": "server/services/aiGuardian/activationLock.ts",
+    "bytes": 14807,
+    "sha256": "5ccd2e72acbe8154381611a5904b9f7b022b0ac78517459788ff0900b6127b79"
+  },
+  {
+    "path": "server/services/aiGuardian/crypto/KeyProvider.ts",
+    "bytes": 14289,
+    "sha256": "2f855700487f0697be6391bc60d7b4381ad579798c86ef9ac4c960aa8f87b3ff"
+  },
+  {
+    "path": "server/services/aiGuardian/device/cryptoUtils.ts",
+    "bytes": 6165,
+    "sha256": "947511686619c9602df9fa54bd9005fe16246fbfdb0160c586b725008ffadeee"
+  },
+  {
+    "path": "server/services/aiGuardian/device/enrollmentService.ts",
+    "bytes": 16173,
+    "sha256": "373807c8bb1becebbea5c0a952f8d2ffdbee8a87c75c1d42ab3bfbc88967863d"
+  },
+  {
+    "path": "server/services/aiGuardian/device/heartbeatService.ts",
+    "bytes": 3100,
+    "sha256": "b1ab42385214e5c9de802a96da69388dc635e42c36024115c0bb6aa4a71012c5"
+  },
+  {
+    "path": "server/services/aiGuardian/device/schemaPresenceGuard.ts",
+    "bytes": 1763,
+    "sha256": "f8713108eb95ed20a229892bed6152c830e52c34b9ecad5d6a15b57174a554ea"
+  },
+  {
+    "path": "server/services/aiGuardian/device/tokenService.ts",
+    "bytes": 17176,
+    "sha256": "359f903f65229b8cca8a34b9f78babf60f123f058dfa49104878e4d5e2e19b8e"
+  },
+  {
+    "path": "server/services/aiGuardian/device/types.ts",
+    "bytes": 3036,
+    "sha256": "40c342b897d829f8595e20d8ee85c2c927b5cca264e18de7ad9e895263c6a9cd"
+  },
+  {
+    "path": "server/services/aiGuardian/payloadPrivacy.ts",
+    "bytes": 3307,
+    "sha256": "80953a7caac1f40952d065897329e6e3c31369a85d4869031f18874d175bfcac"
+  },
+  {
+    "path": "server/services/aiGuardian/persistence/AiGuardianPersistenceService.ts",
+    "bytes": 6290,
+    "sha256": "d4422f4c2cd63cf253979e94eac01d0afbbd712c37538a71c098ab9da517b14e"
+  },
+  {
+    "path": "server/services/aiGuardian/policy/compiler.ts",
+    "bytes": 4061,
+    "sha256": "11d19e8f740dcbf089b8a93148f629acaa25756b51146bf12bd0a54be740ca3b"
+  },
+  {
+    "path": "server/services/aiGuardian/policy/policyService.ts",
+    "bytes": 9750,
+    "sha256": "f1ae092d683ce28e66a05912511cb441bf6b702597c5f47e44b5eeb863950571"
+  },
+  {
+    "path": "server/services/aiGuardian/policy/schemaPresenceGuard.ts",
+    "bytes": 1870,
+    "sha256": "530a1fcc9b4a3ded6d459b3f9654b664b42afc92ef6b68071b67e9deb5a57197"
+  },
+  {
+    "path": "server/services/aiGuardian/policy/signingService.ts",
+    "bytes": 5602,
+    "sha256": "888f5e9d9ec1b2f9c9cba087f51826ee03bf616419d7c943df8bcbe97a42b175"
+  },
+  {
+    "path": "server/services/aiGuardian/policy/trustManifestService.ts",
+    "bytes": 3422,
+    "sha256": "1c9066565a67c94638121ee375aa46f3000a55579540f9aa58824614eb7255fe"
+  },
+  {
+    "path": "server/services/aiGuardian/policy/types.ts",
+    "bytes": 2229,
+    "sha256": "d5831312e837c5d7b41a995c9bc1ae18dfab095ecb5369c47d0073d00f40c19a"
+  },
+  {
+    "path": "server/services/aiGuardian/SchemaPresenceGuard.ts",
+    "bytes": 2817,
+    "sha256": "c0345f28bcfeec6690743b93a54d9b5028723c296febb11613b6b0adb20a03c7"
+  },
+  {
+    "path": "server/services/aiGuardian/telemetry/deduplicationService.ts",
+    "bytes": 3240,
+    "sha256": "270fa3efb024c58d88b7ff67aee8ba31018bd25e3822a3aaf5e3948f25ba8ae3"
+  },
+  {
+    "path": "server/services/aiGuardian/telemetry/ingestionService.ts",
+    "bytes": 5958,
+    "sha256": "68c19bd03cf3db15f4699edf1e56b86a26baa6ad97264b9db9d8d7066926d380"
+  },
+  {
+    "path": "server/services/aiGuardian/telemetry/privacyGuard.ts",
+    "bytes": 9120,
+    "sha256": "1975e66f8de36dbe7559f39700207e149ea69f3d4a87286b00d38452a9138e8a"
+  },
+  {
+    "path": "server/services/aiGuardian/telemetry/schemaPresenceGuard.ts",
+    "bytes": 1872,
+    "sha256": "31c5b8a885b1187bd102732109c8973dbbea0fe9e00144f75788a4eb5864cfa9"
+  },
+  {
+    "path": "server/services/aiGuardian/telemetry/types.ts",
+    "bytes": 2602,
+    "sha256": "54c96ab9be27c40624528fc09fb7b470eb9583918093b64e460827c3df429aa1"
+  },
+  {
+    "path": "server/services/aiGuardian/telemetryContainment.ts",
+    "bytes": 3998,
+    "sha256": "b62c778b622bf36a9934bcdc1ad6d9d7e2dd941590ed13179912a83f8c49773a"
+  },
+  {
+    "path": "src/components/landing/landingContent.ts",
+    "bytes": 21673,
+    "sha256": "9dfb9729a9593da48d0fed93c0ad6e2b135f908fd598b20e771f0c262299bc2d"
+  },
+  {
+    "path": "tests/ai-guardian/aig-dlp-1-regression-all.ts",
+    "bytes": 5722,
+    "sha256": "c4d8d87026c2e32864efe8e326d2eceae417241e7142f9bf87800803831a90c6"
+  },
+  {
+    "path": "tests/ai-guardian/characterization-inc2-shared.test.ts",
+    "bytes": 6498,
+    "sha256": "ad63d41aab647c6fe274b921d80763846f719d65c87b0eebcafb8d11b0f8ca07"
+  },
+  {
+    "path": "tests/ai-guardian/device-enrollment-integration.test.ts",
+    "bytes": 34858,
+    "sha256": "60506f9ddcb349b0709f02d56dadc1104a03651cd22ce620ade8e684b2b9961e"
+  },
+  {
+    "path": "tests/ai-guardian/local-e2e-simulation.test.ts",
+    "bytes": 8074,
+    "sha256": "ec0a441274fb1ac7933f6a4064e8c13abd722270cacb32b621d21bdff67cd48c"
+  },
+  {
+    "path": "tests/ai-guardian/telemetry-policy-integration.test.ts",
+    "bytes": 24916,
+    "sha256": "c1cb174b4a8708208615ecf090750a15840378f4c0b8543f20f4732e0e9eff8e"
+  },
+  {
+    "path": "tests/ai-guardian/telemetry-privacy-redteam.test.ts",
+    "bytes": 6094,
+    "sha256": "05e89b1dcf9b4ae74a35fc0b3ac5ab28649bb39e143d916a8f964d27deef6753"
+  },
+  {
+    "path": "tests/ai-guardian/ws1-telemetry-containment.test.ts",
+    "bytes": 6795,
+    "sha256": "17bb311169198b8af5547bd979936146a3f262dbe02800ab24d6fcee9afef75b"
+  },
+  {
+    "path": "tests/ai-guardian/ws1-webhook-security.test.ts",
+    "bytes": 20728,
+    "sha256": "77afb46b6b13d28696f672e22e945add2c4adbcb4c89b5127b82ea30763c03c5"
+  },
+  {
+    "path": "tests/ai-guardian/ws2-tenant-isolation.test.ts",
+    "bytes": 5482,
+    "sha256": "fa951bb9a53f3248bc2470f7fc4ea323998167a194b47fd5912608c507067c71"
+  },
+  {
+    "path": "tests/ai-guardian/ws3-activation-lock-multiprocess.test.ts",
+    "bytes": 11822,
+    "sha256": "371b6bfc6d8d181ad8c8361e1a699e5ecb7a638e250c30ccf5f7b5ac064fdd17"
+  },
+  {
+    "path": "tests/ai-guardian/ws3-cryptographic-architecture.test.ts",
+    "bytes": 11527,
+    "sha256": "672c4718a745fd2ecacedff3f0d29b332de253331efeb81e71ca93c4c58240af"
+  },
+  {
+    "path": "tests/ai-guardian/ws4-payload-privacy.test.ts",
+    "bytes": 5550,
+    "sha256": "b197c98d40bfd1700dc0fe6637c84968e947cc219f56d509d471d47b835a9eb5"
+  },
+  {
+    "path": "tests/ai-guardian/ws5-persistence-cache.test.ts",
+    "bytes": 10564,
+    "sha256": "b98a9525441f87e53e07f00eab55cbda3763f6b5fd787df58739a9ccf54004fb"
+  },
+  {
+    "path": "tests/ai-guardian/ws6-database-rehearsal.test.ts",
+    "bytes": 6535,
+    "sha256": "23889fd2b38e0d414df19dd1544898ecb615f43fae8dcf11e09dead79a124233"
+  },
+  {
+    "path": "tests/ai-guardian/ws7-activation-lock.test.ts",
+    "bytes": 5563,
+    "sha256": "56abb2b9b61fad34fea71e81861c7d405015bc37b1cceee795301cee2e120bbf"
+  },
+  {
+    "path": "tests/ai/gemini-adapter.test.ts",
+    "bytes": 26125,
+    "sha256": "9186f55f7b2beba1b7c5358b4de88501f90c92e6120f04be9b54b0e2b769b8de"
+  },
+  {
+    "path": "tests/ai/import-boundary.test.ts",
+    "bytes": 3585,
+    "sha256": "5fad01de0a7deb064636c4b76e5eb4832d5316040cc61a84b177a83fec59e180"
+  }
+]

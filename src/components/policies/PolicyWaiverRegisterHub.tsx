@@ -122,7 +122,7 @@ export const PolicyWaiverRegisterHub: React.FC = () => {
     if (!waiver) return;
 
     // Segregation of duties check: approver must not be the requester
-    const approverName = currentTenant?.complianceOfficerName || 'CISO / Lead Auditor';
+    const approverName = currentTenant?.mou?.signatoryName || 'CISO / Lead Auditor';
     if (waiver.requesterName.trim().toLowerCase() === approverName.trim().toLowerCase()) {
       showToast({
         type: 'error',

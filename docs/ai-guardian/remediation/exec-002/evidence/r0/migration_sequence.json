@@ -1,0 +1,43 @@
+{
+  "server/db/migrations": [
+    "001_canonical_schema.sql",
+    "002_rls_policies.sql",
+    "003_enterprise_risk_os.sql",
+    "004_enterprise_tprm_continuous_assurance.sql",
+    "005_enterprise_policy_governance.sql",
+    "006_security_questionnaire_intelligence.sql",
+    "007_live_monitoring_pipeline.sql",
+    "008_questionnaire_continuous_assurance.sql",
+    "009_cross_framework_compliance_engine.sql",
+    "010_rbac_user_access.sql",
+    "011_governance_foundation.sql",
+    "012_ztna_foundation.sql",
+    "013_control_mapping_engine.sql",
+    "014_fix_cross_framework_rls.sql",
+    "015_unified_control_mapping_foundation.sql",
+    "016_ucme_library_and_import_governance.sql",
+    "017_pci_dss_and_hipaa_production.sql"
+  ],
+  "server/migrations": [
+    "001_canonical_mysql.sql"
+  ],
+  "docs/ai-guardian/proposed-migrations": [
+    "018_ai_guardian_security_foundation.sql",
+    "019_ztna_webhook_credentials.sql",
+    "020_ai_guardian_device_enrollment_registry.sql",
+    "021_ai_guardian_telemetry_policy_sync.sql"
+  ],
+  "docs/ztna/migrations": [
+    "ztna_decision_intelligence_rollback.sql"
+  ],
+  "docs/skanda-onboarding/proposed-migrations": [
+    "017_tenant_onboarding_foundation.sql",
+    "018_enterprise_questionnaire_engine.sql",
+    "018_enterprise_questionnaire_engine_rollback.sql"
+  ],
+  "docs/policy-procedure-remediation/PPG_003/migrations": [
+    "017_policy_procedure_relationships.sql",
+    "rollback_017_policy_procedure_relationships.sql"
+  ],
+  "docs/ssdf": []
+}

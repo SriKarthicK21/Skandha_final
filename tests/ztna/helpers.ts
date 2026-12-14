@@ -51,9 +51,18 @@ export const ALLOW_MANAGED_RULE: ZtnaPolicyRule = {
   obligations: { maxSessionDurationMinutes: 240 },
 };
 
-export function publishPolicy(tenantId: string, applicationIds: string[], rules: ZtnaPolicyRule[] = [ALLOW_MANAGED_RULE]) {
-  const draft = ztnaPolicyService.createDraft(tenantId, { name: 'Test policy', applicationIds, rules }, ADMIN);
-  return ztnaPolicyService.publish(tenantId, draft.id, ADMIN2);
+/** A test case every policy satisfies: an identity that does not exist is denied. */
+export function denyUnknownCase(applicationId: string) {
+  return { name: 'Unknown identity is denied', request: { userId: `nobody-${crypto.randomUUID()}`, applicationId }, expectedDecision: 'DENY' as const };
+}
+
+/** Runs the full lifecycle (ADR-009): author ADMIN; promotions approved by ADMIN2. */
+export function publishPolicy(tenantId: string, applicationIds: string[], rules: ZtnaPolicyRule[] = [ALLOW_MANAGED_RULE], testCases?: unknown[]) {
+  const appForCase = applicationIds.find(a => a !== '*') || applicationIds[0];
+  const draft = ztnaPolicyService.createDraft(tenantId, { name: 'Test policy', applicationIds, rules, testCases: testCases ?? [denyUnknownCase(appForCase)] }, ADMIN);
+  ztnaPolicyService.transition(tenantId, draft.id, 'SIMULATE', ADMIN, 'Ready for simulation');
+  ztnaPolicyService.transition(tenantId, draft.id, 'MONITOR', ADMIN2, 'Shadow-evaluate before enforcing');
+  return ztnaPolicyService.transition(tenantId, draft.id, 'ENFORCE', ADMIN2, 'Shadow results reviewed');
 }
 
 export function addSession(tenantId: string, opts: { userId: string; applicationId: string; providerType?: ZtnaProviderType; deviceId?: string; externalId?: string }): ZtnaSession {

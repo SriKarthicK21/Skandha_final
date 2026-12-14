@@ -1,0 +1,60 @@
+router.use  authenticateTenant
+router.use  requireZtnaFeatureFlag
+GET    /overview                                  <anonymous> > <anonymous>
+GET    /applications                              <anonymous> > <anonymous>
+POST   /applications                              <anonymous> > <anonymous>
+GET    /applications/:id/health                   <anonymous> > <anonymous>
+GET    /connectors                                <anonymous> > <anonymous>
+POST   /connectors/enroll                         <anonymous> > <anonymous> > <anonymous>
+GET    /identities                                <anonymous> > <anonymous>
+POST   /identities/sync                           <anonymous> > <anonymous>
+POST   /identities/:id/lifecycle                  <anonymous> > <anonymous> > <anonymous>
+GET    /devices                                   <anonymous> > <anonymous>
+POST   /devices/telemetry                         <anonymous> > <anonymous>
+GET    /policies                                  <anonymous> > <anonymous>
+GET    /policies/:id/versions                     <anonymous> > <anonymous>
+POST   /policies                                  <anonymous> > <anonymous>
+POST   /policies/:id/publish                      <anonymous> > <anonymous> > <anonymous>
+PUT    /policies/:id                              <anonymous> > <anonymous>
+POST   /policies/:id/transition                   <anonymous> > <anonymous> > <anonymous>
+POST   /policies/:id/rollback                     <anonymous> > <anonymous> > <anonymous>
+GET    /policies/:id/lint                         <anonymous> > <anonymous>
+GET    /policies/:id/diff                         <anonymous> > <anonymous>
+GET    /policies/:id/transitions                  <anonymous> > <anonymous>
+POST   /policies/:id/test                         <anonymous> > <anonymous>
+POST   /policies/:id/what-if                      <anonymous> > <anonymous>
+POST   /evaluate                                  <anonymous> > <anonymous>
+POST   /simulate                                  <anonymous> > <anonymous>
+GET    /decisions                                 <anonymous> > <anonymous>
+GET    /decisions/meta                            <anonymous> > <anonymous>
+GET    /decisions/explorer                        <anonymous> > <anonymous> > <anonymous>
+GET    /decisions/analytics                       <anonymous> > <anonymous> > <anonymous>
+POST   /decisions/compare                         <anonymous> > <anonymous> > <anonymous>
+GET    /decisions/:id                             <anonymous> > <anonymous>
+GET    /decisions/:id/explanation                 <anonymous> > <anonymous>
+GET    /decisions/:id/timeline                    <anonymous> > <anonymous>
+GET    /decisions/:id/policy-trace                <anonymous> > <anonymous>
+GET    /decisions/:id/evidence                    <anonymous> > <anonymous>
+GET    /decisions/:id/replays                     <anonymous> > <anonymous>
+POST   /decisions/:id/replay                      <anonymous> > <anonymous> > <anonymous> > <anonymous>
+GET    /sessions                                  <anonymous> > <anonymous>
+POST   /sessions/emergency-disconnect             <anonymous> > <anonymous> > <anonymous>
+POST   /sessions/:id/terminate                    <anonymous> > <anonymous> > <anonymous>
+POST   /sessions/:id/challenge-mfa                <anonymous> > <anonymous> > <anonymous>
+GET    /access-requests                           <anonymous> > <anonymous>
+POST   /access-requests                           <anonymous> > requireJit > <anonymous>
+POST   /access-requests/:id/approve-sponsor       <anonymous> > requireJit > <anonymous> > <anonymous>
+POST   /access-requests/:id/approve-security      <anonymous> > requireJit > <anonymous> > <anonymous>
+POST   /access-requests/:id/reject                <anonymous> > requireJit > <anonymous>
+POST   /events/webhook                            <anonymous> > <anonymous>
+GET    /events                                    <anonymous> > <anonymous>
+GET    /providers/manifests                       <anonymous> > <anonymous>
+POST   /providers/test                            <anonymous> > <anonymous>
+GET    /enforcement/actions                       <anonymous> > <anonymous>
+POST   /enforcement/reconcile                     <anonymous> > <anonymous>
+GET    /drift-findings                            <anonymous> > <anonymous>
+GET    /slo                                       <anonymous> > <anonymous>
+GET    /compliance                                <anonymous> > <anonymous>
+POST   /compliance/export-pack                    <anonymous> > <anonymous>
+GET    /flags                                     <anonymous> > <anonymous>
+PUT    /flags                                     <anonymous> > <anonymous> > <anonymous>

@@ -1,0 +1,55 @@
+file	calls_recordAuditLog	uses_inTransaction	other_api	test_files_importing
+server/canonicalGrcRoutes.ts	0	false	executeControlTestTransaction,executeExceptionApprovalTransaction,verifyAuditChainIntegrity	0
+server/lib/tenantGuard.ts	1	false		3
+server/lib/tenantScope.ts	1	false		5
+server/questionnaireIntelligenceRoutes.ts	0	false		0
+server/repositories/QuestionnaireRepository.ts	2	false		0
+server/repositories/ZtnaRepository.ts	0	false	health	14
+server/services/aiGuardian/activationLock.ts	5	false		6
+server/services/aiGuardian/device/enrollmentService.ts	4	false		1
+server/services/aiGuardian/persistence/AiGuardianPersistenceService.ts	2	false		1
+server/services/audit/registerDurableAudit.ts	0	false		14
+server/services/AuditorCleanRoomService.ts	0	false	recordAuditEvent	0
+server/services/AuditorDigitalBinderService.ts	0	false	verifyAuditChainIntegrity	0
+server/services/ClientPilotLifecycleService.ts	3	false		0
+server/services/compliance/CoreComplianceAutomationEngine.ts	0	false		0
+server/services/ComplianceEvaluationEngine.ts	1	false		0
+server/services/DocumentExtractionService.ts	0	false	recordAuditEvent	0
+server/services/EnterpriseSecretsManager.ts	0	false	recordAuditEvent	1
+server/services/IdentityFederationService.ts	0	false	recordAuditEvent	0
+server/services/ImplementationOrchestrationService.ts	0	false		1
+server/services/OrganizationalDiscoveryEngine.ts	1	false		0
+server/services/OutboxBrokerService.ts	0	false	enqueueOutboxEvent,getPendingOutboxEvents,markOutboxPublished,recordAuditEvent	0
+server/services/PolicyGovernanceEngine.ts	7	false		3
+server/services/PolicyRegulatoryImpactService.ts	2	false		0
+server/services/regulatory/MASRegulatoryDrillHarness.ts	1	false		0
+server/services/regulatory/MASRegulatoryIngestionService.ts	4	false		0
+server/services/regulatory/MASTRMContinuousAssuranceEngine.ts	3	false		0
+server/services/regulatory/MASTRMStructuredEngine.ts	2	false		0
+server/services/regulatory/RegulatoryImpactAssessmentService.ts	1	false		0
+server/services/SecureEvidencePipelineService.ts	0	false	recordAuditEvent	0
+server/services/TprmScheduledReminderService.ts	0	false	recordAuditEvent	0
+server/services/ztna/decision/ZtnaDecisionAtomicAudit.ts	0	false		0
+server/services/ztna/decision/ZtnaDecisionExplanationService.ts	3	true		9
+server/services/ztna/decision/ZtnaDecisionReplayService.ts	2	true		4
+server/services/ztna/ZtnaApplicationService.ts	1	false		1
+server/services/ztna/ZtnaConnectorService.ts	1	false		0
+server/services/ztna/ZtnaContinuousAccessEvaluationService.ts	1	false		0
+server/services/ztna/ZtnaDeviceTrustService.ts	1	false		1
+server/services/ztna/ZtnaEnforcementService.ts	3	false		1
+server/services/ztna/ZtnaFeatureFlagService.ts	1	false		3
+server/services/ztna/ZtnaIdentityService.ts	2	false		4
+server/services/ztna/ZtnaPolicyService.ts	3	false		6
+server/services/ztna/ZtnaSessionService.ts	1	false		1
+server/services/ztna/ZtnaStepUpService.ts	1	false		0
+server/services/ztna/ZtnaThirdPartyAccessService.ts	1	false		1
+server/services/ztna/ZtnaWebhookVerificationService.ts	4	false		1
+server/trustCenterRoutes.ts	3	false		1
+server/ztnaDecisionRoutes.ts	1	false		5
+server/ztnaRoutes.ts	0	false	health	7
+tests/ai-guardian/ws1-webhook-security.test.ts	0	false		is-test
+tests/platform-audit-ledger.test.ts	2	false	health,verifyAuditChainIntegrity,getAuditLogs	is-test
+tests/ztna-decision-audit-double.test.ts	0	false		is-test
+tests/ztna-decision-equivalence.test.ts	0	false	health	is-test
+tests/ztna-decision-intelligence.test.ts	0	false	health,getAuditLogs,verifyAuditChainIntegrity	is-test
+tests/ztna-decision-ledger-concurrency.test.ts	0	false	verifyAuditChainIntegrity	is-test

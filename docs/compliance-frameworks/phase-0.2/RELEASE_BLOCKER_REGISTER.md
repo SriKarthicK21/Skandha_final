@@ -1,0 +1,9 @@
+# PHASE 0.2 — RELEASE BLOCKER REGISTER
+
+| Blocker ID | Severity | Category | Description & Evidence | Required Action to Clear |
+|---|---|---|---|---|
+| `P02-BLK-01` | **CRITICAL** | Security (`CF-F-03` / `P03-F-001`) | Authoritative `server/rbac/permissions.ts` retains fallback returning `GRC_ANALYST` (`25` permissions) for unknown/prototype inputs (`AUDITOR` also falls back on `HEAD`). | Human owner executes `AIG-DEC-007` (`HA-1..HA-8`) & authorizes `UNIT-06`. |
+| `P02-BLK-02` | **HIGH** | Legal & IP (`CF-F-02`) | `PCI_DSS_V4_0_1` & `CIS_CONTROLS_V8` lack commercial SaaS licence (`BLOCKED_ON_LICENSED_SOURCE`); `HIPAA` & `NIST` await legal confirmation; `src/data/iso*` proprietary text out of write scope. | Legal Counsel confirmation & commercial licence / customer-authorized flow (`CF-DEC-04/05`). |
+| `P02-BLK-03` | **HIGH** | Data Security (`CF-F-09`) | Upload-outcome screening & quarantine (`UNIT-05` / `CR-P01-SECP-01`) unapplied (`Class C`); 8+ upload/extraction/RAG entry points bypass `SecureEvidencePipelineService.ts`. | Security Owner designates Quarantine Review Owner/workflow (`CF-DEC-08/10`) & authorizes `CR-P01-SECP-01`. |
+| `P02-BLK-04` | **HIGH** | Runtime / Env (`CF-F-08` / §10) | Default shell `PATH` executes `node v26.13.0` (`ERR_DLOPEN_FAILED` on `better_sqlite3.node` ABI `127` in `6/21` committed `HEAD` suites); Vitest fails `EPERM` (`realpath`) in Windows sandbox; `.git` worktree locks denied by sandbox. | Invocation permits runtime alignment / CI native environment & standard git branch integration outside sandbox. |
+| `P02-BLK-05` | **MEDIUM** | Governance (`CF-F-04/05/06/07`) | Existing-activation disposition (`CF-DEC-02`), migration number allocation (`017`/`018` collisions), consumer CRs (`Landing`, `EntitlementPort`, `Onboarding`, `TelemetryConnectors.ts`), & applied `data/skanda.sqlite` `schema_migrations` (`NOT_VERIFIABLE`) unresolved. | Named owner approvals & owner-run read-only DB query outputs. |

@@ -1,0 +1,43 @@
+{
+  "timestampIst": "2026-12-02T14:20:27.483+05:30",
+  "timestampUtc": "2026-12-02T08:50:27.486Z",
+  "headSha": "eaa2b34d3d93b146103a89ae620033d7f239e9f8",
+  "headMatchesS1": true,
+  "branch": "ai-guardian/gate-3b",
+  "branchMatchesS1": true,
+  "statusV1LineCount": 441,
+  "s1StatusV1LineCount": 439,
+  "untrackedV2Count": 285,
+  "addedSinceS1": [
+    "?? docs/ai-guardian/remediation/",
+    "?? docs/landing/"
+  ],
+  "removedSinceS1": [],
+  "landingDiffSinceS1": false,
+  "landingContent": {
+    "bytes": 21673,
+    "sha256": "9dfb9729a9593da48d0fed93c0ad6e2b135f908fd598b20e771f0c262299bc2d",
+    "matchesS4Hash": true
+  },
+  "landingPage": {
+    "bytes": 19695,
+    "sha256": "4c13f80fda2760ede2e5bfa91cca32ad7eda31cd5ba3db1307b14bd31ef094af",
+    "matchesS4Hash": true
+  },
+  "candidatePatch": {
+    "bytes": 952,
+    "sha256": "73e49468a511013ddeb63118b061e2ab50aa2f8a27866305ce8a09e5fadd509f",
+    "matchesAuthorizedHash": true
+  },
+  "concurrency": {
+    "hasGitIndexLock": false,
+    "hasDistNow": true,
+    "worktrees": [
+      "C:/Users/karthikeyan.j/Downloads/Skandha                                                    eaa2b34 [ai-guardian/gate-3b]",
+      "C:/Users/karthikeyan.j/.local/share/kilo/worktree-pool/grc-7e72a70cf918/respected-walleye   0c54634 (detached HEAD) prunable",
+      "C:/Users/karthikeyan.j/.local/share/kilo/worktree-pool/skandha-798dffce66c5/pepper-mackerel 0c54634 (detached HEAD) prunable",
+      "C:/Users/karthikeyan.j/Downloads/Skandha/scratch/skanda-aig-exec002                         eaa2b34 [aig-exec-002-integration]"
+    ],
+    "activeExec002WorktreeNote": "scratch/skanda-aig-exec002 (branch aig-exec-002-integration) created by SKD-AIG-EXEC-002 R0; stopped at CHK-EXEC002-R0 PENDING_APPROVAL; zero active build/edit/dev processes running."
+  }
+}

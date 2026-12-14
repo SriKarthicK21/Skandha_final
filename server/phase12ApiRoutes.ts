@@ -17,16 +17,60 @@ import { telemetryIngestionPipeline } from './services/TelemetryIngestionPipelin
 import { TprmScanningService } from './services/TprmScanningService';
 import { continuousComplianceEngine } from './services/ContinuousComplianceEngine';
 import { GrcConnector, ConnectorStatus, TruthStatus } from '../src/types/telemetryTypes';
+import { authenticateTenant } from './middleware/authMiddleware.js';
 
 export const phase12Router = Router();
 const tprmService = TprmScanningService.getInstance();
+
+// Connector and observation routes are tenant data and require a verified token.
+// The inbound webhook is the one exception: it is called by a third-party
+// service that holds a shared secret, not a SKANDA session, so it stays on
+// signature verification and must name its tenant explicitly.
+//
+// This router is mounted at the bare '/api/v1' and '/api' prefixes, so the guard
+// must apply only to paths this router owns; otherwise it would demand a token
+// for every other router's routes and for the public probes that share the
+// prefix.
+const OWNED_PATH_PREFIXES = [
+  '/integrations',
+  '/telemetry',
+  '/observations',
+  '/control-evaluations',
+  '/evidence-harvesting',
+  '/vendor-monitoring',
+  '/scans'
+];
+
+phase12Router.use((req: Request, res: Response, next) => {
+  const owned = OWNED_PATH_PREFIXES.some(
+    (prefix) => req.path === prefix || req.path.startsWith(`${prefix}/`)
+  );
+  if (!owned) {
+    next();
+    return;
+  }
+  if (req.path.startsWith('/telemetry/webhook/')) {
+    next();
+    return;
+  }
+  authenticateTenant(req, res, next);
+});
+
+/** The tenant is the one in the verified token — never a query, body or default. */
+function requireVerifiedTenant(req: Request): string {
+  const tenantId = req.tenantContext?.tenantId;
+  if (!tenantId) {
+    throw new Error('AUTH_TENANT_MISSING: this endpoint requires a verified tenant');
+  }
+  return tenantId;
+}
 
 // ----------------------------------------------------------------------------
 // 1. INTEGRATIONS & CONNECTOR MANAGEMENT (/api/v1/integrations)
 // ----------------------------------------------------------------------------
 
 phase12Router.get('/integrations', (req: Request, res: Response) => {
-  const tenantId = (req.query.tenantId as string) || (req.headers['x-tenant-id'] as string) || 'tenant-acme';
+  const tenantId = requireVerifiedTenant(req);
   const connectors = telemetryIngestionPipeline.getAllConnectors();
 
   const formatted: GrcConnector[] = connectors.map(c => {
@@ -102,7 +146,7 @@ phase12Router.post('/integrations/:connectorId/test', async (req: Request, res: 
 
 phase12Router.post('/integrations/:connectorId/sync', async (req: Request, res: Response) => {
   const { connectorId } = req.params;
-  const tenantId = (req.body.tenantId as string) || (req.headers['x-tenant-id'] as string) || 'tenant-acme';
+  const tenantId = requireVerifiedTenant(req);
   const connector = telemetryIngestionPipeline.getConnector(connectorId);
   if (!connector) {
     res.status(404).json({ success: false, error: `Connector '${connectorId}' not found.` });
@@ -131,7 +175,13 @@ phase12Router.post('/integrations/:connectorId/disconnect', async (req: Request,
 
 phase12Router.post('/telemetry/webhook/:connectorId', async (req: Request, res: Response) => {
   const { connectorId } = req.params;
-  const tenantId = (req.headers['x-tenant-id'] as string) || (req.query.tenantId as string) || 'tenant-acme';
+  // No default tenant: an unaddressed webhook is rejected instead of being
+  // written into a shared demo tenant.
+  const tenantId = ((req.headers['x-tenant-id'] as string) || (req.query.tenantId as string) || '').trim();
+  if (!tenantId) {
+    res.status(400).json({ success: false, error: 'x-tenant-id is required for webhook ingestion' });
+    return;
+  }
   const signature = req.headers['x-hub-signature-256'] as string;
   const rawPayload = req.body;
 
@@ -152,7 +202,7 @@ phase12Router.post('/telemetry/webhook/:connectorId', async (req: Request, res: 
 });
 
 phase12Router.post('/telemetry/run-cycle', async (req: Request, res: Response) => {
-  const tenantId = (req.body.tenantId as string) || (req.headers['x-tenant-id'] as string) || 'tenant-acme';
+  const tenantId = requireVerifiedTenant(req);
   const triggerReason = req.body.reason || 'MANUAL_TRIGGER';
 
   const summary = await telemetryIngestionPipeline.executeIngestionCycle(tenantId, triggerReason);
@@ -169,7 +219,7 @@ phase12Router.get('/telemetry/summary', (req: Request, res: Response) => {
 // ----------------------------------------------------------------------------
 
 phase12Router.get('/observations', (req: Request, res: Response) => {
-  const tenantId = (req.query.tenantId as string) || (req.headers['x-tenant-id'] as string) || 'tenant-acme';
+  const tenantId = requireVerifiedTenant(req);
   const source = req.query.source as string;
   const severity = req.query.severity as string;
   const status = req.query.status as string;
@@ -198,7 +248,7 @@ phase12Router.get('/observations', (req: Request, res: Response) => {
 // ----------------------------------------------------------------------------
 
 phase12Router.get('/control-evaluations', (req: Request, res: Response) => {
-  const tenantId = (req.query.tenantId as string) || (req.headers['x-tenant-id'] as string) || 'tenant-acme';
+  const tenantId = requireVerifiedTenant(req);
   const evaluations = continuousComplianceEngine.getEvaluationsForTenant(tenantId);
 
   res.json({
@@ -209,7 +259,7 @@ phase12Router.get('/control-evaluations', (req: Request, res: Response) => {
 });
 
 phase12Router.get('/control-evaluations/drift', (req: Request, res: Response) => {
-  const tenantId = (req.query.tenantId as string) || (req.headers['x-tenant-id'] as string) || 'tenant-acme';
+  const tenantId = requireVerifiedTenant(req);
   const driftEvents = continuousComplianceEngine.getDriftEventsForTenant(tenantId);
 
   res.json({
@@ -224,7 +274,7 @@ phase12Router.get('/control-evaluations/drift', (req: Request, res: Response) =>
 // ----------------------------------------------------------------------------
 
 phase12Router.get('/evidence-harvesting/status', (req: Request, res: Response) => {
-  const tenantId = (req.query.tenantId as string) || (req.headers['x-tenant-id'] as string) || 'tenant-acme';
+  const tenantId = requireVerifiedTenant(req);
   const summary = continuousComplianceEngine.getSummaryForTenant(tenantId);
 
   res.json({
@@ -246,7 +296,7 @@ phase12Router.get('/evidence-harvesting/status', (req: Request, res: Response) =
 // ----------------------------------------------------------------------------
 
 phase12Router.get('/vendor-monitoring/observations', (req: Request, res: Response) => {
-  const tenantId = (req.query.tenantId as string) || (req.headers['x-tenant-id'] as string) || 'tenant-acme';
+  const tenantId = requireVerifiedTenant(req);
   const observations = tprmService.getObservationsForTenant(tenantId);
 
   res.json({
@@ -257,7 +307,7 @@ phase12Router.get('/vendor-monitoring/observations', (req: Request, res: Respons
 });
 
 phase12Router.post('/vendor-monitoring/authorize-domain', (req: Request, res: Response) => {
-  const tenantId = (req.body.tenantId as string) || (req.headers['x-tenant-id'] as string) || 'tenant-acme';
+  const tenantId = requireVerifiedTenant(req);
   const { domain, authorizedBy } = req.body;
 
   if (!domain || !authorizedBy) {
@@ -274,7 +324,7 @@ phase12Router.post('/vendor-monitoring/authorize-domain', (req: Request, res: Re
 // ----------------------------------------------------------------------------
 
 phase12Router.post('/scans/execute', async (req: Request, res: Response) => {
-  const tenantId = (req.body.tenantId as string) || (req.headers['x-tenant-id'] as string) || 'tenant-acme';
+  const tenantId = requireVerifiedTenant(req);
   const { vendorId, vendorName, domain, authorizedBy, scanScope } = req.body;
 
   if (!vendorId || !domain || !authorizedBy) {
@@ -301,7 +351,7 @@ phase12Router.post('/scans/execute', async (req: Request, res: Response) => {
 });
 
 phase12Router.get('/scans/jobs', (req: Request, res: Response) => {
-  const tenantId = (req.query.tenantId as string) || (req.headers['x-tenant-id'] as string) || 'tenant-acme';
+  const tenantId = requireVerifiedTenant(req);
   const jobs = tprmService.getScanJobsForTenant(tenantId);
 
   res.json({

@@ -1,0 +1,26 @@
+{
+  "title": "Enterprise Risk Management",
+  "subtitle": "Quantify, score, and remediate cybersecurity, operational, and AI compliance risks across all business assets.",
+  "register": {
+    "title": "Risk Register",
+    "riskId": "Risk ID",
+    "threat": "Identified Threat / Vulnerability",
+    "asset": "Affected Asset",
+    "inherentRisk": "Inherent Risk Score",
+    "residualRisk": "Residual Risk Score",
+    "treatment": "Treatment Strategy",
+    "treatmentPlan": "Risk Treatment Plan (RTP)",
+    "owner": "Risk Owner"
+  },
+  "heatmap": {
+    "title": "5x5 Risk Matrix & Heatmap",
+    "likelihood": "Likelihood (1-5)",
+    "impact": "Impact / Severity (1-5)",
+    "criticalZone": "High & Critical Risk Threshold"
+  },
+  "simulator": {
+    "title": "Risk Treatment Simulator",
+    "simulate": "Simulate Compensating Controls",
+    "projectedReduction": "Projected Risk Reduction"
+  }
+}

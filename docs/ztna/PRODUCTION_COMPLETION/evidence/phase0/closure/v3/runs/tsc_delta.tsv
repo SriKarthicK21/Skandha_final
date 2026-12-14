@@ -1,0 +1,98 @@
+class	count	ownership	file	code	message
+NEW_WORKING_TREE_REGRESSION	1	OTHER_PROGRAMME:AI Guardian	server/services/aiGuardian/activationLock.ts	TS2353	Object literal may only specify known properties, and 'prerequisite' does not exist in type 'PrerequisiteEvidence'.
+NEW_WORKING_TREE_REGRESSION	1	OTHER_PROGRAMME:AI Guardian	server/services/aiGuardian/device/enrollmentService.ts	TS2353	Object literal may only specify known properties, and 'success' does not exist in type '{ accessToken: string; tokenType: string; expiresIn: number; deviceThumb
+NEW_WORKING_TREE_REGRESSION	1	OTHER_PROGRAMME:AI Guardian	server/services/aiGuardian/device/enrollmentService.ts	TS2739	Type '{}' is missing the following properties from type 'ClientMetadata': browserFamily, extensionVersion
+NEW_WORKING_TREE_REGRESSION	1	OTHER_PROGRAMME:AI Guardian	server/services/aiGuardian/policy/signingService.ts	TS2322	Type 'KeyObject 
+NEW_WORKING_TREE_REGRESSION	1	OTHER_PROGRAMME:AI Guardian	tests/ai-guardian/characterization-inc2-shared.test.ts	TS2345	Argument of type 'string' is not assignable to parameter of type 'TenantScope'.
+NEW_WORKING_TREE_REGRESSION	1	OTHER_PROGRAMME:AI Guardian	tests/ai-guardian/device-enrollment-integration.test.ts	TS2339	Property 'deviceId' does not exist on type '{ accessToken: string; tokenType: string; expiresIn: number; deviceThumbprint: string; }'.
+NEW_WORKING_TREE_REGRESSION	1	OTHER_PROGRAMME:AI Guardian	tests/ai-guardian/device-enrollment-integration.test.ts	TS2345	Argument of type 'string' is not assignable to parameter of type 'TenantScope'.
+NEW_WORKING_TREE_REGRESSION	1	OTHER_PROGRAMME:AI Guardian	tests/ai-guardian/ws1-webhook-security.test.ts	TS2367	This comparison appears to be unintentional because the types 'ZtnaErrorCode' and '"CAPABILITY_LOCKED"' have no overlap.
+NEW_WORKING_TREE_REGRESSION	1	OTHER_PROGRAMME:AI Guardian	tests/ai-guardian/ws1-webhook-security.test.ts	TS2367	This comparison appears to be unintentional because the types 'ZtnaErrorCode' and '"SERVICE_UNAVAILABLE"' have no overlap.
+NEW_WORKING_TREE_REGRESSION	1	OTHER_PROGRAMME:AI Guardian	tests/ai-guardian/ws1-webhook-security.test.ts	TS2367	This comparison appears to be unintentional because the types 'ZtnaErrorCode' and '"TENANT_MISMATCH_BLOCKED"' have no overlap.
+NEW_WORKING_TREE_REGRESSION	1	OTHER_PROGRAMME:UCME / Control Mapping	server/services/controlMapping/controlMappingRepository.ts	TS2305	Module '"./types.js"' has no exported member 'MappingRelationship'.
+NEW_WORKING_TREE_REGRESSION	1	OTHER_PROGRAMME:UCME / Control Mapping	server/services/controlMapping/controlMappingRepository.ts	TS2322	Type 'number' is not assignable to type 'CoverageBand'.
+NEW_WORKING_TREE_REGRESSION	1	OTHER_PROGRAMME:UCME / Control Mapping	server/services/controlMapping/serializers/DtoSerializer.ts	TS2339	Property 'governingDepartment' does not exist on type 'BusinessActivity'.
+NEW_WORKING_TREE_REGRESSION	1	OTHER_PROGRAMME:UCME / Control Mapping	server/services/controlMapping/serializers/DtoSerializer.ts	TS2339	Property 'secondaryCategories' does not exist on type 'BusinessActivity'.
+NEW_WORKING_TREE_REGRESSION	1	OTHER_PROGRAMME:UCME / Control Mapping	server/services/controlMapping/serializers/DtoSerializer.ts	TS2339	Property 'targetCcoId' does not exist on type 'Mapping'.
+NEW_WORKING_TREE_REGRESSION	1	OTHER_PROGRAMME:UCME / Control Mapping	server/services/controlMapping/serializers/DtoSerializer.ts	TS2339	Property 'targetKind' does not exist on type 'Mapping'.
+NEW_WORKING_TREE_REGRESSION	1	OTHER_PROGRAMME:UCME / Control Mapping	server/services/controlMapping/serializers/DtoSerializer.ts	TS2339	Property 'tenantId' does not exist on type 'Mapping'.
+NEW_WORKING_TREE_REGRESSION	1	OTHER_PROGRAMME:UCME / Control Mapping	server/services/controlMapping/serializers/DtoSerializer.ts	TS2339	Property 'typicalArtifacts' does not exist on type 'BusinessActivity'.
+NEW_WORKING_TREE_REGRESSION	1	OTHER_PROGRAMME:UCME / Control Mapping	server/services/controlMapping/serializers/DtoSerializer.ts	TS2551	Property 'sourceRequirementId' does not exist on type 'Mapping'. Did you mean 'requirementId'?
+NEW_WORKING_TREE_REGRESSION	1	OTHER_PROGRAMME:UCME / Control Mapping	server/services/controlMapping/serializers/DtoSerializer.ts	TS2551	Property 'targetRequirementId' does not exist on type 'Mapping'. Did you mean 'requirementId'?
+NEW_WORKING_TREE_REGRESSION	1	OTHER_PROGRAMME:per AI Guardian inventory: POLICY_GENERATION (PPG-001/002/00	server/policyGenerationRoutes.ts	TS2339	Property 'fallbackFromFailure' does not exist on type 'PolicyGenerationRequest'.
+NEW_WORKING_TREE_REGRESSION	1	OTHER_PROGRAMME:per AI Guardian inventory: POLICY_GENERATION (PPG-001/002/00	server/policyGenerationRoutes.ts	TS2367	This comparison appears to be unintentional because the types '"live" 
+NEW_WORKING_TREE_REGRESSION	1	OTHER_PROGRAMME:per AI Guardian inventory: POLICY_GENERATION (PPG-001/002/00	server/policyGenerationRoutes.ts	TS2367	This comparison appears to be unintentional because the types '"stub"' and '"ai"' have no overlap.
+NEW_WORKING_TREE_REGRESSION	1	OTHER_PROGRAMME:per AI Guardian inventory: POLICY_GENERATION (PPG-001/002/00	tests/policy-procedure-completion.test.ts	TS2353	Object literal may only specify known properties, and 'publicationNotes' does not exist in type '{ documentId: string; actorEmail: string; actorRole: string; ef
+NEW_WORKING_TREE_REGRESSION	1	OTHER_PROGRAMME:per AI Guardian inventory: POLICY_GENERATION (PPG-001/002/00	tests/policy-procedure-completion.test.ts	TS2561	Object literal may only specify known properties, but 'actorEmail' does not exist in type '{ documentId: string; newVersion: string; changeSummary: string; chan
+NEW_WORKING_TREE_REGRESSION	1	UNCLASSIFIED	server/routes/assessmentV2Routes.ts	TS2339	Property 'sendUniformNotFound' does not exist on type 'typeof OnboardingFeatureFlag'.
+NEW_WORKING_TREE_REGRESSION	1	UNCLASSIFIED	server/routes/assessmentV2Routes.ts	TS2339	Property 'sendUniformNotFound' does not exist on type 'typeof SchemaPresenceGuard'.
+NEW_WORKING_TREE_REGRESSION	1	UNCLASSIFIED	server/routes/assessmentV2Routes.ts	TS2339	Property 'verifyFoundationTables' does not exist on type 'typeof SchemaPresenceGuard'.
+NEW_WORKING_TREE_REGRESSION	1	UNCLASSIFIED	server/routes/policyRoutes.ts	TS2345	Argument of type 'string' is not assignable to parameter of type 'TenantScope'.
+NEW_WORKING_TREE_REGRESSION	1	UNCLASSIFIED	server/routes/questionnaireAdminRoutes.ts	TS2339	Property 'sendUniformNotFound' does not exist on type 'typeof OnboardingFeatureFlag'.
+NEW_WORKING_TREE_REGRESSION	1	UNCLASSIFIED	server/routes/questionnaireAdminRoutes.ts	TS2339	Property 'sendUniformNotFound' does not exist on type 'typeof SchemaPresenceGuard'.
+NEW_WORKING_TREE_REGRESSION	1	UNCLASSIFIED	server/routes/questionnaireAdminRoutes.ts	TS2339	Property 'verifyFoundationTables' does not exist on type 'typeof SchemaPresenceGuard'.
+NEW_WORKING_TREE_REGRESSION	1	UNCLASSIFIED	server/routes/telemetryRoutes.ts	TS2345	Argument of type 'string' is not assignable to parameter of type 'TenantScope'.
+NEW_WORKING_TREE_REGRESSION	1	UNCLASSIFIED	src/components/language/LanguageSelector.tsx	TS2322	Type '(toast: Omit<Toast, "id">) => void' is not assignable to type '(msg: string, type?: "success" 
+NEW_WORKING_TREE_REGRESSION	1	UNCLASSIFIED	src/components/layout/Sidebar.tsx	TS2304	Cannot find name 'NavLink'.
+NEW_WORKING_TREE_REGRESSION	1	UNCLASSIFIED	tests/auth-security-hardening.test.ts	TS2305	Module '"../server/services/AuthSessionService.js"' has no exported member 'getUserByEmail'.
+NEW_WORKING_TREE_REGRESSION	1	ZTNA_RELATED	server/services/ztna/ZtnaWebhookVerificationService.ts	TS2612	Property 'httpStatus' will overwrite the base property in 'ZtnaError'. If this is intentional, add an initializer. Otherwise, add a 'declare' modifier or remove
+NEW_WORKING_TREE_REGRESSION	2	OTHER_PROGRAMME:AI Guardian	tests/ai-guardian/device-enrollment-integration.test.ts	TS2339	Property 'success' does not exist on type '{ accessToken: string; tokenType: string; expiresIn: number; deviceThumbprint: string; }'.
+NEW_WORKING_TREE_REGRESSION	2	OTHER_PROGRAMME:AI Guardian	tests/ai-guardian/telemetry-policy-integration.test.ts	TS2345	Argument of type 'string' is not assignable to parameter of type 'TenantScope'.
+NEW_WORKING_TREE_REGRESSION	2	OTHER_PROGRAMME:per AI Guardian inventory: LIVE_MONITORING (LMR-002/003)	tests/live-monitoring-data-integrity.test.ts	TS2322	Type '"POLLING"' is not assignable to type 'MonitoringMode'.
+NEW_WORKING_TREE_REGRESSION	2	OTHER_PROGRAMME:per AI Guardian inventory: LIVE_MONITORING (LMR-002/003)	tests/live-monitoring-data-integrity.test.ts	TS2740	Type 'string[]' is missing the following properties from type 'ConnectorCapabilityProfile': supportsWebhookPush, supportsScheduledPolling, supportsIncrementalSy
+NEW_WORKING_TREE_REGRESSION	2	OTHER_PROGRAMME:per AI Guardian inventory: POLICY_GENERATION (PPG-001/002/00	server/policyGenerationRoutes.ts	TS2339	Property 'fallbackReason' does not exist on type 'PolicyGenerationRequest'.
+NEW_WORKING_TREE_REGRESSION	2	UNCLASSIFIED	server/services/PolicyDocxGenerator.ts	TS2353	Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+NEW_WORKING_TREE_REGRESSION	3	OTHER_PROGRAMME:UCME / Control Mapping	server/services/controlMapping/controlMappingRepository.ts	TS2339	Property 'tenantId' does not exist on type 'Mapping'.
+NEW_WORKING_TREE_REGRESSION	3	OTHER_PROGRAMME:per AI Guardian inventory: LIVE_MONITORING (LMR-002/003)	tests/live-monitoring-data-integrity.test.ts	TS2345	Argument of type '{ tenantId: string; integrationId: string; connectorId: string; provider: string; resourceScope: string[]; }' is not assignable to parameter o
+NEW_WORKING_TREE_REGRESSION	3	UNCLASSIFIED	src/components/common/CountryFlag.tsx	TS2322	Type '{ children: Element[]; viewBox: string; className: string; "aria-label": string; title: string; }' is not assignable to type 'SVGProps<SVGSVGElement>'.
+NEW_WORKING_TREE_REGRESSION	4	OTHER_PROGRAMME:AI Guardian	tests/ai-guardian/device-enrollment-integration.test.ts	TS2345	Argument of type '{}' is not assignable to parameter of type 'ClientMetadata'.
+NEW_WORKING_TREE_REGRESSION	4	OTHER_PROGRAMME:per AI Guardian inventory: LIVE_MONITORING (LMR-002/003)	tests/live-monitoring-data-integrity.test.ts	TS2739	Type '{ tenantId: string; integrationId: string; connectorId: string; provider: string; resourceScope: string[]; }' is missing the following properties from typ
+NEW_WORKING_TREE_REGRESSION	4	UNCLASSIFIED	server/services/onboarding/questionnaire/admin/QuestionnaireAdminService.ts	TS2322	Type 'QuestionnaireVersionState' is not assignable to type '"APPROVED" 
+NEW_WORKING_TREE_REGRESSION	8	ZTNA_RELATED	tests/ztna/schemaGuardChild.ts	TS1375	'await' expressions are only allowed at the top level of a file when that file is a module, but this file has no imports or exports. Consider adding an empty 'e
+PRE_EXISTING	1	OTHER_PROGRAMME:AI Guardian (WS-2 / Gate 3b)	src/context/GRCContext.tsx	TS2322	Type '{ id: string; implementationStatus: "Not Implemented"; verificationStatus: string; category: string; controlCode: string; title: string; framework: string
+PRE_EXISTING	1	UNCLASSIFIED	server/config/environmentConfig.ts	TS2741	Property 'isFreeTier' is missing in type '{ tier: EnvironmentTier; cloudProvider: CloudProvider; saasTier: SaaSTier; database: { host: string; port: number; dat
+PRE_EXISTING	1	UNCLASSIFIED	server/repositories/MySqlGrcRepository.ts	TS2488	Type 'QueryResult' must have a '[Symbol.iterator]()' method that returns an iterator.
+PRE_EXISTING	1	UNCLASSIFIED	server/repositories/MySqlGrcRepository.ts	TS2872	This kind of expression is always truthy.
+PRE_EXISTING	1	UNCLASSIFIED	server/services/PolicyDocxGenerator.ts	TS2304	Cannot find name 'controlMappingsText'.
+PRE_EXISTING	1	UNCLASSIFIED	server/services/PolicyDocxGenerator.ts	TS2305	Module '"docx"' has no exported member 'Section'.
+PRE_EXISTING	1	UNCLASSIFIED	server/services/PolicyDocxGenerator.ts	TS2339	Property 'dataClassifications' does not exist on type '{}'.
+PRE_EXISTING	1	UNCLASSIFIED	server/services/PolicyDocxGenerator.ts	TS2339	Property 'jurisdictions' does not exist on type '{}'.
+PRE_EXISTING	1	UNCLASSIFIED	server/services/PolicyDocxGenerator.ts	TS2345	Argument of type '{ title: string; creator: string; subject: string; keywords: string; description: string; }' is not assignable to parameter of type 'IProperti
+PRE_EXISTING	1	UNCLASSIFIED	server/services/PolicyDocxGenerator.ts	TS2724	'"docx"' has no exported member named 'Character'. Did you mean 'CharacterSet'?
+PRE_EXISTING	1	UNCLASSIFIED	server/services/PolicyDocxGenerator.ts	TS2724	'"docx"' has no exported member named 'DocumentOptions'. Did you mean 'IDocumentOptions'?
+PRE_EXISTING	1	UNCLASSIFIED	src/components/modules/AIPolicyGeneratorModule.tsx	TS2345	Argument of type 'string' is not assignable to parameter of type 'string[]'.
+PRE_EXISTING	1	UNCLASSIFIED	src/components/policies/Clause52And75AuditEvidenceHub.tsx	TS2339	Property 'complianceOfficerName' does not exist on type 'TenantCompany'.
+PRE_EXISTING	1	UNCLASSIFIED	src/components/policies/Clause52And75AuditEvidenceHub.tsx	TS2339	Property 'signatureHash' does not exist on type 'PolicyDigitalSignature'.
+PRE_EXISTING	1	UNCLASSIFIED	src/components/policies/PolicySignatureModal.tsx	TS2551	Property 'approverRole' does not exist on type 'GeneratedDocument'. Did you mean 'approver'?
+PRE_EXISTING	1	UNCLASSIFIED	src/components/policies/PolicyWaiverRegisterHub.tsx	TS2339	Property 'complianceOfficerName' does not exist on type 'TenantCompany'.
+PRE_EXISTING	1	UNCLASSIFIED	src/components/soa/SoAVersionDiffModal.tsx	TS2551	Property 'mappedRiskIds' does not exist on type 'ControlItem'. Did you mean 'mappedRiskCodes'?
+PRE_EXISTING	1	UNCLASSIFIED	src/main.tsx	TS5097	An import path can only end with a '.tsx' extension when 'allowImportingTsExtensions' is enabled.
+PRE_EXISTING	1	UNCLASSIFIED	src/services/governanceFoundationService.ts	TS2551	Property 'mappedRiskIds' does not exist on type 'ControlItem'. Did you mean 'mappedRiskCodes'?
+PRE_EXISTING	1	UNCLASSIFIED	src/utils/policyLifecycleUtils.ts	TS18004	No value exists in scope for the shorthand property 'documentChecksum'. Either declare one or provide an initializer.
+PRE_EXISTING	1	UNCLASSIFIED	src/utils/rbacPermissions.ts	TS2739	Type '{ SUPER_ADMIN: { role: "SUPER_ADMIN"; title: string; category: "Admin"; tier: string; shortDescription: string; fullDescription: string; accentColor: { bg
+PRE_EXISTING	1	UNCLASSIFIED	tests/implementation-orchestration-engine.test.ts	TS2353	Object literal may only specify known properties, and 'title' does not exist in type '{ tenantId: string; fileName: string; fileSizeBytes: number; mimeType: str
+PRE_EXISTING	1	UNCLASSIFIED	tests/map-visualization.test.ts	TS2367	This comparison appears to be unintentional because the types '"#070D1A"' and '"#1E293B"' have no overlap.
+PRE_EXISTING	1	UNCLASSIFIED	tests/map-visualization.test.ts	TS2367	This comparison appears to be unintentional because the types '"#38BDF8"' and '"#1E293B"' have no overlap.
+PRE_EXISTING	1	UNCLASSIFIED	tests/map-visualization.test.ts	TS2367	This comparison appears to be unintentional because the types '"#64748B"' and '"#FFFFFF"' have no overlap.
+PRE_EXISTING	1	UNCLASSIFIED	tests/map-visualization.test.ts	TS2367	This comparison appears to be unintentional because the types '"#E2E8F0"' and '"#FFFFFF"' have no overlap.
+PRE_EXISTING	12	UNCLASSIFIED	server/services/PolicyDocxGenerator.ts	TS2353	Object literal may only specify known properties, and 'size' does not exist in type 'IParagraphOptions'.
+PRE_EXISTING	2	UNCLASSIFIED	server/repositories/MySqlGrcRepository.ts	TS2769	No overload matches this call.
+PRE_EXISTING	2	UNCLASSIFIED	server/services/PolicyDocxGenerator.ts	TS2304	Cannot find name 'exceptionHandlingText'.
+PRE_EXISTING	2	UNCLASSIFIED	server/services/PolicyDocxGenerator.ts	TS2304	Cannot find name 'governanceText'.
+PRE_EXISTING	2	UNCLASSIFIED	server/services/PolicyDocxGenerator.ts	TS2339	Property 'GoogleAIClient' does not exist on type 'typeof import("<TREE>/node_modules/@google/genai/dist/genai")'.
+PRE_EXISTING	2	UNCLASSIFIED	server/services/PolicyDocxGenerator.ts	TS2339	Property 'children' does not exist on type 'File_2'.
+PRE_EXISTING	2	UNCLASSIFIED	server/services/PolicyDocxGenerator.ts	TS2341	Property 'addSection' is private and only accessible within class 'File_2'.
+PRE_EXISTING	2	UNCLASSIFIED	server/userManagementRoutes.ts	TS2353	Object literal may only specify known properties, and 'assignedEngagements' does not exist in type 'StoredUser'.
+PRE_EXISTING	2	UNCLASSIFIED	src/components/common/CountryFlag.tsx	TS2322	Type '{ children: (Element 
+PRE_EXISTING	2	UNCLASSIFIED	src/components/common/CountryFlag.tsx	TS2322	Type '{ children: Element[]; viewBox: string; className: string; fill: string; stroke: string; strokeWidth: string; strokeLinecap: "round"; strokeLinejoin: "rou
+PRE_EXISTING	2	UNCLASSIFIED	src/components/modules/AIPolicyGeneratorModule.tsx	TS2339	Property 'split' does not exist on type 'string[]'.
+PRE_EXISTING	2	UNCLASSIFIED	src/data/initialData.ts	TS2739	Type '{ id: string; name: string; contactEmail: string; registeredCategory: string; registeredAddress: { street: string; city: string; state: string; postalCode
+PRE_EXISTING	2	UNCLASSIFIED	tests/map-visualization.test.ts	TS2367	This comparison appears to be unintentional because the types 'false' and 'true' have no overlap.
+PRE_EXISTING	27	UNCLASSIFIED	server/services/PolicyDocxGenerator.ts	TS2353	Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+PRE_EXISTING	3	UNCLASSIFIED	server/repositories/MySqlGrcRepository.ts	TS2344	Type 'T[]' does not satisfy the constraint 'QueryResult'.
+PRE_EXISTING	3	UNCLASSIFIED	server/services/PolicyDocxGenerator.ts	TS2339	Property 'technologyStack' does not exist on type '{}'.
+PRE_EXISTING	3	UNCLASSIFIED	src/components/soa/SoADocumentPreviewModal.tsx	TS2554	Expected 1 arguments, but got 2.
+PRE_EXISTING	36	UNCLASSIFIED	server/repositories/MySqlGrcRepository.ts	TS2448	Block-scoped variable 'row' used before its declaration.
+PRE_EXISTING	5	UNCLASSIFIED	server/services/PolicyDocxGenerator.ts	TS2339	Property 'organizationName' does not exist on type '{}'.
+PRE_EXISTING	5	UNCLASSIFIED	src/components/common/CountryFlag.tsx	TS2322	Type '{ children: Element[]; viewBox: string; className: string; "aria-label": string; title: string; }' is not assignable to type 'SVGProps<SVGSVGElement>'.
+RESOLVED	2	SHARED_PLATFORM	server/db/sqliteManager.ts	TS2749	'DatabaseSync' refers to a value, but is being used as a type here. Did you mean 'typeof DatabaseSync'?

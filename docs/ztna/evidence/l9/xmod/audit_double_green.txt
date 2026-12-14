@@ -1,0 +1,48 @@
+  PASS  setup: one decision with its explanation still pending
+  PASS  Explanation: a one-argument audit double that ignores the hook never yields BUILT without a row
+  PASS  Explanation: with the real audit service the same decision then builds once (retryable, not poisoned)
+  PASS  Replay: a one-argument audit double never yields a "new" replay without its row
+RESULT_JSON {"suite":"ztna-decision-audit-double","total":4,"passed":4,"failed":0}
+  PASS  setup: tenant, enforced v1 ALLOW policy, one ALLOW decision
+  PASS  Replay after supersession uses the RECORDED policy version, never the newer enforced one
+  PASS  Corrupted record (malformed JSON) is refused at insert by the item-7 schema (generated column)
+  PASS  Corrupted record (valid JSON, wrong structure): NOT_REPLAYABLE with a reason; explanation never BUILT; list still served
+  PASS  Missing inputs: NOT_REPLAYABLE (NO_RECORDED_INPUTS)
+  PASS  Tampered inputs (digest mismatch): NOT_REPLAYABLE (INPUT_DIGEST_MISMATCH), never replayed on altered inputs
+  PASS  Unregistered reason code: visible as unregistered (limitation, no borrowed definition), never contradicts; decision unchanged
+  PASS  Incomplete reason codes (fewer structured reasons than recorded reasons): no reason dropped, no code fabricated
+  PASS  Concurrent evaluation: 40 parallel requests ⇒ 40 distinct decisions, one explanation and one ledger entry each
+  PASS  Cross-tenant replay: another tenant cannot replay this tenant's decision (NOT_FOUND)
+RESULT_JSON {"suite":"ztna-decision-integrity-extended","total":10,"passed":10,"failed":0}
+  PASS  setup: HTTP server
+  PASS  Registry ⇔ engine: every code the engine source can emit has an entry, and vice versa
+  PASS  Golden corpus: every case recorded with structured reasons; every emitted code is registered
+  PASS  Explanations built asynchronously for every corpus decision; consistency invariants hold; deterministic
+  PASS  Generated corpus (seeded, 150 decisions): consistency invariants hold for every explanation
+  PASS  Seeded defects are detected by the consistency checker (discrimination)
+  PASS  Signals: no signal is VERIFIED (no provider integrated); session MFA is UNAVAILABLE, never passed or failed (ZTNA-011)
+  PASS  ZTNA-011 trace: strong amr/auth_time on the caller token do not reach the PDP input; MFA stays UNAVAILABLE
+  PASS  Policy trace: unreached rules NOT_EVALUATED (FIRST_APPLICABLE); conflict reported with DENY winner; non-applicable policy listed
+  PASS  Injection: user-controlled names are treated as data (control/bidi stripped, length capped, no markup rendering)
+  PASS  Enforcement independence: evaluation returns before the explanation exists; a build failure is EXPLANATION_FAILED and never changes the decision
+  PASS  Idempotent processing: redelivery creates no second explanation, reason set or ledger entry; conflicting digest rejected and recorded
+  PASS  Audit integrity: every built explanation has a ledger entry binding the decision digest; chain verifies
+  PASS  Replay MATCH for every corpus decision (recorded inputs + recorded policy versions)
+  PASS  Replay is isolated: only one replay row and one ledger entry are written; no decision, enforcement, session or outbox change
+  PASS  Replay NOT_REPLAYABLE: legacy record, unknown evaluator version, missing policy snapshot — never guessed
+  PASS  Replay MISMATCH detected with field-level differences (SIMULATED evaluator drift record)
+  PASS  Replay over HTTP: step-up, idempotency key, no caller inputs, 404 cross-tenant, rate limit
+  PASS  Policy-change comparison: substitutes a selected version on recorded inputs; bounded; tenant-scoped
+  PASS  Explorer: keyset pagination is complete and ordered; filters validated; tenant-scoped
+  PASS  Analytics equal independent SQL counts; unavailable metrics are not zero
+  PASS  Detail, explanation, timeline, policy trace and evidence endpoints agree with the database; no secrets or e-mail
+  PASS  Evidence masks network identifiers and flags dangling references
+  PASS  Canary: a secret-like identity attribute never appears in explanation, timeline, evidence, explorer or logs
+  PASS  Webhook regression (other team): signed tenant webhooks still accepted/rejected as before
+RESULT_JSON {"suite":"ztna-decision-intelligence","total":25,"passed":25,"failed":0}
+  PASS  Driver under test is reported (scope of every guarantee below)
+  PASS  Explanations: 4 processes sweep 400 pending decisions concurrently (rep 1) ⇒ one row and one ledger entry per decision
+  PASS  Explanations: 4 processes sweep 400 pending decisions concurrently (rep 2) ⇒ one row and one ledger entry per decision
+  PASS  Replays: 4 processes × 3 shared idempotency keys ⇒ 3 rows, 3 ledger entries, no errors
+  PASS  Hash chain verifies after all concurrent appends; no cross-tenant reference
+RESULT_JSON {"suite":"ztna-decision-ledger-concurrency","total":5,"passed":5,"failed":0}

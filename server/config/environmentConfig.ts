@@ -51,7 +51,7 @@ export interface ObservabilityConfig {
 }
 
 export interface EnterpriseDeploymentConfig {
-  isFreeTier(): unknown;
+  isFreeTier: boolean;
   tier: EnvironmentTier;
   cloudProvider: CloudProvider;
   saasTier: SaaSTier;
@@ -121,6 +121,7 @@ export class CloudConfigurationManager {
       tier,
       cloudProvider,
       saasTier,
+      isFreeTier,
       database: {
         host: process.env.DB_HOST || (isEnterpriseTier ? 'skanda-multi-tenant-postgres.internal.vpc' : isProTier ? 'skanda-prod-postgres.internal.vpc' : isFreeTier ? 'skanda-free-db' : 'localhost'),
         port: parseInt(process.env.DB_PORT || (isEnterpriseTier ? '5432' : isProTier ? '5432' : '5432'), 10),
@@ -174,7 +175,7 @@ export class CloudConfigurationManager {
                 : ['http://localhost:3000', 'http://localhost:5173'],
         rateLimitPerMinute: isFreeTier ? 100 : isProTier ? 500 : 1200,
         multiTenant: multiTenantEnabled,
-        allowTrialPeriod: !isProd && trialEndsAt > new Date(),
+        allowTrialPeriod: !isProd && Boolean(trialEndsAt && trialEndsAt > new Date()),
       },
     };
   }

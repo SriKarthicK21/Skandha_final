@@ -1,0 +1,12 @@
+NODETEST:tests/ui/security-architecture-v2.test.ts	1. Terminology: Zero occurrences of "control plane" in source code	PASS
+NODETEST:tests/ui/security-architecture-v2.test.ts	2. Terminology: Heading is "SKANDA SECURITY ARCHITECTURE"	PASS
+NODETEST:tests/ui/security-architecture-v2.test.ts	3. Terminology: Center circle displays "SKANDA" only without clutter	PASS
+NODETEST:tests/ui/security-architecture-v2.test.ts	4. Geometry: Central core to node radius ratio is strictly between 1.4x and 1.7x	PASS
+NODETEST:tests/ui/security-architecture-v2.test.ts	5. Geometry: 5 capability nodes arranged at exact 72° intervals starting at top (0°)	PASS
+NODETEST:tests/ui/security-architecture-v2.test.ts	6. Geometry: Connecting spokes run strictly edge-to-edge with zero disc penetration	PASS
+NODETEST:tests/ui/security-architecture-v2.test.ts	7. Typography: Rendered label font size is >= 12px with high-contrast text halo	PASS
+NODETEST:tests/ui/security-architecture-v2.test.ts	8. State & Accessibility: Uses PremiumBadge with Active/Paused real state	PASS
+NODETEST:tests/ui/security-architecture-v2.test.ts	9. Accessibility: Keyboard interaction with Enter, Space, and Arrow keys	PASS
+NODETEST:tests/ui/security-architecture-v2.test.ts	10. Lifecycle & Advisory: Retains 5 lifecycle stages and 3 advisory statements	PASS
+NODETEST:tests/ui/security-architecture-v2.test.ts	11. Content Integrity: Preserves approved copy for Mechanism & Assurance Outcome	PASS
+NODETEST:tests/ui/security-architecture-v2.test.ts	SKANDA Security Architecture (v2) Regression Tests	PASS

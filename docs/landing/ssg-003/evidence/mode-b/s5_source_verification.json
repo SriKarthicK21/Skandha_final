@@ -1,0 +1,47 @@
+{
+  "programmeId": "SKANDA-LANDING-SSG-003",
+  "execution": "Mode B Directive v2.0",
+  "timestampIst": "2026-12-02T14:21:00+05:30",
+  "timestampUtc": "2026-12-02T08:51:00Z",
+  "gate": "S5",
+  "priorS2Status": "NOT_VERIFIABLE",
+  "sourceStatus": "NOT_VERIFIABLE",
+  "outcome": "STOPPED_AT_S5",
+  "checks": [
+    {
+      "id": "S5-CHK-1",
+      "name": "Integrity (SHA-256 match of human-supplied AR-01 files)",
+      "result": "FAIL",
+      "notes": "No human-supplied AR-01 HTML capture or screenshot file was provided in the prompt or under docs/landing/ssg-003/evidence/. Existing challenge file s2_iso_93532_page_ssg002.html retains SHA-256 108c6b560b0e23419f75f5a7e979274e82ac777ef7dae84640df1f9cb0f30f9f."
+    },
+    {
+      "id": "S5-CHK-2",
+      "name": "Provenance (URL iso.org/standard/93532, address bar screenshot, capturer name/role, timestamp > 2026-11-01)",
+      "result": "FAIL",
+      "notes": "No human browser screenshot, capturer name, capturer role, or capture timestamp supplied."
+    },
+    {
+      "id": "S5-CHK-3",
+      "name": "Content (ISO/IEC 26585:2026, official title, edition, 2026-11, Published, stage 60.60)",
+      "result": "FAIL",
+      "notes": "Stored HTML file s2_iso_93532_page_ssg002.html is a Cloudflare 403 challenge page (<title>Just a moment...</title>), not the catalogue record."
+    },
+    {
+      "id": "S5-CHK-4",
+      "name": "Consistency (HTML and screenshot agree without editing signs)",
+      "result": "FAIL",
+      "notes": "Neither unchallenged human HTML nor human screenshot is present to verify consistency."
+    },
+    {
+      "id": "S5-CHK-5",
+      "name": "Optional live corroboration (sandbox network / Cloudflare anti-bot)",
+      "result": "FAIL (Blocked)",
+      "notes": "Sandbox disables external DNS/network (ENOTFOUND www.iso.org) and Cloudflare Cf-Mitigated: challenge blocks non-browser clients (never bypassed). Secondary sites (iec.ch/vde-verlag/genorma) excluded by S5.5 rule."
+    }
+  ],
+  "alternativePatchWithoutPublicationClaim": false,
+  "downstreamUnexecutedGatesNoted": [
+    "S6 (ISO_26585_APPROVAL_REGISTER.md still has AR-01, APP-MKT-01, APP-LND-01 as PENDING; also note S6 text specifies en dash U+2013 in 'Published – November 2026' whereas SKANDA_LANDING_SSG_003_CANDIDATE.patch uses em dash U+2014)",
+    "S7A (Mode B human authorisation block not completed)"
+  ]
+}

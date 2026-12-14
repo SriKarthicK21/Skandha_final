@@ -33,7 +33,7 @@ export const PolicySignatureModal: React.FC<PolicySignatureModalProps> = ({
   onSignPolicy
 }) => {
   const [signerName, setSignerName] = useState(document.approvedBy || '');
-  const [signerRole, setSignerRole] = useState(document.approverRole || 'Chief Information Security Officer (CISO)');
+  const [signerRole, setSignerRole] = useState(document.approvedBy || document.approver || 'Chief Information Security Officer (CISO)');
   const [signerEmail, setSignerEmail] = useState('');
   const [signingPurpose, setSigningPurpose] = useState<PolicyDigitalSignature['signingPurpose']>('EXECUTIVE_ATTESTATION');
   const [auditDeclarationAccepted, setAuditDeclarationAccepted] = useState(true);

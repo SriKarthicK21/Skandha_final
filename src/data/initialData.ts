@@ -765,6 +765,14 @@ export const INITIAL_TENANTS: TenantCompany[] = [
     controls: MASTER_ISO27001_CONTROLS.map((c, idx) => ({ ...c, id: `ctrl_bharat_${idx + 1}` })),
     generatedDocs: [],
     mou: { executed: true, signatoryName: 'Arjun Mehta', signatoryRole: 'CISO', signatoryEmail: 'arjun@bharatcloud.in', ipAddress: '49.207.210.5', timestamp: '2026-08-01T08:00:00Z', documentHash: 'b4a1c2...', agreementVersion: '2026.1', commercialTier: 'Enterprise', auditWindowStart: '2026-10-01', auditWindowEnd: '2026-10-31', leadExternalAuditor: 'David Vance', scopeSummary: 'India Cloud Payments & DPDP Infrastructure.', confidentialityTermsAccepted: true },
+    assignedExternalAuditors: [],
+    externalAuditTimeline: {
+      startDate: '2026-10-01',
+      endDate: '2026-10-31',
+      stage1Date: '2026-10-10',
+      stage2Date: '2026-10-22',
+      status: 'Scheduled'
+    },
     readinessScore: 88,
     isDemo: false,
     createdAt: '2026-07-01T08:00:00Z'
@@ -815,6 +823,14 @@ export const INITIAL_TENANTS: TenantCompany[] = [
     controls: MASTER_ISO27001_CONTROLS.map((c, idx) => ({ ...c, id: `ctrl_manila_${idx + 1}` })),
     generatedDocs: [],
     mou: { executed: true, signatoryName: 'Maria Santos', signatoryRole: 'CISO', signatoryEmail: 'maria@bayanifintech.ph', ipAddress: '112.198.100.22', timestamp: '2026-08-15T08:00:00Z', documentHash: 'c7d8e9...', agreementVersion: '2026.1', commercialTier: 'Enterprise', auditWindowStart: '2026-11-01', auditWindowEnd: '2026-11-30', leadExternalAuditor: 'David Vance', scopeSummary: 'Philippines FinTech API Core.', confidentialityTermsAccepted: true },
+    assignedExternalAuditors: [],
+    externalAuditTimeline: {
+      startDate: '2026-11-01',
+      endDate: '2026-11-30',
+      stage1Date: '2026-11-10',
+      stage2Date: '2026-11-22',
+      status: 'Scheduled'
+    },
     readinessScore: 84,
     isDemo: false,
     createdAt: '2026-07-15T08:00:00Z'

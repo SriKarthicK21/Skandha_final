@@ -88,7 +88,7 @@ export const SoAVersionDiffModal: React.FC<SoAVersionDiffModalProps> = ({ isOpen
           applicable: c.applicable,
           justification: c.justification || '',
           implementationStatus: c.implementationStatus,
-          linkedRiskIds: c.mappedRiskIds || [],
+          linkedRiskIds: c.mappedRiskCodes || [],
           linkedEvidenceIds: c.mappedEvidenceIds || []
         }));
       } else {

@@ -1,0 +1,19 @@
+ℹ pass 15
+ℹ fail 0
+RESULT_JSON {"suite":"Platform Durable Audit Ledger","total":5,"passed":5,"failed":0}
+RESULT_JSON {"suite":"ZTNA Event Pipeline, CAE, Verified Enforcement, JIT & SLO","total":30,"passed":30,"failed":0}
+RESULT_JSON {"suite":"ztna-decision-adversarial","total":10,"passed":10,"failed":0}
+RESULT_JSON {"suite":"ztna-decision-api-hardening","total":7,"passed":7,"failed":0}
+RESULT_JSON {"suite":"ztna-decision-equivalence","total":24,"passed":24,"failed":0}
+RESULT_JSON {"suite":"ztna-decision-integrity-extended","total":10,"passed":10,"failed":0}
+RESULT_JSON {"suite":"ztna-decision-intelligence","total":25,"passed":25,"failed":0}
+DRIVER {"driver":"node:sqlite","supportLevel":"EXPERIMENTAL"}
+INVARIANTS {"built":400,"distinctDecisionsBuilt":400,"ledgerEntries":400,"duplicatedKeys":0,"orphanLedgerEntries":0,"rowsWithoutLedger":0}
+INVARIANTS {"built":400,"distinctDecisionsBuilt":400,"ledgerEntries":400,"duplicatedKeys":0,"orphanLedgerEntries":0,"rowsWithoutLedger":0}
+RESULT_JSON {"suite":"ztna-decision-ledger-concurrency","total":5,"passed":5,"failed":0}
+RESULT_JSON {"suite":"ztna-decision-schema","total":9,"passed":9,"failed":0}
+RESULT_JSON {"suite":"ztna-decision-viewer-privacy","total":8,"passed":8,"failed":0}
+RESULT_JSON {"suite":"ZTNA Policy Decision Point","total":18,"passed":18,"failed":0}
+RESULT_JSON {"suite":"ztna-policy-lifecycle","total":10,"passed":10,"failed":0}
+RESULT_JSON {"suite":"ZTNA HTTP Route Security","total":16,"passed":16,"failed":0}
+RESULT_JSON {"suite":"ZTNA Storage Policy","total":5,"passed":5,"failed":0}

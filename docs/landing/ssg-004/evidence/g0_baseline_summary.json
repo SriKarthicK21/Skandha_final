@@ -1,0 +1,89 @@
+{
+  "timestampIst": "2026-12-02T15:10:23.221+05:30",
+  "timestampUtc": "2026-12-02T09:40:23.221Z",
+  "initialCaptureUtc": "2026-12-02T09:04:19.320Z",
+  "headSha": "eaa2b34d3d93b146103a89ae620033d7f239e9f8",
+  "branch": "ai-guardian/gate-3b",
+  "statusV1Count": 441,
+  "modifiedTrackedV2Count": 156,
+  "untrackedV2Count": 285,
+  "addedSinceS1": [
+    "?? docs/ai-guardian/remediation/",
+    "?? docs/landing/"
+  ],
+  "removedSinceS1": [],
+  "landingDiffSinceS1": false,
+  "landingFiles": [
+    {
+      "path": "src/components/landing/landingContent.ts",
+      "bytes": 21673,
+      "sha256": "9dfb9729a9593da48d0fed93c0ad6e2b135f908fd598b20e771f0c262299bc2d",
+      "mtime": "2026-11-26T10:55:12.811Z"
+    },
+    {
+      "path": "src/components/landing/LandingPage.tsx",
+      "bytes": 19695,
+      "sha256": "4c13f80fda2760ede2e5bfa91cca32ad7eda31cd5ba3db1307b14bd31ef094af",
+      "mtime": "2026-11-30T06:15:58.129Z"
+    },
+    {
+      "path": "src/components/landing/LandingFooter.tsx",
+      "bytes": 3470,
+      "sha256": "22af6806ab0c02c3ee53c516ca7764d49e05fb6b3e6a05d60d76df2ed611bfdb",
+      "mtime": "2026-11-24T07:34:32.307Z"
+    },
+    {
+      "path": "src/components/landing/landingTokens.ts",
+      "bytes": 3337,
+      "sha256": "71f700d8eebc8cf29591174580b62fdce4f4da410444f77dceeabe6bce1f53a5",
+      "mtime": "2026-11-27T06:59:39.258Z"
+    }
+  ],
+  "ssg3FilesCount": 21,
+  "ssg3ExactHashMatch": true,
+  "ssg3CandidateHashMatch": true,
+  "ssg3FinalAcceptanceHashMatch": true,
+  "ssg5FilesCount": 10,
+  "ssg5Note": "Created during 14:51-14:53 IST halted SSG-005 run (stopped at G1 FAIL); grouped under untracked ?? docs/landing/",
+  "distCount": 220,
+  "distMatchesS1": true,
+  "distMatchesG0Manifest": true,
+  "humanEvidenceFiles": [],
+  "patchChecks": {
+    "PATCH-A1": {
+      "path": "docs/landing/ssg-004/patches/PATCH-A1.patch",
+      "bytes": 952,
+      "sha256": "73e49468a511013ddeb63118b061e2ab50aa2f8a27866305ce8a09e5fadd509f",
+      "mtime": "2026-12-02T07:53:20.686Z",
+      "applyCheckWT": "PASS (exit 0)"
+    },
+    "PATCH-A2": {
+      "path": "docs/landing/ssg-004/patches/PATCH-A2.patch",
+      "bytes": 945,
+      "sha256": "cc158f2ffe425ed5983281ee58513e7ce8a9177650de58c1654fd6df78257646",
+      "mtime": "2026-12-02T09:04:17.784Z",
+      "applyCheckWT": "PASS (exit 0)"
+    },
+    "PATCH-B1": {
+      "path": "docs/landing/ssg-004/patches/PATCH-B1.patch",
+      "bytes": 727,
+      "sha256": "c29a047ac48b5f8b0db16e72e2871f182321a66b7b0c5015a03b6fdbf1a4b7a9",
+      "mtime": "2026-12-02T09:04:18.033Z",
+      "applyCheckWT": "PASS (exit 0)"
+    },
+    "PATCH-BA1": {
+      "path": "docs/landing/ssg-004/patches/PATCH-BA1.patch",
+      "bytes": 1024,
+      "sha256": "2fc92cfe43f0ace50a9ae12fa8665a50af9d8a1bc75129af679740de8e773077",
+      "mtime": "2026-12-02T09:04:18.254Z",
+      "applyCheckOverB1": "PASS (exit 0)"
+    }
+  },
+  "worktrees": [
+    "C:/Users/karthikeyan.j/Downloads/Skandha                                                    eaa2b34 [ai-guardian/gate-3b]",
+    "C:/Users/karthikeyan.j/.local/share/kilo/worktree-pool/grc-7e72a70cf918/respected-walleye   0c54634 (detached HEAD) prunable",
+    "C:/Users/karthikeyan.j/.local/share/kilo/worktree-pool/skandha-798dffce66c5/pepper-mackerel 0c54634 (detached HEAD) prunable",
+    "C:/Users/karthikeyan.j/Downloads/Skandha/scratch/skanda-aig-exec002                         eaa2b34 [aig-exec-002-integration]"
+  ],
+  "hasGitIndexLock": false
+}

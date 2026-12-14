@@ -10,13 +10,13 @@
 
 ## 1. Summary
 
-`03-verification-report.md` and `09-defect-register.md` stated there were **no open Critical or High defects** and that every adapter was a `VERIFIED_API` integration. Code review found that statement to be incorrect. Sixteen Critical/High defects were found in the ZTNA module; fourteen are now fixed with regression tests. Two High defects and one cross-cutting High defect remain open and need your decision (section 4).
+`03-verification-report.md` and `09-defect-register.md` stated there were **no open Critical or High defects** and that every adapter was a `VERIFIED_API` integration. Code review found that statement to be incorrect. Sixteen Critical/High defects were found in the ZTNA module; fourteen are now fixed with regression tests. **Update (CTO decisions, same day):** ZTNA-017 closed for the pilot by ADR-007 (single-host topology, stable `better-sqlite3` driver, production fail-closed; PostgreSQL moved to GA gate G1); ZTNA-018 closed by ADR-008 (durable append-only audit ledger). The only open High item is ZTNA-011's operational dependency on the pilot IdP.
 
 | Severity | Found | Fixed (with regression test) | Open |
 |:--|:-:|:-:|:-:|
 | Critical | 7 | 7 | 0 |
-| High | 11 | 8 | 3 |
-| Medium | 5 | 2 | 3 |
+| High | 11 | 10 | 1 (ZTNA-011, operational dependency on pilot IdP) |
+| Medium | 7 | 5 | 2 |
 | Low | 1 | 0 | 1 |
 
 ## 2. Critical and High defects
@@ -39,8 +39,8 @@
 | ZTNA-013 | High | DB fallback (`node:sqlite` unavailable, e.g. Electron 31 / Node 20) **silently discarded writes** while reporting success. | `isSqliteBackendAvailable()`; every ZTNA write throws `PERSISTENCE_UNAVAILABLE` (503); overview reports `persistence`. Other modules unchanged. | Code-level only — this runtime always has `node:sqlite` | FIXED (UNVERIFIED at runtime) |
 | ZTNA-014 | High | Feature flags **defaulted ON**, in-memory only (reset on restart), accepted arbitrary keys/types, unaudited. | Default OFF, persisted (`ztna_feature_flags`), validated, audited, step-up + `ztna.integration_admin`. | "ZTNA-014 …" + HTTP flag test | FIXED |
 | ZTNA-015 | High | **Replay**: HMAC covered only the body, so a captured event could be replayed with a fresh timestamp and a new idempotency key; de-dup was global (cross-tenant suppression) and unbounded. | HMAC over `timestamp.idempotencyKey.body`; durable tenant-scoped de-dup + bounded cache. | "ZTNA-015 …" (2 tests) + durable dedup test | FIXED |
-| ZTNA-017 | High | **ZTNA has no PostgreSQL implementation**: `ZtnaRepository` uses `sqliteManager` only; `012_ztna_foundation.sql` is never used by the code, so the documented "use Postgres in production" path does not exist; runtime relies on experimental `node:sqlite`. | — | — | **OPEN** (decision needed) |
-| ZTNA-018 | High | **Audit trail is in memory** (`EnterpriseAuditService.auditLogStore` array) — lost on restart; ZTNA also called it with wrong field names (`entityType`, `details`), so entity and details were silently dropped. | ZTNA call sites corrected (`entity`, `actorRole`, `newState`). Durable storage needs a change to a shared service. | tsc: 0 ZTNA type errors | **OPEN** (shared module — approval needed) |
+| ZTNA-017 | High | **ZTNA has no PostgreSQL implementation**: `ZtnaRepository` uses `sqliteManager` only; `012_ztna_foundation.sql` is never used by the code, so the documented "use Postgres in production" path does not exist; runtime relies on experimental `node:sqlite`. | ADR-007: single-host pilot topology; `better-sqlite3` preferred driver (optional dependency); production writes refused on experimental/no driver unless explicitly accepted; flag-cache TTL for multi-process consistency. PostgreSQL = GA gate G1. | `ztna-storage-policy.test.ts` (5); full `npm test` green on **both** drivers | FIXED for pilot (GA gate G1 open) |
+| ZTNA-018 | High | **Audit trail is in memory** (`EnterpriseAuditService.auditLogStore` array) — lost on restart; ZTNA also called it with wrong field names (`entityType`, `details`), so entity and details were silently dropped. | ADR-008: `platform_audit_ledger` — append-only triggers, transactional hash chain, payload digest recomputed on verify; injected at server start-up; ZTNA call sites corrected. | `platform-audit-ledger.test.ts` (5) | FIXED |
 | ZTNA-019 | High | Previous documentation (`03-verification-report.md`, `production-readiness.md`, `02-threat-model.md`) claimed verified integrations, 100 % compliance and negligible residual risk. | Superseded notices added; readiness rewritten with evidence. | — | FIXED |
 
 ## 3. Medium and Low
@@ -49,12 +49,19 @@
 |:--|:-:|:--|:-:|
 | ZTNA-020 | Medium | Webhook HMAC is computed over `JSON.stringify(parsed body)`, not the raw bytes (global `express.json()` in `server.ts` discards the raw body). Senders must sign the compact serialization. Raw-body capture requires a shared `server.ts` change. | OPEN |
 | ZTNA-021 | Medium | Connector enrollment issues a one-time token (hash stored) but there is no redemption, heartbeat authentication or mTLS issuance endpoint. Connectors therefore stay `PENDING_ENROLLMENT`. | OPEN |
-| ZTNA-022 | Medium | Command Center sends `x-skanda-dev-test` / `dev-token` (relies on the non-production auth bypass when no real token exists). Pre-existing, shared auth. | OPEN |
+| ZTNA-022 | Medium | Command Center sent `Bearer dev-token`, which the API always rejects (401) — the module never loaded data in the app. Now uses the real session token, and only falls back to the non-production dev bypass when no token exists. | FIXED |
 | ZTNA-023 | Medium | `/providers/test` accepted a caller-supplied `apiEndpoint` (SSRF once adapters make HTTP calls). Now only the tenant's configured connection is used. | FIXED |
 | ZTNA-024 | Medium | 76 TypeScript errors in ZTNA files (e.g. `ZtnaAccessRequest` fields, audit call signature) and 6 `'ztna'` navigation type errors. | FIXED (0 ZTNA errors) |
+| ZTNA-026 | Medium | Command Center was unreadable in the light theme: global heading / table / slate-panel overrides rendered dark-on-dark text (contrast 1.0–1.4:1) and many badges were always green regardless of status. Fixed with scoped dark-surface rules in `src/index.css` (only elements with both `.dark-surface` and `data-theme-surface="dark"`) and status-driven tones. | FIXED — `tests/ui/ztna-command-center.ui.cjs`: 0 contrast findings, 14 tabs × 4 widths |
+| ZTNA-027 | Medium | Command Center still contained fabricated claims ("100% Micro-segmented", "100% MFA Attested", "Tunnel Healthy (14ms)", "Heartbeat: Healthy (10s ago)", "Singapore Primary Edge", hard-coded rule "Mandates…Max Risk Score: 30", JIT target "Production Security Audit Vault", every session posture "COMPLIANT", and buttons that showed success toasts without doing anything). All replaced with data-derived values or explicit not-connected / disabled states. | FIXED |
+| ZTNA-028 | Medium | (Session 3) New design-system gradient (`background-image`) on `bg-amber-*` badges made amber status badges unreadable inside the dark ZTNA surface. Scoped `background-image: none` for status tints inside dark surfaces; UI checker now samples background images. | FIXED |
+| ZTNA-029 | Low | (Session 4) Test `accepted-never-confirmed … times out` was timing-dependent: with a 0 ms confirmation window the strict `age > window` check fails when reconciliation runs in the same millisecond as the request. Test now waits 5 ms; product semantics (strictly older than the window) unchanged. | FIXED |
+| ZTNA-030 | Low | (Session 4) Lifecycle panel used `text-[11px]`, below the 12 px design-token floor; caught by `tests/ui/tokens.test.ts`. Changed to `text-xs`. | FIXED |
 | ZTNA-025 | Low | Router mounted twice (`/api/v1/ztna` and `/api/ztna`); identical protections but doubles the surface. | OPEN |
 
 ## 4. Open items that need a decision
+
+> Items 2 and 3 below were decided on 2026-11-12 (ADR-007, ADR-008). Kept for history.
 
 1. **ZTNA-011 (operational):** step-up is enforced, but SKANDA's own login does not issue `amr` / `auth_time`. Until the pilot IdP supplies them (P0 item 3), every step-up-protected action returns `403 STEP_UP_REQUIRED` in production. For local development only, `SKANDA_ZTNA_STEP_UP_MODE=disabled` bypasses the gate (ignored when `NODE_ENV=production`, audited on every use).
 2. **ZTNA-017:** choose (a) single-instance pilot on SQLite with a documented constraint, or (b) implement a PostgreSQL ZTNA repository before the pilot.

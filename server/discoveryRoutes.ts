@@ -14,12 +14,21 @@
 
 import express, { Request, Response } from 'express';
 import { organizationalDiscoveryEngine } from './services/OrganizationalDiscoveryEngine.js';
+import { authenticateTenant } from './middleware/authMiddleware.js';
 
 export const discoveryRouter = express.Router();
 
-// Helper to extract session tenant
+discoveryRouter.use(authenticateTenant);
+
+// Tenant comes only from the verified token. The 'SKANDA-DEMO-ENTERPRISE'
+// fallback is removed: anonymous discovery reads and writes landed in a shared
+// demo tenant that every other anonymous caller could see.
 function getTenantId(req: Request): string {
-  return (req.headers['x-tenant-id'] as string) || 'SKANDA-DEMO-ENTERPRISE';
+  const tenantId = req.tenantContext?.tenantId;
+  if (!tenantId) {
+    throw new Error('AUTH_TENANT_MISSING: discovery routes require a verified tenant');
+  }
+  return tenantId;
 }
 
 // ----------------------------------------------------------------------------

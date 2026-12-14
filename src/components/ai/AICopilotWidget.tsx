@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useGRC } from '../../context/GRCContext';
 import { CopilotLauncher } from './CopilotLauncher';
 import { CopilotPanel, ChatMessage } from './CopilotPanel';
@@ -36,6 +37,7 @@ export const AICopilotWidget: React.FC<AICopilotWidgetProps> = ({
     findings,
     risks
   } = useGRC();
+  const { i18n } = useTranslation();
 
   // Position state (initialized from localStorage with viewport safety check)
   const [position, setPosition] = useState<CopilotPosition>(() => CopilotPositionManager.loadPosition());
@@ -232,6 +234,7 @@ How can I assist your compliance objectives today?`,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           query: text,
+          locale: i18n.language || 'en-IN',
           tenantName: organizationService.getOrganizationName(currentTenant, 'Organization'),
           currentFramework: currentFrameworkLabel,
           activeModule: currentModuleContext,

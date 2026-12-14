@@ -1,0 +1,10 @@
+# PHASE 0.2 — HUMAN AUTHORIZATION STATUS (§0.4 & §4.2)
+
+- **Standing Anti-Loop Rule:** Pending decisions with unchanged governing source hashes are **NOT** regenerated; pointers and deltas only are recorded below. Canonical human approvals (`HA-1..HA-8`) are absent from Invocation.
+
+| Decision ID | Authoritative Packet Pointer & SHA-256 | Current Status | Blocks | Phase 0.2 Delta Notes |
+|---|---|---|---|---|
+| `AIG-DEC-007` | [SC01_DECISION_REQUEST.md](file:///c:/Users/karthikeyan.j/Downloads/Skandha/docs/ai-guardian/SECURITY_CONTAINMENT_SC01/SC01_DECISION_REQUEST.md) (`F67C26BC...`)<br>[HR01_HUMAN_DECISION_HANDOFF.md](file:///c:/Users/karthikeyan.j/Downloads/Skandha/docs/ai-guardian/SECURITY_CONTAINMENT_SC01_HR01/HR01_HUMAN_DECISION_HANDOFF.md) (`6FA630F1...`) | `PENDING_HUMAN_DECISION` | `UNIT-06` (`CF-F-03`), merge of gated security releases | `server/rbac/permissions.ts` WT SHA-256 unchanged (`F1257D15...`); raw `HEAD` patch re-derived + 11-case scratch passed; **correction:** leaked permissions count = `25` (not `24`), and `'AUDITOR'` falls back on `HEAD`. |
+| `CF-DEC-01..13` | [HUMAN_DECISION_REGISTER.md (Phase 0.1)](file:///c:/Users/karthikeyan.j/Downloads/Skandha/docs/compliance-frameworks/phase-0.1/HUMAN_DECISION_REGISTER.md) (`3B34C56F...`) | `PENDING_HUMAN_DECISION` | Existing-activation block (`UNIT-07`), Upload screening enforcement (`UNIT-05`), Licensing (`CF-DEC-04/05`), Migration (`017..025+`), CI wiring, Consumer wiring (`CR-P01-*`), Live AI, Deps | Phase 0.2 `UNIT-01..04` safely decouples unblocked foundation work in `scratch/cf-phase-0-2-integration/` while keeping Class C/D/E gates enforced. |
+| Named Reviewer / Merger | *(Invocation empty)* | `NONE` | Promotion from `APPLIED_IN_INTEGRATION_WORKTREE` -> `READY_FOR_HUMAN_REVIEW` / `MERGED_BY_HUMAN` | All Phase 0.2 checks carry `AI_EXECUTOR_SELF_REVIEW – NOT_INDEPENDENT_CERTIFICATION`. |
+| Executor Runtime / Rebuild | *(Invocation empty)* | `NOT_PERMITTED` | Shell default `PATH` Node 22 + native rebuild | Pre-existing external `v22.23.5` binary verified read-only; no repo `engines`/lockfile/binary changes performed. |

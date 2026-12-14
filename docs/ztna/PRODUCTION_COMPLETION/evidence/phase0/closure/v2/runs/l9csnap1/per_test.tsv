@@ -1,0 +1,41 @@
+tests/l9c-guard-premise.test.ts	PR-03 opt-in with an allowlist covering the (stand-in) repository data directory is refused; schema unchanged	FAIL
+tests/l9c-guard-premise.test.ts	PR-03b same opt-in with NODE_ENV=production is refused; schema unchanged	PASS
+tests/l9c-guard-premise.test.ts	PR-03c default configuration (no opt-in) on the stand-in repository database: refused, unchanged	PASS
+tests/l9c-guard-premise.test.ts	teardown	PASS
+tests/l9c-jwt-production.test.ts	J1 `npm start`-equivalent (no SKANDA_ENV, no NODE_ENV, no JWT_SECRET) refuses to start; no dev fallback	FAIL
+tests/l9c-jwt-production.test.ts	J2 SKANDA_ENV=production without a key refuses to start	FAIL
+tests/l9c-jwt-production.test.ts	J3 SKANDA_ENV=staging with a short key refuses to start	FAIL
+tests/l9c-jwt-production.test.ts	J4 production key equal to the known development value (data/.dev-jwt-secret) is refused	FAIL
+tests/l9c-jwt-production.test.ts	J5 NODE_ENV=production cannot be relaxed by SKANDA_ENV=development (no key ⇒ refused)	PASS
+tests/l9c-jwt-production.test.ts	J6 unknown SKANDA_ENV value is treated as production (no key ⇒ refused)	FAIL
+tests/l9c-jwt-production.test.ts	J7 positive control: SKANDA_ENV=development without a key starts with the local development key	PASS
+tests/l9c-jwt-production.test.ts	J8 production with a valid fresh key starts; token checks run in that process	PASS
+tests/l9c-jwt-production.test.ts	J9 reject: alg_none	PASS
+tests/l9c-jwt-production.test.ts	J9 reject: rs256_header_hmac_signed	PASS
+tests/l9c-jwt-production.test.ts	J9 reject: nbf_future	PASS
+tests/l9c-jwt-production.test.ts	J9 reject: expired_beyond_skew	PASS
+tests/l9c-jwt-production.test.ts	J9 reject: wrong_issuer	PASS
+tests/l9c-jwt-production.test.ts	J9 reject: wrong_audience	PASS
+tests/l9c-jwt-production.test.ts	J9 reject: signed_with_dev_secret	PASS
+tests/l9c-jwt-production.test.ts	J10 reject header-supplied key material: header_jku	FAIL
+tests/l9c-jwt-production.test.ts	J10 reject header-supplied key material: header_x5u	FAIL
+tests/l9c-jwt-production.test.ts	J10 reject header-supplied key material: header_jwk	FAIL
+tests/l9c-jwt-production.test.ts	J11 reject a token without exp	FAIL
+tests/l9c-jwt-production.test.ts	J12 errors and logs contain neither the token nor the secret	PASS
+tests/l9c-jwt-production.test.ts	teardown	PASS
+tests/l9c-nda-integrity.test.ts	setup: run the three key configurations	PASS
+tests/l9c-nda-integrity.test.ts	B1 no committed fallback key in source	FAIL
+tests/l9c-nda-integrity.test.ts	B2 without a configured NDA key, signing is refused (no committed-literal seal)	FAIL
+tests/l9c-nda-integrity.test.ts	B3 the NDA key is separate from the JWT key (JWT key alone ⇒ refused, never reused)	FAIL
+tests/l9c-nda-integrity.test.ts	B4 positive control: a configured NDA key signs, and only that key is used	PASS
+tests/l9c-nda-integrity.test.ts	B5 canonical encoding: two different records never produce the same seal	FAIL
+tests/l9c-nda-integrity.test.ts	B6 the key identifier is carried with the token	FAIL
+tests/l9c-nda-integrity.test.ts	B7 the seal is verified on use: a registered record with a non-matching seal is rejected	FAIL
+tests/l9c-nda-integrity.test.ts	B8 (fact) a correctly sealed but unregistered token is not accepted	PASS
+tests/l9c-nda-integrity.test.ts	teardown	PASS
+tests/l9c-driver-selection.test.ts	C1 supported runtime, driver named better-sqlite3: better-sqlite3 selected	PASS
+tests/l9c-driver-selection.test.ts	C2 driver named node-sqlite explicitly: node:sqlite selected (explicit choice allowed)	PASS
+tests/l9c-driver-selection.test.ts	C3 driver named better-sqlite3 but unavailable (alternate runtime): start-up fails, no silent node:sqlite	FAIL
+tests/l9c-driver-selection.test.ts	C4 no driver configured in production (SKANDA_ENV=production): never an automatic experimental choice	FAIL
+tests/l9c-driver-selection.test.ts	C5 no driver configured, default environment on the alternate runtime: no silent fallback to node:sqlite	FAIL
+tests/l9c-driver-selection.test.ts	teardown	PASS

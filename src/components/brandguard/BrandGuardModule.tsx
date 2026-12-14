@@ -121,7 +121,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
   initialTab,
   initialZone
 }) => {
-  const { theme, logAuditEvent } = useGRC();
+  const { theme, logAuditEvent, currentTenant } = useGRC();
 
   // Operational Zone Navigation
   const [activeZone, setActiveZone] = useState<'ALL' | 'THREAT_INTEL' | 'ATTACK_SURFACE' | 'RESPONSE_ENFORCEMENT'>(
@@ -645,7 +645,9 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
     <PageContainer id="brandguard-module" className="animate-in fade-in duration-300">
       {/* Master 12-Column CSS Grid Layout System for BrandGuardModule Container */}
       <div id="brandguard-container-grid" className="grid grid-cols-12 gap-6 items-stretch w-full stagger-cards">
-        {/* === SECTION 1: COMMAND CENTER HEADER SECTIONS (12-COLUMNS) === */}
+        {/* === SECTION 1 & 2: COMMAND CENTER HEADER & WIDGETS (Shown on BrandGuard views, hidden on standalone sub-tools like EASM) === */}
+        {activeTab !== 'EASM_TAKEOVER' && activeTab !== 'ZERO_HOUR_IOC' && activeTab !== 'LEAKAGE_MONITOR' && activeTab !== 'TAKEDOWN_SLA' && (
+          <>
         {/* 1. Brand Identity & Live Sentry Card (Cols 1-6 on lg) */}
         <div id="brandguard-header-card" className={`col-span-12 lg:col-span-6 p-5 sm:p-6 rounded-xl border border-b-2 relative overflow-hidden flex flex-col justify-between transition-all backdrop-blur-md shadow-inner ${
           theme === 'light'
@@ -680,7 +682,7 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
               </h1>
               <p className="text-xs sm:text-sm text-slate-300/90 leading-relaxed mt-1 line-clamp-2">
                 Autonomous surface web monitoring, visual trademark cloning detection, executive identity impersonation defense,
-                and tamper-evident abuse mitigation for <span className="font-semibold text-indigo-300">{brandProfile.organizationName}</span>.
+                and tamper-evident abuse mitigation for <span className="font-semibold text-indigo-300">{currentTenant?.name || brandProfile.organizationName}</span>.
               </p>
             </div>
           </div>
@@ -1260,6 +1262,8 @@ export const BrandGuardModule: React.FC<BrandGuardModuleProps> = ({
             Registrar suspensions & DNS server-holds successfully completed.
           </p>
         </div>
+          </>
+        )}
 
         {/* === SECTION 3: UNIFIED ENTERPRISE NAVIGATION PANEL (12-COLUMNS) === */}
         <div id="brandguard-navigation-panel" className={`col-span-12 rounded-xl border shadow-xs overflow-hidden ${

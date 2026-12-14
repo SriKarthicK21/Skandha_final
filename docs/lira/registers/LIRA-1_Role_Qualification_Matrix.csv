@@ -1,0 +1,9 @@
+Role_Or_Qualification_Code,Type,Title_Or_Name,Verification_Authority,Permitted_Legal_Actions,Governance_Constraints
+LEGAL_COUNSEL,Role,Legal Counsel / Legal Reviewer,Tenant CISO or Authorized Approver,Draft and review interpretations assert privilege verify sources,Must hold verified bar admission or legal license for jurisdiction
+COMPLIANCE_OFFICER,Role,Chief Compliance Officer,Tenant Administrator,Approve applicability assessments and regulatory change remediations,Requires verified compliance credential (e.g. CCO or CRCM)
+PRIVACY_OFFICER,Role,Data Protection Officer (DPO),Tenant Administrator,Sign off on privacy matters DPIAs and cross-border assessments,Requires certified privacy professional qualification (e.g. CIPP/A/E)
+INFOSEC_OWNER,Role,Information Security Control Owner,Tenant CISO,Map obligations to technical controls and maintain implementation evidence,Subject to UCME control ownership policies
+AUTHORIZED_MANAGEMENT_APPROVER,Role,Authorized Management Approver,Board or CEO,Final sign-off on high-impact determinations and legal waivers,Cannot self-approve if member of author set
+QUAL_BAR_ADMISSION,Qualification,Bar Admission / Practicing Certificate,Independent Verification / Tenant Attestation,Qualifies user as legal reviewer for designated jurisdiction,Must record bar roll number and jurisdictional jurisdiction_id
+QUAL_PRIVACY_CERT,Qualification,Certified Privacy Professional (CIPP/CIPM),Tenant Attestation,Qualifies user as privacy assessment reviewer,Must record certification body and expiry date
+QUAL_COMPLIANCE_CERT,Qualification,Certified Regulatory Compliance Manager,Tenant Attestation,Qualifies user as compliance assessment reviewer,Must record credential ID and renewal cycle

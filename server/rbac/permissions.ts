@@ -615,6 +615,7 @@ export function mapLegacyRoleToCanonical(role: string): RbacRole {
     case 'GRC_MANAGER':
       return ROLES.CISO;
     case 'INTERNAL_AUDITOR':
+    case 'AUDITOR':
       return ROLES.INTERNAL_AUDITOR;
     case 'PLATFORM_AUDITOR':
     case 'EXTERNAL_AUDITOR':

@@ -1,0 +1,56 @@
+# SKANDA AI GUARDIAN – INCREMENT 3 CHANGED FILE REGISTER
+
+| Relative File Path | Size (Bytes) | SHA-256 Digest | Status |
+|:---|:---|:---|:---|
+| server.ts | 371189 | cd197fdd23e74f8d23aca1e0c5d9927754d19fa569ed32c8a237b0107bacb7a9 | MODIFIED |
+| server/services/aiGuardian/activationLock.ts | 14748 | ff176714cec4ace76dddbda14e97d89494803bf66caf12d731a61b75faa200b8 | MODIFIED |
+| server/services/aiGuardian/telemetry/types.ts | 2602 | 54c96ab9be27c40624528fc09fb7b470eb9583918093b64e460827c3df429aa1 | CREATED |
+| server/services/aiGuardian/telemetry/schemaPresenceGuard.ts | 1872 | 31c5b8a885b1187bd102732109c8973dbbea0fe9e00144f75788a4eb5864cfa9 | CREATED |
+| server/services/aiGuardian/telemetry/privacyGuard.ts | 9120 | 1975e66f8de36dbe7559f39700207e149ea69f3d4a87286b00d38452a9138e8a | CREATED |
+| server/services/aiGuardian/telemetry/deduplicationService.ts | 3240 | 270fa3efb024c58d88b7ff67aee8ba31018bd25e3822a3aaf5e3948f25ba8ae3 | CREATED |
+| server/services/aiGuardian/telemetry/ingestionService.ts | 5958 | 68c19bd03cf3db15f4699edf1e56b86a26baa6ad97264b9db9d8d7066926d380 | CREATED |
+| server/middleware/telemetryValidationMiddleware.ts | 2844 | 3b18f5b87a06fa9c3fe2f08b987279ed91b8ef937c65fb89292678ff66b612f8 | CREATED |
+| server/routes/telemetryRoutes.ts | 3414 | 3a09647ef3189a24288fc7c67ad6705e106c23b33a2cfd024504c6e641d80945 | CREATED |
+| server/services/aiGuardian/policy/types.ts | 2229 | d5831312e837c5d7b41a995c9bc1ae18dfab095ecb5369c47d0073d00f40c19a | CREATED |
+| server/services/aiGuardian/policy/schemaPresenceGuard.ts | 1870 | 530a1fcc9b4a3ded6d459b3f9654b664b42afc92ef6b68071b67e9deb5a57197 | CREATED |
+| server/services/aiGuardian/policy/compiler.ts | 4061 | 11d19e8f740dcbf089b8a93148f629acaa25756b51146bf12bd0a54be740ca3b | CREATED |
+| server/services/aiGuardian/policy/signingService.ts | 5642 | c47577c137bcd4a8164caf00c32424cc6834df719f0223ae2a7f98a3d5f998c0 | CREATED |
+| server/services/aiGuardian/policy/trustManifestService.ts | 3422 | 1c9066565a67c94638121ee375aa46f3000a55579540f9aa58824614eb7255fe | CREATED |
+| server/services/aiGuardian/policy/policyService.ts | 9750 | f1ae092d683ce28e66a05912511cb441bf6b702597c5f47e44b5eeb863950571 | CREATED |
+| server/routes/policyRoutes.ts | 8511 | 16070e91518527d122b74f2e53ce7bbf299d764061a4eead7df03de8acf60de7 | CREATED |
+| docs/ai-guardian/proposed-migrations/021_ai_guardian_telemetry_policy_sync.sql | 4656 | e676bf43cea1a27303fbcce8942d2097d9a2feef8b646f33c0252b203344a4d7 | CREATED |
+| docs/ai-guardian/proposed-migrations/rollback/021_ai_guardian_telemetry_policy_sync_rollback.sql | 572 | 280091508319d72ca706260ad0720541f4c008e294d718b528d85405573633c2 | CREATED |
+| extension/lib/policy/types.ts | 1755 | d554f48d425bfb653db40441f1d7b55a2253c0930cc143e7b79d6161acb89d50 | CREATED |
+| extension/lib/policy/signatureVerifier.ts | 6300 | 7fe955b1c7ca797a9a2b4377fbde0db93cdc87ed52c0091e2dc22b7935717f70 | CREATED |
+| extension/lib/policy/baselinePolicy.ts | 2024 | 41cf638a0d32a4bff19a04b4ff281f28eccb25275cc7c5640addf124c6055341 | CREATED |
+| extension/lib/policy/store.ts | 8741 | 49bdb8b923c78b69c2f9fd567a220a3da39829d4e369f492334aac5bd1e7ca3f | CREATED |
+| extension/lib/policy/manifestManager.ts | 2842 | b54395e25af3f5c4f40985584087be08196ab474d4c154de4c7871e172bf2891 | CREATED |
+| extension/lib/policy/client.ts | 3938 | 302873b69817c257735bf366df402dc72d10e5ef7b2900e7b2cd1aed1426a9c0 | CREATED |
+| extension/lib/policy/lifecycle.ts | 6277 | fd8ea22a83efc64cbf522c9cc7d0f712b02bbce38991cd877be5b407f123640e | CREATED |
+| extension/lib/telemetry/types.ts | 1528 | 4616c9d9d9c3e849b1743dda3446a2f1a9586b7d964686c55126c30c772e314f | CREATED |
+| extension/lib/telemetry/outbox.ts | 3384 | 01a8094c1657588e239c2b9517aacee7517b3831b025d81ca24b5106e6d1bbee | CREATED |
+| extension/lib/telemetry/client.ts | 3378 | 4482498b42baf78172da9ffd7c4b54b5b11ce726a98d8b17e53ee3a2f8c0a6ae | CREATED |
+| tests/ai-guardian/telemetry-policy-integration.test.ts | 24754 | 5450e8bb8265078b7270999bb7c6f092b7eb75e727813a7e837e4292761e6cb6 | CREATED |
+| extension/tests/policyLifecycle.test.ts | 6551 | 8b72d7153f327b88362aa53632fda5f5c4d99baca6684218a15c71bcfea9ba64 | CREATED |
+| extension/tests/telemetryOutbox.test.ts | 4330 | a3c1971e064878c345d768cde41330765c5f0c3d8b99b59d39f6f8a16504da30 | CREATED |
+| docs/ai-guardian/telemetry-policy/INC3_DIRECTIVE.md | 52431 | 6178f592c7a1adce3b5d81a43eadb716f64bf6b38d83c7480442ee04f36b43b0 | CREATED |
+| docs/ai-guardian/telemetry-policy/INC3_PREFLIGHT_REPORT.md | 7300 | 846ff21da7100b535ff0cf5136cdd2381e95eed2ab4ce2795387e4dba4ffedd6 | CREATED |
+| docs/ai-guardian/telemetry-policy/INC3_EXECUTION_PLAN.md | 17111 | 05b17e51200ae95ff09b8966b1ee2ae95a133f7e6aa3299824f1503635cca38b | CREATED |
+| docs/ai-guardian/telemetry-policy/INC3_SECURITY_TEST_SPEC.md | 11775 | 38e101dcfc1e3768ae29f4e1a7db8b328adc9d56e856c30d1f1c610c767b9598 | CREATED |
+| docs/ai-guardian/telemetry-policy/INC3_DECISIONS.md | 9157 | 3b1a96554214c045dbb739b9c24f0d433792805c08fd5bad4cecf21481eeed8e | CREATED |
+| docs/ai-guardian/telemetry-policy/INC3_ARCHITECTURE.md | 12422 | 13d62ead9feb570a9d9cf5a51b13f7f02547ac6780d658e3533369689e04c88d | CREATED |
+| docs/ai-guardian/telemetry-policy/TELEMETRY_EVENT_SPECIFICATION.md | 9205 | 4b06f6116f63abb82274e13d3d9fc9fd3da9f8c732e023021a7f271e740a09c3 | CREATED |
+| docs/ai-guardian/telemetry-policy/TELEMETRY_PRIVACY_MODEL.md | 8620 | fd79f6573866b2bb8769b8bec224ccae38537c16e608d3182c479632478d5577 | CREATED |
+| docs/ai-guardian/telemetry-policy/TELEMETRY_API_SPECIFICATION.md | 6946 | 5cfafa0a8ce612964e264c0d4f25cf20a027c2e0dc99d21cc50ea6e8d7bce88c | CREATED |
+| docs/ai-guardian/telemetry-policy/TELEMETRY_DATA_MODEL.md | 10203 | 7784a3cdfbf40ee189c71f1c69105da92c61c58fb95b294cfcf0fc6ba5a880dd | CREATED |
+| docs/ai-guardian/telemetry-policy/POLICY_PACKAGE_SPECIFICATION.md | 6005 | 76b099e0467dd42613f025c493f0f4983bd4fa941acf9341f5a5f6b176b81d37 | CREATED |
+| docs/ai-guardian/telemetry-policy/POLICY_AUTHORING_AND_APPROVAL.md | 5200 | 34a36ae8e1c1d30f541323e2ad805af4fbd619029ee1fbd0357a10e8a22e25fd | CREATED |
+| docs/ai-guardian/telemetry-policy/POLICY_SIGNING_AND_KEY_ROTATION.md | 7536 | 96eec9c9f752471cd20d4e8d74bf0a3970aaa978a6193fe6a7fb934ee144f976 | CREATED |
+| docs/ai-guardian/telemetry-policy/POLICY_DISTRIBUTION_PROTOCOL.md | 15379 | ee2710c6caff72f4f5e9aebd0d960adcb9caef5f1a0ab71199a46b684ebd8f56 | CREATED |
+| docs/ai-guardian/telemetry-policy/EXTENSION_POLICY_LIFECYCLE.md | 14917 | 5a92f17d8c8e5e9194f39ec781849ae274fc4d687865c355c399df651d9bbb90 | CREATED |
+| docs/ai-guardian/telemetry-policy/OFFLINE_ENFORCEMENT_MODEL.md | 9021 | 6da3973faa99ca374f33af43912a02d7016a443803bba02cecfa4e4cdf8058b2 | CREATED |
+| docs/ai-guardian/telemetry-policy/INC3_THREAT_MODEL.md | 11029 | 51b8119960527c2001e40fd1d3991f1d00bd3162490c32eadf88fd074674e5b3 | CREATED |
+| docs/ai-guardian/telemetry-policy/INC3_SECURITY_TEST_REPORT.md | 8629 | 4dacbc4194d98893f44e706ba6090a9555fbee278140178afa10bbd31c0745bb | CREATED |
+| docs/ai-guardian/telemetry-policy/INC3_PERFORMANCE_REPORT.md | 4079 | 54e71cbd66e7559e2eada17a7e9e03bde9bac33bb4775be96927e225e5714b7b | CREATED |
+| docs/ai-guardian/telemetry-policy/INC3_IMPLEMENTATION_LOG.md | 7574 | 604bee1999895b40ceb02df901d47d6c6aafd97172871ac0a152e44bf6234753 | CREATED |
+| docs/ai-guardian/telemetry-policy/INC3_GATE_ASSESSMENT.md | 5657 | 8fc38d03a65340ca2db9b672e4952d5bfcad6084bfe65caf1f7501de65e885ef | CREATED |

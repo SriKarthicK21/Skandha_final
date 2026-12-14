@@ -1,0 +1,47 @@
+# SKANDA AI GUARDIAN — Domain Entity Reuse Matrix & Module Integration
+
+| Field | Value |
+|---|---|
+| Document ID | AIG-DLP-0-DOC-03 |
+| Title | Domain Entity Reuse Matrix & Cross-Module Attachment Specifications |
+| Version | 2.0.0 |
+| Date | 2026-11-18 |
+| Phase | AIG-DLP-0 (Architecture & Feasibility Gate) |
+| Author Role | Principal Enterprise Architect, GRC Product Architect |
+| Status | Submitted for review |
+| Classification | Enterprise Confidential / Internal Architecture Standard |
+| Sources of Truth | Core Platform Services (`server/services/`), UCME Migrations, ZTNA Pipeline Architecture |
+
+---
+
+## Executive Summary
+This matrix establishes the architectural reuse boundaries between AI Guardian and existing Skanda core platforms. In accordance with enterprise architectural governance, AI Guardian introduces zero duplicate modules for compliance controls, audit trails, cryptographic evidence, risk registries, or corrective action lifecycles. Instead, it reuses existing platform services (`SecureEvidenceService`, `DurableAuditLedger`, `CapaLifecycleEngine`, UCME `cm_requirements`), extends extensible in-memory structures (`AISystemRecord` $\rightarrow$ `aig_ai_applications`), and reuses algorithmic patterns from ZTNA while creating schema-isolated tables for DLP-specific policies and minimised telemetry.
+
+---
+
+## 1. Domain Entity Reuse Matrix (ERM-01 to ERM-14)
+
+| ERM ID | Proposed AI-DLP Capability | Existing Platform Module | Existing Database Entities | Existing Platform Service | Existing Platform API | Reusable Components | Missing Functionality in Existing Service | Proposed Extension & Attachment Mode | New Entity Required? (Justification & Gate Test) |
+|---|---|---|---|---|---|---|---|---|---|
+| **ERM-01** | Compliance Framework & Control Mapping | UCME (Unified Control Mapping Engine) | `cm_framework_versions`, `cm_requirements`, `cm_requirement_mappings` | `ControlMappingService` | `/api/control-mapping/*` | Relational control mapping, ISO 42001, NIST AI RMF, EU AI Act clauses | Real-time DLP policy evaluation links | **Direct Reference:** AI Guardian DLP policies reference `cm_requirements.id`. | **NO.** Reuses UCME tables directly. Test: Zero duplicate control tables permitted. |
+| **ERM-02** | Audit Ledger & Tamper-Evident History | Enterprise Audit Service | `audit_ledger_events`, `audit_blocks` | `EnterpriseAuditService`, `DurableAuditLedger` | `/api/audit/*` | Append-only SHA-256 Merkle chain, immutable block sealing | AI Guardian action types (`aig.decision`, `aig.reveal`, `aig.policy`) | **Direct Reuse:** Register new action types under `aig.*` namespace. | **NO.** Emits directly into `DurableAuditLedger`. Test: Unifies platform audit log. |
+| **ERM-03** | Evidence Artifacts & Audit Attestations | Evidence Hub | `evidence_artifacts`, `canonical_evidence` | `SecureEvidenceService` | `/api/evidence/*` | Cryptographic evidence storage, SHA-256 digest sealing | AI DLP policy snapshots, coverage verification bundles | **Direct Reuse:** Generate signed evidence bundles; register artifact ID in Evidence Hub. | **NO.** Reuses `SecureEvidenceService`. Test: All evidence verifiable in central vault. |
+| **ERM-04** | AI Application Registry & Shadow AI | AI Governance (ISO 42001) | `AISystemRecord` (in-memory array in `iso42001Routes.ts`) | In-memory CRUD handler | `/api/iso42001/ai-systems` | Application metadata schema (name, vendor, purpose, risk tier) | Durable database persistence, auto-discovery fields, permitted data classes | **Extend & Persist:** Create `aig_ai_applications` persisting ISO 42001 fields + DLP attributes. | **YES (`aig_ai_applications`).** Test: `AISystemRecord` lacks database backing (`[FIND-012]`). |
+| **ERM-05** | AI Risk Management & Impact Assessment | Risk Management (AI-SIA) | `AISIARecord`, `risk_register_items` | `EnterpriseRiskIntelligenceEngine` | `/api/risks/*`, `/api/iso42001/ai-sia` | Qualitative risk scoring, ISO 42001 Annex B risk taxonomy | Direct correlation to live DLP violation counts | **Direct Reference:** Link `aig_ai_applications` to `AISIARecord` and platform risk IDs. | **NO.** Reuses platform risk register. Test: Zero parallel AI-risk tables. |
+| **ERM-06** | Incident Operations & Corrective Action (CAPA) | Compliance & CAPA | `capa_items`, `compliance_findings` | `CapaLifecycleEngine` | `/api/capa/*`, `/api/findings/*` | Root-cause analysis, assignment, remediation workflows, SLA tracking | Automated trigger from critical DLP exfiltration incidents | **Direct Integration:** High-severity DLP incidents emit standard platform Findings and CAPA items. | **NO.** Reuses `CapaLifecycleEngine`. Test: GRC officers manage all findings in one place. |
+| **ERM-07** | Policy Engine & Decision Point (PDP) | ZTNA Policy Framework | `ztna_policies`, `ztna_policy_versions` | `ZtnaPolicyEngine.ts` | `/api/ztna/policies/*` | Tri-state evaluation, deny-by-default, most-restrictive-wins, simulation engine | Evaluates network identity/device tuples, NOT data classification labels or regex match counts | **Pattern Reuse (New Tables):** Implement `AigPolicyEngine` following ZTNA algorithm on `aig_policies`. | **YES (`aig_policies`).** Test: Network access schemas cannot model data classes. |
+| **ERM-08** | Truthful Enforcement State Machine | ZTNA Enforcement Framework | `ztna_enforcement_actions` | `ZtnaEnforcementService.ts` | `/api/ztna/enforcement/*` | Multi-state lifecycle (`REQUESTED` $\rightarrow$ `ACKNOWLEDGED` $\rightarrow$ `CONFIRMED`), drift detection | Operates on network firewall/gateway PEPs; needs HTTP proxy / DOM hook | **Pattern Reuse (New Tables):** Re-implement state machine in `AigEnforcementTracker` on `aig_enforcement_results`. | **YES (`aig_enforcement_results`).** Test: ZTNA tables enforce network, not prompt content. |
+| **ERM-09** | Signed Ingestion Pipeline | ZTNA Security Pipeline | `live_monitoring_signals` | `ZtnaSecurityEventPipeline.ts` | `/api/ztna/events` | HMAC-SHA256 signature verification, $\pm 300\text{ s}$ freshness window, idempotency check | Uses global shared secret (`[FIND-006]`); schema preserves raw payload (`[FIND-005]`) | **Pattern Reuse (Extended):** Build `AigIngestionPipeline` with per-tenant KMS keys and minimised schema. | **YES (`aig_events`).** Test: `live_monitoring_signals` violates data minimisation (`G-13`). |
+| **ERM-09** | Identity & Session Context | Identity Gateway | `user_accounts`, `tenant_companies` | `requestIdentity.ts`, `authMiddleware.ts` | `/api/auth/*` | Cryptographic JWT token extraction, tenant derivation, user identity context | None. Fully functional. | **Direct Extension:** Mount `authenticateTenant` on all AI Guardian routes; register `ai_guardian.*` RBAC. | **NO.** Reuses existing platform session and token resolver. |
+| **ERM-11** | Feature Governance & Tenant Flags | ZTNA Feature Governance | `tenant_feature_flags` | `ZtnaFeatureFlagService` | `/api/admin/features` | Per-tenant feature enablement, default-deny toggle logic | Specific `ai_guardian.*` feature flags | **Direct Extension:** Register tenant flags (`ai_guardian.enabled`, `ai_guardian.capture.enabled`). | **NO.** Reuses platform feature flag service. |
+| **ERM-12** | Shared AI Gateway & LLM Proxy | Skanda Intelligence (SI-3B) | None (In-process proxy) | `server/services/ai/gateway/` | `/api/ai/*`, `executeGeminiWithFallback` | RequestContext, multi-tenant isolation, model routing, quota governance | Pre-flight content inspection hook, DLP policy evaluation before provider dispatch | **Direct Extension:** Embed pre-flight synchronous interception hook in AI Gateway pipeline. | **NO.** Reuses SI-3B Gateway. Test: Single shared AI proxy across all Skanda features. |
+| **ERM-13** | Sensitive Data Redaction | Skanda Intelligence | None (In-memory helper) | `server/services/ai/` | None (Internal service) | Basic regular expression pattern replacement | 8-country national ID checksums, EDM indexing, high-entropy secret detection | **Extend & Standardize:** Upgrade helper into `SensitiveDataDetectionEngine` with checksum algorithms. | **NO.** Replaces basic helper with robust deterministic engine. |
+| **ERM-14** | Background Job Processing | Platform Background Infrastructure | `background_jobs`, `dead_letters` | `ZtnaBackgroundJobs` / BullMQ pattern | None (Internal worker) | Worker concurrency, retry schedules, dead-letter queues, exponential backoff | AI Guardian background classification queue | **Direct Reuse:** Register dedicated worker queues (`aig-telemetry-queue`, `aig-retention-queue`). | **NO.** Reuses platform job queue infrastructure. |
+
+---
+
+## 2. Inviolable Anti-Duplication Directives
+
+1. **Zero Redundant GRC Modules:** Under no circumstances shall AI Guardian create tables for compliance frameworks, risks, findings, evidence artifacts, or audit entries. All such operations must invoke the authoritative existing service.
+2. **Separation of Pattern vs Row:** Where algorithmic patterns from ZTNA (policy evaluation, enforcement confirmation, signed webhooks) are reused, they must operate on dedicated, schema-isolated `aig_*` tables. Reusing ZTNA database rows is strictly prohibited to prevent data domain corruption.
+3. **Data Minimisation Barrier:** Legacy pipelines that retain full unredacted payloads (`LiveMonitoringPipeline.ts:349`) are completely segregated from AI Guardian. Prompt text must never touch shared logging or legacy signal tables.

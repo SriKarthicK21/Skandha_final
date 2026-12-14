@@ -85,7 +85,7 @@ export const governanceFoundationService = {
         applicable: c.applicable,
         justification: c.justification || '',
         implementationStatus: c.implementationStatus,
-        linkedRiskIds: c.mappedRiskIds || [],
+        linkedRiskIds: c.mappedRiskCodes || [],
         linkedEvidenceIds: c.mappedEvidenceIds || [],
         exclusionRationaleType: (c as any).exclusionRationaleType || 'STATUTORY_EXEMPTION'
       }));

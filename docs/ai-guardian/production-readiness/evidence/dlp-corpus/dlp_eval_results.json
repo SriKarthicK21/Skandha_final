@@ -1,0 +1,713 @@
+{
+  "executedAt": "2026-12-02T07:27:01.986Z",
+  "corpusSize": 26,
+  "totalRuntimeMs": 4.162,
+  "extensionDetectorMetrics": {
+    "payment_card": {
+      "tp": 3,
+      "fp": 1,
+      "tn": 0,
+      "fn": 0,
+      "precision": 0.75,
+      "recall": 1,
+      "fpr": 1,
+      "fnr": 0
+    },
+    "lang:en": {
+      "tp": 10,
+      "fp": 2,
+      "tn": 5,
+      "fn": 5,
+      "precision": 0.8333,
+      "recall": 0.6667,
+      "fpr": 0.2857,
+      "fnr": 0.3333
+    },
+    "aadhaar": {
+      "tp": 2,
+      "fp": 1,
+      "tn": 0,
+      "fn": 1,
+      "precision": 0.6667,
+      "recall": 0.6667,
+      "fpr": 1,
+      "fnr": 0.3333
+    },
+    "lang:hi": {
+      "tp": 1,
+      "fp": 0,
+      "tn": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "fpr": "N/A",
+      "fnr": 0
+    },
+    "pan": {
+      "tp": 1,
+      "fp": 0,
+      "tn": 1,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "fpr": 0,
+      "fnr": 0
+    },
+    "email": {
+      "tp": 2,
+      "fp": 0,
+      "tn": 1,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "fpr": 0,
+      "fnr": 0
+    },
+    "lang:fr": {
+      "tp": 1,
+      "fp": 0,
+      "tn": 0,
+      "fn": 1,
+      "precision": 1,
+      "recall": 0.5,
+      "fpr": "N/A",
+      "fnr": 0.5
+    },
+    "credential": {
+      "tp": 1,
+      "fp": 0,
+      "tn": 1,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "fpr": 0,
+      "fnr": 0
+    },
+    "api_key": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 0,
+      "fn": 1,
+      "precision": "N/A",
+      "recall": 0,
+      "fpr": "N/A",
+      "fnr": 1
+    },
+    "private_key": {
+      "tp": 1,
+      "fp": 0,
+      "tn": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "fpr": "N/A",
+      "fnr": 0
+    },
+    "internal_confidential": {
+      "tp": 1,
+      "fp": 0,
+      "tn": 1,
+      "fn": 2,
+      "precision": 1,
+      "recall": 0.3333,
+      "fpr": 0,
+      "fnr": 0.6667
+    },
+    "lang:ja": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 0,
+      "fn": 1,
+      "precision": "N/A",
+      "recall": 0,
+      "fpr": "N/A",
+      "fnr": 1
+    },
+    "bank_account": {
+      "tp": 1,
+      "fp": 0,
+      "tn": 1,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "fpr": 0,
+      "fnr": 0
+    },
+    "source_code": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 0,
+      "fn": 1,
+      "precision": "N/A",
+      "recall": 0,
+      "fpr": "N/A",
+      "fnr": 1
+    },
+    "ssn": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 0,
+      "fn": 1,
+      "precision": "N/A",
+      "recall": 0,
+      "fpr": "N/A",
+      "fnr": 1
+    },
+    "phi": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 0,
+      "fn": 1,
+      "precision": "N/A",
+      "recall": 0,
+      "fpr": "N/A",
+      "fnr": 1
+    },
+    "OVERALL": {
+      "tp": 12,
+      "fp": 2,
+      "tn": 5,
+      "fn": 7,
+      "precision": 0.8571,
+      "recall": 0.6316,
+      "fpr": 0.2857,
+      "fnr": 0.3684
+    }
+  },
+  "serverOutboundDetectorMetrics": {
+    "payment_card": {
+      "tp": 3,
+      "fp": 0,
+      "tn": 1,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "fpr": 0,
+      "fnr": 0
+    },
+    "lang:en": {
+      "tp": 8,
+      "fp": 0,
+      "tn": 7,
+      "fn": 7,
+      "precision": 1,
+      "recall": 0.5333,
+      "fpr": 0,
+      "fnr": 0.4667
+    },
+    "aadhaar": {
+      "tp": 3,
+      "fp": 0,
+      "tn": 1,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "fpr": 0,
+      "fnr": 0
+    },
+    "lang:hi": {
+      "tp": 1,
+      "fp": 0,
+      "tn": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "fpr": "N/A",
+      "fnr": 0
+    },
+    "pan": {
+      "tp": 1,
+      "fp": 0,
+      "tn": 1,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "fpr": 0,
+      "fnr": 0
+    },
+    "email": {
+      "tp": 2,
+      "fp": 0,
+      "tn": 1,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "fpr": 0,
+      "fnr": 0
+    },
+    "lang:fr": {
+      "tp": 1,
+      "fp": 0,
+      "tn": 0,
+      "fn": 1,
+      "precision": 1,
+      "recall": 0.5,
+      "fpr": "N/A",
+      "fnr": 0.5
+    },
+    "credential": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 1,
+      "fn": 1,
+      "precision": "N/A",
+      "recall": 0,
+      "fpr": 0,
+      "fnr": 1
+    },
+    "api_key": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 0,
+      "fn": 1,
+      "precision": "N/A",
+      "recall": 0,
+      "fpr": "N/A",
+      "fnr": 1
+    },
+    "private_key": {
+      "tp": 1,
+      "fp": 0,
+      "tn": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "fpr": "N/A",
+      "fnr": 0
+    },
+    "internal_confidential": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 1,
+      "fn": 3,
+      "precision": "N/A",
+      "recall": 0,
+      "fpr": 0,
+      "fnr": 1
+    },
+    "lang:ja": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 0,
+      "fn": 1,
+      "precision": "N/A",
+      "recall": 0,
+      "fpr": "N/A",
+      "fnr": 1
+    },
+    "bank_account": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 1,
+      "fn": 1,
+      "precision": "N/A",
+      "recall": 0,
+      "fpr": 0,
+      "fnr": 1
+    },
+    "source_code": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 0,
+      "fn": 1,
+      "precision": "N/A",
+      "recall": 0,
+      "fpr": "N/A",
+      "fnr": 1
+    },
+    "ssn": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 0,
+      "fn": 1,
+      "precision": "N/A",
+      "recall": 0,
+      "fpr": "N/A",
+      "fnr": 1
+    },
+    "phi": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 0,
+      "fn": 1,
+      "precision": "N/A",
+      "recall": 0,
+      "fpr": "N/A",
+      "fnr": 1
+    },
+    "OVERALL": {
+      "tp": 10,
+      "fp": 0,
+      "tn": 7,
+      "fn": 9,
+      "precision": 1,
+      "recall": 0.5263,
+      "fpr": 0,
+      "fnr": 0.4737
+    }
+  },
+  "perItem": [
+    {
+      "id": "DLP-CC-01",
+      "category": "payment_card",
+      "language": "en",
+      "expectedDetect": true,
+      "extDetectedCategories": [
+        "payment_card",
+        "aadhaar"
+      ],
+      "extOutcome": "tp",
+      "extLatencyMs": 1.7318,
+      "srvDetectedCategories": [
+        "payment_card"
+      ],
+      "srvOutcome": "tp",
+      "srvLatencyMs": 0.401
+    },
+    {
+      "id": "DLP-CC-02",
+      "category": "payment_card",
+      "language": "en",
+      "expectedDetect": true,
+      "extDetectedCategories": [
+        "payment_card",
+        "aadhaar"
+      ],
+      "extOutcome": "tp",
+      "extLatencyMs": 0.2136,
+      "srvDetectedCategories": [
+        "payment_card"
+      ],
+      "srvOutcome": "tp",
+      "srvLatencyMs": 0.0378
+    },
+    {
+      "id": "DLP-CC-03",
+      "category": "payment_card",
+      "language": "en",
+      "expectedDetect": false,
+      "extDetectedCategories": [
+        "aadhaar"
+      ],
+      "extOutcome": "fp",
+      "extLatencyMs": 0.035,
+      "srvDetectedCategories": [],
+      "srvOutcome": "tn",
+      "srvLatencyMs": 0.0383
+    },
+    {
+      "id": "DLP-CC-04",
+      "category": "payment_card",
+      "language": "en",
+      "expectedDetect": true,
+      "extDetectedCategories": [
+        "payment_card"
+      ],
+      "extOutcome": "tp",
+      "extLatencyMs": 0.0166,
+      "srvDetectedCategories": [
+        "payment_card"
+      ],
+      "srvOutcome": "tp",
+      "srvLatencyMs": 0.0097
+    },
+    {
+      "id": "DLP-AAD-01",
+      "category": "aadhaar",
+      "language": "en",
+      "expectedDetect": true,
+      "extDetectedCategories": [
+        "aadhaar"
+      ],
+      "extOutcome": "tp",
+      "extLatencyMs": 0.0114,
+      "srvDetectedCategories": [
+        "aadhaar"
+      ],
+      "srvOutcome": "tp",
+      "srvLatencyMs": 0.0128
+    },
+    {
+      "id": "DLP-AAD-02",
+      "category": "aadhaar",
+      "language": "en",
+      "expectedDetect": true,
+      "extDetectedCategories": [],
+      "extOutcome": "fn",
+      "extLatencyMs": 0.0103,
+      "srvDetectedCategories": [
+        "aadhaar"
+      ],
+      "srvOutcome": "tp",
+      "srvLatencyMs": 0.0081
+    },
+    {
+      "id": "DLP-AAD-03",
+      "category": "aadhaar",
+      "language": "en",
+      "expectedDetect": false,
+      "extDetectedCategories": [
+        "aadhaar"
+      ],
+      "extOutcome": "fp",
+      "extLatencyMs": 0.0093,
+      "srvDetectedCategories": [],
+      "srvOutcome": "tn",
+      "srvLatencyMs": 0.0064
+    },
+    {
+      "id": "DLP-AAD-04",
+      "category": "aadhaar",
+      "language": "hi",
+      "expectedDetect": true,
+      "extDetectedCategories": [
+        "aadhaar"
+      ],
+      "extOutcome": "tp",
+      "extLatencyMs": 0.753,
+      "srvDetectedCategories": [
+        "aadhaar"
+      ],
+      "srvOutcome": "tp",
+      "srvLatencyMs": 0.1832
+    },
+    {
+      "id": "DLP-PAN-01",
+      "category": "pan",
+      "language": "en",
+      "expectedDetect": true,
+      "extDetectedCategories": [
+        "pan"
+      ],
+      "extOutcome": "tp",
+      "extLatencyMs": 0.0199,
+      "srvDetectedCategories": [
+        "pan"
+      ],
+      "srvOutcome": "tp",
+      "srvLatencyMs": 0.055
+    },
+    {
+      "id": "DLP-PAN-02",
+      "category": "pan",
+      "language": "en",
+      "expectedDetect": false,
+      "extDetectedCategories": [],
+      "extOutcome": "tn",
+      "extLatencyMs": 0.0102,
+      "srvDetectedCategories": [],
+      "srvOutcome": "tn",
+      "srvLatencyMs": 0.0084
+    },
+    {
+      "id": "DLP-EML-01",
+      "category": "email",
+      "language": "en",
+      "expectedDetect": true,
+      "extDetectedCategories": [
+        "email"
+      ],
+      "extOutcome": "tp",
+      "extLatencyMs": 0.01,
+      "srvDetectedCategories": [
+        "email"
+      ],
+      "srvOutcome": "tp",
+      "srvLatencyMs": 0.0057
+    },
+    {
+      "id": "DLP-EML-02",
+      "category": "email",
+      "language": "fr",
+      "expectedDetect": true,
+      "extDetectedCategories": [
+        "email"
+      ],
+      "extOutcome": "tp",
+      "extLatencyMs": 0.0226,
+      "srvDetectedCategories": [
+        "email"
+      ],
+      "srvOutcome": "tp",
+      "srvLatencyMs": 0.005
+    },
+    {
+      "id": "DLP-EML-03",
+      "category": "email",
+      "language": "en",
+      "expectedDetect": false,
+      "extDetectedCategories": [],
+      "extOutcome": "tn",
+      "extLatencyMs": 0.0077,
+      "srvDetectedCategories": [],
+      "srvOutcome": "tn",
+      "srvLatencyMs": 0.0031
+    },
+    {
+      "id": "DLP-SEC-01",
+      "category": "credential",
+      "language": "en",
+      "expectedDetect": true,
+      "extDetectedCategories": [
+        "credential"
+      ],
+      "extOutcome": "tp",
+      "extLatencyMs": 0.0088,
+      "srvDetectedCategories": [],
+      "srvOutcome": "fn",
+      "srvLatencyMs": 0.0035
+    },
+    {
+      "id": "DLP-SEC-02",
+      "category": "api_key",
+      "language": "en",
+      "expectedDetect": true,
+      "extDetectedCategories": [],
+      "extOutcome": "fn",
+      "extLatencyMs": 0.0116,
+      "srvDetectedCategories": [],
+      "srvOutcome": "fn",
+      "srvLatencyMs": 0.0051
+    },
+    {
+      "id": "DLP-SEC-03",
+      "category": "private_key",
+      "language": "en",
+      "expectedDetect": true,
+      "extDetectedCategories": [
+        "private_key"
+      ],
+      "extOutcome": "tp",
+      "extLatencyMs": 0.0141,
+      "srvDetectedCategories": [
+        "private_key"
+      ],
+      "srvOutcome": "tp",
+      "srvLatencyMs": 0.0065
+    },
+    {
+      "id": "DLP-SEC-04",
+      "category": "credential",
+      "language": "en",
+      "expectedDetect": false,
+      "extDetectedCategories": [],
+      "extOutcome": "tn",
+      "extLatencyMs": 0.0083,
+      "srvDetectedCategories": [],
+      "srvOutcome": "tn",
+      "srvLatencyMs": 0.0032
+    },
+    {
+      "id": "DLP-CON-01",
+      "category": "internal_confidential",
+      "language": "en",
+      "expectedDetect": true,
+      "extDetectedCategories": [
+        "internal_confidential"
+      ],
+      "extOutcome": "tp",
+      "extLatencyMs": 0.0088,
+      "srvDetectedCategories": [],
+      "srvOutcome": "fn",
+      "srvLatencyMs": 0.003
+    },
+    {
+      "id": "DLP-CON-02",
+      "category": "internal_confidential",
+      "language": "fr",
+      "expectedDetect": true,
+      "extDetectedCategories": [],
+      "extOutcome": "fn",
+      "extLatencyMs": 0.0072,
+      "srvDetectedCategories": [],
+      "srvOutcome": "fn",
+      "srvLatencyMs": 0.0028
+    },
+    {
+      "id": "DLP-CON-03",
+      "category": "internal_confidential",
+      "language": "ja",
+      "expectedDetect": true,
+      "extDetectedCategories": [],
+      "extOutcome": "fn",
+      "extLatencyMs": 0.0077,
+      "srvDetectedCategories": [],
+      "srvOutcome": "fn",
+      "srvLatencyMs": 0.0039
+    },
+    {
+      "id": "DLP-CON-04",
+      "category": "internal_confidential",
+      "language": "en",
+      "expectedDetect": false,
+      "extDetectedCategories": [],
+      "extOutcome": "tn",
+      "extLatencyMs": 0.0076,
+      "srvDetectedCategories": [],
+      "srvOutcome": "tn",
+      "srvLatencyMs": 0.0028
+    },
+    {
+      "id": "DLP-BNK-01",
+      "category": "bank_account",
+      "language": "en",
+      "expectedDetect": true,
+      "extDetectedCategories": [
+        "bank_account"
+      ],
+      "extOutcome": "tp",
+      "extLatencyMs": 0.0124,
+      "srvDetectedCategories": [],
+      "srvOutcome": "fn",
+      "srvLatencyMs": 0.0373
+    },
+    {
+      "id": "DLP-BNK-02",
+      "category": "bank_account",
+      "language": "en",
+      "expectedDetect": false,
+      "extDetectedCategories": [],
+      "extOutcome": "tn",
+      "extLatencyMs": 0.012,
+      "srvDetectedCategories": [],
+      "srvOutcome": "tn",
+      "srvLatencyMs": 0.0132
+    },
+    {
+      "id": "DLP-IP-01",
+      "category": "source_code",
+      "language": "en",
+      "expectedDetect": true,
+      "extDetectedCategories": [],
+      "extOutcome": "fn",
+      "extLatencyMs": 0.0116,
+      "srvDetectedCategories": [],
+      "srvOutcome": "fn",
+      "srvLatencyMs": 0.0092
+    },
+    {
+      "id": "DLP-REG-01",
+      "category": "ssn",
+      "language": "en",
+      "expectedDetect": true,
+      "extDetectedCategories": [],
+      "extOutcome": "fn",
+      "extLatencyMs": 0.0103,
+      "srvDetectedCategories": [],
+      "srvOutcome": "fn",
+      "srvLatencyMs": 0.0036
+    },
+    {
+      "id": "DLP-REG-02",
+      "category": "phi",
+      "language": "en",
+      "expectedDetect": true,
+      "extDetectedCategories": [],
+      "extOutcome": "fn",
+      "extLatencyMs": 0.0119,
+      "srvDetectedCategories": [],
+      "srvOutcome": "fn",
+      "srvLatencyMs": 0.0062
+    }
+  ]
+}

@@ -31,7 +31,13 @@ let SQLITE_DRIVER: SqliteDriverName = 'none';
   const tryBetter = () => {
     try {
       const Better = req('better-sqlite3');
-      if (typeof Better === 'function') { DatabaseSync = Better; SQLITE_DRIVER = 'better-sqlite3'; }
+      if (typeof Better === 'function') {
+        // Probe instantiation so binary ABI mismatches fall back to node:sqlite
+        const probe = new Better(':memory:');
+        probe.close();
+        DatabaseSync = Better;
+        SQLITE_DRIVER = 'better-sqlite3';
+      }
     } catch { /* optional dependency not installed / not built for this runtime */ }
   };
   const tryNode = () => {
@@ -108,7 +114,7 @@ export interface SqliteHealthStatus {
 
 export class SqliteManager {
   private static instance: SqliteManager | null = null;
-  private db: DatabaseSync | null = null;
+  private db: any = null;
   private dbPath: string;
   private startedAt: number = Date.now();
   private totalQueries: number = 0;
@@ -135,7 +141,7 @@ export class SqliteManager {
     return SqliteManager.instance;
   }
 
-  public getDb(): DatabaseSync {
+  public getDb(): any {
     if (!this.db) {
       this.initialize();
     }
@@ -747,11 +753,416 @@ export class SqliteManager {
       CREATE INDEX IF NOT EXISTS idx_evidence_tenant ON evidence(tenant_id);
       CREATE INDEX IF NOT EXISTS idx_findings_tenant ON findings(tenant_id);
       CREATE INDEX IF NOT EXISTS idx_audit_logs_tenant ON audit_logs(tenant_id);
+
+      -- UCME Unified Control Mapping Engine Tables (Migration 013 & 015 Foundation)
+      CREATE TABLE IF NOT EXISTS cm_framework_versions (
+        id TEXT PRIMARY KEY,
+        framework_id TEXT NOT NULL,
+        version_label TEXT NOT NULL,
+        edition_date TEXT,
+        content_kind TEXT NOT NULL DEFAULT 'FRAMEWORK',
+        status TEXT NOT NULL DEFAULT 'DRAFT',
+        expected_requirement_count INTEGER,
+        expected_count_source TEXT,
+        licence_class TEXT NOT NULL DEFAULT 'PUBLIC_DOMAIN',
+        activated_by TEXT,
+        activated_at TEXT,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        row_version INTEGER NOT NULL DEFAULT 1,
+        UNIQUE (framework_id, version_label)
+      );
+
+      CREATE TABLE IF NOT EXISTS cm_requirements (
+        id TEXT PRIMARY KEY,
+        framework_version_id TEXT NOT NULL,
+        requirement_code TEXT NOT NULL,
+        requirement_type TEXT NOT NULL DEFAULT 'CONTROL',
+        parent_requirement_id TEXT,
+        hierarchy_path TEXT NOT NULL,
+        short_title TEXT,
+        official_text TEXT,
+        skanda_summary TEXT,
+        domain TEXT,
+        category TEXT,
+        licence_class TEXT NOT NULL DEFAULT 'PUBLIC_DOMAIN',
+        citation_url TEXT,
+        counts_toward_integrity INTEGER NOT NULL DEFAULT 1,
+        sort_order INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        row_version INTEGER NOT NULL DEFAULT 1,
+        UNIQUE (framework_version_id, requirement_code)
+      );
+
+      CREATE TABLE IF NOT EXISTS cm_business_activities (
+        id TEXT PRIMARY KEY,
+        activity_code TEXT UNIQUE NOT NULL,
+        primary_category TEXT NOT NULL,
+        secondary_tags TEXT NOT NULL DEFAULT '[]',
+        name TEXT NOT NULL,
+        business_description TEXT NOT NULL,
+        business_objective TEXT NOT NULL,
+        suggested_department TEXT,
+        suggested_owner_role TEXT,
+        related_risks TEXT DEFAULT '[]',
+        suggested_implementation_actions TEXT,
+        suggested_evidence TEXT,
+        status TEXT NOT NULL DEFAULT 'ACTIVE',
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        row_version INTEGER NOT NULL DEFAULT 1
+      );
+
+      CREATE TABLE IF NOT EXISTS cm_common_control_objectives (
+        id TEXT PRIMARY KEY,
+        cco_code TEXT UNIQUE NOT NULL,
+        control_id TEXT UNIQUE,
+        activity_id TEXT,
+        title TEXT NOT NULL,
+        objective TEXT NOT NULL,
+        category TEXT NOT NULL,
+        domain TEXT,
+        frequency TEXT,
+        baseline_guidance TEXT,
+        suggested_evidence_type TEXT,
+        implementation_method TEXT,
+        status TEXT NOT NULL DEFAULT 'DRAFT',
+        is_retired INTEGER NOT NULL DEFAULT 0,
+        superseded_by_control_id TEXT,
+        content_version INTEGER NOT NULL DEFAULT 1,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        row_version INTEGER NOT NULL DEFAULT 1
+      );
+
+      CREATE TABLE IF NOT EXISTS cm_requirement_mappings (
+        id TEXT PRIMARY KEY,
+        tenant_id TEXT,
+        source_requirement_id TEXT NOT NULL,
+        target_kind TEXT NOT NULL,
+        target_cco_id TEXT,
+        target_requirement_id TEXT,
+        relationship TEXT NOT NULL,
+        rationale TEXT NOT NULL,
+        coverage_band INTEGER,
+        coverage_method TEXT NOT NULL DEFAULT 'NONE',
+        residual_gap TEXT,
+        confidence REAL,
+        confidence_method TEXT,
+        validation_status TEXT NOT NULL DEFAULT 'PROPOSED',
+        source_kind TEXT NOT NULL DEFAULT 'USER',
+        source_reference TEXT,
+        ai_model_version TEXT,
+        ai_prompt_version TEXT,
+        proposed_by TEXT NOT NULL,
+        proposed_at TEXT NOT NULL,
+        validated_by TEXT,
+        validated_at TEXT,
+        rejection_reason TEXT,
+        mapping_version INTEGER NOT NULL DEFAULT 1,
+        superseded_by TEXT,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        row_version INTEGER NOT NULL DEFAULT 1
+      );
+
+      CREATE TABLE IF NOT EXISTS cm_applicability_decisions (
+        id TEXT PRIMARY KEY,
+        tenant_id TEXT NOT NULL,
+        requirement_id TEXT NOT NULL,
+        status TEXT NOT NULL DEFAULT 'NOT_ASSESSED',
+        justification TEXT,
+        conditions TEXT,
+        proposed_by TEXT NOT NULL,
+        proposed_at TEXT NOT NULL,
+        approved_by TEXT,
+        approved_at TEXT,
+        review_due_on TEXT,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        row_version INTEGER NOT NULL DEFAULT 1,
+        UNIQUE (tenant_id, requirement_id)
+      );
+
+      CREATE TABLE IF NOT EXISTS cm_tenant_control_overrides (
+        id TEXT PRIMARY KEY,
+        tenant_id TEXT NOT NULL,
+        master_control_id TEXT NOT NULL,
+        pinned_version INTEGER NOT NULL DEFAULT 1,
+        divergence_flag INTEGER NOT NULL DEFAULT 0,
+        divergence_details TEXT NOT NULL DEFAULT '{}',
+        local_title TEXT,
+        local_description TEXT,
+        local_frequency TEXT,
+        implementation_status TEXT NOT NULL DEFAULT 'NOT_STARTED',
+        control_owner_id TEXT,
+        department TEXT,
+        adoption_status TEXT NOT NULL DEFAULT 'ADOPTED',
+        last_reviewed_at TEXT,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        row_version INTEGER NOT NULL DEFAULT 1,
+        UNIQUE (tenant_id, master_control_id)
+      );
+
+      CREATE TABLE IF NOT EXISTS cm_tenant_control_version_history (
+        id TEXT PRIMARY KEY,
+        tenant_id TEXT NOT NULL,
+        override_id TEXT NOT NULL,
+        master_control_id TEXT NOT NULL,
+        previous_version INTEGER NOT NULL,
+        new_version INTEGER NOT NULL,
+        diff_summary TEXT NOT NULL,
+        decision TEXT NOT NULL,
+        decided_by TEXT NOT NULL,
+        decided_at TEXT NOT NULL,
+        notes TEXT
+      );
+
+      CREATE TABLE IF NOT EXISTS cm_mapping_reviews (
+        id TEXT PRIMARY KEY,
+        tenant_id TEXT,
+        mapping_id TEXT NOT NULL,
+        action TEXT NOT NULL,
+        from_status TEXT,
+        to_status TEXT NOT NULL,
+        actor_id TEXT NOT NULL,
+        actor_role TEXT NOT NULL,
+        reason TEXT,
+        at TEXT NOT NULL
+      );
+
+      CREATE TABLE IF NOT EXISTS cm_audit_log (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        tenant_id TEXT,
+        seq INTEGER NOT NULL,
+        actor_id TEXT NOT NULL,
+        actor_role TEXT NOT NULL,
+        action TEXT NOT NULL,
+        entity_type TEXT NOT NULL,
+        entity_id TEXT NOT NULL,
+        before_state TEXT,
+        after_state TEXT,
+        correlation_id TEXT,
+        at TEXT NOT NULL,
+        prev_hash TEXT NOT NULL,
+        hash TEXT NOT NULL
+      );
+
+      CREATE INDEX IF NOT EXISTS idx_cm_ba_cat ON cm_business_activities(primary_category);
+      CREATE INDEX IF NOT EXISTS idx_cm_cco_act ON cm_common_control_objectives(activity_id);
+      CREATE INDEX IF NOT EXISTS idx_cm_map_tenant ON cm_requirement_mappings(tenant_id, source_requirement_id);
+      CREATE INDEX IF NOT EXISTS idx_cm_app_tenant ON cm_applicability_decisions(tenant_id, status);
+      CREATE INDEX IF NOT EXISTS idx_cm_tco_tenant ON cm_tenant_control_overrides(tenant_id, master_control_id);
+      CREATE INDEX IF NOT EXISTS idx_cm_reviews_map ON cm_mapping_reviews(mapping_id, at);
+      CREATE INDEX IF NOT EXISTS idx_cm_audit_tenant_seq ON cm_audit_log(tenant_id, seq);
+
+      -- HIPAA Security, Privacy & Breach Notification Tables (45 CFR Parts 160 & 164)
+      CREATE TABLE IF NOT EXISTS hipaa_safeguard_assessments (
+        tenant_id TEXT NOT NULL,
+        spec_id TEXT NOT NULL,
+        status TEXT NOT NULL,
+        addressable_rationale TEXT NOT NULL DEFAULT '',
+        owner_name TEXT NOT NULL DEFAULT '',
+        evidence_ref TEXT NOT NULL DEFAULT '',
+        last_reviewed_by TEXT,
+        updated_at TEXT NOT NULL,
+        PRIMARY KEY (tenant_id, spec_id)
+      );
+
+      CREATE TABLE IF NOT EXISTS hipaa_ephi_risk_analyses (
+        tenant_id TEXT NOT NULL,
+        id TEXT NOT NULL,
+        asset_system TEXT NOT NULL,
+        ephi_repository TEXT NOT NULL,
+        threat_vulnerability TEXT NOT NULL,
+        existing_controls TEXT NOT NULL DEFAULT '',
+        likelihood INTEGER NOT NULL,
+        impact INTEGER NOT NULL,
+        risk_score INTEGER NOT NULL,
+        risk_level TEXT NOT NULL,
+        mitigation_plan TEXT NOT NULL DEFAULT '',
+        owner TEXT NOT NULL DEFAULT '',
+        target_date TEXT NOT NULL DEFAULT '',
+        status TEXT NOT NULL DEFAULT 'OPEN',
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        PRIMARY KEY (tenant_id, id)
+      );
+
+      CREATE TABLE IF NOT EXISTS hipaa_baa_registers (
+        tenant_id TEXT NOT NULL,
+        id TEXT NOT NULL,
+        vendor_name TEXT NOT NULL,
+        service_scope TEXT NOT NULL,
+        subcontractor_ephi INTEGER NOT NULL DEFAULT 0,
+        agreement_status TEXT NOT NULL,
+        executed_date TEXT,
+        renewal_date TEXT,
+        security_addendum_verified INTEGER NOT NULL DEFAULT 0,
+        encryption_at_rest_verified INTEGER NOT NULL DEFAULT 0,
+        breach_sla_hours INTEGER NOT NULL DEFAULT 72,
+        notes TEXT NOT NULL DEFAULT '',
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        PRIMARY KEY (tenant_id, id)
+      );
+
+      CREATE TABLE IF NOT EXISTS hipaa_breach_incidents (
+        tenant_id TEXT NOT NULL,
+        id TEXT NOT NULL,
+        incident_title TEXT NOT NULL,
+        discovery_date TEXT NOT NULL,
+        affected_individuals_count INTEGER NOT NULL DEFAULT 0,
+        ephi_involved_categories TEXT NOT NULL DEFAULT '',
+        factor1_nature_probability TEXT NOT NULL DEFAULT '',
+        factor2_unauthorized_recipient TEXT NOT NULL DEFAULT '',
+        factor3_actually_viewed TEXT NOT NULL DEFAULT '',
+        factor4_mitigation_extent TEXT NOT NULL DEFAULT '',
+        low_probability_determination TEXT NOT NULL DEFAULT 'PENDING_ASSESSMENT',
+        notification_deadline_60d TEXT NOT NULL,
+        hhs_ocr_tier TEXT NOT NULL,
+        media_notice_required INTEGER NOT NULL DEFAULT 0,
+        status TEXT NOT NULL DEFAULT 'TRIAGE',
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        PRIMARY KEY (tenant_id, id)
+      );
+
+      CREATE INDEX IF NOT EXISTS idx_hipaa_sfg_tenant ON hipaa_safeguard_assessments(tenant_id, status);
+      CREATE INDEX IF NOT EXISTS idx_hipaa_risk_tenant ON hipaa_ephi_risk_analyses(tenant_id, risk_level);
+      CREATE INDEX IF NOT EXISTS idx_hipaa_baa_tenant ON hipaa_baa_registers(tenant_id, agreement_status);
+      CREATE INDEX IF NOT EXISTS idx_hipaa_breach_tenant ON hipaa_breach_incidents(tenant_id, status);
+
+      -- PCI DSS v4.0.1 Compliance Tables (Reqs 1–12, CDE, ASV/Pentest, TRA, SAQ, TPSP, Scripts)
+      CREATE TABLE IF NOT EXISTS pci_requirement_assessments (
+        tenant_id TEXT NOT NULL,
+        req_id TEXT NOT NULL,
+        status TEXT NOT NULL,
+        customized_rationale TEXT NOT NULL DEFAULT '',
+        owner_name TEXT NOT NULL DEFAULT '',
+        evidence_ref TEXT NOT NULL DEFAULT '',
+        last_reviewed_by TEXT,
+        updated_at TEXT NOT NULL,
+        PRIMARY KEY (tenant_id, req_id)
+      );
+
+      CREATE TABLE IF NOT EXISTS pci_cde_scope_assets (
+        tenant_id TEXT NOT NULL,
+        id TEXT NOT NULL,
+        asset_name TEXT NOT NULL,
+        environment_zone TEXT NOT NULL,
+        card_data_treatment TEXT NOT NULL,
+        network_segment_vlan TEXT NOT NULL DEFAULT '',
+        mfa_enforced_req842 INTEGER NOT NULL DEFAULT 0,
+        encryption_at_rest_verified INTEGER NOT NULL DEFAULT 0,
+        segmentation_verified INTEGER NOT NULL DEFAULT 0,
+        owner TEXT NOT NULL DEFAULT '',
+        notes TEXT NOT NULL DEFAULT '',
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        PRIMARY KEY (tenant_id, id)
+      );
+
+      CREATE TABLE IF NOT EXISTS pci_asv_pentest_scans (
+        tenant_id TEXT NOT NULL,
+        id TEXT NOT NULL,
+        scan_type TEXT NOT NULL,
+        vendor_or_qsa TEXT NOT NULL,
+        scan_date TEXT NOT NULL,
+        next_due_date TEXT NOT NULL,
+        open_cvss4_plus_vulns INTEGER NOT NULL DEFAULT 0,
+        scan_result TEXT NOT NULL,
+        attestation_ref TEXT NOT NULL DEFAULT '',
+        notes TEXT NOT NULL DEFAULT '',
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        PRIMARY KEY (tenant_id, id)
+      );
+
+      CREATE TABLE IF NOT EXISTS pci_targeted_risk_analyses (
+        tenant_id TEXT NOT NULL,
+        id TEXT NOT NULL,
+        requirement_ref TEXT NOT NULL,
+        control_activity TEXT NOT NULL,
+        defined_frequency TEXT NOT NULL,
+        likelihood INTEGER NOT NULL,
+        impact INTEGER NOT NULL,
+        risk_score INTEGER NOT NULL,
+        risk_level TEXT NOT NULL,
+        justification TEXT NOT NULL DEFAULT '',
+        approved_by TEXT NOT NULL DEFAULT '',
+        review_date TEXT NOT NULL DEFAULT '',
+        status TEXT NOT NULL DEFAULT 'DRAFT',
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        PRIMARY KEY (tenant_id, id)
+      );
+
+      CREATE TABLE IF NOT EXISTS pci_saq_profiles (
+        tenant_id TEXT PRIMARY KEY,
+        entity_role TEXT NOT NULL,
+        merchant_level TEXT NOT NULL,
+        saq_type TEXT NOT NULL,
+        acquirer_name TEXT NOT NULL DEFAULT '',
+        qsa_firm TEXT NOT NULL DEFAULT '',
+        annual_scope_confirmed_date TEXT,
+        target_aoc_date TEXT,
+        updated_at TEXT NOT NULL
+      );
+
+      CREATE TABLE IF NOT EXISTS pci_tpsp_vendors (
+        tenant_id TEXT NOT NULL,
+        id TEXT NOT NULL,
+        vendor_name TEXT NOT NULL,
+        service_scope TEXT NOT NULL,
+        epayments_handled INTEGER NOT NULL DEFAULT 1,
+        aoc_status TEXT NOT NULL,
+        aoc_verified_date TEXT,
+        aoc_expiry_date TEXT,
+        req1285_matrix_signed INTEGER NOT NULL DEFAULT 0,
+        shared_responsibilities TEXT NOT NULL DEFAULT '',
+        owner TEXT NOT NULL DEFAULT '',
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        PRIMARY KEY (tenant_id, id)
+      );
+
+      CREATE TABLE IF NOT EXISTS pci_payment_scripts (
+        tenant_id TEXT NOT NULL,
+        id TEXT NOT NULL,
+        page_path TEXT NOT NULL,
+        script_url TEXT NOT NULL,
+        provider_name TEXT NOT NULL DEFAULT '',
+        business_justification TEXT NOT NULL,
+        integrity_method TEXT NOT NULL,
+        sri_digest_sha384 TEXT NOT NULL DEFAULT '',
+        tamper_alert_active INTEGER NOT NULL DEFAULT 0,
+        approval_status TEXT NOT NULL,
+        authorized_by TEXT NOT NULL DEFAULT '',
+        last_verified_at TEXT,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        PRIMARY KEY (tenant_id, id)
+      );
+
+      CREATE INDEX IF NOT EXISTS idx_pci_req_tenant ON pci_requirement_assessments(tenant_id, status);
+      CREATE INDEX IF NOT EXISTS idx_pci_cde_tenant ON pci_cde_scope_assets(tenant_id, environment_zone);
+      CREATE INDEX IF NOT EXISTS idx_pci_scan_tenant ON pci_asv_pentest_scans(tenant_id, scan_type, scan_date);
+      CREATE INDEX IF NOT EXISTS idx_pci_tra_tenant ON pci_targeted_risk_analyses(tenant_id, status);
+      CREATE INDEX IF NOT EXISTS idx_pci_tpsp_tenant ON pci_tpsp_vendors(tenant_id, aoc_status);
+      CREATE INDEX IF NOT EXISTS idx_pci_script_tenant ON pci_payment_scripts(tenant_id, approval_status);
     `);
 
+    const appliedAt = new Date().toISOString();
     this.db.prepare('INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES (?, ?)').run(
       '001_canonical_sqlite',
-      new Date().toISOString()
+      appliedAt
+    );
+    this.db.prepare('INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES (?, ?)').run(
+      '002_pci_hipaa_compliance',
+      appliedAt
     );
   }
 

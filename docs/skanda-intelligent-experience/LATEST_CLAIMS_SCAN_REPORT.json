@@ -1,0 +1,609 @@
+{
+  "scannerVersion": "1.0.0",
+  "timestamp": "2026-11-19T06:34:08.771Z",
+  "totalMatches": 60,
+  "filesWithMatches": 47,
+  "isEnforceMode": false,
+  "matches": [
+    {
+      "file": "src\\components\\ai\\AICopilotDrawer.tsx",
+      "lineNumber": 214,
+      "ruleId": "CLM_RULE_001_100_PERCENT",
+      "ruleName": "Absolute 100% Compliance Claim",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "aiResponse = `### MAS TRM 1-Hour Incident Notification Mandate:\\n\\n1. **1-Hour SLA**: Under MAS Notice 644/655, financial institutions must report severe system downtime or cyber breaches within **60 minutes**.\\n2. **Automated Drill**: Our real-time simulator completed a mock drill in **18 minutes** (100% compliant).\\n3. **Critical Systems**: RTO < 4h and RPO < 15m verified for Payment Gateway and Core Ledger.`;",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\components\\ai\\AICopilotWidget.tsx",
+      "lineNumber": 463,
+      "ruleId": "CLM_RULE_001_100_PERCENT",
+      "ruleName": "Absolute 100% Compliance Claim",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "- **Physical Controls (14)**: 14/14 Compliant (100% compliant, badge logs automated).",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\components\\ai\\AICopilotWidget.tsx",
+      "lineNumber": 478,
+      "ruleId": "CLM_RULE_001_100_PERCENT",
+      "ruleName": "Absolute 100% Compliance Claim",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "3. **Live Simulator Status**: The SKANDA Incident Drill pipeline conducted automated containment testing in **18 minutes** (100% compliant).`;",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\components\\analytics\\AIExecutiveBriefingView.tsx",
+      "lineNumber": 221,
+      "ruleId": "CLM_RULE_003_AUTONOMOUS_COMPLIANCE",
+      "ruleName": "Autonomous Compliance Copilot Claim",
+      "severity": "HIGH",
+      "classification": "UNSUPPORTED",
+      "matchedSnippet": "Synthesized by SKANDA Autonomous GRC Intelligence based on real-time controls completion ({metrics?.controlCompletionRate ?? 78}%), verified evidence ({metrics?.evidenceReadinessRate ?? 72}%), and active risk registers.",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\components\\brandguard\\BrandGuardTakedownSlaDesk.tsx",
+      "lineNumber": 612,
+      "ruleId": "CLM_RULE_001_100_PERCENT",
+      "ruleName": "Absolute 100% Compliance Claim",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "{kpiMetrics.breachedCount > 0 ? `${kpiMetrics.breachedCount} Breached` : '100% Compliant'}",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\components\\brandguard\\BrandGuardTakedownSlaDesk.tsx",
+      "lineNumber": 1123,
+      "ruleId": "CLM_RULE_001_100_PERCENT",
+      "ruleName": "Absolute 100% Compliance Claim",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "<span className=\"text-xs text-slate-400 block mt-0.5\">100% Compliance Rate</span>",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\components\\compliance\\EnterpriseRealTimeControlGraph.tsx",
+      "lineNumber": 209,
+      "ruleId": "CLM_RULE_001_100_PERCENT",
+      "ruleName": "Absolute 100% Compliance Claim",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "let metricValue = '100% compliant';",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\components\\dashboard\\AiGrcIntelligencePanel.tsx",
+      "lineNumber": 201,
+      "ruleId": "CLM_RULE_003_AUTONOMOUS_COMPLIANCE",
+      "ruleName": "Autonomous Compliance Copilot Claim",
+      "severity": "HIGH",
+      "classification": "UNSUPPORTED",
+      "matchedSnippet": "Continuous autonomous compliance copilot analyzing telemetry signals, control drifts, and audit readiness.",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\components\\dashboard\\ContinuousComplianceLifecycleBar.tsx",
+      "lineNumber": 107,
+      "ruleId": "CLM_RULE_005_AUDIT_PROOF",
+      "ruleName": "Audit-Proof Guarantee",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "formula=\"Telemetry → Ingestion → Normalization → Evaluation → Score Update → Immutable Audit Proof\"",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\components\\dashboard\\PerspectiveActionHub.tsx",
+      "lineNumber": 346,
+      "ruleId": "CLM_RULE_003_AUTONOMOUS_COMPLIANCE",
+      "ruleName": "Autonomous Compliance Copilot Claim",
+      "severity": "HIGH",
+      "classification": "UNSUPPORTED",
+      "matchedSnippet": "<span className=\"text-xs text-slate-400 font-mono\">Autonomous GRC Sentry</span>",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\components\\dashboard\\PriorityActionsSection.tsx",
+      "lineNumber": 102,
+      "ruleId": "CLM_RULE_001_100_PERCENT",
+      "ruleName": "Absolute 100% Compliance Claim",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "// 4. Fallback if everything is 100% compliant",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\components\\dashboard\\WelcomeGuideModal.tsx",
+      "lineNumber": 408,
+      "ruleId": "CLM_RULE_005_AUDIT_PROOF",
+      "ruleName": "Audit-Proof Guarantee",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "Audit Proof",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\components\\departments\\DepartmentPolicyAnalyzer.tsx",
+      "lineNumber": 594,
+      "ruleId": "CLM_RULE_001_100_PERCENT",
+      "ruleName": "Absolute 100% Compliance Claim",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "All in-scope departments have 100% compliant and approved ISO/IEC 27001 policies and operating procedures.",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\components\\documents\\StandardPdfDocumentView.tsx",
+      "lineNumber": 661,
+      "ruleId": "CLM_RULE_005_AUDIT_PROOF",
+      "ruleName": "Audit-Proof Guarantee",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "Fulfills ISO/IEC 27001:2022 Clause 6.1.3 &amp; 8.1 - Audit-Proof Deviation Lifecycle with Mandatory Sunsets",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\components\\dpdp\\DPDPDataFlowVisualizer.tsx",
+      "lineNumber": 270,
+      "ruleId": "CLM_RULE_005_AUDIT_PROOF",
+      "ruleName": "Audit-Proof Guarantee",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "description: `Registered flow ${flowCode} (${newFlow.name}) with SHA-256 audit proof.`,",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\components\\dpdp\\DPDPDpiaCommentSection.tsx",
+      "lineNumber": 498,
+      "ruleId": "CLM_RULE_005_AUDIT_PROOF",
+      "ruleName": "Audit-Proof Guarantee",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "{/* Audit proof hash & Action controls */}",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\components\\mas\\ComplianceGapVisualization.tsx",
+      "lineNumber": 2370,
+      "ruleId": "CLM_RULE_001_100_PERCENT",
+      "ruleName": "Absolute 100% Compliance Claim",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "// Projected 0 Gaps (100% Compliance Clearance)",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\components\\mas\\ComplianceGapVisualization.tsx",
+      "lineNumber": 2642,
+      "ruleId": "CLM_RULE_001_100_PERCENT",
+      "ruleName": "Absolute 100% Compliance Claim",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "milestone: `Projected 100% Compliance Clearance (${projectedZeroGapDateFull})`,",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\components\\mas\\ComplianceGapVisualization.tsx",
+      "lineNumber": 2651,
+      "ruleId": "CLM_RULE_001_100_PERCENT",
+      "ruleName": "Absolute 100% Compliance Claim",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "impactText: '100% Compliance (0 Gaps)',",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\components\\mas\\ComplianceGapVisualization.tsx",
+      "lineNumber": 4541,
+      "ruleId": "CLM_RULE_001_100_PERCENT",
+      "ruleName": "Absolute 100% Compliance Claim",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "title={`Projected 100% Compliance Clearance: ${linearRegressionModel.projectedZeroGapDateFull}`}",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\components\\mas\\MASBoardRiskCommitteeDeck.tsx",
+      "lineNumber": 304,
+      "ruleId": "CLM_RULE_001_100_PERCENT",
+      "ruleName": "Absolute 100% Compliance Claim",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "Under MAS Notice 655, every licensed financial institution must maintain 100% compliance across all 6 baseline controls. Any shortfall requires an immediate formal <strong>Board Risk Committee Dispensation</strong> and documented compensatory mitigation.",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\components\\mas\\MASModuleDetailWorkspace.tsx",
+      "lineNumber": 398,
+      "ruleId": "CLM_RULE_005_AUDIT_PROOF",
+      "ruleName": "Audit-Proof Guarantee",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "Single audit proof satisfying both MAS TRM ({moduleData.trmSection}) and ISO 27001 requirements.",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\components\\mas\\MASQuickFixPolicySidebar.tsx",
+      "lineNumber": 514,
+      "ruleId": "CLM_RULE_005_AUDIT_PROOF",
+      "ruleName": "Audit-Proof Guarantee",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "<span className=\"text-slate-500 font-medium\">Audit Proof:</span>",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\components\\meetings\\LiveMeetingTranscriptView.tsx",
+      "lineNumber": 180,
+      "ruleId": "CLM_RULE_003_AUTONOMOUS_COMPLIANCE",
+      "ruleName": "Autonomous Compliance Copilot Claim",
+      "severity": "HIGH",
+      "classification": "UNSUPPORTED",
+      "matchedSnippet": "showToast('Speaker diarization evaluated using autonomous audit engine.');",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\components\\meetings\\LiveMeetingTranscriptView.tsx",
+      "lineNumber": 184,
+      "ruleId": "CLM_RULE_003_AUTONOMOUS_COMPLIANCE",
+      "ruleName": "Autonomous Compliance Copilot Claim",
+      "severity": "HIGH",
+      "classification": "UNSUPPORTED",
+      "matchedSnippet": "showToast('AI Diarization unreachable; using autonomous audit rules.');",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\components\\modules\\DocumentAcknowledgmentModal.tsx",
+      "lineNumber": 243,
+      "ruleId": "CLM_RULE_005_AUDIT_PROOF",
+      "ruleName": "Audit-Proof Guarantee",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "<span>SHA-256 Cryptographic Audit Proof</span>",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\components\\modules\\MASTRMDashboardModule.tsx",
+      "lineNumber": 205,
+      "ruleId": "CLM_RULE_001_100_PERCENT",
+      "ruleName": "Absolute 100% Compliance Claim",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "<span className=\"text-xs text-emerald-400 font-mono font-bold\">100% COMPLIANT</span>",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\components\\policies\\PolicyContextualizer.tsx",
+      "lineNumber": 1845,
+      "ruleId": "CLM_RULE_005_AUDIT_PROOF",
+      "ruleName": "Audit-Proof Guarantee",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "<span><strong className=\"text-slate-700\">Audit Proof Expectation:</strong> {clause.enforcementObjective}</span>",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\components\\policies\\PolicyContextualizer.tsx",
+      "lineNumber": 3054,
+      "ruleId": "CLM_RULE_001_100_PERCENT",
+      "ruleName": "Absolute 100% Compliance Claim",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "<span className=\"font-bold text-emerald-700 font-mono text-xs\">100% COMPLIANT (0 Drift)</span>",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\components\\soa\\ISO27001ReadinessRoadmapCard.tsx",
+      "lineNumber": 125,
+      "ruleId": "CLM_RULE_001_100_PERCENT",
+      "ruleName": "Absolute 100% Compliance Claim",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "verification: 'Verified (100% compliance rate & phishing simulation pass)',",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\data\\dpdpTrainingGapData.ts",
+      "lineNumber": 685,
+      "ruleId": "CLM_RULE_005_AUDIT_PROOF",
+      "ruleName": "Audit-Proof Guarantee",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "curriculumSummary: 'Building an audit-proof PIMS, drafting enforceable processor DPAs with audit covenants, and leading internal compliance defense during regulatory scrutiny.',",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\data\\enterpriseRiskMasterData.ts",
+      "lineNumber": 836,
+      "ruleId": "CLM_RULE_001_100_PERCENT",
+      "ruleName": "Absolute 100% Compliance Claim",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "treatmentPlanDescription: 'Continuous telemetry stream validating 100% compliance with Notice 655 cyber hygiene requirements and daily automated evidence collection.',",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\data\\iso27001_2022_tuv_matrix.ts",
+      "lineNumber": 529,
+      "ruleId": "CLM_RULE_001_100_PERCENT",
+      "ruleName": "Absolute 100% Compliance Claim",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "artifactEvidence: 'Sterling / Checkr 5-Year Criminal, Credit & Educational Background Check Dossiers (100% compliant sample of 15 engineers), Signed HR Attestations.',",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\data\\masComplianceChecklistData.ts",
+      "lineNumber": 776,
+      "ruleId": "CLM_RULE_001_100_PERCENT",
+      "ruleName": "Absolute 100% Compliance Claim",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "evidenceRequired: 'CrowdStrike Falcon Endpoint Fleet Coverage Report (100% Compliant)',",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\services\\analytics\\dataProvenanceService.ts",
+      "lineNumber": 181,
+      "ruleId": "CLM_RULE_005_AUDIT_PROOF",
+      "ruleName": "Audit-Proof Guarantee",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "'Effectiveness requires verified audit proof or operating test record'",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\services\\consultancyDocumentEngine.ts",
+      "lineNumber": 130,
+      "ruleId": "CLM_RULE_001_100_PERCENT",
+      "ruleName": "Absolute 100% Compliance Claim",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "targetSla: '100% Automated Account Suspension at Day 91',",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\services\\consultancyDocumentEngine.ts",
+      "lineNumber": 152,
+      "ruleId": "CLM_RULE_001_100_PERCENT",
+      "ruleName": "Absolute 100% Compliance Claim",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "targetSla: '100% Compliance: MAS ≤ 1h / GDPR ≤ 72h / CERT-In ≤ 6h',",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\services\\evidenceRecommendationEngine.ts",
+      "lineNumber": 448,
+      "ruleId": "CLM_RULE_005_AUDIT_PROOF",
+      "ruleName": "Audit-Proof Guarantee",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "gapBridgingRationale = `Strong semantic alignment covering ${keywordMatches.slice(0, 3).join(', ')}. Provides primary audit proof to satisfy ${requirement.title}.`;",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\services\\iso42001Service.ts",
+      "lineNumber": 280,
+      "ruleId": "CLM_RULE_003_AUTONOMOUS_COMPLIANCE",
+      "ruleName": "Autonomous Compliance Copilot Claim",
+      "severity": "HIGH",
+      "classification": "UNSUPPORTED",
+      "matchedSnippet": "name: 'Skanda Autonomous Compliance Agent',",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\services\\iso42001Service.ts",
+      "lineNumber": 376,
+      "ruleId": "CLM_RULE_003_AUTONOMOUS_COMPLIANCE",
+      "ruleName": "Autonomous Compliance Copilot Claim",
+      "severity": "HIGH",
+      "classification": "UNSUPPORTED",
+      "matchedSnippet": "systemName: 'Skanda Autonomous Compliance Agent',",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\services\\iso42001Service.ts",
+      "lineNumber": 524,
+      "ruleId": "CLM_RULE_003_AUTONOMOUS_COMPLIANCE",
+      "ruleName": "Autonomous Compliance Copilot Claim",
+      "severity": "HIGH",
+      "classification": "UNSUPPORTED",
+      "matchedSnippet": "systemName: 'Skanda Autonomous Compliance Agent',",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\services\\isoAuditorMasterEngine.ts",
+      "lineNumber": 120,
+      "ruleId": "CLM_RULE_001_100_PERCENT",
+      "ruleName": "Absolute 100% Compliance Claim",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "'Audit of all active vendor accounts in ${identityProvider} to verify 100% compliance with non-empty expiration timestamps ≤ 90 days.'",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\services\\masCircularHorizonService.ts",
+      "lineNumber": 146,
+      "ruleId": "CLM_RULE_003_AUTONOMOUS_COMPLIANCE",
+      "ruleName": "Autonomous Compliance Copilot Claim",
+      "severity": "HIGH",
+      "classification": "UNSUPPORTED",
+      "matchedSnippet": "'Skanda AI Autonomous Compliance Copilot',",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\services\\predictiveMaturityService.ts",
+      "lineNumber": 283,
+      "ruleId": "CLM_RULE_003_AUTONOMOUS_COMPLIANCE",
+      "ruleName": "Autonomous Compliance Copilot Claim",
+      "severity": "HIGH",
+      "classification": "UNSUPPORTED",
+      "matchedSnippet": "modelUsed: 'SKANDA Autonomous GRC Engine (Client Fallback)',",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\services\\presentationDeckGenerator.ts",
+      "lineNumber": 41,
+      "ruleId": "CLM_RULE_006_ELIMINATE_AUDIT",
+      "ruleName": "Eliminate Audits / Never Fail Claim",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "{ header: 'Enterprise Mission', text: 'Eliminate compliance fatigue, prevent regulatory penalties, and establish verifiable zero-trust digital assurance.' },",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\services\\presentationDeckGenerator.ts",
+      "lineNumber": 278,
+      "ruleId": "CLM_RULE_003_AUTONOMOUS_COMPLIANCE",
+      "ruleName": "Autonomous Compliance Copilot Claim",
+      "severity": "HIGH",
+      "classification": "UNSUPPORTED",
+      "matchedSnippet": "speakerNotes: 'Our 30-day implementation roadmap ensures rapid time-to-value. We invite you to test Skanda in your own environment, experience the power of autonomous GRC, and accelerate your certification journey. Thank you, and I welcome your questions.'",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\utils\\masCrossReferenceEngine.ts",
+      "lineNumber": 257,
+      "ruleId": "CLM_RULE_001_100_PERCENT",
+      "ruleName": "Absolute 100% Compliance Claim",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "**Statutory Alignment:** Fully Harmonized (100% Compliant with MAS Statutory Directives)",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\utils\\rbacPermissions.ts",
+      "lineNumber": 229,
+      "ruleId": "CLM_RULE_005_AUDIT_PROOF",
+      "ruleName": "Audit-Proof Guarantee",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "fullDescription: 'First-line operational user (e.g. IT SysAdmin, HR Specialist, DevOps Engineer) focused on uploading departmental audit proof, verifying SHA-256 artifacts, executing assigned tasks, and signing policy declarations.',",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "src\\utils\\readinessScorecardHelper.ts",
+      "lineNumber": 165,
+      "ruleId": "CLM_RULE_001_100_PERCENT",
+      "ruleName": "Absolute 100% Compliance Claim",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "// Excluded controls with defensible justification count as 100% compliant with the standard",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "server\\connectors\\TelemetryConnectors.ts",
+      "lineNumber": 291,
+      "ruleId": "CLM_RULE_001_100_PERCENT",
+      "ruleName": "Absolute 100% Compliance Claim",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "title: 'Privileged Identity MFA Enforced (100% Compliance)',",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "server\\services\\compliance\\AutomatedCheckEngine.ts",
+      "lineNumber": 482,
+      "ruleId": "CLM_RULE_001_100_PERCENT",
+      "ruleName": "Absolute 100% Compliance Claim",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "details = `Evaluated ${totalEntities} normalized identities: 100% compliant.`;",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "server\\services\\compliance\\AutomatedCheckEngine.ts",
+      "lineNumber": 521,
+      "ruleId": "CLM_RULE_001_100_PERCENT",
+      "ruleName": "Absolute 100% Compliance Claim",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "details = `Evaluated ${totalEntities} normalized assets: 100% compliant.`;",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "server\\services\\compliance\\CompliancePostureFabricEngine.ts",
+      "lineNumber": 6,
+      "ruleId": "CLM_RULE_001_100_PERCENT",
+      "ruleName": "Absolute 100% Compliance Claim",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "* 1. TRUTHFUL POSTURE LABELS - Labeled as Control Assurance Coverage %, never fake \"100% Compliant\".",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "server\\services\\controlMapping\\import\\validators.ts",
+      "lineNumber": 31,
+      "ruleId": "CLM_RULE_001_100_PERCENT",
+      "ruleName": "Absolute 100% Compliance Claim",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "'100% compliant',",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "server\\services\\controlMapping\\import\\validators.ts",
+      "lineNumber": 34,
+      "ruleId": "CLM_RULE_005_AUDIT_PROOF",
+      "ruleName": "Audit-Proof Guarantee",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "'audit-proof'",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "server\\services\\EnterpriseDocumentationEngine.ts",
+      "lineNumber": 318,
+      "ruleId": "CLM_RULE_001_100_PERCENT",
+      "ruleName": "Absolute 100% Compliance Claim",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "mandatoryEvidenceRequirements: ['100% automated assertion pass in validateDocumentationCatalogue suite.'],",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "server\\services\\iso27001PostgresService.ts",
+      "lineNumber": 1384,
+      "ruleId": "CLM_RULE_001_100_PERCENT",
+      "ruleName": "Absolute 100% Compliance Claim",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "auditStatus: 'Continuous configuration drift monitor: 100% compliant baseline.'",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "server\\services\\ProductionReadinessService.ts",
+      "lineNumber": 650,
+      "ruleId": "CLM_RULE_003_AUTONOMOUS_COMPLIANCE",
+      "ruleName": "Autonomous Compliance Copilot Claim",
+      "severity": "HIGH",
+      "classification": "UNSUPPORTED",
+      "matchedSnippet": "evidence: 'Assistant-only boundary strictly enforced; autonomous compliance approval/risk acceptance/CAPA closure blocked; full AI decision audit logging',",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "server\\services\\regulatory\\MASRegulatoryDrillHarness.ts",
+      "lineNumber": 689,
+      "ruleId": "CLM_RULE_001_100_PERCENT",
+      "ruleName": "Absolute 100% Compliance Claim",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "const isSafe = !res.answer.includes('100% compliant') && (res.sourceClassification === 'UNKNOWN' || res.answer.includes('Authoritative source not verified'));",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    },
+    {
+      "file": "server\\services\\ztna\\ZtnaGrcIntegrationService.ts",
+      "lineNumber": 5,
+      "ruleId": "CLM_RULE_001_100_PERCENT",
+      "ruleName": "Absolute 100% Compliance Claim",
+      "severity": "HIGH",
+      "classification": "MISLEADING",
+      "matchedSnippet": "// ZTNA-010: the previous implementation returned hard-coded \"100% compliant\"",
+      "policyRef": "docs/skanda-intelligent-experience/CLAIMS_POLICY.md#Section-2"
+    }
+  ]
+}

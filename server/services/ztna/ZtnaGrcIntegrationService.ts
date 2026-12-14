@@ -11,6 +11,7 @@
 // ============================================================================
 
 import crypto from 'crypto';
+import { lifecycleStatus } from './ZtnaPolicyEngine.js';
 import { ztnaRepository } from '../../repositories/ZtnaRepository.js';
 
 export interface ZtnaEvidenceObservation {
@@ -54,7 +55,7 @@ export class ZtnaGrcIntegrationService {
     const actions = ztnaRepository.getEnforcementActions(tenantId, { limit: 5000 });
     return {
       kpis,
-      publishedPolicies: policies.filter(p => p.status === 'PUBLISHED').length,
+      publishedPolicies: policies.filter(p => !!p.enforcedVersion && lifecycleStatus(p) !== 'RETIRED').length,
       identities: identities.length,
       identitiesWithMfa: identities.filter(i => i.mfaEnrolled).length,
       decisionsRecorded: decisions.length,

@@ -25,21 +25,21 @@ import { policyDuplicationEngine } from './services/PolicyDuplicationEngine.js';
 import { policyDocxGenerator, GeneratePolicyDocxRequest } from './services/PolicyDocxGenerator.js';
 import { policyRegulatoryImpactService } from './services/PolicyRegulatoryImpactService.js';
 import { enterpriseDocumentationEngine } from './services/EnterpriseDocumentationEngine.js';
+import { authenticateTenant } from './middleware/authMiddleware.js';
 
 export const policyGovernanceRouter = express.Router();
 
+policyGovernanceRouter.use(authenticateTenant);
+
+// Tenant and actor come only from the verified token. Development-only header
+// fallbacks and the 'SKANDA-DEMO-ENTERPRISE' tenant are removed; a spoofing
+// attempt is refused by authenticateTenant with 403 rather than logged.
 function getTenantId(req: Request): string {
-  if (req.tenantContext?.tenantId) {
-    const clientHeader = req.headers['x-tenant-id'] as string;
-    if (clientHeader && clientHeader !== req.tenantContext.tenantId) {
-      console.warn(`[SECURITY WARNING] Tenant spoofing attempt detected: Client header '${clientHeader}' does not match server-authenticated tenant '${req.tenantContext.tenantId}'`);
-    }
-    return req.tenantContext.tenantId;
-  }
-  if (process.env.NODE_ENV === 'production') {
+  const tenantId = req.tenantContext?.tenantId;
+  if (!tenantId) {
     throw new Error('UNAUTHORIZED_TENANT: Request lacks verified server-side tenant authentication context.');
   }
-  return (req.headers['x-tenant-id'] as string) || 'SKANDA-DEMO-ENTERPRISE';
+  return tenantId;
 }
 
 function getActor(req: Request): { email: string; role: string } {
@@ -49,13 +49,7 @@ function getActor(req: Request): { email: string; role: string } {
       role: req.tenantContext.role
     };
   }
-  if (process.env.NODE_ENV === 'production') {
-    throw new Error('UNAUTHORIZED_ACTOR: Request lacks verified server-side user authentication context.');
-  }
-  return {
-    email: (req.headers['x-user-email'] as string) || 'ciso@skanda.enterprise.com',
-    role: (req.headers['x-user-role'] as string) || 'CISO'
-  };
+  throw new Error('UNAUTHORIZED_ACTOR: Request lacks verified server-side user authentication context.');
 }
 
 // ----------------------------------------------------------------------------

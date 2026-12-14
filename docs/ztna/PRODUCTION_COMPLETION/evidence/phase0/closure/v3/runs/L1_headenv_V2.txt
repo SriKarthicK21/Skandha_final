@@ -1,0 +1,15 @@
+Checking patch server.ts...
+Hunk #1 succeeded at 122 (offset -11 lines).
+Checking patch server/ztnaRoutes.ts...
+error: while searching for:
+  const result = await ztnaSecurityEventPipeline.ingestSecurityEvent({
+    tenantId: getTenantId(req),
+    keyId: req.headers['x-ztna-key-id'] as string | undefined,
+    body: JSON.stringify(req.body ?? {}),
+    rawBody: (req as any).rawBody || JSON.stringify(req.body ?? {}),
+    payload: req.body ?? {},
+    signature: req.headers['x-ztna-signature'] as string | undefined,
+    timestamp: req.headers['x-ztna-timestamp'] as string | undefined,
+
+error: patch failed: server/ztnaRoutes.ts:290
+error: server/ztnaRoutes.ts: patch does not apply

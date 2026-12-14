@@ -1,0 +1,47 @@
+diff --git a/package.json b/package.json
+index efbb5bf..bb68da9 100644
+--- a/package.json
++++ b/package.json
+@@ -6,7 +6,7 @@
+   "engines": {
+     "node": ">=22 <24"
+   },
+-  "description": "SKANDA Enterprise GRC Platform \u2014 Desktop Edition",
++  "description": "SKANDA Enterprise GRC Platform — Desktop Edition",
+   "author": "SKANDA Enterprise GRC - Karthikeyan",
+   "type": "module",
+   "main": "dist/electron/main.cjs",
+@@ -17,8 +17,8 @@
+     "preview": "vite preview",
+     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true}); require('fs').rmSync('release',{recursive:true,force:true});\"",
+     "lint": "node --max-old-space-size=4096 ./node_modules/typescript/bin/tsc --noEmit",
+-    "test": "tsx tests/brandguard-regression.test.ts && tsx tests/map-visualization.test.ts && tsx tests/cross-framework-compliance-engine.test.ts && tsx tests/rbac-authorization.test.ts && tsx tests/multilingual-localization-engine.test.ts && tsx tests/implementation-orchestration-engine.test.ts && tsx tests/ri[REDACTED_API_KEY].test.ts && tsx tests/iso42001-compliance-revalidation.test.ts && tsx tests/governance-foundation.test.ts && npm run test:ztna && npm run test:ui && npm run test:ai-guardian",
+-    "test:ztna": "tsx tests/ztna-policy-engine.test.ts && tsx tests/ztna-cae-pipeline.test.ts && tsx tests/ztna-security-verification.test.ts && tsx tests/ztna-storage-policy.test.ts && tsx tests/platform-audit-ledger.test.ts",
++    "test": "tsx tests/brandguard-regression.test.ts && tsx tests/map-visualization.test.ts && tsx tests/cross-framework-compliance-engine.test.ts && tsx tests/rbac-authorization.test.ts && tsx tests/multilingual-localization-engine.test.ts && tsx tests/implementation-orchestration-engine.test.ts && tsx tests/ri[REDACTED_API_KEY].test.ts && tsx tests/iso42001-compliance-revalidation.test.ts && tsx tests/governance-foundation.test.ts && npm run test:ztna && npm run test:tenant && npm run test:control-mapping && npm run test:ui && npm run test:ai-guardian",
++    "test:ztna": "tsx tests/ztna-policy-engine.test.ts && tsx tests/ztna-policy-lifecycle.test.ts && tsx tests/ztna-cae-pipeline.test.ts && tsx tests/ztna-security-verification.test.ts && tsx tests/ztna-storage-policy.test.ts && tsx tests/platform-audit-ledger.test.ts",
+     "test:ai-guardian": "tsx tests/ai-guardian/iso42001-title-consistency.test.ts && tsx tests/ai-guardian/no-fabricated-enforcement.test.ts && tsx tests/ai-guardian/no-ai-content-in-logs.test.ts && tsx tests/ai-guardian/isolation-ai-paths.test.ts && tsx tests/ai-guardian/tenant-db-guard.test.ts && tsx tests/ai-guardian/tenant-stream-isolation.test.ts && tsx tests/ai-guardian/ai-context-and-docx-tenant.test.ts && tsx tests/ai-guardian/persistence-tenant-isolation.test.ts",
+     "electron:icons": "node electron/make-icons.cjs",
+     "electron:build-main": "node electron/build-electron.mjs",
+@@ -27,9 +27,12 @@
+     "electron:dist": "npm run electron:build && npm run electron:icons && npx --yes electron-builder --win --x64 --config electron-builder.json",
+     "electron:dist:portable": "npm run electron:build && npm run electron:icons && npx --yes electron-builder --win portable --x64 --config electron-builder.json",
+     "electron:dist:nsis": "npm run electron:build && npm run electron:icons && npx --yes electron-builder --win nsis --x64 --config electron-builder.json",
+-    "test:ui": "vitest run"
++    "test:ui": "vitest run",
++    "test:tenant": "tsx tests/tenant-isolation/api-auth-policy.test.ts && tsx tests/tenant-isolation/tenant-records.test.ts",
++    "test:control-mapping": "tsx tests/control-mapping/readiness-engine.test.ts && tsx tests/control-mapping/seeded-attestations.test.ts && tsx tests/control-mapping/migration-013.pg.test.ts"
+   },
+   "dependencies": {
++    "22": "^0.0.0",
+     "@fontsource/ibm-plex-mono": "^5.3.0",
+     "@fontsource/inter": "^5.3.0",
+     "@fontsource/josefin-sans": "^5.3.0",
+@@ -88,5 +91,8 @@
+   },
+   "optionalDependencies": {
+     "better-sqlite3": "^11.10.0"
++  },
++  "allowScripts": {
++    "better-sqlite3@11.10.0": true
+   }
+ }

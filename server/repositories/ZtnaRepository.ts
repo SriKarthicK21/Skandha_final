@@ -18,6 +18,7 @@
 import crypto from 'crypto';
 import { sqliteManager, isSqliteBackendAvailable, getSqliteDriverInfo } from '../db/sqliteManager.js';
 import { ZtnaError } from '../services/ztna/ZtnaErrors.js';
+import { guardedEnsureSchema, objectsInDdl } from '../services/ztna/ZtnaSchemaGuard.js';
 import { enterpriseAuditService } from '../services/EnterpriseAuditService.js';
 import {
   ZtnaApplication,
@@ -35,6 +36,7 @@ import {
   ZtnaEnforcementAction,
   ZtnaDriftFinding,
   ZtnaProviderType,
+  ZtnaPolicyTransition,
 } from '../../src/types/ztnaTypes.js';
 
 const ADDITIVE_COLUMNS: Record<string, Array<[string, string]>> = {
@@ -60,6 +62,18 @@ const NEW_TABLES_DDL = `
     published_at TEXT NOT NULL,
     UNIQUE (tenant_id, policy_id, version_number)
   );
+  CREATE TABLE IF NOT EXISTS ztna_policy_transitions (
+    id TEXT PRIMARY KEY,
+    tenant_id TEXT NOT NULL,
+    policy_id TEXT NOT NULL,
+    version INTEGER NOT NULL,
+    from_status TEXT NOT NULL,
+    to_status TEXT NOT NULL,
+    actor TEXT NOT NULL,
+    at TEXT NOT NULL,
+    record_json TEXT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS idx_ztna_pol_trans ON ztna_policy_transitions(tenant_id, policy_id);
   CREATE TABLE IF NOT EXISTS ztna_feature_flags (
     tenant_id TEXT PRIMARY KEY,
     flags_json TEXT NOT NULL,
@@ -139,15 +153,26 @@ export class ZtnaRepository {
     if (this.schemaReady) return;
     if (!isSqliteBackendAvailable()) return; // nothing to migrate on the non-persistent fallback
     const db: any = sqliteManager.getDb();
-    db.exec(NEW_TABLES_DDL);
-    for (const [table, cols] of Object.entries(ADDITIVE_COLUMNS)) {
-      const existing = new Set((db.prepare(`PRAGMA table_info(${table})`).all() as any[]).map(c => c.name));
-      for (const [col, type] of cols) {
-        if (!existing.has(col)) {
-          db.exec(`ALTER TABLE ${table} ADD COLUMN ${col} ${type}`);
+    // L9 database safety guard: create only when explicitly enabled for an allowlisted, non-production
+    // database; otherwise verify read-only and fail safely (503) if anything is missing.
+    guardedEnsureSchema({
+      label: 'ZTNA base schema',
+      db,
+      dbPath: String((sqliteManager as any).dbPath || ''),
+      objects: objectsInDdl(NEW_TABLES_DDL),
+      columns: Object.fromEntries(Object.entries(ADDITIVE_COLUMNS).map(([t, cols]) => [t, cols.map(([c]) => c)])),
+      create: () => {
+        db.exec(NEW_TABLES_DDL);
+        for (const [table, cols] of Object.entries(ADDITIVE_COLUMNS)) {
+          const existing = new Set((db.prepare(`PRAGMA table_info(${table})`).all() as any[]).map(c => c.name));
+          for (const [col, type] of cols) {
+            if (!existing.has(col)) {
+              db.exec(`ALTER TABLE ${table} ADD COLUMN ${col} ${type}`);
+            }
+          }
         }
-      }
-    }
+      },
+    });
     this.schemaReady = true;
   }
 
@@ -460,28 +485,55 @@ export class ZtnaRepository {
     return record;
   }
 
-  /** Marks a policy PUBLISHED and stores an immutable version snapshot (same transaction scope). */
-  public markPolicyPublished(tenantId: string, policy: ZtnaPolicy, publisher: { userId: string; email: string }): ZtnaPolicy {
+  /** Persists the full policy record (lifecycle stage, rules, versions, test cases). */
+  public savePolicy(tenantId: string, policy: ZtnaPolicy): ZtnaPolicy {
     const now = new Date().toISOString();
-    const record: ZtnaPolicy = {
-      ...policy,
-      status: 'PUBLISHED',
-      publishedByUserId: publisher.userId,
-      publishedByEmail: publisher.email,
-      publishedAt: now,
-      updatedAt: now,
-      hashSignature: ZtnaRepository.hashPolicyContent(policy),
-    };
+    const record: ZtnaPolicy = { ...policy, tenantId, updatedAt: now, hashSignature: ZtnaRepository.hashPolicyContent(policy) };
+    this.exec(
+      `UPDATE ztna_policies SET name = ?, description = ?, is_active = ?, target_application_ids = ?, rule_logic = ?,
+         version = ?, status = ?, updated_at = ?, record_json = ? WHERE tenant_id = ? AND id = ?`,
+      [
+        record.name, record.description, record.enforcedVersion ? 1 : 0, JSON.stringify(record.applicationIds),
+        record.ruleCombiningAlgorithm, record.currentVersion, record.status, now, JSON.stringify(record), tenantId, record.id,
+      ]
+    );
+    return record;
+  }
+
+  /** Stores an immutable snapshot of a policy version (once per version; later calls are no-ops). */
+  public ensurePolicyVersionSnapshot(tenantId: string, policy: ZtnaPolicy, actorUserId: string): void {
+    if (this.getPolicyVersionSnapshot(tenantId, policy.id, policy.currentVersion)) return;
+    const snapshot: ZtnaPolicy = { ...policy, tenantId, hashSignature: ZtnaRepository.hashPolicyContent(policy) };
     this.exec(
       `INSERT INTO ztna_policy_versions (id, tenant_id, policy_id, version_number, record_json, hash_signature, published_by, published_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-      [`polv-${crypto.randomUUID()}`, tenantId, record.id, record.currentVersion, JSON.stringify(record), record.hashSignature, publisher.userId, now]
+      [`polv-${crypto.randomUUID()}`, tenantId, policy.id, policy.currentVersion, JSON.stringify(snapshot), snapshot.hashSignature, actorUserId, new Date().toISOString()]
     );
+  }
+
+  public getPolicyVersionSnapshot(tenantId: string, policyId: string, version: number): ZtnaPolicy | null {
+    const row = this.queryRow<any>(
+      `SELECT record_json FROM ztna_policy_versions WHERE tenant_id = ? AND policy_id = ? AND version_number = ?`,
+      [tenantId, policyId, version]
+    );
+    return row ? parseJson<ZtnaPolicy | null>(row.record_json, null) : null;
+  }
+
+  public insertPolicyTransition(tenantId: string, t: ZtnaPolicyTransition): ZtnaPolicyTransition {
+    const record = { ...t, tenantId };
     this.exec(
-      `UPDATE ztna_policies SET is_active = 1, status = 'PUBLISHED', updated_at = ?, record_json = ? WHERE tenant_id = ? AND id = ?`,
-      [now, JSON.stringify(record), tenantId, record.id]
+      `INSERT INTO ztna_policy_transitions (id, tenant_id, policy_id, version, from_status, to_status, actor, at, record_json)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [record.id, tenantId, record.policyId, record.version, record.fromStatus, record.toStatus, record.actorUserId, record.at, JSON.stringify(record)]
     );
     return record;
+  }
+
+  public getPolicyTransitions(tenantId: string, policyId: string): ZtnaPolicyTransition[] {
+    return this.queryRows<any>(
+      `SELECT record_json FROM ztna_policy_transitions WHERE tenant_id = ? AND policy_id = ? ORDER BY at DESC, rowid DESC`,
+      [tenantId, policyId]
+    ).map(r => parseJson<ZtnaPolicyTransition>(r.record_json, null as any)).filter(Boolean);
   }
 
   public getPolicyVersions(tenantId: string, policyId: string): ZtnaPolicyVersion[] {
@@ -702,6 +754,15 @@ export class ZtnaRepository {
         expiresAt: r.evaluated_at,
       };
     });
+  }
+
+  /** Recorded (non-simulated) decisions since a time, oldest first (for what-if replay). */
+  public getDecisionsSince(tenantId: string, sinceIso: string, limit: number): ZtnaAccessDecision[] {
+    const safe = Math.min(Math.max(Math.floor(limit) || 1, 1), 5000);
+    return this.queryRows<any>(
+      `SELECT record_json FROM ztna_decisions WHERE tenant_id = ? AND evaluated_at >= ? AND record_json IS NOT NULL ORDER BY evaluated_at DESC LIMIT ?`,
+      [tenantId, sinceIso, safe]
+    ).map(r => parseJson<ZtnaAccessDecision | null>(r.record_json, null)).filter((d): d is ZtnaAccessDecision => !!d && !d.isSimulation);
   }
 
   // --------------------------------------------------------------------------
@@ -1058,7 +1119,12 @@ export class ZtnaRepository {
 
   private mapPolicyRow(r: any): ZtnaPolicy {
     const rec = parseJson<ZtnaPolicy | null>(r.record_json, null);
-    if (rec) return { ...rec, id: r.id, tenantId: r.tenant_id, status: (r.status as ZtnaPolicy['status']) || rec.status };
+    if (rec) {
+      const status = ((r.status as ZtnaPolicy['status']) || rec.status);
+      // Pre-lifecycle rows: PUBLISHED behaves as ENFORCE of the current version.
+      if (status === 'PUBLISHED') return { ...rec, id: r.id, tenantId: r.tenant_id, status: 'ENFORCE', enforcedVersion: rec.enforcedVersion ?? rec.currentVersion };
+      return { ...rec, id: r.id, tenantId: r.tenant_id, status };
+    }
     // Legacy rows never persisted their rules; they are surfaced but never evaluated.
     return {
       id: r.id,

@@ -1,0 +1,7 @@
+DRIVER {"driver":"node:sqlite","supportLevel":"EXPERIMENTAL"}
+INVARIANTS {"built":400,"distinctDecisionsBuilt":400,"ledgerEntries":430,"duplicatedKeys":26,"orphanLedgerEntries":30,"rowsWithoutLedger":0}
+  FAIL  Explanations: 4 processes sweep 400 pending decisions concurrently (rep 1) ⇒ one row and one ledger entry per decision
+INVARIANTS {"built":400,"distinctDecisionsBuilt":400,"ledgerEntries":436,"duplicatedKeys":32,"orphanLedgerEntries":36,"rowsWithoutLedger":0}
+  FAIL  Explanations: 4 processes sweep 400 pending decisions concurrently (rep 2) ⇒ one row and one ledger entry per decision
+  FAIL  Replays: 4 processes × 3 shared idempotency keys ⇒ 3 rows, 3 ledger entries, no errors
+RESULT_JSON {"suite":"ztna-decision-ledger-concurrency","total":5,"passed":2,"failed":3}

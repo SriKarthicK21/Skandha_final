@@ -1,0 +1,73 @@
+{
+ "label": "LAB — disposable SQLite, synthetic corpus (20 policies × 5 rules, 3 request shapes), evaluateAccess incl. decision write",
+ "explainHook": "not registered",
+ "durableLedger": false,
+ "decisionIntelligenceSchema": true,
+ "runs": [
+  {
+   "run": 1,
+   "n": 2000,
+   "p50": 2.549,
+   "p95": 17.919,
+   "p99": 21.96,
+   "cpuMsPerEval": 2.8152,
+   "wallMs": 8066
+  },
+  {
+   "run": 2,
+   "n": 2000,
+   "p50": 2.472,
+   "p95": 17.741,
+   "p99": 21.209,
+   "cpuMsPerEval": 2.791,
+   "wallMs": 7678
+  },
+  {
+   "run": 3,
+   "n": 2000,
+   "p50": 2.447,
+   "p95": 17.986,
+   "p99": 21.808,
+   "cpuMsPerEval": 2.7366,
+   "wallMs": 7980
+  },
+  {
+   "run": 4,
+   "n": 2000,
+   "p50": 2.447,
+   "p95": 17.744,
+   "p99": 21.222,
+   "cpuMsPerEval": 2.71,
+   "wallMs": 7821
+  },
+  {
+   "run": 5,
+   "n": 2000,
+   "p50": 2.515,
+   "p95": 18.49,
+   "p99": 22.573,
+   "cpuMsPerEval": 2.7879,
+   "wallMs": 8120
+  }
+ ],
+ "median": {
+  "p50": 2.472,
+  "p95": 17.919,
+  "p99": 21.808,
+  "cpuMsPerEval": 2.7879
+ },
+ "spread": {
+  "p50": [
+   2.447,
+   2.549
+  ],
+  "p95": [
+   17.741,
+   18.49
+  ],
+  "p99": [
+   21.209,
+   22.573
+  ]
+ }
+}

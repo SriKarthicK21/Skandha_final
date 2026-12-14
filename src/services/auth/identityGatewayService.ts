@@ -144,16 +144,131 @@ export class IdentityGatewayService {
    */
   private serverAuthSupport: 'unknown' | 'available' | 'sandbox' = 'unknown';
 
+  /**
+   * Generates or retrieves a persistent client device identifier for trusted sessions.
+   */
+  public getOrCreateDeviceId(): string {
+    if (typeof window === 'undefined' || !window.localStorage) {
+      return 'device-offline-' + Math.random().toString(36).substring(2, 10);
+    }
+    try {
+      let deviceId = localStorage.getItem('skanda_device_id');
+      if (!deviceId) {
+        deviceId = (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function')
+          ? crypto.randomUUID()
+          : 'device-' + Date.now().toString(36) + '-' + Math.random().toString(36).substring(2, 9);
+        localStorage.setItem('skanda_device_id', deviceId);
+      }
+      return deviceId;
+    } catch {
+      return 'device-fallback';
+    }
+  }
+
+  /**
+   * Queries the backend for security configuration and dev-unlock authorization.
+   */
+  public async getSecurityConfig(): Promise<{
+    devUnlockAllowed: boolean;
+    environment: string;
+    cryptographicStandards?: Record<string, string>;
+    trustedSessionPolicy?: {
+      standardMaxDays: number;
+      privilegedMaxHours: number;
+      privilegedEnforceMfa: boolean;
+    };
+  }> {
+    if (typeof fetch !== 'function') {
+      return {
+        devUnlockAllowed: false,
+        environment: 'development'
+      };
+    }
+    try {
+      const res = await fetch('/api/v1/auth/security-config');
+      if (res.ok) {
+        return await res.json();
+      }
+    } catch {
+      // offline / demo fallback
+    }
+    return {
+      devUnlockAllowed: false,
+      environment: 'development'
+    };
+  }
+
+  /**
+   * Requests backend account unlock (only permitted in authorized dev environments).
+   */
+  public async unlockAccount(email: string): Promise<{ success: boolean; message: string }> {
+    const normalizedEmail = (email || '').trim().toLowerCase();
+    this.clearLockout(normalizedEmail);
+
+    if (typeof fetch !== 'function') {
+      return { success: true, message: 'Local lockout cleared in sandbox mode.' };
+    }
+
+    try {
+      const res = await fetch('/api/v1/auth/dev-unlock', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: normalizedEmail })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.success) {
+        return { success: true, message: data.message || 'Account unlocked successfully.' };
+      }
+      return { success: false, message: data.error || data.message || 'Failed to unlock account on server.' };
+    } catch (err: any) {
+      return { success: false, message: err?.message || 'Network error while contacting unlock service.' };
+    }
+  }
+
+  /**
+   * Revokes active sessions for a specific registered device.
+   */
+  public async revokeDevice(deviceId: string, authToken?: string): Promise<{ success: boolean; revokedCount: number }> {
+    if (typeof fetch !== 'function') {
+      return { success: true, revokedCount: 0 };
+    }
+    try {
+      const token =
+        authToken ||
+        (typeof localStorage !== 'undefined'
+          ? localStorage.getItem('grc_portal_state_v1_session_token') || localStorage.getItem('skanda_auth_token')
+          : null);
+      const res = await fetch('/api/v1/auth/revoke-device', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {})
+        },
+        body: JSON.stringify({ deviceId })
+      });
+      if (res.ok) {
+        const data = await res.json();
+        return { success: true, revokedCount: data.revokedCount || 0 };
+      }
+    } catch {
+      // fallback
+    }
+    return { success: false, revokedCount: 0 };
+  }
+
   private async verifyWithServer(
     email: string,
-    password?: string
+    password?: string,
+    options?: { rememberDevice?: boolean; deviceId?: string }
   ): Promise<
     | {
         state: 'authenticated';
         token: string;
         user: { id: string; email: string; tenantId: string; orgId: string; role: string };
+        session?: any;
       }
     | { state: 'rejected'; code: string; message: string }
+    | { state: 'network_error'; message: string }
     | { state: 'unavailable' }
   > {
     if (typeof fetch !== 'function' || !password) return { state: 'unavailable' };
@@ -163,21 +278,29 @@ export class IdentityGatewayService {
       response = await fetch('/api/v1/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password })
+        body: JSON.stringify({
+          email,
+          password,
+          rememberDevice: Boolean(options?.rememberDevice),
+          deviceId: options?.deviceId
+        })
       });
     } catch {
       // Relative URLs are invalid outside a browser; Node test scripts land here.
       return { state: 'unavailable' };
     }
 
-    if (response.status === 404 || response.status >= 500) {
+    if (response.status === 404) {
       return { state: 'unavailable' };
+    }
+    if (response.status >= 500) {
+      return { state: 'network_error', message: 'Identity Gateway Service temporarily unreachable.' };
     }
 
     const data = (await response.json().catch(() => ({}))) as any;
     if (response.ok && data?.success && data.token) {
       this.serverAuthSupport = 'available';
-      return { state: 'authenticated', token: data.token, user: data.user };
+      return { state: 'authenticated', token: data.token, user: data.user, session: data.session };
     }
 
     // A rejection only overrides the built-in sandbox personas when the server
@@ -275,7 +398,18 @@ export class IdentityGatewayService {
     }
 
     // 3. Server-authoritative credential verification (real API login)
-    const serverAuth = await this.verifyWithServer(normalizedEmail, payload.password);
+    const effectiveDeviceId = payload.deviceId || this.getOrCreateDeviceId();
+    const serverAuth = await this.verifyWithServer(normalizedEmail, payload.password, {
+      rememberDevice: payload.rememberDevice,
+      deviceId: effectiveDeviceId
+    });
+    if (serverAuth.state === 'network_error') {
+      return {
+        success: false,
+        errorCode: 'INVALID_REQUEST',
+        errorMessage: serverAuth.message || 'Identity Gateway Service unreachable. Please retry.'
+      };
+    }
     if (serverAuth.state === 'rejected') {
       this.recordFailedAttempt(normalizedEmail);
       if (serverAuth.code === 'ACCOUNT_LOCKED') {
@@ -437,9 +571,11 @@ export class IdentityGatewayService {
     this.clearLockout(normalizedEmail);
     const sessionContext = this.buildSessionContext(resolvedUser, payload.authMethod, correlationId, riskResult);
     if (serverSession) {
-      // Deliver the real server-signed, revocable JWT to the session store so
-      // every subsequent API call carries a token the server can validate.
+      // Deliver the real server-signed, revocable JWT and server-issued permissions to the session store
       sessionContext.sessionToken = serverSession.token;
+      if (Array.isArray(serverSession.session?.permissions) && serverSession.session.permissions.length > 0) {
+        sessionContext.permissions = serverSession.session.permissions;
+      }
     }
 
     this.logTelemetry({

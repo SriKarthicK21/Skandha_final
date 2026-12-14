@@ -8,7 +8,7 @@
 // Supports multiple AI providers via API keys configured in environment variables.
 // ============================================================================
 
-import { Document, Packer, Paragraph, Table, TableRow, TableCell, TextRun, HeadingLevel, AlignmentType, Section, Footer, PageBreak, Character, DocumentOptions } from 'docx';
+import { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, Header, Footer } from 'docx';
 import crypto from 'crypto';
 
 import { buildTenantScopedAiCacheKey, getCachedAiResponse, setCachedAiResponse } from '../lib/aiResponseCache.js';
@@ -151,8 +151,8 @@ async function generateAiContent(
   // Switch based on provider
   switch (provider) {
     case 'OPENAI': {
-      const { GoogleAIClient } = await import('@google/genai');
-      const client = new GoogleAIClient({ apiKey: apiKey });
+      const { GoogleGenAI } = await import('@google/genai');
+      const client = new GoogleGenAI({ apiKey: apiKey });
 
       const response = await client.models.generateContent({
         model: model,
@@ -188,8 +188,8 @@ async function generateAiContent(
     }
     case 'GOOGLE': {
       // Google GenAI call
-      const { GoogleAIClient } = await import('@google/genai');
-      const client = new GoogleAIClient({ apiKey: apiKey });
+      const { GoogleGenAI } = await import('@google/genai');
+      const client = new GoogleGenAI({ apiKey: apiKey });
 
       const response = await client.models.generateContent({
         model: model,
@@ -242,14 +242,65 @@ function getDocumentTypeTitle(type: string): string {
   return mapping[type] || 'Document';
 }
 
+interface GeneratedDocxBundle {
+  doc: Document;
+  summary: GeneratedPolicyDocxResponse['contentSummary'];
+}
+
+function makeStyledParagraph(
+  text: string,
+  options: {
+    fontSizePt?: number;
+    bold?: boolean;
+    italics?: boolean;
+    color?: string;
+    alignment?: (typeof AlignmentType)[keyof typeof AlignmentType];
+    heading?: (typeof HeadingLevel)[keyof typeof HeadingLevel];
+    spacingBefore?: number;
+    spacingAfter?: number;
+  } = {}
+): Paragraph {
+  return new Paragraph({
+    heading: options.heading,
+    alignment: options.alignment,
+    spacing:
+      options.spacingBefore !== undefined || options.spacingAfter !== undefined
+        ? { before: options.spacingBefore, after: options.spacingAfter }
+        : undefined,
+    children: [
+      new TextRun({
+        text,
+        size: options.fontSizePt ? options.fontSizePt * 2 : undefined,
+        bold: options.bold,
+        italics: options.italics,
+        color: options.color,
+      }),
+    ],
+  });
+}
+
 // Generate the DOCX document content
-async function generateDocxContent(request: GeneratePolicyDocxRequest): Promise<Document> {
+async function generateDocxContent(request: GeneratePolicyDocxRequest): Promise<GeneratedDocxBundle> {
   const config = getProviderConfig(request.aiProvider, request.aiApiKey);
   // Gate 3b-2 (O-20): no tenant, no generation, no cache entry.
   const tenantId = requireTenantId(request.tenantId);
 
   // Build AI prompt for policy generation
-  const orgCtx = request.organizationContext || {};
+  const orgCtx: NonNullable<GeneratePolicyDocxRequest['organizationContext']> = request.organizationContext || {
+    organizationName: '',
+    industry: '',
+    jurisdictions: [],
+    dataClassifications: [],
+    technologyStack: {
+      cloudProviders: [],
+      identityProviders: [],
+      itsmPlatforms: [],
+      endpointSecurity: [],
+      databaseEngines: [],
+    },
+    applicableFrameworks: [],
+    keyStakeholders: [],
+  };
   const cloudProviders = orgCtx.technologyStack?.cloudProviders?.join(', ') || 'AWS & Microsoft Azure';
   const idp = orgCtx.technologyStack?.identityProviders?.join(', ') || 'Microsoft Entra ID';
   const itsm = orgCtx.technologyStack?.itsmPlatforms?.join(', ') || 'ServiceNow ITSM';
@@ -346,285 +397,256 @@ async function generateDocxContent(request: GeneratePolicyDocxRequest): Promise<
     };
   }
 
-  // Create the DOCX document
+  // Build cover & policy sections using docx v9 API
   const doc = new Document({
     title: `${request.domainOrTopic} ${getDocumentTypeTitle(request.documentType)}`,
     creator: request.authorEmail,
     subject: `${request.documentType} - ${request.domainOrTopic}`,
     keywords: `${request.documentType}, ${request.domainOrTopic}, GRC, Policy`,
     description: `Generated policy document for ${request.domainOrTopic} - ${request.documentType}`,
-  });
-
-  // Add cover page
-  doc.addSection({
-    properties: {
-      pageNumberStart: 1,
-      firstPageHeader: {
-        alignment: AlignmentType.CENTER,
+    sections: [
+      {
+        headers: {
+          first: new Header({
+            children: [
+              makeStyledParagraph(
+                `${request.domainOrTopic} - ${getDocumentTypeTitle(request.documentType)}`,
+                { fontSizePt: 12, bold: true, alignment: AlignmentType.CENTER }
+              ),
+            ],
+          }),
+        },
+        footers: {
+          first: new Footer({
+            children: [
+              makeStyledParagraph(
+                `SKANDA GRC - Generated ${new Date().toLocaleDateString()}`,
+                { fontSizePt: 9, alignment: AlignmentType.CENTER }
+              ),
+            ],
+          }),
+        },
         children: [
-          new Paragraph({
-            text: `${request.domainOrTopic} - ${getDocumentTypeTitle(request.documentType)}`,
-            fontSize: 24,
+          makeStyledParagraph('', { spacingAfter: 200 }),
+          makeStyledParagraph('CONFIDENTIAL - Internal GRC Document', {
+            fontSizePt: 12,
             bold: true,
             alignment: AlignmentType.CENTER,
+            color: '8B0000',
           }),
-        ],
-      },
-      firstPageFooter: {
-        alignment: AlignmentType.CENTER,
-        children: [
-          new Paragraph({
-            text: `SKANDA GRC - Generated ${new Date().toLocaleDateString()}`,
-            fontSize: 10,
+          makeStyledParagraph('⚠️ DRAFT – NOT APPROVED FOR OPERATIONAL USE', {
+            fontSizePt: 16,
+            bold: true,
             alignment: AlignmentType.CENTER,
+            color: 'C62828',
+            spacingBefore: 100,
+            spacingAfter: 60,
           }),
+          makeStyledParagraph(
+            'This document is an unapproved working draft. It has NOT received formal authorization or CISO sign-off and cannot be used as operational compliance evidence.',
+            {
+              fontSizePt: 10,
+              alignment: AlignmentType.CENTER,
+              color: '8B0000',
+              spacingAfter: 120,
+            }
+          ),
+          makeStyledParagraph('', { spacingAfter: 100 }),
+          makeStyledParagraph(
+            `Document Code: SKD-${request.documentType.substring(0, 3)}-${Date.now().toString().slice(-4)}`,
+            { fontSizePt: 11, alignment: AlignmentType.RIGHT }
+          ),
+          makeStyledParagraph(
+            `Generated: ${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()}`,
+            { fontSizePt: 11, alignment: AlignmentType.RIGHT }
+          ),
+          makeStyledParagraph(
+            `Department: ${request.departmentName} (${request.departmentId})`,
+            { fontSizePt: 11, alignment: AlignmentType.RIGHT }
+          ),
+          makeStyledParagraph(
+            `Owner: ${request.ownerRole} (${request.ownerEmail})`,
+            { fontSizePt: 11, alignment: AlignmentType.RIGHT }
+          ),
+          makeStyledParagraph('', { spacingAfter: 300 }),
+          makeStyledParagraph(
+            'This document was generated with AI assistance and requires formal human SME review, approval, and CISO authorization before publication.',
+            {
+              fontSizePt: 10,
+              italics: true,
+              alignment: AlignmentType.CENTER,
+              color: '555555',
+            }
+          ),
         ],
       },
+      {
+        children: [
+          makeStyledParagraph(
+            `${getDocumentTypeTitle(request.documentType)} - ${request.domainOrTopic}`,
+            {
+              heading: HeadingLevel.HEADING_1,
+              fontSizePt: 16,
+              alignment: AlignmentType.LEFT,
+              spacingAfter: 200,
+            }
+          ),
+          makeStyledParagraph('Purpose', {
+            heading: HeadingLevel.HEADING_2,
+            fontSizePt: 12,
+            spacingAfter: 100,
+          }),
+          makeStyledParagraph(purposeText, { fontSizePt: 11, spacingAfter: 200 }),
+
+          makeStyledParagraph('Scope', {
+            heading: HeadingLevel.HEADING_2,
+            fontSizePt: 12,
+            spacingAfter: 100,
+          }),
+          makeStyledParagraph(scopeText, { fontSizePt: 11, spacingAfter: 200 }),
+
+          makeStyledParagraph('Objectives', {
+            heading: HeadingLevel.HEADING_2,
+            fontSizePt: 12,
+            spacingAfter: 100,
+          }),
+          ...objectivesText.map((obj) =>
+            makeStyledParagraph(`• ${obj}`, { fontSizePt: 11, spacingAfter: 60 })
+          ),
+
+          makeStyledParagraph('Key Requirements', {
+            heading: HeadingLevel.HEADING_2,
+            fontSizePt: 12,
+            spacingAfter: 100,
+          }),
+          ...requirementsText.map((req) =>
+            makeStyledParagraph(`• ${req}`, { fontSizePt: 11, spacingAfter: 60 })
+          ),
+
+          makeStyledParagraph('Control Mappings', {
+            heading: HeadingLevel.HEADING_2,
+            fontSizePt: 12,
+            spacingAfter: 100,
+          }),
+          ...controlMappingsText.map((mapping) =>
+            makeStyledParagraph(`• ${mapping.controlCode}: ${mapping.requirement}`, {
+              fontSizePt: 11,
+              spacingAfter: 60,
+            })
+          ),
+
+          makeStyledParagraph('Exception Handling', {
+            heading: HeadingLevel.HEADING_2,
+            fontSizePt: 12,
+            spacingAfter: 100,
+          }),
+          makeStyledParagraph(`Workflow: ${exceptionHandlingText.workflow}`, {
+            fontSizePt: 11,
+            spacingAfter: 60,
+          }),
+          makeStyledParagraph(`Approver: ${exceptionHandlingText.approver}`, {
+            fontSizePt: 11,
+            spacingAfter: 60,
+          }),
+          makeStyledParagraph(`Maximum Deviation Days: ${exceptionHandlingText.maxDays}`, {
+            fontSizePt: 11,
+            spacingAfter: 200,
+          }),
+
+          makeStyledParagraph('Governance and Review', {
+            heading: HeadingLevel.HEADING_2,
+            fontSizePt: 12,
+            spacingAfter: 100,
+          }),
+          makeStyledParagraph(`Cycle: ${governanceText.cycle}`, {
+            fontSizePt: 11,
+            spacingAfter: 60,
+          }),
+          makeStyledParagraph(`Owner: ${governanceText.owner}`, {
+            fontSizePt: 11,
+            spacingAfter: 60,
+          }),
+          makeStyledParagraph(`Approver: ${governanceText.approver}`, {
+            fontSizePt: 11,
+            spacingAfter: 200,
+          }),
+
+          makeStyledParagraph('Assumptions', {
+            heading: HeadingLevel.HEADING_2,
+            fontSizePt: 12,
+            spacingAfter: 100,
+          }),
+          makeStyledParagraph(
+            `• Assumed ${idp} is the single authoritative Identity Provider for all enterprise employees.`,
+            { fontSizePt: 11, spacingAfter: 40 }
+          ),
+          makeStyledParagraph(
+            '• Assumed ServiceNow ITSM is configured with automated manager approval routing workflows.',
+            { fontSizePt: 11, spacingAfter: 40 }
+          ),
+          makeStyledParagraph(
+            '• Assumed maximum temporary IAM role assumption duration of 60 minutes aligns with internal DevOps operational workflows.',
+            { fontSizePt: 11, spacingAfter: 40 }
+          ),
+          makeStyledParagraph(
+            '• Assumed 90-day inactive account dormant revocation SLA is technically supported by directory sync.',
+            { fontSizePt: 11, spacingAfter: 40 }
+          ),
+          ...(orgCtx.organizationName
+            ? []
+            : [
+                makeStyledParagraph(
+                  '• MISSING_ORGANIZATIONAL_CONTEXT: Organization profile or technical stack was unpopulated; generic corporate baselines were utilized.',
+                  { fontSizePt: 11, italics: true, spacingAfter: 60 }
+                ),
+              ]),
+
+          makeStyledParagraph('Traceable Statements', {
+            heading: HeadingLevel.HEADING_2,
+            fontSizePt: 12,
+            spacingAfter: 100,
+          }),
+          makeStyledParagraph(
+            'This policy includes explicit source traceability for all requirements as per SKANDA GRC canonical methodology. Each statement is tagged with its source type (authoritative framework, organizational fact, AI recommendation, etc.) and confidence score.',
+            { fontSizePt: 11, spacingAfter: 200 }
+          ),
+
+          makeStyledParagraph('Human Review Required', {
+            heading: HeadingLevel.HEADING_2,
+            fontSizePt: 12,
+            spacingAfter: 100,
+          }),
+          makeStyledParagraph(
+            'This policy was generated with AI assistance and MUST undergo formal human SME review, approval matrix evaluation, and CISO authorization before publication. AI-generated content is strictly advisory.',
+            { fontSizePt: 11, bold: true, color: 'CC0000', spacingAfter: 200 }
+          ),
+
+          makeStyledParagraph('Approval Disclaimer', {
+            heading: HeadingLevel.HEADING_2,
+            fontSizePt: 12,
+            spacingAfter: 100,
+          }),
+          makeStyledParagraph(
+            'AI-generated draft content is strictly advisory. In compliance with enterprise governance regulations and segregation of duties, this policy MUST undergo formal human SME review, approval matrix evaluation, and CISO authorization before publication.',
+            { fontSizePt: 10, italics: true, spacingAfter: 240 }
+          ),
+        ],
+      },
+    ],
+  });
+
+  return {
+    doc,
+    summary: {
+      purpose: purposeText,
+      scope: scopeText,
+      objectives: objectivesText,
+      keyRequirements: requirementsText,
+      controlMappings: controlMappingsText,
+      exceptionHandling: exceptionHandlingText,
+      governanceAndReview: governanceText,
     },
-    children: [
-      new Paragraph({
-        text: '',
-        spacing: {
-          after: 200,
-        },
-      }),
-      new Paragraph({
-        text: 'CONFIDENTIAL - Internal GRC Document',
-        fontSize: 12,
-        bold: true,
-        alignment: AlignmentType.CENTER,
-        color: '8B0000',
-      }),
-      new Paragraph({
-        text: '',
-        spacing: {
-          after: 100,
-        },
-      }),
-      new Paragraph({
-        text: `Document Code: SKD-${request.documentType.substring(0, 3)}-${Date.now().toString().slice(-4)}`,
-        fontSize: 11,
-        alignment: AlignmentType.RIGHT,
-      }),
-      new Paragraph({
-        text: `Generated: ${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()}`,
-        fontSize: 11,
-        alignment: AlignmentType.RIGHT,
-      }),
-      new Paragraph({
-        text: `Department: ${request.departmentName} (${request.departmentId})`,
-        fontSize: 11,
-        alignment: AlignmentType.RIGHT,
-      }),
-      new Paragraph({
-        text: `Owner: ${request.ownerRole} (${request.ownerEmail})`,
-        fontSize: 11,
-        alignment: AlignmentType.RIGHT,
-      }),
-      new Paragraph({
-        text: '',
-        spacing: {
-          after: 300,
-        },
-      }),
-      new Paragraph({
-        text: 'This document was generated with AI assistance and requires formal human SME review, approval, and CISO authorization before publication.',
-        fontSize: 10,
-        italic: true,
-        alignment: AlignmentType.CENTER,
-        color: '555555',
-      }),
-    ],
-  });
-
-  // Add policy content section
-  doc.addSection({
-    children: [
-      new Paragraph({
-        text: `${getDocumentTypeTitle(request.documentType)} - ${request.domainOrTopic}`,
-        heading: HeadingLevel.HEADING_1,
-        size: 32,
-        alignment: AlignmentType.LEFT,
-        spaceAfter: 20,
-      }),
-
-      new Paragraph({
-        text: 'Purpose',
-        heading: HeadingLevel.HEADING_2,
-        size: 24,
-        spaceAfter: 10,
-      }),
-      new Paragraph({
-        text: purposeText,
-        fontSize: 11,
-        spaceAfter: 20,
-      }),
-
-      new Paragraph({
-        text: 'Scope',
-        heading: HeadingLevel.HEADING_2,
-        size: 24,
-        spaceAfter: 10,
-      }),
-      new Paragraph({
-        text: scopeText,
-        fontSize: 11,
-        spaceAfter: 20,
-      }),
-
-      new Paragraph({
-        text: 'Objectives',
-        heading: HeadingLevel.HEADING_2,
-        size: 24,
-        spaceAfter: 10,
-      }),
-      ...objectivesText.map((obj) => new Paragraph({ text: `• ${obj}`, fontSize: 11, spaceAfter: 5 })),
-
-      new Paragraph({
-        text: 'Key Requirements',
-        heading: HeadingLevel.HEADING_2,
-        size: 24,
-        spaceAfter: 10,
-      }),
-      ...requirementsText.map((req) => new Paragraph({ text: `• ${req}`, fontSize: 11, spaceAfter: 5 })),
-
-      new Paragraph({
-        text: 'Control Mappings',
-        heading: HeadingLevel.HEADING_2,
-        size: 24,
-        spaceAfter: 10,
-      }),
-      ...controlMappingsText.map((mapping) =>
-        new Paragraph({
-          text: `• ${mapping.controlCode}: ${mapping.requirement}`,
-          fontSize: 11,
-          spaceAfter: 5,
-        })
-      ),
-
-      new Paragraph({
-        text: 'Exception Handling',
-        heading: HeadingLevel.HEADING_2,
-        size: 24,
-        spaceAfter: 10,
-      }),
-      new Paragraph({
-        text: `Workflow: ${exceptionHandlingText.workflow}`,
-        fontSize: 11,
-        spaceAfter: 5,
-      }),
-      new Paragraph({
-        text: `Approver: ${exceptionHandlingText.approver}`,
-        fontSize: 11,
-        spaceAfter: 5,
-      }),
-      new Paragraph({
-        text: `Maximum Deviation Days: ${exceptionHandlingText.maxDays}`,
-        fontSize: 11,
-        spaceAfter: 20,
-      }),
-
-      new Paragraph({
-        text: 'Governance and Review',
-        heading: HeadingLevel.HEADING_2,
-        size: 24,
-        spaceAfter: 10,
-      }),
-      new Paragraph({
-        text: `Cycle: ${governanceText.cycle}`,
-        fontSize: 11,
-        spaceAfter: 5,
-      }),
-      new Paragraph({
-        text: `Owner: ${governanceText.owner}`,
-        fontSize: 11,
-        spaceAfter: 5,
-      }),
-      new Paragraph({
-        text: `Approver: ${governanceText.approver}`,
-        fontSize: 11,
-        spaceAfter: 20,
-      }),
-
-      new Paragraph({
-        text: 'Assumptions',
-        heading: HeadingLevel.HEADING_2,
-        size: 24,
-        spaceAfter: 10,
-      }),
-      new Paragraph({
-        text: `• Assumed ${idp} is the single authoritative Identity Provider for all enterprise employees.`,
-        fontSize: 11,
-        spaceAfter: 3,
-      }),
-      new Paragraph({
-        text: `• Assumed ServiceNow ITSM is configured with automated manager approval routing workflows.`,
-        fontSize: 11,
-        spaceAfter: 3,
-      }),
-      new Paragraph({
-        text: `• Assumed maximum temporary IAM role assumption duration of 60 minutes aligns with internal DevOps operational workflows.`,
-        fontSize: 11,
-        spaceAfter: 3,
-      }),
-      new Paragraph({
-        text: `• Assumed 90-day inactive account dormant revocation SLA is technically supported by directory sync.`,
-        fontSize: 11,
-        spaceAfter: 3,
-      }),
-      ...(orgCtx.organizationName
-        ? []
-        : [
-            new Paragraph({
-              text: '• MISSING_ORGANIZATIONAL_CONTEXT: Organization profile or technical stack was unpopulated; generic corporate baselines were utilized.',
-              fontSize: 11,
-              italic: true,
-              spaceAfter: 5,
-            }),
-          ]),
-
-      new Paragraph({
-        text: 'Traceable Statements',
-        heading: HeadingLevel.HEADING_2,
-        size: 24,
-        spaceAfter: 10,
-      }),
-      new Paragraph({
-        text: 'This policy includes explicit source traceability for all requirements as per SKANDA GRC canonical methodology. Each statement is tagged with its source type (authoritative framework, organizational fact, AI recommendation, etc.) and confidence score.',
-        fontSize: 11,
-        spaceAfter: 20,
-      }),
-
-      new Paragraph({
-        text: 'Human Review Required',
-        heading: HeadingLevel.HEADING_2,
-        size: 24,
-        spaceAfter: 10,
-      }),
-      new Paragraph({
-        text: 'This policy was generated with AI assistance and MUST undergo formal human SME review, approval matrix evaluation, and CISO authorization before publication. AI-generated content is strictly advisory.',
-        fontSize: 11,
-        bold: true,
-        color: 'CC0000',
-        spaceAfter: 20,
-      }),
-
-      new Paragraph({
-        text: 'Approval Disclaimer',
-        heading: HeadingLevel.HEADING_2,
-        size: 24,
-        spaceAfter: 10,
-      }),
-      new Paragraph({
-        text: 'AI-generated draft content is strictly advisory. In compliance with enterprise governance regulations and segregation of duties, this policy MUST undergo formal human SME review, approval matrix evaluation, and CISO authorization before publication.',
-        fontSize: 10,
-        italic: true,
-        spaceAfter: 30,
-      }),
-    ],
-  });
-
-  return doc;
+  };
 }
 
 // Main export class
@@ -653,20 +675,27 @@ export class PolicyDocxGenerator {
     const documentCode = `SKD-${request.documentType.substring(0, 3)}-${Date.now().toString().slice(-4)}`;
     const title = `${request.domainOrTopic} ${getDocumentTypeTitle(request.documentType)}`;
 
-    // Generate the DOCX document content
-    const doc = await generateDocxContent(request);
-
-    // Write the DOCX file to a temporary path
-    const fileName = `${draftId}-${request.documentType.toLowerCase()}-${request.domainOrTopic.replace(/[^a-z0-9]/gi, '_').toLowerCase()}.docx`;
-    const filePath = `generated-policies/${fileName}`;
+    const fallbackExceptionHandling = {
+      workflow: 'All deviations require formal written submission to the Policy Owner with compensating controls and an expiry period not exceeding 90 days.',
+      approver: request.ownerRole,
+      maxDays: 90,
+    };
+    const fallbackGovernance = {
+      cycle: 'ANNUAL',
+      owner: request.ownerRole,
+      approver: 'Executive Risk & Compliance Committee',
+    };
 
     try {
-      // Ensure directory exists (in production, this would be handled by the filesystem)
-      const compressed = await Packer.toBuffer(doc);
+      // Generate the DOCX document content
+      const { doc, summary } = await generateDocxContent(request);
 
-      // In a real deployment, this would write to a storage bucket or filesystem
-      // For now, we'll just return the buffer info
-      // TODO: Integrate with actual file storage (R2, S3, local filesystem)
+      // Write the DOCX file to a temporary path
+      const fileName = `${draftId}-${request.documentType.toLowerCase()}-${request.domainOrTopic.replace(/[^a-z0-9]/gi, '_').toLowerCase()}.docx`;
+      const filePath = `generated-policies/${fileName}`;
+
+      // Ensure directory exists (in production, this would be handled by the filesystem)
+      await Packer.toBuffer(doc);
 
       return {
         success: true,
@@ -677,15 +706,7 @@ export class PolicyDocxGenerator {
         documentCode,
         filePath,
         fileName,
-        contentSummary: {
-          purpose: doc.children?.find(c => c.text && c.text.includes('Purpose'))?.text || request.domainOrTopic,
-          scope: doc.children?.find(c => c.text && c.text.includes('Scope'))?.text || request.domainOrTopic,
-          objectives: ['Enforce least-privilege access control', 'Mandate hardware-backed MFA', 'Maintain tamper-evident audit trails', 'Satisfy statutory obligations'],
-          keyRequirements: [],
-          controlMappings: controlMappingsText,
-          exceptionHandling: exceptionHandlingText,
-          governanceAndReview: governanceText,
-        },
+        contentSummary: summary,
         qualityScore: 85,
         humanReviewRequired: true,
         approvalDisclaimer: 'AI-generated draft content is strictly advisory. In compliance with enterprise governance regulations and segregation of duties, this policy MUST undergo formal human SME review, approval matrix evaluation, and CISO authorization before publication.',
@@ -704,8 +725,8 @@ export class PolicyDocxGenerator {
           objectives: [],
           keyRequirements: [],
           controlMappings: [],
-          exceptionHandling: exceptionHandlingText,
-          governanceAndReview: governanceText,
+          exceptionHandling: fallbackExceptionHandling,
+          governanceAndReview: fallbackGovernance,
         },
         qualityScore: 0,
         humanReviewRequired: true,

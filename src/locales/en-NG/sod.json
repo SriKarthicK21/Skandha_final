@@ -1,0 +1,15 @@
+{
+  "title": "Segregation of Duties (SoD)",
+  "matrix": "Conflicting Entitlements Matrix",
+  "toxicCombinations": "Identified Toxic Role Combinations",
+  "compensatingControls": "Compensating Control Sign-off",
+  "table": {
+    "ruleId": "Rule ID",
+    "roleA": "Entitlement / Role A",
+    "roleB": "Conflicting Entitlement / Role B",
+    "severity": "Conflict Severity (Critical / High)",
+    "violationsCount": "Active Violations",
+    "status": "Resolution Status",
+    "mitigation": "Documented Compensating Control"
+  }
+}

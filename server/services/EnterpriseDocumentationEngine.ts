@@ -3107,6 +3107,14 @@ export class EnterpriseDocumentationEngine {
     const meta = doc.metadata;
     let md = `# ${meta.title}\n\n`;
     if (meta.subtitle) md += `*${meta.subtitle}*\n\n`;
+    if (meta.status !== 'PUBLISHED') {
+      md += `> [!CAUTION]\n> # ⚠️ DRAFT – NOT APPROVED\n> **This document is an unapproved draft (Status: ${meta.status || 'DRAFT'}). It has NOT received formal human authorization or CISO sign-off and CANNOT be used as operational compliance evidence.**\n\n`;
+      const contentStr = JSON.stringify(doc);
+      const openPlaceholders = Array.from(new Set(contentStr.match(/\bNEEDS_CLIENT_INPUT[A-Z0-9_]*\b/g) || []));
+      if (openPlaceholders.length > 0) {
+        md += `> [!WARNING]\n> **OPEN CLIENT INPUT ITEMS (NEEDS_CLIENT_INPUT):**\n${openPlaceholders.map(p => `> - \`${p}\``).join('\n')}\n\n`;
+      }
+    }
     if (meta.notice) md += `> **[!WARNING] ${meta.notice}**\n\n`;
 
     md += `### Document Control Field\n\n`;
@@ -3157,7 +3165,7 @@ export class EnterpriseDocumentationEngine {
 
     md += `## 3. Terms and Definitions\n\n`;
     md += `| Term | Working Definition (Model) |\n|---|---|\n`;
-    doc.termsAndDefinitions.forEach(t => {
+    (doc.termsAndDefinitions || []).forEach(t => {
       md += `| **${t.term}** | ${t.definition} |\n`;
     });
     md += `\n`;
@@ -3313,12 +3321,14 @@ export class EnterpriseDocumentationEngine {
       md += `\n*R = Responsible; A = Accountable; C = Consulted; I = Informed. Each activity has exactly one Accountable role.*\n\n`;
     }
 
-    md += `## Appendix C — Pre-Publication Tailoring Checklist\n\n`;
-    doc.appendixC_TailoringChecklist.forEach(c => {
-      const mark = c.isCompleted ? '[X]' : '[ ]';
-      md += `- ${mark} **${c.id}**: ${c.description} ${c.isCompleted ? `*(Verified by ${c.completedBy})*` : ''}\n`;
-    });
-    md += `\n`;
+    if (doc.appendixC_TailoringChecklist && doc.appendixC_TailoringChecklist.length > 0) {
+      md += `## Appendix C — Pre-Publication Tailoring Checklist\n\n`;
+      doc.appendixC_TailoringChecklist.forEach(c => {
+        const mark = c.isCompleted ? '[X]' : '[ ]';
+        md += `- ${mark} **${c.id}**: ${c.description} ${c.isCompleted ? `*(Verified by ${c.completedBy})*` : ''}\n`;
+      });
+      md += `\n`;
+    }
 
     return md;
   }
@@ -4092,6 +4102,16 @@ export class EnterpriseDocumentationEngine {
     let body = '';
 
     // --- COVER PAGE ---
+    if (meta.status !== 'PUBLISHED') {
+      body += pCallout('⚠️ DRAFT – NOT APPROVED FOR OPERATIONAL USE', `This document is an unapproved working draft (Status: ${meta.status || 'DRAFT'}). It has NOT received formal authorization or CISO sign-off and cannot be used as operational compliance evidence.`);
+      body += `<w:p><w:pPr><w:spacing w:after="160"/></w:pPr></w:p>`;
+      const contentStr = JSON.stringify(doc);
+      const openPlaceholders = Array.from(new Set(contentStr.match(/\bNEEDS_CLIENT_INPUT[A-Z0-9_]*\b/g) || []));
+      if (openPlaceholders.length > 0) {
+        body += pCallout('ACTION REQUIRED – UNRESOLVED CLIENT INPUT ITEMS', `The following placeholders require client data before approval and publication:\n- ${openPlaceholders.join('\n- ')}`);
+        body += `<w:p><w:pPr><w:spacing w:after="160"/></w:pPr></w:p>`;
+      }
+    }
     body += `<w:p><w:pPr><w:jc w:val="right"/></w:pPr><w:r><w:rPr><w:sz w:val="16"/><w:color w:val="64748B"/><w:b/></w:rPr><w:t xml:space="preserve">SKANDA / GOVERNANCE, RISK &amp; COMPLIANCE</w:t></w:r></w:p>`;
     body += `<w:p><w:pPr><w:spacing w:before="120" w:after="60"/></w:pPr><w:r><w:rPr><w:sz w:val="18"/><w:color w:val="0284C7"/><w:b/></w:rPr><w:t xml:space="preserve">ENTERPRISE MANAGEMENT SYSTEM / ${xmlEscape(meta.documentType)}</w:t></w:r></w:p>`;
     body += `<w:p><w:pPr><w:spacing w:before="120" w:after="120"/></w:pPr><w:r><w:rPr><w:sz w:val="48"/><w:b/><w:color w:val="0F172A"/></w:rPr><w:t xml:space="preserve">${xmlEscape(meta.title)}</w:t></w:r></w:p>`;
@@ -4478,7 +4498,7 @@ export class EnterpriseDocumentationEngine {
     // --- APPENDIX A: APPROVAL RECORD ---
     body += pHeading('Appendix A — Approval Record', 1);
     const appAHeaders = ['Role', 'Name / identity', 'Decision', 'Date', 'Evidence reference'];
-    const appARows = doc.appendixA_ApprovalRecord.map(a => [
+    const appARows = (doc.appendixA_ApprovalRecord || []).map(a => [
       a.role,
       a.nameOrIdentity,
       a.decision,
@@ -4506,7 +4526,7 @@ export class EnterpriseDocumentationEngine {
     // --- APPENDIX C: TAILORING CHECKLIST ---
     body += pHeading('Appendix C — Pre-Publication Tailoring Checklist', 1);
     const chkHeaders = ['Checklist ID', 'Description', 'Status'];
-    const chkRows = doc.appendixC_TailoringChecklist.map(c => [
+    const chkRows = (doc.appendixC_TailoringChecklist || []).map(c => [
       c.id,
       c.description,
       c.isCompleted ? `[X] Verified (${c.completedBy || 'Audit Lead'})` : '[ ] Pending Tailoring'

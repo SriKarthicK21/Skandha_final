@@ -1,0 +1,276 @@
+server/config/environmentConfig.ts(120,5): error TS2741: Property 'isFreeTier' is missing in type '{ tier: EnvironmentTier; cloudProvider: CloudProvider; saasTier: SaaSTier; database: { host: string; port: number; database: string; user: string; ... 5 more ...; readReplicaHost: string; }; ... 4 more ...; security: { ...; }; }' but required in type 'EnterpriseDeploymentConfig'.
+server/policyGenerationRoutes.ts(562,52): error TS2367: This comparison appears to be unintentional because the types '"stub"' and '"ai"' have no overlap.
+server/policyGenerationRoutes.ts(563,28): error TS2367: This comparison appears to be unintentional because the types '"live" | "stub"' and '"template"' have no overlap.
+server/policyGenerationRoutes.ts(613,16): error TS2339: Property 'fallbackReason' does not exist on type 'PolicyGenerationRequest'.
+server/policyGenerationRoutes.ts(613,39): error TS2339: Property 'fallbackFromFailure' does not exist on type 'PolicyGenerationRequest'.
+server/policyGenerationRoutes.ts(615,31): error TS2339: Property 'fallbackReason' does not exist on type 'PolicyGenerationRequest'.
+server/repositories/MySqlGrcRepository.ts(64,55): error TS2344: Type 'T[]' does not satisfy the constraint 'QueryResult'.
+  Type 'T[]' is not assignable to type 'ResultSetHeader[] | RowDataPacket[] | RowDataPacket[][] | OkPacket[]'.
+    Type 'T[]' is not assignable to type 'ResultSetHeader[]'.
+      Type 'T' is not assignable to type 'ResultSetHeader'.
+server/repositories/MySqlGrcRepository.ts(69,36): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(sql: string, values?: ExecuteValues): Promise<[QueryResult, FieldPacket[]]>', gave the following error.
+    Argument of type 'unknown[]' is not assignable to parameter of type 'ExecuteValues'.
+      Type 'unknown[]' is not assignable to type 'ExecuteValues[]'.
+        Type 'unknown' is not assignable to type 'ExecuteValues'.
+  Overload 2 of 2, '(options: QueryOptions, values?: ExecuteValues): Promise<[QueryResult, FieldPacket[]]>', gave the following error.
+    Argument of type 'string' is not assignable to parameter of type 'QueryOptions'.
+server/repositories/MySqlGrcRepository.ts(76,14): error TS2488: Type 'QueryResult' must have a '[Symbol.iterator]()' method that returns an iterator.
+server/repositories/MySqlGrcRepository.ts(76,39): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(sql: string, values?: ExecuteValues): Promise<[QueryResult, FieldPacket[]]>', gave the following error.
+    Argument of type 'unknown[]' is not assignable to parameter of type 'ExecuteValues'.
+      Type 'unknown[]' is not assignable to type 'ExecuteValues[]'.
+        Type 'unknown' is not assignable to type 'ExecuteValues'.
+  Overload 2 of 2, '(options: QueryOptions, values?: ExecuteValues): Promise<[QueryResult, FieldPacket[]]>', gave the following error.
+    Argument of type 'string' is not assignable to parameter of type 'QueryOptions'.
+server/repositories/MySqlGrcRepository.ts(86,43): error TS2344: Type 'T[]' does not satisfy the constraint 'QueryResult'.
+  Type 'T[]' is not assignable to type 'ResultSetHeader[] | RowDataPacket[] | RowDataPacket[][] | OkPacket[]'.
+    Type 'T[]' is not assignable to type 'ResultSetHeader[]'.
+      Type 'T' is not assignable to type 'ResultSetHeader'.
+server/repositories/MySqlGrcRepository.ts(87,12): error TS2872: This kind of expression is always truthy.
+server/repositories/MySqlGrcRepository.ts(91,44): error TS2344: Type 'T[]' does not satisfy the constraint 'QueryResult'.
+  Type 'T[]' is not assignable to type 'ResultSetHeader[] | RowDataPacket[] | RowDataPacket[][] | OkPacket[]'.
+    Type 'T[]' is not assignable to type 'ResultSetHeader[]'.
+      Type 'T' is not assignable to type 'ResultSetHeader'.
+server/repositories/MySqlGrcRepository.ts(132,10): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(134,24): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(134,59): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(134,66): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(231,10): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(232,24): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(232,59): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(232,66): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(324,10): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(325,24): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(325,59): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(325,66): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(430,10): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(431,24): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(431,59): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(431,66): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(562,10): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(563,24): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(563,59): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(563,66): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(646,10): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(647,24): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(647,59): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(647,66): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(755,10): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(756,24): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(756,59): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(756,66): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(862,10): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(863,24): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(863,59): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(863,66): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(963,10): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(964,24): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(964,59): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(964,66): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/routes/assessmentV2Routes.ts(30,34): error TS2339: Property 'sendUniformNotFound' does not exist on type 'typeof OnboardingFeatureFlag'.
+server/routes/assessmentV2Routes.ts(32,51): error TS2339: Property 'verifyFoundationTables' does not exist on type 'typeof SchemaPresenceGuard'.
+server/routes/assessmentV2Routes.ts(34,32): error TS2339: Property 'sendUniformNotFound' does not exist on type 'typeof SchemaPresenceGuard'.
+server/routes/policyRoutes.ts(55,40): error TS2345: Argument of type 'string' is not assignable to parameter of type 'TenantScope'.
+server/routes/questionnaireAdminRoutes.ts(23,34): error TS2339: Property 'sendUniformNotFound' does not exist on type 'typeof OnboardingFeatureFlag'.
+server/routes/questionnaireAdminRoutes.ts(25,51): error TS2339: Property 'verifyFoundationTables' does not exist on type 'typeof SchemaPresenceGuard'.
+server/routes/questionnaireAdminRoutes.ts(27,32): error TS2339: Property 'sendUniformNotFound' does not exist on type 'typeof SchemaPresenceGuard'.
+server/routes/telemetryRoutes.ts(43,40): error TS2345: Argument of type 'string' is not assignable to parameter of type 'TenantScope'.
+server/services/aiGuardian/activationLock.ts(316,31): error TS2353: Object literal may only specify known properties, and 'prerequisite' does not exist in type 'PrerequisiteEvidence'.
+server/services/aiGuardian/device/enrollmentService.ts(164,5): error TS2739: Type '{}' is missing the following properties from type 'ClientMetadata': browserFamily, extensionVersion
+server/services/aiGuardian/device/enrollmentService.ts(435,7): error TS2353: Object literal may only specify known properties, and 'success' does not exist in type '{ accessToken: string; tokenType: string; expiresIn: number; deviceThumbprint: string; }'.
+server/services/aiGuardian/policy/signingService.ts(164,7): error TS2322: Type 'KeyObject | AuthorizedKey' is not assignable to type 'KeyObject'.
+  Type 'AuthorizedKey' is missing the following properties from type 'KeyObject': export, equals, toCryptoKey, type
+server/services/controlMapping/controlMappingRepository.ts(14,24): error TS2305: Module '"./types.js"' has no exported member 'MappingRelationship'.
+server/services/controlMapping/controlMappingRepository.ts(127,7): error TS2322: Type 'number' is not assignable to type 'CoverageBand'.
+server/services/controlMapping/controlMappingRepository.ts(226,35): error TS2339: Property 'tenantId' does not exist on type 'Mapping'.
+server/services/controlMapping/controlMappingRepository.ts(255,45): error TS2339: Property 'tenantId' does not exist on type 'Mapping'.
+server/services/controlMapping/controlMappingRepository.ts(285,26): error TS2339: Property 'tenantId' does not exist on type 'Mapping'.
+server/services/controlMapping/serializers/DtoSerializer.ts(69,32): error TS2339: Property 'governingDepartment' does not exist on type 'BusinessActivity'.
+server/services/controlMapping/serializers/DtoSerializer.ts(70,32): error TS2339: Property 'secondaryCategories' does not exist on type 'BusinessActivity'.
+server/services/controlMapping/serializers/DtoSerializer.ts(71,29): error TS2339: Property 'typicalArtifacts' does not exist on type 'BusinessActivity'.
+server/services/controlMapping/serializers/DtoSerializer.ts(109,19): error TS2339: Property 'tenantId' does not exist on type 'Mapping'.
+server/services/controlMapping/serializers/DtoSerializer.ts(110,30): error TS2551: Property 'sourceRequirementId' does not exist on type 'Mapping'. Did you mean 'requirementId'?
+server/services/controlMapping/serializers/DtoSerializer.ts(111,21): error TS2339: Property 'targetKind' does not exist on type 'Mapping'.
+server/services/controlMapping/serializers/DtoSerializer.ts(112,22): error TS2339: Property 'targetCcoId' does not exist on type 'Mapping'.
+server/services/controlMapping/serializers/DtoSerializer.ts(113,30): error TS2551: Property 'targetRequirementId' does not exist on type 'Mapping'. Did you mean 'requirementId'?
+server/services/onboarding/questionnaire/admin/QuestionnaireAdminService.ts(120,5): error TS2322: Type 'QuestionnaireVersionState' is not assignable to type '"APPROVED" | "DRAFT" | "PUBLISHED" | "PROVISIONAL"'.
+  Type '"ARCHIVED"' is not assignable to type '"APPROVED" | "DRAFT" | "PUBLISHED" | "PROVISIONAL"'.
+server/services/onboarding/questionnaire/admin/QuestionnaireAdminService.ts(145,5): error TS2322: Type 'QuestionnaireVersionState' is not assignable to type '"APPROVED" | "DRAFT" | "PUBLISHED" | "PROVISIONAL"'.
+  Type '"ARCHIVED"' is not assignable to type '"APPROVED" | "DRAFT" | "PUBLISHED" | "PROVISIONAL"'.
+server/services/onboarding/questionnaire/admin/QuestionnaireAdminService.ts(170,5): error TS2322: Type 'QuestionnaireVersionState' is not assignable to type '"APPROVED" | "DRAFT" | "PUBLISHED" | "PROVISIONAL"'.
+  Type '"ARCHIVED"' is not assignable to type '"APPROVED" | "DRAFT" | "PUBLISHED" | "PROVISIONAL"'.
+server/services/onboarding/questionnaire/admin/QuestionnaireAdminService.ts(210,5): error TS2322: Type 'QuestionnaireVersionState' is not assignable to type '"APPROVED" | "DRAFT" | "PUBLISHED" | "PROVISIONAL"'.
+  Type '"ARCHIVED"' is not assignable to type '"APPROVED" | "DRAFT" | "PUBLISHED" | "PROVISIONAL"'.
+server/services/PolicyDocxGenerator.ts(11,105): error TS2305: Module '"docx"' has no exported member 'Section'.
+server/services/PolicyDocxGenerator.ts(11,133): error TS2724: '"docx"' has no exported member named 'Character'. Did you mean 'CharacterSet'?
+server/services/PolicyDocxGenerator.ts(11,144): error TS2724: '"docx"' has no exported member named 'DocumentOptions'. Did you mean 'IDocumentOptions'?
+server/services/PolicyDocxGenerator.ts(154,15): error TS2339: Property 'GoogleAIClient' does not exist on type 'typeof import("C:/Users/karthikeyan.j/Downloads/Skandha/node_modules/@google/genai/dist/genai")'.
+server/services/PolicyDocxGenerator.ts(191,15): error TS2339: Property 'GoogleAIClient' does not exist on type 'typeof import("C:/Users/karthikeyan.j/Downloads/Skandha/node_modules/@google/genai/dist/genai")'.
+server/services/PolicyDocxGenerator.ts(253,33): error TS2339: Property 'technologyStack' does not exist on type '{}'.
+server/services/PolicyDocxGenerator.ts(254,22): error TS2339: Property 'technologyStack' does not exist on type '{}'.
+server/services/PolicyDocxGenerator.ts(255,23): error TS2339: Property 'technologyStack' does not exist on type '{}'.
+server/services/PolicyDocxGenerator.ts(257,161): error TS2339: Property 'organizationName' does not exist on type '{}'.
+server/services/PolicyDocxGenerator.ts(257,350): error TS2339: Property 'organizationName' does not exist on type '{}'.
+server/services/PolicyDocxGenerator.ts(259,126): error TS2339: Property 'organizationName' does not exist on type '{}'.
+server/services/PolicyDocxGenerator.ts(259,185): error TS2339: Property 'jurisdictions' does not exist on type '{}'.
+server/services/PolicyDocxGenerator.ts(259,256): error TS2339: Property 'dataClassifications' does not exist on type '{}'.
+server/services/PolicyDocxGenerator.ts(295,149): error TS2339: Property 'organizationName' does not exist on type '{}'.
+server/services/PolicyDocxGenerator.ts(350,28): error TS2345: Argument of type '{ title: string; creator: string; subject: string; keywords: string; description: string; }' is not assignable to parameter of type 'IPropertiesOptions'.
+  Property 'sections' is missing in type '{ title: string; creator: string; subject: string; keywords: string; description: string; }' but required in type 'IPropertiesOptions'.
+server/services/PolicyDocxGenerator.ts(359,7): error TS2341: Property 'addSection' is private and only accessible within class 'File_2'.
+server/services/PolicyDocxGenerator.ts(367,13): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(378,13): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(393,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(400,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(408,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(421,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(426,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(431,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(436,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(447,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(456,7): error TS2341: Property 'addSection' is private and only accessible within class 'File_2'.
+server/services/PolicyDocxGenerator.ts(461,9): error TS2353: Object literal may only specify known properties, and 'size' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(469,9): error TS2353: Object literal may only specify known properties, and 'size' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(474,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(481,9): error TS2353: Object literal may only specify known properties, and 'size' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(486,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(493,9): error TS2353: Object literal may only specify known properties, and 'size' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(496,72): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(501,9): error TS2353: Object literal may only specify known properties, and 'size' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(504,74): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(509,9): error TS2353: Object literal may only specify known properties, and 'size' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(515,11): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(523,9): error TS2353: Object literal may only specify known properties, and 'size' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(528,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(533,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(538,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(545,9): error TS2353: Object literal may only specify known properties, and 'size' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(550,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(555,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(560,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(567,9): error TS2353: Object literal may only specify known properties, and 'size' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(572,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(577,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(582,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(587,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(590,18): error TS2339: Property 'organizationName' does not exist on type '{}'.
+server/services/PolicyDocxGenerator.ts(595,15): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(604,9): error TS2353: Object literal may only specify known properties, and 'size' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(609,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(616,9): error TS2353: Object literal may only specify known properties, and 'size' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(621,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(630,9): error TS2353: Object literal may only specify known properties, and 'size' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(635,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(696,24): error TS2339: Property 'children' does not exist on type 'File_2'.
+server/services/PolicyDocxGenerator.ts(697,22): error TS2339: Property 'children' does not exist on type 'File_2'.
+server/services/PolicyDocxGenerator.ts(700,28): error TS2304: Cannot find name 'controlMappingsText'.
+server/services/PolicyDocxGenerator.ts(701,30): error TS2304: Cannot find name 'exceptionHandlingText'.
+server/services/PolicyDocxGenerator.ts(702,32): error TS2304: Cannot find name 'governanceText'.
+server/services/PolicyDocxGenerator.ts(722,30): error TS2304: Cannot find name 'exceptionHandlingText'.
+server/services/PolicyDocxGenerator.ts(723,32): error TS2304: Cannot find name 'governanceText'.
+server/services/ztna/ZtnaWebhookVerificationService.ts(59,28): error TS2612: Property 'httpStatus' will overwrite the base property in 'ZtnaError'. If this is intentional, add an initializer. Otherwise, add a 'declare' modifier or remove the redundant declaration.
+server/userManagementRoutes.ts(399,7): error TS2353: Object literal may only specify known properties, and 'assignedEngagements' does not exist in type 'StoredUser'.
+server/userManagementRoutes.ts(438,7): error TS2353: Object literal may only specify known properties, and 'assignedEngagements' does not exist in type 'StoredUser'.
+src/components/common/CountryFlag.tsx(50,11): error TS2322: Type '{ children: Element[]; viewBox: string; className: string; "aria-label": string; title: string; }' is not assignable to type 'SVGProps<SVGSVGElement>'.
+  Property 'title' does not exist on type 'SVGProps<SVGSVGElement>'.
+src/components/common/CountryFlag.tsx(86,11): error TS2322: Type '{ children: Element[]; viewBox: string; className: string; "aria-label": string; title: string; }' is not assignable to type 'SVGProps<SVGSVGElement>'.
+  Property 'title' does not exist on type 'SVGProps<SVGSVGElement>'.
+src/components/common/CountryFlag.tsx(111,11): error TS2322: Type '{ children: Element[]; viewBox: string; className: string; "aria-label": string; title: string; }' is not assignable to type 'SVGProps<SVGSVGElement>'.
+  Property 'title' does not exist on type 'SVGProps<SVGSVGElement>'.
+src/components/common/CountryFlag.tsx(132,11): error TS2322: Type '{ children: (Element | Element[])[]; viewBox: string; className: string; "aria-label": string; title: string; }' is not assignable to type 'SVGProps<SVGSVGElement>'.
+  Property 'title' does not exist on type 'SVGProps<SVGSVGElement>'.
+src/components/common/CountryFlag.tsx(169,11): error TS2322: Type '{ children: (Element | Element[])[]; viewBox: string; className: string; "aria-label": string; title: string; }' is not assignable to type 'SVGProps<SVGSVGElement>'.
+  Property 'title' does not exist on type 'SVGProps<SVGSVGElement>'.
+src/components/common/CountryFlag.tsx(187,11): error TS2322: Type '{ children: Element[]; viewBox: string; className: string; "aria-label": string; title: string; }' is not assignable to type 'SVGProps<SVGSVGElement>'.
+  Property 'title' does not exist on type 'SVGProps<SVGSVGElement>'.
+src/components/common/CountryFlag.tsx(211,96): error TS2322: Type '{ children: Element[]; viewBox: string; className: string; "aria-label": string; title: string; }' is not assignable to type 'SVGProps<SVGSVGElement>'.
+  Property 'title' does not exist on type 'SVGProps<SVGSVGElement>'.
+src/components/common/CountryFlag.tsx(221,94): error TS2322: Type '{ children: Element[]; viewBox: string; className: string; "aria-label": string; title: string; }' is not assignable to type 'SVGProps<SVGSVGElement>'.
+  Property 'title' does not exist on type 'SVGProps<SVGSVGElement>'.
+src/components/common/CountryFlag.tsx(230,96): error TS2322: Type '{ children: Element[]; viewBox: string; className: string; "aria-label": string; title: string; }' is not assignable to type 'SVGProps<SVGSVGElement>'.
+  Property 'title' does not exist on type 'SVGProps<SVGSVGElement>'.
+src/components/common/CountryFlag.tsx(239,98): error TS2322: Type '{ children: Element[]; viewBox: string; className: string; "aria-label": string; title: string; }' is not assignable to type 'SVGProps<SVGSVGElement>'.
+  Property 'title' does not exist on type 'SVGProps<SVGSVGElement>'.
+src/components/common/CountryFlag.tsx(267,182): error TS2322: Type '{ children: Element[]; viewBox: string; className: string; fill: string; stroke: string; strokeWidth: string; strokeLinecap: "round"; strokeLinejoin: "round"; "aria-label": string; title: string; }' is not assignable to type 'SVGProps<SVGSVGElement>'.
+  Property 'title' does not exist on type 'SVGProps<SVGSVGElement>'.
+src/components/common/CountryFlag.tsx(277,184): error TS2322: Type '{ children: Element[]; viewBox: string; className: string; fill: string; stroke: string; strokeWidth: string; strokeLinecap: "round"; strokeLinejoin: "round"; "aria-label": string; title: string; }' is not assignable to type 'SVGProps<SVGSVGElement>'.
+  Property 'title' does not exist on type 'SVGProps<SVGSVGElement>'.
+src/components/language/LanguageSelector.tsx(47,5): error TS2322: Type '(toast: Omit<Toast, "id">) => void' is not assignable to type '(msg: string, type?: "success" | "error" | "info") => void'.
+  Types of parameters 'toast' and 'msg' are incompatible.
+    Type 'string' is not assignable to type 'Omit<Toast, "id">'.
+src/components/layout/Sidebar.tsx(160,9): error TS2304: Cannot find name 'NavLink'.
+src/components/modules/AIPolicyGeneratorModule.tsx(471,37): error TS2339: Property 'split' does not exist on type 'string[]'.
+src/components/modules/AIPolicyGeneratorModule.tsx(480,33): error TS2339: Property 'split' does not exist on type 'string[]'.
+src/components/modules/AIPolicyGeneratorModule.tsx(498,22): error TS2345: Argument of type 'string' is not assignable to parameter of type 'string[]'.
+src/components/policies/Clause52And75AuditEvidenceHub.tsx(45,29): error TS2339: Property 'signatureHash' does not exist on type 'PolicyDigitalSignature'.
+src/components/policies/Clause52And75AuditEvidenceHub.tsx(49,32): error TS2339: Property 'complianceOfficerName' does not exist on type 'TenantCompany'.
+src/components/policies/PolicySignatureModal.tsx(36,57): error TS2551: Property 'approverRole' does not exist on type 'GeneratedDocument'. Did you mean 'approver'?
+src/components/policies/PolicyWaiverRegisterHub.tsx(125,41): error TS2339: Property 'complianceOfficerName' does not exist on type 'TenantCompany'.
+src/components/soa/SoADocumentPreviewModal.tsx(73,100): error TS2554: Expected 1 arguments, but got 2.
+src/components/soa/SoADocumentPreviewModal.tsx(75,61): error TS2554: Expected 1 arguments, but got 2.
+src/components/soa/SoADocumentPreviewModal.tsx(78,61): error TS2554: Expected 1 arguments, but got 2.
+src/components/soa/SoAVersionDiffModal.tsx(91,28): error TS2551: Property 'mappedRiskIds' does not exist on type 'ControlItem'. Did you mean 'mappedRiskCodes'?
+src/context/GRCContext.tsx(2601,7): error TS2322: Type '{ id: string; implementationStatus: "Not Implemented"; verificationStatus: string; category: string; controlCode: string; title: string; framework: string; description: string; guidance: string; ... 18 more ...; mappedEvidenceIds?: string[]; }[]' is not assignable to type 'ControlItem[]'.
+  Type '{ id: string; implementationStatus: "Not Implemented"; verificationStatus: string; category: string; controlCode: string; title: string; framework: string; description: string; guidance: string; ... 18 more ...; mappedEvidenceIds?: string[]; }' is not assignable to type 'ControlItem'.
+    Types of property 'implementationStatus' are incompatible.
+      Type '"Not Implemented"' is not assignable to type '"Planned" | "In Progress" | "Implemented" | "Not Started" | "Monitored" | "Audited" | "Partially Implemented"'. Did you mean '"Implemented"'?
+src/data/initialData.ts(722,3): error TS2739: Type '{ id: string; name: string; contactEmail: string; registeredCategory: string; registeredAddress: { street: string; city: string; state: string; postalCode: string; country: string; }; industryType: string; ... 18 more ...; createdAt: string; }' is missing the following properties from type 'TenantCompany': assignedExternalAuditors, externalAuditTimeline
+src/data/initialData.ts(772,3): error TS2739: Type '{ id: string; name: string; contactEmail: string; registeredCategory: string; registeredAddress: { street: string; city: string; state: string; postalCode: string; country: string; }; industryType: string; ... 18 more ...; createdAt: string; }' is missing the following properties from type 'TenantCompany': assignedExternalAuditors, externalAuditTimeline
+src/main.tsx(9,17): error TS5097: An import path can only end with a '.tsx' extension when 'allowImportingTsExtensions' is enabled.
+src/services/governanceFoundationService.ts(88,26): error TS2551: Property 'mappedRiskIds' does not exist on type 'ControlItem'. Did you mean 'mappedRiskCodes'?
+src/utils/policyLifecycleUtils.ts(194,5): error TS18004: No value exists in scope for the shorthand property 'documentChecksum'. Either declare one or provide an initializer.
+src/utils/rbacPermissions.ts(35,14): error TS2739: Type '{ SUPER_ADMIN: { role: "SUPER_ADMIN"; title: string; category: "Admin"; tier: string; shortDescription: string; fullDescription: string; accentColor: { bg: string; text: string; border: string; ring: string; badge: string; }; capabilities: { ...; }; allowedModuleIds: string[]; restrictedModuleIds: undefined[]; }; .....' is missing the following properties from type 'Record<UserRole, RoleDefinition>': SUPER_ADMINISTRATOR, CISO, EXTERNAL_AUDITOR, GRC_ADMINISTRATOR, GRC_ANALYST
+tests/ai-guardian/characterization-inc2-shared.test.ts(172,48): error TS2345: Argument of type 'string' is not assignable to parameter of type 'TenantScope'.
+tests/ai-guardian/device-enrollment-integration.test.ts(141,31): error TS2339: Property 'success' does not exist on type '{ accessToken: string; tokenType: string; expiresIn: number; deviceThumbprint: string; }'.
+tests/ai-guardian/device-enrollment-integration.test.ts(142,31): error TS2339: Property 'deviceId' does not exist on type '{ accessToken: string; tokenType: string; expiresIn: number; deviceThumbprint: string; }'.
+tests/ai-guardian/device-enrollment-integration.test.ts(190,122): error TS2345: Argument of type '{}' is not assignable to parameter of type 'ClientMetadata'.
+  Type '{}' is missing the following properties from type 'ClientMetadata': browserFamily, extensionVersion
+tests/ai-guardian/device-enrollment-integration.test.ts(200,122): error TS2345: Argument of type '{}' is not assignable to parameter of type 'ClientMetadata'.
+  Type '{}' is missing the following properties from type 'ClientMetadata': browserFamily, extensionVersion
+tests/ai-guardian/device-enrollment-integration.test.ts(208,122): error TS2345: Argument of type '{}' is not assignable to parameter of type 'ClientMetadata'.
+  Type '{}' is missing the following properties from type 'ClientMetadata': browserFamily, extensionVersion
+tests/ai-guardian/device-enrollment-integration.test.ts(217,78): error TS2345: Argument of type '{}' is not assignable to parameter of type 'ClientMetadata'.
+  Type '{}' is missing the following properties from type 'ClientMetadata': browserFamily, extensionVersion
+tests/ai-guardian/device-enrollment-integration.test.ts(363,27): error TS2339: Property 'success' does not exist on type '{ accessToken: string; tokenType: string; expiresIn: number; deviceThumbprint: string; }'.
+tests/ai-guardian/device-enrollment-integration.test.ts(635,46): error TS2345: Argument of type 'string' is not assignable to parameter of type 'TenantScope'.
+tests/ai-guardian/telemetry-policy-integration.test.ts(99,46): error TS2345: Argument of type 'string' is not assignable to parameter of type 'TenantScope'.
+tests/ai-guardian/telemetry-policy-integration.test.ts(105,46): error TS2345: Argument of type 'string' is not assignable to parameter of type 'TenantScope'.
+tests/ai-guardian/ws1-webhook-security.test.ts(309,11): error TS2367: This comparison appears to be unintentional because the types 'ZtnaErrorCode' and '"TENANT_MISMATCH_BLOCKED"' have no overlap.
+tests/ai-guardian/ws1-webhook-security.test.ts(421,11): error TS2367: This comparison appears to be unintentional because the types 'ZtnaErrorCode' and '"CAPABILITY_LOCKED"' have no overlap.
+tests/ai-guardian/ws1-webhook-security.test.ts(447,11): error TS2367: This comparison appears to be unintentional because the types 'ZtnaErrorCode' and '"SERVICE_UNAVAILABLE"' have no overlap.
+tests/auth-security-hardening.test.ts(21,3): error TS2305: Module '"../server/services/AuthSessionService.js"' has no exported member 'getUserByEmail'.
+tests/implementation-orchestration-engine.test.ts(146,5): error TS2353: Object literal may only specify known properties, and 'title' does not exist in type '{ tenantId: string; fileName: string; fileSizeBytes: number; mimeType: string; department: string; owner: string; buffer?: Buffer<ArrayBufferLike>; }'.
+tests/l9c/driverChild.ts(2,7): error TS2451: Cannot redeclare block-scoped variable 'out'.
+tests/l9c/driverChild.ts(4,18): error TS1375: 'await' expressions are only allowed at the top level of a file when that file is a module, but this file has no imports or exports. Consider adding an empty 'export {}' to make this file a module.
+tests/live-monitoring-data-integrity.test.ts(160,9): error TS2345: Argument of type '{ tenantId: string; integrationId: string; connectorId: string; provider: string; resourceScope: string[]; }' is not assignable to parameter of type 'IntegrationBinding'.
+  Type '{ tenantId: string; integrationId: string; connectorId: string; provider: string; resourceScope: string[]; }' is missing the following properties from type 'IntegrationBinding': signatureVerification, receivedFromUntrustedChannel
+tests/live-monitoring-data-integrity.test.ts(187,9): error TS2345: Argument of type '{ tenantId: string; integrationId: string; connectorId: string; provider: string; resourceScope: string[]; }' is not assignable to parameter of type 'IntegrationBinding'.
+  Type '{ tenantId: string; integrationId: string; connectorId: string; provider: string; resourceScope: string[]; }' is missing the following properties from type 'IntegrationBinding': signatureVerification, receivedFromUntrustedChannel
+tests/live-monitoring-data-integrity.test.ts(212,9): error TS2345: Argument of type '{ tenantId: string; integrationId: string; connectorId: string; provider: string; resourceScope: string[]; }' is not assignable to parameter of type 'IntegrationBinding'.
+  Type '{ tenantId: string; integrationId: string; connectorId: string; provider: string; resourceScope: string[]; }' is missing the following properties from type 'IntegrationBinding': signatureVerification, receivedFromUntrustedChannel
+tests/live-monitoring-data-integrity.test.ts(236,7): error TS2322: Type '"POLLING"' is not assignable to type 'MonitoringMode'.
+tests/live-monitoring-data-integrity.test.ts(237,7): error TS2740: Type 'string[]' is missing the following properties from type 'ConnectorCapabilityProfile': supportsWebhookPush, supportsScheduledPolling, supportsIncrementalSync, supportsPagination, and 4 more.
+tests/live-monitoring-data-integrity.test.ts(259,50): error TS2739: Type '{ tenantId: string; integrationId: string; connectorId: string; provider: string; resourceScope: string[]; }' is missing the following properties from type 'IntegrationBinding': signatureVerification, receivedFromUntrustedChannel
+tests/live-monitoring-data-integrity.test.ts(264,50): error TS2739: Type '{ tenantId: string; integrationId: string; connectorId: string; provider: string; resourceScope: string[]; }' is missing the following properties from type 'IntegrationBinding': signatureVerification, receivedFromUntrustedChannel
+tests/live-monitoring-data-integrity.test.ts(289,50): error TS2739: Type '{ tenantId: string; integrationId: string; connectorId: string; provider: string; resourceScope: string[]; }' is missing the following properties from type 'IntegrationBinding': signatureVerification, receivedFromUntrustedChannel
+tests/live-monitoring-data-integrity.test.ts(301,61): error TS2739: Type '{ tenantId: string; integrationId: string; connectorId: string; provider: string; resourceScope: string[]; }' is missing the following properties from type 'IntegrationBinding': signatureVerification, receivedFromUntrustedChannel
+tests/live-monitoring-data-integrity.test.ts(321,7): error TS2322: Type '"POLLING"' is not assignable to type 'MonitoringMode'.
+tests/live-monitoring-data-integrity.test.ts(322,7): error TS2740: Type 'string[]' is missing the following properties from type 'ConnectorCapabilityProfile': supportsWebhookPush, supportsScheduledPolling, supportsIncrementalSync, supportsPagination, and 4 more.
+tests/map-visualization.test.ts(172,10): error TS2367: This comparison appears to be unintentional because the types '"#070D1A"' and '"#1E293B"' have no overlap.
+tests/map-visualization.test.ts(173,10): error TS2367: This comparison appears to be unintentional because the types '"#38BDF8"' and '"#1E293B"' have no overlap.
+tests/map-visualization.test.ts(178,10): error TS2367: This comparison appears to be unintentional because the types '"#E2E8F0"' and '"#FFFFFF"' have no overlap.
+tests/map-visualization.test.ts(179,10): error TS2367: This comparison appears to be unintentional because the types '"#64748B"' and '"#FFFFFF"' have no overlap.
+tests/map-visualization.test.ts(541,10): error TS2367: This comparison appears to be unintentional because the types 'false' and 'true' have no overlap.
+tests/map-visualization.test.ts(697,10): error TS2367: This comparison appears to be unintentional because the types 'false' and 'true' have no overlap.
+tests/policy-procedure-completion.test.ts(248,7): error TS2561: Object literal may only specify known properties, but 'actorEmail' does not exist in type '{ documentId: string; newVersion: string; changeSummary: string; changedSections: string[]; reasonForChange: string; authorEmail: string; authorRole: string; updatedContent: { purpose: string; ... 7 more ...; governanceAndReview: { ...; }; }; }'. Did you mean to write 'authorEmail'?
+tests/policy-procedure-completion.test.ts(411,11): error TS2353: Object literal may only specify known properties, and 'publicationNotes' does not exist in type '{ documentId: string; actorEmail: string; actorRole: string; effectiveDate?: string; }'.
+tests/ztna/schemaGuardChild.ts(4,7): error TS2451: Cannot redeclare block-scoped variable 'out'.
+tests/ztna/schemaGuardChild.ts(12,55): error TS1375: 'await' expressions are only allowed at the top level of a file when that file is a module, but this file has no imports or exports. Consider adding an empty 'export {}' to make this file a module.
+tests/ztna/schemaGuardChild.ts(18,40): error TS1375: 'await' expressions are only allowed at the top level of a file when that file is a module, but this file has no imports or exports. Consider adding an empty 'export {}' to make this file a module.
+tests/ztna/schemaGuardChild.ts(19,40): error TS1375: 'await' expressions are only allowed at the top level of a file when that file is a module, but this file has no imports or exports. Consider adding an empty 'export {}' to make this file a module.
+tests/ztna/schemaGuardChild.ts(20,5): error TS1375: 'await' expressions are only allowed at the top level of a file when that file is a module, but this file has no imports or exports. Consider adding an empty 'export {}' to make this file a module.
+tests/ztna/schemaGuardChild.ts(21,5): error TS1375: 'await' expressions are only allowed at the top level of a file when that file is a module, but this file has no imports or exports. Consider adding an empty 'export {}' to make this file a module.
+tests/ztna/schemaGuardChild.ts(23,18): error TS1375: 'await' expressions are only allowed at the top level of a file when that file is a module, but this file has no imports or exports. Consider adding an empty 'export {}' to make this file a module.
+tests/ztna/schemaGuardChild.ts(24,5): error TS1375: 'await' expressions are only allowed at the top level of a file when that file is a module, but this file has no imports or exports. Consider adding an empty 'export {}' to make this file a module.
+tests/ztna/schemaGuardChild.ts(26,15): error TS1375: 'await' expressions are only allowed at the top level of a file when that file is a module, but this file has no imports or exports. Consider adding an empty 'export {}' to make this file a module.

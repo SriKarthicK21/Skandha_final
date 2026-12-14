@@ -1,0 +1,442 @@
+=== SRC EXACT MATCHES FOR AI GUARDIAN / SHADOW AI / CLAIMS ===
+[HEAD+WT] src/App.tsx:612: 'feat_genai_sentinel', 'mas_feat_sentinel', 'shadow_ai_telemetry',
+[HEAD+WT] src/components/ai/AICopilotDrawer.tsx:67: text: `Hello ${currentUser?.name?.split(' ')[0] || 'GRC Officer'}! 👋 I am your SKANDA AI GRC Chief Consultant. I am analyzing ${organizationService.getOrganiza
+[HEAD+WT] src/components/ai/AICopilotWidget.tsx:539: You can explore mandatory document checklists, 10-step roadmaps, and mock auditor interview flashcards in the Standards and Training Knowledge Hub.`;
+[HEAD+WT] src/components/ai/GeminiMultiTurnChatbot.tsx:129: I maintain our active conversation history and apply specialized role-based system instructions to evaluate your compliance roadmap for **${organizationService.
+[HEAD+WT] src/components/analytics/AIExecutiveBriefingView.tsx:321: SKANDA connects your live controls telemetry, evidence verification backlog, internal audit observations, and compliance roadmap into an authoritative auditor b
+[HEAD+WT] src/components/analytics/AIExecutiveBriefingView.tsx:435: <span>Strategic Roadmap ({data.strategicRecommendations.length})</span>
+[HEAD+WT] src/components/analytics/ComplianceMaturityPdfExportModal.tsx:235: Prioritized 0-30 day, 30-90 day, and cross-framework harmonization remediation roadmaps
+[HEAD+WT] src/components/analytics/complianceSnapshotData.ts:364: deliverableSummary: 'Detailed action matrix specifying control implementation roadmap for remaining unmitigated risks.'
+[HEAD+WT] src/components/audit/AuditCalendarView.tsx:79: const [currentDate, setCurrentDate] = useState<Date>(() => new Date(2026, 8, 1)); // Default Sept 2026 for alignment with demo roadmap
+[HEAD+WT] src/components/auth/LoginPage.tsx:1300: aria-label="Unlock account for testing in development environment"
+[HEAD+WT] src/components/compliance/ComplianceHeatmapSidebar.tsx:706: Maturity Advancement Roadmap
+[HEAD+WT] src/components/compliance/EvidencePipelineWorkspaceModal.tsx:396: <span>Zero-Trust Ingestion Engine Active</span>
+[HEAD+WT] src/components/compliance/InteractiveStageWorkspaceModal.tsx:617: Departmental accountability matrix ensures no single operational silo blocks the enterprise certification roadmap.
+[HEAD+WT] src/components/compliance/OrganizationalComplianceGuidelinesView.tsx:537: <span>Step-by-Step Implementation Roadmap & Readiness</span>
+[HEAD+WT] src/components/dashboard/CompositeHealthIndexCard.tsx:524: <span>Remediation Roadmap</span>
+[HEAD+WT] src/components/dashboard/CompositeHealthIndexCard.tsx:530: {/* Full Modal: Composite Health Index Deep-Dive & Gap Remediation Roadmap */}
+[HEAD+WT] src/components/dashboard/CompositeHealthIndexCard.tsx:606: {/* Gap Analysis & Action Roadmap */}
+[HEAD+WT] src/components/dashboard/FrameworkMappingWidget.tsx:1178: Recommended 4-Step Dual-Attestation Roadmap
+[HEAD+WT] src/components/dashboard/ImplementationJourneyLifecycle.tsx:102: <span>24-Stage Roadmap</span>
+[HEAD+WT] src/components/dashboard/dashboardLayoutTypes.ts:189: category: 'Program Roadmap',
+[HEAD+WT] src/components/dashboard/dashboardLayoutTypes.ts:195: priorityTag: 'Roadmap Milestone',
+[HEAD+WT] src/components/departments/DepartmentPolicyAnalyzer.tsx:520: {/* VIEW 3: Gap Remediation Priority Roadmap */}
+[HEAD+WT] src/components/framework-factory/FrameworkMigrationView.tsx:64: {/* Migration Roadmap Top Card */}
+[HEAD+WT] src/components/framework-factory/FrameworkMigrationView.tsx:68: MIGRATION ROADMAP • {activePlan?.sourceVersion} TO {activePlan?.targetVersion}
+[HEAD+WT] src/components/guidance/ConsultantGuidanceBar.tsx:54: expectedOutput: 'Automated Statement of Applicability (SoA) and personalized 7-phase compliance implementation roadmap.',
+[HEAD+WT] src/components/guidance/ConsultantGuidanceBar.tsx:124: inProgress: 'Executing active compliance roadmap milestones according to your industry profile.',
+[HEAD+WT] src/components/iso/ISOImplementationJourneyModule.tsx:170: 24-Stage ISO 27001:2022 Implementation Roadmap
+[HEAD+WT] src/components/iso/ISOTimelineProgressTracker.tsx:133: 20-Stage Implementation Roadmap
+[HEAD+WT] src/components/iso/ISOTimelineProgressTracker.tsx:224: <span className="font-semibold text-slate-300">20-Stage Roadmap Completion</span>
+[HEAD+WT] src/components/journey/ConsultantJourneyNavigator.tsx:87: summary: 'Auto-generate 7-phase implementation roadmap, assign departmental owners, and schedule milestones.',
+[HEAD+WT] src/components/journey/ConsultantJourneyNavigator.tsx:89: keyOutputs: ['7-Phase Implementation Roadmap', 'Resource Allocation Matrix', 'Executive Milestone Calendar'],
+[HEAD+WT] src/components/landing/LandingPage.tsx:13: // 6. Framework Coverage (14 frameworks with Available / In Dev / Roadmap badges)
+[HEAD+WT] src/components/landing/LandingPage.tsx:14: // 7. AI-Powered GRC (Dual block: AI Copilot & AI Guardian)
+[HEAD+WT] src/components/landing/LandingPage.tsx:179: : fw.status === 'IN_DEVELOPMENT'
+[HEAD+WT] src/components/landing/LandingPage.tsx:181: : LANDING_TOKENS.colors.statusRoadmapBg;
+[WT_ONLY] src/components/landing/landingContent.ts:75: status: 'AVAILABLE' | 'IN_DEVELOPMENT' | 'ROADMAP';
+[WT_ONLY] src/components/landing/landingContent.ts:108: { label: 'New to Compliance', description: 'Guided 4-step roadmap for teams without GRC experience.', href: '#how-it-works' },
+[WT_ONLY] src/components/landing/landingContent.ts:229: title: 'Build Your Compliance Roadmap',
+[WT_ONLY] src/components/landing/landingContent.ts:347: status: 'IN_DEVELOPMENT',
+[WT_ONLY] src/components/landing/landingContent.ts:348: statusLabel: 'In development',
+[WT_ONLY] src/components/landing/landingContent.ts:356: status: 'IN_DEVELOPMENT',
+[WT_ONLY] src/components/landing/landingContent.ts:357: statusLabel: 'In development',
+[WT_ONLY] src/components/landing/landingContent.ts:365: status: 'ROADMAP',
+[WT_ONLY] src/components/landing/landingContent.ts:366: statusLabel: 'Roadmap – not yet available',
+[WT_ONLY] src/components/landing/landingContent.ts:374: status: 'ROADMAP',
+[WT_ONLY] src/components/landing/landingContent.ts:375: statusLabel: 'Roadmap – not yet available',
+[WT_ONLY] src/components/landing/landingContent.ts:399: title: 'SKANDA AI Guardian',
+[WT_ONLY] src/components/landing/landingContent.ts:400: badge: 'Roadmap / In Development',
+[WT_ONLY] src/components/landing/landingContent.ts:404: 'Enterprise telemetry schema v2 designed for real-time prompt data classification.',
+[WT_ONLY] src/components/landing/landingContent.ts:405: 'Privacy-first architecture: individual surveillance and employee monitoring strictly locked.',
+[WT_ONLY] src/components/landing/landingTokens.ts:42: statusRoadmapBg: 'bg-slate-800/60 border-slate-700/50 text-slate-300',
+[HEAD+WT] src/components/mas/ComplianceGapVisualization.tsx:3972: Shadow AI
+[HEAD+WT] src/components/mas/MASRegulatoryAIAdvisor.tsx:226: showToast('Corrective Action Plan (CAPA) ticket issued with recommended remediation roadmap!');
+[HEAD+WT] src/components/mas/MASRegulatoryAIAdvisor.tsx:882: <span>Issue CAPA Finding with Compensating Roadmap</span>
+[HEAD+WT] src/components/mas/MASTRMComplianceFlowDashboard.tsx:77: 'flow_dashboard' | 'journey_roadmap' | 'discovery_wizard' | 'modules_directory' | 'module_detail' | 'gap_visualization' | 'audit_report' | 'ongoing_monitor' | '
+[HEAD+WT] src/components/mas/MASTRMComplianceFlowDashboard.tsx:112: setViewMode('journey_roadmap');
+[HEAD+WT] src/components/mas/MASTRMComplianceFlowDashboard.tsx:282: onClick={() => setViewMode('journey_roadmap')}
+[HEAD+WT] src/components/mas/MASTRMComplianceFlowDashboard.tsx:284: viewMode === 'journey_roadmap'
+[HEAD+WT] src/components/mas/MASTRMComplianceFlowDashboard.tsx:289: 18-Stage Roadmap
+[HEAD+WT] src/components/mas/MASTRMComplianceFlowDashboard.tsx:496: {/* View Mode 1: Journey Roadmap */}
+[HEAD+WT] src/components/mas/MASTRMComplianceFlowDashboard.tsx:497: {viewMode === 'journey_roadmap' && (
+[HEAD+WT] src/components/mas/MASTRMComplianceRoadmap.tsx:172: description: 'Formulate NIST PQC roadmap per MAS Notice 655 and mandate dual-custody ceremony logs for Hardware Security Module master keys.',
+[HEAD+WT] src/components/mas/MASTRMComplianceRoadmap.tsx:181: evidenceRequired: 'Cryptographic Inventory, PQC Roadmap Document, HSM Key Custody Attestation',
+[HEAD+WT] src/components/mas/MASTRMComplianceRoadmap.tsx:346: export const MASTRMComplianceRoadmap: React.FC = () => {
+[HEAD+WT] src/components/mas/MASTRMComplianceRoadmap.tsx:357: const saved = localStorage.getItem('mas_compliance_roadmap_tasks');
+[HEAD+WT] src/components/mas/MASTRMComplianceRoadmap.tsx:372: localStorage.setItem('mas_compliance_roadmap_tasks', JSON.stringify(newTasks));
+[HEAD+WT] src/components/mas/MASTRMComplianceRoadmap.tsx:378: // View state: 'timeline' (Gantt-style Roadmap) vs 'grid' (Domain Cards) vs 'tasks' (Prioritized Action Ledger)
+[HEAD+WT] src/components/mas/MASTRMComplianceRoadmap.tsx:426: // Overall Roadmap Progress Metrics
+[HEAD+WT] src/components/mas/MASTRMComplianceRoadmap.tsx:472: // Group tasks by domain for Roadmap views
+[HEAD+WT] src/components/mas/MASTRMComplianceRoadmap.tsx:582: // Reset to initial master roadmap
+[HEAD+WT] src/components/mas/MASTRMComplianceRoadmap.tsx:584: if (safeConfirm('Reset all roadmap tasks to official MAS TRM 2026 master templates?')) {
+[HEAD+WT] src/components/mas/MASTRMComplianceRoadmap.tsx:647: MAS TRM Compliance Roadmap
+[HEAD+WT] src/components/mas/MASTRMComplianceRoadmap.tsx:796: Gantt Timeline Roadmap
+[HEAD+WT] src/components/mas/MASTRMComplianceRoadmap.tsx:876: {/* VIEW A: GANTT TIMELINE ROADMAP */}
+[HEAD+WT] src/components/mas/MASTRMComplianceRoadmap.tsx:884: Project Timeline & Audit Countdown Roadmap (2026)
+[HEAD+WT] src/components/mas/MASTRMComplianceRoadmap.tsx:1277: Reset Roadmap Defaults
+[HEAD+WT] src/components/mas/MASTRMComplianceRoadmap.tsx:1615: Save Task to Roadmap
+[HEAD+WT] src/components/mas/MASTRMComplianceRoadmap.tsx:1642: Adjusting this date recalibrates the live audit countdown clock, Phase 4 milestone gate, and roadmap compliance deadlines for all 14 MAS TRM domains.
+[HEAD+WT] src/components/mas/MASTRMImplementationJourney.tsx:65: MAS Technology Risk Management Implementation Roadmap
+[HEAD+WT] src/components/mas/RegulatoryMilestoneTracker.tsx:181: description: 'Statutory 14-day comprehensive root-cause analysis submitted with CAPA roadmap and Board TRMC signoff.',
+[HEAD+WT] src/components/mas/realtime/FEATGenAIRiskSentinel.tsx:122: const [activeTab, setActiveTab] = useState<'SHADOW_AI' | 'MODEL_DRIFT' | 'AI_VENDOR_SUPPLY'>('SHADOW_AI');
+[HEAD+WT] src/components/mas/realtime/FEATGenAIRiskSentinel.tsx:443: onClick={() => setActiveTab('SHADOW_AI')}
+[HEAD+WT] src/components/mas/realtime/FEATGenAIRiskSentinel.tsx:445: activeTab === 'SHADOW_AI'
+[HEAD+WT] src/components/mas/realtime/FEATGenAIRiskSentinel.tsx:451: <span>1. Shadow AI & Prompt DLP Telemetry</span>
+[HEAD+WT] src/components/mas/realtime/FEATGenAIRiskSentinel.tsx:485: {/* TAB 1: SHADOW AI & PROMPT TELEMETRY */}
+[HEAD+WT] src/components/mas/realtime/FEATGenAIRiskSentinel.tsx:486: {activeTab === 'SHADOW_AI' && (
+[HEAD+WT] src/components/mas/realtime/FEATGenAIRiskSentinel.tsx:592: Live Prompt Ingestion & Shadow AI Stream
+[HEAD+WT] src/components/mas/workflow/MASComplianceWorkflowModule.tsx:896: Comprehensive written investigation report with root cause analysis and CAPA roadmap submitted within 7 calendar days.
+[HEAD+WT] src/components/modules/ISO27001ClausesModule.tsx:385: { title: 'Annual ISMS Continual Improvement Roadmap & Maturity Targets', description: 'Measurable multi-year capability enhancements approved by leadership.', c
+[HEAD+WT] src/components/modules/ISO27001ClausesModule.tsx:396: auditCheck: 'Review annual maturity improvement roadmap and post-incident lessons learned implementations.',
+[HEAD+WT] src/components/modules/ISO27001ClausesModule.tsx:399: mandatoryArtifacts: ['Continual Improvement Maturity Roadmap', 'Security Enhancement Program Deliverables']
+[HEAD+WT] src/components/modules/MASTRMDashboardModule.tsx:30: import { MASTRMComplianceRoadmap } from '../mas/MASTRMComplianceRoadmap';
+[HEAD+WT] src/components/modules/MASTRMDashboardModule.tsx:45: const [dashboardView, setDashboardView] = useState<'overview' | 'roadmap' | 'industry_benchmark'>('overview');
+[HEAD+WT] src/components/modules/MASTRMDashboardModule.tsx:111: onClick={() => setDashboardView(dashboardView === 'roadmap' ? 'overview' : 'roadmap')}
+[HEAD+WT] src/components/modules/MASTRMDashboardModule.tsx:113: dashboardView === 'roadmap'
+[HEAD+WT] src/components/modules/MASTRMDashboardModule.tsx:119: {dashboardView === 'roadmap' ? 'Exit to Executive View' : 'Compliance Roadmap (Q4 Audit)'}
+[HEAD+WT] src/components/modules/MASTRMDashboardModule.tsx:262: {/* Navigation Tabs: Executive Overview vs. MAS TRM Compliance Roadmap */}
+[HEAD+WT] src/components/modules/MASTRMDashboardModule.tsx:277: onClick={() => setDashboardView('roadmap')}
+[HEAD+WT] src/components/modules/MASTRMDashboardModule.tsx:279: dashboardView === 'roadmap'
+[HEAD+WT] src/components/modules/MASTRMDashboardModule.tsx:285: MAS TRM Compliance Roadmap
+[HEAD+WT] src/components/modules/MASTRMDashboardModule.tsx:314: {/* View Branching: Roadmap View vs Industry Benchmark vs Executive Overview */}
+[HEAD+WT] src/components/modules/MASTRMDashboardModule.tsx:315: {dashboardView === 'roadmap' ? (
+[HEAD+WT] src/components/modules/MASTRMDashboardModule.tsx:316: <MASTRMComplianceRoadmap />
+[HEAD+WT] src/components/modules/RegulatoryChangeSourceRegistryModule.tsx:299: Supervisory focus on algorithmic trading model governance, post-quantum cryptographic roadmap, Endpoint Detection and Response (EDR) mandates on 100% of devices
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:60: import { exportRoadmapToPDF } from '../../utils/roadmapPdfExporter';
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:85: export interface RoadmapTrajectoryPoint {
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:123: const RoadmapCustomTooltip: React.FC<{
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:131: const data: RoadmapTrajectoryPoint = payload[0]?.payload;
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:363: interface RoadmapSvgTimelineProps {
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:364: trajectoryPoints: RoadmapTrajectoryPoint[];
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:366: onSelectMilestone: (point: RoadmapTrajectoryPoint) => void;
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:371: const RoadmapSvgTimeline: React.FC<RoadmapSvgTimelineProps> = ({
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:437: <linearGradient id="roadmapSpineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:459: <filter id="svgRoadmapGlow" x="-20%" y="-20%" width="140%" height="140%">
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:482: stroke="url(#roadmapSpineGrad)"
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:839: const [activeTab, setActiveTab] = useState<'roadmap' | 'maturity_scorecard' | 'domain_readiness' | 'maturity_trends' | 'deadlines' | 'executive_pack' | 'ai_brie
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:843: const [roadmapSearchQuery, setRoadmapSearchQuery] = useState<string>('');
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:844: const [roadmapStatusFilter, setRoadmapStatusFilter] = useState<'ALL' | 'Completed' | 'In Progress' | 'Upcoming'>('ALL');
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:1021: const roadmapTrajectoryData: RoadmapTrajectoryPoint[] = useMemo(() => {
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:1692: const filteredRoadmapTrajectoryData: RoadmapTrajectoryPoint[] = useMemo(() => {
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:1693: const q = roadmapSearchQuery.trim().toLowerCase();
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:1695: return roadmapTrajectoryData.filter(point => {
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:1697: if (roadmapStatusFilter !== 'ALL' && point.status !== roadmapStatusFilter) {
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:1729: }, [roadmapTrajectoryData, roadmapSearchQuery, roadmapStatusFilter]);
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:1731: // Aggregate all matching specific tasks across the entire roadmap
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:1733: const q = roadmapSearchQuery.trim().toLowerCase();
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:1744: roadmapTrajectoryData.forEach(point => {
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:1771: }, [roadmapTrajectoryData, roadmapSearchQuery]);
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:1775: const q = roadmapSearchQuery.trim().toLowerCase();
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:1779: const trajPoint = roadmapTrajectoryData.find(pt => pt.milestoneId === m.id || pt.phase === m.phase);
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:1787: if (roadmapStatusFilter !== 'ALL' && m.status !== roadmapStatusFilter) {
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:1816: }, [milestones, roadmapTrajectoryData, roadmapSearchQuery, roadmapStatusFilter]);
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2010: await exportRoadmapToPDF({
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2014: trajectoryPoints: filteredRoadmapTrajectoryData,
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2015: searchQuery: roadmapSearchQuery,
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2016: statusFilter: roadmapStatusFilter,
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2017: chartElementId: 'roadmap-trajectory-chart'
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2022: console.error('Failed to export roadmap PDF:', err);
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2116: <h4 className="text-xs font-bold text-white">Roadmap GRC Report Downloaded</h4>
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2117: <p className="text-xs text-slate-300">ISO/IEC 27001:2022 Executive Roadmap PDF saved successfully.</p>
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2139: <span>SKANDA • ISO/IEC 27001:2022 Compliance Roadmap</span>
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2146: {t('reports:title', 'Compliance Roadmap & Audit Readiness Trajectory')}
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2192: title="Download High-Resolution GRC Roadmap Report PDF"
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2204: title="Print Executive Roadmap"
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2293: onClick={() => setActiveTab('roadmap')}
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2295: activeTab === 'roadmap'
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2301: <span>Milestone & Trajectory Roadmap</span>
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2414: {/* TAB 1: ROADMAP & TRAJECTORY */}
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2415: {activeTab === 'roadmap' && (
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2417: {/* Roadmap Search & Filter Bar */}
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2425: value={roadmapSearchQuery}
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2426: onChange={(e) => setRoadmapSearchQuery(e.target.value)}
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2427: placeholder="Filter roadmap milestones or specific tasks by name, assignee, clause (e.g. 'CrowdStrike', 'Scope', 'SriKarthiK', 'Internal Audit', 'Okta')..."
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2430: {roadmapSearchQuery && (
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2432: onClick={() => setRoadmapSearchQuery('')}
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2446: onClick={() => setRoadmapStatusFilter(st)}
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2448: roadmapStatusFilter === st
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2467: const isActive = roadmapSearchQuery.toLowerCase() === tag.toLowerCase();
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2471: onClick={() => setRoadmapSearchQuery(isActive ? '' : tag)}
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2487: {filteredRoadmapTrajectoryData.length} / {roadmapTrajectoryData.length} Milestones
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2489: {roadmapSearchQuery && (
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2498: title="Export Current Filtered Roadmap View to PDF"
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2505: <span>Export Roadmap PDF</span>
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2513: {roadmapSearchQuery && allMatchingTasks.length > 0 && (
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2525: Tasks Matching "{roadmapSearchQuery}" ({allMatchingTasks.length})
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2588: <RoadmapSvgTimeline
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2589: trajectoryPoints={filteredRoadmapTrajectoryData}
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2596: searchQuery={roadmapSearchQuery}
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2597: statusFilter={roadmapStatusFilter}
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2602: id="roadmap-trajectory-chart"
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2603: key={`chart-${roadmapStatusFilter}-${roadmapSearchQuery}`}
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2644: {filteredRoadmapTrajectoryData.length === 0 ? (
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2649: No compliance milestone or contributing task matched "{roadmapSearchQuery}". Try clearing your search query or switching your status filter.
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2653: setRoadmapSearchQuery('');
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2654: setRoadmapStatusFilter('ALL');
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2664: <ComposedChart data={filteredRoadmapTrajectoryData} margin={{ top: 10, right: 20, bottom: 25, left: -10 }}>
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2685: content={<RoadmapCustomTooltip searchQuery={roadmapSearchQuery} />}
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2733: setRoadmapSearchQuery('');
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2734: setRoadmapStatusFilter('ALL');
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2745: No milestone stage-gates match "{roadmapSearchQuery}".
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2749: key={`milestones-${roadmapStatusFilter}-${roadmapSearchQuery}`}
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2765: const q = roadmapSearchQuery.trim().toLowerCase();
+[HEAD+WT] src/components/modules/ReportsAnalyticsModule.tsx:2910: const q = roadmapSearchQuery.trim().toLowerCase();
+[HEAD+WT] src/components/modules/StandardsTrainingHubModule.tsx:47: const [activeTab, setActiveTab] = useState<'overview' | 'mandatory_docs' | 'roadmap' | 'auditor_defense' | 'trainer_sandbox' | 'annex_sl' | 'policy_engine'>('ov
+[HEAD+WT] src/components/modules/StandardsTrainingHubModule.tsx:168: Access definitive mandatory documentation checklists, 10-step implementation roadmaps, Annex SL synergies,
+[HEAD+WT] src/components/modules/StandardsTrainingHubModule.tsx:388: onClick={() => setActiveTab('roadmap')}
+[HEAD+WT] src/components/modules/StandardsTrainingHubModule.tsx:390: activeTab === 'roadmap'
+[HEAD+WT] src/components/modules/StandardsTrainingHubModule.tsx:396: <span>10-Step Roadmap</span>
+[HEAD+WT] src/components/modules/StandardsTrainingHubModule.tsx:622: {/* TAB 3: 10-STEP ROADMAP */}
+[HEAD+WT] src/components/modules/StandardsTrainingHubModule.tsx:623: {activeTab === 'roadmap' && (
+[HEAD+WT] src/components/modules/StandardsTrainingHubModule.tsx:629: <span>10-Step Implementation Roadmap: {selectedStandard.code}</span>
+[HEAD+WT] src/components/modules/StandardsTrainingHubModule.tsx:638: {selectedStandard.implementationRoadmap.map((step) => {
+[HEAD+WT] src/components/modules/StandardsTrainingHubModule.tsx:776: 'What is the 10-step roadmap for ISO 9001?',
+[HEAD+WT] src/components/modules/StatementOfApplicabilityModule.tsx:56: import { ISO27001ReadinessRoadmapCard } from '../soa/ISO27001ReadinessRoadmapCard';
+[HEAD+WT] src/components/modules/StatementOfApplicabilityModule.tsx:541: {/* ISO 27001 CERTIFICATION READINESS ROADMAP (5-Step Execution Card) */}
+[HEAD+WT] src/components/modules/StatementOfApplicabilityModule.tsx:542: <ISO27001ReadinessRoadmapCard
+[HEAD+WT] src/components/modules/StatementOfApplicabilityModule.tsx:979: <option value="Planned">Planned (Not Started / Roadmapped)</option>
+[HEAD+WT] src/components/modules/SupportingModules.tsx:9: import { AutomaticComplianceRoadmap } from '../roadmap/AutomaticComplianceRoadmap';
+[HEAD+WT] src/components/modules/SupportingModules.tsx:126: Remediation Action Roadmap
+[HEAD+WT] src/components/modules/SupportingModules.tsx:246: <h3 className="text-sm font-bold text-white">Prioritized Gap Remediation Roadmap</h3>
+[HEAD+WT] src/components/modules/SupportingModules.tsx:470: <AutomaticComplianceRoadmap />
+[HEAD+WT] src/components/modules/SupportingModules.tsx:699: // --- 8. Reports & Analytics / Compliance Roadmap Module ---
+[HEAD+WT] src/components/navigation/CommandPalette.tsx:455: subtitle: '17 global standards, mandatory checklists, 10-step roadmaps, and auditor Q&As',
+[HEAD+WT] src/components/navigation/CommandPalette.tsx:818: title: 'Compliance Roadmap & Analytics Report',
+[HEAD+WT] src/components/navigation/CommandPalette.tsx:819: subtitle: 'Comprehensive implementation roadmap, milestone milestones & PDF export',
+[HEAD+WT] src/components/navigation/CommandPalette.tsx:823: keywords: ['roadmap', 'analytics', 'report', 'milestones', 'pdf', 'export'],
+[HEAD+WT] src/components/navigation/CommandPalette.tsx:826: showToast({ title: 'Opened Compliance Roadmap & Analytics', type: 'info' });
+[HEAD+WT] src/components/onboarding/EnterpriseOnboardingWizard.tsx:809: <span>Discovery Roadmap</span>
+[HEAD+WT] src/components/presentation/ExecutivePresentationModal.tsx:134: ## 5. Implementation Roadmap
+[HEAD+WT] src/components/roadmap/AutomaticComplianceRoadmap.tsx:29: export interface RoadmapMilestone {
+[HEAD+WT] src/components/roadmap/AutomaticComplianceRoadmap.tsx:44: export interface RoadmapPhase {
+[HEAD+WT] src/components/roadmap/AutomaticComplianceRoadmap.tsx:50: milestones: RoadmapMilestone[];
+[HEAD+WT] src/components/roadmap/AutomaticComplianceRoadmap.tsx:54: export const AutomaticComplianceRoadmap: React.FC = () => {
+[HEAD+WT] src/components/roadmap/AutomaticComplianceRoadmap.tsx:60: const [selectedMilestone, setSelectedMilestone] = useState<RoadmapMilestone | null>(null);
+[HEAD+WT] src/components/roadmap/AutomaticComplianceRoadmap.tsx:63: const phases: RoadmapPhase[] = [
+[HEAD+WT] src/components/roadmap/AutomaticComplianceRoadmap.tsx:472: // Overall roadmap metrics
+[HEAD+WT] src/components/roadmap/AutomaticComplianceRoadmap.tsx:489: const handleExportRoadmap = () => {
+[HEAD+WT] src/components/roadmap/AutomaticComplianceRoadmap.tsx:491: title: 'Roadmap Exported',
+[HEAD+WT] src/components/roadmap/AutomaticComplianceRoadmap.tsx:492: message: 'Exporting Skanda Implementation Roadmap Dossier (PDF/JSON) with 7-phase timeline and milestones...',
+[HEAD+WT] src/components/roadmap/AutomaticComplianceRoadmap.tsx:508: <span>Automated Compliance Roadmap</span>
+[HEAD+WT] src/components/roadmap/AutomaticComplianceRoadmap.tsx:521: Automated roadmap engineered from Big-4 consulting methodologies. Seamlessly transitions your organization
+[HEAD+WT] src/components/roadmap/AutomaticComplianceRoadmap.tsx:608: onClick={handleExportRoadmap}
+[HEAD+WT] src/components/roadmap/AutomaticComplianceRoadmap.tsx:612: <span>Export Roadmap</span>
+[HEAD+WT] src/components/soa/ControlPerformanceDashboard.tsx:443: Roadmapped
+[HEAD+WT] src/components/soa/ControlPerformanceDashboard.tsx:447: Scheduled on the multi-quarter compliance roadmap or formally excluded with defensible Clause 6.1.3 rationales.
+[HEAD+WT] src/components/soa/ISO27001ReadinessRoadmapCard.tsx:26: interface ISO27001ReadinessRoadmapCardProps {
+[HEAD+WT] src/components/soa/ISO27001ReadinessRoadmapCard.tsx:36: export const ISO27001ReadinessRoadmapCard: React.FC<ISO27001ReadinessRoadmapCardProps> = ({
+[HEAD+WT] src/components/soa/ISO27001ReadinessRoadmapCard.tsx:157: Lead Consultant Roadmap
+[HEAD+WT] src/components/soa/ISO27001ReadinessRoadmapCard.tsx:175: <span>{isExpanded ? 'Collapse Roadmap' : 'Expand Roadmap'}</span>
+[HEAD+WT] src/components/soa/SoAControlRemediationDrawer.tsx:324: <option value="Not Started">Planned (Roadmap Target)</option>
+[HEAD+WT] src/components/soa/SoAControlRemediationDrawer.tsx:418: <span className="text-xs text-slate-400 font-mono">Cl. 6.1.3 Roadmap</span>
+[HEAD+WT] src/components/soa/SoAJustificationWorkflowModal.tsx:482: <option value="Not Started">Planned (Not Started / Roadmapped)</option>
+[HEAD+WT] src/components/workspaces/ComplianceWorkspace.tsx:403: { id: 'journey', label: '24-Stage Roadmap' },
+[HEAD+WT] src/components/workspaces/ComplianceWorkspace.tsx:453: { id: 'journey', label: '18-Stage Roadmap' },
+[HEAD+WT] src/data/complianceGuidelinesMasterData.ts:414: practicalAction: 'Embed privacy checkpoints in product roadmaps and architecture reviews prior to feature release.'
+[HEAD+WT] src/data/complianceGuidelinesMasterData.ts:654: 'Approve the organization AI Risk Tolerance and strategic AI deployment roadmap.',
+[HEAD+WT] src/data/complianceProgramsMaster.ts:465: 'Enterprise Architecture Roadmap',
+[HEAD+WT] src/data/departmentScopeMasterData.ts:510: 'A.8.29 Security testing in development and acceptance',
+[HEAD+WT] src/data/departmentScopeMasterData.ts:1326: 'A.8.29 Security testing in development and acceptance',
+[HEAD+WT] src/data/dpdpMasterData.ts:754: recommendedEvidence: ['TDSAT Appellate Escalation Roadmap', 'External Legal Counsel Retainer Framework'],
+[HEAD+WT] src/data/dpdpTrainingGapData.ts:1149: md += `## 3. Recommended Implementation Roadmap & Next Steps\n\n`;
+[HEAD+WT] src/data/frameworkMasterCatalogData.ts:1454: description: 'Comprehensive transition roadmap transitioning from 114 Annex A controls across 14 domains to 93 controls organized into 4 modern themes (Organiza
+[HEAD+WT] src/data/frameworkPreviewData.ts:384: auditOutcomeDeliverable: 'NIST CSF 2.0 Maturity Profile (Current vs. Target Tier) & Gap Remediation Roadmap',
+[HEAD+WT] src/data/industryTechRiskMasterData.ts:296: 'Is customer personal data (PII) masked or synthesized in development environments?'
+[HEAD+WT] src/data/industryTechRiskMasterData.ts:371: 'Detailed Remediation Action Plan (CAPA Roadmap) with cost/resource estimates'
+[HEAD+WT] src/data/initialData.ts:925: // Planned controls (scheduled in roadmap)
+[HEAD+WT] src/data/initialData.ts:935: implementationNotes: `[Remediation Plan - ISO 27001 Roadmap Target]\n- Objective: Architecture evaluation and toolchain vendor selection in Q3.\n- Lead: DevSecO
+[HEAD+WT] src/data/iso27001_2022_masterControls.ts:1337: acceptanceCriteria: 'Zero real production PII in development or test environments; dynamic masking enforced on UI displays.',
+[HEAD+WT] src/data/iso27001_2022_masterControls.ts:1651: title: 'Security testing in development and acceptance',
+[HEAD+WT] src/data/iso42001ExtendedMasterData.ts:538: controlTitle: 'Security testing in development and acceptance',
+[HEAD+WT] src/data/iso42001ExtendedMasterData.ts:840: inclusionJustification: 'Prevents employee misuse, confidential data leakage, and unvetted shadow AI tool adoption.',
+[HEAD+WT] src/data/iso42001ExtendedMasterData.ts:849: auditGuidance: 'Acceptable use policies governing generative AI prompt inputs, confidential code review, and shadow AI bans.'
+[HEAD+WT] src/data/iso42001MasterData.ts:181: guidance: 'Conduct mandatory workforce training on acceptable use of AI, shadow AI risks, reporting concerns, and algorithmic transparency.',
+[HEAD+WT] src/data/iso42001MasterData.ts:823: justification: 'Prevents employee misuse, confidential data leakage, and unvetted shadow AI tool adoption.',
+[HEAD+WT] src/data/masChecklist2026MasterData.ts:646: expertPractitionerTip: "EOL systems are the single highest-risk finding in Singapore financial institutions — and MAS knows it. Legacy systems running end-of-li
+[HEAD+WT] src/data/masChecklist2026MasterData.ts:813: "Obtain annual Board/CRO risk acceptance with committed retirement roadmaps."
+[HEAD+WT] src/data/masChecklist2026MasterData.ts:1169: description: "Development and production environments strictly separated — production data not used in development or test environments without formal approval 
+[HEAD+WT] src/data/masChecklist2026MasterData.ts:1360: description: "Data masking / anonymisation applied in non-production environments — production customer data not accessible in development, test, or analytics e
+[HEAD+WT] src/data/masChecklist2026MasterData.ts:1447: title: "Annual Cryptographic Review & Post-Quantum Roadmap",
+[HEAD+WT] src/data/masChecklist2026MasterData.ts:1448: description: "Cryptographic standards reviewed annually — algorithm agility plan in place; quantum-resistant migration roadmap documented for long-dated sensiti
+[HEAD+WT] src/data/masChecklist2026MasterData.ts:1452: "Document roadmap for migrating to quantum-resistant hybrid algorithms."
+[HEAD+WT] src/data/masRegulatoryMasterData.ts:519: title: 'Mandatory Implementation of Quantum-Resistant Cryptography Roadmap & Continuous EDR',
+[HEAD+WT] src/data/masTRMRequirements2021.ts:503: 'Technology refresh roadmap funded and executed ahead of vendor deprecation dates.',
+[HEAD+WT] src/data/masTRMRequirements2021.ts:1107: 'AASE Remediation Roadmap & SIEM Purple Team Detection Updates'
+[HEAD+WT] src/data/rolePreparationData.ts:368: description: 'Actionable treatment roadmap detailing chosen mitigation strategy (Mitigate, Transfer, Avoid, Accept) with assigned deadlines.',
+[HEAD+WT] src/data/standardsKnowledgeData.ts:3: // lead auditor expectations, and 10-step roadmaps for all 17 Standards and Training domains.
+[HEAD+WT] src/data/standardsKnowledgeData.ts:52: implementationRoadmap: ImplementationStep[];
+[HEAD+WT] src/data/standardsKnowledgeData.ts:119: implementationRoadmap: [
+[HEAD+WT] src/data/standardsKnowledgeData.ts:157: { id: 'doc-42k-1', title: 'AIMS Scope & AI System Inventory', clauseRef: 'Clause 4.3 & Annex A.2', isMandatory: true, purpose: 'Complete catalog of all AI model
+[HEAD+WT] src/data/standardsKnowledgeData.ts:181: implementationRoadmap: [
+[HEAD+WT] src/data/standardsKnowledgeData.ts:240: implementationRoadmap: [
+[HEAD+WT] src/data/standardsKnowledgeData.ts:299: implementationRoadmap: [
+[HEAD+WT] src/data/standardsKnowledgeData.ts:355: implementationRoadmap: [
+[HEAD+WT] src/data/standardsKnowledgeData.ts:410: implementationRoadmap: [
+[HEAD+WT] src/data/standardsKnowledgeData.ts:466: implementationRoadmap: [
+[HEAD+WT] src/data/standardsKnowledgeData.ts:523: implementationRoadmap: [
+[HEAD+WT] src/data/standardsKnowledgeData.ts:580: implementationRoadmap: [
+[HEAD+WT] src/data/standardsKnowledgeData.ts:636: implementationRoadmap: [
+[HEAD+WT] src/data/standardsKnowledgeData.ts:695: implementationRoadmap: [
+[HEAD+WT] src/data/standardsKnowledgeData.ts:753: implementationRoadmap: [
+[HEAD+WT] src/data/standardsKnowledgeData.ts:811: implementationRoadmap: [
+[HEAD+WT] src/data/standardsKnowledgeData.ts:869: implementationRoadmap: [
+[HEAD+WT] src/data/standardsKnowledgeData.ts:928: implementationRoadmap: [
+[HEAD+WT] src/data/standardsKnowledgeData.ts:947: 'Accelerates client implementation timelines by 60% using proven Standards and Training roadmaps',
+[HEAD+WT] src/data/standardsKnowledgeData.ts:982: evidenceToProduce: 'Standards and Training Implementation Roadmap and Tool Integration Crosswalk.'
+[HEAD+WT] src/data/standardsKnowledgeData.ts:985: implementationRoadmap: [
+[HEAD+WT] src/data/standardsKnowledgeData.ts:1045: implementationRoadmap: [
+[HEAD+WT] src/data/trustCenterData.ts:192: description: 'Review of post-quantum cryptography migration roadmap and automated compliance testing pipelines.',
+[HEAD+WT] src/main.tsx:20: * Requests without a token are left untouched: in development the API auth
+[HEAD+WT] src/navigation/legacyRouteMap.ts:130: "discovery_workplan": { destination: 'compliance', location: "My Compliance \u203a Roadmap", modes: "A/B/C", change: 'enhance', component: "CustomerSuccessComma
+[HEAD+WT] src/navigation/legacyRouteMap.ts:186: "guided_implementation": { destination: 'compliance', location: "My Compliance \u203a Roadmap \u203a Guided activity workspace", modes: "A/B/C", change: 'enhanc
+[HEAD+WT] src/navigation/legacyRouteMap.ts:187: "guided_journey": { destination: 'compliance', location: "My Compliance \u203a Roadmap \u203a Guided activity workspace", modes: "A/B/C", change: 'enhance', com
+[HEAD+WT] src/navigation/legacyRouteMap.ts:205: "implementation_journey": { destination: 'compliance', location: "My Compliance \u203a Roadmap", modes: "A/B/C", change: 'enhance', component: "ComplianceWorksp
+[HEAD+WT] src/navigation/legacyRouteMap.ts:206: "implementation_plan": { destination: 'compliance', location: "My Compliance \u203a Roadmap", modes: "A/B/C", change: 'enhance', component: "ComplianceWorkspace
+[HEAD+WT] src/navigation/legacyRouteMap.ts:207: "implementation_plans": { destination: 'compliance', location: "My Compliance \u203a Roadmap", modes: "A/B/C", change: 'enhance', component: "CustomerSuccessCom
+[HEAD+WT] src/navigation/legacyRouteMap.ts:255: "mas_implementation_journey": { destination: 'compliance', location: "My Compliance \u203a Roadmap", modes: "A/B/C", change: 'enhance', component: "ComplianceWo
+[HEAD+WT] src/navigation/legacyRouteMap.ts:264: "mas_trm_journey": { destination: 'compliance', location: "My Compliance \u203a Roadmap", modes: "A/B/C", change: 'enhance', component: "ComplianceWorkspace" },
+[HEAD+WT] src/navigation/navConfig.ts:82: { moduleId: 'implementation_journey', label: 'Step-by-step plan', technical: 'Implementation Journey / Roadmap' },
+[HEAD+WT] src/services/complianceHeatmapService.ts:820: { title: 'Complete Root-Cause Analysis for Open CAPAs', desc: 'Facilitate 5-Whys post-mortem for Stage 1 audit findings and publish remediation roadmaps.', prio
+[HEAD+WT] src/services/complianceHeatmapService.ts:904: { title: 'Deploy Synthetic Masking in Development Databases', desc: 'Replace real production PII in staging clusters with synthetic tokens.', priority: 'CRITICA
+[HEAD+WT] src/services/complianceHeatmapService.ts:1389: baseScore = 58; // DSAR self-service portal in development
+[HEAD+WT] src/services/consultancyDocumentEngine.ts:903: mandate: `Prioritization of security backlog tickets within development sprints, peer code review enforcement (two-person rule), and branch protection rules.`,
+[HEAD+WT] src/services/grc/policyGovernanceService.ts:883: changeSummary: 'Added post-quantum cryptographic (PQC) readiness evaluation roadmap.',
+[HEAD+WT] src/services/iso27001Templates/governanceTemplates.ts:230: ['P-03: Statement of Applicability', 'Risk Treatment Plan (P-02), Annex A 93 controls, contractual covenants.', 'CISO / Compliance Lead', 'Control applicability
+[HEAD+WT] src/services/iso27701RecommendationService.ts:18: remediationRoadmap: PIMSRemediationStep[];
+[HEAD+WT] src/services/iso27701RecommendationService.ts:47: // Specific tailored roadmaps for known controls
+[HEAD+WT] src/services/iso27701RecommendationService.ts:57: remediationRoadmap: [
+[HEAD+WT] src/services/iso27701RecommendationService.ts:116: remediationRoadmap: [
+[HEAD+WT] src/services/iso27701RecommendationService.ts:178: remediationRoadmap: [
+[HEAD+WT] src/services/masCircularHorizonService.ts:344: 'Require HSM and cryptographic vendor roadmap commitments supporting NIST PQC algorithms (ML-KEM, ML-DSA).',
+[HEAD+WT] src/services/masRAGKnowledgeService.ts:442: 'Annual formal risk acceptance signed by the Chief Risk Officer with a documented decommissioning or modernization roadmap (maximum 12 months).'
+[HEAD+WT] src/services/presentationDeckGenerator.ts:260: category: 'NEXT STEPS & ROADMAP',
+[HEAD+WT] src/services/presentationDeckGenerator.ts:261: title: 'Implementation Roadmap & Commercial Next Steps',
+[HEAD+WT] src/services/presentationDeckGenerator.ts:278: speakerNotes: 'Our 30-day implementation roadmap ensures rapid time-to-value. We invite you to test Skanda in your own environment, experience the power of auto
+[HEAD+WT] src/services/standardsKnowledgeService.ts:207: ### 4. 10-Step Implementation Roadmap
+[HEAD+WT] src/services/standardsKnowledgeService.ts:208: ${standard.implementationRoadmap.map(step => `${step.stepNumber}. **${step.title}** [Phase: ${step.phase}]
+[WT_ONLY] src/services/terminology/TerminologyService.ts:63: * In development/QA/test, beginner phrasing may show with a visible
+[WT_ONLY] src/services/terminology/TerminologyService.ts:108: // In development / QA / test or when approved:
+[HEAD+WT] src/utils/frameworkVisibility.ts:760: 'shadow_ai_telemetry',
+[HEAD+WT] src/utils/momComplianceMetrics.ts:222: { month: 'Apr', year: 2026, date: '30 Apr 2026', fullDate: 'Apr 2026', value: 8, isImprovement: false, milestone: 'Initial Roadmap Launch' },
+[HEAD+WT] src/utils/roadmapPdfExporter.ts:3: import { MilestoneItem, RoadmapTrajectoryPoint } from '../components/modules/ReportsAnalyticsModule';
+[HEAD+WT] src/utils/roadmapPdfExporter.ts:5: export interface ExportRoadmapPDFOptions {
+[HEAD+WT] src/utils/roadmapPdfExporter.ts:9: trajectoryPoints: RoadmapTrajectoryPoint[];
+[HEAD+WT] src/utils/roadmapPdfExporter.ts:15: export async function exportRoadmapToPDF({
+[HEAD+WT] src/utils/roadmapPdfExporter.ts:22: chartElementId = 'roadmap-trajectory-chart'
+[HEAD+WT] src/utils/roadmapPdfExporter.ts:23: }: ExportRoadmapPDFOptions): Promise<void> {
+[HEAD+WT] src/utils/roadmapPdfExporter.ts:60: doc.text('•  ISO/IEC 27001:2022 Compliance Roadmap & Readiness Report', margin + 26, 10.5);
+[HEAD+WT] src/utils/roadmapPdfExporter.ts:96: doc.text('ISMS Implementation Roadmap & Audit Trajectory', margin + 4, y + 7.5);
+[HEAD+WT] src/utils/roadmapPdfExporter.ts:166: // Card 4: Roadmap Weight Mapped
+[HEAD+WT] src/utils/roadmapPdfExporter.ts:223: doc.text('Roadmap Trajectory Data Summary', margin + 5, y + 8);
+[HEAD+WT] src/utils/roadmapPdfExporter.ts:562: doc.save(`${sanitizedTenant}_ISO27001_Compliance_Roadmap_Report_${now.toISOString().slice(0, 10)}.pdf`);
+[HEAD+WT] src/utils/soaPerformanceHelper.ts:56: description: 'Roadmapped for future implementation, scheduled milestone, or defensible exclusion',
+[HEAD+WT] src/utils/soaPerformanceHelper.ts:57: shortDesc: 'Roadmapped / Scheduled'
+
+=== SERVER EXACT MATCHES FOR AI GUARDIAN ===
+[WT_ONLY] server/lib/persistenceKeyGuard.ts:7: // ai_guardian or ai-guardian is refused, at any depth, before anything is written.
+[WT_ONLY] server/lib/persistenceKeyGuard.ts:12: export const PERSISTENCE_FORBIDDEN_KEY_PREFIXES = ['aig_', 'ai_guardian', 'ai-guardian'] as const;
+[WT_ONLY] server/middleware/deviceAuthMiddleware.ts:14: import { DeviceTokenService } from '../services/aiGuardian/device/tokenService.js';
+[WT_ONLY] server/middleware/deviceAuthMiddleware.ts:15: import type { DeviceRegistryRecord } from '../services/aiGuardian/device/types.js';
+[WT_ONLY] server/routes/deviceRoutes.ts:19: import { SchemaPresenceGuard } from '../services/aiGuardian/device/schemaPresenceGuard.js';
+[WT_ONLY] server/routes/deviceRoutes.ts:20: import { EnrollmentService } from '../services/aiGuardian/device/enrollmentService.js';
+[WT_ONLY] server/routes/deviceRoutes.ts:21: import { DeviceHeartbeatService } from '../services/aiGuardian/device/heartbeatService.js';
+[WT_ONLY] server/routes/deviceRoutes.ts:22: import { DeviceTokenService } from '../services/aiGuardian/device/tokenService.js';
+[WT_ONLY] server/routes/deviceRoutes.ts:26: } from '../services/aiGuardian/activationLock.js';
+[WT_ONLY] server/routes/deviceRoutes.ts:27: import type { DeviceRegistryRecord } from '../services/aiGuardian/device/types.js';
+[WT_ONLY] server/routes/deviceRoutes.ts:32: ActivationLockGuard.registerLiveEntryPoint('POST /api/v1/ai-guardian/device/enroll/initiate', 'EXTERNAL_INTEGRATIONS');
+[WT_ONLY] server/routes/deviceRoutes.ts:33: ActivationLockGuard.registerLiveEntryPoint('POST /api/v1/ai-guardian/device/enroll/claim', 'EXTERNAL_INTEGRATIONS');
+[WT_ONLY] server/routes/deviceRoutes.ts:34: ActivationLockGuard.registerLiveEntryPoint('POST /api/v1/ai-guardian/device/enroll/begin', 'EXTERNAL_INTEGRATIONS');
+[WT_ONLY] server/routes/deviceRoutes.ts:35: ActivationLockGuard.registerLiveEntryPoint('POST /api/v1/ai-guardian/device/enroll/complete', 'EXTERNAL_INTEGRATIONS');
+[WT_ONLY] server/routes/deviceRoutes.ts:36: ActivationLockGuard.registerLiveEntryPoint('POST /api/v1/ai-guardian/device/token/renew', 'EXTERNAL_INTEGRATIONS');
+[WT_ONLY] server/routes/deviceRoutes.ts:37: ActivationLockGuard.registerLiveEntryPoint('POST /api/v1/ai-guardian/device/heartbeat', 'EXTERNAL_INTEGRATIONS');
+[WT_ONLY] server/routes/policyRoutes.ts:19: import { PolicySchemaPresenceGuard } from '../services/aiGuardian/policy/schemaPresenceGuard.js';
+[WT_ONLY] server/routes/policyRoutes.ts:20: import { PolicyService } from '../services/aiGuardian/policy/policyService.js';
+[WT_ONLY] server/routes/policyRoutes.ts:21: import { TrustManifestService } from '../services/aiGuardian/policy/trustManifestService.js';
+[WT_ONLY] server/routes/policyRoutes.ts:25: } from '../services/aiGuardian/activationLock.js';
+[WT_ONLY] server/routes/policyRoutes.ts:32: 'GET /api/v1/ai-guardian/policy/current',
+[WT_ONLY] server/routes/policyRoutes.ts:36: 'GET /api/v1/ai-guardian/policy/status',
+[WT_ONLY] server/routes/policyRoutes.ts:40: 'GET /api/v1/ai-guardian/policy/manifest',
+[WT_ONLY] server/routes/policyRoutes.ts:44: 'POST /api/v1/ai-guardian/policy/acknowledge',
+[WT_ONLY] server/routes/policyRoutes.ts:94: * GET /api/v1/ai-guardian/policy/current
+[WT_ONLY] server/routes/policyRoutes.ts:155: * GET /api/v1/ai-guardian/policy/status
+[WT_ONLY] server/routes/policyRoutes.ts:194: * GET /api/v1/ai-guardian/policy/manifest
+[WT_ONLY] server/routes/policyRoutes.ts:228: * POST /api/v1/ai-guardian/policy/acknowledge
+[WT_ONLY] server/routes/telemetryRoutes.ts:20: import { TelemetrySchemaPresenceGuard } from '../services/aiGuardian/telemetry/schemaPresenceGuard.js';
+[WT_ONLY] server/routes/telemetryRoutes.ts:21: import { TelemetryIngestionService } from '../services/aiGuardian/telemetry/ingestionService.js';
+[WT_ONLY] server/routes/telemetryRoutes.ts:25: } from '../services/aiGuardian/activationLock.js';
+[WT_ONLY] server/routes/telemetryRoutes.ts:32: 'POST /api/v1/ai-guardian/telemetry/events/batch',
+[WT_ONLY] server/routes/telemetryRoutes.ts:82: * POST /api/v1/ai-guardian/telemetry/events/batch
+[WT_ONLY] server/services/aiGuardian/SchemaPresenceGuard.ts:3: // Path: server/services/aiGuardian/SchemaPresenceGuard.ts
+[WT_ONLY] server/services/aiGuardian/activationLock.ts:3: // Path: server/services/aiGuardian/activationLock.ts
+[WT_ONLY] server/services/aiGuardian/crypto/KeyProvider.ts:3: // Path: server/services/aiGuardian/crypto/KeyProvider.ts
+[WT_ONLY] server/services/aiGuardian/device/cryptoUtils.ts:3: // Path: server/services/aiGuardian/device/cryptoUtils.ts
+[WT_ONLY] server/services/aiGuardian/device/cryptoUtils.ts:20: export const CANONICAL_AUDIENCE = 'https://api.skanda.io/v1/ai-guardian/device';
+[WT_ONLY] server/services/aiGuardian/device/enrollmentService.ts:3: // Path: server/services/aiGuardian/device/enrollmentService.ts
+[WT_ONLY] server/services/aiGuardian/device/enrollmentService.ts:434: const tokenResult = DeviceTokenService.issueAccessToken(refreshedDevice, ['ai_guardian.heartbeat']);
+[WT_ONLY] server/services/aiGuardian/device/heartbeatService.ts:3: // Path: server/services/aiGuardian/device/heartbeatService.ts
+[WT_ONLY] server/services/aiGuardian/device/schemaPresenceGuard.ts:3: // Path: server/services/aiGuardian/device/schemaPresenceGuard.ts
+[WT_ONLY] server/services/aiGuardian/device/tokenService.ts:3: // Path: server/services/aiGuardian/device/tokenService.ts
+[WT_ONLY] server/services/aiGuardian/device/tokenService.ts:118: scopes: string[] = ['ai_guardian.heartbeat'],
+[WT_ONLY] server/services/aiGuardian/device/types.ts:3: // Path: server/services/aiGuardian/device/types.ts
+[WT_ONLY] server/services/aiGuardian/payloadPrivacy.ts:3: // Path: server/services/aiGuardian/payloadPrivacy.ts
+[WT_ONLY] server/services/aiGuardian/persistence/AiGuardianPersistenceService.ts:3: // Path: server/services/aiGuardian/persistence/AiGuardianPersistenceService.ts
+[WT_ONLY] server/services/aiGuardian/persistence/AiGuardianPersistenceService.ts:45: export class AiGuardianPersistenceService {
+[WT_ONLY] server/services/aiGuardian/persistence/AiGuardianPersistenceService.ts:58: if (!namespace || !AiGuardianPersistenceService.KEY_PATTERN.test(namespace)) {
+[WT_ONLY] server/services/aiGuardian/persistence/AiGuardianPersistenceService.ts:63: if (!key || !AiGuardianPersistenceService.KEY_PATTERN.test(key)) {
+[WT_ONLY] server/services/aiGuardian/persistence/AiGuardianPersistenceService.ts:76: if (size > AiGuardianPersistenceService.MAX_VALUE_SIZE_BYTES) {
+[WT_ONLY] server/services/aiGuardian/persistence/AiGuardianPersistenceService.ts:78: `Payload size (${size} bytes) exceeds maximum allowable limit of ${AiGuardianPersistenceService.MAX_VALUE_SIZE_BYTES} bytes.`
+[WT_ONLY] server/services/aiGuardian/persistence/AiGuardianPersistenceService.ts:128: entity: 'AiGuardianPersistence',
+[WT_ONLY] server/services/aiGuardian/persistence/AiGuardianPersistenceService.ts:174: entity: 'AiGuardianPersistence',
+[WT_ONLY] server/services/aiGuardian/policy/compiler.ts:3: // Path: server/services/aiGuardian/policy/compiler.ts
+[WT_ONLY] server/services/aiGuardian/policy/policyService.ts:3: // Path: server/services/aiGuardian/policy/policyService.ts
+[WT_ONLY] server/services/aiGuardian/policy/schemaPresenceGuard.ts:3: // Path: server/services/aiGuardian/policy/schemaPresenceGuard.ts
+[WT_ONLY] server/services/aiGuardian/policy/signingService.ts:3: // Path: server/services/aiGuardian/policy/signingService.ts
+[WT_ONLY] server/services/aiGuardian/policy/trustManifestService.ts:3: // Path: server/services/aiGuardian/policy/trustManifestService.ts
+[WT_ONLY] server/services/aiGuardian/policy/types.ts:3: // Path: server/services/aiGuardian/policy/types.ts
+[WT_ONLY] server/services/aiGuardian/telemetry/deduplicationService.ts:3: // Path: server/services/aiGuardian/telemetry/deduplicationService.ts
+[WT_ONLY] server/services/aiGuardian/telemetry/ingestionService.ts:3: // Path: server/services/aiGuardian/telemetry/ingestionService.ts
+[WT_ONLY] server/services/aiGuardian/telemetry/privacyGuard.ts:3: // Path: server/services/aiGuardian/telemetry/privacyGuard.ts
+[WT_ONLY] server/services/aiGuardian/telemetry/schemaPresenceGuard.ts:3: // Path: server/services/aiGuardian/telemetry/schemaPresenceGuard.ts
+[WT_ONLY] server/services/aiGuardian/telemetry/types.ts:3: // Path: server/services/aiGuardian/telemetry/types.ts
+[WT_ONLY] server/services/aiGuardian/telemetryContainment.ts:3: // Path: server/services/aiGuardian/telemetryContainment.ts
+[WT_ONLY] server/services/onboarding/EntitlementPort.ts:59: // ENTERPRISE has access to all modules (including cross_framework_crosswalks, ai_guardian, executive_intelligence)
+[WT_ONLY] server/services/ztna/ZtnaWebhookVerificationService.ts:20: import { ActivationLockGuard } from '../aiGuardian/activationLock.js';
+
+=== HEAD AI-RELATED PATHS ===
+HEAD: tests/ai-guardian/ai-context-and-docx-tenant.test.ts
+HEAD: tests/ai-guardian/iso42001-title-consistency.test.ts
+HEAD: tests/ai-guardian/isolation-ai-paths.test.ts
+HEAD: tests/ai-guardian/no-ai-content-in-logs.test.ts
+HEAD: tests/ai-guardian/no-fabricated-enforcement.test.ts
+HEAD: tests/ai-guardian/tenant-db-guard.test.ts
+HEAD: tests/ai-guardian/tenant-stream-isolation.test.ts
+
+=== MANIFEST.JSON IN REPO ===
+[WT_ONLY] scratch/audit-chrome-profile/Default/Extensions/efaidnbmnnnibpcajpcglclefindmkaj/26.10.2.0_0/manifest.json
+[WT_ONLY] scratch/audit-chrome-profile/Default/Extensions/ghbmnnjooekpmoecnnnilnnbdlolhkhi/1.111.1_0/manifest.json
+[WT_ONLY] scratch/audit-chrome-profile/Default/Extensions/nmmhkkegccagdldgiimedpiccmgmieda/1.0.0.6_0/manifest.json
+[WT_ONLY] scratch/audit-chrome-profile/OptimizationGuideModelsManifest/1.20261018.2/manifest.json
+[WT_ONLY] scratch/cf-phase-0-1-worktree/docs/policy-procedure-remediation/PPG_004A/evidence/browser/browser_manifest.json
+[WT_ONLY] scratch/chrome-profile/Default/Extensions/efaidnbmnnnibpcajpcglclefindmkaj/26.10.2.0_0/manifest.json
+[WT_ONLY] scratch/chrome-profile/Default/Extensions/ghbmnnjooekpmoecnnnilnnbdlolhkhi/1.111.1_0/manifest.json
+[WT_ONLY] scratch/chrome-profile/Default/Extensions/nmmhkkegccagdldgiimedpiccmgmieda/1.0.0.6_0/manifest.json
+[WT_ONLY] scratch/chrome-profile/OptimizationGuideModelsManifest/1.20261018.2/manifest.json
+[WT_ONLY] scratch/inc4_003_dlp_snapshot/manifest.json
+[WT_ONLY] scratch/inc4_006_dlp_snapshot/dlp_manifest.json
+[WT_ONLY] scratch/inc4_007_dlp_snapshot/dlp_manifest.json
+[WT_ONLY] scratch/inc4_preservation_snapshot/manifest.json
+[WT_ONLY] scratch/rtm_002_preservation_snapshot/dlp_manifest.json
+[WT_ONLY] scratch/rtm_002_preservation_snapshot/rtm_manifest.json
+[WT_ONLY] scratch/rtm_preservation_snapshot/dlp_manifest.json
+[WT_ONLY] scratch/sg_002_preservation_snapshot/dlp_manifest.json
+[WT_ONLY] scratch/sg_002_preservation_snapshot/rtm_manifest.json
+[WT_ONLY] scratch/sg_003_preservation_snapshot/dlp_manifest.json
+[WT_ONLY] scratch/sg_003_preservation_snapshot/rtm_manifest.json
+[WT_ONLY] scratch/stage1_screenshot_manifest.json
+[WT_ONLY] scratch/stage_g_preservation_snapshot/dlp_manifest.json
+[WT_ONLY] scratch/stage_g_preservation_snapshot/rtm_manifest.json
+[WT_ONLY] scratch/test-chrome-profile/Default/Extensions/efaidnbmnnnibpcajpcglclefindmkaj/26.10.2.0_0/manifest.json
+[WT_ONLY] scratch/test-chrome-profile/Default/Extensions/ghbmnnjooekpmoecnnnilnnbdlolhkhi/1.111.1_0/manifest.json
+[WT_ONLY] scratch/test-chrome-profile/Default/Extensions/nmmhkkegccagdldgiimedpiccmgmieda/1.0.0.6_0/manifest.json
+[WT_ONLY] scratch/test-chrome-profile/OptimizationGuideModelsManifest/1.20261018.2/manifest.json

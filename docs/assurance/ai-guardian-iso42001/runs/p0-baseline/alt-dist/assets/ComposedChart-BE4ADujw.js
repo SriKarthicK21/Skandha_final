@@ -1,0 +1,1 @@
+import{a}from"./vendor-icons-CM0gDK-d.js";import{aU as o,af as t}from"./AreaChart-BO5pAZ_b.js";var p=["axis"],l=a.forwardRef((r,e)=>a.createElement(o,{chartName:"ComposedChart",defaultTooltipEventType:"axis",validateTooltipEventTypes:p,tooltipPayloadSearcher:t,categoricalChartProps:r,ref:e}));export{l as C};

@@ -677,7 +677,7 @@ export const CommandPalette: React.FC<{ isOpen: boolean; onClose: () => void }> 
       subtitle: 'Tier 1/2 systems, 4-hour RTO compliance, 2-hour RPO, and annual unscheduled downtime cap',
       category: 'Modules',
       icon: Server,
-      badge: 'RTO $\le$ 4h',
+      badge: 'RTO ≤ 4h',
       keywords: ['critical systems', 'cis', 'rto', 'rpo', 'downtime', 'mas trm section 5', 'dr drill'],
       action: () => {
         setActiveModule('mas_critical_systems');
@@ -1180,18 +1180,27 @@ export const CommandPalette: React.FC<{ isOpen: boolean; onClose: () => void }> 
 
   if (!isOpen) return null;
 
+  const isLight = theme === 'light';
+
   return (
     <div
       className="fixed inset-0 z-[100] bg-slate-950/70 backdrop-blur-sm flex items-start justify-center pt-[10vh] px-4 animate-in fade-in duration-150"
       onClick={onClose}
     >
       <div
-        className="bg-slate-900 border border-slate-700/80 rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[75vh]"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Universal Command Palette"
+        className={`rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[75vh] border ${
+          isLight ? 'bg-white border-slate-200' : 'bg-slate-900 border-slate-700/80'
+        }`}
         onClick={e => e.stopPropagation()}
       >
         {/* Search Bar Input */}
-        <div className="flex items-center px-4 py-3.5 border-b border-slate-800 bg-slate-950/80">
-          <Search className="w-5 h-5 text-slate-400 mr-3 shrink-0" />
+        <div className={`flex items-center px-4 py-3.5 border-b ${
+          isLight ? 'border-slate-200 bg-slate-50' : 'border-slate-800 bg-slate-950/80'
+        }`}>
+          <Search className={`w-5 h-5 mr-3 shrink-0 ${isLight ? 'text-slate-500' : 'text-slate-400'}`} />
           <input
             ref={inputRef}
             type="text"
@@ -1202,15 +1211,23 @@ export const CommandPalette: React.FC<{ isOpen: boolean; onClose: () => void }> 
               setSelectedIndex(0);
             }}
             onKeyDown={handleKeyDown}
-            className="w-full bg-transparent text-slate-100 placeholder-slate-500 text-sm focus:outline-none"
+            className={`w-full bg-transparent text-sm focus:outline-none ${
+              isLight ? 'text-slate-900 placeholder-slate-500' : 'text-slate-100 placeholder-slate-500'
+            }`}
           />
-          <kbd className="hidden sm:inline-flex items-center space-x-1 px-2 py-0.5 text-xs font-mono font-medium text-slate-400 bg-slate-800 border border-slate-700 rounded-md">
+          <kbd className={`hidden sm:inline-flex items-center space-x-1 px-2 py-0.5 text-xs font-mono font-medium rounded-md border ${
+            isLight
+              ? 'text-slate-600 bg-white border-slate-300'
+              : 'text-slate-400 bg-slate-800 border-slate-700'
+          }`}>
             ESC
           </kbd>
         </div>
 
         {/* Results List */}
-        <div ref={listRef} className="flex-1 overflow-y-auto p-2 divide-y divide-slate-800/40">
+        <div ref={listRef} className={`flex-1 overflow-y-auto p-2 divide-y ${
+          isLight ? 'divide-slate-100' : 'divide-slate-800/40'
+        }`}>
           {filteredItems.length === 0 ? (
             <div className="py-12 text-center text-slate-500 text-xs">
               No matching modules, controls, or commands found for "{query}".
@@ -1231,20 +1248,32 @@ export const CommandPalette: React.FC<{ isOpen: boolean; onClose: () => void }> 
                   className={`w-full flex items-center justify-between p-3 rounded-xl text-left transition-all ${
                     isSelected
                       ? 'bg-blue-600 text-white shadow-md'
-                      : 'text-slate-300 hover:bg-slate-800/60'
+                      : isLight
+                        ? 'text-slate-800 hover:bg-slate-100'
+                        : 'text-slate-300 hover:bg-slate-800/60'
                   }`}
                 >
                   <div className="flex items-center space-x-3 min-w-0 pr-2">
                     <div
                       className={`p-2 rounded-lg shrink-0 ${
-                        isSelected ? 'bg-white/20 text-white' : 'bg-slate-800 text-slate-300'
+                        isSelected
+                          ? 'bg-white/20 text-white'
+                          : isLight
+                            ? 'bg-slate-100 text-slate-700'
+                            : 'bg-slate-800 text-slate-300'
                       }`}
                     >
                       <IconComp className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center space-x-2">
-                        <span className={`text-xs font-bold truncate ${isSelected ? 'text-white' : 'text-slate-100'}`}>
+                        <span className={`text-xs font-bold truncate ${
+                          isSelected
+                            ? 'text-white'
+                            : isLight
+                              ? 'text-slate-900'
+                              : 'text-slate-100'
+                        }`}>
                           {item.title}
                         </span>
                         {item.badge && (
@@ -1252,7 +1281,9 @@ export const CommandPalette: React.FC<{ isOpen: boolean; onClose: () => void }> 
                             className={`text-xs font-semibold px-1.5 py-0.2 rounded font-mono ${
                               isSelected
                                 ? 'bg-white/20 text-white'
-                                : 'bg-slate-800 text-blue-400 border border-blue-500/20'
+                                : isLight
+                                  ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                                  : 'bg-slate-800 text-blue-400 border border-blue-500/20'
                             }`}
                           >
                             {item.badge}
@@ -1262,7 +1293,11 @@ export const CommandPalette: React.FC<{ isOpen: boolean; onClose: () => void }> 
                       {item.subtitle && (
                         <p
                           className={`text-xs truncate mt-0.5 ${
-                            isSelected ? 'text-blue-100' : 'text-slate-400'
+                            isSelected
+                              ? 'text-blue-100'
+                              : isLight
+                                ? 'text-slate-600'
+                                : 'text-slate-400'
                           }`}
                         >
                           {item.subtitle}
@@ -1274,14 +1309,18 @@ export const CommandPalette: React.FC<{ isOpen: boolean; onClose: () => void }> 
                   <div className="flex items-center space-x-2 shrink-0 text-xs">
                     <span
                       className={`px-1.5 py-0.5 rounded font-mono uppercase tracking-wider ${
-                        isSelected ? 'bg-white/20 text-white' : 'bg-slate-800 text-slate-400'
+                        isSelected
+                          ? 'bg-white/20 text-white'
+                          : isLight
+                            ? 'bg-slate-100 text-slate-700'
+                            : 'bg-slate-800 text-slate-400'
                       }`}
                     >
                       {item.category}
                     </span>
                     <ArrowRight
                       className={`w-3.5 h-3.5 ${
-                        isSelected ? 'text-white translate-x-0.5' : 'text-slate-600'
+                        isSelected ? 'text-white translate-x-0.5' : isLight ? 'text-slate-500' : 'text-slate-600'
                       } transition-transform`}
                     />
                   </div>
@@ -1292,19 +1331,29 @@ export const CommandPalette: React.FC<{ isOpen: boolean; onClose: () => void }> 
         </div>
 
         {/* Footer info & shortcut tips */}
-        <div className="px-4 py-2 bg-slate-950/80 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+        <div className={`px-4 py-2 border-t flex items-center justify-between text-xs ${
+          isLight
+            ? 'bg-slate-50 border-slate-200 text-slate-600'
+            : 'bg-slate-950/80 border-slate-800 text-slate-400'
+        }`}>
           <div className="flex items-center space-x-3">
             <span className="flex items-center space-x-1">
-              <kbd className="px-1.5 py-0.5 bg-slate-800 rounded text-xs font-mono text-slate-300 border border-slate-700">↑</kbd>
-              <kbd className="px-1.5 py-0.5 bg-slate-800 rounded text-xs font-mono text-slate-300 border border-slate-700">↓</kbd>
+              <kbd className={`px-1.5 py-0.5 rounded text-xs font-mono border ${
+                isLight ? 'bg-white text-slate-700 border-slate-300' : 'bg-slate-800 text-slate-300 border-slate-700'
+              }`}>↑</kbd>
+              <kbd className={`px-1.5 py-0.5 rounded text-xs font-mono border ${
+                isLight ? 'bg-white text-slate-700 border-slate-300' : 'bg-slate-800 text-slate-300 border-slate-700'
+              }`}>↓</kbd>
               <span>to navigate</span>
             </span>
             <span className="flex items-center space-x-1">
-              <kbd className="px-1.5 py-0.5 bg-slate-800 rounded text-xs font-mono text-slate-300 border border-slate-700">↵</kbd>
+              <kbd className={`px-1.5 py-0.5 rounded text-xs font-mono border ${
+                isLight ? 'bg-white text-slate-700 border-slate-300' : 'bg-slate-800 text-slate-300 border-slate-700'
+              }`}>↵</kbd>
               <span>to select</span>
             </span>
           </div>
-          <span className="hidden sm:inline text-slate-500 font-mono">SKANDA GRC Universal Command</span>
+          <span className={`hidden sm:inline font-mono ${isLight ? 'text-slate-500' : 'text-slate-500'}`}>SKANDA GRC Universal Command</span>
         </div>
       </div>
     </div>

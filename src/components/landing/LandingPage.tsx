@@ -1,149 +1,390 @@
-import React from 'react';
-import { ArrowRight, Building2, ListChecks, FolderCheck, ClipboardCheck, ShieldCheck, Users, Repeat } from 'lucide-react';
+// ============================================================================
+// SKANDA ENTERPRISE GRC PLATFORM
+// PUBLIC LANDING PAGE (TRANSFORMATION V2)
+// Path: src/components/landing/LandingPage.tsx
+//
+// Governed by SKANDA-LPT-001 (Enterprise Landing Page Transformation Directive v2)
+// Sections:
+// 1. Navigation Header (Sticky, ARIA disclosure dropdowns, skip link)
+// 2. Hero Section (Two-column, exact copy, illustrative ProductPreviewFrame)
+// 3. Trust & Capability Strip (5 verified indicators)
+// 4. Platform Capabilities (6 cards)
+// 5. How SKANDA Works (4 connected numbered journey steps)
+// 6. Framework Coverage (14 frameworks with Available / In Dev / Roadmap badges)
+// 7. AI-Powered GRC (Dual block: AI Copilot & AI Guardian)
+// 8. Continuous Compliance Visualizer (8 operational capabilities)
+// 9. Enterprise Security Proofs (6 code-verified security proofs)
+// 10. Final Conversion Section (Semantic CTAs)
+// 11. Directory Footer (Verified destinations, non-certification disclaimer)
+// ============================================================================
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Public landing page — the first thing a visitor sees at "/".
-// Two actions only: "Get started" (new organisation → guided setup) and
-// "Sign in" (existing account). No invented numbers, logos or testimonials.
-// ─────────────────────────────────────────────────────────────────────────────
+import React from 'react';
+import {
+  ArrowRight,
+  ShieldCheck,
+  CheckCircle2,
+  Lock,
+  Database,
+  Activity,
+  FileCheck,
+  Sparkles,
+  Bot,
+  ExternalLink,
+  ChevronRight,
+  Layers,
+  Scale
+} from 'lucide-react';
+import { LANDING_TOKENS } from './landingTokens';
+import { LANDING_CONTENT, FrameworkItem } from './landingContent';
+import { LandingHeader } from './LandingHeader';
+import { LandingHero } from './LandingHero';
+import { LandingFooter } from './LandingFooter';
 
 interface LandingPageProps {
-  onGetStarted: () => void;
-  onSignIn: () => void;
+  onGetStarted?: () => void;
+  onSignIn?: () => void;
 }
-
-const STEPS = [
-  { icon: Building2, title: 'Tell us about your company', body: 'Answer simple questions. If you are not sure, SKANDA explains each one.' },
-  { icon: ListChecks, title: 'Get your step-by-step plan', body: 'SKANDA builds a plan for your standard and shows what to do first.' },
-  { icon: FolderCheck, title: 'Do the tasks and add proof', body: 'Complete each task and upload evidence. A reviewer approves it.' },
-  { icon: ClipboardCheck, title: 'Check yourself and stay ready', body: 'Run internal audits, fix problems, and keep everything up to date.' },
-];
-
-const AUDIENCES = [
-  { icon: ShieldCheck, title: 'New to compliance', body: 'Plain language and a guided plan. No GRC experience needed.' },
-  { icon: Users, title: 'GRC and security teams', body: 'Direct access to risks, controls, the Statement of Applicability and audits.' },
-  { icon: Repeat, title: 'Already certified', body: 'Track evidence expiry, monitor controls and prepare for surveillance audits.' },
-];
-
-const FRAMEWORKS: Array<{ name: string; kind: string }> = [
-  { name: 'ISO/IEC 27001', kind: 'Certification' },
-  { name: 'ISO/IEC 27701', kind: 'Certification' },
-  { name: 'ISO/IEC 42001', kind: 'Certification' },
-  { name: 'SOC 2', kind: 'Attestation report' },
-  { name: 'DPDP Act (India)', kind: 'Law' },
-  { name: 'GDPR', kind: 'Law' },
-  { name: 'MAS TRM (Singapore)', kind: 'Regulator guideline' },
-  { name: 'NIST CSF', kind: 'Framework' },
-];
 
 export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted, onSignIn }) => {
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100">
-      <a href="#landing-main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2 focus:rounded-md focus:bg-white focus:text-slate-900 focus:ring-2 focus:ring-primary-500">
-        Skip to content
-      </a>
+    <div
+      data-theme-surface="dark"
+      className={`dark-surface min-h-screen ${LANDING_TOKENS.colors.bgPrimary} ${LANDING_TOKENS.colors.textPrimary} antialiased selection:bg-[#0284C7]/30 selection:text-[#38BDF8]`}
+    >
+      {/* 1. Accessible Sticky Navigation Header */}
+      <LandingHeader onGetStarted={onGetStarted} onSignIn={onSignIn} />
 
-      <header className="border-b border-slate-200 dark:border-slate-800">
-        <div className="max-w-6xl mx-auto h-16 px-4 sm:px-6 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <span aria-hidden className="w-8 h-8 rounded-lg bg-primary-600 text-white flex items-center justify-center">
-              <ShieldCheck className="w-4.5 h-4.5" />
-            </span>
-            <span className="text-base font-bold tracking-tight">SKANDA</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <button type="button" onClick={onSignIn} className="h-9 px-3 rounded-lg text-sm font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
-              Sign in
-            </button>
-            <button type="button" onClick={onGetStarted} className="h-9 px-4 rounded-lg text-sm font-semibold bg-primary-600 hover:bg-primary-700 text-white">
-              Get started
-            </button>
-          </div>
-        </div>
-      </header>
+      <main id="landing-main" className="focus:outline-none">
+        {/* 2. Two-Column Hero & Illustrative Product Preview */}
+        <LandingHero onGetStarted={onGetStarted} onSignIn={onSignIn} />
 
-      <main id="landing-main">
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-12 sm:pt-20 sm:pb-16">
-          <p className="text-sm font-semibold text-primary-700 dark:text-primary-300">Governance, risk and compliance</p>
-          <h1 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight max-w-3xl leading-tight">
-            Get compliant step by step — even if you have never done it before.
-          </h1>
-          <p className="mt-4 text-base sm:text-lg leading-7 text-slate-700 dark:text-slate-300 max-w-2xl">
-            SKANDA guides your team from the first question to audit readiness, and keeps you compliant after that. Every step says what it is, why it matters and what to do next.
-          </p>
-          <div className="mt-8 flex flex-col sm:flex-row gap-3">
-            <button
-              type="button"
-              onClick={onGetStarted}
-              className="h-11 px-5 inline-flex items-center justify-center gap-2 rounded-lg text-base font-semibold bg-primary-600 hover:bg-primary-700 text-white"
-            >
-              Set up my organisation <ArrowRight aria-hidden className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={onSignIn}
-              className="h-11 px-5 inline-flex items-center justify-center rounded-lg text-base font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-900"
-            >
-              I already have an account
-            </button>
-          </div>
-        </section>
-
-        <section aria-labelledby="how-heading" className="border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14">
-            <h2 id="how-heading" className="text-2xl font-bold tracking-tight">How it works</h2>
-            <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {STEPS.map((s, i) => (
-                <li key={s.title} className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
-                  <div className="flex items-center gap-3">
-                    <span className="w-8 h-8 rounded-full bg-primary-50 dark:bg-primary-950 text-primary-700 dark:text-primary-300 text-sm font-bold flex items-center justify-center">{i + 1}</span>
-                    <s.icon aria-hidden className="w-5 h-5 text-slate-500" />
+        {/* 3. Trust and Capability Strip (Below Hero) */}
+        <section aria-label="Enterprise Trust and Capabilities" className="border-y border-[#1E2E4A] bg-[#0A1124] py-8 sm:py-10">
+          <div className={LANDING_TOKENS.layout.container}>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-4">
+              {LANDING_CONTENT.trustStrip.map((item) => (
+                <div key={item.title} className="flex items-start gap-3.5 group">
+                  <div className="w-9 h-9 rounded-lg bg-[#0F1D38] border border-[#1E2E4A] text-[#38BDF8] flex items-center justify-center shrink-0 group-hover:border-[#0284C7] transition-colors">
+                    <item.icon className="w-4.5 h-4.5" aria-hidden="true" />
                   </div>
-                  <h3 className="mt-4 text-base font-semibold">{s.title}</h3>
-                  <p className="mt-1.5 text-sm leading-6 text-slate-700 dark:text-slate-300">{s.body}</p>
-                </li>
+                  <div>
+                    <h2 className="text-sm font-semibold text-[#F8FAFC]">{item.title}</h2>
+                    <p className="mt-0.5 text-xs text-[#94A3B8] leading-relaxed">{item.description}</p>
+                  </div>
+                </div>
               ))}
-            </ol>
+            </div>
           </div>
         </section>
 
-        <section aria-labelledby="who-heading" className="max-w-6xl mx-auto px-4 sm:px-6 py-14">
-          <h2 id="who-heading" className="text-2xl font-bold tracking-tight">Built for every stage</h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {AUDIENCES.map((a) => (
-              <div key={a.title} className="rounded-xl border border-slate-200 dark:border-slate-800 p-5">
-                <a.icon aria-hidden className="w-5 h-5 text-primary-600 dark:text-primary-400" />
-                <h3 className="mt-3 text-base font-semibold">{a.title}</h3>
-                <p className="mt-1.5 text-sm leading-6 text-slate-700 dark:text-slate-300">{a.body}</p>
+        {/* 4. Platform Capabilities (6 Cards) */}
+        <section id="capabilities" aria-labelledby="capabilities-heading" className={LANDING_TOKENS.layout.sectionPadding}>
+          <div className={LANDING_TOKENS.layout.container}>
+            <div className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4">
+              <span className={LANDING_TOKENS.typography.eyebrow}>Core Capabilities</span>
+              <h2 id="capabilities-heading" className={LANDING_TOKENS.typography.h2}>
+                {LANDING_CONTENT.capabilities.headline}
+              </h2>
+              <p className={LANDING_TOKENS.typography.bodyLarge}>
+                {LANDING_CONTENT.capabilities.subheadline}
+              </p>
+            </div>
+
+            <div className="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {LANDING_CONTENT.capabilities.cards.map((card) => (
+                <a
+                  key={card.title}
+                  href={card.anchorHref}
+                  className="rounded-2xl border border-[#1E2E4A] bg-[#0A1124] p-7 hover:border-[#0284C7] hover:bg-[#0F1D38] transition-all group flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
+                >
+                  <div className="space-y-4">
+                    <div className="w-12 h-12 rounded-xl bg-[#0F1D38] border border-[#1E2E4A] text-[#38BDF8] flex items-center justify-center group-hover:scale-105 group-hover:bg-[#0284C7] group-hover:text-white transition-all shadow-md">
+                      <card.icon className="w-6 h-6" aria-hidden="true" />
+                    </div>
+                    <h3 className="text-lg font-bold text-[#F8FAFC] group-hover:text-[#38BDF8] transition-colors">
+                      {card.title}
+                    </h3>
+                    <p className="text-sm text-[#94A3B8] leading-relaxed">
+                      {card.description}
+                    </p>
+                  </div>
+                  <div className="mt-6 pt-4 border-t border-[#1E2E4A]/60 flex items-center gap-1.5 text-xs font-semibold text-[#38BDF8]">
+                    <span>Learn more</span>
+                    <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 5. How SKANDA Works (4 Connected Numbered Steps) */}
+        <section id="how-it-works" aria-labelledby="how-heading" className="border-t border-[#1E2E4A] bg-[#050A14] py-16 sm:py-24">
+          <div className={LANDING_TOKENS.layout.container}>
+            <div className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4">
+              <span className={LANDING_TOKENS.typography.eyebrow}>The Compliance Lifecycle</span>
+              <h2 id="how-heading" className={LANDING_TOKENS.typography.h2}>
+                {LANDING_CONTENT.howItWorks.headline}
+              </h2>
+              <p className={LANDING_TOKENS.typography.bodyLarge}>
+                {LANDING_CONTENT.howItWorks.subheadline}
+              </p>
+            </div>
+
+            <div className="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+              {LANDING_CONTENT.howItWorks.steps.map((step) => (
+                <div
+                  key={step.title}
+                  className="rounded-2xl border border-[#1E2E4A] bg-[#0A1124] p-6 sm:p-7 relative flex flex-col justify-between"
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <span className="w-8 h-8 rounded-full bg-[#0284C7]/20 border border-[#0284C7]/40 text-[#38BDF8] text-sm font-bold flex items-center justify-center">
+                        {step.stepNumber}
+                      </span>
+                      <step.icon className="w-5 h-5 text-[#94A3B8]" aria-hidden="true" />
+                    </div>
+                    <h3 className="text-base font-bold text-[#F8FAFC]">
+                      {step.title}
+                    </h3>
+                    <p className="text-sm text-[#94A3B8] leading-relaxed">
+                      {step.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 6. Framework Coverage (14 Frameworks Structured Grid) */}
+        <section id="frameworks" aria-labelledby="frameworks-heading" className={LANDING_TOKENS.layout.sectionPadding}>
+          <div className={LANDING_TOKENS.layout.container}>
+            <div className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4">
+              <span className={LANDING_TOKENS.typography.eyebrow}>Multi-Standard Catalog</span>
+              <h2 id="frameworks-heading" className={LANDING_TOKENS.typography.h2}>
+                {LANDING_CONTENT.frameworks.headline}
+              </h2>
+              <p className={LANDING_TOKENS.typography.bodyLarge}>
+                {LANDING_CONTENT.frameworks.subheadline}
+              </p>
+            </div>
+
+            {/* Frameworks Grid */}
+            <div className="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+              {LANDING_CONTENT.frameworks.items.map((fw: FrameworkItem) => {
+                const badgeStyle =
+                  fw.status === 'AVAILABLE'
+                    ? LANDING_TOKENS.colors.statusAvailableBg
+                    : fw.status === 'IN_DEVELOPMENT'
+                    ? LANDING_TOKENS.colors.statusInDevBg
+                    : LANDING_TOKENS.colors.statusRoadmapBg;
+
+                return (
+                  <div
+                    key={fw.code}
+                    className="rounded-xl border border-[#1E2E4A] bg-[#0A1124] p-5 flex flex-col justify-between hover:border-[#0284C7]/60 transition-colors"
+                  >
+                    <div className="space-y-2.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-mono text-[#94A3B8]">{fw.code}</span>
+                        <span className={`px-2 py-0.5 rounded-full text-xs font-semibold border ${badgeStyle}`}>
+                          {fw.statusLabel}
+                        </span>
+                      </div>
+                      <h3 className="text-base font-bold text-[#F8FAFC]">{fw.title}</h3>
+                      <div className="text-xs font-medium text-[#38BDF8]">{fw.category}</div>
+                      <p className="text-xs text-[#94A3B8] leading-relaxed pt-1">
+                        {fw.description}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* 7. AI-Powered GRC (Dual Block: Copilot & Guardian) */}
+        <section id="ai-governance" aria-labelledby="aigrc-heading" className="border-t border-[#1E2E4A] bg-[#050A14] py-16 sm:py-24">
+          <div className={LANDING_TOKENS.layout.container}>
+            <div className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4">
+              <span className={LANDING_TOKENS.typography.eyebrow}>Intelligent Governance</span>
+              <h2 id="aigrc-heading" className={LANDING_TOKENS.typography.h2}>
+                {LANDING_CONTENT.aiGrc.headline}
+              </h2>
+              <p className={LANDING_TOKENS.typography.bodyLarge}>
+                {LANDING_CONTENT.aiGrc.subheadline}
+              </p>
+            </div>
+
+            <div className="mt-12 sm:mt-16 grid grid-cols-1 lg:grid-cols-2 gap-8">
+              {LANDING_CONTENT.aiGrc.blocks.map((block) => (
+                <div
+                  key={block.title}
+                  className="rounded-2xl border border-[#1E2E4A] bg-[#0A1124] p-8 sm:p-10 flex flex-col justify-between space-y-6"
+                >
+                  <div className="space-y-5">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-xl bg-[#0284C7]/20 border border-[#0284C7]/40 text-[#38BDF8] flex items-center justify-center">
+                          <Sparkles className="w-5 h-5" aria-hidden="true" />
+                        </div>
+                        <h3 className="text-xl font-bold text-[#F8FAFC]">{block.title}</h3>
+                      </div>
+                      <span className={`px-2.5 py-1 rounded-full text-xs font-semibold border ${
+                        block.badgeColor === 'emerald'
+                          ? LANDING_TOKENS.colors.statusAvailableBg
+                          : LANDING_TOKENS.colors.statusInDevBg
+                      }`}>
+                        {block.badge}
+                      </span>
+                    </div>
+
+                    <p className="text-sm text-[#94A3B8] leading-relaxed">
+                      {block.description}
+                    </p>
+
+                    <div className="space-y-2.5 pt-2">
+                      <div className="text-xs font-semibold uppercase tracking-wider text-[#38BDF8]">
+                        Key System Safeguards & Capabilities
+                      </div>
+                      <ul className="space-y-2 text-sm text-[#94A3B8]">
+                        {block.capabilities.map((cap, i) => (
+                          <li key={i} className="flex items-start gap-2.5">
+                            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+                            <span>{cap}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 8. Continuous Compliance Visualizer */}
+        <section id="continuous-compliance" aria-labelledby="continuous-heading" className={LANDING_TOKENS.layout.sectionPadding}>
+          <div className={LANDING_TOKENS.layout.container}>
+            <div className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4">
+              <span className={LANDING_TOKENS.typography.eyebrow}>Continuous Assurance</span>
+              <h2 id="continuous-heading" className={LANDING_TOKENS.typography.h2}>
+                {LANDING_CONTENT.continuousCompliance.headline}
+              </h2>
+              <p className={LANDING_TOKENS.typography.bodyLarge}>
+                {LANDING_CONTENT.continuousCompliance.subheadline}
+              </p>
+            </div>
+
+            <div className="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {LANDING_CONTENT.continuousCompliance.features.map((feat) => (
+                <div
+                  key={feat.title}
+                  className="rounded-xl border border-[#1E2E4A] bg-[#0A1124] p-5 space-y-2"
+                >
+                  <div className="flex items-center gap-2">
+                    <Activity className="w-4 h-4 text-[#38BDF8]" aria-hidden="true" />
+                    <h3 className="text-sm font-bold text-[#F8FAFC]">{feat.title}</h3>
+                  </div>
+                  <p className="text-xs text-[#94A3B8] leading-relaxed">
+                    {feat.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 9. Enterprise Security Proofs */}
+        <section id="enterprise-security" aria-labelledby="security-heading" className="border-t border-[#1E2E4A] bg-[#050A14] py-16 sm:py-24">
+          <div className={LANDING_TOKENS.layout.container}>
+            <div className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4">
+              <span className={LANDING_TOKENS.typography.eyebrow}>Zero-Trust Architecture</span>
+              <h2 id="security-heading" className={LANDING_TOKENS.typography.h2}>
+                {LANDING_CONTENT.enterpriseSecurity.headline}
+              </h2>
+              <p className={LANDING_TOKENS.typography.bodyLarge}>
+                {LANDING_CONTENT.enterpriseSecurity.subheadline}
+              </p>
+            </div>
+
+            <div className="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {LANDING_CONTENT.enterpriseSecurity.proofs.map((proof) => (
+                <div
+                  key={proof.title}
+                  className="min-w-0 rounded-2xl border border-[#1E2E4A] bg-[#0A1124] p-7 space-y-4 flex flex-col justify-between"
+                >
+                  <div className="space-y-3 min-w-0">
+                    <div className="w-10 h-10 rounded-xl bg-[#0F1D38] border border-[#1E2E4A] text-[#38BDF8] flex items-center justify-center">
+                      <proof.icon className="w-5 h-5" aria-hidden="true" />
+                    </div>
+                    <h3 className="text-base font-bold text-[#F8FAFC]">
+                      {proof.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#94A3B8] leading-relaxed">
+                      {proof.technicalMechanism}
+                    </p>
+                  </div>
+                  <div className="pt-3 border-t border-[#1E2E4A]/60 min-w-0">
+                    <span className="block text-xs font-mono text-[#94A3B8] break-all leading-relaxed">
+                      {proof.verifiedEvidence}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 10. Final Conversion Section */}
+        <section aria-labelledby="conversion-heading" className="relative py-20 sm:py-28 overflow-hidden bg-gradient-to-b from-[#070D1A] to-[#050A14]">
+          <div className={LANDING_TOKENS.layout.container}>
+            <div className="max-w-4xl mx-auto text-center rounded-3xl border border-[#0284C7]/30 bg-gradient-to-br from-[#0F1D38] to-[#0A1124] p-8 sm:p-14 shadow-2xl relative">
+              <span className={LANDING_TOKENS.typography.eyebrow}>Audit Readiness Operating System</span>
+              <h2 id="conversion-heading" className="mt-3 text-3xl sm:text-4xl font-extrabold text-[#F8FAFC] tracking-tight">
+                {LANDING_CONTENT.conversion.headline}
+              </h2>
+              <p className="mt-4 text-base sm:text-lg text-[#94A3B8] max-w-2xl mx-auto leading-relaxed">
+                {LANDING_CONTENT.conversion.description}
+              </p>
+
+              <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a
+                  href={LANDING_CONTENT.conversion.primaryCta.href}
+                  onClick={(e) => {
+                    if (onGetStarted) {
+                      e.preventDefault();
+                      onGetStarted();
+                    }
+                  }}
+                  className="w-full sm:w-auto min-h-[48px] px-8 py-3.5 inline-flex items-center justify-center gap-2.5 rounded-xl text-base font-semibold bg-[#0284C7] hover:bg-[#0369A1] text-white shadow-xl shadow-[#0284C7]/30 transition-all hover:scale-[1.02]"
+                >
+                  <span>{LANDING_CONTENT.conversion.primaryCta.label}</span>
+                  <ArrowRight className="w-5 h-5" aria-hidden="true" />
+                </a>
+
+                <a
+                  href={LANDING_CONTENT.conversion.secondaryCta.href}
+                  onClick={(e) => {
+                    if (onSignIn) {
+                      e.preventDefault();
+                      onSignIn();
+                    }
+                  }}
+                  className="w-full sm:w-auto min-h-[48px] px-8 py-3.5 inline-flex items-center justify-center rounded-xl text-base font-semibold border border-[#1E2E4A] hover:bg-[#0F1D38] text-[#F8FAFC] transition-colors"
+                >
+                  <span>{LANDING_CONTENT.conversion.secondaryCta.label}</span>
+                </a>
               </div>
-            ))}
-          </div>
-        </section>
-
-        <section aria-labelledby="fw-heading" className="border-t border-slate-200 dark:border-slate-800">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14">
-            <h2 id="fw-heading" className="text-2xl font-bold tracking-tight">Standards and laws you can work on</h2>
-            <p className="mt-2 text-sm text-slate-700 dark:text-slate-300 max-w-2xl">
-              Some are certifications, some are reports, and some are laws. SKANDA tells you which is which and asks you to confirm what applies to you.
-            </p>
-            <ul className="mt-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-              {FRAMEWORKS.map((f) => (
-                <li key={f.name} className="flex items-center justify-between rounded-lg border border-slate-200 dark:border-slate-800 px-3 py-2.5">
-                  <span className="text-sm font-medium">{f.name}</span>
-                  <span className="text-xs text-slate-600 dark:text-slate-400">{f.kind}</span>
-                </li>
-              ))}
-            </ul>
+            </div>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-slate-200 dark:border-slate-800">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row gap-2 justify-between text-xs text-slate-600 dark:text-slate-400">
-          <span>SKANDA — guided governance, risk and compliance</span>
-          <span>AI suggestions are always reviewed by a person before they count.</span>
-        </div>
-      </footer>
+      {/* 11. Directory Footer */}
+      <LandingFooter />
     </div>
   );
 };

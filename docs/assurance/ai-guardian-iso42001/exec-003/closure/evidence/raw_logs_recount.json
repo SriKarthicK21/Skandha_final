@@ -1,0 +1,89 @@
+{
+  "tscRoot": {
+    "lines": 9,
+    "hasExitCodeRecordedInLog": false,
+    "hasDiagnosticErrorsInLog": false
+  },
+  "tscExt": {
+    "lines": 9,
+    "hasExitCodeRecordedInLog": false,
+    "hasDiagnosticErrorsInLog": false
+  },
+  "vitest": {
+    "numTotalTestFilesInResultsArray": 6,
+    "numTotalTestSuites": 14,
+    "numPassedTestSuites": 14,
+    "numFailedTestSuites": 0,
+    "numPendingTestSuites": 0,
+    "numTotalTests": 29,
+    "numPassedTests": 29,
+    "numFailedTests": 0,
+    "numPendingTests": 0,
+    "numTodoTests": 0,
+    "success": true,
+    "startTimeEpoch": 1796217660833,
+    "wallElapsedMs": 9245.88,
+    "perFile": [
+      {
+        "file": "tests/ui/LandingAndLayout.test.tsx",
+        "tests": 8,
+        "passed": 8,
+        "failed": 0,
+        "startTime": 1796217671263,
+        "endTime": 1796217671670.8826,
+        "durationMs": 407.88
+      },
+      {
+        "file": "tests/ui/navConfig.test.ts",
+        "tests": 5,
+        "passed": 5,
+        "failed": 0,
+        "startTime": 1796217669038,
+        "endTime": 1796217669048.4841,
+        "durationMs": 10.48
+      },
+      {
+        "file": "tests/ui/ProductTour.test.tsx",
+        "tests": 4,
+        "passed": 4,
+        "failed": 0,
+        "startTime": 1796217670965,
+        "endTime": 1796217671151.379,
+        "durationMs": 186.38
+      },
+      {
+        "file": "tests/ui/tokens.test.ts",
+        "tests": 3,
+        "passed": 3,
+        "failed": 0,
+        "startTime": 1796217668950,
+        "endTime": 1796217670686.9675,
+        "durationMs": 1736.97
+      },
+      {
+        "file": "tests/unit/executive-intelligence.test.ts",
+        "tests": 6,
+        "passed": 6,
+        "failed": 0,
+        "startTime": 1796217668952,
+        "endTime": 1796217668955.3828,
+        "durationMs": 3.38
+      },
+      {
+        "file": "tests/unit/securityQuickFixes.test.ts",
+        "tests": 3,
+        "passed": 3,
+        "failed": 0,
+        "startTime": 1796217662425,
+        "endTime": 1796217662470.1099,
+        "durationMs": 45.11
+      }
+    ]
+  },
+  "rbac": {
+    "tickMarks": 0,
+    "crossMarks": 0,
+    "endsWithBlankFailuresSection": false,
+    "failingTestLines": []
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "executedAt": "2026-12-02T13:23:49.123Z",
+  "ws01": {
+    "policyHung": true,
+    "policyStatus": 599,
+    "telemetryHung": true,
+    "telemetryStatus": 599,
+    "controlProbeStatus": 200,
+    "controlProbeMs": 3,
+    "deviceListWithUnlockedTenantScope": {
+      "status": 423,
+      "code": "CAPABILITY_ACTIVATION_LOCKED",
+      "error": "Capability 'EXTERNAL_INTEGRATIONS' is LOCKED for tenant 'undefined'. Live operations fail closed."
+    },
+    "dbNullFailOpen": {
+      "status": 200,
+      "body": {
+        "bypassed": true,
+        "userId": null
+      }
+    },
+    "dpopMissingAthAccepted": true
+  },
+  "ws02": {
+    "suppliersIdenticalAcrossTenants": true,
+    "localStorageKeys": [
+      "skanda_iso42001_systems"
+    ],
+    "localStorageLeaksAcrossTenantContexts": true,
+    "pgRlsRealDbTest": "BLOCKED_BY_ENVIRONMENT (PRQ-01)"
+  },
+  "ws03": {
+    "sqliteAigTables": 0,
+    "sqliteIsoTables": 0,
+    "wormVerifyInRam": true,
+    "telemetryGlobalPkCollidesAcrossTenants": true
+  },
+  "ws04": {
+    "modePBlocks503": true,
+    "outboundProtectionBlocksRestricted": true
+  },
+  "ws05": {
+    "siaOmittedApprovedByStatus": 201,
+    "putOverwriteStatus": 200,
+    "putReturnedId": "HIJACKED-EX3-ID"
+  },
+  "p1": {
+    "compilerCrashesOnMissingName": true,
+    "chatgptWriteBackReturnedFalseAfterMutatingDom": false,
+    "deepseekAdapterMissing": true,
+    "hardcodedHubMetricsFound": [
+      "99.98",
+      "Grade A+",
+      "92.4",
+      "99.98",
+      "0.40%"
+    ],
+    "kmsFallbackDevRejectsProd": true
+  }
+}

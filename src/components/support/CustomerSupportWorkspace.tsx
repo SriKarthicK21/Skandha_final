@@ -58,6 +58,11 @@ export const CustomerSupportWorkspace: React.FC<CustomerSupportWorkspaceProps> =
   const { showToast } = useToast();
 
   const [activeTab, setActiveTab] = useState<string>(initialTab);
+  useEffect(() => {
+    if (initialTab) {
+      setActiveTab(initialTab);
+    }
+  }, [initialTab]);
   const [cases, setCases] = useState<EnterpriseSupportCase[]>([]);
   const [selectedCase, setSelectedCase] = useState<EnterpriseSupportCase | null>(null);
   const [services, setServices] = useState<ServiceCatalogItem[]>([]);

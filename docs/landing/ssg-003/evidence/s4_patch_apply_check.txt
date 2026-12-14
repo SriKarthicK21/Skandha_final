@@ -1,0 +1,293 @@
+=== SKANDA_LANDING_SSG_002.patch ===
+
+Path: C:/Users/karthikeyan.j/.gemini/antigravity/brain/84a1cea4-b649-4b1e-bf6e-a51c15aa3a9c/ssg_landing_assurance_02/SKANDA_LANDING_SSG_002.patch
+
+Bytes: 39671 | SHA-256: b70dca788b1171b973797b541f79c2b1f27f7224eebd4881b5fa3c3ea966abbb
+
+--stat:
+ src/components/landing/LandingPage.tsx             |  207 +++++++++++++++++
+ src/components/landing/SsgGovernanceDetail.tsx     |  242 ++++++++++++++++++++
+ .../landing/SsgGovernanceIllustration.tsx          |  230 +++++++++++++++++++
+ src/components/landing/landingContent.ts           |   36 +++
+ src/components/landing/ssgPositioning.css          |  142 ++++++++++++
+ 5 files changed, 851 insertions(+), 6 deletions(-)
+
+
+git apply --check exit=0:
+
+
+=== SKANDA_LANDING_SSG_001.patch ===
+
+Path: C:/Users/karthikeyan.j/.gemini/antigravity/brain/84a1cea4-b649-4b1e-bf6e-a51c15aa3a9c/landing_ssg_positioning/SKANDA_LANDING_SSG_001.patch
+
+Bytes: 38649 | SHA-256: 992567513650a8aa5f2ac38b87bf3203bc26696517c678682a59eb36c1627a88
+
+--stat:
+ src/components/landing/LandingPage.tsx             |  204 +++++++++++++++++
+ src/components/landing/SsgGovernanceDetail.tsx     |  238 ++++++++++++++++++++
+ .../landing/SsgGovernanceIllustration.tsx          |  230 +++++++++++++++++++
+ src/components/landing/landingContent.ts           |   36 +++
+ src/components/landing/ssgPositioning.css          |  147 ++++++++++++
+ 5 files changed, 849 insertions(+), 6 deletions(-)
+
+
+git apply --check exit=0:
+
+
+=== landing-stage-1.patch ===
+
+Path: C:\Users\karthikeyan.j\Downloads\Skandha\docs\landing-transformation\stage-1\landing-stage-1.patch
+
+Bytes: 126365 | SHA-256: 5ad16c4f5f82536c7520673eecf51082629402c5a4afb988ad6e4979641df5fc
+
+--stat:
+ index.html                                         |   11 
+ src/components/landing/DemoRequestModal.tsx        |   92 ++
+ .../landing/FrameworkDisclosureModal.tsx           |  212 ++++
+ src/components/landing/LandingCapabilities.tsx     |  106 ++
+ src/components/landing/LandingFooter.tsx           |  120 ++
+ src/components/landing/LandingFrameworks.tsx       |  184 ++++
+ src/components/landing/LandingHeader.tsx           |  225 +++++
+ src/components/landing/LandingHero.tsx             |   66 +
+ src/components/landing/LandingPage.tsx             |  176 +---
+ src/components/landing/LandingSecurity.tsx         |   70 +
+ src/components/landing/ProductPreviewFrame.tsx     |  125 +++
+ src/components/landing/landingContentManifest.ts   |  993 ++++++++++++++++++++
+ tests/landing-accessibility-responsive.test.ts     |  111 ++
+ tests/landing-claims-guard.test.ts                 |  176 ++++
+ tests/landing-security-audit.test.ts               |   88 ++
+ 15 files changed, 2616 insertions(+), 139 deletions(-)
+
+
+git apply --check exit=1:
+Checking patch index.html...
+Checking patch src/components/landing/DemoRequestModal.tsx...
+Checking patch src/components/landing/FrameworkDisclosureModal.tsx...
+Checking patch src/components/landing/LandingCapabilities.tsx...
+Checking patch src/components/landing/LandingFooter.tsx...
+error: src/components/landing/LandingFooter.tsx: already exists in working directory
+Checking patch src/components/landing/LandingFrameworks.tsx...
+Checking patch src/components/landing/LandingHeader.tsx...
+error: src/components/landing/LandingHeader.tsx: already exists in working directory
+Checking patch src/components/landing/LandingHero.tsx...
+error: src/components/landing/LandingHero.tsx: already exists in working directory
+Checking patch src/components/landing/LandingPage.tsx...
+error: while searching for:
+import React from 'react';
+import { ArrowRight, Building2, ListChecks, FolderCheck, ClipboardCheck, ShieldCheck, Users, Repeat } from 'lucide-react';
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Public landing page — the first thing a visitor sees at "/".
+// Two actions only: "Get started" (new organisation → guided setup) and
+// "Sign in" (existing account). No invented numbers, logos or testimonials.
+// ─────────────────────────────────────────────────────────────────────────────
+
+interface LandingPageProps {
+  onGetStarted: () => void;
+  onSignIn: () => void;
+}
+
+const STEPS = [
+  { icon: Building2, title: 'Tell us about your company', body: 'Answer simple questions. If you are not sure, SKANDA explains each one.' },
+  { icon: ListChecks, title: 'Get your step-by-step plan', body: 'SKANDA builds a plan for your standard and shows what to do first.' },
+  { icon: FolderCheck, title: 'Do the tasks and add proof', body: 'Complete each task and upload evidence. A reviewer approves it.' },
+  { icon: ClipboardCheck, title: 'Check yourself and stay ready', body: 'Run internal audits, fix problems, and keep everything up to date.' },
+];
+
+const AUDIENCES = [
+  { icon: ShieldCheck, title: 'New to compliance', body: 'Plain language and a guided plan. No GRC experience needed.' },
+  { icon: Users, title: 'GRC and security teams', body: 'Direct access to risks, controls, the Statement of Applicability and audits.' },
+  { icon: Repeat, title: 'Already certified', body: 'Track evidence expiry, monitor controls and prepare for surveillance audits.' },
+];
+
+const FRAMEWORKS: Array<{ name: string; kind: string }> = [
+  { name: 'ISO/IEC 27001', kind: 'Certification' },
+  { name: 'ISO/IEC 27701', kind: 'Certification' },
+  { name: 'ISO/IEC 42001', kind: 'Certification' },
+  { name: 'SOC 2', kind: 'Attestation report' },
+  { name: 'DPDP Act (India)', kind: 'Law' },
+  { name: 'GDPR', kind: 'Law' },
+  { name: 'MAS TRM (Singapore)', kind: 'Regulator guideline' },
+  { name: 'NIST CSF', kind: 'Framework' },
+];
+
+export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted, onSignIn }) => {
+  return (
+    <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+      <a href="#landing-main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2 focus:rounded-md focus:bg-white focus:text-slate-900 focus:ring-2 focus:ring-primary-500">
+        Skip to content
+      </a>
+
+      <header className="border-b border-slate-200 dark:border-slate-800">
+        <div className="max-w-6xl mx-auto h-16 px-4 sm:px-6 flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <span aria-hidden className="w-8 h-8 rounded-lg bg-primary-600 text-white flex items-center justify-center">
+              <ShieldCheck className="w-4.5 h-4.5" />
+            </span>
+            <span className="text-base font-bold tracking-tight">SKANDA</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <button type="button" onClick={onSignIn} className="h-9 px-3 rounded-lg text-sm font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+              Sign in
+            </button>
+            <button type="button" onClick={onGetStarted} className="h-9 px-4 rounded-lg text-sm font-semibold bg-primary-600 hover:bg-primary-700 text-white">
+              Get started
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main id="landing-main">
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-12 sm:pt-20 sm:pb-16">
+          <p className="text-sm font-semibold text-primar
+error: patch failed: src/components/landing/LandingPage.tsx:1
+error: src/components/landing/LandingPage.tsx: patch does not apply
+Checking patch src/components/landing/LandingSecurity.tsx...
+Checking patch src/components/landing/ProductPreviewFrame.tsx...
+error: src/components/landing/ProductPreviewFrame.tsx: already exists in working directory
+Checking patch src/components/landing/landingContentManifest.ts...
+Checking patch tests/landing-accessibility-responsive.test.ts...
+Checking patch tests/landing-claims-guard.test.ts...
+Checking patch tests/landing-security-audit.test.ts...
+
+
+=== git diff -- src/components/landing/ ===
+
+exit=0, length=28615
+
+diff --git a/src/components/landing/LandingPage.tsx b/src/components/landing/LandingPage.tsx
+index d8965d5..1dfd896 100644
+--- a/src/components/landing/LandingPage.tsx
++++ b/src/components/landing/LandingPage.tsx
+@@ -1,149 +1,390 @@
+-import React from 'react';
+-import { ArrowRight, Building2, ListChecks, FolderCheck, ClipboardCheck, ShieldCheck, Users, Repeat } from 'lucide-react';
++// ============================================================================
++// SKANDA ENTERPRISE GRC PLATFORM
++// PUBLIC LANDING PAGE (TRANSFORMATION V2)
++// Path: src/components/landing/LandingPage.tsx
++//
++// Governed by SKANDA-LPT-001 (Enterprise Landing Page Transformation Directive v2)
++// Sections:
++// 1. Navigation Header (Sticky, ARIA disclosure dropdowns, skip link)
++// 2. Hero Section (Two-column, exact copy, illustrative ProductPreviewFrame)
++// 3. Trust & Capability Strip (5 verified indicators)
++// 4. Platform Capabilities (6 cards)
++// 5. How SKANDA Works (4 connected numbered journey steps)
++// 6. Framework Coverage (14 frameworks with Available / In Dev / Roadmap badges)
++// 7. AI-Powered GRC (Dual block: AI Copilot & AI Guardian)
++// 8. Continuous Compliance Visualizer (8 operational capabilities)
++// 9. Enterprise Security Proofs (6 code-verified security proofs)
++// 10. Final Conversion Section (Semantic CTAs)
++// 11. Directory Footer (Verified destinations, non-certification disclaimer)
++// ============================================================================
+ 
+-// ─────────────────────────────────────────────────────────────────────────────
+-// Public landing page — the first thing a visitor sees at "/".
+-// Two actions only: "Get started" (new organisation → guided setup) and
+-// "Sign in" (existing account). No invented numbers, logos or testimonials.
+-// ─────────────────────────────────────────────────────────────────────────────
++import React from 'react';
++import {
++  ArrowRight,
++  ShieldCheck,
++  CheckCircle2,
++  Lock,
++  Database,
++  Activity,
++  FileCheck,
++  Sparkles,
++  Bot,
++  ExternalLink,
++  ChevronRight,
++  Layers,
++  Scale
++} from 'lucide-react';
++import { LANDING_TOKENS } from './landingTokens';
++import { LANDING_CONTENT, FrameworkItem } from './landingContent';
++import { LandingHeader } from './LandingHeader';
++import { LandingHero } from './LandingHero';
++import { LandingFooter } from './LandingFooter';
+ 
+ interface LandingPageProps {
+-  onGetStarted: () => void;
+-  onSignIn: () => void;
++  onGetStarted?: () => void;
++  onSignIn?: () => void;
+ }
+ 
+-const STEPS = [
+-  { icon: Building2, title: 'Tell us about your company', body: 'Answer simple questions. If you are not sure, SKANDA explains each one.' },
+-  { icon: ListChecks, title: 'Get your step-by-step plan', body: 'SKANDA builds a plan for your standard and shows what to do first.' },
+-  { icon: FolderCheck, title: 'Do the tasks and add proof', body: 'Complete each task and upload evidence. A reviewer approves it.' },
+-  { icon: ClipboardCheck, title: 'Check yourself and stay ready', body: 'Run internal audits, fix problems, and keep everything up to date.' },
+-];
+-
+-const AUDIENCES = [
+-  { icon: ShieldCheck, title: 'New to compliance', body: 'Plain language and a guided plan. No GRC experience needed.' },
+-  { icon: Users, title: 'GRC and security teams', body: 'Direct access to risks, controls, the Statement of Applicability and audits.' },
+-  { icon: Repeat, title: 'Already certified', body: 'Track evidence expiry, monitor controls and prepare for surveillance audits.' },
+-];
+-
+-const FRAMEWORKS: Array<{ name: string; kind: string }> = [
+-  { name: 'ISO/IEC 27001', kind: 'Certification' },
+-  { name: 'ISO/IEC 27701', kind: 'Certification' },
+-  { name: 'ISO/IEC 42001', kind: 'Certification' },
+-  { name: 'SOC 2', kind: 'Attestation report' },
+-  { name: 'DPDP Act (India)', kind: 'Law' },
+-  { name: 'GDPR', kind: 'Law' },
+-  { name: 'MAS TRM (Singapore)', kind: 'Regulator guideline' },
+-  { name: 'NIST CSF', kind: 'Framework' },
+-];
+-
+ exp
+
+=== task-18010.log ===
+
+EXISTS (10 lines, 996 bytes)
+--- HEAD (first 20 lines) ---
+[SqliteManager] Connecting to SQLite database at: data/skanda.sqlite
+[GrcRepositoryFactory] Initializing PostgreSQL Relational Database Engine (SaaS tier: PRO)
+[auth] Global API authentication gate: ENFORCED (secure-by-default: no SKANDA_ENFORCE_AUTH opt-out was set, so the API authentication gate is enforced)
+[BOOT] SQLite Relational Engine verified: Path=data/skanda.sqlite, Schema=001_canonical_sqlite, Latency=2ms
+[static] Serving frontend from: C:\Users\karthikeyan.j\Downloads\Skandha\dist
+Phoenix GRC Server running on port 3000 (0.0.0.0 dual-stack IPv4/IPv6)
+[ContinuousComplianceEngine] Automatic synthetic telemetry generator disabled by policy (fail-closed, requires explicit dev opt-in).
+[auth] LOGIN ok user=srikarthik@skanda.security tenant=tenant_skanda role=COMPANY_ADMIN ip=127.0.0.1 sid=cfdb46ed… remembered=false
+[ComplianceNewsTicker] Upstream Gemini rate limit / quota exceeded (429 RESOURCE_EXHAUSTED). Activating 10m circuit breaker and serving SKANDA regulatory feed.
+
+--- TAIL (last 30 lines) ---
+[SqliteManager] Connecting to SQLite database at: data/skanda.sqlite
+[GrcRepositoryFactory] Initializing PostgreSQL Relational Database Engine (SaaS tier: PRO)
+[auth] Global API authentication gate: ENFORCED (secure-by-default: no SKANDA_ENFORCE_AUTH opt-out was set, so the API authentication gate is enforced)
+[BOOT] SQLite Relational Engine verified: Path=data/skanda.sqlite, Schema=001_canonical_sqlite, Latency=2ms
+[static] Serving frontend from: C:\Users\karthikeyan.j\Downloads\Skandha\dist
+Phoenix GRC Server running on port 3000 (0.0.0.0 dual-stack IPv4/IPv6)
+[ContinuousComplianceEngine] Automatic synthetic telemetry generator disabled by policy (fail-closed, requires explicit dev opt-in).
+[auth] LOGIN ok user=srikarthik@skanda.security tenant=tenant_skanda role=COMPANY_ADMIN ip=127.0.0.1 sid=cfdb46ed… remembered=false
+[ComplianceNewsTicker] Upstream Gemini rate limit / quota exceeded (429 RESOURCE_EXHAUSTED). Activating 10m circuit breaker and serving SKANDA regulatory feed.
+
+
+=== package.json scripts ===
+
+{
+  "dev": "tsx server.ts",
+  "build": "node -e \"require('fs').rmSync('node_modules/.vite',{recursive:true,force:true})\" && node --max-old-space-size=8192 ./node_modules/vite/bin/vite.js build && node --max-old-space-size=8192 ./node_modules/esbuild/bin/esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs",
+  "start": "node dist/server.cjs",
+  "preview": "vite preview",
+  "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true}); require('fs').rmSync('release',{recursive:true,force:true});\"",
+  "lint": "node --max-old-space-size=4096 ./node_modules/typescript/bin/tsc --noEmit",
+  "test": "tsx tests/brandguard-regression.test.ts && tsx tests/map-visualization.test.ts && tsx tests/cross-framework-compliance-engine.test.ts && tsx tests/rbac-authorization.test.ts && tsx tests/multilingual-localization-engine.test.ts && tsx tests/implementation-orchestration-engine.test.ts && tsx tests/risk-intelligence-reconciliation.test.ts && tsx tests/iso42001-compliance-revalidation.test.ts && tsx tests/governance-foundation.test.ts && npm run test:ztna && npm run test:tenant && npm run test:control-mapping && npm run test:ui && npm run test:ai-guardian",
+  "test:ztna": "tsx tests/ztna-policy-engine.test.ts && tsx tests/ztna-policy-lifecycle.test.ts && tsx tests/ztna-cae-pipeline.test.ts && tsx tests/ztna-security-verification.test.ts && tsx tests/ztna-storage-policy.test.ts && tsx tests/platform-audit-ledger.test.ts",
+  "test:ai-guardian": "tsx tests/ai-guardian/iso42001-title-consistency.test.ts && tsx tests/ai-guardian/no-fabricated-enforcement.test.ts && tsx tests/ai-guardian/no-ai-content-in-logs.test.ts && tsx tests/ai-guardian/isolation-ai-paths.test.ts && tsx tests/ai-guardian/tenant-db-guard.test.ts && tsx tests/ai-guardian/tenant-stream-isolation.test.ts && tsx tests/ai-guardian/ai-context-and-docx-tenant.test.ts && tsx tests/ai-guardian/persistence-tenant-isolation.test.ts",
+  "electron:icons": "node electron/make-icons.cjs",
+  "electron:build-main": "node electron/build-electron.mjs",
+  "electron:build": "npm run build && npm run electron:build-main",
+  "electron:dev": "npm run electron:build && node_modules/.bin/electron dist/electron/main.cjs",
+  "electron:dist": "npm run electron:build && npm run electron:icons && npx --yes electron-builder --win --x64 --config electron-builder.json",
+  "electron:dist:portable": "npm run electron:build && npm run electron:icons && npx --yes electron-builder --win portable --x64 --config electron-builder.json",
+  "electron:dist:nsis": "npm run electron:build && npm run electron:icons && npx --yes electron-builder --win nsis --x64 --config electron-builder.json",
+  "test:ui": "vitest run",
+  "test:tenant": "tsx tests/tenant-isolation/api-auth-policy.test.ts && tsx tests/tenant-isolation/tenant-records.test.ts",
+  "test:control-mapping": "tsx tests/control-mapping/readiness-engine.test.ts && tsx tests/control-mapping/seeded-attestations.test.ts && tsx tests/control-mapping/migration-013.pg.test.ts"
+}

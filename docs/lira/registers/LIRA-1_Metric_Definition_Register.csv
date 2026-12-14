@@ -1,0 +1,11 @@
+Metric_ID,Metric_Title,Numerator_Formula,Denominator_Formula,Source_Tables,Scope,Visibility_Rule,Reconciliation_Method
+MET-LIRA-01,Registered Legal Sources,COUNT(id WHERE status != 'RETIRED'),None,lira_legal_sources,Global,All authorized users,Count of distinct active source records
+MET-LIRA-02,Verified Legal Sources,COUNT(id WHERE trust_level = 'AUTHORITATIVE'),COUNT(id),lira_legal_sources,Global,All authorized users,Ratio of authoritative to total sources
+MET-LIRA-03,Active Legal Documents,COUNT(id WHERE current_legal_status = 'IN_FORCE'),None,lira_legal_documents,Global,All authorized users,Count of instruments currently in force
+MET-LIRA-04,Provisions Awaiting Verification,COUNT(id WHERE verification_layer = 'SOURCE_CAPTURED'),None,lira_legal_provisions,Global,All authorized users,Count of captured provisions pending text verification
+MET-LIRA-05,Regulatory Obligations,COUNT(id WHERE lifecycle_status = 'PUBLISHED'),None,cm_requirements,Global,All authorized users,Count of published requirements of kind LEGAL_OBLIGATION
+MET-LIRA-06,Applicable Obligations,COUNT(obligation_id WHERE formal_decision = 'APPLICABLE'),COUNT(obligation_id),cm_applicability_decisions,Tenant,Tenant compliance team,Ratio of applicable obligations for tenant
+MET-LIRA-07,Obligations Awaiting Legal Review,COUNT(obligation_id WHERE formal_decision = 'REQUIRES_LEGAL_REVIEW'),None,cm_applicability_decisions,Tenant,Tenant legal team,Count of ambiguous or conflicting determinations
+MET-LIRA-08,Pending Legal Approvals,COUNT(id WHERE workflow_status = 'UNDER_LEGAL_REVIEW'),None,lira_legal_interpretations,Tenant,Tenant legal team,Count of interpretations awaiting Four-Eyes sign-off
+MET-LIRA-09,Changes Awaiting Assessment,COUNT(id WHERE verification_status = 'VERIFIED' AND impact_assessed = false),None,lira_legal_change_events,Tenant,Tenant compliance team,Count of un-assessed regulatory amendments
+MET-LIRA-10,Obligations with Unresolved Mappings,COUNT(o.id WHERE NOT EXISTS (SELECT 1 FROM cm_requirement_mappings m WHERE m.requirement_id = o.id AND m.validation_status = 'VALIDATED')),None,cm_requirements,Tenant,Tenant compliance team,Count of applicable obligations with no validated control

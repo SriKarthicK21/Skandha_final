@@ -1,0 +1,4 @@
+DRIVER {"driver":"node:sqlite","supportLevel":"EXPERIMENTAL"}
+INVARIANTS {"built":400,"distinctDecisionsBuilt":400,"ledgerEntries":400,"duplicatedKeys":0,"orphanLedgerEntries":0,"rowsWithoutLedger":0}
+INVARIANTS {"built":400,"distinctDecisionsBuilt":400,"ledgerEntries":400,"duplicatedKeys":0,"orphanLedgerEntries":0,"rowsWithoutLedger":0}
+RESULT_JSON {"suite":"ztna-decision-ledger-concurrency","total":5,"passed":5,"failed":0}

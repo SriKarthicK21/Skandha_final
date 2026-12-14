@@ -47,7 +47,10 @@ async function fetchTemplates(): Promise<PolicyTemplate[]> {
 }
 
 async function generatePolicy(payload: object): Promise<GeneratedPolicy> {
-  const token = localStorage.getItem('skanda_auth_token') || sessionStorage.getItem('skanda_auth_token');
+  const token =
+    localStorage.getItem('grc_portal_state_v1_session_token') ||
+    localStorage.getItem('skanda_auth_token') ||
+    sessionStorage.getItem('skanda_auth_token');
   const res = await fetch('/api/v1/ai/generate-policy', {
     method: 'POST',
     headers: {
@@ -461,7 +464,7 @@ export const AIPolicyGeneratorModule: React.FC = () => {
 const PolicyMarkdownRenderer: React.FC<{ content: string }> = ({ content }) => {
   const lines = content.split('\n');
   const elements: React.ReactNode[] = [];
-  let tableRows: string[][] = [];
+  let tableRows: string[] = [];
   let inTable = false;
   let key = 0;
 
@@ -495,7 +498,7 @@ const PolicyMarkdownRenderer: React.FC<{ content: string }> = ({ content }) => {
   for (const line of lines) {
     if (line.startsWith('|')) {
       inTable = true;
-      tableRows.push(line.split('\n')[0]);
+      tableRows.push(line);
       continue;
     }
     if (inTable) flushTable();

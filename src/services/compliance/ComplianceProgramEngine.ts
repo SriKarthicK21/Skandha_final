@@ -23,7 +23,8 @@ export interface HarmonizedControlMapping {
     requirementCode: string;
     requirementTitle: string;
     mappingType: 'EXACT_EQUIVALENT' | 'SUBSET' | 'SUPERSET' | 'RELATED_OVERLAP' | 'CORRELATED';
-    confidenceScore: number;
+    confidenceScore: number | null; // null = not calibrated / not attested
+    validationStatus: 'SEEDED_PENDING_VALIDATION' | 'VALIDATED' | 'REJECTED';
     evidenceReusability: 'DIRECT_REUSE' | 'PARTIAL_REUSE_SUPPLEMENT_REQUIRED' | 'PARTIAL_SUPPORT';
     justification: string;
   }>;
@@ -77,10 +78,12 @@ export class ComplianceProgramEngine {
         framework: rule.sourceFramework || rule.targetFramework,
         requirementCode: rule.sourceRequirementCode || rule.targetControlOrClauseCode,
         requirementTitle: rule.sourceRequirementTitle || rule.targetTitle,
-        mappingType: (rule.mappingType as any) || 'EXACT_EQUIVALENT',
-        confidenceScore: rule.confidenceScore || 95,
-        evidenceReusability: (rule.evidenceReusability as any) || 'DIRECT_REUSE',
-        justification: rule.justificationNotes || 'Harmonized control mapping verified by lead auditor.'
+        // Missing data is reported as missing, never defaulted to equivalence or high confidence.
+        mappingType: (rule.mappingType as any) || 'RELATED_OVERLAP',
+        confidenceScore: typeof rule.confidenceScore === 'number' ? rule.confidenceScore : null,
+        validationStatus: (rule.validationStatus || (rule.humanVerified ? 'VALIDATED' : 'SEEDED_PENDING_VALIDATION')) as 'SEEDED_PENDING_VALIDATION' | 'VALIDATED' | 'REJECTED',
+        evidenceReusability: (rule.evidenceReusability as any) || 'PARTIAL_SUPPORT',
+        justification: rule.justificationNotes || 'No rationale recorded.'
       }));
 
       const isCompliant = ctrl.implementationStatus === 'Implemented' || ctrl.implementationStatus === 'Audited';
@@ -201,7 +204,7 @@ export class ComplianceProgramEngine {
   public static getEvidenceCrossFrameworkLinkages(
     evidenceId: string,
     controlCode: string
-  ): Array<{ framework: string; controlCode: string; controlTitle: string; confidence: number }> {
+  ): Array<{ framework: string; controlCode: string; controlTitle: string; confidence: number | null }> {
     const allMappings = [...CROSS_FRAMEWORK_MAPPINGS, ...ISO42001_CROSS_MAPPINGS];
     const matches = allMappings.filter(
       m => m.targetControlOrClauseCode?.includes(controlCode) || m.sourceRequirementCode?.includes(controlCode)
@@ -211,7 +214,7 @@ export class ComplianceProgramEngine {
       framework: m.sourceFramework || m.targetFramework,
       controlCode: m.sourceRequirementCode || m.targetControlOrClauseCode,
       controlTitle: m.sourceRequirementTitle || m.targetTitle,
-      confidence: m.confidenceScore || 94
+      confidence: typeof m.confidenceScore === 'number' ? m.confidenceScore : null
     }));
   }
 }

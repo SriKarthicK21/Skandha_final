@@ -7,23 +7,32 @@ import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { Globe, Search, Check, ChevronDown, CheckCircle2 } from 'lucide-react';
-import { SupportedLocale, LocaleMetadata } from '../../types/i18n';
-import { SUPPORTED_LOCALES, getAllLocalesList, getLocaleMetadata } from '../../i18n/localeRegistry';
+import { SupportedLocale, LocaleMetadata, SupportedCountryCode } from '../../types/i18n';
+import {
+  SUPPORTED_LOCALES,
+  SUPPORTED_COUNTRIES,
+  getAllLocalesList,
+  getAllCountriesList,
+  getLocaleMetadata
+} from '../../i18n/localeRegistry';
 import { switchLanguage } from '../../i18n';
 import { CountryFlag } from '../common/CountryFlag';
+import { useToast } from '../common/ToastContainer';
 
 interface LanguageSelectorProps {
   theme?: 'light' | 'midnight';
   compact?: boolean;
   onLanguageChange?: (newLocale: SupportedLocale) => void;
+  className?: string;
 }
 
 export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
   theme = 'midnight',
   compact = false,
-  onLanguageChange
+  onLanguageChange,
+  className = ''
 }) => {
-  const { i18n, t } = useTranslation('common');
+  const { i18n, t } = useTranslation(['common']);
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [focusedIndex, setFocusedIndex] = useState(-1);
@@ -31,27 +40,55 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
   const searchInputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
 
+  // Optional toast context
+  let showToastFn: ((toast: { title: string; type: 'success' | 'error' | 'warning' | 'info' }) => void) | null = null;
+  try {
+    const { showToast } = useToast();
+    showToastFn = showToast;
+  } catch {
+    // Graceful fallback outside ToastProvider
+  }
+
   const activeLocale = (i18n.language || 'en-IN') as SupportedLocale;
   const activeMeta = getLocaleMetadata(activeLocale);
   const isLight = theme === 'light';
 
-  // Distinct language entries
   const allLocales = useMemo(() => getAllLocalesList(), []);
+  const allCountries = useMemo(() => getAllCountriesList(), []);
 
-  // Filter locales by search query
-  const filteredLocales = useMemo(() => {
+  // Filter and group by country
+  const groupedLocales = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
-    if (!q) return allLocales;
-    return allLocales.filter(
-      l =>
-        l.nativeName.toLowerCase().includes(q) ||
-        l.name.toLowerCase().includes(q) ||
-        l.countryName.toLowerCase().includes(q) ||
-        l.code.toLowerCase().includes(q)
-    );
-  }, [allLocales, searchQuery]);
 
-  // Click outside to close
+    return allCountries
+      .map(country => {
+        const countryLocales = country.availableLocales
+          .map(code => SUPPORTED_LOCALES[code])
+          .filter(Boolean)
+          .filter(locale => {
+            if (!q) return true;
+            return (
+              locale.nativeName.toLowerCase().includes(q) ||
+              locale.name.toLowerCase().includes(q) ||
+              locale.countryName.toLowerCase().includes(q) ||
+              locale.code.toLowerCase().includes(q)
+            );
+          });
+
+        return {
+          country,
+          locales: countryLocales
+        };
+      })
+      .filter(group => group.locales.length > 0);
+  }, [allCountries, searchQuery]);
+
+  // Flattened visible list for keyboard navigation
+  const flatVisibleLocales = useMemo(() => {
+    return groupedLocales.flatMap(g => g.locales);
+  }, [groupedLocales]);
+
+  // Close on outside click
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
@@ -90,14 +127,14 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
       setIsOpen(false);
     } else if (e.key === 'ArrowDown') {
       e.preventDefault();
-      setFocusedIndex(prev => (prev < filteredLocales.length - 1 ? prev + 1 : 0));
+      setFocusedIndex(prev => (prev < flatVisibleLocales.length - 1 ? prev + 1 : 0));
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
-      setFocusedIndex(prev => (prev > 0 ? prev - 1 : filteredLocales.length - 1));
+      setFocusedIndex(prev => (prev > 0 ? prev - 1 : flatVisibleLocales.length - 1));
     } else if (e.key === 'Enter') {
       e.preventDefault();
-      if (focusedIndex >= 0 && focusedIndex < filteredLocales.length) {
-        handleSelectLocale(filteredLocales[focusedIndex].code);
+      if (focusedIndex >= 0 && focusedIndex < flatVisibleLocales.length) {
+        handleSelectLocale(flatVisibleLocales[focusedIndex].code);
       }
     }
   };
@@ -106,6 +143,10 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
     setIsOpen(false);
     if (localeCode !== activeLocale) {
       await switchLanguage(localeCode);
+      const newMeta = getLocaleMetadata(localeCode);
+      if (showToastFn) {
+        showToastFn({ title: `Language switched to ${newMeta.nativeName} (${newMeta.name})`, type: 'success' });
+      }
       if (onLanguageChange) {
         onLanguageChange(localeCode);
       }
@@ -113,33 +154,34 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
   };
 
   return (
-    <div ref={containerRef} className="relative shrink-0" onKeyDown={handleKeyDown}>
+    <div ref={containerRef} className={`relative shrink-0 ${className}`} onKeyDown={handleKeyDown}>
       {/* Header Language Trigger Button */}
       <button
         id="header-language-selector-btn"
+        data-testid="header-language-selector-btn"
         type="button"
         onClick={() => setIsOpen(prev => !prev)}
-        className={`flex items-center space-x-1.5 px-2.5 py-1 h-8 rounded-lg border text-xs font-semibold transition cursor-pointer select-none focus:outline-none focus:ring-2 focus:ring-indigo-500/40 ${
+        className={`flex items-center space-x-2 px-3 py-1.5 h-9 rounded-xl border text-xs font-semibold transition cursor-pointer select-none focus:outline-none focus:ring-2 focus:ring-[#4C8DFF]/40 ${
           isOpen
             ? isLight
               ? 'bg-indigo-50 text-indigo-700 border-indigo-300 ring-2 ring-indigo-500/20'
-              : 'bg-indigo-950/80 text-indigo-300 border-indigo-700 ring-2 ring-indigo-500/20'
+              : 'bg-[#1B2940] text-white border-[#4C8DFF] ring-2 ring-[#4C8DFF]/30'
             : isLight
             ? 'bg-white hover:bg-slate-50 text-slate-800 border-slate-300'
-            : 'bg-slate-900 hover:bg-slate-800 text-slate-200 border-slate-700'
+            : 'bg-[#111B2B] hover:bg-[#162235] text-[#E8EDF5] border-[#263449]'
         }`}
         title={`Select Display Language (Current: ${activeMeta.nativeName} • ${activeMeta.countryName})`}
         aria-label="Select Application Language"
         aria-haspopup="menu"
         aria-expanded={isOpen}
       >
-        <Globe className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
+        <Globe className="w-3.5 h-3.5 text-[#4C8DFF] shrink-0" />
         <CountryFlag countryCode={activeMeta.countryCode} className="w-4 h-2.8 shrink-0" />
-        <span className="font-semibold text-xs truncate max-w-[85px] sm:max-w-[110px]">
+        <span className="font-semibold text-xs truncate max-w-[95px] sm:max-w-[125px]">
           {activeMeta.nativeName}
         </span>
         <ChevronDown
-          className={`w-3 h-3 text-slate-400 shrink-0 transition-transform duration-200 ${
+          className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform duration-200 ${
             isOpen ? 'rotate-180' : ''
           }`}
         />
@@ -153,22 +195,25 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: -4 }}
             transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className={`absolute right-0 mt-2 w-72 sm:w-80 rounded-2xl border shadow-2xl p-2 z-50 overflow-hidden ${
+            className={`absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl border shadow-2xl p-2 z-50 overflow-hidden font-sans ${
               isLight
-                ? 'bg-white border-slate-200 text-slate-900 shadow-slate-900/15'
-                : 'bg-slate-900 border-slate-700 text-white shadow-black/60'
+                ? 'keep-white bg-white border-slate-200 text-slate-900 shadow-slate-900/15'
+                : 'bg-[#111B2B] border-[#263449] text-[#E8EDF5] shadow-black/80'
             }`}
+            style={{ backgroundColor: isLight ? '#FFFFFF' : '#111B2B' }}
             role="menu"
             aria-orientation="vertical"
           >
             {/* Header info & Search box */}
-            <div className="p-2 border-b border-slate-100 dark:border-slate-800 mb-1">
+            <div className={`p-2.5 border-b mb-1 ${isLight ? 'border-slate-200' : 'border-[#263449]'}`}>
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-mono uppercase font-bold tracking-wider text-slate-400">
-                  Select Language • சர்வதேச மொழி
+                <span className={`text-xs font-mono uppercase font-bold tracking-wider ${isLight ? 'text-slate-700' : 'text-slate-300'}`}>
+                  Select Language
                 </span>
-                <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-500 font-bold">
-                  {allLocales.length} Locales
+                <span className={`text-xs font-mono px-2 py-0.5 rounded-md border font-bold ${
+                  isLight ? 'bg-indigo-50 text-indigo-700 border-indigo-200' : 'bg-[#1B2940] text-[#4C8DFF] border-[#263449]'
+                }`}>
+                  {allLocales.length} Locales · {allCountries.length} Countries
                 </span>
               </div>
               <div className="relative">
@@ -176,80 +221,112 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
                 <input
                   ref={searchInputRef}
                   type="text"
-                  placeholder="Search language or country..."
+                  placeholder="Search language, country or BCP 47..."
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
-                  className={`w-full pl-8 pr-3 py-1.5 rounded-lg text-xs border focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
+                  className={`w-full pl-8 pr-3 py-1.5 rounded-lg text-xs border focus:outline-none focus:border-[#4C8DFF] transition ${
                     isLight
                       ? 'bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400'
-                      : 'bg-slate-800 border-slate-700 text-slate-100 placeholder-slate-500'
+                      : 'bg-[#0E1627] border-[#263449] text-slate-100 placeholder-slate-500'
                   }`}
                 />
               </div>
             </div>
 
-            {/* Language list */}
-            <div ref={listRef} className="max-h-64 overflow-y-auto space-y-0.5 p-1 scrollbar-thin">
-              {filteredLocales.length === 0 ? (
+            {/* Language list grouped by Country */}
+            <div ref={listRef} className="max-h-80 overflow-y-auto space-y-3 p-1.5 scrollbar-thin">
+              {groupedLocales.length === 0 ? (
                 <div className="p-4 text-center text-xs text-slate-400">
                   No matching languages found
                 </div>
               ) : (
-                filteredLocales.map((locale, index) => {
-                  const isSelected = locale.code === activeLocale;
-                  const isFocused = index === focusedIndex;
+                groupedLocales.map(group => (
+                  <div key={group.country.countryCode} className="space-y-1">
+                    {/* Country Header */}
+                    <div className={`flex items-center space-x-2 px-2 py-1 text-xs font-bold font-mono tracking-wider uppercase rounded-md ${
+                      isLight ? 'text-slate-600 bg-slate-100' : 'text-slate-400 bg-[#162235]/60'
+                    }`}>
+                      <CountryFlag countryCode={group.country.countryCode} className="w-4 h-2.8 shrink-0" />
+                      <span>{group.country.countryName}</span>
+                      <span className="text-xs text-slate-500 font-normal">
+                        ({group.locales.length} {group.locales.length === 1 ? 'language' : 'languages'})
+                      </span>
+                    </div>
 
-                  return (
-                    <button
-                      key={locale.code}
-                      role="menuitem"
-                      type="button"
-                      onClick={() => handleSelectLocale(locale.code)}
-                      onMouseEnter={() => setFocusedIndex(index)}
-                      className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-left transition cursor-pointer text-xs ${
-                        isSelected
-                          ? isLight
-                            ? 'bg-indigo-50 text-indigo-700 font-bold border border-indigo-200'
-                            : 'bg-indigo-950/70 text-indigo-300 font-bold border border-indigo-800'
-                          : isFocused
-                          ? isLight
-                            ? 'bg-slate-100 text-slate-900'
-                            : 'bg-slate-800 text-white'
-                          : isLight
-                          ? 'text-slate-700 hover:bg-slate-50'
-                          : 'text-slate-300 hover:bg-slate-800/60'
-                      }`}
-                    >
-                      <div className="flex items-center space-x-2.5 min-w-0 pr-2">
-                        <CountryFlag countryCode={locale.countryCode} className="w-5 h-3.5 shrink-0" />
-                        <div className="flex flex-col min-w-0">
-                          <span className="font-bold text-xs truncate">
-                            {locale.nativeName}
-                          </span>
-                          <span className="text-xs text-slate-400 truncate">
-                            {locale.name} • {locale.countryName}
-                          </span>
-                        </div>
-                      </div>
+                    {/* Country Locales */}
+                    <div className="space-y-0.5 pl-1">
+                      {group.locales.map(locale => {
+                        const isSelected = locale.code === activeLocale;
+                        const isFocused =
+                          flatVisibleLocales.findIndex(l => l.code === locale.code) === focusedIndex;
 
-                      <div className="flex items-center space-x-1.5 shrink-0">
-                        <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-semibold">
-                          {locale.code}
-                        </span>
-                        {isSelected && (
-                          <Check className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
-                        )}
-                      </div>
-                    </button>
-                  );
-                })
+                        return (
+                          <button
+                            key={locale.code}
+                            role="menuitem"
+                            type="button"
+                            onClick={() => handleSelectLocale(locale.code)}
+                            onMouseEnter={() =>
+                              setFocusedIndex(flatVisibleLocales.findIndex(l => l.code === locale.code))
+                            }
+                            className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-left transition cursor-pointer text-xs ${
+                              isSelected
+                                ? isLight
+                                  ? 'bg-indigo-50 text-indigo-700 font-bold border border-indigo-200'
+                                  : 'bg-[#1B2940] text-[#E8EDF5] font-bold border border-[#4C8DFF]/40 shadow-xs'
+                                : isFocused
+                                ? isLight
+                                  ? 'bg-slate-100 text-slate-900'
+                                  : 'bg-[#162235] text-white'
+                                : isLight
+                                ? 'text-slate-700 hover:bg-slate-50'
+                                : 'text-slate-300 hover:bg-[#162235]/80'
+                            }`}
+                          >
+                            <div className="flex items-center space-x-2.5 min-w-0 pr-2">
+                              <CountryFlag countryCode={locale.countryCode} className="w-4.5 h-3 shrink-0" />
+                              <div className="flex flex-col min-w-0">
+                                <span className={`font-semibold text-xs truncate ${isLight ? 'text-slate-900' : 'text-[#E8EDF5]'}`}>
+                                  {locale.nativeName}
+                                </span>
+                                <span className={`text-xs truncate ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>
+                                  {locale.name}
+                                </span>
+                              </div>
+                            </div>
+
+                            <div className="flex items-center space-x-2 shrink-0">
+                              <span className={`text-xs font-mono px-1.5 py-0.5 rounded border font-semibold ${
+                                isLight
+                                  ? 'bg-slate-100 border-slate-300 text-slate-700'
+                                  : 'bg-[#0E1627] border-[#263449] text-slate-400'
+                              }`}>
+                                {locale.code}
+                              </span>
+                              {isSelected && (
+                                <Check className="w-4 h-4 text-[#20B486] shrink-0" />
+                              )}
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))
               )}
             </div>
 
-            {/* Footer status notice */}
-            <div className="p-2 border-t border-slate-100 dark:border-slate-800 mt-1 flex items-center justify-between text-xs text-slate-400">
-              <span>Dynamic Language Switching</span>
-              <span className="font-mono text-emerald-500 font-semibold">● No Page Reload</span>
+            {/* Subtle Enterprise Assurance Footer */}
+            <div className={`p-2 border-t mt-1 flex items-center justify-between text-xs ${
+              isLight ? 'border-slate-200 text-slate-600' : 'border-[#263449] text-slate-400'
+            }`}>
+              <span className={`font-mono ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>
+                Active: <strong className={isLight ? 'text-slate-900' : 'text-[#E8EDF5]'}>{activeMeta.nativeName}</strong> ({activeMeta.code})
+              </span>
+              <span className="flex items-center space-x-1 text-[#059669] dark:text-[#20B486]">
+                <CheckCircle2 className="w-3 h-3" />
+                <span className="font-medium text-xs">Sovereign Isolated</span>
+              </span>
             </div>
           </motion.div>
         )}

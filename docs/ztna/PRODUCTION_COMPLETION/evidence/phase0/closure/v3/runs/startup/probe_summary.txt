@@ -1,0 +1,9 @@
+processes=23 opens=12 alerts=0
+distinct files:
+:memory:
+C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\sdb\m4_default.sqlite
+C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\sdb\m5.sqlite
+C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\sdb\m4_optin.sqlite
+C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\sdb\m1.sqlite
+C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\sdb\m3.sqlite
+C:\Users\KARTHI~1.J\AppData\Local\Temp\claude\f9911f7ed12b1b71\952cde1d-0f0f-4a40-9092-300b99762d6a\scratchpad\v3\sdb\m2.sqlite

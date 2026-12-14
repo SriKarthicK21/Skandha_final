@@ -1,0 +1,330 @@
+{
+  "srcCsvCount": 38,
+  "p0CsvCount": 38,
+  "p0MdCount": 38,
+  "exactIdMatchCsv": true,
+  "exactIdMatchMd": true,
+  "countsBySevStatus": {
+    "P0 Critical": {
+      "REPRODUCED": 15,
+      "BLOCKED_BY_ENVIRONMENT": 1
+    },
+    "P1 High": {
+      "REPRODUCED": 9,
+      "INCONCLUSIVE": 4,
+      "BLOCKED_BY_ENVIRONMENT": 1
+    },
+    "P2 Medium": {
+      "INCONCLUSIVE": 5,
+      "BLOCKED_BY_ENVIRONMENT": 1,
+      "REPRODUCED": 2
+    }
+  },
+  "rowsWithMismatches": [],
+  "perFindingAudit": [
+    {
+      "id": "AIG-FND-001",
+      "srcSeverity": "P0 Critical",
+      "csvStatus": "REPRODUCED",
+      "mdStatus": "REPRODUCED (E0)",
+      "maxE": "E0",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIG-FND-002",
+      "srcSeverity": "P0 Critical",
+      "csvStatus": "REPRODUCED",
+      "mdStatus": "REPRODUCED (E2; PG E4 BLOCKED)",
+      "maxE": "E2",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIG-FND-003",
+      "srcSeverity": "P0 Critical",
+      "csvStatus": "REPRODUCED",
+      "mdStatus": "REPRODUCED (E2)",
+      "maxE": "E2",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIG-FND-004",
+      "srcSeverity": "P0 Critical",
+      "csvStatus": "REPRODUCED",
+      "mdStatus": "REPRODUCED (E0)",
+      "maxE": "E0",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIG-FND-005",
+      "srcSeverity": "P0 Critical",
+      "csvStatus": "REPRODUCED",
+      "mdStatus": "REPRODUCED (E2)",
+      "maxE": "E2",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIG-FND-006",
+      "srcSeverity": "P1 High",
+      "csvStatus": "REPRODUCED",
+      "mdStatus": "REPRODUCED (E2)",
+      "maxE": "E2",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIG-FND-007",
+      "srcSeverity": "P0 Critical",
+      "csvStatus": "REPRODUCED",
+      "mdStatus": "REPRODUCED (E2)",
+      "maxE": "E2",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIG-FND-008",
+      "srcSeverity": "P0 Critical",
+      "csvStatus": "REPRODUCED",
+      "mdStatus": "REPRODUCED (E0)",
+      "maxE": "E0",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIG-FND-009",
+      "srcSeverity": "P0 Critical",
+      "csvStatus": "REPRODUCED",
+      "mdStatus": "REPRODUCED (E2)",
+      "maxE": "E2",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIG-FND-010",
+      "srcSeverity": "P0 Critical",
+      "csvStatus": "REPRODUCED",
+      "mdStatus": "REPRODUCED (E0)",
+      "maxE": "E0",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIG-FND-011",
+      "srcSeverity": "P0 Critical",
+      "csvStatus": "BLOCKED_BY_ENVIRONMENT",
+      "mdStatus": "BLOCKED_BY_ENVIRONMENT (E2 max; E5 absent)",
+      "maxE": "E2",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIG-FND-012",
+      "srcSeverity": "P1 High",
+      "csvStatus": "REPRODUCED",
+      "mdStatus": "REPRODUCED (E0 backend; E5 BLOCKED)",
+      "maxE": "E0",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIG-FND-013",
+      "srcSeverity": "P1 High",
+      "csvStatus": "INCONCLUSIVE",
+      "mdStatus": "INCONCLUSIVE (E0 partial)",
+      "maxE": "E0",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIG-FND-014",
+      "srcSeverity": "P1 High",
+      "csvStatus": "BLOCKED_BY_ENVIRONMENT",
+      "mdStatus": "BLOCKED_BY_ENVIRONMENT",
+      "maxE": "E2",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIG-FND-015",
+      "srcSeverity": "P2 Medium",
+      "csvStatus": "INCONCLUSIVE",
+      "mdStatus": "INCONCLUSIVE",
+      "maxE": "E0",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIG-FND-016",
+      "srcSeverity": "P1 High",
+      "csvStatus": "REPRODUCED",
+      "mdStatus": "REPRODUCED (E0/E2; E4 BLOCKED)",
+      "maxE": "E0",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIG-FND-017",
+      "srcSeverity": "P1 High",
+      "csvStatus": "REPRODUCED",
+      "mdStatus": "REPRODUCED (E0)",
+      "maxE": "E0",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIG-FND-018",
+      "srcSeverity": "P1 High",
+      "csvStatus": "INCONCLUSIVE",
+      "mdStatus": "INCONCLUSIVE",
+      "maxE": "E0",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIG-FND-019",
+      "srcSeverity": "P1 High",
+      "csvStatus": "INCONCLUSIVE",
+      "mdStatus": "INCONCLUSIVE (0 SQLite tables E0)",
+      "maxE": "E0",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIG-FND-020",
+      "srcSeverity": "P1 High",
+      "csvStatus": "REPRODUCED",
+      "mdStatus": "REPRODUCED (E2)",
+      "maxE": "E2",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIG-FND-021",
+      "srcSeverity": "P2 Medium",
+      "csvStatus": "BLOCKED_BY_ENVIRONMENT",
+      "mdStatus": "BLOCKED_BY_ENVIRONMENT",
+      "maxE": "E0",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIG-FND-022",
+      "srcSeverity": "P2 Medium",
+      "csvStatus": "INCONCLUSIVE",
+      "mdStatus": "INCONCLUSIVE",
+      "maxE": "E0",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIG-FND-023",
+      "srcSeverity": "P2 Medium",
+      "csvStatus": "INCONCLUSIVE",
+      "mdStatus": "INCONCLUSIVE",
+      "maxE": "E0",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIG-FND-024",
+      "srcSeverity": "P2 Medium",
+      "csvStatus": "INCONCLUSIVE",
+      "mdStatus": "INCONCLUSIVE",
+      "maxE": "E0",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIA-FND-001",
+      "srcSeverity": "P0 Critical",
+      "csvStatus": "REPRODUCED",
+      "mdStatus": "REPRODUCED (E2; PG E4 BLOCKED)",
+      "maxE": "E2",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIA-FND-002",
+      "srcSeverity": "P0 Critical",
+      "csvStatus": "REPRODUCED",
+      "mdStatus": "REPRODUCED (E2)",
+      "maxE": "E2",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIA-FND-003",
+      "srcSeverity": "P0 Critical",
+      "csvStatus": "REPRODUCED",
+      "mdStatus": "REPRODUCED (E2)",
+      "maxE": "E2",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIA-FND-004",
+      "srcSeverity": "P1 High",
+      "csvStatus": "REPRODUCED",
+      "mdStatus": "REPRODUCED (E1; E5 BLOCKED)",
+      "maxE": "E1",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIA-FND-005",
+      "srcSeverity": "P2 Medium",
+      "csvStatus": "REPRODUCED",
+      "mdStatus": "REPRODUCED (E1)",
+      "maxE": "E1",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIA-FND-006",
+      "srcSeverity": "P2 Medium",
+      "csvStatus": "REPRODUCED",
+      "mdStatus": "REPRODUCED (E1)",
+      "maxE": "E1",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIA-FND-007",
+      "srcSeverity": "P0 Critical",
+      "csvStatus": "REPRODUCED",
+      "mdStatus": "REPRODUCED (E2)",
+      "maxE": "E2",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIA-FND-008",
+      "srcSeverity": "P0 Critical",
+      "csvStatus": "REPRODUCED",
+      "mdStatus": "REPRODUCED (E2)",
+      "maxE": "E2",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIA-FND-009",
+      "srcSeverity": "P0 Critical",
+      "csvStatus": "REPRODUCED",
+      "mdStatus": "REPRODUCED (E0)",
+      "maxE": "E0",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIA-FND-010",
+      "srcSeverity": "P1 High",
+      "csvStatus": "REPRODUCED",
+      "mdStatus": "REPRODUCED (E2)",
+      "maxE": "E2",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIA-FND-011",
+      "srcSeverity": "P1 High",
+      "csvStatus": "REPRODUCED",
+      "mdStatus": "REPRODUCED (E0; E5 BLOCKED)",
+      "maxE": "E0",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIA-FND-012",
+      "srcSeverity": "P1 High",
+      "csvStatus": "REPRODUCED",
+      "mdStatus": "REPRODUCED (E0/E2)",
+      "maxE": "E2",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIA-FND-013",
+      "srcSeverity": "P1 High",
+      "csvStatus": "INCONCLUSIVE",
+      "mdStatus": "INCONCLUSIVE",
+      "maxE": "E0",
+      "csvVsMdMismatches": []
+    },
+    {
+      "id": "AIA-FND-014",
+      "srcSeverity": "P2 Medium",
+      "csvStatus": "INCONCLUSIVE",
+      "mdStatus": "INCONCLUSIVE",
+      "maxE": "E0",
+      "csvVsMdMismatches": []
+    }
+  ]
+}

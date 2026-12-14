@@ -15,19 +15,22 @@ import {
   Server,
   Lock
 } from 'lucide-react';
+import { useGRC } from '../../context/GRCContext';
 import { useTelemetryStore } from '../../stores/useTelemetryStore';
 import { GrcConnector, ConnectorCategory, ConnectorStatus } from '../../types/telemetryTypes';
 import { GrcNavigationService } from '../../services/grc/grcNavigationService';
 
 export const IntegrationsWorkspace: React.FC = () => {
+  const { currentTenant } = useGRC();
+  const activeTenantId = currentTenant?.id || '';
   const { connectors, isLoading, isSyncing, fetchIntegrations, testConnection, syncConnector } = useTelemetryStore();
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
   const [testResults, setTestResults] = useState<Record<string, { success: boolean; latencyMs: number; message: string }>>({});
   const [activeModalConnector, setActiveModalConnector] = useState<GrcConnector | null>(null);
 
   useEffect(() => {
-    fetchIntegrations('tenant-acme');
-  }, [fetchIntegrations]);
+    fetchIntegrations(activeTenantId);
+  }, [fetchIntegrations, activeTenantId]);
 
   const categories = [
     { id: 'ALL', label: 'All Integrations' },
@@ -60,7 +63,7 @@ export const IntegrationsWorkspace: React.FC = () => {
   };
 
   const handleSync = async (connector: GrcConnector) => {
-    await syncConnector(connector.id, 'tenant-acme');
+    await syncConnector(connector.id, activeTenantId);
   };
 
   return (
@@ -85,7 +88,7 @@ export const IntegrationsWorkspace: React.FC = () => {
 
         <div className="flex items-center gap-3">
           <button
-            onClick={() => fetchIntegrations('tenant-acme')}
+            onClick={() => fetchIntegrations(activeTenantId)}
             disabled={isLoading || isSyncing}
             className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition shadow-sm"
           >

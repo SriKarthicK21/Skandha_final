@@ -26,14 +26,20 @@
 import { Router, Request, Response } from 'express';
 import { FrameworkFactoryEngine } from './services/regulatory/FrameworkFactoryEngine';
 import { TenantProfileForApplicability } from '../src/types/frameworkFactoryTypes';
+import { authenticateTenant } from './middleware/authMiddleware.js';
 
 export const frameworkFactoryRouter = Router();
 const engine = FrameworkFactoryEngine.getInstance();
 
+frameworkFactoryRouter.use(authenticateTenant);
+
+/** The tenant is the one in the verified token — never a header, query or default. */
 function resolveTenantId(req: Request): string {
-  const headerTenant = req.headers['x-tenant-id'] as string;
-  const queryTenant = req.query.tenantId as string;
-  return headerTenant || queryTenant || (req as any).user?.tenantId || 'tenant-default';
+  const tenantId = req.tenantContext?.tenantId;
+  if (!tenantId) {
+    throw new Error('AUTH_TENANT_MISSING: framework routes require a verified tenant');
+  }
+  return tenantId;
 }
 
 // 1. GET /api/v1/frameworks - List and filter framework catalog

@@ -1,0 +1,817 @@
+=== [HEAD_WORKTREE] head-tsc (exit=2, 76381ms) ===
+server/config/environmentConfig.ts(120,5): error TS2741: Property 'isFreeTier' is missing in type '{ tier: EnvironmentTier; cloudProvider: CloudProvider; saasTier: SaaSTier; database: { host: string; port: number; database: string; user: string; ... 5 more ...; readReplicaHost: string; }; ... 4 more ...; security: { ...; }; }' but required in type 'EnterpriseDeploymentConfig'.
+server/db/sqliteManager.ts(111,15): error TS2749: 'DatabaseSync' refers to a value, but is being used as a type here. Did you mean 'typeof DatabaseSync'?
+server/db/sqliteManager.ts(138,19): error TS2749: 'DatabaseSync' refers to a value, but is being used as a type here. Did you mean 'typeof DatabaseSync'?
+server/repositories/MySqlGrcRepository.ts(64,55): error TS2344: Type 'T[]' does not satisfy the constraint 'QueryResult'.
+  Type 'T[]' is not assignable to type 'ResultSetHeader[] | RowDataPacket[] | RowDataPacket[][] | OkPacket[]'.
+    Type 'T[]' is not assignable to type 'ResultSetHeader[]'.
+      Type 'T' is not assignable to type 'ResultSetHeader'.
+server/repositories/MySqlGrcRepository.ts(69,36): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(sql: string, values?: ExecuteValues): Promise<[QueryResult, FieldPacket[]]>', gave the following error.
+    Argument of type 'unknown[]' is not assignable to parameter of type 'ExecuteValues'.
+      Type 'unknown[]' is not assignable to type 'ExecuteValues[]'.
+        Type 'unknown' is not assignable to type 'ExecuteValues'.
+  Overload 2 of 2, '(options: QueryOptions, values?: ExecuteValues): Promise<[QueryResult, FieldPacket[]]>', gave the following error.
+    Argument of type 'string' is not assignable to parameter of type 'QueryOptions'.
+server/repositories/MySqlGrcRepository.ts(76,14): error TS2488: Type 'QueryResult' must have a '[Symbol.iterator]()' method that returns an iterator.
+server/repositories/MySqlGrcRepository.ts(76,39): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(sql: string, values?: ExecuteValues): Promise<[QueryResult, FieldPacket[]]>', gave the following error.
+    Argument of type 'unknown[]' is not assignable to parameter of type 'ExecuteValues'.
+      Type 'unknown[]' is not assignable to type 'ExecuteValues[]'.
+        Type 'unknown' is not assignable to type 'ExecuteValues'.
+  Overload 2 of 2, '(options: QueryOptions, values?: ExecuteValues): Promise<[QueryResult, FieldPacket[]]>', gave the following error.
+    Argument of type 'string' is not assignable to parameter of type 'QueryOptions'.
+server/repositories/MySqlGrcRepository.ts(86,43): error TS2344: Type 'T[]' does not satisfy the constraint 'QueryResult'.
+  Type 'T[]' is not assignable to type 'ResultSetHeader[] | RowDataPacket[] | RowDataPacket[][] | OkPacket[]'.
+    Type 'T[]' is not assignable to type 'ResultSetHeader[]'.
+      Type 'T' is not assignable to type 'ResultSetHeader'.
+server/repositories/MySqlGrcRepository.ts(87,12): error TS2872: This kind of expression is always truthy.
+server/repositories/MySqlGrcRepository.ts(91,44): error TS2344: Type 'T[]' does not satisfy the constraint 'QueryResult'.
+  Type 'T[]' is not assignable to type 'ResultSetHeader[] | RowDataPacket[] | RowDataPacket[][] | OkPacket[]'.
+    Type 'T[]' is not assignable to type 'ResultSetHeader[]'.
+      Type 'T' is not assignable to type 'ResultSetHeader'.
+server/repositories/MySqlGrcRepository.ts(132,10): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(134,24): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(134,59): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(134,66): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(231,10): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(232,24): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(232,59): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(232,66): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(324,10): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(325,24): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(325,59): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(325,66): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(430,10): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(431,24): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(431,59): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(431,66): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(562,10): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(563,24): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(563,59): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(563,66): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(646,10): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(647,24): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(647,59): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(647,66): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(755,10): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(756,24): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(756,59): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(756,66): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(862,10): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(863,24): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(863,59): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(863,66): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(963,10): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(964,24): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(964,59): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/repositories/MySqlGrcRepository.ts(964,66): error TS2448: Block-scoped variable 'row' used before its declaration.
+server/services/PolicyDocxGenerator.ts(11,105): error TS2305: Module '"docx"' has no exported member 'Section'.
+server/services/PolicyDocxGenerator.ts(11,133): error TS2724: '"docx"' has no exported member named 'Character'. Did you mean 'CharacterSet'?
+server/services/PolicyDocxGenerator.ts(11,144): error TS2724: '"docx"' has no exported member named 'DocumentOptions'. Did you mean 'IDocumentOptions'?
+server/services/PolicyDocxGenerator.ts(154,15): error TS2339: Property 'GoogleAIClient' does not exist on type 'typeof import("C:/Users/karthikeyan.j/Downloads/Skandha/node_modules/@google/genai/dist/genai")'.
+server/services/PolicyDocxGenerator.ts(191,15): error TS2339: Property 'GoogleAIClient' does not exist on type 'typeof import("C:/Users/karthikeyan.j/Downloads/Skandha/node_modules/@google/genai/dist/genai")'.
+server/services/PolicyDocxGenerator.ts(253,33): error TS2339: Property 'technologyStack' does not exist on type '{}'.
+server/services/PolicyDocxGenerator.ts(254,22): error TS2339: Property 'technologyStack' does not exist on type '{}'.
+server/services/PolicyDocxGenerator.ts(255,23): error TS2339: Property 'technologyStack' does not exist on type '{}'.
+server/services/PolicyDocxGenerator.ts(257,161): error TS2339: Property 'organizationName' does not exist on type '{}'.
+server/services/PolicyDocxGenerator.ts(257,350): error TS2339: Property 'organizationName' does not exist on type '{}'.
+server/services/PolicyDocxGenerator.ts(259,126): error TS2339: Property 'organizationName' does not exist on type '{}'.
+server/services/PolicyDocxGenerator.ts(259,185): error TS2339: Property 'jurisdictions' does not exist on type '{}'.
+server/services/PolicyDocxGenerator.ts(259,256): error TS2339: Property 'dataClassifications' does not exist on type '{}'.
+server/services/PolicyDocxGenerator.ts(295,149): error TS2339: Property 'organizationName' does not exist on type '{}'.
+server/services/PolicyDocxGenerator.ts(350,28): error TS2345: Argument of type '{ title: string; creator: string; subject: string; keywords: string; description: string; }' is not assignable to parameter of type 'IPropertiesOptions'.
+  Property 'sections' is missing in type '{ title: string; creator: string; subject: string; keywords: string; description: string; }' but required in type 'IPropertiesOptions'.
+server/services/PolicyDocxGenerator.ts(359,7): error TS2341: Property 'addSection' is private and only accessible within class 'File_2'.
+server/services/PolicyDocxGenerator.ts(367,13): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(378,13): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(393,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(406,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(411,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(416,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(421,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(432,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(441,7): error TS2341: Property 'addSection' is private and only accessible within class 'File_2'.
+server/services/PolicyDocxGenerator.ts(446,9): error TS2353: Object literal may only specify known properties, and 'size' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(454,9): error TS2353: Object literal may only specify known properties, and 'size' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(459,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(466,9): error TS2353: Object literal may only specify known properties, and 'size' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(471,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(478,9): error TS2353: Object literal may only specify known properties, and 'size' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(481,72): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(486,9): error TS2353: Object literal may only specify known properties, and 'size' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(489,74): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(494,9): error TS2353: Object literal may only specify known properties, and 'size' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(500,11): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(508,9): error TS2353: Object literal may only specify known properties, and 'size' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(513,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(518,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(523,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(530,9): error TS2353: Object literal may only specify known properties, and 'size' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(535,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(540,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(545,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(552,9): error TS2353: Object literal may only specify known properties, and 'size' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(557,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(562,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(567,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(572,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(575,18): error TS2339: Property 'organizationName' does not exist on type '{}'.
+server/services/PolicyDocxGenerator.ts(580,15): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(589,9): error TS2353: Object literal may only specify known properties, and 'size' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(594,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(601,9): error TS2353: Object literal may only specify known properties, and 'size' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(606,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(615,9): error TS2353: Object literal may only specify known properties, and 'size' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(620,9): error TS2353: Object literal may only specify known properties, and 'fontSize' does not exist in type 'IParagraphOptions'.
+server/services/PolicyDocxGenerator.ts(681,24): error TS2339: Property 'children' does not exist on type 'File_2'.
+server/services/PolicyDocxGenerator.ts(682,22): error TS2339: Property 'children' does not exist on type 'File_2'.
+server/services/PolicyDocxGenerator.ts(685,28): error TS2304: Cannot find name 'controlMappingsText'.
+server/services/PolicyDocxGenerator.ts(686,30): error TS2304: Cannot find name 'exceptionHandlingText'.
+server/services/PolicyDocxGenerator.ts(687,32): error TS2304: Cannot find name 'governanceText'.
+server/services/PolicyDocxGenerator.ts(707,30): error TS2304: Cannot find name 'exceptionHandlingText'.
+server/services/PolicyDocxGenerator.ts(708,32): error TS2304: Cannot find name 'governanceText'.
+server/userManagementRoutes.ts(399,7): error TS2353: Object literal may only specify known properties, and 'assignedEngagements' does not exist in type 'StoredUser'.
+server/userManagementRoutes.ts(438,7): error TS2353: Object literal may only specify known properties, and 'assignedEngagements' does not exist in type 'StoredUser'.
+src/components/common/CountryFlag.tsx(50,11): error TS2322: Type '{ children: Element[]; viewBox: string; className: string; "aria-label": string; title: string; }' is not assignable to type 'SVGProps<SVGSVGElement>'.
+  Property 'title' does not exist on type 'SVGProps<SVGSVGElement>'.
+src/components/common/CountryFlag.tsx(86,11): error TS2322: Type '{ children: Element[]; viewBox: string; className: string; "aria-label": string; title: string; }' is not assignable to type 'SVGProps<SVGSVGElement>'.
+  Property 'title' does not exist on type 'SVGProps<SVGSVGElement>'.
+src/components/common/CountryFlag.tsx(111,11): error TS2322: Type '{ children: Element[]; viewBox: string; className: string; "aria-label": string; title: string; }' is not assignable to type 'SVGProps<SVGSVGElement>'.
+  Property 'title' does not exist on type 'SVGProps<SVGSVGElement>'.
+src/components/common/CountryFlag.tsx(132,11): error TS2322: Type '{ children: (Element | Element[])[]; viewBox: string; className: string; "aria-label": string; title: string; }' is not assignable to type 'SVGProps<SVGSVGElement>'.
+  Property 'title' does not exist on type 'SVGProps<SVGSVGElement>'.
+src/components/common/CountryFlag.tsx(169,11): error TS2322: Type '{ children: (Element | Element[])[]; viewBox: string; className: string; "aria-label": string; title: string; }' is not assignable to type 'SVGProps<SVGSVGElement>'.
+  Property 'title' does not exist on type 'SVGProps<SVGSVGElement>'.
+src/components/common/CountryFlag.tsx(187,11): error TS2322: Type '{ children: Element[]; viewBox: string; className: string; "aria-label": string; title: string; }' is not assignable to type 'SVGProps<SVGSVGElement>'.
+  Property 'title' does not exist on type 'SVGProps<SVGSVGElement>'.
+src/components/common/CountryFlag.tsx(210,98): error TS2322: Type '{ children: Element[]; viewBox: string; className: string; "aria-label": string; title: string; }' is not assignable to type 'SVGProps<SVGSVGElement>'.
+  Property 'title' does not exist on type 'SVGProps<SVGSVGElement>'.
+src/components/common/CountryFlag.tsx(238,182): error TS2322: Type '{ children: Element[]; viewBox: string; className: string; fill: string; stroke: string; strokeWidth: string; strokeLinecap: "round"; strokeLinejoin: "round"; "aria-label": string; title: string; }' is not assignable to type 'SVGProps<SVGSVGElement>'.
+  Property 'title' does not exist on type 'SVGProps<SVGSVGElement>'.
+src/components/common/CountryFlag.tsx(248,184): error TS2322: Type '{ children: Element[]; viewBox: string; className: string; fill: string; stroke: string; strokeWidth: string; strokeLinecap: "round"; strokeLinejoin: "round"; "aria-label": string; title: string; }' is not assignable to type 'SVGProps<SVGSVGElement>'.
+  Property 'title' does not exist on type 'SVGProps<SVGSVGElement>'.
+src/components/modules/AIPolicyGeneratorModule.tsx(471,37): error TS2339: Property 'split' does not exist on type 'string[]'.
+src/components/modules/AIPolicyGeneratorModule.tsx(480,33): error TS2339: Property 'split' does not exist on type 'string[]'.
+src/components/modules/AIPolicyGeneratorModule.tsx(498,22): error TS2345: Argument of type 'string' is not assignable to parameter of type 'string[]'.
+src/components/policies/Clause52And75AuditEvidenceHub.tsx(45,29): error TS2339: Property 'signatureHash' does not exist on type 'PolicyDigitalSignature'.
+src/components/policies/Clause52And75AuditEvidenceHub.tsx(49,32): error TS2339: Property 'complianceOfficerName' does not exist on type 'TenantCompany'.
+src/components/policies/PolicySignatureModal.tsx(36,57): error TS2551: Property 'approverRole' does not exist on type 'GeneratedDocument'. Did you mean 'approver'?
+src/components/policies/PolicyWaiverRegisterHub.tsx(125,41): error TS2339: Property 'complianceOfficerName' does not exist on type 'TenantCompany'.
+src/components/soa/SoADocumentPreviewModal.tsx(73,100): error TS2554: Expected 1 arguments, but got 2.
+src/components/soa/SoADocumentPreviewModal.tsx(75,61): error TS2554: Expected 1 arguments, but got 2.
+src/components/soa/SoADocumentPreviewModal.tsx(78,61): error TS2554: Expected 1 arguments, but got 2.
+src/components/soa/SoAVersionDiffModal.tsx(91,28): error TS2551: Property 'mappedRiskIds' does not exist on type 'ControlItem'. Did you mean 'mappedRiskCodes'?
+src/context/GRCContext.tsx(2563,7): error TS2322: Type '{ id: string; implementationStatus: "Not Implemented"; verificationStatus: string; category: string; controlCode: string; title: string; framework: string; description: string; guidance: string; ... 18 more ...; mappedEvidenceIds?: string[]; }[]' is not assignable to type 'ControlItem[]'.
+  Type '{ id: string; implementationStatus: "Not Implemented"; verificationStatus: string; category: string; controlCode: string; title: string; framework: string; description: string; guidance: string; ... 18 more ...; mappedEvidenceIds?: string[]; }' is not assignable to type 'ControlItem'.
+    Types of property 'implementationStatus' are incompatible.
+      Type '"Not Implemented"' is not assignable to type '"Planned" | "In Progress" | "Implemented" | "Not Started" | "Monitored" | "Audited" | "Partially Implemented"'. Did you mean '"Implemented"'?
+src/data/initialData.ts(722,3): error TS2739: Type '{ id: string; name: string; contactEmail: string; registeredCategory: string; registeredAddress: { street: string; city: string; state: string; postalCode: string; country: string; }; industryType: string; ... 18 more ...; createdAt: string; }' is missing the following properties from type 'TenantCompany': assignedExternalAuditors, externalAuditTimeline
+src/data/initialData.ts(772,3): error TS2739: Type '{ id: string; name: string; contactEmail: string; registeredCategory: string; registeredAddress: { street: string; city: string; state: string; postalCode: string; country: string; }; industryType: string; ... 18 more ...; createdAt: string; }' is missing the following properties from type 'TenantCompany': assignedExternalAuditors, externalAuditTimeline
+src/main.tsx(9,17): error TS5097: An import path can only end with a '.tsx' extension when 'allowImportingTsExtensions' is enabled.
+src/services/governanceFoundationService.ts(88,26): error TS2551: Property 'mappedRiskIds' does not exist on type 'ControlItem'. Did you mean 'mappedRiskCodes'?
+src/utils/policyLifecycleUtils.ts(194,5): error TS18004: No value exists in scope for the shorthand property 'documentChecksum'. Either declare one or provide an initializer.
+src/utils/rbacPermissions.ts(35,14): error TS2739: Type '{ SUPER_ADMIN: { role: "SUPER_ADMIN"; title: string; category: "Admin"; tier: string; shortDescription: string; fullDescription: string; accentColor: { bg: string; text: string; border: string; ring: string; badge: string; }; capabilities: { ...; }; allowedModuleIds: string[]; restrictedModuleIds: undefined[]; }; .....' is missing the following properties from type 'Record<UserRole, RoleDefinition>': SUPER_ADMINISTRATOR, CISO, EXTERNAL_AUDITOR, GRC_ADMINISTRATOR, GRC_ANALYST
+tests/implementation-orchestration-engine.test.ts(146,5): error TS2353: Object literal may only specify known properties, and 'title' does not exist in type '{ tenantId: string; fileName: string; fileSizeBytes: number; mimeType: string; department: string; owner: string; buffer?: Buffer<ArrayBufferLike>; }'.
+tests/map-visualization.test.ts(172,10): error TS2367: This comparison appears to be unintentional because the types '"#070D1A"' and '"#1E293B"' have no overlap.
+tests/map-visualization.test.ts(173,10): error TS2367: This comparison appears to be unintentional because the types '"#38BDF8"' and '"#1E293B"' have no overlap.
+tests/map-visualization.test.ts(178,10): error TS2367: This comparison appears to be unintentional because the types '"#E2E8F0"' and '"#FFFFFF"' have no overlap.
+tests/map-visualization.test.ts(179,10): error TS2367: This comparison appears to be unintentional because the types '"#64748B"' and '"#FFFFFF"' have no overlap.
+tests/map-visualization.test.ts(541,10): error TS2367: This comparison appears to be unintentional because the types 'false' and 'true' have no overlap.
+tests/map-visualization.test.ts(697,10): error TS2367: This comparison appears to be unintentional because the types 'false' and 'true' have no overlap.
+
+=== [HEAD_WORKTREE] tests/rbac-authorization.test.ts (exit=0, 681ms) ===
+── 1. Permission set completeness & consistency ──
+  ✓ All 7 canonical roles have a permission mapping
+  ✓ SUPER_ADMINISTRATOR has platform management permissions
+  ✓ EXECUTIVE_VIEWER has NO admin or write permissions
+  ✓ EXTERNAL_AUDITOR has ONLY external_auditor.* and evidence.read/download permissions
+  ✓ GRC_ADMINISTRATOR has admin.users.read but NOT platform.admin.manage
+  ✓ INTERNAL_AUDITOR cannot upload or delete evidence
+
+── 2. Privilege escalation prevention ──
+  ✓ Super Admin can assign any role
+  ✓ CISO cannot assign SUPER_ADMINISTRATOR
+  ✓ GRC_ADMINISTRATOR cannot assign CISO or SUPER_ADMINISTRATOR
+  ✓ GRC_ANALYST cannot assign any role
+  ✓ EXTERNAL_AUDITOR cannot assign any role
+  ✓ validateRoleAssignment prevents cross-tenant assignment by non-platform-admin
+  ✓ validateRoleAssignment prevents GRC_ADMIN from creating platform admins
+
+── 3. Frontend module access (canAccessModuleFE) ──
+  ✓ SUPER_ADMINISTRATOR can access all modules
+  ✓ CISO can access risk, compliance, audit, and admin modules
+  ✓ CISO cannot access super_admin_portfolio
+  ✓ INTERNAL_AUDITOR can access audit and evidence modules
+  ✓ INTERNAL_AUDITOR cannot access user management, settings, or integrations
+  ✓ EXTERNAL_AUDITOR can ONLY access external audit and permitted evidence modules
+  ✓ EXTERNAL_AUDITOR cannot access admin, settings, risk management, or assets
+  ✓ GRC_ADMINISTRATOR can access user management but not platform admin
+  ✓ GRC_ANALYST can access assigned GRC work but not admin or restricted modules
+  ✓ EXECUTIVE_VIEWER can access dashboards and reports but not modify anything
+
+── 4. Server-side authorize() function ──
+  ✓ authorize() allows when user has required permission
+  ✓ authorize() denies when user lacks required permission
+  ✓ authorize() always allows for isPlatformAdmin
+  ✓ authorize() requireAll mode denies if any permission is missing
+
+── 5. Legacy role mapping ──
+  ✓ mapLegacyRoleToCanonical handles all legacy roles
+  ✓ mapLegacyRoleToCanonical defaults to GRC_ANALYST for unknown roles
+
+── 6. External auditor restrictions ──
+  ✓ isExternalAuditor() returns true for EXTERNAL_AUDITOR
+  ✓ isExternalAuditor() returns false for other roles
+  ✓ EXTERNAL_AUDITOR cannot access other tenants (permissions enforcement)
+
+── 7. Executive viewer read-only enforcement ──
+  ✓ isReadOnlyRole() returns true for EXECUTIVE_VIEWER
+  ✓ isReadOnlyRole() returns false for all other roles
+  ✓ EXECUTIVE_VIEWER cannot write: missing all write permissions
+
+── 8. GRC Admin cannot create platform admins ──
+  ✓ GRC_ADMINISTRATOR cannot assign SUPER_ADMINISTRATOR (validateRoleAssignment)
+  ✓ GRC_ADMINISTRATOR cannot assign CISO (validateRoleAssignment)
+
+── 9. Analysts cannot self-escalate ──
+  ✓ GRC_ANALYST cannot assign any role including their own level
+  ✓ GRC_ANALYST lacks admin permission set entirely
+
+── 10. Server-side canAccessModule ──
+  ✓ Super admin can access all mapped modules
+  ✓ External auditor blocked from admin and management modules
+  ✓ Executive viewer blocked from write modules
+
+── 11. Frontend permission resolution ──
+  ✓ getEffectivePermissions returns server permissions when provided
+  ✓ getEffectivePermissions falls back to role map when no server permissions
+
+── 12. Separation of duties ──
+  ✓ GRC_ANALYST can upload evidence but CANNOT verify it
+  ✓ INTERNAL_AUDITOR can verify evidence but CANNOT upload it
+  ✓ EXTERNAL_AUDITOR cannot upload, verify, or delete evidence
+
+══════════════════════════════════════════
+RBAC Authorization Test Results
+  Passed: 47
+  Failed: 0
+══════════════════════════════════════════
+
+✓ All RBAC tests passed
+
+=== [HEAD_WORKTREE] tests/ai-guardian/ai-context-and-docx-tenant.test.ts (exit=0, 1883ms) ===
+--- SUITE 1: O-20 — TENANT-SCOPED PROVIDER PATH ---
+✓ PASS [TEST 01] Tenant A gets the provider text back
+       Details: length=25
+✓ PASS [TEST 02] The provider is called once for tenant A
+       Details: calls=1
+✓ PASS [TEST 03] A repeat call for tenant A is served from the tenant-scoped cache (no second provider call)
+       Details: calls=1
+✓ PASS [TEST 04] The identical prompt for tenant B misses the cache and calls the provider again
+       Details: calls=2
+✓ PASS [TEST 05] Tenant A never receives tenant B content for the same prompt
+✓ PASS [TEST 06] A and B produce different tenant-scoped cache keys
+✓ PASS [TEST 07] No tenant => no cache key at all (the cache cannot be used without a tenant)
+✓ PASS [TEST 08] A missing tenant throws before the provider is called
+       Details: code=TENANT_REQUIRED
+✓ PASS [TEST 09] An undefined tenant is refused identically
+
+--- SUITE 2: D18 — IDENTITY FIELDS NEVER REACH THE PROMPT ---
+✓ PASS [TEST 10] Identity value never reaches the prompt: tenantId
+✓ PASS [TEST 11] Identity value never reaches the prompt: Spoofed Tenant B
+✓ PASS [TEST 12] Identity value never reaches the prompt: ORG-B-999
+✓ PASS [TEST 13] Identity value never reaches the prompt: Spoofed Org Name
+✓ PASS [TEST 14] Identity value never reaches the prompt: SUPER_ADMINISTRATOR
+✓ PASS [TEST 15] Identity value never reaches the prompt: user-from-body
+✓ PASS [TEST 16] Identity value never reaches the prompt: attacker@tenant-b.test
+✓ PASS [TEST 17] Identity value never reaches the prompt: admin.all
+✓ PASS [TEST 18] The descriptive organization name is kept
+✓ PASS [TEST 19] The descriptive industry is kept
+✓ PASS [TEST 20] The descriptive readiness score is kept
+✓ PASS [TEST 21] The remaining text is labelled as user-supplied context
+       Details: notice present
+✓ PASS [TEST 22] The role system instruction is preserved unchanged
+✓ PASS [TEST 23] No client context => the system instruction is unchanged
+✓ PASS [TEST 24] A role sent only as context is dropped
+✓ PASS [TEST 25] A null context is handled without throwing
+
+TOTAL AI CONTEXT / DOCX TENANT ASSERTIONS: 25
+PASSED: 25
+FAILED: 0
+
+[auth] Generated a development-only JWT secret at data/.dev-jwt-secret. Never use in production.
+
+=== [HEAD_WORKTREE] tests/ai-guardian/iso42001-title-consistency.test.ts (exit=0, 957ms) ===
+[iso42001-title-consistency] controls=38 sources=38/38/38
+[iso42001-title-consistency] differences=24 known=24
+[iso42001-title-consistency] PASS — no new differences
+
+=== [HEAD_WORKTREE] tests/ai-guardian/isolation-ai-paths.test.ts (exit=1, 2202ms) ===
+--- SUITE 1: EVERY AI ROUTE REJECTS AN ANONYMOUS CALLER (401) ---
+
+AI isolation suite failed: fetch failed
+
+=== [HEAD_WORKTREE] tests/ai-guardian/no-ai-content-in-logs.test.ts (exit=0, 816ms) ===
+[no-ai-content-in-logs] files=7 logCalls=66 violations=0
+[no-ai-content-in-logs] PASS — no prompt, transcript or completion content in AI-path logs
+
+=== [HEAD_WORKTREE] tests/ai-guardian/no-fabricated-enforcement.test.ts (exit=0, 3830ms) ===
+[no-fabricated-enforcement] files=1052 lines=622691 violations=0
+[no-fabricated-enforcement] allow-list entries=3
+[no-fabricated-enforcement] PASS — no unlabelled enforcement claims or literals
+
+=== [HEAD_WORKTREE] tests/ai-guardian/tenant-db-guard.test.ts (exit=0, 1054ms) ===
+--- SUITE 1: withTenantScope FAILS CLOSED BEFORE ANY QUERY ---
+✓ PASS [TEST 01] No tenant id => throws and the transaction runner is never invoked
+       Details: code=TENANT_REQUIRED, runnerCalls=0
+✓ PASS [TEST 02] An empty tenant id is rejected before any query
+✓ PASS [TEST 03] Unsafe tenant id rejected: "tenant a"
+✓ PASS [TEST 04] Unsafe tenant id rejected: "tenant_a; DROP TABLE guard_rows"
+✓ PASS [TEST 05] Unsafe tenant id rejected: "../../etc/passwd"
+✓ PASS [TEST 06] Unsafe tenant id rejected: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+
+--- SUITE 2: set_config IS PARAMETERISED AND TRANSACTION-SCOPED ---
+✓ PASS [TEST 07] SET LOCAL is issued inside the transaction
+       Details: statement=SELECT set_config('app.tenant_id', $1, true), set_config('app.current_tenant_id', $1, true)
+✓ PASS [TEST 08] The tenant is passed as a bind parameter, not interpolated into the SQL
+       Details: params=["tenant_a"]
+✓ PASS [TEST 09] The tenant id does not appear anywhere in the SQL text
+✓ PASS [TEST 10] BEGIN happens first, then set_config, then the caller statements
+       Details: order=BEGIN > SET_CONFIG > SELECT > COMMIT
+✓ PASS [TEST 11] COMMIT closes the scope
+✓ PASS [TEST 12] Tenant A reads exactly its own two rows
+       Details: rows=a-1,a-2
+✓ PASS [TEST 13] Tenant B reads only its own row; A is invisible
+       Details: rows=[{"id":"b-1","tenant_id":"tenant_b"}]
+✓ PASS [TEST 14] No session tenant => the policy yields zero rows (fail closed)
+✓ PASS [TEST 15] Writing a row for another tenant is refused by the policy (WITH CHECK)
+       Details: code=42501
+✓ PASS [TEST 16] The refused write rolls back
+✓ PASS [TEST 17] Nothing was persisted by the cross-tenant insert
+
+--- SUITE 3: THE FACADE METHOD ---
+✓ PASS [TEST 18] dbConnector.withTenantTransaction throws TenantGuardError without a tenant
+       Details: name=TenantGuardError code=TENANT_REQUIRED
+✓ PASS [TEST 19] It fails on the tenant check, not on database configuration (the pool is never reached)
+       Details: message=A tenant id is required for this query. Tenant identity comes from the verified token, never from a default.
+✓ PASS [TEST 20] The facade rejects an undefined tenant identically
+       Details: code=TENANT_REQUIRED
+
+--- SUITE 4: SQLITE PREDICATE GUARD ---
+✓ PASS [TEST 21] A SQLite read cannot be built without a tenant
+✓ PASS [TEST 22] The predicate is appended and parameterised
+       Details: sql=SELECT * FROM guard_rows WHERE tenant_id = ?
+✓ PASS [TEST 23] The tenant is the first bound parameter
+       Details: params=["tenant_a"]
+✓ PASS [TEST 24] An existing WHERE becomes AND tenant_id = ?, with the tenant still first
+       Details: sql=SELECT * FROM guard_rows WHERE id = ? AND tenant_id = ? params=["tenant_a","row-1"]
+✓ PASS [TEST 25] A statement that already narrows tenant_id is refused rather than double-filtered
+✓ PASS [TEST 26] A row owned by the current tenant is accepted
+✓ PASS [TEST 27] A row owned by another tenant is refused
+✓ PASS [TEST 28] A tenant-owned row with no tenant_id is refused
+
+TOTAL TENANT DB-GUARD ASSERTIONS: 28
+PASSED: 28
+FAILED: 0
+
+=== [HEAD_WORKTREE] tests/ai-guardian/tenant-stream-isolation.test.ts (exit=1, 2096ms) ===
+--- SUITE 1: A STREAM CANNOT OPEN WITHOUT A VERIFIED TENANT ---
+
+SUITE ERROR: fetch failed
+
+=== [MAIN_WT_READONLY] wt-root-tsc (exit=0, 81446ms) ===
+
+
+=== [MAIN_WT_READONLY] wt-ext-tsc (exit=0, 3719ms) ===
+
+
+=== [MAIN_WT_READONLY] wt:tests/rbac-authorization.test.ts (exit=1, 706ms) ===
+── 1. Permission set completeness & consistency ──
+  ✓ All 7 canonical roles have a permission mapping
+  ✓ SUPER_ADMINISTRATOR has platform management permissions
+  ✓ EXECUTIVE_VIEWER has NO admin or write permissions
+  ✓ EXTERNAL_AUDITOR has ONLY external_auditor.* and evidence.read/download permissions
+  ✓ GRC_ADMINISTRATOR has admin.users.read but NOT platform.admin.manage
+  ✓ INTERNAL_AUDITOR cannot upload or delete evidence
+
+── 2. Privilege escalation prevention ──
+  ✓ Super Admin can assign any role
+  ✓ CISO cannot assign SUPER_ADMINISTRATOR
+  ✓ GRC_ADMINISTRATOR cannot assign CISO or SUPER_ADMINISTRATOR
+  ✓ GRC_ANALYST cannot assign any role
+  ✓ EXTERNAL_AUDITOR cannot assign any role
+  ✓ validateRoleAssignment prevents cross-tenant assignment by non-platform-admin
+  ✓ validateRoleAssignment prevents GRC_ADMIN from creating platform admins
+
+── 3. Frontend module access (canAccessModuleFE) ──
+  ✓ SUPER_ADMINISTRATOR can access all modules
+  ✓ CISO can access risk, compliance, audit, and admin modules
+  ✓ CISO cannot access super_admin_portfolio
+  ✓ INTERNAL_AUDITOR can access audit and evidence modules
+  ✓ INTERNAL_AUDITOR cannot access user management, settings, or integrations
+  ✓ EXTERNAL_AUDITOR can ONLY access external audit and permitted evidence modules
+  ✓ EXTERNAL_AUDITOR cannot access admin, settings, risk management, or assets
+  ✓ GRC_ADMINISTRATOR can access user management but not platform admin
+  ✓ GRC_ANALYST can access assigned GRC work but not admin or restricted modules
+  ✓ EXECUTIVE_VIEWER can access dashboards and reports but not modify anything
+
+── 4. Server-side authorize() function ──
+  ✓ authorize() allows when user has required permission
+  ✓ authorize() denies when user lacks required permission
+  ✓ authorize() always allows for isPlatformAdmin
+  ✓ authorize() requireAll mode denies if any permission is missing
+
+── 5. Legacy role mapping ──
+  ✓ mapLegacyRoleToCanonical handles all legacy roles
+  ✓ mapLegacyRoleToCanonical defaults to GRC_ANALYST for unknown roles
+
+── 6. External auditor restrictions ──
+  ✓ isExternalAuditor() returns true for EXTERNAL_AUDITOR
+  ✓ isExternalAuditor() returns false for other roles
+  ✓ EXTERNAL_AUDITOR cannot access other tenants (permissions enforcement)
+
+── 7. Executive viewer read-only enforcement ──
+  ✓ isReadOnlyRole() returns true for EXECUTIVE_VIEWER
+  ✓ isReadOnlyRole() returns false for all other roles
+  ✓ EXECUTIVE_VIEWER cannot write: missing all write permissions
+
+── 8. GRC Admin cannot create platform admins ──
+  ✓ GRC_ADMINISTRATOR cannot assign SUPER_ADMINISTRATOR (validateRoleAssignment)
+  ✓ GRC_ADMINISTRATOR cannot assign CISO (validateRoleAssignment)
+
+── 9. Analysts cannot self-escalate ──
+  ✓ GRC_ANALYST cannot assign any role including their own level
+  ✓ GRC_ANALYST lacks admin permission set entirely
+
+── 10. Server-side canAccessModule ──
+  ✓ Super admin can access all mapped modules
+  ✓ External auditor blocked from admin and management modules
+  ✓ Executive viewer blocked from write modules
+
+── 11. Frontend permission resolution ──
+  ✗ getEffectivePermissions returns server permissions when provided: Should use server permissions verbatim
++ actual - expected
+
+  [
+    'ciso.dashboard.read',
+    'evidence.read',
++   'ciso.risk.read',
++   'ciso.risk.review',
++   'ciso.risk.accept',
++   'ciso.compliance.read',
++   'ciso.compliance.manage',
++   'ciso.finding.read',
++   'ciso.finding.approve',
++   'ciso.incident.read',
++   'ciso.incident.manage',
++   'ciso.remediation.read',
++   'ciso.remediation.approve',
++   'ciso.report.read',
++   'ciso.report.export',
++   'ciso.policy.approve',
++   'ciso.soa.approve',
++   'grc.risk.read',
++   'grc.risk.create',
++   'grc.risk.update',
++   'grc.control.read',
++   'grc.control.manage',
++   'grc.assessment.read',
++   'grc.assessment.execute',
++   'grc.finding.read',
++   'grc.finding.create',
++   'grc.remediation.read',
++   'grc.remediation.execute',
++   'grc.task.read',
++   'grc.evidence.read',
++   'evidence.upload',
++   'evidence.verify',
++   'evidence.delete',
++   'evidence.download',
++   'reports.read',
++   'reports.export',
++   'audit.engagement.read',
++   'audit.engagement.manage',
++   'audit.finding.read',
++   'audit.report.read',
++   'audit.report.export',
++   'audit.schedule.read',
++   'admin.users.read',
++   'admin.users.invite',
++   'admin.users.update',
++   'admin.users.suspend',
++   'admin.users.revoke',
++   'admin.roles.assign',
++   'admin.audit_log.read',
++   'admin.tenant_settings.read',
++   'admin.tenant_settings.manage',
++   'admin.engagement.assign',
++   'admin.external_access.manage'
+  ]
+
+  ✓ getEffectivePermissions falls back to role map when no server permissions
+
+── 12. Separation of duties ──
+  ✓ GRC_ANALYST can upload evidence but CANNOT verify it
+  ✓ INTERNAL_AUDITOR can verify evidence but CANNOT upload it
+  ✓ EXTERNAL_AUDITOR cannot upload, verify, or delete evidence
+
+══════════════════════════════════════════
+RBAC Authorization Test Results
+  Passed: 46
+  Failed: 1
+══════════════════════════════════════════
+
+Failures:
+
+  ✗ getEffectivePermissions returns server permissions when provided: Should use server permissions verbatim
++ actual - expected
+
+  [
+    'ciso.dashboard.read',
+    'evidence.read',
++   'ciso.risk.read',
++   'ciso.risk.review',
++   'ciso.risk.accept',
++   'ciso.compliance.read',
++   'ciso.compliance.manage',
++   'ciso.finding.read',
++   'ciso.finding.approve',
++   'ciso.incident.read',
++   'ciso.incident.manage',
++   'ciso.remediation.read',
++   'ciso.remediation.approve',
++   'ciso.report.read',
++   'ciso.report.export',
++   'ciso.policy.approve',
++   'ciso.soa.approve',
++   'grc.risk.read',
++   'grc.risk.create',
++   'grc.risk.update',
++   'grc.control.read',
++   'grc.control.manage',
++   'grc.assessment.read',
++   'grc.assessment.execute',
++   'grc.finding.read',
++   'grc.finding.create',
++   'grc.remediation.read',
++   'grc.remediation.execute',
++   'grc.task.read',
++   'grc.evidence.read',
++   'evidence.upload',
++   'evidence.verify',
++   'evidence.delete',
++   'evidence.download',
++   'reports.read',
++   'reports.export',
++   'audit.engagement.read',
++   'audit.engagement.manage',
++   'audit.finding.read',
++   'audit.report.read',
++   'audit.report.export',
++   'audit.schedule.read',
++   'admin.users.read',
++   'admin.users.invite',
++   'admin.users.update',
++   'admin.users.suspend',
++   'admin.users.revoke',
++   'admin.roles.assign',
++   'admin.audit_log.read',
++   'admin.tenant_settings.read',
++   'admin.tenant_settings.manage',
++   'admin.engagement.assign',
++   'admin.external_access.manage'
+  ]
+
+=== [MAIN_WT_READONLY] wt:tests/ai-guardian/device-enrollment-integration.test.ts (exit=1, 767ms) ===
+✔ E2E-01: Full 3-phase enrollment protocol completes with real ECDSA P-256 keys (84.4177ms)
+✔ E2E-02: User-claimed enrollment mode binds claiming user (4.5053ms)
+✔ SEC-ENR-01: Secret brute-force lockout after max attempts (5.446ms)
+✔ SEC-ENR-02: Expired secret is marked EXPIRED and rejected (8.7531ms)
+✔ SEC-ENR-03: Reused completed enrollment secret is rejected (3.0627ms)
+✔ SEC-ENR-04: Non-P-256 public key (e.g. RSA or ed25519) rejected during begin (37.905ms)
+✔ SEC-ENR-05: Corrupted / off-curve SPKI bytes rejected (5.1226ms)
+✔ SEC-ENR-07: Public key of previously REVOKED device rejected from re-registration (5.2559ms)
+✔ SEC-ENR-08: Signature with mismatched challenge nonce rejected (4.5558ms)
+✔ SEC-ENR-09: Replayed complete request rejected (single-use challenge consumed) (4.5519ms)
+✔ SEC-ENR-13: Cross-tenant enrollment claim returns 404 (no existence leak) (2.9747ms)
+✔ SEC-TOK-01 & 02: Rejection of alg none and symmetric alg HS256 (0.5849ms)
+✔ SEC-TOK-03: Rejection of embedded key header in access token (0.1717ms)
+✔ SEC-TOK-05: Expired token rejected by token verifier (1.4329ms)
+✔ SEC-TOK-10: Legacy prototype API key header strictly rejected (0.1748ms)
+✔ SEC-DPOP-01 & 02: DPoP sender constraint verification & mismatched key detection (5.0871ms)
+✔ SEC-REV-01 & 02: Revocation and Suspension state enforcement on Heartbeat (2.716ms)
+✔ SEC-REV-04: Emergency key revocation (kid) invalidates access tokens (1.3314ms)
+✔ SEC-LOCK-01: ActivationLockGuard defaults EXTERNAL_INTEGRATIONS to LOCKED (0.4524ms)
+✔ SEC-LOCK-03: Schema presence guard fails closed when table is absent (0.5161ms)
+✔ SEC-CLNT-01: Rejection of client-asserted tenantId and userId (0.1871ms)
+✔ HEARTBEAT-01: Write coalescing suppresses redundant database updates within 5 minutes (3.5641ms)
+✖ POST-TEST CHECK: Authoritative database data/skanda.sqlite remains bit-level identical (21.3056ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 22
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 220.9164
+
+✖ failing tests:
+
+test at tests\ai-guardian\device-enrollment-integration.test.ts:13:1091
+✖ POST-TEST CHECK: Authoritative database data/skanda.sqlite remains bit-level identical (21.3056ms)
+  AssertionError [ERR_ASSERTION]: CRITICAL SECURITY FAULT: Authoritative database data/skanda.sqlite was modified by test!
+  + actual - expected
+  
+  + 'c4712d8dce9944292f01aa069704c6fc680bd598ce6ad3a8f9f60587f4b2599b'
+  - '995c0230749d8af2872bf4a3c4664d8f33b281dc2dbd803d5e3ae380b7ae73ea'
+  
+      at verifyAuthoritativeDbUnmodified (C:\Users\karthikeyan.j\Downloads\Skandha\tests\ai-guardian\device-enrollment-integration.test.ts:58:10)
+      at TestContext.<anonymous> (C:\Users\karthikeyan.j\Downloads\Skandha\tests\ai-guardian\device-enrollment-integration.test.ts:709:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'c4712d8dce9944292f01aa069704c6fc680bd598ce6ad3a8f9f60587f4b2599b',
+    expected: '995c0230749d8af2872bf4a3c4664d8f33b281dc2dbd803d5e3ae380b7ae73ea',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+=== [MAIN_WT_READONLY] wt:tests/ai-guardian/telemetry-policy-integration.test.ts (exit=1, 665ms) ===
+✖ PRE-TEST: Authoritative database data/skanda.sqlite is unmodified (15.3957ms)
+✔ ACT-LOCK-01: Ingestion and Policy Distribution default strictly to LOCKED (0.6687ms)
+✔ SCHEMA-01: SchemaPresenceGuards fail closed with 503 on empty database (0.8826ms)
+✔ PRIV-01: Valid telemetry event passes privacy guard (14.0282ms)
+✔ PRIV-02: Class A fields (prompt_text, raw_text, payload) are unconditionally rejected (0.1906ms)
+✔ PRIV-03: Full URL in destination_domain is rejected with Class A privacy violation (0.2005ms)
+✔ PRIV-04: Negative sequence number or NaN entropy is rejected (0.2425ms)
+✔ DEDUP-01: Idempotent replay returns DUPLICATE, conflicting digest returns REJECTED (4.9538ms)
+✔ INGEST-01: Batch ingestion processes valid, duplicate, and invalid events with savepoint isolation (5.4006ms)
+✔ COMP-01: Compiler produces byte-identical JSON and identical SHA-256 regardless of property order (0.6122ms)
+✔ SOD-01: Author cannot approve their own policy draft; distinct approver succeeds (5.1685ms)
+✔ CRYPTO-01: Valid JWS ES256 signs and verifies; tampered payload or altered rule action fails (6.5258ms)
+✔ MANIFEST-01: Trust manifest enforces monotonic epochs and rejects downgrades (7.5104ms)
+✔ PUB-01: Publishing approved policy atomically supersedes previous active policy and signs with JWS (7.6328ms)
+✖ POST-TEST: Authoritative database data/skanda.sqlite remains bit-level identical (10.0413ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 13
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 94.1782
+
+✖ failing tests:
+
+test at tests\ai-guardian\telemetry-policy-integration.test.ts:1:2425
+✖ PRE-TEST: Authoritative database data/skanda.sqlite is unmodified (15.3957ms)
+  AssertionError [ERR_ASSERTION]: CRITICAL SECURITY FAULT: Authoritative database data/skanda.sqlite was modified by test!
+  + actual - expected
+  
+  + 'c4712d8dce9944292f01aa069704c6fc680bd598ce6ad3a8f9f60587f4b2599b'
+  - '995c0230749d8af2872bf4a3c4664d8f33b281dc2dbd803d5e3ae380b7ae73ea'
+  
+      at verifyAuthoritativeDbUnmodified (C:\Users\karthikeyan.j\Downloads\Skandha\tests\ai-guardian\telemetry-policy-integration.test.ts:65:10)
+      at TestContext.<anonymous> (C:\Users\karthikeyan.j\Downloads\Skandha\tests\ai-guardian\telemetry-policy-integration.test.ts:92:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'c4712d8dce9944292f01aa069704c6fc680bd598ce6ad3a8f9f60587f4b2599b',
+    expected: '995c0230749d8af2872bf4a3c4664d8f33b281dc2dbd803d5e3ae380b7ae73ea',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\ai-guardian\telemetry-policy-integration.test.ts:1:15813
+✖ POST-TEST: Authoritative database data/skanda.sqlite remains bit-level identical (10.0413ms)
+  AssertionError [ERR_ASSERTION]: CRITICAL SECURITY FAULT: Authoritative database data/skanda.sqlite was modified by test!
+  + actual - expected
+  
+  + 'c4712d8dce9944292f01aa069704c6fc680bd598ce6ad3a8f9f60587f4b2599b'
+  - '995c0230749d8af2872bf4a3c4664d8f33b281dc2dbd803d5e3ae380b7ae73ea'
+  
+      at verifyAuthoritativeDbUnmodified (C:\Users\karthikeyan.j\Downloads\Skandha\tests\ai-guardian\telemetry-policy-integration.test.ts:65:10)
+      at TestContext.<anonymous> (C:\Users\karthikeyan.j\Downloads\Skandha\tests\ai-guardian\telemetry-policy-integration.test.ts:600:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'c4712d8dce9944292f01aa069704c6fc680bd598ce6ad3a8f9f60587f4b2599b',
+    expected: '995c0230749d8af2872bf4a3c4664d8f33b281dc2dbd803d5e3ae380b7ae73ea',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+=== [MAIN_WT_READONLY] wt:tests/ai-guardian/ws2-tenant-isolation.test.ts (exit=1, 1621ms) ===
+▶ WS-2 Tenant Identity & Isolation (FIND-002)
+  ✖ [TEST 01] rejects anonymous caller to /health with 401 Unauthorized (62.6482ms)
+  ✖ [TEST 02] rejects Tenant A attempting query spoofing ?tenantId=tenant_b with 403 Forbidden (6.9608ms)
+  ✖ [TEST 03] rejects Tenant A attempting header spoofing x-tenant-id with 403 Forbidden (2.5604ms)
+  ✖ [TEST 04] tolerates matching client-supplied tenantId for backward compatibility (3.423ms)
+  ✖ [TEST 05] allows Tenant A to access its own monitoring health with valid token (2.6458ms)
+  ✖ [TEST 06] rejects forged token with tampered signature (1.8165ms)
+  ✔ [TEST 07] TenantScope factory throws TenantAuthenticationRequiredError when context is missing (0.668ms)
+  ✔ [TEST 08] TenantScope factory throws TenantMismatchError when query contradicts token (6.661ms)
+  ✔ [TEST 09] TenantScope factory constructs branded scope when token is verified and query matches (0.2879ms)
+✖ WS-2 Tenant Identity & Isolation (FIND-002) (123.512ms)
+ℹ tests 9
+ℹ suites 1
+ℹ pass 3
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 176.8831
+
+✖ failing tests:
+
+test at tests\ai-guardian\ws2-tenant-isolation.test.ts:1:1097
+✖ [TEST 01] rejects anonymous caller to /health with 401 Unauthorized (62.6482ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:65294
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 65294
+    }
+  }
+
+test at tests\ai-guardian\ws2-tenant-isolation.test.ts:1:1311
+✖ [TEST 02] rejects Tenant A attempting query spoofing ?tenantId=tenant_b with 403 Forbidden (6.9608ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:65294
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 65294
+    }
+  }
+
+test at tests\ai-guardian\ws2-tenant-isolation.test.ts:1:1749
+✖ [TEST 03] rejects Tenant A attempting header spoofing x-tenant-id with 403 Forbidden (2.5604ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:65294
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 65294
+    }
+  }
+
+test at tests\ai-guardian\ws2-tenant-isolation.test.ts:1:2112
+✖ [TEST 04] tolerates matching client-supplied tenantId for backward compatibility (3.423ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:65294
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 65294
+    }
+  }
+
+test at tests\ai-guardian\ws2-tenant-isolation.test.ts:1:2419
+✖ [TEST 05] allows Tenant A to access its own monitoring health with valid token (2.6458ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:65294
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 65294
+    }
+  }
+
+test at tests\ai-guardian\ws2-tenant-isolation.test.ts:1:2704
+✖ [TEST 06] rejects forged token with tampered signature (1.8165ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:65294
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 65294
+    }
+  }

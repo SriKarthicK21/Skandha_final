@@ -1,0 +1,25 @@
+{
+  "executedAt": "2026-12-02T11:45:38.794Z",
+  "moduleInventory": {
+    "aiGuardianServerServicesCount": 23,
+    "extensionSourceFilesCount": 42,
+    "aiGuardianRoutesCount": 16,
+    "iso42001RoutesCount": 17,
+    "totalAssessedEndpoints": 33,
+    "rtmItemsCount": 68
+  },
+  "baselineRunStats": null,
+  "vitestStats": {
+    "numTotalTestSuites": 14,
+    "numPassedTestSuites": 14,
+    "numTotalTests": 29,
+    "numPassedTests": 29
+  },
+  "apiCoverageAssessed": {
+    "totalEndpoints": 33,
+    "endpointsTestedInProcess": 33,
+    "aiGuardianWorkingOverHttp": 0,
+    "iso42001RespondingOverHttp": 17
+  },
+  "cicdStatus": "NOT_VERIFIABLE (PRQ-10: .github/ absent)"
+}

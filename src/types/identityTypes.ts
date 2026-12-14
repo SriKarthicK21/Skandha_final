@@ -309,6 +309,8 @@ export interface LoginCredentialsPayload {
     locale?: string;
     userAgent?: string;
   };
+  rememberDevice?: boolean;
+  deviceId?: string;
 }
 
 /**

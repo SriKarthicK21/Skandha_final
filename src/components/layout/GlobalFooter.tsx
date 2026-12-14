@@ -43,7 +43,7 @@ export const GlobalFooter: React.FC<GlobalFooterProps> = ({
         </div>
 
         {/* Center / Right: Meaningful Links */}
-        <div className="flex items-center space-x-3 sm:space-x-4 text-xs font-medium flex-wrap justify-center">
+        <div className="flex items-center space-x-3 text-xs font-medium whitespace-nowrap">
           <button
             type="button"
             onClick={() => onOpenHelp?.()}

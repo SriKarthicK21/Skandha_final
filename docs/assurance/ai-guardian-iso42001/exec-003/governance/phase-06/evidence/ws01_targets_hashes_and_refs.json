@@ -1,0 +1,96 @@
+{
+  "targetHashes": [
+    {
+      "path": "server.ts",
+      "sha256": "137bf4b7f65ecf330092ed05bb23c7c3bd9c9f4101b29c6cd4a502965abdad2c",
+      "bytes": 371866,
+      "mtimeUtc": "2026-11-26T10:53:04.160Z"
+    },
+    {
+      "path": "server/routes/deviceRoutes.ts",
+      "sha256": "ce3afd9db62eeef6c52a4041284bdd3b2901426be7ab9185b2b569c6171a86b0",
+      "bytes": 12272,
+      "mtimeUtc": "2026-11-19T19:51:10.308Z"
+    },
+    {
+      "path": "server/routes/policyRoutes.ts",
+      "sha256": "91dd01b871419bf34df6252ad4f02571177509562d5f85d7718c07d11f974963",
+      "bytes": 8813,
+      "mtimeUtc": "2026-11-30T05:23:27.800Z"
+    },
+    {
+      "path": "server/routes/telemetryRoutes.ts",
+      "sha256": "680aa3f103ec0b7237e402c98971d541f4ffd3dae37b321917f8d7d1522f786f",
+      "bytes": 3716,
+      "mtimeUtc": "2026-11-30T05:23:38.334Z"
+    },
+    {
+      "path": "server/middleware/deviceAuthMiddleware.ts",
+      "sha256": "766935d9dc140c12a7435df7d1fd8abd131db30790cdcd257abe961749ccb5ba",
+      "bytes": 8719,
+      "mtimeUtc": "2026-11-19T19:50:06.666Z"
+    },
+    {
+      "path": "server/services/aiGuardian/device/tokenService.ts",
+      "sha256": "359f903f65229b8cca8a34b9f78babf60f123f058dfa49104878e4d5e2e19b8e",
+      "bytes": 17176,
+      "mtimeUtc": "2026-11-19T20:03:45.251Z"
+    },
+    {
+      "path": "server/services/aiGuardian/activationLock.ts",
+      "sha256": "5ccd2e72acbe8154381611a5904b9f7b022b0ac78517459788ff0900b6127b79",
+      "bytes": 14807,
+      "mtimeUtc": "2026-11-30T05:22:42.847Z"
+    },
+    {
+      "path": "server/services/aiGuardian/crypto/KeyProvider.ts",
+      "sha256": "2f855700487f0697be6391bc60d7b4381ad579798c86ef9ac4c960aa8f87b3ff",
+      "bytes": 14289,
+      "mtimeUtc": "2026-11-19T10:49:39.099Z"
+    },
+    {
+      "path": "server/rbac/permissions.ts",
+      "sha256": "f1257d15f8bfa38feed2a0621b2562aa669c4e043bdac33886e6cdd2c6e2225c",
+      "bytes": 36127,
+      "mtimeUtc": "2026-11-23T13:33:22.980Z"
+    },
+    {
+      "path": "src/utils/rbacFrontend.ts",
+      "sha256": "9d6b8f69706dd073e0974d34a5f897cd7a8359c4af555f2fdcfe2c7623c9544b",
+      "bytes": 28735,
+      "mtimeUtc": "2026-11-30T05:50:27.031Z"
+    },
+    {
+      "path": "src/utils/rbacPermissions.ts",
+      "sha256": "e0f728022b9509507c04e6579e736de3bb492da54c6bcfe7421e98fc14a27810",
+      "bytes": 17176,
+      "mtimeUtc": "2026-11-30T05:16:03.583Z"
+    },
+    {
+      "path": "package.json",
+      "sha256": "ad0b59860054622413b56ea773673bfccc0b5c170d00d7e29ee77b3525b43171",
+      "bytes": 5217,
+      "mtimeUtc": "2026-11-24T12:39:46.690Z"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "9fe68b5dc4651247987344ec356cd0ad984d8b3f540759f4a4d1a49e6cfc764c",
+      "bytes": 454341,
+      "mtimeUtc": "2026-11-17T09:04:15.752Z"
+    }
+  ],
+  "refMatches": {},
+  "serverLog": [
+    "0959af5 2026-11-15T12:02:42+05:30 feat(tenancy): tenant transaction guard and tenant-filtered live streams (Gate 3b-3)",
+    "7b56dff 2026-11-15T11:30:59+05:30 fix(ai): tenant-scoped AI cache, authenticated AI routes, no prompt content in logs (Gate 3b-1)",
+    "2de8295 2026-11-13T18:05:15+05:30 chore(ai-guardian): Gate 3a truthful-reporting fixes + Node 22 LTS pin"
+  ],
+  "pkgLog": [
+    "0959af5 2026-11-15T12:02:42+05:30 feat(tenancy): tenant transaction guard and tenant-filtered live streams (Gate 3b-3)",
+    "7b56dff 2026-11-15T11:30:59+05:30 fix(ai): tenant-scoped AI cache, authenticated AI routes, no prompt content in logs (Gate 3b-1)",
+    "2de8295 2026-11-13T18:05:15+05:30 chore(ai-guardian): Gate 3a truthful-reporting fixes + Node 22 LTS pin"
+  ],
+  "rbacLog": [
+    "4be8d30 2026-11-12T13:03:19+05:30 chore: baseline snapshot after ZTNA session (unreviewed)"
+  ]
+}

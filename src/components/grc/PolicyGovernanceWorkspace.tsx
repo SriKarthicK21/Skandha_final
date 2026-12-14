@@ -320,12 +320,12 @@ export const PolicyGovernanceWorkspace: React.FC<PolicyGovernanceWorkspaceProps>
       processId: 'PROC-SEC-01',
       processName: 'Cloud Security Governance',
       targetFrameworkCodes: aiFrameworks,
-      ownerEmail: 'ciso@acmefintech.io',
+      ownerEmail: currentTenant?.contactEmail || currentUser?.email || 'ciso@enterprise.local',
       ownerRole: 'Chief Information Security Officer',
-      authorEmail: currentUser?.email || 'sec.lead@skanda.enterprise.com',
+      authorEmail: currentUser?.email || 'sec.lead@skanda.security',
       authorRole: 'Lead Security Architect',
       organizationContext: {
-        organizationName: currentTenant?.name || 'Acme Financial Technologies',
+        organizationName: currentTenant?.name || 'Enterprise Organization',
         industry: 'FinTech / SaaS',
         jurisdictions: ['US', 'EU', 'SG', 'IN'],
         technologyStack: {

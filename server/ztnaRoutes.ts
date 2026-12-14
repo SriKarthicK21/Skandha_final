@@ -30,6 +30,7 @@ import { ztnaEnforcementService } from './services/ztna/ZtnaEnforcementService.j
 import { ztnaSloService } from './services/ztna/ZtnaSloService.js';
 import { requireStepUp } from './services/ztna/ZtnaStepUpService.js';
 import { startZtnaBackgroundJobs } from './services/ztna/ZtnaBackgroundJobs.js';
+import { registerDecisionIntelligenceRoutes, toViewerDecisionSummary } from './ztnaDecisionRoutes.js';
 import { ZtnaError, ZtnaActor, isZtnaError } from './services/ztna/ZtnaErrors.js';
 import { enterpriseAuditService } from './services/EnterpriseAuditService.js';
 
@@ -182,7 +183,39 @@ ztnaRouter.post('/policies', POLICY_ADMIN, wrap('Error creating policy', (req, r
   res.status(201).json({ success: true, data: ztnaPolicyService.createDraft(getTenantId(req), req.body, getActor(req)) });
 }));
 ztnaRouter.post('/policies/:id/publish', POLICY_ADMIN, requireStepUp('policy publication'), wrap('Error publishing policy', (req, res) => {
-  res.json({ success: true, data: ztnaPolicyService.publish(getTenantId(req), req.params.id, getActor(req)) });
+  // Backward-compatible: promotes a MONITORed version to ENFORCE (ADR-009).
+  res.json({ success: true, data: ztnaPolicyService.publish(getTenantId(req), req.params.id, getActor(req), typeof req.body?.reason === 'string' && req.body.reason.trim().length >= 5 ? req.body.reason : undefined) });
+}));
+// Lifecycle (ADR-009). Every lifecycle transition and rollback requires step-up MFA.
+ztnaRouter.put('/policies/:id', POLICY_ADMIN, wrap('Error updating policy', (req, res) => {
+  res.json({ success: true, data: ztnaPolicyService.updateDraft(getTenantId(req), req.params.id, req.body, getActor(req)) });
+}));
+ztnaRouter.post('/policies/:id/transition', POLICY_ADMIN, requireStepUp('policy lifecycle transition'), wrap('Error changing policy state', (req, res) => {
+  res.json({ success: true, data: ztnaPolicyService.transition(getTenantId(req), req.params.id, req.body?.targetStatus, getActor(req), req.body?.reason) });
+}));
+ztnaRouter.post('/policies/:id/rollback', POLICY_ADMIN, requireStepUp('policy rollback'), wrap('Error rolling back policy', (req, res) => {
+  res.json({ success: true, data: ztnaPolicyService.rollback(getTenantId(req), req.params.id, req.body?.toVersion, getActor(req), req.body?.reason) });
+}));
+ztnaRouter.get('/policies/:id/lint', VIEW, wrap('Error linting policy', (req, res) => {
+  res.json({ success: true, data: ztnaPolicyService.lint(getTenantId(req), req.params.id) });
+}));
+ztnaRouter.get('/policies/:id/diff', VIEW, wrap('Error diffing policy versions', (req, res) => {
+  const q = (v: unknown, d: string) => (typeof v === 'string' && v.length <= 20 ? v : d);
+  res.json({ success: true, data: ztnaPolicyService.diff(getTenantId(req), req.params.id, q(req.query.from, 'enforced'), q(req.query.to, 'current')) });
+}));
+ztnaRouter.get('/policies/:id/transitions', VIEW, wrap('Error loading policy history', (req, res) => {
+  res.json({ success: true, data: ztnaPolicyService.history(getTenantId(req), req.params.id) });
+}));
+ztnaRouter.post('/policies/:id/test', ANALYST, wrap('Error running policy tests', (req, res) => {
+  res.json({ success: true, data: ztnaPolicyService.runTests(getTenantId(req), req.params.id) });
+}));
+ztnaRouter.post('/policies/:id/what-if', ANALYST, wrap('Error running what-if replay', (req, res) => {
+  const tenantId = getTenantId(req);
+  if (!ztnaRepository.getPolicyById(tenantId, req.params.id)) throw new ZtnaError('NOT_FOUND', 'Policy not found');
+  if (!ztnaFeatureFlagService.isSimulatorEnabled(tenantId)) {
+    return res.status(403).json({ success: false, error: 'Policy simulator is disabled for this tenant', code: 'SIMULATOR_DISABLED' });
+  }
+  res.json({ success: true, data: ztnaPolicyService.whatIf(tenantId, req.params.id, { windowHours: req.body?.windowHours, limit: req.body?.limit }) });
 }));
 
 function evaluationInput(req: Request) {
@@ -206,8 +239,12 @@ ztnaRouter.post('/simulate', ANALYST, wrap('Error running simulation', async (re
   res.json({ success: true, data: await ztnaPolicyEngine.simulateAccess({ ...input, isSimulation: true }) });
 }));
 ztnaRouter.get('/decisions', VIEW, wrap('Error loading decisions', (req, res) => {
-  res.json({ success: true, data: ztnaRepository.getDecisions(getTenantId(req), Number(req.query.limit) || 50) });
+  // WS-E viewer narrowing: explicit field allowlist (SKANDA-ZTNA-P1-I7-PROD-001).
+  res.json({ success: true, data: ztnaRepository.getDecisions(getTenantId(req), Number(req.query.limit) || 50).map(toViewerDecisionSummary) });
 }));
+// P1 item 7 — Access Decision Intelligence (ADR-010): explorer, explanation, timeline,
+// policy trace, evidence, analytics, comparison and read-only replay. Registered once.
+registerDecisionIntelligenceRoutes(ztnaRouter, { wrap, requirePermission, getTenantId, getActor });
 
 // ── 7. Sessions ─────────────────────────────────────────────────────────────
 ztnaRouter.get('/sessions', VIEW, wrap('Error loading sessions', (req, res) => {
@@ -253,7 +290,9 @@ ztnaRouter.post('/access-requests/:id/reject', APPROVER, requireJit, wrap('Error
 ztnaRouter.post('/events/webhook', INTEGRATION_ADMIN, wrap('Error ingesting event', async (req, res) => {
   const result = await ztnaSecurityEventPipeline.ingestSecurityEvent({
     tenantId: getTenantId(req),
+    keyId: req.headers['x-ztna-key-id'] as string | undefined,
     body: JSON.stringify(req.body ?? {}),
+    rawBody: (req as any).rawBody || JSON.stringify(req.body ?? {}),
     payload: req.body ?? {},
     signature: req.headers['x-ztna-signature'] as string | undefined,
     timestamp: req.headers['x-ztna-timestamp'] as string | undefined,

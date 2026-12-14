@@ -339,7 +339,15 @@ export interface ZtnaPolicy {
   description: string;
   applicationIds: string[]; // Protected applications bound to this policy
   currentVersion: number;
-  status: 'DRAFT' | 'IN_REVIEW' | 'PUBLISHED' | 'ARCHIVED';
+  /**
+   * Lifecycle stage of `currentVersion`: DRAFT → SIMULATE → MONITOR (shadow) → ENFORCE → RETIRED.
+   * Legacy values: PUBLISHED (= ENFORCE), IN_REVIEW (= DRAFT), ARCHIVED (= RETIRED).
+   */
+  status: ZtnaPolicyStatus;
+  /** Version currently enforced (may be older than currentVersion while a new version is rolled out). */
+  enforcedVersion?: number | null;
+  /** Expected outcomes that must pass before promotion to MONITOR / ENFORCE. */
+  testCases?: ZtnaPolicyTestCase[];
   ruleCombiningAlgorithm: 'DENY_OVERRIDES' | 'FIRST_APPLICABLE' | 'STRICT_AFFIRMATIVE';
   authorUserId: string;
   publishedByUserId?: string;
@@ -352,6 +360,45 @@ export interface ZtnaPolicy {
   legacyUnverified?: boolean;
   createdAt: string;
   updatedAt: string;
+}
+
+export type ZtnaPolicyStatus = 'DRAFT' | 'SIMULATE' | 'MONITOR' | 'ENFORCE' | 'RETIRED' | 'IN_REVIEW' | 'PUBLISHED' | 'ARCHIVED';
+
+export interface ZtnaPolicyTestCase {
+  id: string;
+  name: string;
+  request: { userId: string; applicationId: string; deviceId?: string; sourceIp?: string; country?: string };
+  expectedDecision: ZtnaDecisionType;
+}
+
+export interface ZtnaPolicyTestResult {
+  testCaseId: string;
+  name: string;
+  expectedDecision: ZtnaDecisionType;
+  actualDecision: ZtnaDecisionType;
+  passed: boolean;
+  reasons: string[];
+}
+
+export interface ZtnaPolicyLintFinding {
+  severity: 'ERROR' | 'WARNING';
+  code: 'EMPTY_RULES' | 'CONFLICTING_RULES' | 'DUPLICATE_RULES' | 'UNREACHABLE_RULE' | 'OVERLY_BROAD_ALLOW' | 'HIGH_SENSITIVITY_MISSING_DEVICE' | 'HIGH_SENSITIVITY_MISSING_MFA' | 'UNKNOWN_APPLICATION' | 'WILDCARD_TARGET' | 'NO_TEST_CASES';
+  ruleId?: string;
+  message: string;
+}
+
+export interface ZtnaPolicyTransition {
+  id: string;
+  tenantId: string;
+  policyId: string;
+  version: number;
+  fromStatus: ZtnaPolicyStatus;
+  toStatus: ZtnaPolicyStatus | 'ROLLBACK';
+  actorUserId: string;
+  actorEmail: string;
+  reason: string;
+  at: string;
+  evidence?: { lintErrors: number; lintWarnings: number; testsPassed: number; testsTotal: number; hash: string; rolledBackToVersion?: number };
 }
 
 export interface ZtnaPolicyVersion {
@@ -429,9 +476,78 @@ export interface ZtnaAccessDecision {
   /** Deterministic, attribute-level decision trace (what was evaluated, from where, how fresh, pass/fail). */
   trace?: ZtnaDecisionTraceEntry[];
   isSimulation?: boolean;
+  /** Original request attributes (used by what-if replay). */
+  request?: { userId: string; applicationId: string; deviceId?: string; sourceIp?: string; country?: string };
+  /** MONITOR-stage policies evaluated in shadow mode: logged, never enforced. */
+  shadowEvaluations?: Array<{ policyId: string; version: number; decision: ZtnaDecisionType; differsFromEnforced: boolean }>;
+  /** P1 item 7 (record schema v2): structured reasons emitted by the PDP, one per textual reason. */
+  reasonDetails?: ZtnaDecisionReasonDetail[];
+  /** P1 item 7: minimized evaluation inputs recorded at decision time (enables REPLAY_AS_RECORDED). */
+  inputSnapshot?: ZtnaDecisionInputSnapshot;
+  /** SHA-256 of the canonical inputSnapshot. */
+  inputDigest?: string;
+  /** P1 item 7: the enforced policy set the PDP evaluated (version + content hash per policy). */
+  policySet?: ZtnaDecisionPolicySetRef[];
+  /** Identifier of the PDP combining algorithm. */
+  combiningAlgorithm?: string;
+  /** Decision record schema version (absent = 1, pre-item-7). */
+  recordSchemaVersion?: number;
   evaluationLatencyMs: number;
   evaluatedAt: string;
   expiresAt: string;
+}
+
+/** P1 item 7 — one structured reason as emitted by the PDP. `text` is the exact recorded reason string. */
+export interface ZtnaDecisionReasonDetail {
+  code: string;
+  /** Outcome this reason contributed (the final decision is the most restrictive of all contributions). */
+  outcome: ZtnaDecisionType;
+  params: Record<string, string | number | boolean | null>;
+  text: string;
+}
+
+/** P1 item 7 — minimized, classified evaluation inputs. No tokens, credentials, session material or e-mail. */
+export interface ZtnaDecisionInputSnapshot {
+  schemaVersion: 1;
+  identity: null | {
+    userId: string;
+    accountStatus: string;
+    identityRiskLevel: string;
+    currentRiskScore: number | null;
+    groups: string[];
+    /** Directory enrolment flag — NOT session-level MFA verification. */
+    mfaEnrolled: boolean | null;
+    source: string;
+    observedAt: string | null;
+  };
+  application: null | { id: string; sensitivity: string; observedAt: string | null };
+  device: null | {
+    deviceId: string;
+    ownerUserId: string | null;
+    deviceType: string | null;
+    postureStatus: string;
+    isEncrypted: boolean | null;
+    edrActive: boolean | null;
+    patchLevelDaysOld: number | null;
+    failedConditions: string[];
+    telemetrySource: string;
+    recordSource: string | null;
+    attestedAt: string;
+    freshnessTtlSeconds: number;
+    freshnessSeconds: number | null;
+  };
+  network: { sourceIp: string | null; country: string | null };
+}
+
+/** P1 item 7 — one policy of the enforced set at decision time. */
+export interface ZtnaDecisionPolicySetRef {
+  policyId: string;
+  name: string;
+  version: number;
+  contentHash: string;
+  algorithm: string;
+  applicable: boolean;
+  ruleIds: string[];
 }
 
 export interface ZtnaDecisionTraceEntry {

@@ -1,0 +1,7 @@
+Prerequisite_ID,Platform_Control_Prerequisite,Status,Blocks_What,Earliest_SubStage_Clearance,Evidence_Required
+PG-1,PostgreSQL RLS with FORCE and Non-Owner Runtime Role,BLOCKED,Any real tenant legal data or DB-level isolation claim,LIRA-1K / Staging DB,Live PG test connecting as non-owner role asserting not superuser and no BYPASSRLS
+PG-2,Trusted Actor Identity Propagation (Actor Typing),PARTIALLY MET,Attributable approval records and SoD evidence,LIRA-1B,Server-resolved actor identity with actor_type (HUMAN SYSTEM AI) in RequestContext
+PG-3,Canonical Tenant UUIDs across all LIRA tables and tokens,MET,Cross-store joins and PostgreSQL RLS policies,LIRA-1B,UUID RFC 4122 compliance verified in migration schemas
+PG-4,Managed Encryption Keys (KMS/HSM) for privileged documents,BLOCKED,Privileged document content storage and crypto-erase,LIRA-1D,KMS DEK envelope encryption (metadata-only storage until cleared)
+PG-5,Tamper-Evident Audit for LIRA Records,MET,Audit claims beyond append-only by application design,LIRA-1B,SHA-256 hash chaining and before-UPDATE/DELETE triggers verified in AuditLedger
+PG-6,Governed Mapping Lifecycle and Segregation of Duties,MET,Any LIRA obligation-to-control mapping writes,LIRA-1G,UCME-1C controlMappingRepository Four-Eyes verification

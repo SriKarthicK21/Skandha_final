@@ -33,9 +33,9 @@ export const getLauncherSize = (): number => {
 export const clampPosition = (pos: CopilotPosition, size: number = getLauncherSize()): CopilotPosition => {
   if (typeof window === 'undefined') return pos;
   const maxX = Math.max(SAFE_MARGIN, window.innerWidth - size - 24);
-  // Keep widget strictly clear of the top header (~54px) and bottom task bar + footer (~96px)
+  // Keep widget strictly clear of the top header (~54px) and bottom task bar + footer (~132px)
   const minY = 64;
-  const maxY = Math.max(minY, window.innerHeight - size - 96);
+  const maxY = Math.max(minY, window.innerHeight - size - 176);
 
   return {
     x: Math.min(Math.max(SAFE_MARGIN, pos.x), maxX),
@@ -51,7 +51,7 @@ export const getDefaultPosition = (): CopilotPosition => {
   const size = getLauncherSize();
   return {
     x: Math.max(SAFE_MARGIN, window.innerWidth - size - 24),
-    y: Math.max(64, window.innerHeight - size - 96)
+    y: Math.max(64, window.innerHeight - size - 176)
   };
 };
 
